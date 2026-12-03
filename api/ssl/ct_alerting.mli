@@ -12,12 +12,9 @@
 module Ct_alerting_subscription : sig
   type t = {
     emails : string list option;
-        [@ocaml.doc
-          "Email addresses that receive CT alert notifications for the zone. A \
-           maximum of 100 addresses may be configured. Each address must be a \
-           valid RFC 5322 email address and must not contain a comma. Omitted \
-           from responses when no addresses are configured.\n\n\
-           Example: [[\"security@example.com\",\"admin@example.com\"]]."]
+        (** Email addresses that receive CT alert notifications for the zone. A maximum of 100 addresses may be configured. Each address must be a valid RFC 5322 email address and must not contain a comma. Omitted from responses when no addresses are configured.
+
+Example: [["security@example.com","admin@example.com"]]. *)
     enabled : bool;
         (** Whether CT alerting is enabled for the zone.
 
@@ -35,12 +32,9 @@ end
 module Ct_alerting_subscription_update : sig
   type t = {
     emails : string list option;
-        [@ocaml.doc
-          "Email addresses that receive CT alert notifications for the zone. A \
-           maximum of 100 addresses may be configured. Each address must be a \
-           valid RFC 5322 email address and must not contain a comma. Omitted \
-           from responses when no addresses are configured.\n\n\
-           Example: [[\"security@example.com\",\"admin@example.com\"]]."]
+        (** Email addresses that receive CT alert notifications for the zone. A maximum of 100 addresses may be configured. Each address must be a valid RFC 5322 email address and must not contain a comma. Omitted from responses when no addresses are configured.
+
+Example: [["security@example.com","admin@example.com"]]. *)
     enabled : bool;
         (** Whether CT alerting is enabled for the zone.
 

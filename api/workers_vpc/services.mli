@@ -104,18 +104,16 @@ end
 module Api_tls_settings : sig
   type t = {
     cert_verification_mode : string;
-        [@ocaml.doc
-          "TLS certificate verification mode for the connection to the origin.\n\n\
-           {ul\n\
-           {- [\"verify_full\"] \226\128\148 verify certificate chain and \
-           hostname (default)}\n\
-           {- [\"verify_ca\"] \226\128\148 verify certificate chain only, skip \
-           hostname check}\n\
-           {- [\"disabled\"] \226\128\148 do not verify the server certificate \
-           at all}}\n\n\
-           [disabled] cannot be combined with [certificate_authority]: a \
-           custom CA is only used to verify the server certificate.\n\n\
-           Example: [verify_full]."]
+        (** TLS certificate verification mode for the connection to the origin.
+
+{ul
+{- ["verify_full"] — verify certificate chain and hostname (default)}
+{- ["verify_ca"] — verify certificate chain only, skip hostname check}
+{- ["disabled"] — do not verify the server certificate at all}}
+
+[disabled] cannot be combined with [certificate_authority]: a custom CA is only used to verify the server certificate.
+
+Example: [verify_full]. *)
     certificate_authority : string option option;
         (** UUID of the custom CA certificate or chain.
 
@@ -142,7 +140,7 @@ Example: [a493fbb4-34bc-4218-a63c-61a9323ac725].
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [type] member of {!Http_service_config.t}. *)
+(** Type of the [type] parameter of {!val-list}. *)
 module Service_type : sig
   type t =
     | Tcp
@@ -277,7 +275,7 @@ end
 
 val list :
   account_id:string ->
-  ?type_:string ->
+  ?type_:Service_type.t ->
   ?page:int ->
   ?per_page:int ->
   unit ->

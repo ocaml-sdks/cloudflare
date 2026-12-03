@@ -66,7 +66,7 @@ module Accessibility_tree_body = struct
 end
 
 module Accessibility_tree_result_accessibility_tree_checked = struct
-  type t = Bool of bool | String of string | Other of Jsont.json
+  type t = Bool of bool | Mixed | Other of Jsont.json
 
   let jsont =
     let dec =
@@ -77,12 +77,12 @@ module Accessibility_tree_result_accessibility_tree_checked = struct
             Jsont.bool (fun x -> Bool x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum [ "mixed" ]) Jsont.string
-            (fun x -> String x);
+            (fun _ -> Mixed);
         ]
     in
     let enc = function
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Mixed -> Cloudflare_runtime.Untagged.encode Jsont.string "mixed"
       | Other j -> j
     in
     Jsont.map ~kind:"Accessibility_tree_result_accessibility_tree_checked" ~dec

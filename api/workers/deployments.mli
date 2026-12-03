@@ -103,16 +103,9 @@ module Deployment : sig
     strategy : string;
         (** Strategy for routing traffic across the listed versions. [percentage] splits traffic according to each version's [percentage]. *)
     versions : Deployment_versions_item.t list;
-        [@ocaml.doc
-          "Worker versions included in this deployment. Each object must \
-           contain a [version_id] UUID and a [percentage]; percentages across \
-           all objects must total 100. In the [cf] CLI, pass the entire array \
-           as one JSON value to [--versions], either inline, for example \
-           [--versions \
-           '[{\"version_id\":\"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f\",\"percentage\":100}]'], \
-           or from a JSON file with [--versions @versions.json].\n\n\
-           Example: \
-           [[{\"percentage\":100,\"version_id\":\"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f\"}]]."]
+        (** Worker versions included in this deployment. Each object must contain a [version_id] UUID and a [percentage]; percentages across all objects must total 100. In the [cf] CLI, pass the entire array as one JSON value to [--versions], either inline, for example [--versions '[{"version_id":"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f","percentage":100}]'], or from a JSON file with [--versions @versions.json].
+
+Example: [[{"percentage":100,"version_id":"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f"}]]. *)
   }
 
   val jsont : t Jsont.t

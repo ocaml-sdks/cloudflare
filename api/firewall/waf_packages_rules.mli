@@ -65,10 +65,9 @@ Example: [a25a9a7e9c00afc1fb2e0245519d725b]. *)
     priority : string;
         (** Defines the order in which the individual WAF rule is executed within its rule group. *)
     allowed_modes : Mode_anomaly.t list;
-        [@ocaml.doc
-          "Defines the available modes for the current WAF rule. Applies to \
-           anomaly detection WAF rules.\n\n\
-           Example: [[\"on\",\"off\"]]."]
+        (** Defines the available modes for the current WAF rule. Applies to anomaly detection WAF rules.
+
+Example: [["on","off"]]. *)
     mode : Mode_anomaly.t;
         (** Defines the mode anomaly. When set to [on], the current WAF rule will be used when evaluating the request. Applies to anomaly detection WAF rules.
 
@@ -150,11 +149,9 @@ Example: [a25a9a7e9c00afc1fb2e0245519d725b]. *)
     priority : string;
         (** Defines the order in which the individual WAF rule is executed within its rule group. *)
     allowed_modes : Mode_deny_traditional.t list;
-        [@ocaml.doc
-          "Defines the list of possible actions of the WAF rule when it is \
-           triggered.\n\n\
-           Example: \
-           [[\"default\",\"disable\",\"simulate\",\"block\",\"challenge\"]]."]
+        (** Defines the list of possible actions of the WAF rule when it is triggered.
+
+Example: [["default","disable","simulate","block","challenge"]]. *)
     default_mode : Default_mode.t;
         (** Defines the default action/mode of a rule.
 
@@ -219,9 +216,9 @@ Example: [a25a9a7e9c00afc1fb2e0245519d725b]. *)
     priority : string;
         (** Defines the order in which the individual WAF rule is executed within its rule group. *)
     allowed_modes : Mode_allow_traditional.t list;
-        [@ocaml.doc
-          "Defines the available modes for the current WAF rule.\n\n\
-           Example: [[\"on\",\"off\"]]."]
+        (** Defines the available modes for the current WAF rule.
+
+Example: [["on","off"]]. *)
     mode : Mode_allow_traditional.t;
         (** When set to [on], the current rule will be used when evaluating the request. Applies to traditional (allow) WAF rules.
 

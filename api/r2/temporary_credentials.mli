@@ -64,13 +64,7 @@ end
 module Temp_access_creds_request : sig
   type t = {
     actions : Temp_access_creds_request_actions_item.t list option;
-        [@ocaml.doc
-          "S3 actions allowed on the credentials; requests for any other \
-           action are denied. For example, [[\"GetObject\", \"HeadObject\"]] \
-           allows reading objects without listing them. Exactly one of \
-           [permission] or [actions] must be provided. The parent token must \
-           have Object Read & Write permission if any action writes, and \
-           Object Read otherwise."]
+        (** S3 actions allowed on the credentials; requests for any other action are denied. For example, [["GetObject", "HeadObject"]] allows reading objects without listing them. Exactly one of [permission] or [actions] must be provided. The parent token must have Object Read & Write permission if any action writes, and Object Read otherwise. *)
     bucket : string;  (** Name of the R2 bucket. *)
     objects : string list option;
         (** Optional object paths to scope the credentials to. *)

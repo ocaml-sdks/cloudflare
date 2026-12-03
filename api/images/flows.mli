@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** Members specific to [type = "provider"] in {!Get_result_flows_item.t}. *)
 module Get_result_flows_item_Provider : sig
   type t = { provider : string; version : float }
 
@@ -17,8 +18,6 @@ module Get_result_flows_item_Provider : sig
   val make : provider:string -> version:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"provider\"] in {!Get_result_flows_item.t}."]
 
 (** Type of the [params] member of {!Get_result_flows_item_Custom_trigger_Query_param.t}. *)
 module Get_result_flows_item_Custom_transformations_item : sig
@@ -31,6 +30,7 @@ module Get_result_flows_item_Custom_transformations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "and"] in {!Get_result_flows_item_Custom_trigger.t}. *)
 module Get_result_flows_item_Custom_trigger_And : sig
   type t = { triggers : Jsont.json list }
 
@@ -40,10 +40,8 @@ module Get_result_flows_item_Custom_trigger_And : sig
   val make : triggers:Jsont.json list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"and\"] in \
-   {!Get_result_flows_item_Custom_trigger.t}."]
 
+(** Members specific to [type = "or"] in {!Get_result_flows_item_Custom_trigger.t}. *)
 module Get_result_flows_item_Custom_trigger_Or : sig
   type t = { triggers : Jsont.json list }
 
@@ -53,10 +51,8 @@ module Get_result_flows_item_Custom_trigger_Or : sig
   val make : triggers:Jsont.json list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"or\"] in \
-   {!Get_result_flows_item_Custom_trigger.t}."]
 
+(** Members specific to [type = "path"] in {!Get_result_flows_item_Custom_trigger.t}. *)
 module Get_result_flows_item_Custom_trigger_Path : sig
   type t = { paths : string list }
 
@@ -66,10 +62,8 @@ module Get_result_flows_item_Custom_trigger_Path : sig
   val make : paths:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"path\"] in \
-   {!Get_result_flows_item_Custom_trigger.t}."]
 
+(** Members specific to [type = "extension"] in {!Get_result_flows_item_Custom_trigger.t}. *)
 module Get_result_flows_item_Custom_trigger_Extension : sig
   type t = { extensions : string list }
 
@@ -79,10 +73,8 @@ module Get_result_flows_item_Custom_trigger_Extension : sig
   val make : extensions:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"extension\"] in \
-   {!Get_result_flows_item_Custom_trigger.t}."]
 
+(** Members specific to [type = "query-param"] in {!Get_result_flows_item_Custom_trigger.t}. *)
 module Get_result_flows_item_Custom_trigger_Query_param : sig
   type t = { params : Get_result_flows_item_Custom_transformations_item.t list }
 
@@ -93,9 +85,6 @@ module Get_result_flows_item_Custom_trigger_Query_param : sig
     params:Get_result_flows_item_Custom_transformations_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"query-param\"] in \
-   {!Get_result_flows_item_Custom_trigger.t}."]
 
 (** Type of the [trigger] member of {!Get_result_flows_item_Custom.t}. *)
 module Get_result_flows_item_Custom_trigger : sig
@@ -118,6 +107,7 @@ module Get_result_flows_item_Custom_trigger : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "custom"] in {!Get_result_flows_item.t}. *)
 module Get_result_flows_item_Custom : sig
   type t = {
     name : string;
@@ -136,8 +126,6 @@ module Get_result_flows_item_Custom : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"custom\"] in {!Get_result_flows_item.t}."]
 
 (** Type of the [flows] member of {!Get_result.t}. *)
 module Get_result_flows_item : sig

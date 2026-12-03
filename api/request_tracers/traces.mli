@@ -96,15 +96,13 @@ module Create_body : sig
     context : Create_body_context.t option;
         (** Additional request parameters *)
     cookies : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Cookies added to tracing request\n\n\
-           Example: \
-           [{\"cookie_name_1\":\"cookie_value_1\",\"cookie_name_2\":\"cookie_value_2\"}]."]
+        (** Cookies added to tracing request
+
+Example: [{"cookie_name_1":"cookie_value_1","cookie_name_2":"cookie_value_2"}]. *)
     headers : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Headers added to tracing request\n\n\
-           Example: \
-           [{\"header_name_1\":\"header_value_1\",\"header_name_2\":\"header_value_2\"}]."]
+        (** Headers added to tracing request
+
+Example: [{"header_name_1":"header_value_1","header_name_2":"header_value_2"}]. *)
     method_ : string;  (** HTTP Method of tracing request
 
 Example: [PUT]. *)
@@ -145,9 +143,9 @@ module Trace_item : sig
 
 Example: [execute]. *)
     action_parameters : Jsont.json option;
-        [@ocaml.doc
-          "If step type is rule, then action parameters of this rule as JSON\n\n\
-           Example: [{\"id\":\"4814384a9e5d4991b9815dcfc25d2f1f\"}]."]
+        (** If step type is rule, then action parameters of this rule as JSON
+
+Example: [{"id":"4814384a9e5d4991b9815dcfc25d2f1f"}]. *)
     description : string option;
         (** If step type is rule or ruleset, the description of this entity
 

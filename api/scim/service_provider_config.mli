@@ -127,9 +127,7 @@ Example: [https://developers.cloudflare.com/fundamentals/account/account-securit
     patch : Scim_feature.t;
         (** Represents a simple supported/unsupported SCIM feature. *)
     schemas : string list;
-        [@ocaml.doc
-          "Example: \
-           [[\"urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig\"]]."]
+        (** Example: [["urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig"]]. *)
     sort : Scim_feature.t;
         (** Represents a simple supported/unsupported SCIM feature. *)
   }

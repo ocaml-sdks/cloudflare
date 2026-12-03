@@ -12,60 +12,49 @@
 module Variants_value : sig
   type t = {
     avif : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for avif.\n\n\
-           Example: [[\"image/webp\",\"image/jpeg\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for avif.
+
+Example: [["image/webp","image/jpeg"]]. *)
     bmp : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for bmp.\n\n\
-           Example: [[\"image/webp\",\"image/jpeg\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for bmp.
+
+Example: [["image/webp","image/jpeg"]]. *)
     gif : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for gif.\n\n\
-           Example: [[\"image/webp\",\"image/jpeg\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for gif.
+
+Example: [["image/webp","image/jpeg"]]. *)
     jp2 : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for jp2.\n\n\
-           Example: [[\"image/webp\",\"image/avif\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for jp2.
+
+Example: [["image/webp","image/avif"]]. *)
     jpeg : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for jpeg.\n\n\
-           Example: [[\"image/webp\",\"image/avif\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for jpeg.
+
+Example: [["image/webp","image/avif"]]. *)
     jpg : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for jpg.\n\n\
-           Example: [[\"image/webp\",\"image/avif\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for jpg.
+
+Example: [["image/webp","image/avif"]]. *)
     jpg2 : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for jpg2.\n\n\
-           Example: [[\"image/webp\",\"image/avif\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for jpg2.
+
+Example: [["image/webp","image/avif"]]. *)
     png : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for png.\n\n\
-           Example: [[\"image/webp\",\"image/avif\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for png.
+
+Example: [["image/webp","image/avif"]]. *)
     tif : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for tif.\n\n\
-           Example: [[\"image/webp\",\"image/avif\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for tif.
+
+Example: [["image/webp","image/avif"]]. *)
     tiff : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for tiff.\n\n\
-           Example: [[\"image/webp\",\"image/avif\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for tiff.
+
+Example: [["image/webp","image/avif"]]. *)
     webp : string list option;
-        [@ocaml.doc
-          "List of strings with the MIME types of all the variants that should \
-           be served for webp.\n\n\
-           Example: [[\"image/jpeg\",\"image/avif\"]]."]
+        (** List of strings with the MIME types of all the variants that should be served for webp.
+
+Example: [["image/jpeg","image/avif"]]. *)
   }
 
   val jsont : t Jsont.t

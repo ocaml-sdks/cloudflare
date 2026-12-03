@@ -53,9 +53,9 @@ Example: [a25a9a7e9c00afc1fb2e0245519d725b]. *)
 
 Example: [10]. *)
     allowed_modes : Mode.t list option;
-        [@ocaml.doc
-          "Defines the available states for the rule group.\n\n\
-           Example: [[\"on\",\"off\"]]."]
+        (** Defines the available states for the rule group.
+
+Example: [["on","off"]]. *)
     mode : Mode.t;
         (** Defines the state of the rules contained in the rule group. When [on], the rules in the group are configurable/usable. *)
   }

@@ -12,12 +12,9 @@
 module Extension_item_metadata : sig
   type t = {
     name : string;
-        [@ocaml.doc
-          "The full name of the extension. For example, \"co.uk\", or \"uk\"."]
+        (** The full name of the extension. For example, "co.uk", or "uk". *)
     tld : string;
-        [@ocaml.doc
-          "The TLD of the extension. For example, for \"co.uk\", it is \"uk\". \
-           For \"uk\", it is \"uk\"."]
+        (** The TLD of the extension. For example, for "co.uk", it is "uk". For "uk", it is "uk". *)
   }
 
   val jsont : t Jsont.t

@@ -57,12 +57,9 @@ Example: [2xx]. *)
 
 Example: [true]. *)
     header : string list Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "The HTTP request headers to send in the health check. It is \
-           recommended you set a Host header by default. The User-Agent header \
-           cannot be overridden. This parameter is only valid for HTTP and \
-           HTTPS monitors.\n\n\
-           Example: [{\"Host\":[\"example.com\"],\"X-App-ID\":[\"abc123\"]}]."]
+        (** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors.
+
+Example: [{"Host":["example.com"],"X-App-ID":["abc123"]}]. *)
     interval : int option;
         (** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. *)
     method_ : string option;
@@ -148,12 +145,9 @@ Example: [2xx]. *)
 
 Example: [true]. *)
     header : string list Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "The HTTP request headers to send in the health check. It is \
-           recommended you set a Host header by default. The User-Agent header \
-           cannot be overridden. This parameter is only valid for HTTP and \
-           HTTPS monitors.\n\n\
-           Example: [{\"Host\":[\"example.com\"],\"X-App-ID\":[\"abc123\"]}]."]
+        (** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors.
+
+Example: [{"Host":["example.com"],"X-App-ID":["abc123"]}]. *)
     interval : int option;
         (** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. *)
     method_ : string option;

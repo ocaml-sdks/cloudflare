@@ -92,9 +92,7 @@ Example: [2024-06-01T14:20:00Z]. *)
 
 Example: [en-US]. *)
     preferences : Customer_preference.t Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Preference keys mapped to subscription states. Keys use \
-           human-readable slugs (e.g. \"product_news\", \"marketing\")."]
+        (** Preference keys mapped to subscription states. Keys use human-readable slugs (e.g. "product_news", "marketing"). *)
     updated_on : Ptime.t option;
         (** Timestamp of the most recently updated preference.
 
@@ -166,11 +164,9 @@ Example: [en-US]. *)
       Update_communication_preferences_request_preferences_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Preference keys mapped to subscription states to update. Only the \
-           preferences in this map change; others remain unchanged.\n\n\
-           Example: \
-           [{\"marketing\":{\"subscribed\":false},\"product_news\":{\"subscribed\":true}}]."]
+        (** Preference keys mapped to subscription states to update. Only the preferences in this map change; others remain unchanged.
+
+Example: [{"marketing":{"subscribed":false},"product_news":{"subscribed":true}}]. *)
   }
 
   val jsont : t Jsont.t

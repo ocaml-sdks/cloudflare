@@ -12,9 +12,7 @@
 module Create_result : sig
   type t = {
     jwt : string option;
-        [@ocaml.doc
-          "A \"completion\" JWT which can be redeemed when creating a Worker \
-           version."]
+        (** A "completion" JWT which can be redeemed when creating a Worker version. *)
   }
 
   val jsont : t Jsont.t
@@ -75,11 +73,9 @@ Sent as [multipart/form-data]: one part per field, named after it (unless stated
 module Create_body : sig
   type t = {
     files : Cloudflare_runtime.Multipart.part list;
-        [@ocaml.doc
-          "Parts with any names: (part name, contents).\n\n\
-           Base-64 encoded contents of the file. The content type of the file \
-           should be included to ensure a valid \"Content-Type\" header is \
-           included in asset responses."]
+        (** Parts with any names: (part name, contents).
+
+Base-64 encoded contents of the file. The content type of the file should be included to ensure a valid "Content-Type" header is included in asset responses. *)
   }
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list

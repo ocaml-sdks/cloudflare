@@ -12,11 +12,9 @@
 module Index_delete_vectors_by_id_request : sig
   type t = {
     ids : string list option;
-        [@ocaml.doc
-          "A list of vector identifiers to delete from the index indicated by \
-           the path.\n\n\
-           Example: \
-           [[\"5121db81354a40c6aedc3fe1ace51c59\",\"f90eb49c2107486abdfd78c67e853430\"]]."]
+        (** A list of vector identifiers to delete from the index indicated by the path.
+
+Example: [["5121db81354a40c6aedc3fe1ace51c59","f90eb49c2107486abdfd78c67e853430"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -46,11 +44,9 @@ end
 module Index_get_vectors_by_id_request : sig
   type t = {
     ids : string list option;
-        [@ocaml.doc
-          "A list of vector identifiers to retrieve from the index indicated \
-           by the path.\n\n\
-           Example: \
-           [[\"5121db81354a40c6aedc3fe1ace51c59\",\"f90eb49c2107486abdfd78c67e853430\"]]."]
+        (** A list of vector identifiers to retrieve from the index indicated by the path.
+
+Example: [["5121db81354a40c6aedc3fe1ace51c59","f90eb49c2107486abdfd78c67e853430"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -197,11 +193,9 @@ end
 module Index_query_v2_request : sig
   type t = {
     filter : Jsont.json option;
-        [@ocaml.doc
-          "A metadata filter expression used to limit nearest neighbor \
-           results.\n\n\
-           Example: \
-           [{\"has_viewed\":{\"$ne\":true},\"streaming_platform\":\"netflix\"}]."]
+        (** A metadata filter expression used to limit nearest neighbor results.
+
+Example: [{"has_viewed":{"$ne":true},"streaming_platform":"netflix"}]. *)
     return_metadata : Index_query_v2_request_return_metadata.t option;
         (** Whether to return no metadata, indexed metadata or all metadata associated with the closest vectors. *)
     return_values : bool option;

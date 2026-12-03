@@ -49,13 +49,10 @@ Mitigation actions are as follows:
 
 Example: [block]. *)
     validation_override_mitigation_action : string option;
-        [@ocaml.doc
-          "When not null, this overrides global both zone level and operation \
-           level mitigation actions. This can serve as a quick way to disable \
-           schema validation for the whole zone.\n\n\
-           {ul\n\
-           {- [\"none\"] will skip running schema validation entirely for the \
-           request}}"]
+        (** When not null, this overrides global both zone level and operation level mitigation actions. This can serve as a quick way to disable schema validation for the whole zone.
+
+{ul
+{- ["none"] will skip running schema validation entirely for the request}} *)
   }
 
   val jsont : t Jsont.t
@@ -70,6 +67,12 @@ Example: [block]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** The default mitigation action used Mitigation actions are as follows:
+
+{ul
+{- ["log"] - log request when request does not conform to schema}
+{- ["block"] - deny access to the site when request does not conform to schema}
+{- ["none"] - skip running schema validation}} *)
 module Update_body_validation_default_mitigation_action : sig
   type t =
     | None
@@ -86,37 +89,28 @@ module Update_body_validation_default_mitigation_action : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The default mitigation action used Mitigation actions are as follows:\n\n\
-   {ul\n\
-   {- [\"log\"] - log request when request does not conform to schema}\n\
-   {- [\"block\"] - deny access to the site when request does not conform to \
-   schema}\n\
-   {- [\"none\"] - skip running schema validation}}"]
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
     validation_default_mitigation_action :
       Update_body_validation_default_mitigation_action.t;
-        [@ocaml.doc
-          "The default mitigation action used Mitigation actions are as \
-           follows:\n\n\
-           {ul\n\
-           {- [\"log\"] - log request when request does not conform to schema}\n\
-           {- [\"block\"] - deny access to the site when request does not \
-           conform to schema}\n\
-           {- [\"none\"] - skip running schema validation}}\n\n\
-           Example: [block]."]
+        (** The default mitigation action used Mitigation actions are as follows:
+
+{ul
+{- ["log"] - log request when request does not conform to schema}
+{- ["block"] - deny access to the site when request does not conform to schema}
+{- ["none"] - skip running schema validation}}
+
+Example: [block]. *)
     validation_override_mitigation_action : string option option;
-        [@ocaml.doc
-          "When set, this overrides both zone level and operation level \
-           mitigation actions.\n\n\
-           {ul\n\
-           {- [\"none\"] - skip running schema validation entirely for the \
-           request}\n\
-           {- [null] - clears any existing override}}\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** When set, this overrides both zone level and operation level mitigation actions.
+
+{ul
+{- ["none"] - skip running schema validation entirely for the request}
+{- [null] - clears any existing override}}
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -136,24 +130,22 @@ module Global_setting_change_base : sig
   type t = {
     validation_default_mitigation_action :
       Update_body_validation_default_mitigation_action.t option;
-        [@ocaml.doc
-          "The default mitigation action used Mitigation actions are as \
-           follows:\n\n\
-           {ul\n\
-           {- [\"log\"] - log request when request does not conform to schema}\n\
-           {- [\"block\"] - deny access to the site when request does not \
-           conform to schema}\n\
-           {- [\"none\"] - skip running schema validation}}\n\n\
-           Example: [block]."]
+        (** The default mitigation action used Mitigation actions are as follows:
+
+{ul
+{- ["log"] - log request when request does not conform to schema}
+{- ["block"] - deny access to the site when request does not conform to schema}
+{- ["none"] - skip running schema validation}}
+
+Example: [block]. *)
     validation_override_mitigation_action : string option option;
-        [@ocaml.doc
-          "When set, this overrides both zone level and operation level \
-           mitigation actions.\n\n\
-           {ul\n\
-           {- [\"none\"] - skip running schema validation entirely for the \
-           request}\n\
-           {- [null] - clears any existing override}}\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** When set, this overrides both zone level and operation level mitigation actions.
+
+{ul
+{- ["none"] - skip running schema validation entirely for the request}
+{- [null] - clears any existing override}}
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t

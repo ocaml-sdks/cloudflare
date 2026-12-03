@@ -12,12 +12,9 @@
 module Flex_purge_by_tags : sig
   type t = {
     tags : string list option;
-        [@ocaml.doc
-          "Cache tags. Targets all content whose [Cache-Tag] response header \
-           contains at least one of these tags. See \
-           {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/} \
-           Purge cache by cache-tags}.\n\n\
-           Example: [[\"product-1234\",\"homepage\"]]."]
+        (** Cache tags. Targets all content whose [Cache-Tag] response header contains at least one of these tags. See {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-tags/} Purge cache by cache-tags}.
+
+Example: [["product-1234","homepage"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -31,12 +28,9 @@ end
 module Flex_purge_by_hostnames : sig
   type t = {
     hosts : string list option;
-        [@ocaml.doc
-          "Hostnames, such as [www.example.com]. Targets all content cached \
-           for these hostnames. See \
-           {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/} \
-           Purge cache by hostname}.\n\n\
-           Example: [[\"www.example.com\",\"images.example.com\"]]."]
+        (** Hostnames, such as [www.example.com]. Targets all content cached for these hostnames. See {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-hostname/} Purge cache by hostname}.
+
+Example: [["www.example.com","images.example.com"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -50,15 +44,9 @@ end
 module Flex_purge_by_prefixes : sig
   type t = {
     prefixes : string list option;
-        [@ocaml.doc
-          "URL prefixes, each a hostname followed by a path, such as \
-           [www.example.com/blog/]. Targets all content whose URL starts with \
-           one of these prefixes. Do not include a scheme, query string, or \
-           fragment. See \
-           {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/} \
-           Purge cache by prefix}.\n\n\
-           Example: \
-           [[\"www.example.com/blog/\",\"images.example.com/avatars/\"]]."]
+        (** URL prefixes, each a hostname followed by a path, such as [www.example.com/blog/]. Targets all content whose URL starts with one of these prefixes. Do not include a scheme, query string, or fragment. See {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/} Purge cache by prefix}.
+
+Example: [["www.example.com/blog/","images.example.com/avatars/"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -88,14 +76,9 @@ end
 module Single_file : sig
   type t = {
     files : string list option;
-        [@ocaml.doc
-          "Full URLs, such as [https://www.example.com/css/styles.css]. \
-           Targets the content cached for each URL. If your cache key includes \
-           request headers, send objects with [url] and [headers] instead. See \
-           {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/} \
-           Purge by single-file}.\n\n\
-           Example: \
-           [[\"https://www.example.com/css/styles.css\",\"https://www.example.com/js/index.js\"]]."]
+        (** Full URLs, such as [https://www.example.com/css/styles.css]. Targets the content cached for each URL. If your cache key includes request headers, send objects with [url] and [headers] instead. See {{:https://developers.cloudflare.com/cache/how-to/purge-cache/purge-by-single-file/} Purge by single-file}.
+
+Example: [["https://www.example.com/css/styles.css","https://www.example.com/js/index.js"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -109,9 +92,9 @@ end
 module Single_file_with_url_and_headers_files_item : sig
   type t = {
     headers : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Request headers and the values the content was cached with.\n\n\
-           Example: [{\"CF-Device-Type\":\"desktop\",\"CF-IPCountry\":\"US\"}]."]
+        (** Request headers and the values the content was cached with.
+
+Example: [{"CF-Device-Type":"desktop","CF-IPCountry":"US"}]. *)
     url : string option;
         (** Full URL of the content.
 

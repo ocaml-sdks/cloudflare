@@ -92,18 +92,13 @@ module Org_mfa_config : sig
   type t = {
     allowed_authenticators :
       Org_mfa_config_allowed_authenticators_item.t list option;
-        [@ocaml.doc
-          "Lists the MFA methods that users can authenticate with. The \
-           [piv_key] and [ssh_fido2_key] values are supported only for \
-           infrastructure applications.\n\n\
-           Example: [[\"totp\",\"biometrics\",\"security_key\"]]."]
+        (** Lists the MFA methods that users can authenticate with. The [piv_key] and [ssh_fido2_key] values are supported only for infrastructure applications.
+
+Example: [["totp","biometrics","security_key"]]. *)
     amr_matching_session_duration : string option;
-        [@ocaml.doc
-          "Allows a user to skip MFA via Authentication Method Reference (AMR) \
-           matching when the AMR claim provided by the IdP the user used to \
-           authenticate contains \"mfa\". Must be in minutes (m) or hours (h). \
-           Minimum: 0m. Maximum: 720h (30 days).\n\n\
-           Example: [12h]."]
+        (** Allows a user to skip MFA via Authentication Method Reference (AMR) matching when the AMR claim provided by the IdP the user used to authenticate contains "mfa". Must be in minutes (m) or hours (h). Minimum: 0m. Maximum: 720h (30 days).
+
+Example: [12h]. *)
     required_aaguids : string option;
         (** Specifies a Cloudflare List of required FIDO2 authenticator device AAGUIDs.
 
@@ -197,10 +192,9 @@ Example: [true]. *)
 
 Example: [[256,2048]]. *)
     ssh_key_type : Mfa_piv_key_requirements_ssh_key_type_item.t list option;
-        [@ocaml.doc
-          "Specifies the allowed SSH key types. Valid values are [ecdsa], \
-           [ed25519], and [rsa].\n\n\
-           Example: [[\"ecdsa\",\"rsa\"]]."]
+        (** Specifies the allowed SSH key types. Valid values are [ecdsa], [ed25519], and [rsa].
+
+Example: [["ecdsa","rsa"]]. *)
     touch_policy : Mfa_piv_key_requirements_touch_policy.t option;
         (** Defines when physical touch is required to use the SSH key. Valid values: [never] (no touch required), [always] (touch required for each use), [cached] (touch cached for 15 seconds).
 
@@ -287,12 +281,9 @@ Example: [test.cloudflareaccess.com]. *)
 
 Example: [true]. *)
     deny_unmatched_requests_exempted_zone_names : string list option;
-        [@ocaml.doc
-          "Contains zone names to exempt from the [deny_unmatched_requests] \
-           feature. Requests to a subdomain in an exempted zone will block \
-           unauthenticated traffic by default if there is a configured Access \
-           application and policy that matches the request.\n\n\
-           Example: [[\"example.com\"]]."]
+        (** Contains zone names to exempt from the [deny_unmatched_requests] feature. Requests to a subdomain in an exempted zone will block unauthenticated traffic by default if there is a configured Access application and policy that matches the request.
+
+Example: [["example.com"]]. *)
     disable_end_user_app_creation : bool option;
         (** Whether creation of end user applications is disabled for this organization.
 
@@ -342,10 +333,9 @@ Example: [false]. *)
 
 Example: [24h]. *)
     trusted_accounts : string list option;
-        [@ocaml.doc
-          "The account tags of organizations trusted by this organization for \
-           policy and device posture sharing.\n\n\
-           Example: [[\"023e105f4ecef8ad9ca31a8372d0c353\"]]."]
+        (** The account tags of organizations trusted by this organization for policy and device posture sharing.
+
+Example: [["023e105f4ecef8ad9ca31a8372d0c353"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -415,12 +405,9 @@ Example: [test.cloudflareaccess.com]. *)
 
 Example: [true]. *)
     deny_unmatched_requests_exempted_zone_names : string list option;
-        [@ocaml.doc
-          "Contains zone names to exempt from the [deny_unmatched_requests] \
-           feature. Requests to a subdomain in an exempted zone will block \
-           unauthenticated traffic by default if there is a configured Access \
-           application and policy that matches the request.\n\n\
-           Example: [[\"example.com\"]]."]
+        (** Contains zone names to exempt from the [deny_unmatched_requests] feature. Requests to a subdomain in an exempted zone will block unauthenticated traffic by default if there is a configured Access application and policy that matches the request.
+
+Example: [["example.com"]]. *)
     disable_end_user_app_creation : bool option;
         (** Whether creation of end user applications is disabled for this organization.
 
@@ -518,12 +505,9 @@ Example: [test.cloudflareaccess.com]. *)
 
 Example: [true]. *)
     deny_unmatched_requests_exempted_zone_names : string list option;
-        [@ocaml.doc
-          "Contains zone names to exempt from the [deny_unmatched_requests] \
-           feature. Requests to a subdomain in an exempted zone will block \
-           unauthenticated traffic by default if there is a configured Access \
-           application and policy that matches the request.\n\n\
-           Example: [[\"example.com\"]]."]
+        (** Contains zone names to exempt from the [deny_unmatched_requests] feature. Requests to a subdomain in an exempted zone will block unauthenticated traffic by default if there is a configured Access application and policy that matches the request.
+
+Example: [["example.com"]]. *)
     disable_end_user_app_creation : bool option;
         (** Whether creation of end user applications is disabled for this organization.
 
@@ -624,12 +608,9 @@ Example: [test.cloudflareaccess.com]. *)
 
 Example: [true]. *)
     deny_unmatched_requests_exempted_zone_names : string list option;
-        [@ocaml.doc
-          "Contains zone names to exempt from the [deny_unmatched_requests] \
-           feature. Requests to a subdomain in an exempted zone will block \
-           unauthenticated traffic by default if there is a configured Access \
-           application and policy that matches the request.\n\n\
-           Example: [[\"example.com\"]]."]
+        (** Contains zone names to exempt from the [deny_unmatched_requests] feature. Requests to a subdomain in an exempted zone will block unauthenticated traffic by default if there is a configured Access application and policy that matches the request.
+
+Example: [["example.com"]]. *)
     disable_end_user_app_creation : bool option;
         (** Whether creation of end user applications is disabled for this organization.
 

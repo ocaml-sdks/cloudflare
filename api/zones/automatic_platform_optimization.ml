@@ -63,7 +63,7 @@ end
 
 module Automatic_platform_optimization_value = struct
   type t =
-    | String of string
+    | Off
     | With_cf of Automatic_platform_optimization_value_with_cf.t
     | Other of Jsont.json
 
@@ -73,8 +73,8 @@ module Automatic_platform_optimization_value = struct
         ~other:(fun j -> Other j)
         [
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "off" ]) Jsont.string (fun x ->
-              String x);
+            (Cloudflare_runtime.Untagged.Enum [ "off" ]) Jsont.string (fun _ ->
+              Off);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [
@@ -92,7 +92,7 @@ module Automatic_platform_optimization_value = struct
         ]
     in
     let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Off -> Cloudflare_runtime.Untagged.encode Jsont.string "off"
       | With_cf x ->
           Cloudflare_runtime.Untagged.encode
             Automatic_platform_optimization_value_with_cf.jsont x
@@ -199,7 +199,7 @@ end
 
 module Automatic_platform_optimization_patch_value = struct
   type t =
-    | String of string
+    | Off
     | With_cache_by_device_type of
         Automatic_platform_optimization_patch_value_with_cache_by_device_type.t
     | Other of Jsont.json
@@ -210,8 +210,8 @@ module Automatic_platform_optimization_patch_value = struct
         ~other:(fun j -> Other j)
         [
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "off" ]) Jsont.string (fun x ->
-              String x);
+            (Cloudflare_runtime.Untagged.Enum [ "off" ]) Jsont.string (fun _ ->
+              Off);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [
@@ -230,7 +230,7 @@ module Automatic_platform_optimization_patch_value = struct
         ]
     in
     let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Off -> Cloudflare_runtime.Untagged.encode Jsont.string "off"
       | With_cache_by_device_type x ->
           Cloudflare_runtime.Untagged.encode
             Automatic_platform_optimization_patch_value_with_cache_by_device_type

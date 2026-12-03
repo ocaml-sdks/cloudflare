@@ -122,9 +122,7 @@ Example: [2014-01-01T05:20:00.123123Z]. *)
 
 Example: [wrangler]. *)
     domains : string list;
-        [@ocaml.doc
-          "Example: \
-           [[\"203.0.113.1\",\"cloudflare.com\",\"blog.example.com\"]]."]
+        (** Example: [["203.0.113.1","cloudflare.com","blog.example.com"]]. *)
     ephemeral_id : bool;
         (** Return the Ephemeral ID in /siteverify (ENT only).
 
@@ -227,9 +225,7 @@ Example: [false]. *)
 
 Example: [interactive]. *)
     domains : string list;
-        [@ocaml.doc
-          "Example: \
-           [[\"203.0.113.1\",\"cloudflare.com\",\"blog.example.com\"]]."]
+        (** Example: [["203.0.113.1","cloudflare.com","blog.example.com"]]. *)
     ephemeral_id : bool option;
         (** Return the Ephemeral ID in /siteverify (ENT only).
 
@@ -286,9 +282,7 @@ Example: [2014-01-01T05:20:00.123123Z]. *)
 
 Example: [wrangler]. *)
     domains : string list;
-        [@ocaml.doc
-          "Example: \
-           [[\"203.0.113.1\",\"cloudflare.com\",\"blog.example.com\"]]."]
+        (** Example: [["203.0.113.1","cloudflare.com","blog.example.com"]]. *)
     ephemeral_id : bool;
         (** Return the Ephemeral ID in /siteverify (ENT only).
 
@@ -359,9 +353,7 @@ Example: [false]. *)
 
 Example: [interactive]. *)
     domains : string list;
-        [@ocaml.doc
-          "Example: \
-           [[\"203.0.113.1\",\"cloudflare.com\",\"blog.example.com\"]]."]
+        (** Example: [["203.0.113.1","cloudflare.com","blog.example.com"]]. *)
     ephemeral_id : bool option;
         (** Return the Ephemeral ID in /siteverify (ENT only).
 

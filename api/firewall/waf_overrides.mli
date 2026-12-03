@@ -97,14 +97,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     rewrite_action : Rewrite_action.t;
         (** Specifies that, when a WAF rule matches, its configured action will be replaced by the action configured in this object. *)
     rules : Waf_action.t Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "An object that allows you to override the action of specific WAF \
-           rules. Each key of this object must be the ID of a WAF rule, and \
-           each value must be a valid WAF action. Unless you are disabling a \
-           rule, ensure that you also enable the rule group that this WAF rule \
-           belongs to. When creating a new URI-based WAF override, you must \
-           provide a [groups] object or a [rules] object.\n\n\
-           Example: [{\"100015\":\"disable\"}]."]
+        (** An object that allows you to override the action of specific WAF rules. Each key of this object must be the ID of a WAF rule, and each value must be a valid WAF action. Unless you are disabling a rule, ensure that you also enable the rule group that this WAF rule belongs to. When creating a new URI-based WAF override, you must provide a [groups] object or a [rules] object.
+
+Example: [{"100015":"disable"}]. *)
     urls : string list;
         (** The URLs to include in the current WAF override. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns. *)
   }

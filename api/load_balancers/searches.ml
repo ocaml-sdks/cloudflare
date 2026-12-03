@@ -99,18 +99,18 @@ module Search = struct
 end
 
 module List_references = struct
-  type t = M | M_2 | Referral | Referrer | Other of string
+  type t = Empty | M | Referral | Referrer | Other of string
 
   let of_string = function
-    | "" -> M
-    | "*" -> M_2
+    | "" -> Empty
+    | "*" -> M
     | "referral" -> Referral
     | "referrer" -> Referrer
     | s -> Other s
 
   let to_string = function
-    | M -> ""
-    | M_2 -> "*"
+    | Empty -> ""
+    | M -> "*"
     | Referral -> "referral"
     | Referrer -> "referrer"
     | Other s -> s

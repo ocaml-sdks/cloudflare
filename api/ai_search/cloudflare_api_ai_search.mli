@@ -1005,13 +1005,9 @@ end
 module Create_body_retrieval_options : sig
   type t = {
     boost_by : Create_body_retrieval_options_boost_by_item.t list option;
-        [@ocaml.doc
-          "Metadata fields to boost search results by. Each entry specifies a \
-           metadata field and an optional direction. Direction defaults to \
-           'asc' for numeric/datetime fields and 'exists' for text/boolean \
-           fields. Fields must match 'timestamp' or a defined custom_metadata \
-           field.\n\n\
-           Example: [[{\"direction\":\"desc\",\"field\":\"timestamp\"}]]."]
+        (** Metadata fields to boost search results by. Each entry specifies a metadata field and an optional direction. Direction defaults to 'asc' for numeric/datetime fields and 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field.
+
+Example: [[{"direction":"desc","field":"timestamp"}]]. *)
     keyword_match_mode :
       Create_body_retrieval_options_keyword_match_mode.t option;
         (** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted on an update, the existing stored value stays unchanged; when never set, search falls back to 'and'. *)
@@ -1185,28 +1181,18 @@ Example: [load]. *)
       .t
       list
       option;
-        [@ocaml.doc
-          "List of path-to-selector mappings for extracting specific content \
-           from crawled pages. Each entry pairs a URL glob pattern with a CSS \
-           selector. The first matching path wins. The crawler stores and \
-           indexes only the matched HTML fragment. Omit the field to disable \
-           content selection; the API rejects empty arrays.\n\n\
-           Example: [[{\"path\":\"**/blog/**\",\"selector\":\"article \
-           div.post-body\"},{\"path\":\"**/docs/**\",\"selector\":\"main\"}]]."]
+        (** List of path-to-selector mappings for extracting specific content from crawled pages. Each entry pairs a URL glob pattern with a CSS selector. The first matching path wins. The crawler stores and indexes only the matched HTML fragment. Omit the field to disable content selection; the API rejects empty arrays.
+
+Example: [[{"path":"**/blog/**","selector":"article div.post-body"},{"path":"**/docs/**","selector":"main"}]]. *)
     include_headers : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Up to 5 custom HTTP headers sent with each crawl request. Names \
-           must use RFC-7230 token characters, excluding spaces, colons, and \
-           control characters. Values must use HTAB and printable ASCII only, \
-           excluding CR and LF.\n\n\
-           Example: [{\"cache-control\":\"no-cache, no-store\"}]."]
+        (** Up to 5 custom HTTP headers sent with each crawl request. Names must use RFC-7230 token characters, excluding spaces, colons, and control characters. Values must use HTAB and printable ASCII only, excluding CR and LF.
+
+Example: [{"cache-control":"no-cache, no-store"}]. *)
     include_images : bool option;
     specific_sitemaps : string list option;
-        [@ocaml.doc
-          "List of specific sitemap URLs to use for crawling. Only valid when \
-           parse_type is 'sitemap'.\n\n\
-           Example: \
-           [[\"https://example.com/sitemap.xml\",\"https://example.com/blog-sitemap.xml\"]]."]
+        (** List of specific sitemap URLs to use for crawling. Only valid when parse_type is 'sitemap'.
+
+Example: [["https://example.com/sitemap.xml","https://example.com/blog-sitemap.xml"]]. *)
     use_browser_rendering : bool option;
   }
 
@@ -1279,22 +1265,13 @@ module Create_body_source_params : sig
     d1 : Create_body_source_params_d1.t option;
         (** D1 source configuration. Required when creating a d1 instance and ignored for other types. For d1, include_items and exclude_items match each row's item key, [<id>.md]; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. *)
     exclude_items : string list option;
-        [@ocaml.doc
-          "List of path patterns to exclude. Uses micromatch glob syntax: * \
-           matches within a path segment, ** matches across path segments \
-           (e.g., /admin/** matches /admin/users and \
-           /admin/settings/advanced). Most accounts have a limit of 10 rules; \
-           contact support to raise it.\n\n\
-           Example: \
-           [[\"/admin/**\",\"/private/**\",\"**\\\\\\\\temp\\\\\\\\**\"]]."]
+        (** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
+
+Example: [["/admin/**","/private/**","**\\\\temp\\\\**"]]. *)
     include_items : string list option;
-        [@ocaml.doc
-          "List of path patterns to include. Uses micromatch glob syntax: * \
-           matches within a path segment, ** matches across path segments \
-           (e.g., /blog/** matches /blog/post and /blog/2024/post). Most \
-           accounts have a limit of 10 rules; contact support to raise it.\n\n\
-           Example: \
-           [[\"/blog/**\",\"/docs/**/*.html\",\"**\\\\\\\\blog\\\\\\\\**.html\"]]."]
+        (** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
+
+Example: [["/blog/**","/docs/**/*.html","**\\\\blog\\\\**.html"]]. *)
     prefix : string option;
     r2_jurisdiction : string option;
     web_crawler : Create_body_source_params_web_crawler.t option;
@@ -1587,22 +1564,13 @@ module Update_body_source_params : sig
     d1 : Update_body_source_params_d1.t option;
         (** D1 source configuration of a d1 instance; ignored for other types. An omitted d1, query, or template keeps its stored value. For d1, include_items and exclude_items match each row's item key, [<id>.md]; a submitted source_params replaces both lists (an omitted list is cleared), so omit source_params to keep them. *)
     exclude_items : string list option;
-        [@ocaml.doc
-          "List of path patterns to exclude. Uses micromatch glob syntax: * \
-           matches within a path segment, ** matches across path segments \
-           (e.g., /admin/** matches /admin/users and \
-           /admin/settings/advanced). Most accounts have a limit of 10 rules; \
-           contact support to raise it.\n\n\
-           Example: \
-           [[\"/admin/**\",\"/private/**\",\"**\\\\\\\\temp\\\\\\\\**\"]]."]
+        (** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
+
+Example: [["/admin/**","/private/**","**\\\\temp\\\\**"]]. *)
     include_items : string list option;
-        [@ocaml.doc
-          "List of path patterns to include. Uses micromatch glob syntax: * \
-           matches within a path segment, ** matches across path segments \
-           (e.g., /blog/** matches /blog/post and /blog/2024/post). Most \
-           accounts have a limit of 10 rules; contact support to raise it.\n\n\
-           Example: \
-           [[\"/blog/**\",\"/docs/**/*.html\",\"**\\\\\\\\blog\\\\\\\\**.html\"]]."]
+        (** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
+
+Example: [["/blog/**","/docs/**/*.html","**\\\\blog\\\\**.html"]]. *)
     prefix : string option;
     r2_jurisdiction : string option;
     web_crawler : Create_body_source_params_web_crawler.t option;
@@ -1913,12 +1881,9 @@ module Chat_completions_body_ai_search_options_retrieval : sig
     boost_by :
       Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list
       option;
-        [@ocaml.doc
-          "Metadata fields to boost search results by. Overrides the \
-           instance-level boost_by config. Direction defaults to 'asc' for \
-           numeric/datetime fields, 'exists' for text/boolean fields. Fields \
-           must match 'timestamp' or a defined custom_metadata field.\n\n\
-           Example: [[{\"direction\":\"desc\",\"field\":\"timestamp\"}]]."]
+        (** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field.
+
+Example: [[{"direction":"desc","field":"timestamp"}]]. *)
     context_expansion : int option;
     filters : Jsont.json option;
     fusion_method : List_item_fusion_method.t option;
@@ -1964,12 +1929,9 @@ module Chat_completions_body_ai_search_options : sig
       Chat_completions_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Metadata added to AI Gateway logs for requests this operation \
-           triggers. Accepts up to 2 string, number, or boolean entries. \
-           Reserved keys: 'ai-search', 'task', 'origin', and any key beginning \
-           with 'cf.'.\n\n\
-           Example: [{\"test\":true,\"user_id\":\"user-123\"}]."]
+        (** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'.
+
+Example: [{"test":true,"user_id":"user-123"}]. *)
     query_rewrite :
       Chat_completions_body_ai_search_options_query_rewrite.t option;
     reranking : Chat_completions_body_ai_search_options_reranking.t option;
@@ -1992,6 +1954,7 @@ module Chat_completions_body_ai_search_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "text"] in {!Chat_completions_body_messages_item_content_2_item.t}. *)
 module Chat_completions_body_messages_item_content_2_item_Text : sig
   type t = { text : string }
 
@@ -2001,9 +1964,6 @@ module Chat_completions_body_messages_item_content_2_item_Text : sig
   val make : text:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"text\"] in \
-   {!Chat_completions_body_messages_item_content_2_item.t}."]
 
 (** Type of the [image_url] member of {!Chat_completions_body_messages_item_content_2_item_Image_url.t}. *)
 module Chat_completions_body_messages_item_content_2_item_Image_url_image_url : sig
@@ -2016,6 +1976,7 @@ module Chat_completions_body_messages_item_content_2_item_Image_url_image_url : 
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "image_url"] in {!Chat_completions_body_messages_item_content_2_item.t}. *)
 module Chat_completions_body_messages_item_content_2_item_Image_url : sig
   type t = {
     image_url :
@@ -2032,9 +1993,6 @@ module Chat_completions_body_messages_item_content_2_item_Image_url : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"image_url\"] in \
-   {!Chat_completions_body_messages_item_content_2_item.t}."]
 
 (** Type of the [file] member of {!Chat_completions_body_messages_item_content_2_item_File.t}. *)
 module Chat_completions_body_messages_item_content_2_item_File_file : sig
@@ -2052,6 +2010,7 @@ module Chat_completions_body_messages_item_content_2_item_File_file : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "file"] in {!Chat_completions_body_messages_item_content_2_item.t}. *)
 module Chat_completions_body_messages_item_content_2_item_File : sig
   type t = {
     file : Chat_completions_body_messages_item_content_2_item_File_file.t;
@@ -2066,9 +2025,6 @@ module Chat_completions_body_messages_item_content_2_item_File : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"file\"] in \
-   {!Chat_completions_body_messages_item_content_2_item.t}."]
 
 (** An alternative of {!Chat_completions_body_messages_item_content.t}. *)
 module Chat_completions_body_messages_item_content_2_item : sig
@@ -2518,12 +2474,9 @@ module Multi_chat_completions_body_ai_search_options_retrieval : sig
     boost_by :
       Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list
       option;
-        [@ocaml.doc
-          "Metadata fields to boost search results by. Overrides the \
-           instance-level boost_by config. Direction defaults to 'asc' for \
-           numeric/datetime fields, 'exists' for text/boolean fields. Fields \
-           must match 'timestamp' or a defined custom_metadata field.\n\n\
-           Example: [[{\"direction\":\"desc\",\"field\":\"timestamp\"}]]."]
+        (** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field.
+
+Example: [[{"direction":"desc","field":"timestamp"}]]. *)
     context_expansion : int option;
     filters : Jsont.json option;
     fusion_method : List_item_fusion_method.t option;
@@ -2569,12 +2522,9 @@ module Multi_chat_completions_body_ai_search_options : sig
       Chat_completions_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Metadata added to AI Gateway logs for requests this operation \
-           triggers. Accepts up to 2 string, number, or boolean entries. \
-           Reserved keys: 'ai-search', 'task', 'origin', and any key beginning \
-           with 'cf.'.\n\n\
-           Example: [{\"test\":true,\"user_id\":\"user-123\"}]."]
+        (** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'.
+
+Example: [{"test":true,"user_id":"user-123"}]. *)
     instance_ids : string list;
     query_rewrite :
       Chat_completions_body_ai_search_options_query_rewrite.t option;
@@ -2704,12 +2654,9 @@ module Multi_search_body_ai_search_options_retrieval : sig
     boost_by :
       Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list
       option;
-        [@ocaml.doc
-          "Metadata fields to boost search results by. Overrides the \
-           instance-level boost_by config. Direction defaults to 'asc' for \
-           numeric/datetime fields, 'exists' for text/boolean fields. Fields \
-           must match 'timestamp' or a defined custom_metadata field.\n\n\
-           Example: [[{\"direction\":\"desc\",\"field\":\"timestamp\"}]]."]
+        (** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field.
+
+Example: [[{"direction":"desc","field":"timestamp"}]]. *)
     context_expansion : int option;
     filters : Jsont.json option;
     fusion_method : List_item_fusion_method.t option;
@@ -2755,12 +2702,9 @@ module Multi_search_body_ai_search_options : sig
       Chat_completions_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Metadata added to AI Gateway logs for requests this operation \
-           triggers. Accepts up to 2 string, number, or boolean entries. \
-           Reserved keys: 'ai-search', 'task', 'origin', and any key beginning \
-           with 'cf.'.\n\n\
-           Example: [{\"test\":true,\"user_id\":\"user-123\"}]."]
+        (** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'.
+
+Example: [{"test":true,"user_id":"user-123"}]. *)
     instance_ids : string list;
     query_rewrite :
       Chat_completions_body_ai_search_options_query_rewrite.t option;

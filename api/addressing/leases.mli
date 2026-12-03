@@ -16,9 +16,9 @@ module Lease : sig
 
 Example: [2020-01-01T00:00:00Z]. *)
     cidrs : string list option;
-        [@ocaml.doc
-          "CIDRs attached to the lease\n\n\
-           Example: [[\"192.0.2.100/32\",\"192.0.2.101/32\"]]."]
+        (** CIDRs attached to the lease
+
+Example: [["192.0.2.100/32","192.0.2.101/32"]]. *)
     created_at : Ptime.t option;
         (** Timestamp of the moment the object was created. *)
     id : string option;

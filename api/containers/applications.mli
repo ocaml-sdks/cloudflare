@@ -36,6 +36,35 @@ module Environment_variable : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The instance type configures vCPU, memory, and disk.
+
+{ul
+{- "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk}
+{- "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk}
+{- "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk}
+{- "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk}
+{- "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk}
+{- "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk}} *)
+module Instance_type : sig
+  type t =
+    | Lite
+    | Basic
+    | Standard_1
+    | Standard_2
+    | Standard_3
+    | Standard_4
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Observability logging settings. *)
 module Observability_logs : sig
   type t = { enabled : bool option }
@@ -65,34 +94,28 @@ module User_deployment_configuration : sig
   type t = {
     authorized_keys : User_ssh_public_key.t list option;
     command : string list option;
-        [@ocaml.doc
-          "The command that runs when the container starts, passed to the \
-           entrypoint. You can override this at run-time. If you override only \
-           the command, it gets passed to the default entrypoint specified in \
-           the image.\n\n\
-           Example: [[\"myapp\",\"--default-option\"]]."]
+        (** The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
+
+Example: [["myapp","--default-option"]]. *)
     entrypoint : string list option;
-        [@ocaml.doc
-          "The entry point for the container, specifying the executable to run \
-           when the container starts. You can override this at run-time. If \
-           you do, the default command from the image is ignored. Specify both \
-           entrypoint and command at run-time to completely replace the image \
-           defaults.\n\n\
-           Example: [[\"/bin/bash\"]]."]
+        (** The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
+
+Example: [["/bin/bash"]]. *)
     environment_variables : Environment_variable.t list option;
         (** Container environment variables. *)
     image : string;  (** Image url. *)
-    instance_type : string option;
-        [@ocaml.doc
-          "The instance type configures vCPU, memory, and disk.\n\n\
-           {ul\n\
-           {- \"lite\": 1/16 vCPU, 256 MiB memory, 2 GB disk}\n\
-           {- \"basic\": 1/4 vCPU, 1 GiB memory, 4 GB disk}\n\
-           {- \"standard-1\": 1/2 vCPU, 4 GiB memory, 8 GB disk}\n\
-           {- \"standard-2\": 1 vCPU, 6 GiB memory, 12 GB disk}\n\
-           {- \"standard-3\": 2 vCPU, 8 GiB memory, 16 GB disk}\n\
-           {- \"standard-4\": 4 vCPU, 12 GiB memory, 20 GB disk}}\n\n\
-           Example: [lite]."]
+    instance_type : Instance_type.t option;
+        (** The instance type configures vCPU, memory, and disk.
+
+{ul
+{- "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk}
+{- "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk}
+{- "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk}
+{- "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk}
+{- "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk}
+{- "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk}}
+
+Example: [lite]. *)
     observability : Deployment_observability.t option;
         (** Settings for deployment observability such as logging. *)
   }
@@ -106,7 +129,7 @@ module User_deployment_configuration : sig
     ?entrypoint:string list ->
     ?environment_variables:Environment_variable.t list ->
     image:string ->
-    ?instance_type:string ->
+    ?instance_type:Instance_type.t ->
     ?observability:Deployment_observability.t ->
     unit ->
     t
@@ -117,11 +140,7 @@ end
 module Application_constraints : sig
   type t = {
     jurisdiction : string option;
-        [@ocaml.doc
-          "Restricts placement to datacenters in the selected jurisdiction. \
-           Choose \"eu\", \"fedramp\", or \"us\". When combined with regions, \
-           EU supports EEUR and WEUR while FedRAMP and US support ENAM and \
-           WNAM."]
+        (** Restricts placement to datacenters in the selected jurisdiction. Choose "eu", "fedramp", or "us". When combined with regions, EU supports EEUR and WEUR while FedRAMP and US support ENAM and WNAM. *)
     regions : string list option;
   }
 
@@ -148,17 +167,9 @@ Example: [14758f1afd44c09b7992073ccf00b43d]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+module Application_durable_objects_configuration =
+  Durable_objects_configuration_namespace_id
 (** Durable object configuration stored on and returned from a Cloudchamber application. *)
-module Application_durable_objects_configuration : sig
-  type t =
-    | Durable_objects_configuration_namespace_id of
-        Durable_objects_configuration_namespace_id.t
-        (** Durable object configuration using a namespace ID. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
 
 (** Name of the event that describes the kind event that happened.
 
@@ -295,21 +306,9 @@ end
 module Application_health_instances : sig
   type t = {
     active : int;
-        [@ocaml.doc
-          "Number of instances whose runtime reports the container as running \
-           (container_status = \"running\"). This is a subset of the \
-           placements that remain up: an instance that is already bound to a \
-           Durable Object and serving traffic is counted under \"assigned\" \
-           until its container_status catches up to \"running\", so \
-           container_status can briefly lag Durable Object attachment under \
-           churn. To estimate running, Durable-Object-bound instances, sum \
-           \"active\" + \"assigned\" rather than reading \"active\" alone."]
+        (** Number of instances whose runtime reports the container as running (container_status = "running"). This is a subset of the placements that remain up: an instance that is already bound to a Durable Object and serving traffic is counted under "assigned" until its container_status catches up to "running", so container_status can briefly lag Durable Object attachment under churn. To estimate running, Durable-Object-bound instances, sum "active" + "assigned" rather than reading "active" alone. *)
     assigned : int;
-        [@ocaml.doc
-          "Number of instances bound to a Durable Object with a running \
-           placement whose container_status remains behind \"running\". These \
-           count as live, serving instances; \"active\" + \"assigned\" \
-           approximates the running, Durable-Object-bound count."]
+        (** Number of instances bound to a Durable Object with a running placement whose container_status remains behind "running". These count as live, serving instances; "active" + "assigned" approximates the running, Durable-Object-bound count. *)
   }
 
   val jsont : t Jsont.t
@@ -319,6 +318,13 @@ module Application_health_instances : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** High-level health assessment. Only populated for "new_instances" strategy. Based on a sample of target-version instances rather than a full count.
+
+{ul
+{- "pending": Zero target-version instances exist yet.}
+{- "healthy": Every sampled target-version instance reports running or active.}
+{- "degraded": Some sampled instances remain starting or scheduling.}
+{- "unhealthy": One or more sampled instances have failed.}} *)
 module Application_health_summary : sig
   type t =
     | Healthy
@@ -336,16 +342,6 @@ module Application_health_summary : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "High-level health assessment. Only populated for \"new_instances\" \
-   strategy. Based on a sample of target-version instances rather than a full \
-   count.\n\n\
-   {ul\n\
-   {- \"pending\": Zero target-version instances exist yet.}\n\
-   {- \"healthy\": Every sampled target-version instance reports running or \
-   active.}\n\
-   {- \"degraded\": Some sampled instances remain starting or scheduling.}\n\
-   {- \"unhealthy\": One or more sampled instances have failed.}}"]
 
 (** Type of the [health] member of {!Scheduled_application.t}. *)
 module Application_health : sig
@@ -354,17 +350,13 @@ module Application_health : sig
     instances : Application_health_instances.t;
         (** Shows a count of application instance states. *)
     summary : Application_health_summary.t option;
-        [@ocaml.doc
-          "High-level health assessment. Only populated for \"new_instances\" \
-           strategy. Based on a sample of target-version instances rather than \
-           a full count.\n\n\
-           {ul\n\
-           {- \"pending\": Zero target-version instances exist yet.}\n\
-           {- \"healthy\": Every sampled target-version instance reports \
-           running or active.}\n\
-           {- \"degraded\": Some sampled instances remain starting or \
-           scheduling.}\n\
-           {- \"unhealthy\": One or more sampled instances have failed.}}"]
+        (** High-level health assessment. Only populated for "new_instances" strategy. Based on a sample of target-version instances rather than a full count.
+
+{ul
+{- "pending": Zero target-version instances exist yet.}
+{- "healthy": Every sampled target-version instance reports running or active.}
+{- "degraded": Some sampled instances remain starting or scheduling.}
+{- "unhealthy": One or more sampled instances have failed.}} *)
   }
 
   val jsont : t Jsont.t
@@ -456,27 +448,20 @@ module Durable_object_application_configuration : sig
   type t = {
     authorized_keys : User_ssh_public_key.t list option;
     command : string list option;
-        [@ocaml.doc
-          "The command that runs when the container starts, passed to the \
-           entrypoint. You can override this at run-time. If you override only \
-           the command, it gets passed to the default entrypoint specified in \
-           the image.\n\n\
-           Example: [[\"myapp\",\"--default-option\"]]."]
+        (** The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
+
+Example: [["myapp","--default-option"]]. *)
     disk : Durable_object_application_configuration_disk.t option;
         (** Default disk allocation. Cannot be combined with instance_type. *)
     entrypoint : string list option;
-        [@ocaml.doc
-          "The entry point for the container, specifying the executable to run \
-           when the container starts. You can override this at run-time. If \
-           you do, the default command from the image is ignored. Specify both \
-           entrypoint and command at run-time to completely replace the image \
-           defaults.\n\n\
-           Example: [[\"/bin/bash\"]]."]
+        (** The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
+
+Example: [["/bin/bash"]]. *)
     environment_variables : Environment_variable.t list option;
         (** Container environment variables. Start options override matching application variable names. *)
     image : string option;
         (** Default image for a container started without an explicit image or guest snapshot. *)
-    instance_type : string option;
+    instance_type : Instance_type.t option;
         (** Default resource allocation for a container started without an explicit instance.
 
 Example: [lite]. *)
@@ -498,7 +483,7 @@ Example: [lite]. *)
     ?entrypoint:string list ->
     ?environment_variables:Environment_variable.t list ->
     ?image:string ->
-    ?instance_type:string ->
+    ?instance_type:Instance_type.t ->
     ?memory_mib:int ->
     ?vcpu:float ->
     ?wrangler_ssh:Wrangler_ssh_config.t ->
@@ -879,20 +864,17 @@ val create :
   body:Containers_create_application_request.t ->
   unit ->
   Containers_application_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Create a new application.\n\n\
-   Create a Containers application.\n\n\
-   Use [scheduling_policy: \"default\"] for a scheduler-backed application. \
-   The Containers scheduler maintains the requested instance count and manages \
-   deployment configuration, placement, scaling, versions, and rollouts.\n\n\
-   Use [scheduling_policy: \"durable_object\"] for a Durable Object-managed \
-   application. Each Durable Object creates and manages the lifecycle of its \
-   container instance. Supply [name], [scheduling_policy], and \
-   [durable_objects], with optional [configuration] and optional top-level \
-   [observability] settings. Deployment configuration, scaling, constraints, \
-   versions, and rollouts do not apply.\n\n\
-   {b Request:} [POST /accounts/{account_id}/containers/applications]\n\n\
-   @param account_id Account identifier."]
+(** Create a new application.
+
+Create a Containers application.
+
+Use [scheduling_policy: "default"] for a scheduler-backed application. The Containers scheduler maintains the requested instance count and manages deployment configuration, placement, scaling, versions, and rollouts.
+
+Use [scheduling_policy: "durable_object"] for a Durable Object-managed application. Each Durable Object creates and manages the lifecycle of its container instance. Supply [name], [scheduling_policy], and [durable_objects], with optional [configuration] and optional top-level [observability] settings. Deployment configuration, scaling, constraints, versions, and rollouts do not apply.
+
+{b Request:} [POST /accounts/{account_id}/containers/applications]
+
+@param account_id Account identifier. *)
 
 val get :
   account_id:string ->

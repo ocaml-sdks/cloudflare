@@ -95,16 +95,16 @@ module Anti_virus_settings = struct
 end
 
 module Block_page_settings_mode = struct
-  type t = M | Customized_block_page | Redirect_uri | Other of string
+  type t = Empty | Customized_block_page | Redirect_uri | Other of string
 
   let of_string = function
-    | "" -> M
+    | "" -> Empty
     | "customized_block_page" -> Customized_block_page
     | "redirect_uri" -> Redirect_uri
     | s -> Other s
 
   let to_string = function
-    | M -> ""
+    | Empty -> ""
     | Customized_block_page -> "customized_block_page"
     | Redirect_uri -> "redirect_uri"
     | Other s -> s

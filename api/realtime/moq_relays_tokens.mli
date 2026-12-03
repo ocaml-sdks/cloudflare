@@ -40,11 +40,9 @@ Example: [f3a1b2c3d4e5f67890a1b2c3d4e5f678]. *)
 
 Example: [primary-encoder]. *)
     operations : Cloudflare_jwt_token_operations_item.t list;
-        [@ocaml.doc
-          "Signed allowlist of what the token may do. V1 coarse roles; the \
-           array form extends to fine-grained MoQT message names later without \
-           a breaking change.\n\n\
-           Example: [[\"publish\",\"subscribe\"]]."]
+        (** Signed allowlist of what the token may do. V1 coarse roles; the array form extends to fine-grained MoQT message names later without a breaking change.
+
+Example: [["publish","subscribe"]]. *)
     secret : string option;
         (** The signed JWT. Present ONLY in create / auto-create responses (shown once); never returned by list, never stored.
 
@@ -116,10 +114,9 @@ Example: [2027-03-27T15:00:00Z]. *)
 
 Example: [primary-encoder]. *)
     operations : Cloudflare_jwt_token_operations_item.t list;
-        [@ocaml.doc
-          "Non-empty subset of the V1 roles the token is allowed to perform. \
-           Signed into the token.\n\n\
-           Example: [[\"publish\",\"subscribe\"]]."]
+        (** Non-empty subset of the V1 roles the token is allowed to perform. Signed into the token.
+
+Example: [["publish","subscribe"]]. *)
   }
 
   val jsont : t Jsont.t

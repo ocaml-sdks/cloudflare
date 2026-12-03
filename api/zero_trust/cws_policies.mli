@@ -22,9 +22,7 @@ module Policy : sig
     package_path : string;
         (** Dotted path derived from rego_source. Begins with policy. and is unique per account. *)
     rego_source : string;
-        [@ocaml.doc
-          "Inline Rego source with a package beginning with \"policy.\" \
-           Maximum 16384 UTF-8 bytes."]
+        (** Inline Rego source with a package beginning with "policy." Maximum 16384 UTF-8 bytes. *)
     tags : string Cloudflare_runtime.String_map.t;
         (** Tags attached to this policy *)
     updated_at : Ptime.t option;
@@ -94,9 +92,7 @@ module Create_policy_input_body : sig
         (** Filter expression that determines whether this policy applies. Maximum 4096 UTF-8 bytes. *)
     name : string;  (** Name of the policy *)
     rego_source : string;
-        [@ocaml.doc
-          "Inline Rego source with a package beginning with \"policy.\" \
-           Maximum 16384 UTF-8 bytes."]
+        (** Inline Rego source with a package beginning with "policy." Maximum 16384 UTF-8 bytes. *)
     tags : string Cloudflare_runtime.String_map.t option;
         (** Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. *)
   }
@@ -126,9 +122,7 @@ module Update_policy_input_body : sig
         (** Filter expression that determines whether this policy applies. Maximum 4096 UTF-8 bytes. *)
     name : string;  (** Name of the policy *)
     rego_source : string;
-        [@ocaml.doc
-          "Inline Rego source with a package beginning with \"policy.\" \
-           Maximum 16384 UTF-8 bytes."]
+        (** Inline Rego source with a package beginning with "policy." Maximum 16384 UTF-8 bytes. *)
     tags : string Cloudflare_runtime.String_map.t option;
         (** Replacement tag set. Omit or use \{\} to clear. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes. *)
   }

@@ -395,15 +395,15 @@ val poll :
   ?feed_id:string ->
   unit ->
   Poll_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Trigger Threat Signals feed poll.\n\n\
-   Starts an immediate poll of one or all Threat Signals feeds.\n\n\
-   {b Request:} [POST \
-   /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/poll]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Cloudforce \
-   One Write.\n\n\
-   @param feed_id UUID of a specific feed to poll, or \"all\" to poll all \
-   feeds. Omit or pass \"all\" for all feeds."]
+(** Trigger Threat Signals feed poll.
+
+Starts an immediate poll of one or all Threat Signals feeds.
+
+{b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/threat-signals/feeds/poll]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+
+@param feed_id UUID of a specific feed to poll, or "all" to poll all feeds. Omit or pass "all" for all feeds. *)
 
 val update :
   account_id:string ->

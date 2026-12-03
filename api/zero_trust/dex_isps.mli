@@ -8,26 +8,25 @@
 
 (** {1 Types} *)
 
+(** Geographic location information. All fields are returned as the literal string ["REDACTED"] for callers that do not have the PII permission. *)
 module Ip_location : sig
   type t = {
     city : string option;
-        [@ocaml.doc
-          "City name. Returned as [\"REDACTED\"] without PII permission.\n\n\
-           Example: [San Francisco]."]
+        (** City name. Returned as ["REDACTED"] without PII permission.
+
+Example: [San Francisco]. *)
     country_iso : string option;
-        [@ocaml.doc
-          "Country ISO code. Returned as [\"REDACTED\"] without PII \
-           permission.\n\n\
-           Example: [US]."]
+        (** Country ISO code. Returned as ["REDACTED"] without PII permission.
+
+Example: [US]. *)
     state_iso : string option;
-        [@ocaml.doc
-          "State/province ISO code. Returned as [\"REDACTED\"] without PII \
-           permission.\n\n\
-           Example: [CA]."]
+        (** State/province ISO code. Returned as ["REDACTED"] without PII permission.
+
+Example: [CA]. *)
     zip : string option;
-        [@ocaml.doc
-          "ZIP/postal code. Returned as [\"REDACTED\"] without PII permission.\n\n\
-           Example: [94107]."]
+        (** ZIP/postal code. Returned as ["REDACTED"] without PII permission.
+
+Example: [94107]. *)
   }
 
   val jsont : t Jsont.t
@@ -42,16 +41,14 @@ module Ip_location : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Geographic location information. All fields are returned as the literal \
-   string [\"REDACTED\"] for callers that do not have the PII permission."]
 
+(** IP address information for the ISP hop. Fields marked as PII-gated ([name], [address], [netmask], and all [location] sub-fields) will be returned as the literal string ["REDACTED"] for callers that do not have the PII permission. [asn], [aso], and [version] are always returned regardless of PII access. *)
 module Ip_info : sig
   type t = {
     address : string option;
-        [@ocaml.doc
-          "IP address. Returned as [\"REDACTED\"] without PII permission.\n\n\
-           Example: [203.0.113.1]."]
+        (** IP address. Returned as ["REDACTED"] without PII permission.
+
+Example: [203.0.113.1]. *)
     asn : int option;  (** Autonomous System Number.
 
 Example: [13335]. *)
@@ -60,19 +57,15 @@ Example: [13335]. *)
 
 Example: [CLOUDFLARENET]. *)
     location : Ip_location.t option;
-        [@ocaml.doc
-          "Geographic location information. All fields are returned as the \
-           literal string [\"REDACTED\"] for callers that do not have the PII \
-           permission."]
+        (** Geographic location information. All fields are returned as the literal string ["REDACTED"] for callers that do not have the PII permission. *)
     name : string option;
-        [@ocaml.doc
-          "Named IP address (reverse DNS hostname when available). Returned as \
-           [\"REDACTED\"] without PII permission.\n\n\
-           Example: [isp-gateway.example.com]."]
+        (** Named IP address (reverse DNS hostname when available). Returned as ["REDACTED"] without PII permission.
+
+Example: [isp-gateway.example.com]. *)
     netmask : string option;
-        [@ocaml.doc
-          "Network mask. Returned as [\"REDACTED\"] without PII permission.\n\n\
-           Example: [255.255.255.0]."]
+        (** Network mask. Returned as ["REDACTED"] without PII permission.
+
+Example: [255.255.255.0]. *)
     version : int option;
         (** IP version ([1] for IPv4, [2] for IPv6, [0] if unknown).
 
@@ -94,23 +87,12 @@ Example: [1]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "IP address information for the ISP hop. Fields marked as PII-gated ([name], \
-   [address], [netmask], and all [location] sub-fields) will be returned as \
-   the literal string [\"REDACTED\"] for callers that do not have the PII \
-   permission. [asn], [aso], and [version] are always returned regardless of \
-   PII access."]
 
 (** Type of the [isps] member of {!Device_isps_response.t}. *)
 module Device_isp : sig
   type t = {
     ip : Ip_info.t option;
-        [@ocaml.doc
-          "IP address information for the ISP hop. Fields marked as PII-gated \
-           ([name], [address], [netmask], and all [location] sub-fields) will \
-           be returned as the literal string [\"REDACTED\"] for callers that \
-           do not have the PII permission. [asn], [aso], and [version] are \
-           always returned regardless of PII access."]
+        (** IP address information for the ISP hop. Fields marked as PII-gated ([name], [address], [netmask], and all [location] sub-fields) will be returned as the literal string ["REDACTED"] for callers that do not have the PII permission. [asn], [aso], and [version] are always returned regardless of PII access. *)
     test_id : string;
         (** The test that generated this result.
 

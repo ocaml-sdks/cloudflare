@@ -74,6 +74,7 @@ Example: [2100-01-01T05:20:00Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Filter associations by status. Use comma-separated values to filter by multiple statuses, or "all" to include every status. Defaults to "active" if not provided. *)
 module List_status : sig
   type t =
     | Active
@@ -94,10 +95,6 @@ module List_status : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Filter associations by status. Use comma-separated values to filter by \
-   multiple statuses, or \"all\" to include every status. Defaults to \
-   \"active\" if not provided."]
 
 (** {1 Operations}
 
@@ -110,18 +107,20 @@ val list :
   ?status:List_status.t ->
   unit ->
   Hostname_assoc_object.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List Hostname Associations.\n\n\
-   List certificate ID - hostname associations for the given zone. Shows which \
-   hostnames are associated to which certificates for authenticated origin \
-   pulls.\n\n\
-   {b Request:} [GET /zones/{zone_id}/origin_tls_client_auth/hostnames]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} SSL and \
-   Certificates Write, SSL and Certificates Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param zone_id Identifier.\n\n\
-   @param page Page number of paginated results.\n\n\
-   @param per_page Number of associations per page.\n\n\
-   @param status Filter associations by status. Use comma-separated values to \
-   filter by multiple statuses, or \"all\" to include every status. Defaults \
-   to \"active\" if not provided."]
+(** List Hostname Associations.
+
+List certificate ID - hostname associations for the given zone. Shows which hostnames are associated to which certificates for authenticated origin pulls.
+
+{b Request:} [GET /zones/{zone_id}/origin_tls_client_auth/hostnames]
+
+{b Accepted API token permissions} (at least one required){b :} SSL and Certificates Write, SSL and Certificates Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param zone_id Identifier.
+
+@param page Page number of paginated results.
+
+@param per_page Number of associations per page.
+
+@param status Filter associations by status. Use comma-separated values to filter by multiple statuses, or "all" to include every status. Defaults to "active" if not provided. *)

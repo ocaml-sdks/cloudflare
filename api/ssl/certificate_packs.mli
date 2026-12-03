@@ -73,9 +73,9 @@ Example: [2024-01-01T00:00:00Z]. *)
     geo_restrictions : Certificate_pack_certificate_geo_restrictions.t option;
         (** Specify the region where your private key can be held locally. *)
     hosts : string list;
-        [@ocaml.doc
-          "Hostnames covered by this certificate.\n\n\
-           Example: [[\"example.com\",\"*.example.com\"]]."]
+        (** Hostnames covered by this certificate.
+
+Example: [["example.com","*.example.com"]]. *)
     id : string;
         (** Certificate identifier.
 
@@ -140,11 +140,9 @@ Example: [_acme-challenge.example.com]. *)
 
 Example: [dcv.cloudflare.com]. *)
     emails : string list option;
-        [@ocaml.doc
-          "The set of email addresses that the certificate authority (CA) will \
-           use to complete domain validation.\n\n\
-           Example: \
-           [[\"administrator@example.com\",\"webmaster@example.com\"]]."]
+        (** The set of email addresses that the certificate authority (CA) will use to complete domain validation.
+
+Example: [["administrator@example.com","webmaster@example.com"]]. *)
     http_body : string option;
         (** The content that the certificate authority (CA) will expect to find at the http_url during the domain validation.
 
@@ -293,11 +291,9 @@ Example: [false]. *)
     dcv_delegation_records : Validation_record.t list option;
         (** DCV Delegation records for domain validation. *)
     hosts : string list;
-        [@ocaml.doc
-          "Comma separated list of valid host names for the certificate packs. \
-           Must contain the zone apex, may not contain more than 50 hosts, and \
-           may not be empty.\n\n\
-           Example: [[\"example.com\",\"*.example.com\",\"www.example.com\"]]."]
+        (** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty.
+
+Example: [["example.com","*.example.com","www.example.com"]]. *)
     id : string;
         (** The unique identifier for a certificate_pack.
 
@@ -375,11 +371,9 @@ Example: [lets_encrypt]. *)
 
 Example: [false]. *)
     hosts : string list;
-        [@ocaml.doc
-          "Comma separated list of valid host names for the certificate packs. \
-           Must contain the zone apex, may not contain more than 50 hosts, and \
-           may not be empty.\n\n\
-           Example: [[\"example.com\",\"*.example.com\",\"www.example.com\"]]."]
+        (** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty.
+
+Example: [["example.com","*.example.com","www.example.com"]]. *)
     type_ : string;  (** Type of certificate pack.
 
 Example: [advanced]. *)
@@ -413,11 +407,9 @@ module Certificate_pack_order : sig
 
 Example: [lets_encrypt]. *)
     hosts : string list;
-        [@ocaml.doc
-          "Comma separated list of valid host names for the certificate packs. \
-           Must contain the zone apex, may not contain more than 50 hosts, and \
-           may not be empty.\n\n\
-           Example: [[\"example.com\",\"*.example.com\",\"www.example.com\"]]."]
+        (** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty.
+
+Example: [["example.com","*.example.com","www.example.com"]]. *)
     id : string;
         (** The unique identifier for a certificate_pack.
 

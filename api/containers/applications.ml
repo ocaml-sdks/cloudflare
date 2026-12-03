@@ -34,6 +34,38 @@ module Environment_variable = struct
   let make ~name ~value () = { name; value }
 end
 
+module Instance_type = struct
+  type t =
+    | Lite
+    | Basic
+    | Standard_1
+    | Standard_2
+    | Standard_3
+    | Standard_4
+    | Other of string
+
+  let of_string = function
+    | "lite" -> Lite
+    | "basic" -> Basic
+    | "standard-1" -> Standard_1
+    | "standard-2" -> Standard_2
+    | "standard-3" -> Standard_3
+    | "standard-4" -> Standard_4
+    | s -> Other s
+
+  let to_string = function
+    | Lite -> "lite"
+    | Basic -> "basic"
+    | Standard_1 -> "standard-1"
+    | Standard_2 -> "standard-2"
+    | Standard_3 -> "standard-3"
+    | Standard_4 -> "standard-4"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Instance_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Observability_logs = struct
   type t = { enabled : bool option }
 
@@ -67,7 +99,7 @@ module User_deployment_configuration = struct
     entrypoint : string list option;
     environment_variables : Environment_variable.t list option;
     image : string;
-    instance_type : string option;
+    instance_type : Instance_type.t option;
     observability : Deployment_observability.t option;
   }
 
@@ -109,7 +141,7 @@ module User_deployment_configuration = struct
          ~enc:(fun (r : t) -> r.environment_variables)
     |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "instance_type" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "instance_type" (Jsont.option Instance_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.instance_type)
     |> Jsont.Object.mem "observability"
@@ -163,33 +195,8 @@ module Durable_objects_configuration_namespace_id = struct
   let make ~namespace_id () = { namespace_id }
 end
 
-module Application_durable_objects_configuration = struct
-  type t =
-    | Durable_objects_configuration_namespace_id of
-        Durable_objects_configuration_namespace_id.t
-    | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "namespace_id" ], [ "namespace_id" ]))
-            Durable_objects_configuration_namespace_id.jsont
-            (fun x -> Durable_objects_configuration_namespace_id x);
-        ]
-    in
-    let enc = function
-      | Durable_objects_configuration_namespace_id x ->
-          Cloudflare_runtime.Untagged.encode
-            Durable_objects_configuration_namespace_id.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Application_durable_objects_configuration" ~dec ~enc
-      Jsont.json
-end
+module Application_durable_objects_configuration =
+  Durable_objects_configuration_namespace_id
 
 module Event_name = struct
   type t =
@@ -522,7 +529,7 @@ module Durable_object_application_configuration = struct
     entrypoint : string list option;
     environment_variables : Environment_variable.t list option;
     image : string option;
-    instance_type : string option;
+    instance_type : Instance_type.t option;
     memory_mib : int option;
     vcpu : float option;
     wrangler_ssh : Wrangler_ssh_config.t option;
@@ -577,7 +584,7 @@ module Durable_object_application_configuration = struct
     |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.image)
-    |> Jsont.Object.mem "instance_type" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "instance_type" (Jsont.option Instance_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.instance_type)
     |> Jsont.Object.mem "memory_mib" (Jsont.option Jsont.int)

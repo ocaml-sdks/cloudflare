@@ -16,10 +16,9 @@ module Scim_user_email_object : sig
 
 Example: [true]. *)
     type_ : string option;
-        [@ocaml.doc
-          "A label indicating the attribute's function, e.g., \"work\" or \
-           \"home\".\n\n\
-           Example: [work]."]
+        (** A label indicating the attribute's function, e.g., "work" or "home".
+
+Example: [work]. *)
     value : string;
         (** The email address value.
 
@@ -92,11 +91,9 @@ Example: [Jane Smith]. *)
 
 Example: [idp-user-abc123]. *)
     groups : string list option;
-        [@ocaml.doc
-          "A list of group identifiers to which the user belongs. Includes \
-           both system group tags (prefixed [cloudflare-v1-]) and custom user \
-           group tags.\n\n\
-           Example: [[\"cloudflare-v1-023e105f4ecef8ad9ca31a8372d0c353\"]]."]
+        (** A list of group identifiers to which the user belongs. Includes both system group tags (prefixed [cloudflare-v1-]) and custom user group tags.
+
+Example: [["cloudflare-v1-023e105f4ecef8ad9ca31a8372d0c353"]]. *)
     id : string;
         (** Unique identifier for the user, assigned by Cloudflare (user tag).
 
@@ -105,9 +102,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     name : Scim_user_name_object.t option;
         (** The components of the user's real name. *)
     schemas : string list;
-        [@ocaml.doc
-          "Must contain [urn:ietf:params:scim:schemas:core:2.0:User].\n\n\
-           Example: [[\"urn:ietf:params:scim:schemas:core:2.0:User\"]]."]
+        (** Must contain [urn:ietf:params:scim:schemas:core:2.0:User].
+
+Example: [["urn:ietf:params:scim:schemas:core:2.0:User"]]. *)
     user_name : string;
         (** Unique identifier for the user, equal to the user's email address.
 
@@ -142,8 +139,7 @@ module Scim_user_list_response : sig
 
 Example: [3]. *)
     schemas : string list;
-        [@ocaml.doc
-          "Example: [[\"urn:ietf:params:scim:api:messages:2.0:ListResponse\"]]."]
+        (** Example: [["urn:ietf:params:scim:api:messages:2.0:ListResponse"]]. *)
     start_index : int option;
         (** The 1-based index of the first result in this set.
 
@@ -188,9 +184,9 @@ Example: [idp-user-abc123]. *)
     name : Scim_user_name_object.t option;
         (** The components of the user's real name. *)
     schemas : string list;
-        [@ocaml.doc
-          "Must contain [urn:ietf:params:scim:schemas:core:2.0:User].\n\n\
-           Example: [[\"urn:ietf:params:scim:schemas:core:2.0:User\"]]."]
+        (** Must contain [urn:ietf:params:scim:schemas:core:2.0:User].
+
+Example: [["urn:ietf:params:scim:schemas:core:2.0:User"]]. *)
     user_name : string;
         (** Unique identifier for the user, equal to the user's email address.
 
@@ -233,9 +229,9 @@ Example: [idp-user-abc123]. *)
     name : Scim_user_name_object.t option;
         (** The components of the user's real name. *)
     schemas : string list;
-        [@ocaml.doc
-          "Must contain [urn:ietf:params:scim:schemas:core:2.0:User].\n\n\
-           Example: [[\"urn:ietf:params:scim:schemas:core:2.0:User\"]]."]
+        (** Must contain [urn:ietf:params:scim:schemas:core:2.0:User].
+
+Example: [["urn:ietf:params:scim:schemas:core:2.0:User"]]. *)
     user_name : string;
         (** Unique identifier for the user, equal to the user's email address.
 
@@ -301,13 +297,9 @@ Example: [replace]. *)
 
 Example: [active]. *)
     value : Scim_patch_operation_value.t option;
-        [@ocaml.doc
-          "The value(s) for the operation. For [replace] without a path, this \
-           should be an object of attribute name/value pairs. For member path \
-           operations, this should be an array of member value objects. For \
-           [replace] with a path, this is the new value of the targeted \
-           attribute.\n\n\
-           Example: [{\"active\":false}]."]
+        (** The value(s) for the operation. For [replace] without a path, this should be an object of attribute name/value pairs. For member path operations, this should be an array of member value objects. For [replace] with a path, this is the new value of the targeted attribute.
+
+Example: [{"active":false}]. *)
   }
 
   val jsont : t Jsont.t
@@ -326,13 +318,13 @@ end
 module Scim_patch_op_request : sig
   type t = {
     operations : Scim_patch_operation.t list;
-        [@ocaml.doc
-          "List of PATCH operations to apply.\n\n\
-           Example: [[{\"op\":\"replace\",\"value\":{\"active\":false}}]]."]
+        (** List of PATCH operations to apply.
+
+Example: [[{"op":"replace","value":{"active":false}}]]. *)
     schemas : string list;
-        [@ocaml.doc
-          "Must contain [urn:ietf:params:scim:api:messages:2.0:PatchOp].\n\n\
-           Example: [[\"urn:ietf:params:scim:api:messages:2.0:PatchOp\"]]."]
+        (** Must contain [urn:ietf:params:scim:api:messages:2.0:PatchOp].
+
+Example: [["urn:ietf:params:scim:api:messages:2.0:PatchOp"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -354,23 +346,23 @@ val list :
   ?filter:string ->
   unit ->
   Scim_user_list_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "List SCIM Users.\n\n\
-   Lists account members as SCIM User resources. Supports optional filtering \
-   by [userName] (email) using the SCIM filter syntax (e.g. [userName eq \
-   \"user@example.com\"]). Pagination is controlled via [startIndex] and \
-   [count] query parameters per RFC 7644 Section 3.4.2.4.\n\n\
-   {b Request:} [GET /accounts/{account_id}/scim/v2/Users]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} SCIM \
-   Provisioning, Account Settings Write, Account Settings Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param account_id Identifier\n\n\
-   @param start_index The 1-based index of the first result in the current set \
-   of list results. Values less than 1 are treated as 1.\n\n\
-   @param count Specifies the desired maximum number of query results per \
-   page.\n\n\
-   @param filter SCIM filter expression (RFC 7644 Section 3.4.2.2). Only \
-   [userName eq \"value\"] is supported."]
+(** List SCIM Users.
+
+Lists account members as SCIM User resources. Supports optional filtering by [userName] (email) using the SCIM filter syntax (e.g. [userName eq "user@example.com"]). Pagination is controlled via [startIndex] and [count] query parameters per RFC 7644 Section 3.4.2.4.
+
+{b Request:} [GET /accounts/{account_id}/scim/v2/Users]
+
+{b Accepted API token permissions} (at least one required){b :} SCIM Provisioning, Account Settings Write, Account Settings Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Identifier
+
+@param start_index The 1-based index of the first result in the current set of list results. Values less than 1 are treated as 1.
+
+@param count Specifies the desired maximum number of query results per page.
+
+@param filter SCIM filter expression (RFC 7644 Section 3.4.2.2). Only [userName eq "value"] is supported. *)
 
 val create :
   account_id:string ->
@@ -434,20 +426,19 @@ val edit :
   body:Scim_patch_op_request.t ->
   unit ->
   Scim_user.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Patch SCIM User.\n\n\
-   Partially updates a SCIM User via PATCH operations (RFC 7644 Section \
-   3.5.2). Supports updating [userName], [name.givenName], [name.familyName], \
-   and [active]. Setting [active: false] deprovisions the user (removes them \
-   from the account). For IdP compatibility, [emails[type eq \"work\"].value] \
-   is also accepted as an alias for [userName].\n\n\
-   {b Request:} [PATCH /accounts/{account_id}/scim/v2/Users/{user_id}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} SCIM \
-   Provisioning, Account Settings Write.\n\n\
-   {b Plans:} enterprise.\n\n\
-   @param account_id Identifier\n\n\
-   @param user_id The user tag identifying a SCIM User resource (account \
-   member)."]
+(** Patch SCIM User.
+
+Partially updates a SCIM User via PATCH operations (RFC 7644 Section 3.5.2). Supports updating [userName], [name.givenName], [name.familyName], and [active]. Setting [active: false] deprovisions the user (removes them from the account). For IdP compatibility, [emails[type eq "work"].value] is also accepted as an alias for [userName].
+
+{b Request:} [PATCH /accounts/{account_id}/scim/v2/Users/{user_id}]
+
+{b Accepted API token permissions} (at least one required){b :} SCIM Provisioning, Account Settings Write.
+
+{b Plans:} enterprise.
+
+@param account_id Identifier
+
+@param user_id The user tag identifying a SCIM User resource (account member). *)
 
 val delete :
   account_id:string -> user_id:string -> unit -> unit Cloudflare_runtime.op

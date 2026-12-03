@@ -15,11 +15,9 @@ module Table_identifier : sig
 
 Example: [events]. *)
     namespace : string list;
-        [@ocaml.doc
-          "Specifies the hierarchical namespace parts as an array of strings. \
-           For example, \\[\"bronze\", \"analytics\"\\] represents the \
-           namespace \"bronze.analytics\".\n\n\
-           Example: [[\"bronze\",\"analytics\"]]."]
+        (** Specifies the hierarchical namespace parts as an array of strings. For example, \["bronze", "analytics"\] represents the namespace "bronze.analytics".
+
+Example: [["bronze","analytics"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -72,11 +70,9 @@ module Table_list_response : sig
 
 Example: [MSYxNzU5NzU2MTI4NTU2Njk2JjAxOTliOWEzLTkxMmUtN2ZhMS05YzllLTg5MTAxMGQzYTg0MQ]. *)
     table_uuids : string list option;
-        [@ocaml.doc
-          "Contains UUIDs for each table when return_uuids is true. The order \
-           corresponds to the identifiers array.\n\n\
-           Example: \
-           [[\"0199b9a1-28a0-71e0-a73e-b0fc32c8468e\",\"0199b9a1-3c74-7731-bf53-d8c67ead079d\"]]."]
+        (** Contains UUIDs for each table when return_uuids is true. The order corresponds to the identifiers array.
+
+Example: [["0199b9a1-28a0-71e0-a73e-b0fc32c8468e","0199b9a1-3c74-7731-bf53-d8c67ead079d"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -148,27 +144,27 @@ val list :
   ?return_details:bool ->
   unit ->
   Table_list_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "List tables in namespace.\n\n\
-   Returns a list of tables in the specified namespace within a Basin Catalog. \
-   Supports pagination for efficient traversal of large table collections.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Workers R2 \
-   SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.\n\n\
-   @param account_id Identifies the account.\n\n\
-   @param bucket_name Specifies the R2 bucket name.\n\n\
-   @param namespace The namespace identifier. For nested namespaces, use %1F \
-   as separator (e.g., \"bronze%1Fanalytics\").\n\n\
-   @param page_token Opaque pagination token from a previous response. Use \
-   this to fetch the next page of results.\n\n\
-   @param page_size Maximum number of tables to return per page. Defaults to \
-   100, maximum 1000.\n\n\
-   @param return_uuids Whether to include table UUIDs in the response. Set to \
-   true to receive the table_uuids array.\n\n\
-   @param return_details Whether to include additional metadata (timestamps, \
-   locations). When true, response includes created_at, updated_at, \
-   metadata_locations, and locations arrays."]
+(** List tables in namespace.
+
+Returns a list of tables in the specified namespace within a Basin Catalog. Supports pagination for efficient traversal of large table collections.
+
+{b Request:} [GET /accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables]
+
+{b Accepted API token permissions} (at least one required){b :} Workers R2 SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.
+
+@param account_id Identifies the account.
+
+@param bucket_name Specifies the R2 bucket name.
+
+@param namespace The namespace identifier. For nested namespaces, use %1F as separator (e.g., "bronze%1Fanalytics").
+
+@param page_token Opaque pagination token from a previous response. Use this to fetch the next page of results.
+
+@param page_size Maximum number of tables to return per page. Defaults to 100, maximum 1000.
+
+@param return_uuids Whether to include table UUIDs in the response. Set to true to receive the table_uuids array.
+
+@param return_details Whether to include additional metadata (timestamps, locations). When true, response includes created_at, updated_at, metadata_locations, and locations arrays. *)
 
 val get :
   account_id:string ->
@@ -177,25 +173,23 @@ val get :
   table_name:string ->
   unit ->
   Get_table_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get table details.\n\n\
-   Returns full Apache Iceberg metadata for a single table: schema, partition \
-   specs, sort orders, properties, and recent snapshot history. Designed for \
-   catalog introspection UIs that need per-table details without holding R2 \
-   credentials.\n\n\
-   The [metadata.snapshots], [metadata.snapshot-log], and \
-   [metadata.metadata-log] arrays are pruned to the most recent 10 entries by \
-   [timestamp-ms]. Use [total_snapshots] and [returned_snapshots] to surface \
-   the truncation to end users.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Workers R2 \
-   SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.\n\n\
-   @param account_id Identifies the account.\n\n\
-   @param bucket_name Specifies the R2 bucket name.\n\n\
-   @param namespace The namespace identifier. For nested namespaces, use %1F \
-   as separator (e.g., \"bronze%1Fanalytics\").\n\n\
-   @param table_name The table name within the given namespace."]
+(** Get table details.
+
+Returns full Apache Iceberg metadata for a single table: schema, partition specs, sort orders, properties, and recent snapshot history. Designed for catalog introspection UIs that need per-table details without holding R2 credentials.
+
+The [metadata.snapshots], [metadata.snapshot-log], and [metadata.metadata-log] arrays are pruned to the most recent 10 entries by [timestamp-ms]. Use [total_snapshots] and [returned_snapshots] to surface the truncation to end users.
+
+{b Request:} [GET /accounts/{account_id}/basin-catalog/{bucket_name}/namespaces/{namespace}/tables/{table_name}]
+
+{b Accepted API token permissions} (at least one required){b :} Workers R2 SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.
+
+@param account_id Identifies the account.
+
+@param bucket_name Specifies the R2 bucket name.
+
+@param namespace The namespace identifier. For nested namespaces, use %1F as separator (e.g., "bronze%1Fanalytics").
+
+@param table_name The table name within the given namespace. *)
 
 (** {1 Subgroups} *)
 

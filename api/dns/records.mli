@@ -228,15 +228,11 @@ module Txt_record : sig
   type t = {
     settings : Settings.t option;  (** Settings for the DNS record. *)
     content : string option;
-        [@ocaml.doc
-          "Text content for the record. The content must consist of quoted \
-           \"character strings\" (RFC 1035), each with a length of up to 255 \
-           bytes. Strings exceeding this allowed maximum length are \
-           automatically split.\n\n\
-           Learn more at \
-           {{:https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/} \
-           https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/}.\n\n\
-           Example: [\"v=spf1 include:example.com -all\"]."]
+        (** Text content for the record. The content must consist of quoted "character strings" (RFC 1035), each with a length of up to 255 bytes. Strings exceeding this allowed maximum length are automatically split.
+
+Learn more at {{:https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/} https://www.cloudflare.com/learning/dns/dns-records/dns-txt-record/}.
+
+Example: ["v=spf1 include:example.com -all"]. *)
   }
 
   val jsont : t Jsont.t
@@ -445,9 +441,9 @@ Example: [1]. *)
 
 Example: [.]. *)
     value : string option;
-        [@ocaml.doc
-          "Value.\n\n\
-           Example: [alpn=\"h3,h2\" ipv4hint=\"127.0.0.1\" ipv6hint=\"::1\"]."]
+        (** Value.
+
+Example: [alpn="h3,h2" ipv4hint="127.0.0.1" ipv6hint="::1"]. *)
   }
 
   val jsont : t Jsont.t
@@ -807,9 +803,9 @@ Example: [1]. *)
 
 Example: [.]. *)
     value : string option;
-        [@ocaml.doc
-          "Value.\n\n\
-           Example: [alpn=\"h3,h2\" ipv4hint=\"127.0.0.1\" ipv6hint=\"::1\"]."]
+        (** Value.
+
+Example: [alpn="h3,h2" ipv4hint="127.0.0.1" ipv6hint="::1"]. *)
   }
 
   val jsont : t Jsont.t

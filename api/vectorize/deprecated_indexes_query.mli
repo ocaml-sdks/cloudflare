@@ -12,11 +12,9 @@
 module Index_query_request : sig
   type t = {
     filter : Jsont.json option;
-        [@ocaml.doc
-          "A metadata filter expression used to limit nearest neighbor \
-           results.\n\n\
-           Example: \
-           [{\"has_viewed\":{\"$ne\":true},\"streaming_platform\":\"netflix\"}]."]
+        (** A metadata filter expression used to limit nearest neighbor results.
+
+Example: [{"has_viewed":{"$ne":true},"streaming_platform":"netflix"}]. *)
     return_metadata : bool option;
         (** Whether to return the metadata associated with the closest vectors. *)
     return_values : bool option;

@@ -100,12 +100,9 @@ module List_item_public_endpoint_params : sig
         (** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true. *)
     enabled : bool option;
     instances_allowed : string list option;
-        [@ocaml.doc
-          "Instance IDs exposed through the namespace public endpoint. Empty \
-           means nothing is searchable. Every ID must reference an existing \
-           instance in this namespace, and the list must stay within the \
-           account's multi-instance search limit.\n\n\
-           Example: [[\"docs\",\"blog\"]]."]
+        (** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit.
+
+Example: [["docs","blog"]]. *)
     mcp : List_item_public_endpoint_params_mcp.t option;
     rate_limit : List_item_public_endpoint_params_rate_limit.t option;
     search_endpoint : List_item_public_endpoint_params_search_endpoint.t option;
@@ -171,12 +168,9 @@ module Create_body_public_endpoint_params : sig
         (** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true. *)
     enabled : bool option;
     instances_allowed : string list option;
-        [@ocaml.doc
-          "Instance IDs exposed through the namespace public endpoint. Empty \
-           means nothing is searchable. Every ID must reference an existing \
-           instance in this namespace, and the list must stay within the \
-           account's multi-instance search limit.\n\n\
-           Example: [[\"docs\",\"blog\"]]."]
+        (** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit.
+
+Example: [["docs","blog"]]. *)
     mcp : List_item_public_endpoint_params_mcp.t option;
     rate_limit : List_item_public_endpoint_params_rate_limit.t option;
     search_endpoint : List_item_public_endpoint_params_search_endpoint.t option;
@@ -270,12 +264,9 @@ module Update_body_public_endpoint_params : sig
         (** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true. *)
     enabled : bool option;
     instances_allowed : string list option;
-        [@ocaml.doc
-          "Instance IDs exposed through the namespace public endpoint. Empty \
-           means nothing is searchable. Every ID must reference an existing \
-           instance in this namespace, and the list must stay within the \
-           account's multi-instance search limit.\n\n\
-           Example: [[\"docs\",\"blog\"]]."]
+        (** Instance IDs exposed through the namespace public endpoint. Empty means nothing is searchable. Every ID must reference an existing instance in this namespace, and the list must stay within the account's multi-instance search limit.
+
+Example: [["docs","blog"]]. *)
     mcp : List_item_public_endpoint_params_mcp.t option;
     rate_limit : List_item_public_endpoint_params_rate_limit.t option;
     search_endpoint : List_item_public_endpoint_params_search_endpoint.t option;

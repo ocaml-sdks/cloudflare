@@ -42,11 +42,9 @@ Example: [eu]. *)
 
 Example: [instant]. *)
     supports_url_encoding : bool option;
-        [@ocaml.doc
-          "True if keys written on the URL will be URL-decoded before storing. \
-           For example, if set to \"true\", a key written on the URL as \
-           \"%3F\" will be stored as \"?\".\n\n\
-           Example: [true]."]
+        (** True if keys written on the URL will be URL-decoded before storing. For example, if set to "true", a key written on the URL as "%3F" will be stored as "?".
+
+Example: [true]. *)
     title : string;
         (** Human-readable string name for a Workers KV namespace.
 

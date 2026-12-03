@@ -13,7 +13,7 @@ module Get_response : sig
   type t = {
     account_id : float;  (** Example: [1234]. *)
     created : string;  (** Example: [1970-01-01T00:00:00Z]. *)
-    data : string; [@ocaml.doc "Example: [{\"foo\": \"bar\"}]."]
+    data : string;  (** Example: [{"foo": "bar"}]. *)
     id : float;  (** Example: [1]. *)
     source : string;  (** Example: [https://example.com]. *)
     tlp : string;  (** Example: [amber]. *)

@@ -311,9 +311,9 @@ end
 module Disk_encryption_input_request : sig
   type t = {
     check_disks : string list option;
-        [@ocaml.doc
-          "List of volume names to be checked for encryption.\n\n\
-           Example: [[\"C\",\"D\",\"G\"]]."]
+        (** List of volume names to be checked for encryption.
+
+Example: [["C","D","G"]]. *)
     require_all : bool option;
         (** Whether to check all disks for encryption.
 
@@ -418,13 +418,13 @@ end
 module Client_certificate_v2_input_request_locations : sig
   type t = {
     paths : string list option;
-        [@ocaml.doc
-          "List of paths to check for client certificate on linux.\n\n\
-           Example: [[\"/path1\",\"/path2\"]]."]
+        (** List of paths to check for client certificate on linux.
+
+Example: [["/path1","/path2"]]. *)
     trust_stores : Trust_stores_enum.t list option;
-        [@ocaml.doc
-          "List of trust stores to check for client certificate.\n\n\
-           Example: [[\"system\",\"user\"]]."]
+        (** List of trust stores to check for client certificate.
+
+Example: [["system","user"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -469,19 +469,18 @@ Example: [true]. *)
 
 Example: [${hostname}.com.${serial_number}]. *)
     extended_key_usage : Extended_key_usage_enum.t list option;
-        [@ocaml.doc
-          "List of values indicating purposes for which the certificate public \
-           key can be used.\n\n\
-           Example: [[\"clientAuth\",\"emailProtection\"]]."]
+        (** List of values indicating purposes for which the certificate public key can be used.
+
+Example: [["clientAuth","emailProtection"]]. *)
     locations : Client_certificate_v2_input_request_locations.t option;
     operating_system : Client_certificate_v2_input_request_operating_system.t;
         (** Operating System.
 
 Example: [windows]. *)
     subject_alternative_names : string list option;
-        [@ocaml.doc
-          "List of certificate Subject Alternative Names.\n\n\
-           Example: [[\"example.com\",\"sample.com\"]]."]
+        (** List of certificate Subject Alternative Names.
+
+Example: [["example.com","sample.com"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -761,10 +760,9 @@ end
 module Kolide_input_request : sig
   type t = {
     auth_state : Kolide_input_request_auth_state_item.t list option;
-        [@ocaml.doc
-          "The set of Kolide device authentication states that pass the \
-           posture check. Device must match one of the specified states.\n\n\
-           Example: [[\"Good\",\"Notified\"]]."]
+        (** The set of Kolide device authentication states that pass the posture check. Device must match one of the specified states.
+
+Example: [["Good","Notified"]]. *)
     connection_id : string;
         (** Posture Integration ID.
 

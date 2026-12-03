@@ -77,11 +77,9 @@ Example: [_acme-challenge.example.com]. *)
 
 Example: [dcv.cloudflare.com]. *)
     emails : string list option;
-        [@ocaml.doc
-          "The set of email addresses that the certificate authority (CA) will \
-           use to complete domain validation.\n\n\
-           Example: \
-           [[\"administrator@example.com\",\"webmaster@example.com\"]]."]
+        (** The set of email addresses that the certificate authority (CA) will use to complete domain validation.
+
+Example: [["administrator@example.com","webmaster@example.com"]]. *)
     http_body : string option;
         (** The content that the certificate authority (CA) will expect to find at the http_url during the domain validation.
 
@@ -213,10 +211,9 @@ end
 module Sslsettings : sig
   type t = {
     ciphers : string list option;
-        [@ocaml.doc
-          "An allowlist of ciphers for TLS termination. These ciphers must be \
-           in the BoringSSL format.\n\n\
-           Example: [[\"ECDHE-RSA-AES128-GCM-SHA256\",\"AES128-SHA\"]]."]
+        (** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format.
+
+Example: [["ECDHE-RSA-AES128-GCM-SHA256","AES128-SHA"]]. *)
     early_hints : Sslsettings_early_hints.t option;
         (** Whether or not Early Hints is enabled.
 
@@ -329,9 +326,9 @@ Example: [7b163417-1d2b-4c84-a38a-2fb7a0cd7752]. *)
 
 Example: [2021-02-06T18:11:23.531995Z]. *)
     hosts : string list option;
-        [@ocaml.doc
-          "A list of Hostnames on a custom uploaded certificate.\n\n\
-           Example: [[\"app.example.com\",\"*.app.example.com\"]]."]
+        (** A list of Hostnames on a custom uploaded certificate.
+
+Example: [["app.example.com","*.app.example.com"]]. *)
     id : string option;
         (** Custom hostname SSL identifier tag.
 
@@ -425,8 +422,8 @@ Example: [5cc07c04-ea62-4a5a-95f0-419334a875a4]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Ownership_verification_http.t}. *)
-module Ownership_verification_http_with_http_body : sig
+(** This presents the token to be served by the given http url to activate a hostname. *)
+module Ownership_verification_http : sig
   type t = {
     http_body : string option;
         (** Token to be served.
@@ -443,16 +440,6 @@ Example: [http://custom.test.com/.well-known/cf-custom-hostname-challenge/0d89c7
 
   val make : ?http_body:string -> ?http_url:string -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** This presents the token to be served by the given http url to activate a hostname. *)
-module Ownership_verification_http : sig
-  type t =
-    | With_http_body of Ownership_verification_http_with_http_body.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end
 
 (** Status of the hostname's activation. *)

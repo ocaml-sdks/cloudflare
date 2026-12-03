@@ -16,13 +16,9 @@ module Filter : sig
 
 Example: [Restrict access from these browsers on this address range.]. *)
     expression : string option;
-        [@ocaml.doc
-          "The filter expression. For more information, refer to \
-           {{:https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/} \
-           Expressions}.\n\n\
-           Example: [(http.request.uri.path ~ \".*wp-login.php\" or \
-           http.request.uri.path ~ \".*xmlrpc.php\") and ip.addr ne \
-           172.16.22.155]."]
+        (** The filter expression. For more information, refer to {{:https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/} Expressions}.
+
+Example: [(http.request.uri.path ~ ".*wp-login.php" or http.request.uri.path ~ ".*xmlrpc.php") and ip.addr ne 172.16.22.155]. *)
     id : string option;
         (** The unique identifier of the filter.
 
@@ -59,13 +55,9 @@ module Filter_rule_update_request : sig
 
 Example: [Restrict access from these browsers on this address range.]. *)
     expression : string option;
-        [@ocaml.doc
-          "The filter expression. For more information, refer to \
-           {{:https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/} \
-           Expressions}.\n\n\
-           Example: [(http.request.uri.path ~ \".*wp-login.php\" or \
-           http.request.uri.path ~ \".*xmlrpc.php\") and ip.addr ne \
-           172.16.22.155]."]
+        (** The filter expression. For more information, refer to {{:https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/} Expressions}.
+
+Example: [(http.request.uri.path ~ ".*wp-login.php" or http.request.uri.path ~ ".*xmlrpc.php") and ip.addr ne 172.16.22.155]. *)
     id : string option;
         (** The unique identifier of the filter.
 
@@ -154,6 +146,8 @@ Fetches filters in a zone. You can filter the results using several optional par
 @deprecated
 
 @param zone_id Defines an identifier.
+
+@param paused When true, indicates that the filter is currently paused.
 
 @param expression A case-insensitive string to find in the expression.
 

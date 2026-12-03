@@ -8,6 +8,13 @@
 
 (** {1 Types} *)
 
+(** Controls Image Resizing behavior:
+
+{ul
+{- "off": Feature disabled.}
+{- "on": Resizing is enabled for same-zone images only.}
+{- "open": Resizing is enabled for images from any origin.}
+{- "latest": Resizing is enabled for same-zone images using the latest version.}} *)
 module Image_resizing_value : sig
   type t =
     | Off
@@ -25,14 +32,6 @@ module Image_resizing_value : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls Image Resizing behavior:\n\n\
-   {ul\n\
-   {- \"off\": Feature disabled.}\n\
-   {- \"on\": Resizing is enabled for same-zone images only.}\n\
-   {- \"open\": Resizing is enabled for images from any origin.}\n\
-   {- \"latest\": Resizing is enabled for same-zone images using the latest \
-   version.}}"]
 
 (** Controls Cloudflare Image Resizing for the zone. *)
 module Image_resizing_response : sig
@@ -48,14 +47,13 @@ Example: [image_resizing]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : Image_resizing_value.t option;
-        [@ocaml.doc
-          "Controls Image Resizing behavior:\n\n\
-           {ul\n\
-           {- \"off\": Feature disabled.}\n\
-           {- \"on\": Resizing is enabled for same-zone images only.}\n\
-           {- \"open\": Resizing is enabled for images from any origin.}\n\
-           {- \"latest\": Resizing is enabled for same-zone images using the \
-           latest version.}}"]
+        (** Controls Image Resizing behavior:
+
+{ul
+{- "off": Feature disabled.}
+{- "on": Resizing is enabled for same-zone images only.}
+{- "open": Resizing is enabled for images from any origin.}
+{- "latest": Resizing is enabled for same-zone images using the latest version.}} *)
   }
 
   val jsont : t Jsont.t
@@ -75,14 +73,13 @@ end
 module Edit_body : sig
   type t = {
     value : Image_resizing_value.t;
-        [@ocaml.doc
-          "Controls Image Resizing behavior:\n\n\
-           {ul\n\
-           {- \"off\": Feature disabled.}\n\
-           {- \"on\": Resizing is enabled for same-zone images only.}\n\
-           {- \"open\": Resizing is enabled for images from any origin.}\n\
-           {- \"latest\": Resizing is enabled for same-zone images using the \
-           latest version.}}"]
+        (** Controls Image Resizing behavior:
+
+{ul
+{- "off": Feature disabled.}
+{- "on": Resizing is enabled for same-zone images only.}
+{- "open": Resizing is enabled for images from any origin.}
+{- "latest": Resizing is enabled for same-zone images using the latest version.}} *)
   }
 
   val jsont : t Jsont.t

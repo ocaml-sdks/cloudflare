@@ -319,12 +319,12 @@ end
 module List_search_item_6_value : sig
   type t =
     | Bool of bool
-    | String of string
-    | String_2 of string
+    | True
+    | False
     | Number of float
     | Number_2 of float
-    | String_3 of string
-    | String_4 of string
+    | M1
+    | M0
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -436,16 +436,7 @@ Example: [eyJ2ZXJzaW9uIjoxLCJwb3NpdGlvbiI6eyJkYXRlIjoiMjAyNC0wMS0xMlQxMDowMDowMF
     page : float option;  (** Example: [1]. *)
     page_size : float option;  (** Example: [100]. *)
     search : List_search_item.t list option;
-        [@ocaml.doc
-          "Structured search as a JSON array of \\{field, op, value\\} \
-           objects, AND'd together. Max 10 conditions per request. [in] and \
-           [notIn] take an array of up to 100 values. [containsAny] takes an \
-           array of up to 50 strings and matches when the field contains any \
-           of them; it is not supported for [indicator], [date], [killChain], \
-           or [hasChildren]. Exclusions: [not] drops events without a value \
-           for the field; [notIn] and [notContains] keep them. On intelligence \
-           datasets, a [notIn] list containing [\"unknown\"] also drops them; \
-           analytics datasets treat [\"unknown\"] as a literal value."]
+        (** Structured search as a JSON array of \{field, op, value\} objects, AND'd together. Max 10 conditions per request. [in] and [notIn] take an array of up to 100 values. [containsAny] takes an array of up to 50 strings and matches when the field contains any of them; it is not supported for [indicator], [date], [killChain], or [hasChildren]. Exclusions: [not] drops events without a value for the field; [notIn] and [notContains] keep them. On intelligence datasets, a [notIn] list containing ["unknown"] also drops them; analytics datasets treat ["unknown"] as a literal value. *)
     search_branches : List_search_item.t list list option;
         (** OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with [search]: [AND(search) AND OR(AND(branch 1), ...)]. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and [indicator] filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with [cursor]. *)
   }
@@ -1050,9 +1041,9 @@ module Bulk_update_body : sig
 
 Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
     event_ids : string list;
-        [@ocaml.doc
-          "List of event UUIDs to update (1-100)\n\n\
-           Example: [[\"uuid-1\",\"uuid-2\",\"uuid-3\"]]."]
+        (** List of event UUIDs to update (1-100)
+
+Example: [["uuid-1","uuid-2","uuid-3"]]. *)
     updates : Bulk_update_body_updates.t;
         (** Fields to update on all specified events. All fields including 'insight' are supported, except 'date' which requires shard migration. *)
   }
@@ -1181,51 +1172,29 @@ val list :
   ?cache:string ->
   unit ->
   List_response_item.t list Cloudflare_runtime.op
-[@@ocaml.doc
-  "List events.\n\n\
-   Lists events, with filters passed as query parameters. [datasetId] accepts \
-   dataset UUIDs or one scope value used alone: [all] (or [*]) and \
-   [operational] select the intelligence datasets you can read, and \
-   [analytics] selects the analytics datasets you can read. A scope value \
-   covers at most 50 datasets. Without [datasetId], the default Cloudforce One \
-   Threat Events dataset is used. To send filters in a JSON body instead, use \
-   [threat-intel events search].\n\n\
-   {b Request:} [GET /accounts/{account_id}/cloudforce-one/events]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Cloudforce \
-   One Write, Cloudforce One Read.\n\n\
-   @param account_id Account ID.\n\n\
-   @param cursor Cursor for pagination. When provided, filters are embedded in \
-   the cursor so you only need to pass cursor and pageSize. Returned in the \
-   previous response's result_info.cursor field. Use cursor-based pagination \
-   for deep pagination (beyond 100,000 records) or for optimal performance.\n\n\
-   @param search JSON-encoded. Structured search as a JSON array of \\{field, \
-   op, value\\} objects, AND'd together. Max 10 conditions per request. [in] \
-   and [notIn] take an array of up to 100 values. [containsAny] takes an array \
-   of up to 50 strings and matches when the field contains any of them; it is \
-   not supported for [indicator], [date], [killChain], or [hasChildren]. \
-   Exclusions: [not] drops events without a value for the field; [notIn] and \
-   [notContains] keep them. On intelligence datasets, a [notIn] list \
-   containing [\"unknown\"] also drops them; analytics datasets treat \
-   [\"unknown\"] as a literal value.\n\n\
-   @param search_branches JSON-encoded. OR branches of structured search \
-   filters. Filters within a branch are AND'd, branches are OR'd, and the \
-   result is AND'd with [search]: [AND(search) AND OR(AND(branch 1), ...)]. \
-   Max 8 branches of 1-10 conditions each. Not supported for analytics \
-   datasets, and [indicator] filters are not yet supported inside branches. \
-   Cursor pages carry the original branches, so do not resend them with \
-   [cursor].\n\n\
-   @param page Page number (1-indexed) for offset-based pagination. Limited to \
-   offset of 100,000 records. For deep pagination, use cursor-based pagination \
-   instead.\n\n\
-   @param page_size Number of results per page. Maximum 25,000.\n\n\
-   @param dataset_id Dataset UUIDs to query, or one standalone scope value: \
-   'all'/'*' or 'operational' for readable intelligence datasets \
-   (isAnalytics=false), or 'analytics' for readable analytics datasets \
-   (isAnalytics=true). Scope values query at most 50 datasets. If not \
-   provided, uses the default dataset.\n\n\
-   @param cache Cache strategy. 'from-graph' serves results from the \
-   graph-node KV cache when all requested UUIDs are cached; falls back to \
-   normal path on partial/zero hit."]
+(** List events.
+
+Lists events, with filters passed as query parameters. [datasetId] accepts dataset UUIDs or one scope value used alone: [all] (or [*]) and [operational] select the intelligence datasets you can read, and [analytics] selects the analytics datasets you can read. A scope value covers at most 50 datasets. Without [datasetId], the default Cloudforce One Threat Events dataset is used. To send filters in a JSON body instead, use [threat-intel events search].
+
+{b Request:} [GET /accounts/{account_id}/cloudforce-one/events]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
+@param account_id Account ID.
+
+@param cursor Cursor for pagination. When provided, filters are embedded in the cursor so you only need to pass cursor and pageSize. Returned in the previous response's result_info.cursor field. Use cursor-based pagination for deep pagination (beyond 100,000 records) or for optimal performance.
+
+@param search JSON-encoded. Structured search as a JSON array of \{field, op, value\} objects, AND'd together. Max 10 conditions per request. [in] and [notIn] take an array of up to 100 values. [containsAny] takes an array of up to 50 strings and matches when the field contains any of them; it is not supported for [indicator], [date], [killChain], or [hasChildren]. Exclusions: [not] drops events without a value for the field; [notIn] and [notContains] keep them. On intelligence datasets, a [notIn] list containing ["unknown"] also drops them; analytics datasets treat ["unknown"] as a literal value.
+
+@param search_branches JSON-encoded. OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with [search]: [AND(search) AND OR(AND(branch 1), ...)]. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and [indicator] filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with [cursor].
+
+@param page Page number (1-indexed) for offset-based pagination. Limited to offset of 100,000 records. For deep pagination, use cursor-based pagination instead.
+
+@param page_size Number of results per page. Maximum 25,000.
+
+@param dataset_id Dataset UUIDs to query, or one standalone scope value: 'all'/'*' or 'operational' for readable intelligence datasets (isAnalytics=false), or 'analytics' for readable analytics datasets (isAnalytics=true). Scope values query at most 50 datasets. If not provided, uses the default dataset.
+
+@param cache Cache strategy. 'from-graph' serves results from the graph-node KV cache when all requested UUIDs are cached; falls back to normal path on partial/zero hit. *)
 
 val search :
   account_id:string ->

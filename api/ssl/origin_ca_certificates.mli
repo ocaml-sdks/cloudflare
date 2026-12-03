@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers). *)
 module Request_type : sig
   type t =
     | Origin_rsa
@@ -24,9 +25,6 @@ module Request_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Signature type desired on certificate (\"origin-rsa\" (rsa), \"origin-ecc\" \
-   (ecdsa), or \"keyless-certificate\" (for Keyless SSL servers)."]
 
 (** An item of the response of {!val-list}. *)
 module Certificates : sig
@@ -40,27 +38,17 @@ module Certificates : sig
 
 Example: [2014-01-01 05:20:00 +0000 UTC]. *)
     hostnames : string list option;
-        [@ocaml.doc
-          "Array of hostnames or wildcard names bound to the certificate. \
-           Hostnames must be fully qualified domain names (FQDNs) belonging to \
-           zones on your account (e.g., [example.com] or [sub.example.com]). \
-           Wildcards are supported only as a [*.] prefix for a single level \
-           (e.g., [*.example.com]). Double wildcards ([*.*.example.com]) and \
-           interior wildcards ([foo.*.example.com]) are not allowed. The \
-           wildcard suffix must be a multi-label domain ([*.example.com] is \
-           valid, but [*.com] is not). Unicode/IDN hostnames are accepted and \
-           automatically converted to punycode.\n\n\
-           Example: [[\"example.com\",\"*.example.com\",\"sub.example.com\"]]."]
+        (** Array of hostnames or wildcard names bound to the certificate. Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., [example.com] or [sub.example.com]). Wildcards are supported only as a [*.] prefix for a single level (e.g., [*.example.com]). Double wildcards ([*.*.example.com]) and interior wildcards ([foo.*.example.com]) are not allowed. The wildcard suffix must be a multi-label domain ([*.example.com] is valid, but [*.com] is not). Unicode/IDN hostnames are accepted and automatically converted to punycode.
+
+Example: [["example.com","*.example.com","sub.example.com"]]. *)
     id : string option;
         (** The x509 serial number of the Origin CA certificate.
 
 Example: [328578533902268680212849205732770752308931942346]. *)
     request_type : Request_type.t option;
-        [@ocaml.doc
-          "Signature type desired on certificate (\"origin-rsa\" (rsa), \
-           \"origin-ecc\" (ecdsa), or \"keyless-certificate\" (for Keyless SSL \
-           servers).\n\n\
-           Example: [origin-rsa]."]
+        (** Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers).
+
+Example: [origin-rsa]. *)
     requested_validity : float option;
         (** The number of days for which the certificate was requested to be valid. Only returned in the Create Certificate response, where it echoes the requested value. Not returned when getting or listing certificates.
 
@@ -94,23 +82,13 @@ module Create_body : sig
     csr : string;
         (** The Certificate Signing Request (CSR). Must be newline-encoded. *)
     hostnames : string list;
-        [@ocaml.doc
-          "Array of hostnames or wildcard names bound to the certificate. \
-           Hostnames must be fully qualified domain names (FQDNs) belonging to \
-           zones on your account (e.g., [example.com] or [sub.example.com]). \
-           Wildcards are supported only as a [*.] prefix for a single level \
-           (e.g., [*.example.com]). Double wildcards ([*.*.example.com]) and \
-           interior wildcards ([foo.*.example.com]) are not allowed. The \
-           wildcard suffix must be a multi-label domain ([*.example.com] is \
-           valid, but [*.com] is not). Unicode/IDN hostnames are accepted and \
-           automatically converted to punycode.\n\n\
-           Example: [[\"example.com\",\"*.example.com\",\"sub.example.com\"]]."]
+        (** Array of hostnames or wildcard names bound to the certificate. Hostnames must be fully qualified domain names (FQDNs) belonging to zones on your account (e.g., [example.com] or [sub.example.com]). Wildcards are supported only as a [*.] prefix for a single level (e.g., [*.example.com]). Double wildcards ([*.*.example.com]) and interior wildcards ([foo.*.example.com]) are not allowed. The wildcard suffix must be a multi-label domain ([*.example.com] is valid, but [*.com] is not). Unicode/IDN hostnames are accepted and automatically converted to punycode.
+
+Example: [["example.com","*.example.com","sub.example.com"]]. *)
     request_type : Request_type.t;
-        [@ocaml.doc
-          "Signature type desired on certificate (\"origin-rsa\" (rsa), \
-           \"origin-ecc\" (ecdsa), or \"keyless-certificate\" (for Keyless SSL \
-           servers).\n\n\
-           Example: [origin-rsa]."]
+        (** Signature type desired on certificate ("origin-rsa" (rsa), "origin-ecc" (ecdsa), or "keyless-certificate" (for Keyless SSL servers).
+
+Example: [origin-rsa]. *)
     requested_validity : float option;
         (** A permitted certificate validity period, in days.
 

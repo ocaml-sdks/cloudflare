@@ -33,9 +33,9 @@ Example: [country]. *)
 
 Example: [in]. *)
     values : Filter_values_item.t list;
-        [@ocaml.doc
-          "Values to match against. Type depends on the column.\n\n\
-           Example: [[\"US\",\"CA\",\"GB\"]]."]
+        (** Values to match against. Type depends on the column.
+
+Example: [["US","CA","GB"]]. *)
   }
 
   val jsont : t Jsont.t

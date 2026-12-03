@@ -92,10 +92,10 @@ end
 (** Type of the [waitUntil] member of {!Create_body_with_action_timeout_goto_options.t}. *)
 module Create_body_with_action_timeout_goto_options_wait_until : sig
   type t =
-    | String of string
-    | String_2 of string
-    | String_3 of string
-    | String_4 of string
+    | Load
+    | Domcontentloaded
+    | Networkidle0
+    | Networkidle2
     | List of string list
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -268,9 +268,7 @@ module Create_body_with_action_timeout : sig
         (** Adds a script element into the page with the desired URL or content. *)
     add_style_tag :
       Create_body_with_action_timeout_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds a [<link rel=\"stylesheet\">] tag into the page with the \
-           desired URL or a [<style type=\"text/css\">] tag with the content."]
+        (** Adds a [<link rel="stylesheet">] tag into the page with the desired URL or a [<style type="text/css">] tag with the content. *)
     allow_request_pattern : string list option;
         (** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. *)
     allow_resource_types : string list option;

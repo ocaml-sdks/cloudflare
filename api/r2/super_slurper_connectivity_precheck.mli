@@ -19,6 +19,7 @@ module S3_like_creds_schema : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [vendor = "s3"] in {!Source_job_schema.t}. *)
 module S3_source_schema : sig
   type t = {
     endpoint : string option option;
@@ -41,7 +42,6 @@ module S3_source_schema : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [vendor = \"s3\"] in {!Source_job_schema.t}."]
 
 (** Type of the [secret] member of {!Gcs_source_schema.t}. *)
 module Gcs_like_creds_schema : sig
@@ -54,6 +54,7 @@ module Gcs_like_creds_schema : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [vendor = "gcs"] in {!Source_job_schema.t}. *)
 module Gcs_source_schema : sig
   type t = { secret : Gcs_like_creds_schema.t }
 
@@ -63,8 +64,6 @@ module Gcs_source_schema : sig
   val make : secret:Gcs_like_creds_schema.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [vendor = \"gcs\"] in {!Source_job_schema.t}."]
 
 (** Type of the [jurisdiction] member of {!R2_source_schema.t}. *)
 module Jurisdiction : sig
@@ -85,6 +84,7 @@ module Jurisdiction : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [vendor = "r2"] in {!Source_job_schema.t}. *)
 module R2_source_schema : sig
   type t = {
     jurisdiction : Jurisdiction.t option option;
@@ -102,7 +102,6 @@ module R2_source_schema : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [vendor = \"r2\"] in {!Source_job_schema.t}."]
 
 (** Request body of {!val-source}. *)
 module Source_job_schema : sig

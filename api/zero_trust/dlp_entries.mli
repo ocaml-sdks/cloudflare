@@ -619,6 +619,7 @@ module Entry_with_shared_profiles : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "custom"] in {!Entry_update.t}. *)
 module Entry_update_Custom : sig
   type t = {
     description : string option option;
@@ -643,7 +644,6 @@ Optional, unlike the rest of this body: omitting it leaves the current attachmen
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"custom\"] in {!Entry_update.t}."]
 
 (** Request body of {!val-update}. *)
 module Entry_update : sig

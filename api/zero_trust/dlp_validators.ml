@@ -123,7 +123,7 @@ module Validator_Proximity_words = struct
 end
 
 module Worker_default = struct
-  type t = Number of float | String of string | Other of Jsont.json
+  type t = Number of float | Veto | Other of Jsont.json
 
   let jsont =
     let dec =
@@ -133,13 +133,13 @@ module Worker_default = struct
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
             Jsont.number (fun x -> Number x);
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "veto" ]) Jsont.string (fun x ->
-              String x);
+            (Cloudflare_runtime.Untagged.Enum [ "veto" ]) Jsont.string (fun _ ->
+              Veto);
         ]
     in
     let enc = function
       | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Veto -> Cloudflare_runtime.Untagged.encode Jsont.string "veto"
       | Other j -> j
     in
     Jsont.map ~kind:"Worker_default" ~dec ~enc Jsont.json

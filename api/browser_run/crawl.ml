@@ -179,10 +179,10 @@ end
 
 module Create_body_with_action_timeout_goto_options_wait_until = struct
   type t =
-    | String of string
-    | String_2 of string
-    | String_3 of string
-    | String_4 of string
+    | Load
+    | Domcontentloaded
+    | Networkidle0
+    | Networkidle2
     | List of string list
     | Other of Jsont.json
 
@@ -192,26 +192,29 @@ module Create_body_with_action_timeout_goto_options_wait_until = struct
         ~other:(fun j -> Other j)
         [
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "load" ]) Jsont.string (fun x ->
-              String x);
+            (Cloudflare_runtime.Untagged.Enum [ "load" ]) Jsont.string (fun _ ->
+              Load);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum [ "domcontentloaded" ])
-            Jsont.string (fun x -> String_2 x);
+            Jsont.string (fun _ -> Domcontentloaded);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum [ "networkidle0" ]) Jsont.string
-            (fun x -> String_3 x);
+            (fun _ -> Networkidle0);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum [ "networkidle2" ]) Jsont.string
-            (fun x -> String_4 x);
+            (fun _ -> Networkidle2);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
             (Jsont.list Jsont.string) (fun x -> List x);
         ]
     in
     let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | String_3 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | String_4 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Load -> Cloudflare_runtime.Untagged.encode Jsont.string "load"
+      | Domcontentloaded ->
+          Cloudflare_runtime.Untagged.encode Jsont.string "domcontentloaded"
+      | Networkidle0 ->
+          Cloudflare_runtime.Untagged.encode Jsont.string "networkidle0"
+      | Networkidle2 ->
+          Cloudflare_runtime.Untagged.encode Jsont.string "networkidle2"
       | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
       | Other j -> j
     in

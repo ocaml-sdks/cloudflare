@@ -345,9 +345,7 @@ module Timeseries_groups_result : sig
   type t = {
     meta : Timeseries_groups_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Timeseries_groups_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"p25\":[\"31.253439\"],\"p50\":[\"60.337738\"],\"p75\":[\"125.940175\"],\"timestamps\":[\"2023-04-17T00:00:00Z\"]}]."]
+        (** Example: [{"p25":["31.253439"],"p50":["60.337738"],"p75":["125.940175"],"timestamps":["2023-04-17T00:00:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t

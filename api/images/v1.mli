@@ -23,11 +23,9 @@ Example: [logo.png]. *)
 
 Example: [107b9558-dd06-4bbd-5fef-9c2c16bb7900]. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "User modifiable key-value store. Can be used for keeping references \
-           to another system of record for managing images. Metadata must not \
-           exceed 1024 bytes.\n\n\
-           Example: [{\"key\":\"value\"}]."]
+        (** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes.
+
+Example: [{"key":"value"}]. *)
     require_signed_ur_ls : bool option;
         (** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image.
 
@@ -78,19 +76,23 @@ val list :
   ?creator:string ->
   unit ->
   List_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "List images.\n\n\
-   List up to 100 images with one request. Use the optional parameters below \
-   to get a specific range of images.\n\n\
-   {b Request:} [GET /accounts/{account_id}/images/v1]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Images \
-   Metadata Read, Images Read, Images Write.\n\n\
-   @deprecated\n\n\
-   @param account_id Account identifier tag.\n\n\
-   @param page Page number of paginated results.\n\n\
-   @param per_page Number of items per page.\n\n\
-   @param creator Internal user ID set within the creator field. Setting to \
-   empty string \"\" will return images where creator field is not set"]
+(** List images.
+
+List up to 100 images with one request. Use the optional parameters below to get a specific range of images.
+
+{b Request:} [GET /accounts/{account_id}/images/v1]
+
+{b Accepted API token permissions} (at least one required){b :} Images Metadata Read, Images Read, Images Write.
+
+@deprecated
+
+@param account_id Account identifier tag.
+
+@param page Page number of paginated results.
+
+@param per_page Number of items per page.
+
+@param creator Internal user ID set within the creator field. Setting to empty string "" will return images where creator field is not set *)
 
 (** {1 Subgroups} *)
 

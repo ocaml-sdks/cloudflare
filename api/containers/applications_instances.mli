@@ -30,11 +30,9 @@ module Container_instance_location : sig
     name : string;
         (** Unique location code used to identify locations on a logical level. *)
     region : string;
-        [@ocaml.doc
-          "Represents a group of datacenters. Choose one of \"AFR\", \"APAC\", \
-           \"EEUR\", \"ENAM\", \"WNAM\", \"ME\", \"OC\", \"SAM\", or \
-           \"WEUR\".\n\n\
-           Example: [WNAM]."]
+        (** Represents a group of datacenters. Choose one of "AFR", "APAC", "EEUR", "ENAM", "WNAM", "ME", "OC", "SAM", or "WEUR".
+
+Example: [WNAM]. *)
   }
 
   val jsont : t Jsont.t

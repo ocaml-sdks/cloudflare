@@ -143,10 +143,10 @@ module Frequency = struct
 end
 
 module Kind = struct
-  type t = M | Edge | Other of string
+  type t = Empty | Edge | Other of string
 
-  let of_string = function "" -> M | "edge" -> Edge | s -> Other s
-  let to_string = function M -> "" | Edge -> "edge" | Other s -> s
+  let of_string = function "" -> Empty | "edge" -> Edge | s -> Other s
+  let to_string = function Empty -> "" | Edge -> "edge" | Other s -> s
   let jsont = Jsont.map ~kind:"Kind" ~dec:of_string ~enc:to_string Jsont.string
 end
 

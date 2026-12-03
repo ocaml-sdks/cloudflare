@@ -244,8 +244,9 @@ module Build_response_trigger : sig
 
 Example: [[]]. *)
     branch_includes : string list option;
-        [@ocaml.doc
-          "Branch patterns that can start builds.\n\nExample: [[\"main\"]]."]
+        (** Branch patterns that can start builds.
+
+Example: [["main"]]. *)
     build_caching_enabled : bool option;
         (** Whether builds reuse cached dependencies and build artifacts.
 
@@ -266,11 +267,13 @@ Example: [npx wrangler deploy]. *)
 Example: [0123456789abcdef0123456789abcdef]. *)
     modified_on : Ptime.t option;
     path_excludes : string list option;
-        [@ocaml.doc
-          "Path patterns that must not start builds.\n\nExample: [[\"*.md\"]]."]
+        (** Path patterns that must not start builds.
+
+Example: [["*.md"]]. *)
     path_includes : string list option;
-        [@ocaml.doc
-          "Path patterns that can start builds.\n\nExample: [[\"*\"]]."]
+        (** Path patterns that can start builds.
+
+Example: [["*"]]. *)
     repo_connection : Upsert_repo_connection_response.t option;
     root_directory : string option;
         (** Repository directory in which build and deploy commands run.

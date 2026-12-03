@@ -557,8 +557,9 @@ Example: [my-bucket]. *)
     rolling_policy : Sink_rolling_policy.t option;
         (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
     table_name : string;  (** Table name *)
-    token : string;
-        [@ocaml.doc "Authentication token\n\nExample: [\"asdfkj2h34kjhkj\"]."]
+    token : string;  (** Authentication token
+
+Example: ["asdfkj2h34kjhkj"]. *)
   }
 
   val jsont : t Jsont.t
@@ -784,7 +785,9 @@ module Basin_catalog_table_update : sig
     rolling_policy : Sink_rolling_policy.t option;
         (** Rolling policy for file sinks (when & why to close a file and open a new one). *)
     token : string option;
-        [@ocaml.doc "Authentication token\n\nExample: [\"asdfkj2h34kjhkj\"]."]
+        (** Authentication token
+
+Example: ["asdfkj2h34kjhkj"]. *)
   }
 
   val jsont : t Jsont.t

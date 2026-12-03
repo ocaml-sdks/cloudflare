@@ -188,6 +188,7 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_duration : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "step_sleep"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Step_sleep : sig
   type t = {
     duration : Graph_result_graph_workflow_nodes_item_Step_sleep_duration.t;
@@ -209,9 +210,6 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"step_sleep\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
 (** Backoff strategy for step retries. *)
 module Graph_result_graph_workflow_nodes_item_Step_do_config_retries_backoff : sig
@@ -275,6 +273,7 @@ module Graph_result_graph_workflow_nodes_item_Step_do_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "step_do"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Step_do : sig
   type t = {
     config : Graph_result_graph_workflow_nodes_item_Step_do_config.t;
@@ -298,9 +297,6 @@ module Graph_result_graph_workflow_nodes_item_Step_do : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"step_do\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
 (** Options for a waitForEvent step. *)
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options : sig
@@ -321,6 +317,7 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "object"] in {!Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t}. *)
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object : sig
   type t = {
     fields : Jsont.json Cloudflare_runtime.String_map.t;
@@ -333,9 +330,6 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object
   val make : fields:Jsont.json Cloudflare_runtime.String_map.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"object\"] in \
-   {!Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t}."]
 
 (** Shape descriptor for JSON payloads. *)
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload : sig
@@ -357,6 +351,7 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "step_wait_for_event"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Step_wait_for_event : sig
   type t = {
     name : string;
@@ -387,10 +382,8 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"step_wait_for_event\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
+(** Members specific to [type = "step_sleep_until"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Step_sleep_until : sig
   type t = {
     name : string;
@@ -411,9 +404,6 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_until : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"step_sleep_until\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
 (** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). *)
 module Graph_result_graph_workflow_nodes_item_Step_runner_options : sig
@@ -491,6 +481,7 @@ module Graph_result_graph_workflow_nodes_item_Step_dynamic : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "loop"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Loop : sig
   type t = { nodes : Jsont.json list  (** Child nodes (recursive). *) }
 
@@ -500,9 +491,6 @@ module Graph_result_graph_workflow_nodes_item_Loop : sig
   val make : nodes:Jsont.json list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"loop\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
 (** Parallel execution strategy. *)
 module Graph_result_graph_workflow_nodes_item_Parallel_kind : sig
@@ -523,6 +511,7 @@ module Graph_result_graph_workflow_nodes_item_Parallel_kind : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "parallel"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Parallel : sig
   type t = {
     kind : Graph_result_graph_workflow_nodes_item_Parallel_kind.t;
@@ -540,9 +529,6 @@ module Graph_result_graph_workflow_nodes_item_Parallel : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"parallel\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
 (** Type of the [catch_block] member of {!Graph_result_graph_workflow_nodes_item_Try.t}. *)
 module Graph_result_graph_workflow_nodes_item_Try_catch_block : sig
@@ -558,6 +544,7 @@ module Graph_result_graph_workflow_nodes_item_Try_catch_block : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "try"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Try : sig
   type t = {
     catch_block :
@@ -578,10 +565,8 @@ module Graph_result_graph_workflow_nodes_item_Try : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"try\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
+(** Members specific to [type = "block"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Block : sig
   type t = { nodes : Jsont.json list  (** Child nodes (recursive). *) }
 
@@ -591,9 +576,6 @@ module Graph_result_graph_workflow_nodes_item_Block : sig
   val make : nodes:Jsont.json list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"block\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
 (** Type of the [branches] member of {!Graph_result_graph_workflow_nodes_item_If.t}. *)
 module Graph_result_graph_workflow_nodes_item_If_branches_item : sig
@@ -609,6 +591,7 @@ module Graph_result_graph_workflow_nodes_item_If_branches_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "if"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_If : sig
   type t = {
     branches : Graph_result_graph_workflow_nodes_item_If_branches_item.t list;
@@ -623,10 +606,8 @@ module Graph_result_graph_workflow_nodes_item_If : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"if\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
+(** Members specific to [type = "switch"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Switch : sig
   type t = {
     branches : Graph_result_graph_workflow_nodes_item_If_branches_item.t list;
@@ -643,10 +624,8 @@ module Graph_result_graph_workflow_nodes_item_Switch : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"switch\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
+(** Members specific to [type = "start"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Start : sig
   type t = {
     class_name : string;
@@ -675,10 +654,8 @@ module Graph_result_graph_workflow_nodes_item_Start : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"start\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
+(** Members specific to [type = "function_call"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Function_call : sig
   type t = { name : string; resolves : float option; starts : float option }
 
@@ -688,10 +665,8 @@ module Graph_result_graph_workflow_nodes_item_Function_call : sig
   val make : name:string -> ?resolves:float -> ?starts:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"function_call\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
+(** Members specific to [type = "function_def"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Function_def : sig
   type t = {
     name : string;
@@ -704,9 +679,6 @@ module Graph_result_graph_workflow_nodes_item_Function_def : sig
   val make : name:string -> nodes:Jsont.json list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"function_def\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
 (** Break or return from a loop. *)
 module Graph_result_graph_workflow_nodes_item_Break_kind : sig
@@ -725,6 +697,7 @@ module Graph_result_graph_workflow_nodes_item_Break_kind : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "break"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Break : sig
   type t = {
     kind : Graph_result_graph_workflow_nodes_item_Break_kind.t;
@@ -738,9 +711,6 @@ module Graph_result_graph_workflow_nodes_item_Break : sig
     kind:Graph_result_graph_workflow_nodes_item_Break_kind.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"break\"] in \
-   {!Graph_result_graph_workflow_nodes_item.t}."]
 
 (** Type of the [nodes] member of {!Graph_result_graph_workflow.t}. *)
 module Graph_result_graph_workflow_nodes_item : sig

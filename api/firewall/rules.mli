@@ -60,13 +60,9 @@ module Filter : sig
 
 Example: [Restrict access from these browsers on this address range.]. *)
     expression : string option;
-        [@ocaml.doc
-          "The filter expression. For more information, refer to \
-           {{:https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/} \
-           Expressions}.\n\n\
-           Example: [(http.request.uri.path ~ \".*wp-login.php\" or \
-           http.request.uri.path ~ \".*xmlrpc.php\") and ip.addr ne \
-           172.16.22.155]."]
+        (** The filter expression. For more information, refer to {{:https://developers.cloudflare.com/ruleset-engine/rules-language/expressions/} Expressions}.
+
+Example: [(http.request.uri.path ~ ".*wp-login.php" or http.request.uri.path ~ ".*xmlrpc.php") and ip.addr ne 172.16.22.155]. *)
     id : string option;
         (** The unique identifier of the filter.
 
@@ -194,8 +190,8 @@ module Mode : sig
   (** JSON codec. *)
 end
 
-(** An alternative of {!Custom_response.t}. *)
-module Custom_response_with_body : sig
+(** A custom content type and reponse to return when the threshold is exceeded. The custom response configured in this object will override the custom error for the zone. This object is optional. Notes: If you omit this object, Cloudflare will use the default HTML error page. If "mode" is "challenge", "managed_challenge", or "js_challenge", Cloudflare will use the zone challenge pages and you should not provide the "response" object. *)
+module Custom_response : sig
   type t = {
     body : string option;
         (** The response body to return. The value must conform to the configured content type.
@@ -214,48 +210,18 @@ Example: [text/xml]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-module Custom_response : sig
-  type t =
-    | With_body of Custom_response_with_body.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-[@@ocaml.doc
-  "A custom content type and reponse to return when the threshold is exceeded. \
-   The custom response configured in this object will override the custom \
-   error for the zone. This object is optional. Notes: If you omit this \
-   object, Cloudflare will use the default HTML error page. If \"mode\" is \
-   \"challenge\", \"managed_challenge\", or \"js_challenge\", Cloudflare will \
-   use the zone challenge pages and you should not provide the \"response\" \
-   object."]
-
-(** An alternative of {!Action.t}. *)
-module Action_with_mode : sig
+(** The action to perform when the threshold of matched traffic within the configured period is exceeded. *)
+module Action : sig
   type t = {
     mode : Mode.t option;  (** The action to perform.
 
 Example: [challenge]. *)
     response : Custom_response.t option;
-        [@ocaml.doc
-          "A custom content type and reponse to return when the threshold is \
-           exceeded. The custom response configured in this object will \
-           override the custom error for the zone. This object is optional. \
-           Notes: If you omit this object, Cloudflare will use the default \
-           HTML error page. If \"mode\" is \"challenge\", \
-           \"managed_challenge\", or \"js_challenge\", Cloudflare will use the \
-           zone challenge pages and you should not provide the \"response\" \
-           object."]
+        (** A custom content type and reponse to return when the threshold is exceeded. The custom response configured in this object will override the custom error for the zone. This object is optional. Notes: If you omit this object, Cloudflare will use the default HTML error page. If "mode" is "challenge", "managed_challenge", or "js_challenge", Cloudflare will use the zone challenge pages and you should not provide the "response" object. *)
     timeout : float option;
-        [@ocaml.doc
-          "The time in seconds during which Cloudflare will perform the \
-           mitigation action. Must be an integer value greater than or equal \
-           to the period. Notes: If \"mode\" is \"challenge\", \
-           \"managed_challenge\", or \"js_challenge\", Cloudflare will use the \
-           zone's Challenge Passage time and you should not provide this \
-           value.\n\n\
-           Example: [86400]."]
+        (** The time in seconds during which Cloudflare will perform the mitigation action. Must be an integer value greater than or equal to the period. Notes: If "mode" is "challenge", "managed_challenge", or "js_challenge", Cloudflare will use the zone's Challenge Passage time and you should not provide this value.
+
+Example: [86400]. *)
   }
 
   val jsont : t Jsont.t
@@ -264,16 +230,6 @@ Example: [challenge]. *)
   val make :
     ?mode:Mode.t -> ?response:Custom_response.t -> ?timeout:float -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** The action to perform when the threshold of matched traffic within the configured period is exceeded. *)
-module Action : sig
-  type t =
-    | With_mode of Action_with_mode.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end
 
 (** Request body of {!val-create}. *)

@@ -23,9 +23,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     hostnames : string list option;
-        [@ocaml.doc
-          "List of hostnames where APO is active.\n\n\
-           Example: [[\"www.example.com\"]]."]
+        (** List of hostnames where APO is active.
+
+Example: [["www.example.com"]]. *)
     recheck : bool option;
         (** Whether to recheck WordPress and plugin detection.
 
@@ -56,18 +56,16 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Configuration for Automatic Platform Optimization (APO) for WordPress. Set to "off" to disable, or provide an object to configure APO settings. *)
 module Automatic_platform_optimization_value : sig
   type t =
-    | String of string  (** Disable Automatic Platform Optimization. *)
+    | Off  (** Disable Automatic Platform Optimization. *)
     | With_cf of Automatic_platform_optimization_value_with_cf.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configuration for Automatic Platform Optimization (APO) for WordPress. Set \
-   to \"off\" to disable, or provide an object to configure APO settings."]
 
 (** Controls Automatic Platform Optimization (APO) for WordPress. *)
 module Automatic_platform_optimization_response : sig
@@ -83,10 +81,7 @@ Example: [automatic_platform_optimization]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : Automatic_platform_optimization_value.t option;
-        [@ocaml.doc
-          "Configuration for Automatic Platform Optimization (APO) for \
-           WordPress. Set to \"off\" to disable, or provide an object to \
-           configure APO settings."]
+        (** Configuration for Automatic Platform Optimization (APO) for WordPress. Set to "off" to disable, or provide an object to configure APO settings. *)
   }
 
   val jsont : t Jsont.t
@@ -117,9 +112,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     hostnames : string list option;
-        [@ocaml.doc
-          "List of hostnames where APO is active.\n\n\
-           Example: [[\"www.example.com\"]]."]
+        (** List of hostnames where APO is active.
+
+Example: [["www.example.com"]]. *)
     recheck : bool option;
         (** Whether to recheck WordPress and plugin detection. When an APO configuration already exists, an omitted [recheck] is false, not its stored value.
 
@@ -150,9 +145,10 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Configuration for Automatic Platform Optimization (APO) for WordPress. Set to "off" to disable, or provide an object to configure APO settings. When an APO configuration already exists, fields omitted from the object keep their current value, and "off" disables APO without erasing the detected zone/site/plugin facts. On the first write for a zone (no existing configuration) an object must include [enabled], [cf], [wordpress] and [wp_plugin]; otherwise the request fails with error 1023 and no configuration is created. Setting "off" when no configuration exists is a no-op. *)
 module Automatic_platform_optimization_patch_value : sig
   type t =
-    | String of string
+    | Off
         (** Disable Automatic Platform Optimization. On a zone with no APO configuration this is a no-op. *)
     | With_cache_by_device_type of
         Automatic_platform_optimization_patch_value_with_cache_by_device_type.t
@@ -161,31 +157,12 @@ module Automatic_platform_optimization_patch_value : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configuration for Automatic Platform Optimization (APO) for WordPress. Set \
-   to \"off\" to disable, or provide an object to configure APO settings. When \
-   an APO configuration already exists, fields omitted from the object keep \
-   their current value, and \"off\" disables APO without erasing the detected \
-   zone/site/plugin facts. On the first write for a zone (no existing \
-   configuration) an object must include [enabled], [cf], [wordpress] and \
-   [wp_plugin]; otherwise the request fails with error 1023 and no \
-   configuration is created. Setting \"off\" when no configuration exists is a \
-   no-op."]
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
     value : Automatic_platform_optimization_patch_value.t;
-        [@ocaml.doc
-          "Configuration for Automatic Platform Optimization (APO) for \
-           WordPress. Set to \"off\" to disable, or provide an object to \
-           configure APO settings. When an APO configuration already exists, \
-           fields omitted from the object keep their current value, and \
-           \"off\" disables APO without erasing the detected zone/site/plugin \
-           facts. On the first write for a zone (no existing configuration) an \
-           object must include [enabled], [cf], [wordpress] and [wp_plugin]; \
-           otherwise the request fails with error 1023 and no configuration is \
-           created. Setting \"off\" when no configuration exists is a no-op."]
+        (** Configuration for Automatic Platform Optimization (APO) for WordPress. Set to "off" to disable, or provide an object to configure APO settings. When an APO configuration already exists, fields omitted from the object keep their current value, and "off" disables APO without erasing the detected zone/site/plugin facts. On the first write for a zone (no existing configuration) an object must include [enabled], [cf], [wordpress] and [wp_plugin]; otherwise the request fails with error 1023 and no configuration is created. Setting "off" when no configuration exists is a no-op. *)
   }
 
   val jsont : t Jsont.t
@@ -220,21 +197,14 @@ val edit :
   body:Edit_body.t ->
   unit ->
   Automatic_platform_optimization_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Change Automatic Platform Optimization setting.\n\n\
-   Automatic Platform Optimization (APO) for WordPress is a performance \
-   feature that serves your WordPress site from Cloudflare's edge network, \
-   reducing load times for visitors. Refer to the APO documentation for more \
-   information. When an APO configuration already exists, fields omitted from \
-   an object [value] keep their current value, except [recheck], which is \
-   false unless the request sends it. Setting [value] to [\"off\"] disables \
-   APO but keeps the detected zone/site/plugin facts. On the first write for a \
-   zone (no existing configuration) an object [value] must include [enabled], \
-   [cf], [wordpress] and [wp_plugin]; otherwise the request fails with error \
-   1023. [\"off\"] is a no-op when no configuration exists.\n\n\
-   {b Request:} [PATCH \
-   /zones/{zone_id}/settings/automatic_platform_optimization]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zone \
-   Settings Write, Workers Routes Write.\n\n\
-   {b Plans:} business, enterprise, pro.\n\n\
-   @param zone_id Identifier."]
+(** Change Automatic Platform Optimization setting.
+
+Automatic Platform Optimization (APO) for WordPress is a performance feature that serves your WordPress site from Cloudflare's edge network, reducing load times for visitors. Refer to the APO documentation for more information. When an APO configuration already exists, fields omitted from an object [value] keep their current value, except [recheck], which is false unless the request sends it. Setting [value] to ["off"] disables APO but keeps the detected zone/site/plugin facts. On the first write for a zone (no existing configuration) an object [value] must include [enabled], [cf], [wordpress] and [wp_plugin]; otherwise the request fails with error 1023. ["off"] is a no-op when no configuration exists.
+
+{b Request:} [PATCH /zones/{zone_id}/settings/automatic_platform_optimization]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Workers Routes Write.
+
+{b Plans:} business, enterprise, pro.
+
+@param zone_id Identifier. *)

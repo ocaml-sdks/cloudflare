@@ -26,9 +26,9 @@ end
 module Query : sig
   type t = {
     dimensions : string list;
-        [@ocaml.doc
-          "Array of dimension names.\n\n\
-           Example: [[\"responseCode\",\"queryName\"]]."]
+        (** Array of dimension names.
+
+Example: [["responseCode","queryName"]]. *)
     filters : string option;
         (** Segmentation filter in 'attribute operator value' format.
 
@@ -37,18 +37,17 @@ Example: [responseCode==NOERROR,queryType==A]. *)
 
 Example: [100]. *)
     metrics : string list;
-        [@ocaml.doc
-          "Array of metric names.\n\n\
-           Example: [[\"queryCount\",\"responseTimeAvg\"]]."]
+        (** Array of metric names.
+
+Example: [["queryCount","responseTimeAvg"]]. *)
     since : Ptime.t option;
         (** Start date and time of requesting data period in ISO 8601 format.
 
 Example: [2023-11-11T12:00:00Z]. *)
     sort : string list option;
-        [@ocaml.doc
-          "Array of dimensions to sort by, where each dimension may be \
-           prefixed by - (descending) or + (ascending).\n\n\
-           Example: [[\"+responseCode\",\"-queryName\"]]."]
+        (** Array of dimensions to sort by, where each dimension may be prefixed by - (descending) or + (ascending).
+
+Example: [["+responseCode","-queryName"]]. *)
     until : Ptime.t option;
         (** End date and time of requesting data period in ISO 8601 format.
 

@@ -251,50 +251,47 @@ val list :
   ?page_size:int ->
   unit ->
   Organization.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List organizations the user has access to.\n\n\
-   Retrieve a list of organizations a particular user has access to. At most \
-   one of [containing.account], [containing.user], or \
-   [containing.organization] may be provided.\n\n\
-   {b Request:} [GET /organizations]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Read, User Details Write.\n\n\
-   @param id Only return organizations with the specified IDs (ex. \
-   id=foo&id=bar). Send multiple elements by repeating the query value.\n\n\
-   @param name (case-sensitive) Filter the list of organizations to where the \
-   name is equal to a particular string.\n\n\
-   @param name_starts_with (case-insensitive) Filter the list of organizations \
-   to where the name starts with a particular string.\n\n\
-   @param name_ends_with (case-insensitive) Filter the list of organizations \
-   to where the name ends with a particular string.\n\n\
-   @param name_contains (case-insensitive) Filter the list of organizations to \
-   where the name contains a particular string.\n\n\
-   @param containing_account Filter the list of organizations to the ones that \
-   contain this particular account.\n\n\
-   @param containing_user Filter the list of organizations to the ones that \
-   contain this particular user.\n\n\
-   IMPORTANT: Just because an organization \"contains\" a user is not a \
-   representation of any authorization or privilege to manage any resources \
-   therein. An organization \"containing\" a user simply means the user is \
-   managed by that organization.\n\n\
-   @param containing_organization Filter the list of organizations to the ones \
-   that contain this particular organization.\n\n\
-   @param parent_id Filter the list of organizations to the ones that are a \
-   sub-organization of the specified organization.\n\n\
-   \"null\" is a valid value to provide for this parameter. It means \"where \
-   an organization has no parent (i.e. it is a 'root' organization).\"\n\n\
-   @param member_email Filter organizations to those where the given user, by \
-   email, is an active member of that exact organization. This does not \
-   include hierarchy-derived access.\n\n\
-   @param order_by Field to order results by. Currently supported values: \
-   [name]. When not specified, results are ordered by hierarchy.\n\n\
-   @param direction Sort direction for the [order_by] field. Defaults to [asc] \
-   when [order_by] is specified.\n\n\
-   @param page_token An opaque token returned from the last list response that \
-   when provided will retrieve the next page.\n\n\
-   Parameters used to filter the retrieved list must remain in subsequent \
-   requests with a page token.\n\n\
-   @param page_size The amount of items to return. Defaults to 10."]
+(** List organizations the user has access to.
+
+Retrieve a list of organizations a particular user has access to. At most one of [containing.account], [containing.user], or [containing.organization] may be provided.
+
+{b Request:} [GET /organizations]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Read, User Details Write.
+
+@param id Only return organizations with the specified IDs (ex. id=foo&id=bar). Send multiple elements by repeating the query value.
+
+@param name (case-sensitive) Filter the list of organizations to where the name is equal to a particular string.
+
+@param name_starts_with (case-insensitive) Filter the list of organizations to where the name starts with a particular string.
+
+@param name_ends_with (case-insensitive) Filter the list of organizations to where the name ends with a particular string.
+
+@param name_contains (case-insensitive) Filter the list of organizations to where the name contains a particular string.
+
+@param containing_account Filter the list of organizations to the ones that contain this particular account.
+
+@param containing_user Filter the list of organizations to the ones that contain this particular user.
+
+IMPORTANT: Just because an organization "contains" a user is not a representation of any authorization or privilege to manage any resources therein. An organization "containing" a user simply means the user is managed by that organization.
+
+@param containing_organization Filter the list of organizations to the ones that contain this particular organization.
+
+@param parent_id Filter the list of organizations to the ones that are a sub-organization of the specified organization.
+
+"null" is a valid value to provide for this parameter. It means "where an organization has no parent (i.e. it is a 'root' organization)."
+
+@param member_email Filter organizations to those where the given user, by email, is an active member of that exact organization. This does not include hierarchy-derived access.
+
+@param order_by Field to order results by. Currently supported values: [name]. When not specified, results are ordered by hierarchy.
+
+@param direction Sort direction for the [order_by] field. Defaults to [asc] when [order_by] is specified.
+
+@param page_token An opaque token returned from the last list response that when provided will retrieve the next page.
+
+Parameters used to filter the retrieved list must remain in subsequent requests with a page token.
+
+@param page_size The amount of items to return. Defaults to 10. *)
 
 val create :
   body:Create_organization_request.t ->

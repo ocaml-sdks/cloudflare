@@ -25,6 +25,7 @@ module Origin_max_http_version_value : sig
   (** JSON codec. *)
 end
 
+(** Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare will attempt to use with your origin. This setting allows Cloudflare to make HTTP/2 requests to your origin. (Refer to {{:https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/} Enable HTTP/2 to Origin}, for more information.). The default value is "2" for all plan types except Enterprise where it is "1". *)
 module Get_result : sig
   type t = {
     editable : bool;  (** Whether the setting is editable. *)
@@ -52,13 +53,6 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare \
-   will attempt to use with your origin. This setting allows Cloudflare to \
-   make HTTP/2 requests to your origin. (Refer to \
-   {{:https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/} \
-   Enable HTTP/2 to Origin}, for more information.). The default value is \
-   \"2\" for all plan types except Enterprise where it is \"1\"."]
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
@@ -82,35 +76,31 @@ module Edit_result = Get_result
     Each function describes a request; run it with a transport. *)
 
 val get : zone_id:string -> unit -> Get_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get Origin Max HTTP Version Setting.\n\n\
-   Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare \
-   will attempt to use with your origin. This setting allows Cloudflare to \
-   make HTTP/2 requests to your origin. (Refer to \
-   {{:https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/} \
-   Enable HTTP/2 to Origin}, for more information.). The default value is \
-   \"2\" for all plan types except Enterprise where it is \"1\".\n\n\
-   {b Request:} [GET /zones/{zone_id}/settings/origin_max_http_version]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zone \
-   Settings Write, Zone Settings Read, Zone Read, Zone Write.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param zone_id Identifier."]
+(** Get Origin Max HTTP Version Setting.
+
+Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare will attempt to use with your origin. This setting allows Cloudflare to make HTTP/2 requests to your origin. (Refer to {{:https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/} Enable HTTP/2 to Origin}, for more information.). The default value is "2" for all plan types except Enterprise where it is "1".
+
+{b Request:} [GET /zones/{zone_id}/settings/origin_max_http_version]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param zone_id Identifier. *)
 
 val edit :
   zone_id:string ->
   body:Edit_body.t ->
   unit ->
   Edit_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Change Origin Max HTTP Version Setting.\n\n\
-   Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare \
-   will attempt to use with your origin. This setting allows Cloudflare to \
-   make HTTP/2 requests to your origin. (Refer to \
-   {{:https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/} \
-   Enable HTTP/2 to Origin}, for more information.). The default value is \
-   \"2\" for all plan types except Enterprise where it is \"1\".\n\n\
-   {b Request:} [PATCH /zones/{zone_id}/settings/origin_max_http_version]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zone \
-   Settings Write, Zone Write.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param zone_id Identifier."]
+(** Change Origin Max HTTP Version Setting.
+
+Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare will attempt to use with your origin. This setting allows Cloudflare to make HTTP/2 requests to your origin. (Refer to {{:https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/} Enable HTTP/2 to Origin}, for more information.). The default value is "2" for all plan types except Enterprise where it is "1".
+
+{b Request:} [PATCH /zones/{zone_id}/settings/origin_max_http_version]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param zone_id Identifier. *)

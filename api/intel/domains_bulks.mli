@@ -76,9 +76,7 @@ module Get_item : sig
     application : Application.t option;
         (** Application that the hostname belongs to. *)
     content_categories : Content_categories_item.t list option;
-        [@ocaml.doc
-          "Example: \
-           [[{\"id\":155,\"name\":\"Technology\",\"super_category_id\":26}]]."]
+        (** Example: [[{"id":155,"name":"Technology","super_category_id":26}]]. *)
     domain : string option;  (** Example: [cloudflare.com]. *)
     inherited_content_categories :
       Category_with_super_category_id.t list option;

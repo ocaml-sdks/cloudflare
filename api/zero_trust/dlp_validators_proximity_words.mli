@@ -148,15 +148,9 @@ module Proximity_word_validator_write : sig
 
 Example: [HIPAA context words]. *)
     words : Proximity_word.t list;
-        [@ocaml.doc
-          "The words that raise confidence when found near a match, at most \
-           100 per validator. Matching ignores case, so the list may not \
-           contain the same word twice with different capitalisation. Words \
-           are stored as sent.\n\n\
-           For example, a validator for medical record numbers might use \
-           [[{\"word\": \"patient\", \"weight\": \"strong\"}, {\"word\": \
-           \"diagnosis\", \"weight\": \"moderate\"}, {\"word\": \"mrn\", \
-           \"weight\": \"weak\"}]]."]
+        (** The words that raise confidence when found near a match, at most 100 per validator. Matching ignores case, so the list may not contain the same word twice with different capitalisation. Words are stored as sent.
+
+For example, a validator for medical record numbers might use [[{"word": "patient", "weight": "strong"}, {"word": "diagnosis", "weight": "moderate"}, {"word": "mrn", "weight": "weak"}]]. *)
   }
 
   val jsont : t Jsont.t

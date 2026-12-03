@@ -54,18 +54,13 @@ module Bandwidth : sig
     cached : int option;
         (** The number of bytes that were cached (and served) by Cloudflare. *)
     content_type : Jsont.json option;
-        [@ocaml.doc
-          "A variable list of key/value pairs where the key represents the \
-           type of content served, and the value is the number in bytes \
-           served.\n\n\
-           Example: \
-           [{\"css\":237421,\"gif\":1234242,\"html\":1231290,\"javascript\":123245,\"jpeg\":784278}]."]
+        (** A variable list of key/value pairs where the key represents the type of content served, and the value is the number in bytes served.
+
+Example: [{"css":237421,"gif":1234242,"html":1231290,"javascript":123245,"jpeg":784278}]. *)
     country : Jsont.json option;
-        [@ocaml.doc
-          "A variable list of key/value pairs where the key is a two-digit \
-           country code and the value is the number of bytes served to that \
-           country.\n\n\
-           Example: [{\"AG\":2342483,\"GI\":984753,\"US\":123145433}]."]
+        (** A variable list of key/value pairs where the key is a two-digit country code and the value is the number of bytes served to that country.
+
+Example: [{"AG":2342483,"GI":984753,"US":123145433}]. *)
     ssl : Bandwidth_ssl.t option;
         (** A break down of bytes served over HTTPS. *)
     ssl_protocols : Bandwidth_ssl_protocols.t option;
@@ -96,11 +91,9 @@ module Pageviews : sig
     all : int option;
         (** The total number of pageviews served within the time range. *)
     search_engine : Jsont.json option;
-        [@ocaml.doc
-          "A variable list of key/value pairs representing the search engine \
-           and number of hits.\n\n\
-           Example: \
-           [{\"baidubot\":1345,\"bingbot\":5372,\"googlebot\":35272,\"pingdom\":13435}]."]
+        (** A variable list of key/value pairs representing the search engine and number of hits.
+
+Example: [{"baidubot":1345,"bingbot":5372,"googlebot":35272,"pingdom":13435}]. *)
   }
 
   val jsont : t Jsont.t
@@ -130,23 +123,17 @@ module Requests : sig
     all : int option;  (** Total number of requests served. *)
     cached : int option;  (** Total number of cached requests served. *)
     content_type : Jsont.json option;
-        [@ocaml.doc
-          "A variable list of key/value pairs where the key represents the \
-           type of content served, and the value is the number of requests.\n\n\
-           Example: \
-           [{\"css\":15343,\"gif\":23178,\"html\":1234213,\"javascript\":318236,\"jpeg\":1982048}]."]
+        (** A variable list of key/value pairs where the key represents the type of content served, and the value is the number of requests.
+
+Example: [{"css":15343,"gif":23178,"html":1234213,"javascript":318236,"jpeg":1982048}]. *)
     country : Jsont.json option;
-        [@ocaml.doc
-          "A variable list of key/value pairs where the key is a two-digit \
-           country code and the value is the number of requests served to that \
-           country.\n\n\
-           Example: [{\"AG\":37298,\"GI\":293846,\"US\":4181364}]."]
+        (** A variable list of key/value pairs where the key is a two-digit country code and the value is the number of requests served to that country.
+
+Example: [{"AG":37298,"GI":293846,"US":4181364}]. *)
     http_status : Jsont.json option;
-        [@ocaml.doc
-          "Key/value pairs where the key is a HTTP status code and the value \
-           is the number of requests served with that code.\n\n\
-           Example: \
-           [{\"200\":13496983,\"301\":283,\"400\":187936,\"402\":1828,\"404\":1293}]."]
+        (** Key/value pairs where the key is a HTTP status code and the value is the number of requests served with that code.
+
+Example: [{"200":13496983,"301":283,"400":187936,"402":1828,"404":1293}]. *)
     ssl : Requests_ssl.t option;
         (** A break down of requests served over HTTPS. *)
     ssl_protocols : Bandwidth_ssl_protocols.t option;
@@ -198,17 +185,13 @@ module Threats : sig
     all : int option;
         (** The total number of identifiable threats received over the time frame. *)
     country : Jsont.json option;
-        [@ocaml.doc
-          "A list of key/value pairs where the key is a two-digit country code \
-           and the value is the number of malicious requests received from \
-           that country.\n\n\
-           Example: [{\"AU\":91,\"CN\":523423,\"US\":123}]."]
+        (** A list of key/value pairs where the key is a two-digit country code and the value is the number of malicious requests received from that country.
+
+Example: [{"AU":91,"CN":523423,"US":123}]. *)
     type_ : Jsont.json option;
-        [@ocaml.doc
-          "The list of key/value pairs where the key is a threat category and \
-           the value is the number of requests.\n\n\
-           Example: \
-           [{\"hot.ban.unknown\":5324,\"macro.chl.captchaErr\":1341,\"macro.chl.jschlErr\":5323,\"user.ban.ip\":123}]."]
+        (** The list of key/value pairs where the key is a threat category and the value is the number of requests.
+
+Example: [{"hot.ban.unknown":5324,"macro.chl.captchaErr":1341,"macro.chl.jschlErr":5323,"user.ban.ip":123}]. *)
   }
 
   val jsont : t Jsont.t

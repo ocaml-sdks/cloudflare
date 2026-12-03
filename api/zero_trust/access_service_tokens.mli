@@ -42,10 +42,9 @@ Example: [github]. *)
 
 Example: [CI/CD token]. *)
     tags : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tags associated with the service token, as key-value pairs. On \
-           update, replaces all existing tags.\n\n\
-           Example: [{\"environment\":\"production\"}]."]
+        (** Tags associated with the service token, as key-value pairs. On update, replaces all existing tags.
+
+Example: [{"environment":"production"}]. *)
     updated_at : Ptime.t option;
   }
 
@@ -111,10 +110,9 @@ Example: [60m]. *)
 
 Example: [CI/CD token]. *)
     tags : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tags associated with the service token, as key-value pairs. On \
-           update, replaces all existing tags.\n\n\
-           Example: [{\"environment\":\"production\"}]."]
+        (** Tags associated with the service token, as key-value pairs. On update, replaces all existing tags.
+
+Example: [{"environment":"production"}]. *)
     updated_at : Ptime.t option;
   }
 
@@ -173,11 +171,11 @@ Example: [CI/CD token]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     tags : string Cloudflare_runtime.String_map.t option option;
-        [@ocaml.doc
-          "Tags associated with the service token, as key-value pairs. On \
-           update, replaces all existing tags.\n\n\
-           Example: [{\"environment\":\"production\"}].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Tags associated with the service token, as key-value pairs. On update, replaces all existing tags.
+
+Example: [{"environment":"production"}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -218,11 +216,11 @@ Example: [CI/CD token]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     tags : string Cloudflare_runtime.String_map.t option option;
-        [@ocaml.doc
-          "Tags associated with the service token, as key-value pairs. On \
-           update, replaces all existing tags.\n\n\
-           Example: [{\"environment\":\"production\"}].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Tags associated with the service token, as key-value pairs. On update, replaces all existing tags.
+
+Example: [{"environment":"production"}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t

@@ -583,34 +583,33 @@ val botnet_threat_feed :
   ?format:List_format.t ->
   unit ->
   Botnet_threat_feed_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get AS rankings by botnet threat feed activity.\n\n\
-   Retrieves a ranked list of Autonomous Systems based on their presence in \
-   the Cloudflare Botnet Threat Feed. Rankings can be sorted by offense count \
-   or number of bad IPs. Optionally compare to a previous date to see rank \
-   changes.\n\n\
-   {b Request:} [GET /radar/entities/asns/botnet_threat_feed]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param limit Limits the number of objects returned in the response.\n\n\
-   @param offset Skips the specified number of objects before fetching the \
-   results.\n\n\
-   @param metric Metric to rank ASNs by.\n\n\
-   @param date The date to retrieve (YYYY-MM-DD format). If not specified, \
-   returns the most recent available data. Note: This is the date the report \
-   was generated. The report is generated from information collected from the \
-   previous day (e.g., the 2026-02-23 entry contains data from 2026-02-22).\n\n\
-   @param compare_date_range Relative date range for rank change comparison \
-   (e.g., \"1d\", \"7d\", \"30d\").\n\n\
-   @param location Filters results by location. Specify an alpha-2 location \
-   code.\n\n\
-   @param asn Filters results by Autonomous System. Specify one or more \
-   Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] \
-   to exclude ASNs from results. For example, [-174, 3356] excludes results \
-   from AS174, but includes results from AS3356.\n\n\
-   @param sort_order Sort order.\n\n\
-   @param format Format in which results will be returned."]
+(** Get AS rankings by botnet threat feed activity.
+
+Retrieves a ranked list of Autonomous Systems based on their presence in the Cloudflare Botnet Threat Feed. Rankings can be sorted by offense count or number of bad IPs. Optionally compare to a previous date to see rank changes.
+
+{b Request:} [GET /radar/entities/asns/botnet_threat_feed]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param limit Limits the number of objects returned in the response.
+
+@param offset Skips the specified number of objects before fetching the results.
+
+@param metric Metric to rank ASNs by.
+
+@param date The date to retrieve (YYYY-MM-DD format). If not specified, returns the most recent available data. Note: This is the date the report was generated. The report is generated from information collected from the previous day (e.g., the 2026-02-23 entry contains data from 2026-02-22).
+
+@param compare_date_range Relative date range for rank change comparison (e.g., "1d", "7d", "30d").
+
+@param location Filters results by location. Specify an alpha-2 location code.
+
+@param asn Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] to exclude ASNs from results. For example, [-174, 3356] excludes results from AS174, but includes results from AS3356.
+
+@param sort_order Sort order.
+
+@param format Format in which results will be returned. *)
 
 val ip :
   ip:string ->

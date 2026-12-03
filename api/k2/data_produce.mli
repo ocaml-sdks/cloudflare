@@ -16,9 +16,9 @@ module K2_produce_record : sig
 
 Example: [eyJvcmRlcl9pZCI6MTAwMX0=]. *)
     headers : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Metadata about the record, as string keys and values.\n\n\
-           Example: [{\"event-type\":\"order.created\"}]."]
+        (** Metadata about the record, as string keys and values.
+
+Example: [{"event-type":"order.created"}]. *)
   }
 
   val jsont : t Jsont.t

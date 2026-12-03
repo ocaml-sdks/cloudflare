@@ -63,6 +63,7 @@ module Edge_ips_Dynamic_connectivity : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "dynamic"] in {!Edge_ips.t}. *)
 module Edge_ips_Dynamic : sig
   type t = {
     connectivity : Edge_ips_Dynamic_connectivity.t option;
@@ -77,15 +78,14 @@ Example: [all]. *)
   val make : ?connectivity:Edge_ips_Dynamic_connectivity.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"dynamic\"] in {!Edge_ips.t}."]
 
+(** Members specific to [type = "static"] in {!Edge_ips.t}. *)
 module Edge_ips_Static : sig
   type t = {
     ips : string list option;
-        [@ocaml.doc
-          "The array of customer owned IPs we broadcast via anycast for this \
-           hostname and application.\n\n\
-           Example: [[\"192.0.2.1\"]]."]
+        (** The array of customer owned IPs we broadcast via anycast for this hostname and application.
+
+Example: [["192.0.2.1"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -94,7 +94,6 @@ module Edge_ips_Static : sig
   val make : ?ips:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"static\"] in {!Edge_ips.t}."]
 
 (** The anycast edge IP configuration for the hostname of this application. *)
 module Edge_ips : sig
@@ -114,9 +113,10 @@ module Edge_ips : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records. *)
 module Origin_dns_type : sig
   type t =
-    | M
+    | Empty
     | A
     | AAAA
     | SRV
@@ -131,9 +131,6 @@ module Origin_dns_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The type of DNS record associated with the origin. \"\" is used to specify \
-   a combination of A/AAAA records."]
 
 (** The name and type of DNS record for the Spectrum application. *)
 module Origin_dns : sig
@@ -145,10 +142,9 @@ Example: [origin.example.com]. *)
     ttl : int option;
         (** The TTL of our resolution of your DNS record in seconds. *)
     type_ : Origin_dns_type.t option;
-        [@ocaml.doc
-          "The type of DNS record associated with the origin. \"\" is used to \
-           specify a combination of A/AAAA records.\n\n\
-           Example: []."]
+        (** The type of DNS record associated with the origin. "" is used to specify a combination of A/AAAA records.
+
+Example: []. *)
   }
 
   val jsont : t Jsont.t
@@ -158,6 +154,7 @@ Example: [origin.example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example [1000], or a string to specify a range of origin ports, for example ["1000-2000"]. Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field. *)
 module Origin_port : sig
   type t =
     | Int of int
@@ -167,13 +164,6 @@ module Origin_port : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The destination port at the origin. Only specified in conjunction with \
-   origin_dns. May use an integer to specify a single origin port, for example \
-   [1000], or a string to specify a range of origin ports, for example \
-   [\"1000-2000\"]. Notes: If specifying a port range, the number of ports in \
-   the range must match the number of ports specified in the \"protocol\" \
-   field."]
 
 (** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. *)
 module Origin_worker_status : sig
@@ -231,6 +221,7 @@ module Tls : sig
   (** JSON codec. *)
 end
 
+(** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the [protocol]. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by [origin_worker_id]. *)
 module Traffic_type : sig
   type t =
     | Direct
@@ -248,14 +239,6 @@ module Traffic_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Determines how data travels from the edge to your origin. When set to \
-   \"direct\", Spectrum will send traffic directly to your origin, and the \
-   application's type is derived from the [protocol]. When set to \"http\" or \
-   \"https\", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends \
-   traffic to your origin, and the application type matches this property \
-   exactly. When set to \"worker\", traffic is sent to the Worker specified by \
-   [origin_worker_id]."]
 
 (** An alternative of {!List_item.t}. *)
 module App_config : sig
@@ -267,25 +250,15 @@ module App_config : sig
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     argo_smart_routing : bool option;
-        [@ocaml.doc
-          "Enables Argo Smart Routing for this application. Notes: Only \
-           available for TCP or UDP applications with traffic_type set to \
-           \"direct\".\n\n\
-           Example: [true]."]
+        (** Enables Argo Smart Routing for this application. Notes: Only available for TCP or UDP applications with traffic_type set to "direct".
+
+Example: [true]. *)
     dns : Dns.t;
         (** The name and type of DNS record for the Spectrum application. *)
     edge_alpn_protocols : string list option;
-        [@ocaml.doc
-          "ALPN protocol IDs the edge offers on client TLS connections, in \
-           preference order, for example [[\"h2\"]] for gRPC or \
-           [[\"postgresql\"]] for PostgreSQL direct TLS. When set, clients \
-           that offer none of these protocols, or no ALPN at all, are \
-           disconnected. Empty means no ALPN. Notes: Requires tls \
-           \"flexible\", \"full\" or \"strict\", and is not available with \
-           traffic_type \"ftp\". IDs are case-sensitive and unique, each 1 to \
-           255 bytes; the list encodes to at most 65535 bytes, counting each \
-           ID plus one length byte.\n\n\
-           Example: [[\"h2\"]]."]
+        (** ALPN protocol IDs the edge offers on client TLS connections, in preference order, for example [["h2"]] for gRPC or [["postgresql"]] for PostgreSQL direct TLS. When set, clients that offer none of these protocols, or no ALPN at all, are disconnected. Empty means no ALPN. Notes: Requires tls "flexible", "full" or "strict", and is not available with traffic_type "ftp". IDs are case-sensitive and unique, each 1 to 255 bytes; the list encodes to at most 65535 bytes, counting each ID plus one length byte.
+
+Example: [["h2"]]. *)
     edge_ips : Edge_ips.t option;
         (** The anycast edge IP configuration for the hostname of this application. *)
     ip_firewall : bool option;
@@ -297,32 +270,21 @@ Example: [false]. *)
     origin_dns : Origin_dns.t option;
         (** The name and type of DNS record for the Spectrum application. *)
     origin_port : Origin_port.t option;
-        [@ocaml.doc
-          "The destination port at the origin. Only specified in conjunction \
-           with origin_dns. May use an integer to specify a single origin \
-           port, for example [1000], or a string to specify a range of origin \
-           ports, for example [\"1000-2000\"]. Notes: If specifying a port \
-           range, the number of ports in the range must match the number of \
-           ports specified in the \"protocol\" field.\n\n\
-           Example: [22]."]
+        (** The destination port at the origin. Only specified in conjunction with origin_dns. May use an integer to specify a single origin port, for example [1000], or a string to specify a range of origin ports, for example ["1000-2000"]. Notes: If specifying a port range, the number of ports in the range must match the number of ports specified in the "protocol" field.
+
+Example: [22]. *)
     origin_worker_id : string option;
-        [@ocaml.doc
-          "Optional Worker script tag (worker ID) to use as the application's \
-           origin. Requires traffic_type \"worker\"; mutually exclusive with \
-           origin_direct, origin_dns, origin_port, proxy_protocol, and \
-           argo_smart_routing. For TCP applications, tls may be \"off\" or \
-           \"flexible\"; UDP applications require tls \"off\".\n\n\
-           Example: [277b7815c871434b960b60729659000a]."]
+        (** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
+
+Example: [277b7815c871434b960b60729659000a]. *)
     origin_worker_name : string option;
         (** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. *)
     origin_worker_status : Origin_worker_status.t option;
         (** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. *)
     protocol : string;
-        [@ocaml.doc
-          "The port configuration at Cloudflare's edge. May specify a single \
-           port, for example [\"tcp/1000\"], or a range of ports, for example \
-           [\"tcp/1000-2000\"].\n\n\
-           Example: [tcp/22]."]
+        (** The port configuration at Cloudflare's edge. May specify a single port, for example ["tcp/1000"], or a range of ports, for example ["tcp/1000-2000"].
+
+Example: [tcp/22]. *)
     proxy_protocol : Proxy_protocol.t option;
         (** Enables Proxy Protocol to the origin. Refer to {{:https://developers.cloudflare.com/spectrum/getting-started/proxy-protocol/} Enable Proxy protocol} for implementation details on PROXY Protocol V1, PROXY Protocol V2, and Simple Proxy Protocol.
 
@@ -332,16 +294,9 @@ Example: [off]. *)
 
 Example: [off]. *)
     traffic_type : Traffic_type.t;
-        [@ocaml.doc
-          "Determines how data travels from the edge to your origin. When set \
-           to \"direct\", Spectrum will send traffic directly to your origin, \
-           and the application's type is derived from the [protocol]. When set \
-           to \"http\" or \"https\", Spectrum will apply Cloudflare's \
-           HTTP/HTTPS features as it sends traffic to your origin, and the \
-           application type matches this property exactly. When set to \
-           \"worker\", traffic is sent to the Worker specified by \
-           [origin_worker_id].\n\n\
-           Example: [direct]."]
+        (** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the [protocol]. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by [origin_worker_id].
+
+Example: [direct]. *)
     virtual_network_id : string option;
         (** Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
 
@@ -390,33 +345,19 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     origin_direct : string list option;
         (** List of origin IP addresses. Array may contain multiple IP addresses for load balancing. *)
     origin_worker_id : string option;
-        [@ocaml.doc
-          "Optional Worker script tag (worker ID) to use as the application's \
-           origin. Requires traffic_type \"worker\"; mutually exclusive with \
-           origin_direct, origin_dns, origin_port, proxy_protocol, and \
-           argo_smart_routing. For TCP applications, tls may be \"off\" or \
-           \"flexible\"; UDP applications require tls \"off\".\n\n\
-           Example: [277b7815c871434b960b60729659000a]."]
+        (** Optional Worker script tag (worker ID) to use as the application's origin. Requires traffic_type "worker"; mutually exclusive with origin_direct, origin_dns, origin_port, proxy_protocol, and argo_smart_routing. For TCP applications, tls may be "off" or "flexible"; UDP applications require tls "off".
+
+Example: [277b7815c871434b960b60729659000a]. *)
     origin_worker_name : string option;
         (** Name of the Worker origin. Omitted when the Worker is not found or its name cannot be resolved. *)
     origin_worker_status : Origin_worker_status.t option;
         (** Lookup status of the Worker origin. Unknown indicates that its name could not be resolved. Only returned for Worker origins. *)
     protocol : string;
-        [@ocaml.doc
-          "The port configuration at Cloudflare's edge. May specify a single \
-           port, for example [\"tcp/1000\"], or a range of ports, for example \
-           [\"tcp/1000-2000\"].\n\n\
-           Example: [tcp/22]."]
+        (** The port configuration at Cloudflare's edge. May specify a single port, for example ["tcp/1000"], or a range of ports, for example ["tcp/1000-2000"].
+
+Example: [tcp/22]. *)
     traffic_type : string option;
-        [@ocaml.doc
-          "Determines how traffic is sent to the origin. If absent or empty, \
-           defaults to \"direct\". Direct mode uses origin_direct. Worker mode \
-           requires origin_worker_id, TCP or UDP with a single port, and CNAME \
-           DNS; origin_worker_id and origin_direct are mutually exclusive. A \
-           PAYG zone may have at most one Worker application per transport \
-           (one TCP and one UDP); creating another for the same transport, or \
-           converting another application to Worker while that quota is full, \
-           is rejected with error code 11034 and HTTP status 400."]
+        (** Determines how traffic is sent to the origin. If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. *)
   }
 
   val jsont : t Jsont.t

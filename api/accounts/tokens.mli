@@ -12,13 +12,13 @@
 module Request_ip : sig
   type t = {
     in_ : string list option;
-        [@ocaml.doc
-          "List of IPv4/IPv6 CIDR addresses.\n\n\
-           Example: [[\"199.27.128.0/21\",\"2400:cb00::/32\"]]."]
+        (** List of IPv4/IPv6 CIDR addresses.
+
+Example: [["199.27.128.0/21","2400:cb00::/32"]]. *)
     not_in : string list option;
-        [@ocaml.doc
-          "List of IPv4/IPv6 CIDR addresses.\n\n\
-           Example: [[\"199.27.128.0/21\",\"2400:cb00::/32\"]]."]
+        (** List of IPv4/IPv6 CIDR addresses.
+
+Example: [["199.27.128.0/21","2400:cb00::/32"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -32,10 +32,9 @@ end
 module Condition : sig
   type t = {
     request_ip : Request_ip.t option;
-        [@ocaml.doc
-          "Client IP restrictions.\n\n\
-           Example: \
-           [{\"in\":[\"123.123.123.0/24\",\"2606:4700::/32\"],\"not_in\":[\"123.123.123.100/24\",\"2606:4700:4700::/48\"]}]."]
+        (** Client IP restrictions.
+
+Example: [{"in":["123.123.123.0/24","2606:4700::/32"],"not_in":["123.123.123.100/24","2606:4700:4700::/48"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -107,10 +106,9 @@ module Permission_group : sig
 
 Example: [6d7f2f5f5b1d4a0e9081fdc98d432fd1]. *)
     meta : Permission_group_meta.t option;
-        [@ocaml.doc
-          "Attributes associated to the permission group.\n\n\
-           Example: \
-           [{\"label\":\"load_balancer_admin\",\"scopes\":\"com.cloudflare.api.account\"}]."]
+        (** Attributes associated to the permission group.
+
+Example: [{"label":"load_balancer_admin","scopes":"com.cloudflare.api.account"}]. *)
     name : string option;
         (** Name of the permission group.
 
@@ -153,10 +151,9 @@ Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
     permission_groups : Permission_group.t list;
         (** A set of permission groups that are specified to the policy. *)
     resources : Resources.t;
-        [@ocaml.doc
-          "A list of resource names that the policy applies to.\n\n\
-           Example: \
-           [{\"com.cloudflare.api.account.zone.22b1de5f1c0e4b3ea97bb1e963b06a43\":\"*\"}]."]
+        (** A list of resource names that the policy applies to.
+
+Example: [{"com.cloudflare.api.account.zone.22b1de5f1c0e4b3ea97bb1e963b06a43":"*"}]. *)
   }
 
   val jsont : t Jsont.t

@@ -140,11 +140,9 @@ Example: [d5b0f326-1232-4452-8858-1089bd7168ef]. *)
 
 Example: [API]. *)
     metadata : Jsont.json option;
-        [@ocaml.doc
-          "An object which can lend more context to the action being logged. \
-           This is a flexible value and varies between different actions.\n\n\
-           Example: \
-           [{\"name\":\"security_level\",\"type\":\"firewall\",\"value\":\"high\",\"zone_name\":\"example.com\"}]."]
+        (** An object which can lend more context to the action being logged. This is a flexible value and varies between different actions.
+
+Example: [{"name":"security_level","type":"firewall","value":"high","zone_name":"example.com"}]. *)
     new_value : string option;
         (** The new value of the resource that was modified.
 

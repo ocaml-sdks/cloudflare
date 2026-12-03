@@ -22,9 +22,7 @@ Example: [ut_billing]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : string option;
-        [@ocaml.doc
-          "Enables Unique Transformations billing for the account. Note: once \
-           enabled, this setting cannot be set back to \"off\"."]
+        (** Enables Unique Transformations billing for the account. Note: once enabled, this setting cannot be set back to "off". *)
   }
 
   val jsont : t Jsont.t
@@ -44,9 +42,7 @@ end
 module Edit_body : sig
   type t = {
     value : string;
-        [@ocaml.doc
-          "Enables Unique Transformations billing for the account. Note: once \
-           enabled, this setting cannot be set back to \"off\"."]
+        (** Enables Unique Transformations billing for the account. Note: once enabled, this setting cannot be set back to "off". *)
   }
 
   val jsont : t Jsont.t
@@ -77,12 +73,12 @@ val edit :
   body:Edit_body.t ->
   unit ->
   Ut_billing_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Change Unique Transformations billing setting.\n\n\
-   Updates the Unique Transformations billing configuration for an account. \
-   When enabled, billing data is directed to the Transformations pipeline. \
-   Note: setting the value to \"off\" is not permitted once enabled.\n\n\
-   {b Request:} [PATCH /accounts/{account_id}/settings/ut-billing]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zone \
-   Settings Write, Workers Routes Write.\n\n\
-   @param account_id Identifier."]
+(** Change Unique Transformations billing setting.
+
+Updates the Unique Transformations billing configuration for an account. When enabled, billing data is directed to the Transformations pipeline. Note: setting the value to "off" is not permitted once enabled.
+
+{b Request:} [PATCH /accounts/{account_id}/settings/ut-billing]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Workers Routes Write.
+
+@param account_id Identifier. *)

@@ -14,6 +14,11 @@ module Devtools : sig
   (** JSON codec. *)
 end
 
+(** Controls whether Cloudflare uses range requests when fetching the response
+    from the origin.
+
+    - ["on"]: enable origin range requests for this request.
+    - ["off"]: disable origin range requests for this request. *)
 module Request_init_cf_properties_origin_range_requests : sig
   type t =
     | On
@@ -29,13 +34,16 @@ module Request_init_cf_properties_origin_range_requests : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls whether Cloudflare uses range requests when fetching the response \
-   from the origin.\n\n\
-   {ul\n\
-   {- [\"on\"]: enable origin range requests for this request.}\n\
-   {- [\"off\"]: disable origin range requests for this request.}}"]
 
+(** Controls how Workers Standard Vary handles a request header listed by an
+    origin [Vary] response header:
+
+    - ["normalize"]: normalize the request header value before it is used in the
+      cache variance key.
+    - ["passthrough"]: use the raw request header value in the cache variance
+      key.
+    - ["bypass"]: bypass cache when the header appears in the origin [Vary]
+      response header. *)
 module Request_init_cf_properties_vary_action : sig
   type t =
     | Normalize
@@ -52,16 +60,6 @@ module Request_init_cf_properties_vary_action : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls how Workers Standard Vary handles a request header listed by an \
-   origin [Vary] response header:\n\n\
-   {ul\n\
-   {- [\"normalize\"]: normalize the request header value before it is used in \
-   the cache variance key.}\n\
-   {- [\"passthrough\"]: use the raw request header value in the cache \
-   variance key.}\n\
-   {- [\"bypass\"]: bypass cache when the header appears in the origin [Vary] \
-   response header.}}"]
 
 (** Common Vary behavior for a single request header. *)
 module Request_init_cf_properties_vary_header : sig
@@ -170,6 +168,14 @@ module Request_init_cf_properties_vary : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Controls whether an outbound gRPC-web subrequest from this Worker is
+    converted to gRPC at the Cloudflare edge.
+
+    - ["passthrough"]: forward the subrequest unchanged as gRPC-web (default).
+    - ["convert"]: convert the gRPC-web subrequest to gRPC at the edge.
+
+    Provides per-request control over the same edge conversion behavior gated by
+    the [auto_grpc_convert] compatibility flag. *)
 module Request_init_cf_properties_grpc_web : sig
   type t =
     | Passthrough
@@ -185,15 +191,6 @@ module Request_init_cf_properties_grpc_web : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls whether an outbound gRPC-web subrequest from this Worker is \
-   converted to gRPC at the Cloudflare edge.\n\n\
-   {ul\n\
-   {- [\"passthrough\"]: forward the subrequest unchanged as gRPC-web \
-   (default).}\n\
-   {- [\"convert\"]: convert the gRPC-web subrequest to gRPC at the edge.}}\n\n\
-   Provides per-request control over the same edge conversion behavior gated \
-   by the [auto_grpc_convert] compatibility flag."]
 
 module Basic_image_transformations_gravity_coordinates_mode : sig
   type t =
@@ -252,6 +249,15 @@ module Request_init_cf_properties_image_gravity_2 : sig
   (** JSON codec. *)
 end
 
+(** When cropping with fit: "cover", this defines the side or point that should
+    be left uncropped. The value is either a string "left", "right", "top",
+    "bottom", "auto", or "center" (the default), or an object \{x, y\}
+    containing focal point coordinates in the original image expressed as
+    fractions ranging from 0.0 (top or left) to 1.0 (bottom or right), 0.5 being
+    the center. \{fit: "cover", gravity: "top"\} will crop bottom or left and
+    right sides as necessary, but won’t crop anything from the top. \{fit:
+    "cover", gravity: \{x:0.5, y:0.2\}\} will crop each side to preserve as much
+    as possible around a point at 20% of the height of the source image. *)
 module Request_init_cf_properties_image_gravity : sig
   type t =
     | Basic_image_transformations_gravity_coordinates of
@@ -263,17 +269,6 @@ module Request_init_cf_properties_image_gravity : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "When cropping with fit: \"cover\", this defines the side or point that \
-   should be left uncropped. The value is either a string \"left\", \"right\", \
-   \"top\", \"bottom\", \"auto\", or \"center\" (the default), or an object \
-   \\{x, y\\} containing focal point coordinates in the original image \
-   expressed as fractions ranging from 0.0 (top or left) to 1.0 (bottom or \
-   right), 0.5 being the center. \\{fit: \"cover\", gravity: \"top\"\\} will \
-   crop bottom or left and right sides as necessary, but won\226\128\153t crop \
-   anything from the top. \\{fit: \"cover\", gravity: \\{x:0.5, y:0.2\\}\\} \
-   will crop each side to preserve as much as possible around a point at 20% \
-   of the height of the source image."]
 
 (** Resizing mode as a string. It affects interpretation of width and height
     options:
@@ -399,7 +394,7 @@ end
 module Request_init_cf_properties_image_trim : sig
   type t =
     | With_top of Request_init_cf_properties_image_trim_with_top.t
-    | String of string
+    | Border
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -561,6 +556,18 @@ module Request_init_cf_properties_image_format : sig
   (** JSON codec. *)
 end
 
+(** What EXIF data should be preserved in the output image. Note that EXIF
+    rotation and embedded color profiles are always applied ("baked in" into the
+    image), and aren't affected by this option. Note that if the Polish feature
+    is enabled, all metadata may have been removed already and this option may
+    have no effect.
+
+    - keep: Preserve most of EXIF metadata, including GPS location if there's
+      any.
+    - copyright: Only keep the copyright tag, and discard everything else. This
+      is the default behavior for JPEG files.
+    - none: Discard all invisible EXIF metadata. Currently WebP and PNG output
+      formats always discard metadata. *)
 module Request_init_cf_properties_image_metadata : sig
   type t =
     | Keep
@@ -577,19 +584,6 @@ module Request_init_cf_properties_image_metadata : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "What EXIF data should be preserved in the output image. Note that EXIF \
-   rotation and embedded color profiles are always applied (\"baked in\" into \
-   the image), and aren't affected by this option. Note that if the Polish \
-   feature is enabled, all metadata may have been removed already and this \
-   option may have no effect.\n\n\
-   {ul\n\
-   {- keep: Preserve most of EXIF metadata, including GPS location if there's \
-   any.}\n\
-   {- copyright: Only keep the copyright tag, and discard everything else. \
-   This is the default behavior for JPEG files.}\n\
-   {- none: Discard all invisible EXIF metadata. Currently WebP and PNG output \
-   formats always discard metadata.}}"]
 
 module Request_init_cf_properties_image_draw_repeat_2 : sig
   type t =
@@ -607,6 +601,12 @@ module Request_init_cf_properties_image_draw_repeat_2 : sig
   (** JSON codec. *)
 end
 
+(** - If set to true, the overlay image will be tiled to cover the entire area.
+      This is useful for stock-photo-like watermarks.
+    - If set to "x", the overlay image will be tiled horizontally only (form a
+      line).
+    - If set to "y", the overlay image will be tiled vertically only (form a
+      line). *)
 module Request_init_cf_properties_image_draw_repeat : sig
   type t =
     | Bool of bool
@@ -617,14 +617,6 @@ module Request_init_cf_properties_image_draw_repeat : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "{ul\n\
-   {- If set to true, the overlay image will be tiled to cover the entire \
-   area. This is useful for stock-photo-like watermarks.}\n\
-   {- If set to \"x\", the overlay image will be tiled horizontally only (form \
-   a line).}\n\
-   {- If set to \"y\", the overlay image will be tiled vertically only (form a \
-   line).}}"]
 
 (** How to combine the foreground and backdrop pixels to create the result *)
 module Request_init_cf_properties_image_draw_composite : sig
@@ -654,18 +646,16 @@ module Request_init_cf_properties_image_draw : sig
     height : float option;
         (** Maximum height in image pixels. The value must be an integer. *)
     gravity : Request_init_cf_properties_image_gravity.t option;
-        [@ocaml.doc
-          "When cropping with fit: \"cover\", this defines the side or point \
-           that should be left uncropped. The value is either a string \
-           \"left\", \"right\", \"top\", \"bottom\", \"auto\", or \"center\" \
-           (the default), or an object \\{x, y\\} containing focal point \
-           coordinates in the original image expressed as fractions ranging \
-           from 0.0 (top or left) to 1.0 (bottom or right), 0.5 being the \
-           center. \\{fit: \"cover\", gravity: \"top\"\\} will crop bottom or \
-           left and right sides as necessary, but won\226\128\153t crop \
-           anything from the top. \\{fit: \"cover\", gravity: \\{x:0.5, \
-           y:0.2\\}\\} will crop each side to preserve as much as possible \
-           around a point at 20% of the height of the source image."]
+        (** When cropping with fit: "cover", this defines the side or point that
+            should be left uncropped. The value is either a string "left",
+            "right", "top", "bottom", "auto", or "center" (the default), or an
+            object \{x, y\} containing focal point coordinates in the original
+            image expressed as fractions ranging from 0.0 (top or left) to 1.0
+            (bottom or right), 0.5 being the center. \{fit: "cover", gravity:
+            "top"\} will crop bottom or left and right sides as necessary, but
+            won’t crop anything from the top. \{fit: "cover", gravity: \{x:0.5,
+            y:0.2\}\} will crop each side to preserve as much as possible around
+            a point at 20% of the height of the source image. *)
     zoom : float option;
         (** Specifies how closely the image is cropped toward detected faces
             when combined with the gravity=face option. Accepts a valid range
@@ -765,10 +755,9 @@ module Request_init_cf_properties_image_draw : sig
             Border width takes dpr into account, and can be specified either
             using a single width property, or individually for each side. *)
     segment : string option;
-        [@ocaml.doc
-          "Image segmentation using artificial intelligence models. Sets \
-           pixels not within selected segment area to transparent e.g \
-           \"foreground\" sets every background pixel as transparent."]
+        (** Image segmentation using artificial intelligence models. Sets pixels
+            not within selected segment area to transparent e.g "foreground"
+            sets every background pixel as transparent. *)
     upscale : Request_init_cf_properties_image_upscale.t option;
         (** Controls the algorithm used when an image needs to be enlarged. This
             parameter works with any fit mode that upscales, such as [contain],
@@ -788,14 +777,12 @@ module Request_init_cf_properties_image_draw : sig
         (** Floating-point number between 0 (transparent) and 1 (opaque). For
             example, opacity: 0.5 makes overlay semitransparent. *)
     repeat : Request_init_cf_properties_image_draw_repeat.t option;
-        [@ocaml.doc
-          "{ul\n\
-           {- If set to true, the overlay image will be tiled to cover the \
-           entire area. This is useful for stock-photo-like watermarks.}\n\
-           {- If set to \"x\", the overlay image will be tiled horizontally \
-           only (form a line).}\n\
-           {- If set to \"y\", the overlay image will be tiled vertically only \
-           (form a line).}}"]
+        (** - If set to true, the overlay image will be tiled to cover the
+              entire area. This is useful for stock-photo-like watermarks.
+            - If set to "x", the overlay image will be tiled horizontally only
+              (form a line).
+            - If set to "y", the overlay image will be tiled vertically only
+              (form a line). *)
     composite : Request_init_cf_properties_image_draw_composite.t option;
         (** How to combine the foreground and backdrop pixels to create the
             result *)
@@ -857,18 +844,16 @@ module Request_init_cf_properties_image : sig
     height : float option;
         (** Maximum height in image pixels. The value must be an integer. *)
     gravity : Request_init_cf_properties_image_gravity.t option;
-        [@ocaml.doc
-          "When cropping with fit: \"cover\", this defines the side or point \
-           that should be left uncropped. The value is either a string \
-           \"left\", \"right\", \"top\", \"bottom\", \"auto\", or \"center\" \
-           (the default), or an object \\{x, y\\} containing focal point \
-           coordinates in the original image expressed as fractions ranging \
-           from 0.0 (top or left) to 1.0 (bottom or right), 0.5 being the \
-           center. \\{fit: \"cover\", gravity: \"top\"\\} will crop bottom or \
-           left and right sides as necessary, but won\226\128\153t crop \
-           anything from the top. \\{fit: \"cover\", gravity: \\{x:0.5, \
-           y:0.2\\}\\} will crop each side to preserve as much as possible \
-           around a point at 20% of the height of the source image."]
+        (** When cropping with fit: "cover", this defines the side or point that
+            should be left uncropped. The value is either a string "left",
+            "right", "top", "bottom", "auto", or "center" (the default), or an
+            object \{x, y\} containing focal point coordinates in the original
+            image expressed as fractions ranging from 0.0 (top or left) to 1.0
+            (bottom or right), 0.5 being the center. \{fit: "cover", gravity:
+            "top"\} will crop bottom or left and right sides as necessary, but
+            won’t crop anything from the top. \{fit: "cover", gravity: \{x:0.5,
+            y:0.2\}\} will crop each side to preserve as much as possible around
+            a point at 20% of the height of the source image. *)
     zoom : float option;
         (** Specifies how closely the image is cropped toward detected faces
             when combined with the gravity=face option. Accepts a valid range
@@ -968,10 +953,9 @@ module Request_init_cf_properties_image : sig
             Border width takes dpr into account, and can be specified either
             using a single width property, or individually for each side. *)
     segment : string option;
-        [@ocaml.doc
-          "Image segmentation using artificial intelligence models. Sets \
-           pixels not within selected segment area to transparent e.g \
-           \"foreground\" sets every background pixel as transparent."]
+        (** Image segmentation using artificial intelligence models. Sets pixels
+            not within selected segment area to transparent e.g "foreground"
+            sets every background pixel as transparent. *)
     upscale : Request_init_cf_properties_image_upscale.t option;
         (** Controls the algorithm used when an image needs to be enlarged. This
             parameter works with any fit mode that upscales, such as [contain],
@@ -1001,28 +985,26 @@ module Request_init_cf_properties_image : sig
             - jpeg: generate images in JPEG format.
             - png: generate images in PNG format. *)
     anim : bool option;
-        [@ocaml.doc
-          "Whether to preserve animation frames from input files. Default is \
-           true. Setting it to false reduces animations to still images. This \
-           setting is recommended when enlarging images or processing \
-           arbitrary user content, because large GIF animations can weigh tens \
-           or even hundreds of megabytes. It is also useful to set anim:false \
-           when using format:\"json\" to get the response quicker without the \
-           number of frames."]
+        (** Whether to preserve animation frames from input files. Default is
+            true. Setting it to false reduces animations to still images. This
+            setting is recommended when enlarging images or processing arbitrary
+            user content, because large GIF animations can weigh tens or even
+            hundreds of megabytes. It is also useful to set anim:false when
+            using format:"json" to get the response quicker without the number
+            of frames. *)
     metadata : Request_init_cf_properties_image_metadata.t option;
-        [@ocaml.doc
-          "What EXIF data should be preserved in the output image. Note that \
-           EXIF rotation and embedded color profiles are always applied \
-           (\"baked in\" into the image), and aren't affected by this option. \
-           Note that if the Polish feature is enabled, all metadata may have \
-           been removed already and this option may have no effect.\n\n\
-           {ul\n\
-           {- keep: Preserve most of EXIF metadata, including GPS location if \
-           there's any.}\n\
-           {- copyright: Only keep the copyright tag, and discard everything \
-           else. This is the default behavior for JPEG files.}\n\
-           {- none: Discard all invisible EXIF metadata. Currently WebP and \
-           PNG output formats always discard metadata.}}"]
+        (** What EXIF data should be preserved in the output image. Note that
+            EXIF rotation and embedded color profiles are always applied ("baked
+            in" into the image), and aren't affected by this option. Note that
+            if the Polish feature is enabled, all metadata may have been removed
+            already and this option may have no effect.
+
+            - keep: Preserve most of EXIF metadata, including GPS location if
+              there's any.
+            - copyright: Only keep the copyright tag, and discard everything
+              else. This is the default behavior for JPEG files.
+            - none: Discard all invisible EXIF metadata. Currently WebP and PNG
+              output formats always discard metadata. *)
     draw : Request_init_cf_properties_image_draw.t list option;
         (** Overlays are drawn in the order they appear in the array (last array
             entry is the topmost layer). *)
@@ -1124,12 +1106,12 @@ module Request_init_cf_properties : sig
   type t = {
     cache_everything : bool option;
     cache_key : string option;
-        [@ocaml.doc
-          "A request's cache key is what determines if two requests are \"the \
-           same\" for caching purposes. If a request has the same cache key as \
-           some previous request, then we can serve the same cached response \
-           for both. (e.g. 'some-key')\n\n\
-           Only available for Enterprise customers."]
+        (** A request's cache key is what determines if two requests are "the
+            same" for caching purposes. If a request has the same cache key as
+            some previous request, then we can serve the same cached response
+            for both. (e.g. 'some-key')
+
+            Only available for Enterprise customers. *)
     cache_tags : string list option;
         (** This allows you to append additional Cache-Tag response headers to
             the origin response without modifications to the origin server. This
@@ -1146,12 +1128,11 @@ module Request_init_cf_properties : sig
             '500-599': 0 \}) *)
     origin_range_requests :
       Request_init_cf_properties_origin_range_requests.t option;
-        [@ocaml.doc
-          "Controls whether Cloudflare uses range requests when fetching the \
-           response from the origin.\n\n\
-           {ul\n\
-           {- [\"on\"]: enable origin range requests for this request.}\n\
-           {- [\"off\"]: disable origin range requests for this request.}}"]
+        (** Controls whether Cloudflare uses range requests when fetching the
+            response from the origin.
+
+            - ["on"]: enable origin range requests for this request.
+            - ["off"]: disable origin range requests for this request. *)
     vary : Request_init_cf_properties_vary.t option;
         (** Controls how responses with a [Vary] header are cached for this
             request. *)
@@ -1187,16 +1168,15 @@ module Request_init_cf_properties : sig
     scrape_shield : bool option;
     apps : bool option;
     grpc_web : Request_init_cf_properties_grpc_web.t option;
-        [@ocaml.doc
-          "Controls whether an outbound gRPC-web subrequest from this Worker \
-           is converted to gRPC at the Cloudflare edge.\n\n\
-           {ul\n\
-           {- [\"passthrough\"]: forward the subrequest unchanged as gRPC-web \
-           (default).}\n\
-           {- [\"convert\"]: convert the gRPC-web subrequest to gRPC at the \
-           edge.}}\n\n\
-           Provides per-request control over the same edge conversion behavior \
-           gated by the [auto_grpc_convert] compatibility flag."]
+        (** Controls whether an outbound gRPC-web subrequest from this Worker is
+            converted to gRPC at the Cloudflare edge.
+
+            - ["passthrough"]: forward the subrequest unchanged as gRPC-web
+              (default).
+            - ["convert"]: convert the gRPC-web subrequest to gRPC at the edge.
+
+            Provides per-request control over the same edge conversion behavior
+            gated by the [auto_grpc_convert] compatibility flag. *)
     image : Request_init_cf_properties_image.t option;
     minify : Request_init_cf_properties_image_minify.t option;
     mirage : bool option;
@@ -1373,6 +1353,10 @@ module Incoming_request_cf_properties_tls_client_auth_cert_verified : sig
   (** JSON codec. *)
 end
 
+(** The presented certificate's revokation status.
+
+    - A value of ["1"] indicates the certificate has been revoked
+    - A value of ["0"] indicates the certificate has not been revoked *)
 module Incoming_request_cf_properties_tls_client_auth_cert_revoked : sig
   type t =
     | M1
@@ -1388,11 +1372,6 @@ module Incoming_request_cf_properties_tls_client_auth_cert_revoked : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The presented certificate's revokation status.\n\n\
-   {ul\n\
-   {- A value of [\"1\"] indicates the certificate has been revoked}\n\
-   {- A value of [\"0\"] indicates the certificate has not been revoked}}"]
 
 (** Data about the incoming request's TLS certificate *)
 module Incoming_request_cf_properties_tls_client_auth : sig
@@ -1402,12 +1381,10 @@ module Incoming_request_cf_properties_tls_client_auth : sig
         (** Result of certificate verification. *)
     cert_revoked :
       Incoming_request_cf_properties_tls_client_auth_cert_revoked.t;
-        [@ocaml.doc
-          "The presented certificate's revokation status.\n\n\
-           {ul\n\
-           {- A value of [\"1\"] indicates the certificate has been revoked}\n\
-           {- A value of [\"0\"] indicates the certificate has not been \
-           revoked}}"]
+        (** The presented certificate's revokation status.
+
+            - A value of ["1"] indicates the certificate has been revoked
+            - A value of ["0"] indicates the certificate has not been revoked *)
     cert_issuer_dn : string;
         (** The certificate issuer's
             {{:https://knowledge.digicert.com/generalinformation/INFO1745.html}
@@ -1551,6 +1528,18 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Information about the client certificate presented to Cloudflare.
+
+    This is populated when the incoming request is served over TLS using either
+    Cloudflare Access or API Shield (mTLS) and the presented SSL certificate has
+    a valid
+    {{:https://ldapwiki.com/wiki/Certificate%20Serial%20Number} Certificate
+     Serial Number} (i.e., not [null] or [""]).
+
+    Otherwise, a set of placeholder values are used.
+
+    The property [certPresented] will be set to ["1"] when the object is
+    populated (i.e. the above conditions were met). *)
 module Fetch_init_cf_with_colo_tls_client_auth : sig
   type case =
     | M1 of Incoming_request_cf_properties_tls_client_auth.t
@@ -1570,15 +1559,6 @@ module Fetch_init_cf_with_colo_tls_client_auth : sig
   val make : cert_presented:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Information about the client certificate presented to Cloudflare.\n\n\
-   This is populated when the incoming request is served over TLS using either \
-   Cloudflare Access or API Shield (mTLS) and the presented SSL certificate \
-   has a valid {{:https://ldapwiki.com/wiki/Certificate%20Serial%20Number} \
-   Certificate Serial Number} (i.e., not [null] or [\"\"]).\n\n\
-   Otherwise, a set of placeholder values are used.\n\n\
-   The property [certPresented] will be set to [\"1\"] when the object is \
-   populated (i.e. the above conditions were met)."]
 
 module Fetch_init_cf_with_colo : sig
   type t = {
@@ -1605,20 +1585,17 @@ module Fetch_init_cf_with_colo : sig
             For workers with no upstream, this will always be [1]. *)
     http_protocol : string;  (** The HTTP Protocol the request used. *)
     request_priority : string;
-        [@ocaml.doc
-          "The browser-requested prioritization information in the request \
-           object.\n\n\
-           If no information was set, defaults to the empty string [\"\"]"]
+        (** The browser-requested prioritization information in the request
+            object.
+
+            If no information was set, defaults to the empty string [""] *)
     tls_version : string;
-        [@ocaml.doc
-          "The TLS version of the connection to Cloudflare. In requests served \
-           over plaintext (without TLS), this property is the empty string \
-           [\"\"]."]
+        (** The TLS version of the connection to Cloudflare. In requests served
+            over plaintext (without TLS), this property is the empty string
+            [""]. *)
     tls_cipher : string;
-        [@ocaml.doc
-          "The cipher for the connection to Cloudflare. In requests served \
-           over plaintext (without TLS), this property is the empty string \
-           [\"\"]."]
+        (** The cipher for the connection to Cloudflare. In requests served over
+            plaintext (without TLS), this property is the empty string [""]. *)
     tls_exported_authenticator :
       Incoming_request_cf_properties_exported_authenticator_metadata.t option;
         (** Metadata containing the
@@ -1642,16 +1619,19 @@ module Fetch_init_cf_with_colo : sig
             {{:(https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/domain-support/custom-metadata/)}
              required steps to enable it}. *)
     country : string option;
-        [@ocaml.doc
-          "The {{:https://www.iso.org/iso-3166-country-codes.html} ISO 3166-1 \
-           Alpha 2} country code the request originated from.\n\n\
-           If your worker is \
-           {{:https://support.cloudflare.com/hc/en-us/articles/203306930-Understanding-Cloudflare-Tor-support-and-Onion-Routing} \
-           configured to accept TOR connections}, this may also be [\"T1\"], \
-           indicating a request that originated over TOR.\n\n\
-           If Cloudflare is unable to determine where the request originated \
-           this property is omitted.\n\n\
-           The country code [\"T1\"] is used for requests originating on TOR."]
+        (** The
+            {{:https://www.iso.org/iso-3166-country-codes.html} ISO 3166-1 Alpha
+             2} country code the request originated from.
+
+            If your worker is
+            {{:https://support.cloudflare.com/hc/en-us/articles/203306930-Understanding-Cloudflare-Tor-support-and-Onion-Routing}
+             configured to accept TOR connections}, this may also be ["T1"],
+            indicating a request that originated over TOR.
+
+            If Cloudflare is unable to determine where the request originated
+            this property is omitted.
+
+            The country code ["T1"] is used for requests originating on TOR. *)
     is_eu_country : string option;
         (** If present, this property indicates that the request originated in
             the EU *)
@@ -1671,16 +1651,18 @@ module Fetch_init_cf_with_colo : sig
             with the IP address of the incoming request *)
     metro_code : string option;  (** Metro code (DMA) of the incoming request *)
     tls_client_auth : Fetch_init_cf_with_colo_tls_client_auth.t;
-        [@ocaml.doc
-          "Information about the client certificate presented to Cloudflare.\n\n\
-           This is populated when the incoming request is served over TLS \
-           using either Cloudflare Access or API Shield (mTLS) and the \
-           presented SSL certificate has a valid \
-           {{:https://ldapwiki.com/wiki/Certificate%20Serial%20Number} \
-           Certificate Serial Number} (i.e., not [null] or [\"\"]).\n\n\
-           Otherwise, a set of placeholder values are used.\n\n\
-           The property [certPresented] will be set to [\"1\"] when the object \
-           is populated (i.e. the above conditions were met)."]
+        (** Information about the client certificate presented to Cloudflare.
+
+            This is populated when the incoming request is served over TLS using
+            either Cloudflare Access or API Shield (mTLS) and the presented SSL
+            certificate has a valid
+            {{:https://ldapwiki.com/wiki/Certificate%20Serial%20Number}
+             Certificate Serial Number} (i.e., not [null] or [""]).
+
+            Otherwise, a set of placeholder values are used.
+
+            The property [certPresented] will be set to ["1"] when the object is
+            populated (i.e. the above conditions were met). *)
   }
 
   val jsont : t Jsont.t
@@ -2156,15 +2138,13 @@ module Screenshot_options : sig
         (** Adds [<script>] tags into the page with the desired URL or content.
         *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
+        (** Adds [<link rel="stylesheet">] or [<style>] tags into the page. *)
     authenticate : Screenshot_options_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     cookies : Screenshot_options_cookies_item.t list option;
         (** Set cookies before navigating. *)
     emulate_media_type : string option;
-        [@ocaml.doc
-          "Emulate a specific CSS media type (e.g. [\"screen\"], [\"print\"])."]
+        (** Emulate a specific CSS media type (e.g. ["screen"], ["print"]). *)
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
@@ -2203,7 +2183,7 @@ module Screenshot_options : sig
         (** Render with an alternate browser backend instead of the default one.
         *)
     url : string option;
-        [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
+        (** URL to navigate to, e.g. ["https://example.com"]. *)
     html : string option;  (** Set the HTML content of the page directly. *)
     selector : string option;  (** CSS selector of the element to screenshot. *)
     scroll_page : bool option;
@@ -2352,15 +2332,13 @@ module Pdf_options : sig
         (** Adds [<script>] tags into the page with the desired URL or content.
         *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
+        (** Adds [<link rel="stylesheet">] or [<style>] tags into the page. *)
     authenticate : Screenshot_options_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     cookies : Screenshot_options_cookies_item.t list option;
         (** Set cookies before navigating. *)
     emulate_media_type : string option;
-        [@ocaml.doc
-          "Emulate a specific CSS media type (e.g. [\"screen\"], [\"print\"])."]
+        (** Emulate a specific CSS media type (e.g. ["screen"], ["print"]). *)
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
@@ -2399,7 +2377,7 @@ module Pdf_options : sig
         (** Render with an alternate browser backend instead of the default one.
         *)
     url : string option;
-        [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
+        (** URL to navigate to, e.g. ["https://example.com"]. *)
     html : string option;  (** Set the HTML content of the page directly. *)
     pdf_options : Pdf_options_pdf_options.t option;
   }
@@ -2444,15 +2422,13 @@ module Content_options : sig
         (** Adds [<script>] tags into the page with the desired URL or content.
         *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
+        (** Adds [<link rel="stylesheet">] or [<style>] tags into the page. *)
     authenticate : Screenshot_options_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     cookies : Screenshot_options_cookies_item.t list option;
         (** Set cookies before navigating. *)
     emulate_media_type : string option;
-        [@ocaml.doc
-          "Emulate a specific CSS media type (e.g. [\"screen\"], [\"print\"])."]
+        (** Emulate a specific CSS media type (e.g. ["screen"], ["print"]). *)
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
@@ -2491,7 +2467,7 @@ module Content_options : sig
         (** Render with an alternate browser backend instead of the default one.
         *)
     url : string option;
-        [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
+        (** URL to navigate to, e.g. ["https://example.com"]. *)
     html : string option;  (** Set the HTML content of the page directly. *)
   }
 
@@ -2542,15 +2518,13 @@ module Scrape_options : sig
         (** Adds [<script>] tags into the page with the desired URL or content.
         *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
+        (** Adds [<link rel="stylesheet">] or [<style>] tags into the page. *)
     authenticate : Screenshot_options_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     cookies : Screenshot_options_cookies_item.t list option;
         (** Set cookies before navigating. *)
     emulate_media_type : string option;
-        [@ocaml.doc
-          "Emulate a specific CSS media type (e.g. [\"screen\"], [\"print\"])."]
+        (** Emulate a specific CSS media type (e.g. ["screen"], ["print"]). *)
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
@@ -2589,7 +2563,7 @@ module Scrape_options : sig
         (** Render with an alternate browser backend instead of the default one.
         *)
     url : string option;
-        [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
+        (** URL to navigate to, e.g. ["https://example.com"]. *)
     html : string option;  (** Set the HTML content of the page directly. *)
     elements : Scrape_options_elements_item.t list;
         (** CSS selectors to scrape. At least one element is required. *)
@@ -2633,15 +2607,13 @@ module Links_options : sig
         (** Adds [<script>] tags into the page with the desired URL or content.
         *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
+        (** Adds [<link rel="stylesheet">] or [<style>] tags into the page. *)
     authenticate : Screenshot_options_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     cookies : Screenshot_options_cookies_item.t list option;
         (** Set cookies before navigating. *)
     emulate_media_type : string option;
-        [@ocaml.doc
-          "Emulate a specific CSS media type (e.g. [\"screen\"], [\"print\"])."]
+        (** Emulate a specific CSS media type (e.g. ["screen"], ["print"]). *)
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
@@ -2680,7 +2652,7 @@ module Links_options : sig
         (** Render with an alternate browser backend instead of the default one.
         *)
     url : string option;
-        [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
+        (** URL to navigate to, e.g. ["https://example.com"]. *)
     html : string option;  (** Set the HTML content of the page directly. *)
     visible_links_only : bool option;
         (** When true, only return links that are visible on the page. *)
@@ -2774,15 +2746,13 @@ module Snapshot_options : sig
         (** Adds [<script>] tags into the page with the desired URL or content.
         *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
+        (** Adds [<link rel="stylesheet">] or [<style>] tags into the page. *)
     authenticate : Screenshot_options_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     cookies : Screenshot_options_cookies_item.t list option;
         (** Set cookies before navigating. *)
     emulate_media_type : string option;
-        [@ocaml.doc
-          "Emulate a specific CSS media type (e.g. [\"screen\"], [\"print\"])."]
+        (** Emulate a specific CSS media type (e.g. ["screen"], ["print"]). *)
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
@@ -2821,7 +2791,7 @@ module Snapshot_options : sig
         (** Render with an alternate browser backend instead of the default one.
         *)
     url : string option;
-        [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
+        (** URL to navigate to, e.g. ["https://example.com"]. *)
     html : string option;  (** Set the HTML content of the page directly. *)
     formats : Snapshot_format.t list option;
         (** Which representations of the page to return. At least two distinct
@@ -2866,9 +2836,8 @@ end
 module Json_options_custom_ai_item : sig
   type t = {
     model : string;
-        [@ocaml.doc
-          "Model ID in [<provider>/<model_name>] format, e.g. \
-           [\"workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast\"]."]
+        (** Model ID in [<provider>/<model_name>] format, e.g.
+            ["workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast"]. *)
     authorization : string option;
         (** Bearer token. Not needed for workers-ai models. *)
   }
@@ -2898,15 +2867,13 @@ module Json_options : sig
         (** Adds [<script>] tags into the page with the desired URL or content.
         *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
+        (** Adds [<link rel="stylesheet">] or [<style>] tags into the page. *)
     authenticate : Screenshot_options_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     cookies : Screenshot_options_cookies_item.t list option;
         (** Set cookies before navigating. *)
     emulate_media_type : string option;
-        [@ocaml.doc
-          "Emulate a specific CSS media type (e.g. [\"screen\"], [\"print\"])."]
+        (** Emulate a specific CSS media type (e.g. ["screen"], ["print"]). *)
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
@@ -2945,7 +2912,7 @@ module Json_options : sig
         (** Render with an alternate browser backend instead of the default one.
         *)
     url : string option;
-        [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
+        (** URL to navigate to, e.g. ["https://example.com"]. *)
     html : string option;  (** Set the HTML content of the page directly. *)
     custom_ai : Json_options_custom_ai_item.t list option;
         (** Custom AI models to try in order. Max 3. Falls back to next on
@@ -2998,15 +2965,13 @@ module Markdown_options : sig
         (** Adds [<script>] tags into the page with the desired URL or content.
         *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
+        (** Adds [<link rel="stylesheet">] or [<style>] tags into the page. *)
     authenticate : Screenshot_options_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     cookies : Screenshot_options_cookies_item.t list option;
         (** Set cookies before navigating. *)
     emulate_media_type : string option;
-        [@ocaml.doc
-          "Emulate a specific CSS media type (e.g. [\"screen\"], [\"print\"])."]
+        (** Emulate a specific CSS media type (e.g. ["screen"], ["print"]). *)
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
@@ -3045,7 +3010,7 @@ module Markdown_options : sig
         (** Render with an alternate browser backend instead of the default one.
         *)
     url : string option;
-        [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
+        (** URL to navigate to, e.g. ["https://example.com"]. *)
     html : string option;  (** Set the HTML content of the page directly. *)
   }
 
@@ -3087,15 +3052,13 @@ module Accessibility_tree_options : sig
         (** Adds [<script>] tags into the page with the desired URL or content.
         *)
     add_style_tag : Screenshot_options_add_style_tag_item.t list option;
-        [@ocaml.doc
-          "Adds [<link rel=\"stylesheet\">] or [<style>] tags into the page."]
+        (** Adds [<link rel="stylesheet">] or [<style>] tags into the page. *)
     authenticate : Screenshot_options_authenticate.t option;
         (** Provide credentials for HTTP authentication. *)
     cookies : Screenshot_options_cookies_item.t list option;
         (** Set cookies before navigating. *)
     emulate_media_type : string option;
-        [@ocaml.doc
-          "Emulate a specific CSS media type (e.g. [\"screen\"], [\"print\"])."]
+        (** Emulate a specific CSS media type (e.g. ["screen"], ["print"]). *)
     goto_options : Screenshot_options_goto_options.t option;
         (** Navigation options. *)
     reject_request_pattern : string list option;
@@ -3134,7 +3097,7 @@ module Accessibility_tree_options : sig
         (** Render with an alternate browser backend instead of the default one.
         *)
     url : string option;
-        [@ocaml.doc "URL to navigate to, e.g. [\"https://example.com\"]."]
+        (** URL to navigate to, e.g. ["https://example.com"]. *)
     html : string option;  (** Set the HTML content of the page directly. *)
     interesting_only : bool option;
         (** When true, prune nodes that carry no semantic meaning, such as

@@ -42,6 +42,7 @@ module Catalog_maintenance_state : sig
   (** JSON codec. *)
 end
 
+(** Sets the target file size for compaction in megabytes. Defaults to "128". *)
 module Catalog_target_file_size : sig
   type t =
     | M64
@@ -59,8 +60,6 @@ module Catalog_target_file_size : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Sets the target file size for compaction in megabytes. Defaults to \"128\"."]
 
 (** Configures compaction for catalog maintenance. *)
 module Catalog_compaction_config : sig
@@ -70,10 +69,9 @@ module Catalog_compaction_config : sig
 
 Example: [enabled]. *)
     target_size_mb : Catalog_target_file_size.t;
-        [@ocaml.doc
-          "Sets the target file size for compaction in megabytes. Defaults to \
-           \"128\".\n\n\
-           Example: [128]."]
+        (** Sets the target file size for compaction in megabytes. Defaults to "128".
+
+Example: [128]. *)
   }
 
   val jsont : t Jsont.t
@@ -91,13 +89,9 @@ end
 module Snapshot_expiration_config : sig
   type t = {
     max_snapshot_age : string;
-        [@ocaml.doc
-          "Specifies the maximum age for snapshots. The system deletes \
-           snapshots older than this age. Format: <number><unit> where unit is \
-           d (days), h (hours), m (minutes), or s (seconds). Examples: \"7d\" \
-           (7 days), \"48h\" (48 hours), \"2880m\" (2,880 minutes). Defaults \
-           to \"7d\".\n\n\
-           Example: [7d]."]
+        (** Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "7d".
+
+Example: [7d]. *)
     min_snapshots_to_keep : int64;
         (** Specifies the minimum number of snapshots to retain. Defaults to 100.
 

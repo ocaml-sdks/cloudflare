@@ -34,6 +34,19 @@ module Index_info : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Metadata return levels for a Vectorize query.
+
+    Default to "none".
+
+    - [all]: Full metadata for the vector return set, including all fields
+      (including those un-indexed) without truncation. This is a more expensive
+      retrieval, as it requires additional fetching & reading of un-indexed
+      data.
+    - [indexed]: Return all metadata fields configured for indexing in the
+      vector return set. This level of retrieval is "free" in that no additional
+      overhead is incurred returning this data. However, note that indexed
+      metadata is subject to truncation (especially for larger strings).
+    - [none]: No indexed metadata will be returned. *)
 module Metadata_retrieval_level : sig
   type t =
     | All
@@ -50,36 +63,24 @@ module Metadata_retrieval_level : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Metadata return levels for a Vectorize query.\n\n\
-   Default to \"none\".\n\n\
-   {ul\n\
-   {- [all]: Full metadata for the vector return set, including all fields \
-   (including those un-indexed) without truncation. This is a more expensive \
-   retrieval, as it requires additional fetching & reading of un-indexed data.}\n\
-   {- [indexed]: Return all metadata fields configured for indexing in the \
-   vector return set. This level of retrieval is \"free\" in that no \
-   additional overhead is incurred returning this data. However, note that \
-   indexed metadata is subject to truncation (especially for larger strings).}\n\
-   {- [none]: No indexed metadata will be returned.}}"]
 
 module Query_options_return_metadata : sig
   type t =
     | Metadata_retrieval_level of Metadata_retrieval_level.t
-        [@ocaml.doc
-          "Metadata return levels for a Vectorize query.\n\n\
-           Default to \"none\".\n\n\
-           {ul\n\
-           {- [all]: Full metadata for the vector return set, including all \
-           fields (including those un-indexed) without truncation. This is a \
-           more expensive retrieval, as it requires additional fetching & \
-           reading of un-indexed data.}\n\
-           {- [indexed]: Return all metadata fields configured for indexing in \
-           the vector return set. This level of retrieval is \"free\" in that \
-           no additional overhead is incurred returning this data. However, \
-           note that indexed metadata is subject to truncation (especially for \
-           larger strings).}\n\
-           {- [none]: No indexed metadata will be returned.}}"]
+        (** Metadata return levels for a Vectorize query.
+
+            Default to "none".
+
+            - [all]: Full metadata for the vector return set, including all
+              fields (including those un-indexed) without truncation. This is a
+              more expensive retrieval, as it requires additional fetching &
+              reading of un-indexed data.
+            - [indexed]: Return all metadata fields configured for indexing in
+              the vector return set. This level of retrieval is "free" in that
+              no additional overhead is incurred returning this data. However,
+              note that indexed metadata is subject to truncation (especially
+              for larger strings).
+            - [none]: No indexed metadata will be returned. *)
     | Bool of bool
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 

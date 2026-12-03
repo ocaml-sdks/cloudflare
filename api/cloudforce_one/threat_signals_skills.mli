@@ -89,6 +89,7 @@ module List_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Optional label; does not affect execution. Defaults to "summary". *)
 module Create_body_type : sig
   type t =
     | Summary
@@ -104,8 +105,6 @@ module Create_body_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Optional label; does not affect execution. Defaults to \"summary\"."]
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
@@ -116,9 +115,9 @@ module Create_body : sig
     prompt : string;
         (** AI prompt (1–4000 characters) defining the skill's instructions. *)
     type_ : Create_body_type.t option;
-        [@ocaml.doc
-          "Optional label; does not affect execution. Defaults to \"summary\".\n\n\
-           Example: [summary]."]
+        (** Optional label; does not affect execution. Defaults to "summary".
+
+Example: [summary]. *)
   }
 
   val jsont : t Jsont.t

@@ -211,9 +211,7 @@ module Summary_result : sig
   type t = {
     meta : Summary_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"CurveP256\":\"99.1234\",\"CurveP384\":\"85.5678\",\"CurveP521\":\"45.9012\",\"X25519\":\"98.3456\",\"X25519MLKEM768\":\"12.7890\"}]."]
+        (** Example: [{"CurveP256":"99.1234","CurveP384":"85.5678","CurveP521":"45.9012","X25519":"98.3456","X25519MLKEM768":"12.7890"}]. *)
   }
 
   val jsont : t Jsont.t

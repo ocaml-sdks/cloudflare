@@ -22,10 +22,9 @@ Example: [image_resizing_allowed_origins]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : string option;
-        [@ocaml.doc
-          "Comma-separated list of allowed origin domains for image and video \
-           transformations. Use \"*\" to allow all origins (default).\n\n\
-           Example: [example.com,cdn.example.com]."]
+        (** Comma-separated list of allowed origin domains for image and video transformations. Use "*" to allow all origins (default).
+
+Example: [example.com,cdn.example.com]. *)
   }
 
   val jsont : t Jsont.t
@@ -45,10 +44,9 @@ end
 module Edit_body : sig
   type t = {
     value : string;
-        [@ocaml.doc
-          "Comma-separated list of allowed origin domains for image and video \
-           transformations. Use \"*\" to allow all origins (default).\n\n\
-           Example: [example.com,cdn.example.com]."]
+        (** Comma-separated list of allowed origin domains for image and video transformations. Use "*" to allow all origins (default).
+
+Example: [example.com,cdn.example.com]. *)
   }
 
   val jsont : t Jsont.t

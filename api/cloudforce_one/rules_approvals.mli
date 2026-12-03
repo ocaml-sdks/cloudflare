@@ -27,6 +27,7 @@ module Rule_approvals_list_response_approvals_item_change_type : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "create"] in {!Approval_proposed_changes.t}. *)
 module Approval_proposed_changes_Create : sig
   type t = {
     content : string option;
@@ -59,9 +60,8 @@ module Approval_proposed_changes_Create : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"create\"] in {!Approval_proposed_changes.t}."]
 
+(** Members specific to [type = "update"] in {!Approval_proposed_changes.t}. *)
 module Approval_proposed_changes_Update : sig
   type t = {
     content : string option;
@@ -88,9 +88,8 @@ module Approval_proposed_changes_Update : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"update\"] in {!Approval_proposed_changes.t}."]
 
+(** Members specific to [type = "delete"] in {!Approval_proposed_changes.t}. *)
 module Approval_proposed_changes_Delete : sig
   type t = { id : string }
 
@@ -100,8 +99,6 @@ module Approval_proposed_changes_Delete : sig
   val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"delete\"] in {!Approval_proposed_changes.t}."]
 
 (** Contains structured proposed rule changes, or null for unresolved persisted data. *)
 module Approval_proposed_changes : sig
@@ -446,7 +443,7 @@ module Pending_rule_change : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Rule_approval_detail_response_approval_base_rule.t}. *)
+(** Type of the [base_rule] member of {!Rule_approval_detail_response_approval.t}. *)
 module Rule_preview : sig
   type t = {
     content : string option;
@@ -466,7 +463,7 @@ Example: [false]. *)
     meta : Rule_meta_entry.t list option;
         (** Structured meta entries for the rule (parsed from content plus any request-supplied meta). Returned in source order. *)
     name : string;  (** Example: [block-malicious-workers]. *)
-    namespaces : string list; [@ocaml.doc "Example: [[\"yara/workers\"]]."]
+    namespaces : string list;  (** Example: [["yara/workers"]]. *)
     path : string;  (** Example: [yara/workers]. *)
     pending_approval_id : float option;
         (** ID of an open approval workflow targeting this rule, or null if none is pending. *)
@@ -501,16 +498,6 @@ Example: [false]. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Rule state captured when the approval was requested. Null for creates, when no prior state was recorded, or when the stored snapshot cannot be parsed. *)
-module Rule_approval_detail_response_approval_base_rule : sig
-  type t =
-    | Rule_preview of Rule_preview.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end
 
 (** Type of the [footers] member of {!Compiler_warning.t}. *)
@@ -589,21 +576,11 @@ module Compiler_warning : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [current_rule] member of {!Rule_approval_detail_response_approval.t}. *)
-module Rule_approval_detail_response_approval_current_rule : sig
-  type t =
-    | Rule_preview of Rule_preview.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
 (** Type of the [approval] member of {!Rule_approval_detail_response.t}. *)
 module Rule_approval_detail_response_approval : sig
   type t = {
     audit_log_id : float;  (** Example: [1]. *)
-    base_rule : Rule_approval_detail_response_approval_base_rule.t option;
+    base_rule : Rule_preview.t option;
         (** Rule state captured when the approval was requested. Null for creates, when no prior state was recorded, or when the stored snapshot cannot be parsed. *)
     can_review : bool;
         (** Whether the authenticated user may approve or reject this pending change.
@@ -625,7 +602,7 @@ Example: [requester@example.com]. *)
 
 Example: [Tighten regex to reduce false positives on legit CI workers.]. *)
     compiler_warnings : Compiler_warning.t list option;
-    current_rule : Rule_approval_detail_response_approval_current_rule.t option;
+    current_rule : Rule_preview.t option;
     id : float;  (** Example: [12345]. *)
     proposed_changes : Approval_proposed_changes.t option;
         (** Contains structured proposed rule changes, or null for unresolved persisted data. *)
@@ -664,7 +641,7 @@ Example: [12344]. *)
 
   val make :
     audit_log_id:float ->
-    ?base_rule:Rule_approval_detail_response_approval_base_rule.t ->
+    ?base_rule:Rule_preview.t ->
     can_review:bool ->
     ?cancelled_at:float ->
     ?cancelled_by:string ->
@@ -672,7 +649,7 @@ Example: [12344]. *)
     change_type:Rule_approvals_list_response_approvals_item_change_type.t ->
     ?commit_message:string ->
     ?compiler_warnings:Compiler_warning.t list ->
-    ?current_rule:Rule_approval_detail_response_approval_current_rule.t ->
+    ?current_rule:Rule_preview.t ->
     id:float ->
     ?proposed_changes:Approval_proposed_changes.t ->
     ?rejection_reason:string ->

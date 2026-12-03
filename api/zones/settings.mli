@@ -180,6 +180,7 @@ module Always_use_https_value : sig
   (** JSON codec. *)
 end
 
+(** Reply to all requests for URLs that use "http" with a 301 redirect to the equivalent "https" URL. If you only want to redirect for a subset of requests, consider creating an "Always use HTTPS" page rule. *)
 module Always_use_https_2 : sig
   type t = {
     editable : bool option;
@@ -202,10 +203,6 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Reply to all requests for URLs that use \"http\" with a 301 redirect to the \
-   equivalent \"https\" URL. If you only want to redirect for a subset of \
-   requests, consider creating an \"Always use HTTPS\" page rule."]
 
 (** Value of the zone setting. Notes: Default value depends on the zone's plan level. *)
 module Automatic_https_rewrites_value : sig
@@ -424,9 +421,9 @@ module Ciphers : sig
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : string list;
-        [@ocaml.doc
-          "Value of the zone setting.\n\n\
-           Example: [[\"ECDHE-RSA-AES128-GCM-SHA256\",\"AES128-SHA\"]]."]
+        (** Value of the zone setting.
+
+Example: [["ECDHE-RSA-AES128-GCM-SHA256","AES128-SHA"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -1288,6 +1285,7 @@ module Cache_rules_origin_max_http_version_value : sig
   (** JSON codec. *)
 end
 
+(** Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare will attempt to use with your origin. This setting allows Cloudflare to make HTTP/2 requests to your origin. (Refer to {{:https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/} Enable HTTP/2 to Origin}, for more information.). The default value is "2" for all plan types except Enterprise where it is "1". *)
 module Cache_rules_origin_max_http_version : sig
   type t = {
     modified_on : Ptime.t option;
@@ -1308,13 +1306,6 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Origin Max HTTP Setting Version sets the highest HTTP version Cloudflare \
-   will attempt to use with your origin. This setting allows Cloudflare to \
-   make HTTP/2 requests to your origin. (Refer to \
-   {{:https://developers.cloudflare.com/cache/how-to/enable-http2-to-origin/} \
-   Enable HTTP/2 to Origin}, for more information.). The default value is \
-   \"2\" for all plan types except Enterprise where it is \"1\"."]
 
 (** Value of the zone setting. *)
 module Polish_value : sig
@@ -1738,11 +1729,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     hostnames : string list;
-        [@ocaml.doc
-          "An array of hostnames where Automatic Platform Optimization for \
-           WordPress is activated.\n\n\
-           Example: \
-           [[\"www.example.com\",\"example.com\",\"shop.example.com\"]]."]
+        (** An array of hostnames where Automatic Platform Optimization for WordPress is activated.
+
+Example: [["www.example.com","example.com","shop.example.com"]]. *)
     wordpress : bool;
         (** Indicates whether or not site is powered by WordPress.
 
@@ -2123,6 +2112,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [id = "ssl_recommender"] in {!List_result_item.t}. *)
 module Ssl_recommender : sig
   type t = { enabled : bool option  (** ssl-recommender enrollment setting. *) }
 
@@ -2132,8 +2122,6 @@ module Ssl_recommender : sig
   val make : ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [id = \"ssl_recommender\"] in {!List_result_item.t}."]
 
 (** Value of the zone setting. *)
 module Tls_1_2_only_value : sig
@@ -2430,14 +2418,9 @@ module Webmcp_mcp_url : sig
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : string;
-        [@ocaml.doc
-          "Root-relative path (with optional query string) of this zone's MCP \
-           endpoint, for example \"/api/mcp\". Surfaced to the injected bridge \
-           as the data-mcp-url attribute. Absolute and protocol-relative URLs, \
-           fragments, and characters outside RFC 3986 paths and queries are \
-           rejected. An empty value clears the override so the bridge uses \
-           /mcp.\n\n\
-           Example: [/mcp]."]
+        (** Root-relative path (with optional query string) of this zone's MCP endpoint, for example "/api/mcp". Surfaced to the injected bridge as the data-mcp-url attribute. Absolute and protocol-relative URLs, fragments, and characters outside RFC 3986 paths and queries are rejected. An empty value clears the override so the bridge uses /mcp.
+
+Example: [/mcp]. *)
   }
 
   val jsont : t Jsont.t
@@ -2457,11 +2440,7 @@ module Webmcp_packs : sig
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : string;
-        [@ocaml.doc
-          "Comma-separated list of WebMCP tool-pack names to activate for this \
-           zone (for example, \"c2pa,mcp-server-client\"), surfaced to the \
-           injected bridge as the data-packs attribute. An empty value clears \
-           the override so the bridge uses its built-in default pack set."]
+        (** Comma-separated list of WebMCP tool-pack names to activate for this zone (for example, "c2pa,mcp-server-client"), surfaced to the injected bridge as the data-packs attribute. An empty value clears the override so the bridge uses its built-in default pack set. *)
   }
 
   val jsont : t Jsont.t
@@ -3005,19 +2984,9 @@ module Setting_value : sig
     | Webmcp_enabled_value of Webmcp_enabled_value.t
         (** Value of the zone setting. *)
     | String_2 of string
-        [@ocaml.doc
-          "Root-relative path (with optional query string) of this zone's MCP \
-           endpoint, for example \"/api/mcp\". Surfaced to the injected bridge \
-           as the data-mcp-url attribute. Absolute and protocol-relative URLs, \
-           fragments, and characters outside RFC 3986 paths and queries are \
-           rejected. An empty value clears the override so the bridge uses \
-           /mcp."]
+        (** Root-relative path (with optional query string) of this zone's MCP endpoint, for example "/api/mcp". Surfaced to the injected bridge as the data-mcp-url attribute. Absolute and protocol-relative URLs, fragments, and characters outside RFC 3986 paths and queries are rejected. An empty value clears the override so the bridge uses /mcp. *)
     | String_3 of string
-        [@ocaml.doc
-          "Comma-separated list of WebMCP tool-pack names to activate for this \
-           zone (for example, \"c2pa,mcp-server-client\"), surfaced to the \
-           injected bridge as the data-packs attribute. An empty value clears \
-           the override so the bridge uses its built-in default pack set."]
+        (** Comma-separated list of WebMCP tool-pack names to activate for this zone (for example, "c2pa,mcp-server-client"), surfaced to the injected bridge as the data-packs attribute. An empty value clears the override so the bridge uses its built-in default pack set. *)
     | Webp_value of Webp_value.t  (** Value of the zone setting. *)
     | Avif_value of Avif_value.t  (** Value of the zone setting. *)
     | Websockets_value of Websockets_value.t  (** Value of the zone setting. *)

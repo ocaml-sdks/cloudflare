@@ -37,11 +37,9 @@ module Fallbackorigin : sig
 
 Example: [2019-10-28T18:11:23.37411Z]. *)
     errors : string list option;
-        [@ocaml.doc
-          "These are errors that were encountered while trying to activate a \
-           fallback origin.\n\n\
-           Example: [[\"DNS records are not setup correctly. Origin should be \
-           a proxied A/AAAA/CNAME dns record\"]]."]
+        (** These are errors that were encountered while trying to activate a fallback origin.
+
+Example: [["DNS records are not setup correctly. Origin should be a proxied A/AAAA/CNAME dns record"]]. *)
     origin : string option;
         (** Your origin hostname that requests to your custom hostnames will be sent to.
 

@@ -28,10 +28,9 @@ Example: [2019-10-24T17:09:42.883908+01:00]. *)
 
 Example: [www.example.com.]. *)
     peers : string list option;
-        [@ocaml.doc
-          "A list of peer tags.\n\n\
-           Example: \
-           [[\"23ff594956f20c2a721606e94745a8aa\",\"00920f38ce07c2e2f4df50b1f61d4194\"]]."]
+        (** A list of peer tags.
+
+Example: [["23ff594956f20c2a721606e94745a8aa","00920f38ce07c2e2f4df50b1f61d4194"]]. *)
     soa_serial : float option;
         (** The serial number of the SOA for the given zone.
 
@@ -62,10 +61,9 @@ module Single_request_outgoing : sig
 
 Example: [www.example.com.]. *)
     peers : string list;
-        [@ocaml.doc
-          "A list of peer tags.\n\n\
-           Example: \
-           [[\"23ff594956f20c2a721606e94745a8aa\",\"00920f38ce07c2e2f4df50b1f61d4194\"]]."]
+        (** A list of peer tags.
+
+Example: [["23ff594956f20c2a721606e94745a8aa","00920f38ce07c2e2f4df50b1f61d4194"]]. *)
   }
 
   val jsont : t Jsont.t

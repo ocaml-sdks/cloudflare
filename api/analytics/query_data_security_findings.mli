@@ -33,9 +33,9 @@ Example: [country]. *)
 
 Example: [in]. *)
     values : Filter_values_item.t list;
-        [@ocaml.doc
-          "Values to match against. Type depends on the column.\n\n\
-           Example: [[\"US\",\"CA\",\"GB\"]]."]
+        (** Values to match against. Type depends on the column.
+
+Example: [["US","CA","GB"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -73,14 +73,13 @@ end
 module Summary_result : sig
   type t = {
     current_total : Jsont.json list;
-        [@ocaml.doc
-          "Aggregated stats for the requested time range.\n\n\
-           Example: [[{\"attemptsTotal\":48291}]]."]
+        (** Aggregated stats for the requested time range.
+
+Example: [[{"attemptsTotal":48291}]]. *)
     previous_total : Jsont.json list;
-        [@ocaml.doc
-          "Aggregated stats for the equivalent preceding time range, for trend \
-           comparison.\n\n\
-           Example: [[{\"attemptsTotal\":41033}]]."]
+        (** Aggregated stats for the equivalent preceding time range, for trend comparison.
+
+Example: [[{"attemptsTotal":41033}]]. *)
   }
 
   val jsont : t Jsont.t
@@ -119,12 +118,9 @@ module Data_security_findings_timeseries_result : sig
   type t = {
     resolution : string option;  (** Always null for this endpoint. *)
     slots : Jsont.json list;
-        [@ocaml.doc
-          "Contains time-bucketed result rows. Each slot includes a \
-           [timestamp] plus [content] and [posture] maps with [cloud] and \
-           [saas] keys.\n\n\
-           Example: \
-           [[{\"content\":{\"cloud\":150,\"saas\":23},\"posture\":{\"cloud\":0,\"saas\":5},\"timestamp\":\"2024-11-05T00:00:00Z\"}]]."]
+        (** Contains time-bucketed result rows. Each slot includes a [timestamp] plus [content] and [posture] maps with [cloud] and [saas] keys.
+
+Example: [[{"content":{"cloud":150,"saas":23},"posture":{"cloud":0,"saas":5},"timestamp":"2024-11-05T00:00:00Z"}]]. *)
   }
 
   val jsont : t Jsont.t

@@ -204,14 +204,11 @@ end
 module Request_constants : sig
   type t = {
     priority : Priority.t list option;
-        [@ocaml.doc "Example: [[\"routine\",\"high\",\"urgent\"]]."]
+        (** Example: [["routine","high","urgent"]]. *)
     status : Request_status.t list option;
-        [@ocaml.doc
-          "Example: \
-           [[\"open\",\"accepted\",\"reported\",\"approved\",\"completed\",\"declined\"]]."]
+        (** Example: [["open","accepted","reported","approved","completed","declined"]]. *)
     tlp : Tlp.t list option;
-        [@ocaml.doc
-          "Example: [[\"clear\",\"green\",\"amber\",\"amber-strict\",\"red\"]]."]
+        (** Example: [["clear","green","amber","amber-strict","red"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -982,32 +979,25 @@ val list_account_2 :
   ?order:string ->
   unit ->
   List_result_item.t list Cloudflare_runtime.op
-[@@ocaml.doc
-  "List RFIs.\n\n\
-   Retrieves a paginated list of RFIs with filtering and sorting options.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Cloudforce \
-   One Write, Cloudforce One Read.\n\n\
-   @param account_id Account ID.\n\n\
-   @param project_type RFI project type\n\n\
-   @param status Status filter. Projects with a narrowed dashboard vocabulary \
-   accept only their customer-facing values.\n\n\
-   @param created_by Filter by creator email. NOTE: For the [legal-response] \
-   project type this query parameter is {b rejected with HTTP 400} \
-   \226\128\148 the server derives the filter from the authenticated user's \
-   JWT automatically and does not accept a client-supplied value. Requests to \
-   [legal-response] with no valid JWT identity are rejected with HTTP 401.\n\n\
-   @param metadata JSON string object of metadata filters. Supports two \
-   formats: 1) Simple values for exact match (backward compatible): \
-   \\{\"status\": \"open\"\\} 2) Operator objects for advanced filtering: \
-   \\{\"identifiers\": \\{\"operator\": \"contains_line\", \"value\": \
-   \"blah.com\"\\}\\}. Available operators: 'eq' (exact match, default), \
-   'contains' (substring match), 'contains_line' (match complete line in \
-   newline-separated text). Date fields are automatically normalized to \
-   YYYY-MM-DD format.\n\n\
-   @param order_by Sort field. SOC Communications support customer-safe \
-   latest_activity ordering."]
+(** List RFIs.
+
+Retrieves a paginated list of RFIs with filtering and sorting options.
+
+{b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
+@param account_id Account ID.
+
+@param project_type RFI project type
+
+@param status Status filter. Projects with a narrowed dashboard vocabulary accept only their customer-facing values.
+
+@param created_by Filter by creator email. NOTE: For the [legal-response] project type this query parameter is {b rejected with HTTP 400} — the server derives the filter from the authenticated user's JWT automatically and does not accept a client-supplied value. Requests to [legal-response] with no valid JWT identity are rejected with HTTP 401.
+
+@param metadata JSON string object of metadata filters. Supports two formats: 1) Simple values for exact match (backward compatible): \{"status": "open"\} 2) Operator objects for advanced filtering: \{"identifiers": \{"operator": "contains_line", "value": "blah.com"\}\}. Available operators: 'eq' (exact match, default), 'contains' (substring match), 'contains_line' (match complete line in newline-separated text). Date fields are automatically normalized to YYYY-MM-DD format.
+
+@param order_by Sort field. SOC Communications support customer-safe latest_activity ordering. *)
 
 val create_account_2 :
   account_id:string ->

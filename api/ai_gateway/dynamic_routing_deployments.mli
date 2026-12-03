@@ -41,6 +41,7 @@ module Create_result_elements_item_Start_outputs : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "start"] in {!Create_result_elements_item.t}. *)
 module Create_result_elements_item_Start : sig
   type t = { outputs : Create_result_elements_item_Start_outputs.t }
 
@@ -50,8 +51,6 @@ module Create_result_elements_item_Start : sig
   val make : outputs:Create_result_elements_item_Start_outputs.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"start\"] in {!Create_result_elements_item.t}."]
 
 (** Type of the [outputs] member of {!Create_result_elements_item_Conditional.t}. *)
 module Create_result_elements_item_Conditional_outputs : sig
@@ -82,6 +81,7 @@ module Create_result_elements_item_Conditional_properties : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "conditional"] in {!Create_result_elements_item.t}. *)
 module Create_result_elements_item_Conditional : sig
   type t = {
     outputs : Create_result_elements_item_Conditional_outputs.t;
@@ -98,9 +98,6 @@ module Create_result_elements_item_Conditional : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"conditional\"] in \
-   {!Create_result_elements_item.t}."]
 
 (** Type of the [outputs] member of {!Create_result_elements_item_Percentage.t}. *)
 module Create_result_elements_item_Percentage_outputs_value : sig
@@ -113,6 +110,7 @@ module Create_result_elements_item_Percentage_outputs_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "percentage"] in {!Create_result_elements_item.t}. *)
 module Create_result_elements_item_Percentage : sig
   type t = {
     outputs :
@@ -131,9 +129,6 @@ module Create_result_elements_item_Percentage : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"percentage\"] in \
-   {!Create_result_elements_item.t}."]
 
 (** Type of the [outputs] member of {!Create_result_elements_item_Rate.t}. *)
 module Create_result_elements_item_Rate_outputs : sig
@@ -192,6 +187,7 @@ module Create_result_elements_item_Rate_properties : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "rate"] in {!Create_result_elements_item.t}. *)
 module Create_result_elements_item_Rate : sig
   type t = {
     outputs : Create_result_elements_item_Rate_outputs.t;
@@ -208,8 +204,6 @@ module Create_result_elements_item_Rate : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"rate\"] in {!Create_result_elements_item.t}."]
 
 (** Type of the [properties] member of {!Create_result_elements_item_Model.t}. *)
 module Create_result_elements_item_Model_properties : sig
@@ -233,6 +227,7 @@ module Create_result_elements_item_Model_properties : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "model"] in {!Create_result_elements_item.t}. *)
 module Create_result_elements_item_Model : sig
   type t = {
     outputs : Create_result_elements_item_Rate_outputs.t;
@@ -249,9 +244,8 @@ module Create_result_elements_item_Model : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"model\"] in {!Create_result_elements_item.t}."]
 
+(** Members specific to [type = "end"] in {!Create_result_elements_item.t}. *)
 module Create_result_elements_item_End : sig
   type t = {
     outputs :
@@ -270,8 +264,6 @@ module Create_result_elements_item_End : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"end\"] in {!Create_result_elements_item.t}."]
 
 (** Type of the [elements] member of {!Create_result.t}. *)
 module Create_result_elements_item : sig

@@ -57,12 +57,9 @@ Example: [2xx]. *)
 
 Example: [true]. *)
     header : string list Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "The HTTP request headers to send in the health check. It is \
-           recommended you set a Host header by default. The User-Agent header \
-           cannot be overridden. This parameter is only valid for HTTP and \
-           HTTPS monitors.\n\n\
-           Example: [{\"Host\":[\"example.com\"],\"X-App-ID\":[\"abc123\"]}]."]
+        (** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden. This parameter is only valid for HTTP and HTTPS monitors.
+
+Example: [{"Host":["example.com"],"X-App-ID":["abc123"]}]. *)
     interval : int option;
         (** The interval between each health check. Shorter intervals may improve failover time, but will increase load on the origins as we check from multiple locations. *)
     method_ : string option;
@@ -120,11 +117,9 @@ end
 module Create_result : sig
   type t = {
     pools : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Monitored pool IDs mapped to their respective names.\n\n\
-           Example: [{\"abwlnp5jbqn45ecgxd03erbgtxtqai0d\":\"WNAM \
-           Datacenter\",\"ve8h9lrcip5n5bbga9yqmdws28ay5d0l\":\"EEU \
-           Datacenter\"}]."]
+        (** Monitored pool IDs mapped to their respective names.
+
+Example: [{"abwlnp5jbqn45ecgxd03erbgtxtqai0d":"WNAM Datacenter","ve8h9lrcip5n5bbga9yqmdws28ay5d0l":"EEU Datacenter"}]. *)
     preview_id : string option;
         (** Example: [f1aba936b94213e5b8dca0c0dbf1f9cc]. *)
   }

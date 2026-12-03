@@ -62,11 +62,9 @@ module Tags_kv_response : sig
 
 Example: [true]. *)
     result : string Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Tags associated with the Worker, as a key/value object. Each \
-           complete UTF-8 encoded tag (the key plus [=] and the value when the \
-           value is non-empty) must not exceed 1024 bytes.\n\n\
-           Example: [{\"environment\":\"production\",\"team\":\"my-team\"}]."]
+        (** Tags associated with the Worker, as a key/value object. Each complete UTF-8 encoded tag (the key plus [=] and the value when the value is non-empty) must not exceed 1024 bytes.
+
+Example: [{"environment":"production","team":"my-team"}]. *)
   }
 
   val jsont : t Jsont.t

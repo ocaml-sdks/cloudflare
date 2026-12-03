@@ -320,9 +320,8 @@ module List_items_params : sig
     status : List_items_params_status.t option;
         (** Filter items by processing status. *)
     source : string option;
-        [@ocaml.doc
-          "Filter items by source (e.g. \"builtin\" or \
-           \"web-crawler:https://example.com\")."]
+        (** Filter items by source (e.g. "builtin" or
+            "web-crawler:https://example.com"). *)
     metadata_filter : string option;
         (** JSON-encoded Vectorize filter for metadata filtering. *)
     item_id : string option;
@@ -614,6 +613,8 @@ module Options_retrieval_fusion_method : sig
   (** JSON codec. *)
 end
 
+(** How keyword terms are combined: "and" = all terms must match, "or" = any
+    term matches. *)
 module Options_retrieval_keyword_match_mode : sig
   type t =
     | And
@@ -629,9 +630,6 @@ module Options_retrieval_keyword_match_mode : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "How keyword terms are combined: \"and\" = all terms must match, \"or\" = \
-   any term matches."]
 
 module Options_retrieval_boost_by_item_direction : sig
   type t =
@@ -676,9 +674,8 @@ module Options_retrieval : sig
     fusion_method : Options_retrieval_fusion_method.t option;
         (** Fusion method for combining vector + keyword results. *)
     keyword_match_mode : Options_retrieval_keyword_match_mode.t option;
-        [@ocaml.doc
-          "How keyword terms are combined: \"and\" = all terms must match, \
-           \"or\" = any term matches."]
+        (** How keyword terms are combined: "and" = all terms must match, "or" =
+            any term matches. *)
     match_threshold : float option;
         (** Minimum similarity score (0-1) for a result to be included. Default
             0.4. *)
@@ -1060,6 +1057,8 @@ module Update_config_index_method : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Fusion method for combining vector and keyword results. "rrf" = reciprocal
+    rank fusion (default), "max" = maximum score. *)
 module Update_config_fusion_method : sig
   type t =
     | Max
@@ -1075,9 +1074,6 @@ module Update_config_fusion_method : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Fusion method for combining vector and keyword results. \"rrf\" = \
-   reciprocal rank fusion (default), \"max\" = maximum score."]
 
 module Update_config_indexing_options_keyword_tokenizer : sig
   type t =
@@ -1222,9 +1218,8 @@ module Update_config : sig
         (** Controls which storage backends are used during indexing. Defaults
             to vector-only. *)
     fusion_method : Update_config_fusion_method.t option;
-        [@ocaml.doc
-          "Fusion method for combining vector and keyword results. \"rrf\" = \
-           reciprocal rank fusion (default), \"max\" = maximum score."]
+        (** Fusion method for combining vector and keyword results. "rrf" =
+            reciprocal rank fusion (default), "max" = maximum score. *)
     indexing_options : Update_config_indexing_options.t option;
     retrieval_options : Update_config_retrieval_options.t option;
     chunk : bool option;
@@ -1547,9 +1542,8 @@ module Config : sig
         (** Controls which storage backends are used during indexing. Defaults
             to vector-only. *)
     fusion_method : Update_config_fusion_method.t option;
-        [@ocaml.doc
-          "Fusion method for combining vector and keyword results. \"rrf\" = \
-           reciprocal rank fusion (default), \"max\" = maximum score."]
+        (** Fusion method for combining vector and keyword results. "rrf" =
+            reciprocal rank fusion (default), "max" = maximum score. *)
     indexing_options : Update_config_indexing_options.t option;
     retrieval_options : Update_config_retrieval_options.t option;
     chunk : bool option;
@@ -2003,16 +1997,18 @@ val list : ?params:List_instances_params.t -> t -> List_response.t Lwt.t
     @return Array of instance metadata with pagination info. *)
 
 val create : t -> Config.t -> Instance.t Lwt.t
-[@@ocaml.doc
-  "Create a new instance within the bound namespace. // Create with web \
-   crawler source const instance = await env.AI_SEARCH.create(\\{ id: \
-   \"docs-search\", type: \"web-crawler\", source: \
-   \"https://developers.cloudflare.com\", \\});\n\n\
-   {[\n\n\
-   ]}\n\n\
-   @param config Instance configuration. Only [id] is required \226\128\148 \
-   omit [type] and [source] to create with built-in storage.\n\
-   @return Instance service for the newly created instance."]
+(** Create a new instance within the bound namespace. // Create with web crawler
+    source const instance = await env.AI_SEARCH.create(\{ id: "docs-search",
+    type: "web-crawler", source: "https://developers.cloudflare.com", \});
+
+    {[
+    
+    ]}
+
+    @param config
+      Instance configuration. Only [id] is required — omit [type] and [source]
+      to create with built-in storage.
+    @return Instance service for the newly created instance. *)
 
 val delete : t -> string -> unit Lwt.t
 (** Delete an instance from the bound namespace.

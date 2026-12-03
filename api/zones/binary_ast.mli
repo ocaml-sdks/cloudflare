@@ -8,6 +8,12 @@
 
 (** {1 Types} *)
 
+(** Controls Binary AST behavior:
+
+{ul
+{- "off": Feature disabled.}
+{- "on": Binary AST enabled.}
+{- "latest": Binary AST enabled using the latest version.}} *)
 module Binary_ast_value : sig
   type t =
     | Off
@@ -24,12 +30,6 @@ module Binary_ast_value : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls Binary AST behavior:\n\n\
-   {ul\n\
-   {- \"off\": Feature disabled.}\n\
-   {- \"on\": Binary AST enabled.}\n\
-   {- \"latest\": Binary AST enabled using the latest version.}}"]
 
 (** Controls Binary AST JavaScript parsing for the zone. *)
 module Binary_ast_response : sig
@@ -44,12 +44,12 @@ Example: [binary_ast]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : Binary_ast_value.t option;
-        [@ocaml.doc
-          "Controls Binary AST behavior:\n\n\
-           {ul\n\
-           {- \"off\": Feature disabled.}\n\
-           {- \"on\": Binary AST enabled.}\n\
-           {- \"latest\": Binary AST enabled using the latest version.}}"]
+        (** Controls Binary AST behavior:
+
+{ul
+{- "off": Feature disabled.}
+{- "on": Binary AST enabled.}
+{- "latest": Binary AST enabled using the latest version.}} *)
   }
 
   val jsont : t Jsont.t
@@ -69,12 +69,12 @@ end
 module Edit_body : sig
   type t = {
     value : Binary_ast_value.t;
-        [@ocaml.doc
-          "Controls Binary AST behavior:\n\n\
-           {ul\n\
-           {- \"off\": Feature disabled.}\n\
-           {- \"on\": Binary AST enabled.}\n\
-           {- \"latest\": Binary AST enabled using the latest version.}}"]
+        (** Controls Binary AST behavior:
+
+{ul
+{- "off": Feature disabled.}
+{- "on": Binary AST enabled.}
+{- "latest": Binary AST enabled using the latest version.}} *)
   }
 
   val jsont : t Jsont.t

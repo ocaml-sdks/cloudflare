@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** Members specific to [kind = "ip"] in {!Proxy_endpoints.t}. *)
 module Proxy_endpoint_ip : sig
   type t = {
     ips : string list;
@@ -20,7 +21,6 @@ module Proxy_endpoint_ip : sig
   val make : ips:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [kind = \"ip\"] in {!Proxy_endpoints.t}."]
 
 (** An item of the response of {!val-list}. *)
 module Proxy_endpoints : sig

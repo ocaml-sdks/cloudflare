@@ -68,11 +68,7 @@ Example: [false]. *)
     origin_server_name : string option;
         (** Hostname that cloudflared should expect from your origin server certificate. *)
     proxy_type : string option;
-        [@ocaml.doc
-          "cloudflared starts a proxy server to translate HTTP traffic into \
-           TCP when proxying, for example, SSH or RDP. This configures what \
-           type of proxy will be started. Valid options are: \"\" for the \
-           regular proxy and \"socks\" for a SOCKS5 proxy."]
+        (** cloudflared starts a proxy server to translate HTTP traffic into TCP when proxying, for example, SSH or RDP. This configures what type of proxy will be started. Valid options are: "" for the regular proxy and "socks" for a SOCKS5 proxy. *)
     tcp_keep_alive : int option;
         (** The timeout after which a TCP keepalive packet is sent on a connection between Tunnel and the origin server.
 

@@ -93,6 +93,7 @@ module Ppu_operator_prices : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "propose"] in {!Ppu_publisher_price_action_request.t}. *)
 module Ppu_publisher_price_propose_request : sig
   type t = {
     price_usd_microcents : int64;
@@ -105,9 +106,6 @@ module Ppu_publisher_price_propose_request : sig
   val make : price_usd_microcents:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"propose\"] in \
-   {!Ppu_publisher_price_action_request.t}."]
 
 (** Request body of {!val-set_operator_price}. *)
 module Ppu_publisher_price_action_request : sig

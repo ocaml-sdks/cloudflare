@@ -12,9 +12,9 @@
 module Request_expression_templates_fallthrough : sig
   type t = {
     hosts : string list;
-        [@ocaml.doc
-          "List of hosts to be targeted in the expression\n\n\
-           Example: [[\"{zone}.domain1.tld\",\"domain2.tld\"]]."]
+        (** List of hosts to be targeted in the expression
+
+Example: [["{zone}.domain1.tld","domain2.tld"]]. *)
   }
 
   val jsont : t Jsont.t

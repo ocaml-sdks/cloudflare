@@ -22,11 +22,9 @@ Example: [true]. *)
 
 Example: [abcd1234567890abcd1234567890abcd1234567890abcd1234567890abcd1234]. *)
     external_emergency_signal_interval : string option;
-        [@ocaml.doc
-          "The interval at which the WARP client fetches the emergency \
-           disconnect signal, formatted as a duration string (e.g., \"5m\", \
-           \"2m30s\", \"1h\"). Minimum 30 seconds.\n\n\
-           Example: [5m]."]
+        (** The interval at which the WARP client fetches the emergency disconnect signal, formatted as a duration string (e.g., "5m", "2m30s", "1h"). Minimum 30 seconds.
+
+Example: [5m]. *)
     external_emergency_signal_url : string option;
         (** The HTTPS URL from which to fetch the emergency disconnect signal. Must use HTTPS and have an IPv4 or IPv6 address as the host.
 
@@ -76,11 +74,12 @@ val update :
   body:Zero_trust_account_device_settings.t ->
   unit ->
   Zero_trust_account_device_settings.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Update device settings (deprecated).\n\n\
-   Deprecated: use \"PATCH /accounts/\\{account_id\\}/devices/settings\" \
-   instead\n\n\
-   {b Request:} [PUT /accounts/{account_id}/devices/settings]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zero Trust \
-   Write.\n\n\
-   @deprecated"]
+(** Update device settings (deprecated).
+
+Deprecated: use "PATCH /accounts/\{account_id\}/devices/settings" instead
+
+{b Request:} [PUT /accounts/{account_id}/devices/settings]
+
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
+
+@deprecated *)

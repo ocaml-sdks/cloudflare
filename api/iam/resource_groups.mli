@@ -61,9 +61,9 @@ module Resource_group : sig
 
 Example: [6d7f2f5f5b1d4a0e9081fdc98d432fd1]. *)
     meta : Resource_group_meta.t option;
-        [@ocaml.doc
-          "Attributes associated to the resource group.\n\n\
-           Example: [{\"editable\":\"false\"}]."]
+        (** Attributes associated to the resource group.
+
+Example: [{"editable":"false"}]. *)
     name : string option;
         (** Name of the resource group.
 

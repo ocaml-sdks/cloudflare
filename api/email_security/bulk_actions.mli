@@ -53,6 +53,7 @@ module Disposition_label : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "MOVE"] in {!Bulk_job_action_params.t}. *)
 module Bulk_job_action_params_MOVE : sig
   type t = {
     destination : Mailbox_destination.t;
@@ -73,8 +74,6 @@ module Bulk_job_action_params_MOVE : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"MOVE\"] in {!Bulk_job_action_params.t}."]
 
 (** Type of the [action_params] member of {!Bulk_job_detail.t}. *)
 module Bulk_job_action_params : sig

@@ -21,17 +21,9 @@ Example: [origin_tls_compliance_modes]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : string list;
-        [@ocaml.doc
-          "List of TLS compliance modes that constrain the key-exchange \
-           algorithms Cloudflare may use when establishing the TLS connection \
-           to the zone's origin. Currently supported values are [fips] \
-           (FIPS-approved curves) and [pqh] (post-quantum hybrid). Future \
-           modes (e.g. [cnsa2]) may be added; clients should treat unknown \
-           values as opaque strings. Multiple modes are combined as the \
-           intersection of their permitted algorithm lists; selections whose \
-           intersection is empty are rejected. An empty list clears the \
-           constraint.\n\n\
-           Example: [[\"fips\",\"pqh\"]]."]
+        (** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are [fips] (FIPS-approved curves) and [pqh] (post-quantum hybrid). Future modes (e.g. [cnsa2]) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint.
+
+Example: [["fips","pqh"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -51,17 +43,9 @@ end
 module Update_body : sig
   type t = {
     value : string list;
-        [@ocaml.doc
-          "List of TLS compliance modes that constrain the key-exchange \
-           algorithms Cloudflare may use when establishing the TLS connection \
-           to the zone's origin. Currently supported values are [fips] \
-           (FIPS-approved curves) and [pqh] (post-quantum hybrid). Future \
-           modes (e.g. [cnsa2]) may be added; clients should treat unknown \
-           values as opaque strings. Multiple modes are combined as the \
-           intersection of their permitted algorithm lists; selections whose \
-           intersection is empty are rejected. An empty list clears the \
-           constraint.\n\n\
-           Example: [[\"fips\",\"pqh\"]]."]
+        (** List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are [fips] (FIPS-approved curves) and [pqh] (post-quantum hybrid). Future modes (e.g. [cnsa2]) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint.
+
+Example: [["fips","pqh"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -121,39 +105,30 @@ val update :
   body:Update_body.t ->
   unit ->
   Update_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Replace Origin TLS Compliance Modes setting.\n\n\
-   Replace the entire set of TLS compliance modes for the zone with the list \
-   provided in the request body. PUT performs a full replace, not a merge \
-   \226\128\148 any modes not present in the request body are removed. The \
-   request body must be of the form [{\"value\": [\"fips\", \"pqh\"]}]. \
-   Currently supported modes are [fips] and [pqh]; an empty list clears the \
-   constraint. Future modes (e.g. [cnsa2]) may be added; clients should treat \
-   unknown values as opaque strings. Invalid mode values are rejected with a \
-   4xx response.\n\n\
-   {b Request:} [PUT /zones/{zone_id}/settings/origin_tls_compliance_modes]\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param zone_id Identifier."]
+(** Replace Origin TLS Compliance Modes setting.
+
+Replace the entire set of TLS compliance modes for the zone with the list provided in the request body. PUT performs a full replace, not a merge — any modes not present in the request body are removed. The request body must be of the form [{"value": ["fips", "pqh"]}]. Currently supported modes are [fips] and [pqh]; an empty list clears the constraint. Future modes (e.g. [cnsa2]) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response.
+
+{b Request:} [PUT /zones/{zone_id}/settings/origin_tls_compliance_modes]
+
+{b Plans:} business, enterprise, free, pro.
+
+@param zone_id Identifier. *)
 
 val edit :
   zone_id:string ->
   body:Edit_body.t ->
   unit ->
   Edit_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Change Origin TLS Compliance Modes setting.\n\n\
-   Update the set of TLS compliance modes for the zone. PATCH performs a full \
-   replace of the modes list, not a merge \226\128\148 the request body is \
-   treated as the complete new list, and any modes not present in it are \
-   removed. (To remove a single mode from an existing configuration, send the \
-   updated list without it.) The request body must be of the form [{\"value\": \
-   [\"fips\", \"pqh\"]}]. Currently supported modes are [fips] and [pqh]; an \
-   empty list clears the constraint. Future modes (e.g. [cnsa2]) may be added; \
-   clients should treat unknown values as opaque strings. Invalid mode values \
-   are rejected with a 4xx response.\n\n\
-   {b Request:} [PATCH /zones/{zone_id}/settings/origin_tls_compliance_modes]\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param zone_id Identifier."]
+(** Change Origin TLS Compliance Modes setting.
+
+Update the set of TLS compliance modes for the zone. PATCH performs a full replace of the modes list, not a merge — the request body is treated as the complete new list, and any modes not present in it are removed. (To remove a single mode from an existing configuration, send the updated list without it.) The request body must be of the form [{"value": ["fips", "pqh"]}]. Currently supported modes are [fips] and [pqh]; an empty list clears the constraint. Future modes (e.g. [cnsa2]) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response.
+
+{b Request:} [PATCH /zones/{zone_id}/settings/origin_tls_compliance_modes]
+
+{b Plans:} business, enterprise, free, pro.
+
+@param zone_id Identifier. *)
 
 val delete : zone_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
 (** Delete Origin TLS Compliance Modes setting.

@@ -58,11 +58,9 @@ end
 module Dex_targeted_test : sig
   type t = {
     data : Device_dex_test_schemas_data.t;
-        [@ocaml.doc
-          "The configuration object which contains the details for the WARP \
-           client to conduct the test.\n\n\
-           Example: \
-           [{\"host\":\"https://dash.cloudflare.com\",\"kind\":\"http\",\"method\":\"GET\"}]."]
+        (** The configuration object which contains the details for the WARP client to conduct the test.
+
+Example: [{"host":"https://dash.cloudflare.com","kind":"http","method":"GET"}]. *)
     enabled : bool;
     name : string;
     test_id : string;

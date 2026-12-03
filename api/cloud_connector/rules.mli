@@ -49,8 +49,7 @@ module Rule : sig
   type t = {
     description : string option;  (** Example: [Rule description]. *)
     enabled : bool option;  (** Example: [true]. *)
-    expression : string option;
-        [@ocaml.doc "Example: [http.cookie eq \"a=b\"]."]
+    expression : string option;  (** Example: [http.cookie eq "a=b"]. *)
     id : string option;  (** Example: [95c365e17e1b46599cd99e5b231fac4e]. *)
     parameters : Rule_parameters.t option;
         (** Parameters of Cloud Connector Rule *)

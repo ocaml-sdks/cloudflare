@@ -13,7 +13,7 @@ module Stats_response : sig
   type t = {
     pending_approvals : float;  (** Example: [5]. *)
     rules_by_namespace : float Cloudflare_runtime.String_map.t;
-        [@ocaml.doc "Example: [{\"yara/dns_record\":12,\"yara/workers\":30}]."]
+        (** Example: [{"yara/dns_record":12,"yara/workers":30}]. *)
     total_rules : float;  (** Example: [42]. *)
   }
 

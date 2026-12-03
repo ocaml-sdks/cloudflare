@@ -496,6 +496,7 @@ module Zaraz_config_return_triggers_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "string"] in {!Zaraz_config_return_variables_value.t}. *)
 module String_variable : sig
   type t = { value : string }
 
@@ -505,10 +506,8 @@ module String_variable : sig
   val make : value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"string\"] in \
-   {!Zaraz_config_return_variables_value.t}."]
 
+(** Members specific to [type = "secret"] in {!Zaraz_config_return_variables_value.t}. *)
 module Secret_variable : sig
   type t = { value : string }
 
@@ -518,9 +517,6 @@ module Secret_variable : sig
   val make : value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"secret\"] in \
-   {!Zaraz_config_return_variables_value.t}."]
 
 (** Type of the [value] member of {!Worker_variable.t}. *)
 module Worker_variable_value : sig
@@ -533,6 +529,7 @@ module Worker_variable_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "worker"] in {!Zaraz_config_return_variables_value.t}. *)
 module Worker_variable : sig
   type t = { value : Worker_variable_value.t }
 
@@ -542,9 +539,6 @@ module Worker_variable : sig
   val make : value:Worker_variable_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"worker\"] in \
-   {!Zaraz_config_return_variables_value.t}."]
 
 (** Type of the [variables] member of {!Zaraz_config_return.t}. *)
 module Zaraz_config_return_variables_value : sig
@@ -622,6 +616,7 @@ module Custom_managed_component_worker : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "custom-mc"] in {!Zaraz_config_return_tools_value.t}. *)
 module Custom_managed_component : sig
   type t = {
     worker : Custom_managed_component_worker.t;
@@ -634,9 +629,6 @@ module Custom_managed_component : sig
   val make : worker:Custom_managed_component_worker.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"custom-mc\"] in \
-   {!Zaraz_config_return_tools_value.t}."]
 
 (** Type of the [tools] member of {!Zaraz_config_return.t}. *)
 module Zaraz_config_return_tools_value : sig

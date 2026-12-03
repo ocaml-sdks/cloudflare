@@ -355,12 +355,12 @@ end
 module Generate_result_branches_item_item_6_value = struct
   type t =
     | Bool of bool
-    | String of string
-    | String_2 of string
+    | True
+    | False
     | Number of float
     | Number_2 of float
-    | String_3 of string
-    | String_4 of string
+    | M1
+    | M0
     | Other of Jsont.json
 
   let jsont =
@@ -371,31 +371,31 @@ module Generate_result_branches_item_item_6_value = struct
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
             Jsont.bool (fun x -> Bool x);
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "true" ]) Jsont.string (fun x ->
-              String x);
+            (Cloudflare_runtime.Untagged.Enum [ "true" ]) Jsont.string (fun _ ->
+              True);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum [ "false" ]) Jsont.string
-            (fun x -> String_2 x);
+            (fun _ -> False);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
             Jsont.number (fun x -> Number x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
             Jsont.number (fun x -> Number_2 x);
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "1" ]) Jsont.string (fun x ->
-              String_3 x);
+            (Cloudflare_runtime.Untagged.Enum [ "1" ]) Jsont.string (fun _ ->
+              M1);
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "0" ]) Jsont.string (fun x ->
-              String_4 x);
+            (Cloudflare_runtime.Untagged.Enum [ "0" ]) Jsont.string (fun _ ->
+              M0);
         ]
     in
     let enc = function
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | True -> Cloudflare_runtime.Untagged.encode Jsont.string "true"
+      | False -> Cloudflare_runtime.Untagged.encode Jsont.string "false"
       | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
       | Number_2 x -> Cloudflare_runtime.Untagged.encode Jsont.number x
-      | String_3 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | String_4 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | M1 -> Cloudflare_runtime.Untagged.encode Jsont.string "1"
+      | M0 -> Cloudflare_runtime.Untagged.encode Jsont.string "0"
       | Other j -> j
     in
     Jsont.map ~kind:"Generate_result_branches_item_item_6_value" ~dec ~enc

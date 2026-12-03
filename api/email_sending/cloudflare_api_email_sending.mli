@@ -21,9 +21,9 @@ end
 module Email_send_response : sig
   type t = {
     delivered : string list;
-        [@ocaml.doc
-          "Email addresses to which the message was delivered immediately.\n\n\
-           Example: [[\"recipient@example.com\"]]."]
+        (** Email addresses to which the message was delivered immediately.
+
+Example: [["recipient@example.com"]]. *)
     message_id : string;
         (** Message ID of the sent email.
 
@@ -67,9 +67,9 @@ Example: [sender@example.com]. *)
 
 Example: [From: sender@example.com  To: recipient@example.com  Subject: Hello  Content-Type: text/plain    Hello, World!]. *)
     recipients : string list;
-        [@ocaml.doc
-          "List of recipient email addresses.\n\n\
-           Example: [[\"recipient@example.com\"]]."]
+        (** List of recipient email addresses.
+
+Example: [["recipient@example.com"]]. *)
   }
 
   val jsont : t Jsont.t

@@ -318,19 +318,17 @@ val update :
   body:Policy_input.t ->
   unit ->
   Policy.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Update Spend Policy.\n\n\
-   Replaces the whole spend policy. Every field is required, as on create; \
-   there are no partial updates and [PATCH] is not supported. The [If-Match] \
-   header must equal the policy's current [version]. On success, [version] \
-   goes up by one and the new value is returned in [ETag].\n\n\
-   {b Request:} [PUT \
-   /accounts/{account_id}/billing/spend-policies/{policy_id}]\n\n\
-   @param account_id Identifies the Cloudflare account (account tag).\n\n\
-   @param policy_id Identifies the spend policy.\n\n\
-   @param if_match The policy [version] the change is based on, as returned in \
-   [ETag]. Quoted ([\"3\"]) and bare ([3]) values are both accepted. Weak \
-   ETags ([W/\"3\"]) and [*] are not."]
+(** Update Spend Policy.
+
+Replaces the whole spend policy. Every field is required, as on create; there are no partial updates and [PATCH] is not supported. The [If-Match] header must equal the policy's current [version]. On success, [version] goes up by one and the new value is returned in [ETag].
+
+{b Request:} [PUT /accounts/{account_id}/billing/spend-policies/{policy_id}]
+
+@param account_id Identifies the Cloudflare account (account tag).
+
+@param policy_id Identifies the spend policy.
+
+@param if_match The policy [version] the change is based on, as returned in [ETag]. Quoted (["3"]) and bare ([3]) values are both accepted. Weak ETags ([W/"3"]) and [*] are not. *)
 
 val delete :
   account_id:string ->
@@ -338,18 +336,17 @@ val delete :
   if_match:string ->
   unit ->
   Delete_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Delete Spend Policy.\n\n\
-   Soft-deletes the spend policy. The policy is disabled and no longer appears \
-   in list, get or audit responses. The [If-Match] header must equal the \
-   policy's current [version].\n\n\
-   {b Request:} [DELETE \
-   /accounts/{account_id}/billing/spend-policies/{policy_id}]\n\n\
-   @param account_id Identifies the Cloudflare account (account tag).\n\n\
-   @param policy_id Identifies the spend policy.\n\n\
-   @param if_match The policy [version] the change is based on, as returned in \
-   [ETag]. Quoted ([\"3\"]) and bare ([3]) values are both accepted. Weak \
-   ETags ([W/\"3\"]) and [*] are not."]
+(** Delete Spend Policy.
+
+Soft-deletes the spend policy. The policy is disabled and no longer appears in list, get or audit responses. The [If-Match] header must equal the policy's current [version].
+
+{b Request:} [DELETE /accounts/{account_id}/billing/spend-policies/{policy_id}]
+
+@param account_id Identifies the Cloudflare account (account tag).
+
+@param policy_id Identifies the spend policy.
+
+@param if_match The policy [version] the change is based on, as returned in [ETag]. Quoted (["3"]) and bare ([3]) values are both accepted. Weak ETags ([W/"3"]) and [*] are not. *)
 
 (** {1 Subgroups} *)
 

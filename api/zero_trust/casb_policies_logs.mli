@@ -100,12 +100,9 @@ module Policy_log_trigger_response : sig
 
 Example: [2026-04-07T13:00:00Z]. *)
     fields_of_interest : Jsont.json option;
-        [@ocaml.doc
-          "Free-form JSON object containing finding-type-specific context \
-           fields (e.g. file owner, sharing scope). Schema varies per finding \
-           type; consumers should treat unknown keys defensively. Null when \
-           the upstream row had no fields_of_interest.\n\n\
-           Example: [{\"owner\":\"alice@company.com\",\"sharing\":\"public\"}]."]
+        (** Free-form JSON object containing finding-type-specific context fields (e.g. file owner, sharing scope). Schema varies per finding type; consumers should treat unknown keys defensively. Null when the upstream row had no fields_of_interest.
+
+Example: [{"owner":"alice@company.com","sharing":"public"}]. *)
     finding_type_name : string;
         (** Display name of the finding type that triggered the policy.
 

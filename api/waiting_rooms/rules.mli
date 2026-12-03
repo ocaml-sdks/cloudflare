@@ -106,11 +106,9 @@ end
 module Rule_position_with_before : sig
   type t = {
     before : string option;
-        [@ocaml.doc
-          "Places the rule before rule <RULE_ID>. Use this argument with an \
-           empty rule ID value (\"\") to set the rule as the first rule in the \
-           ruleset.\n\n\
-           Example: [<RULE_ID>]."]
+        (** Places the rule before rule <RULE_ID>. Use this argument with an empty rule ID value ("") to set the rule as the first rule in the ruleset.
+
+Example: [<RULE_ID>]. *)
   }
 
   val jsont : t Jsont.t
@@ -124,11 +122,9 @@ end
 module Rule_position_with_after : sig
   type t = {
     after : string option;
-        [@ocaml.doc
-          "Places the rule after rule <RULE_ID>. Use this argument with an \
-           empty rule ID value (\"\") to set the rule as the last rule in the \
-           ruleset.\n\n\
-           Example: [<RULE_ID>]."]
+        (** Places the rule after rule <RULE_ID>. Use this argument with an empty rule ID value ("") to set the rule as the last rule in the ruleset.
+
+Example: [<RULE_ID>]. *)
   }
 
   val jsont : t Jsont.t

@@ -130,17 +130,17 @@ module Edge_ips = struct
 end
 
 module Origin_dns_type = struct
-  type t = M | A | AAAA | SRV | Other of string
+  type t = Empty | A | AAAA | SRV | Other of string
 
   let of_string = function
-    | "" -> M
+    | "" -> Empty
     | "A" -> A
     | "AAAA" -> AAAA
     | "SRV" -> SRV
     | s -> Other s
 
   let to_string = function
-    | M -> ""
+    | Empty -> ""
     | A -> "A"
     | AAAA -> "AAAA"
     | SRV -> "SRV"

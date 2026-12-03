@@ -352,6 +352,7 @@ module Changelog_entry_Update_diff_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [event = "update"] in {!Changelog_entry.t}. *)
 module Changelog_entry_Update : sig
   type t = {
     diff : Changelog_entry_Update_diff_value.t Cloudflare_runtime.String_map.t;
@@ -366,8 +367,6 @@ module Changelog_entry_Update : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [event = \"update\"] in {!Changelog_entry.t}."]
 
 (** An item of the response of {!val-list}. *)
 module Changelog_entry : sig

@@ -16,7 +16,9 @@ module Label_request : sig
 
 Example: [All endpoints that deal with logins]. *)
     metadata : Jsont.json option;
-        [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
+        (** Metadata for the label
+
+Example: [{"foo":"bar"}]. *)
     name : string;  (** The name of the label
 
 Example: [login]. *)
@@ -59,7 +61,9 @@ module Label : sig
 Example: [All endpoints that deal with logins]. *)
     last_updated : Ptime.t option;
     metadata : Jsont.json;
-        [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
+        (** Metadata for the label
+
+Example: [{"foo":"bar"}]. *)
     name : string;  (** The name of the label
 
 Example: [login]. *)
@@ -94,7 +98,9 @@ module Full_label : sig
 Example: [All endpoints that deal with logins]. *)
     last_updated : Ptime.t option;
     metadata : Jsont.json;
-        [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
+        (** Metadata for the label
+
+Example: [{"foo":"bar"}]. *)
     name : string;  (** The name of the label
 
 Example: [login]. *)
@@ -103,9 +109,9 @@ Example: [login]. *)
 {- [user] - label is owned by the user}
 {- [managed] - label is owned by cloudflare}} *)
     mapped_resources : Jsont.json option;
-        [@ocaml.doc
-          "Provides counts of what resources are linked to this label\n\n\
-           Example: [{\"operations\":29}]."]
+        (** Provides counts of what resources are linked to this label
+
+Example: [{"operations":29}]. *)
   }
 
   val jsont : t Jsont.t
@@ -132,7 +138,9 @@ module Put_label_request : sig
 
 Example: [All endpoints that deal with logins]. *)
     metadata : Jsont.json option;
-        [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
+        (** Metadata for the label
+
+Example: [{"foo":"bar"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -150,7 +158,9 @@ module Patch_label_request : sig
 
 Example: [All endpoints that deal with logins]. *)
     metadata : Jsont.json option;
-        [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
+        (** Metadata for the label
+
+Example: [{"foo":"bar"}]. *)
   }
 
   val jsont : t Jsont.t

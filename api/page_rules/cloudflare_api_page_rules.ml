@@ -191,7 +191,7 @@ module Cache_key_fields_value_host = struct
 end
 
 module Cache_key_fields_value_query_string_exclude = struct
-  type t = String of string | List of string list | Other of Jsont.json
+  type t = M | List of string list | Other of Jsont.json
 
   let jsont =
     let dec =
@@ -199,14 +199,13 @@ module Cache_key_fields_value_query_string_exclude = struct
         ~other:(fun j -> Other j)
         [
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "*" ]) Jsont.string (fun x ->
-              String x);
+            (Cloudflare_runtime.Untagged.Enum [ "*" ]) Jsont.string (fun _ -> M);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
             (Jsont.list Jsont.string) (fun x -> List x);
         ]
     in
     let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | M -> Cloudflare_runtime.Untagged.encode Jsont.string "*"
       | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
       | Other j -> j
     in
@@ -215,7 +214,7 @@ module Cache_key_fields_value_query_string_exclude = struct
 end
 
 module Cache_key_fields_value_query_string_include = struct
-  type t = String of string | List of string list | Other of Jsont.json
+  type t = M | List of string list | Other of Jsont.json
 
   let jsont =
     let dec =
@@ -223,14 +222,13 @@ module Cache_key_fields_value_query_string_include = struct
         ~other:(fun j -> Other j)
         [
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Enum [ "*" ]) Jsont.string (fun x ->
-              String x);
+            (Cloudflare_runtime.Untagged.Enum [ "*" ]) Jsont.string (fun _ -> M);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
             (Jsont.list Jsont.string) (fun x -> List x);
         ]
     in
     let enc = function
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | M -> Cloudflare_runtime.Untagged.encode Jsont.string "*"
       | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
       | Other j -> j
     in

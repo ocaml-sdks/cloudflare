@@ -43,6 +43,7 @@ module Email_rule_scalar_condition_value : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "scalar"] in {!Email_rule_condition.t}. *)
 module Email_rule_scalar_condition : sig
   type t = {
     field : string;
@@ -61,8 +62,6 @@ module Email_rule_scalar_condition : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"scalar\"] in {!Email_rule_condition.t}."]
 
 (** Type of the [conditions] member of {!Email_rule_array_condition.t}. *)
 module Email_rule_array_condition_conditions_item : sig
@@ -101,6 +100,7 @@ module Email_rule_array_condition_quantifier : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "array"] in {!Email_rule_condition.t}. *)
 module Email_rule_array_condition : sig
   type t = {
     conditions : Email_rule_array_condition_conditions_item.t list;
@@ -119,8 +119,6 @@ module Email_rule_array_condition : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"array\"] in {!Email_rule_condition.t}."]
 
 (** Type of the [match_type] member of {!Email_rule_header_condition.t}. *)
 module Email_rule_header_condition_match_type : sig
@@ -153,6 +151,7 @@ module Email_rule_header_condition_value : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "header"] in {!Email_rule_condition.t}. *)
 module Email_rule_header_condition : sig
   type t = {
     header_name : string;
@@ -173,8 +172,6 @@ module Email_rule_header_condition : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"header\"] in {!Email_rule_condition.t}."]
 
 (** Type of the [operator] member of {!Email_rule_condition_group_2.t}. *)
 module Email_rule_condition_group_2_operator : sig
@@ -401,6 +398,7 @@ module Edit_approval_response_approval_change_type : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "create"] in {!Approval_proposed_changes.t}. *)
 module Approval_proposed_changes_Create : sig
   type t = {
     content : string option;
@@ -433,9 +431,8 @@ module Approval_proposed_changes_Create : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"create\"] in {!Approval_proposed_changes.t}."]
 
+(** Members specific to [type = "update"] in {!Approval_proposed_changes.t}. *)
 module Approval_proposed_changes_Update : sig
   type t = {
     content : string option;
@@ -462,9 +459,8 @@ module Approval_proposed_changes_Update : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"update\"] in {!Approval_proposed_changes.t}."]
 
+(** Members specific to [type = "delete"] in {!Approval_proposed_changes.t}. *)
 module Approval_proposed_changes_Delete : sig
   type t = { id : string }
 
@@ -474,8 +470,6 @@ module Approval_proposed_changes_Delete : sig
   val make : id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"delete\"] in {!Approval_proposed_changes.t}."]
 
 (** Contains structured proposed rule changes, or null for unresolved persisted data. *)
 module Approval_proposed_changes : sig
@@ -633,7 +627,7 @@ module Pending_rule_change : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Edit_approval_response_approval_current_rule.t}. *)
+(** Type of the [current_rule] member of {!Edit_approval_response_approval.t}. *)
 module Rule_preview : sig
   type t = {
     content : string option;
@@ -653,7 +647,7 @@ Example: [false]. *)
     meta : Rule_meta_entry.t list option;
         (** Structured meta entries for the rule (parsed from content plus any request-supplied meta). Returned in source order. *)
     name : string;  (** Example: [block-malicious-workers]. *)
-    namespaces : string list; [@ocaml.doc "Example: [[\"yara/workers\"]]."]
+    namespaces : string list;  (** Example: [["yara/workers"]]. *)
     path : string;  (** Example: [yara/workers]. *)
     pending_approval_id : float option;
         (** ID of an open approval workflow targeting this rule, or null if none is pending. *)
@@ -688,16 +682,6 @@ Example: [false]. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [current_rule] member of {!Edit_approval_response_approval.t}. *)
-module Edit_approval_response_approval_current_rule : sig
-  type t =
-    | Rule_preview of Rule_preview.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end
 
 (** Type of the [approval] member of {!Edit_approval_response.t}. *)
@@ -758,7 +742,7 @@ Example: [12346]. *)
         (** This approval replaces the referenced approval revision.
 
 Example: [12344]. *)
-    current_rule : Edit_approval_response_approval_current_rule.t option;
+    current_rule : Rule_preview.t option;
   }
 
   val jsont : t Jsont.t
@@ -787,7 +771,7 @@ Example: [12344]. *)
     status:Edit_approval_response_approval_status.t ->
     ?superseded_by_approval_id:float ->
     ?supersedes_approval_id:float ->
-    ?current_rule:Edit_approval_response_approval_current_rule.t ->
+    ?current_rule:Rule_preview.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

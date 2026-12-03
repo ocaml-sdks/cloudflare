@@ -179,9 +179,9 @@ Example: [feature/my-branch]. *)
 
 Example: [feature-my-branch]. *)
     tags : string list;
-        [@ocaml.doc
-          "Tags associated with the Preview.\n\n\
-           Example: [[\"my-team\",\"my-preview\"]]."]
+        (** Tags associated with the Preview.
+
+Example: [["my-team","my-preview"]]. *)
     tail_consumers : Preview_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Preview. *)
     updated_on : Ptime.t option;
@@ -268,9 +268,9 @@ Example: [feature/my-branch]. *)
 
 Example: [feature-my-branch]. *)
     tags : string list;
-        [@ocaml.doc
-          "Tags associated with the Preview.\n\n\
-           Example: [[\"my-team\",\"my-preview\"]]."]
+        (** Tags associated with the Preview.
+
+Example: [["my-team","my-preview"]]. *)
     tail_consumers : Preview_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Preview. *)
     updated_on : Ptime.t option;
@@ -323,9 +323,9 @@ Example: [feature/my-branch]. *)
 
 Example: [feature-my-branch]. *)
     tags : string list;
-        [@ocaml.doc
-          "Tags associated with the Preview.\n\n\
-           Example: [[\"my-team\",\"my-preview\"]]."]
+        (** Tags associated with the Preview.
+
+Example: [["my-team","my-preview"]]. *)
     tail_consumers : Preview_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Preview. *)
     updated_on : Ptime.t option;

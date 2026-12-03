@@ -42,9 +42,9 @@ Example: [valid]. *)
 
 Example: [true]. *)
     sources : bool Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Map of scanning sources and their enabled state.\n\n\
-           Example: [{\"source1\":true}]."]
+        (** Map of scanning sources and their enabled state.
+
+Example: [{"source1":true}]. *)
     zone_plan : string option;  (** The zone's plan level.
 
 Example: [ent]. *)
@@ -110,9 +110,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     sources : bool Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Map of scanning sources and their enabled state.\n\n\
-           Example: [{\"source1\":true}]."]
+        (** Map of scanning sources and their enabled state.
+
+Example: [{"source1":true}]. *)
   }
 
   val jsont : t Jsont.t

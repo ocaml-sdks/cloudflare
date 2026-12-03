@@ -102,9 +102,7 @@ module Summary_result : sig
   type t = {
     meta : Summary_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"markdownNegotiation\":\"45000\",\"robotsTxt\":\"280000\"}]."]
+        (** Example: [{"markdownNegotiation":"45000","robotsTxt":"280000"}]. *)
   }
 
   val jsont : t Jsont.t

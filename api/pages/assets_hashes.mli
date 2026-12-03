@@ -12,11 +12,9 @@
 module Pages_assets_check_missing_request : sig
   type t = {
     hashes : string list;
-        [@ocaml.doc
-          "List of file content hashes to check for existence in the asset \
-           store.\n\n\
-           Example: \
-           [[\"a948904f2f0f479b8f936b8a0c5d9882\",\"b026324c6904b2a9cb4b88d6d61c81d1\"]]."]
+        (** List of file content hashes to check for existence in the asset store.
+
+Example: [["a948904f2f0f479b8f936b8a0c5d9882","b026324c6904b2a9cb4b88d6d61c81d1"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -30,10 +28,9 @@ end
 module Pages_assets_upsert_hashes_request : sig
   type t = {
     hashes : string list;
-        [@ocaml.doc
-          "List of file content hashes to register in the asset store.\n\n\
-           Example: \
-           [[\"a948904f2f0f479b8f936b8a0c5d9882\",\"b026324c6904b2a9cb4b88d6d61c81d1\"]]."]
+        (** List of file content hashes to register in the asset store.
+
+Example: [["a948904f2f0f479b8f936b8a0c5d9882","b026324c6904b2a9cb4b88d6d61c81d1"]]. *)
   }
 
   val jsont : t Jsont.t

@@ -50,9 +50,7 @@ module Whois : sig
     found : bool;  (** Example: [true]. *)
     id : string option;  (** Example: [1542998887_DOMAIN_COM-VRSN]. *)
     nameservers : string list;
-        [@ocaml.doc
-          "Example: \
-           [[\"ns3.cloudflare.com\",\"ns4.cloudflare.com\",\"ns5.cloudflare.com\",\"ns6.cloudflare.com\",\"ns7.cloudflare.com\"]]."]
+        (** Example: [["ns3.cloudflare.com","ns4.cloudflare.com","ns5.cloudflare.com","ns6.cloudflare.com","ns7.cloudflare.com"]]. *)
     punycode : string;  (** Example: [cloudflare.com]. *)
     registrant : string;
     registrant_city : string option;

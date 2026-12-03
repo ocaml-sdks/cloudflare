@@ -23,6 +23,7 @@ module Subscription_app : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components. *)
 module Component_value_kind : sig
   type t =
     | Enum
@@ -39,10 +40,6 @@ module Component_value_kind : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The type of component value. \"enum\" for discrete values (including \
-   boolean on/off toggles where 0=off and 1=on), \"sum\" for countable \
-   quantities, \"usage\" for metered billing components."]
 
 (** A component value for a subscription. *)
 module Component_value : sig
@@ -55,12 +52,9 @@ Example: [5]. *)
 
 Example: [Page Rules]. *)
     kind : Component_value_kind.t option;
-        [@ocaml.doc
-          "The type of component value. \"enum\" for discrete values \
-           (including boolean on/off toggles where 0=off and 1=on), \"sum\" \
-           for countable quantities, \"usage\" for metered billing \
-           components.\n\n\
-           Example: [sum]."]
+        (** The type of component value. "enum" for discrete values (including boolean on/off toggles where 0=off and 1=on), "sum" for countable quantities, "usage" for metered billing components.
+
+Example: [sum]. *)
     name : string option;
         (** The name of the component value.
 

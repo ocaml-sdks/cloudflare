@@ -25,30 +25,22 @@ end
 (** Type of the [permissions] member of {!Role.t}. *)
 module Role_permissions : sig
   type t = {
-    analytics : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    billing : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+    analytics : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
+    billing : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
     cache_purge : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    dns : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+        (** Example: [{"read":true,"write":false}]. *)
+    dns : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
     dns_records : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    lb : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    logs : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+        (** Example: [{"read":true,"write":false}]. *)
+    lb : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
+    logs : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
     organization : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    ssl : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    waf : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+        (** Example: [{"read":true,"write":false}]. *)
+    ssl : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
+    waf : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
     zone_settings : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    zones : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+        (** Example: [{"read":true,"write":false}]. *)
+    zones : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
   }
 
   val jsont : t Jsont.t

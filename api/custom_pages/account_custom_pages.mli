@@ -34,7 +34,7 @@ module Custom_page : sig
     modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     preview_target : string option;  (** Example: [block:basic-sec-captcha]. *)
     required_tokens : string list option;
-        [@ocaml.doc "Example: [[\"::CAPTCHA_BOX::\"]]."]
+        (** Example: [["::CAPTCHA_BOX::"]]. *)
     state : State.t option;  (** The custom page state.
 
 Example: [default]. *)

@@ -70,10 +70,9 @@ module Permission_group : sig
 
 Example: [6d7f2f5f5b1d4a0e9081fdc98d432fd1]. *)
     meta : Permission_group_meta.t option;
-        [@ocaml.doc
-          "Attributes associated to the permission group.\n\n\
-           Example: \
-           [{\"label\":\"load_balancer_admin\",\"scopes\":\"com.cloudflare.api.account\"}]."]
+        (** Attributes associated to the permission group.
+
+Example: [{"label":"load_balancer_admin","scopes":"com.cloudflare.api.account"}]. *)
     name : string option;
         (** Name of the permission group.
 
@@ -141,9 +140,9 @@ module Resource_group : sig
 
 Example: [6d7f2f5f5b1d4a0e9081fdc98d432fd1]. *)
     meta : Resource_group_meta.t option;
-        [@ocaml.doc
-          "Attributes associated to the resource group.\n\n\
-           Example: [{\"editable\":\"false\"}]."]
+        (** Attributes associated to the resource group.
+
+Example: [{"editable":"false"}]. *)
     name : string option;
         (** Name of the resource group.
 
@@ -211,30 +210,22 @@ end
 (** Type of the [permissions] member of {!Role.t}. *)
 module Role_permissions : sig
   type t = {
-    analytics : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    billing : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+    analytics : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
+    billing : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
     cache_purge : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    dns : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+        (** Example: [{"read":true,"write":false}]. *)
+    dns : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
     dns_records : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    lb : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    logs : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+        (** Example: [{"read":true,"write":false}]. *)
+    lb : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
+    logs : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
     organization : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    ssl : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    waf : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+        (** Example: [{"read":true,"write":false}]. *)
+    ssl : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
+    waf : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
     zone_settings : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
-    zones : Grants.t option;
-        [@ocaml.doc "Example: [{\"read\":true,\"write\":false}]."]
+        (** Example: [{"read":true,"write":false}]. *)
+    zones : Grants.t option;  (** Example: [{"read":true,"write":false}]. *)
   }
 
   val jsont : t Jsont.t
@@ -522,10 +513,9 @@ Example: [allow]. *)
 
 Example: [f267e341f3dd4697bd3b9f71dd96247f]. *)
     permission_groups : Member_permission_group.t list;
-        [@ocaml.doc
-          "A set of permission groups that are specified to the policy.\n\n\
-           Example: \
-           [[{\"id\":\"c8fed203ed3043cba015a93ad1616f1f\"},{\"id\":\"82e64a83756745bbbb1c9c2701bf816b\"}]]."]
+        (** A set of permission groups that are specified to the policy.
+
+Example: [[{"id":"c8fed203ed3043cba015a93ad1616f1f"},{"id":"82e64a83756745bbbb1c9c2701bf816b"}]]. *)
     resource_groups : Member_resource_group.t list;
         (** A list of resource groups that the policy applies to. *)
   }

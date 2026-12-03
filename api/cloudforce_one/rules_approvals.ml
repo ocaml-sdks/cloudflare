@@ -830,62 +830,6 @@ module Rule_preview = struct
     }
 end
 
-module Rule_approval_detail_response_approval_base_rule = struct
-  type t = Rule_preview of Rule_preview.t | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "content";
-                   "created_at";
-                   "created_by";
-                   "description";
-                   "enabled";
-                   "id";
-                   "is_public";
-                   "meta";
-                   "name";
-                   "namespaces";
-                   "path";
-                   "pending_approval_id";
-                   "pending_change";
-                   "structured_source";
-                   "updated_at";
-                   "updated_by";
-                 ],
-                 [
-                   "id";
-                   "name";
-                   "path";
-                   "description";
-                   "namespaces";
-                   "is_public";
-                   "enabled";
-                   "created_at";
-                   "updated_at";
-                   "created_by";
-                   "updated_by";
-                   "pending_approval_id";
-                   "pending_change";
-                 ] ))
-            Rule_preview.jsont
-            (fun x -> Rule_preview x);
-        ]
-    in
-    let enc = function
-      | Rule_preview x ->
-          Cloudflare_runtime.Untagged.encode Rule_preview.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Rule_approval_detail_response_approval_base_rule" ~dec ~enc
-      Jsont.json
-end
-
 module Compiler_warning_footers_item = struct
   type t = { level : string; text : string }
 
@@ -989,66 +933,10 @@ module Compiler_warning = struct
     { code; column; footers; labels; line; text; title }
 end
 
-module Rule_approval_detail_response_approval_current_rule = struct
-  type t = Rule_preview of Rule_preview.t | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "content";
-                   "created_at";
-                   "created_by";
-                   "description";
-                   "enabled";
-                   "id";
-                   "is_public";
-                   "meta";
-                   "name";
-                   "namespaces";
-                   "path";
-                   "pending_approval_id";
-                   "pending_change";
-                   "structured_source";
-                   "updated_at";
-                   "updated_by";
-                 ],
-                 [
-                   "id";
-                   "name";
-                   "path";
-                   "description";
-                   "namespaces";
-                   "is_public";
-                   "enabled";
-                   "created_at";
-                   "updated_at";
-                   "created_by";
-                   "updated_by";
-                   "pending_approval_id";
-                   "pending_change";
-                 ] ))
-            Rule_preview.jsont
-            (fun x -> Rule_preview x);
-        ]
-    in
-    let enc = function
-      | Rule_preview x ->
-          Cloudflare_runtime.Untagged.encode Rule_preview.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Rule_approval_detail_response_approval_current_rule" ~dec
-      ~enc Jsont.json
-end
-
 module Rule_approval_detail_response_approval = struct
   type t = {
     audit_log_id : float;
-    base_rule : Rule_approval_detail_response_approval_base_rule.t option;
+    base_rule : Rule_preview.t option;
     can_review : bool;
     cancelled_at : float option;
     cancelled_by : string option;
@@ -1056,7 +944,7 @@ module Rule_approval_detail_response_approval = struct
     change_type : Rule_approvals_list_response_approvals_item_change_type.t;
     commit_message : string option;
     compiler_warnings : Compiler_warning.t list option;
-    current_rule : Rule_approval_detail_response_approval_current_rule.t option;
+    current_rule : Rule_preview.t option;
     id : float;
     proposed_changes : Approval_proposed_changes.t option;
     rejection_reason : string option;
@@ -1128,8 +1016,7 @@ module Rule_approval_detail_response_approval = struct
     |> Jsont.Object.mem "audit_log_id"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.audit_log_id)
-    |> Jsont.Object.mem "base_rule"
-         (Jsont.option Rule_approval_detail_response_approval_base_rule.jsont)
+    |> Jsont.Object.mem "base_rule" (Jsont.option Rule_preview.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.base_rule)
     |> Jsont.Object.mem "can_review"
@@ -1151,8 +1038,7 @@ module Rule_approval_detail_response_approval = struct
          (Jsont.option (Jsont.list Compiler_warning.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compiler_warnings)
-    |> Jsont.Object.mem "current_rule"
-         (Jsont.option Rule_approval_detail_response_approval_current_rule.jsont)
+    |> Jsont.Object.mem "current_rule" (Jsont.option Rule_preview.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.current_rule)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.id)

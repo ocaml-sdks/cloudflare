@@ -98,6 +98,7 @@ Example: [Allowed On-Prem Imports]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Partial update for a BGP filter profile. At least one property must be provided; omitted properties are left unchanged. To clear an existing description send [description: ""]. *)
 module Update_bgp_filter_profile_request : sig
   type t = {
     description : string option;
@@ -128,10 +129,6 @@ Example: [Allowed On-Prem Imports]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Partial update for a BGP filter profile. At least one property must be \
-   provided; omitted properties are left unchanged. To clear an existing \
-   description send [description: \"\"]."]
 
 (** {1 Operations}
 
@@ -187,15 +184,17 @@ val update :
   body:Update_bgp_filter_profile_request.t ->
   unit ->
   Bgp_filter_profile.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Update BGP Filter Profile.\n\n\
-   Updates a BGP filter profile. Omitted properties are left unchanged. To \
-   clear an existing description send [description: \"\"].\n\n\
-   {b Request:} [PUT \
-   /accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}]\n\n\
-   {b Plans:} enterprise.\n\n\
-   @param account_id Identifier\n\n\
-   @param profile_id Identifier"]
+(** Update BGP Filter Profile.
+
+Updates a BGP filter profile. Omitted properties are left unchanged. To clear an existing description send [description: ""].
+
+{b Request:} [PUT /accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}]
+
+{b Plans:} enterprise.
+
+@param account_id Identifier
+
+@param profile_id Identifier *)
 
 val delete :
   account_id:string ->

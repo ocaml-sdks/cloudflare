@@ -59,9 +59,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     max_age_attribute : int option;  (** Example: [3600]. *)
     name : string;  (** Example: [session_id]. *)
     page_urls : string list option;
-        [@ocaml.doc
-          "Example: \
-           [[\"blog.cloudflare.com/page1\",\"blog.cloudflare.com/page2\"]]."]
+        (** Example: [["blog.cloudflare.com/page1","blog.cloudflare.com/page2"]]. *)
     path_attribute : string option;  (** Example: [/]. *)
     same_site_attribute : Cookie_same_site_attribute.t option;
         (** Example: [strict]. *)
@@ -183,48 +181,51 @@ val list :
   ?domain:string ->
   unit ->
   Cookie.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List detected cookies.\n\n\
-   Lists cookies detected on the zone.\n\n\
-   {b Request:} [GET /zones/{zone_id}/page_shield/cookies]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Page \
-   Shield, Domain Page Shield Read, Domain Page Shield, Page Shield Read, Zone \
-   Settings Write, Zone Settings Read.\n\n\
-   {b Plans:} business, enterprise.\n\n\
-   @param zone_id Identifier\n\n\
-   @param hosts Includes cookies that match one or more URL-encoded hostnames \
-   separated by commas.\n\n\
-   Wildcards are supported at the start and end of each hostname to support \
-   starts with, ends with and contains. If no wildcards are used, results will \
-   be filtered by exact match\n\n\
-   @param page The current page number of the paginated results.\n\n\
-   We additionally support a special value \"all\". When \"all\" is used, the \
-   API will return all the cookies with the applied filters in a single page. \
-   This feature is best-effort and it may only work for zones with a low \
-   number of cookies\n\n\
-   @param per_page The number of results per page.\n\n\
-   @param order_by The field used to sort returned cookies.\n\n\
-   @param direction The direction used to sort returned cookies.'\n\n\
-   @param page_url Includes connections that match one or more page URLs \
-   (separated by commas) where they were last seen\n\n\
-   Wildcards are supported at the start and end of each page URL to support \
-   starts with, ends with and contains. If no wildcards are used, results will \
-   be filtered by exact match\n\n\
-   @param export Export the list of cookies as a file, limited to 50000 \
-   entries.\n\n\
-   @param name Filters the returned cookies that match the specified name. \
-   Wildcards are supported at the start and end to support starts with, ends \
-   with and contains. e.g. session*\n\n\
-   @param secure Filters the returned cookies that are set with Secure\n\n\
-   @param http_only Filters the returned cookies that are set with HttpOnly\n\n\
-   @param same_site Filters the returned cookies that match the specified \
-   same_site attribute\n\n\
-   @param type_ Filters the returned cookies that match the specified type \
-   attribute\n\n\
-   @param path Filters the returned cookies that match the specified path \
-   attribute\n\n\
-   @param domain Filters the returned cookies that match the specified domain \
-   attribute"]
+(** List detected cookies.
+
+Lists cookies detected on the zone.
+
+{b Request:} [GET /zones/{zone_id}/page_shield/cookies]
+
+{b Accepted API token permissions} (at least one required){b :} Page Shield, Domain Page Shield Read, Domain Page Shield, Page Shield Read, Zone Settings Write, Zone Settings Read.
+
+{b Plans:} business, enterprise.
+
+@param zone_id Identifier
+
+@param hosts Includes cookies that match one or more URL-encoded hostnames separated by commas.
+
+Wildcards are supported at the start and end of each hostname to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match
+
+@param page The current page number of the paginated results.
+
+We additionally support a special value "all". When "all" is used, the API will return all the cookies with the applied filters in a single page. This feature is best-effort and it may only work for zones with a low number of cookies
+
+@param per_page The number of results per page.
+
+@param order_by The field used to sort returned cookies.
+
+@param direction The direction used to sort returned cookies.'
+
+@param page_url Includes connections that match one or more page URLs (separated by commas) where they were last seen
+
+Wildcards are supported at the start and end of each page URL to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match
+
+@param export Export the list of cookies as a file, limited to 50000 entries.
+
+@param name Filters the returned cookies that match the specified name. Wildcards are supported at the start and end to support starts with, ends with and contains. e.g. session*
+
+@param secure Filters the returned cookies that are set with Secure
+
+@param http_only Filters the returned cookies that are set with HttpOnly
+
+@param same_site Filters the returned cookies that match the specified same_site attribute
+
+@param type_ Filters the returned cookies that match the specified type attribute
+
+@param path Filters the returned cookies that match the specified path attribute
+
+@param domain Filters the returned cookies that match the specified domain attribute *)
 
 val get :
   zone_id:string -> cookie_id:string -> unit -> Cookie.t Cloudflare_runtime.op

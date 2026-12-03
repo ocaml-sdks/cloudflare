@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** Members specific to [content_type = "text"] in {!Queue_message.t}. *)
 module Queue_message_text : sig
   type t = { body : string option }
 
@@ -17,9 +18,8 @@ module Queue_message_text : sig
   val make : ?body:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [content_type = \"text\"] in {!Queue_message.t}."]
 
+(** Members specific to [content_type = "json"] in {!Queue_message.t}. *)
 module Queue_message_json : sig
   type t = { body : Jsont.json option }
 
@@ -29,8 +29,6 @@ module Queue_message_json : sig
   val make : ?body:Jsont.json -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [content_type = \"json\"] in {!Queue_message.t}."]
 
 (** Request body of {!val-push}. *)
 module Queue_message : sig
@@ -114,10 +112,7 @@ end
 module Ack_body_acks_item : sig
   type t = {
     lease_id : string option;
-        [@ocaml.doc
-          "An ID that represents an \"in-flight\" message that has been pulled \
-           from a Queue. You must hold on to this ID and use it to acknowledge \
-           this message."]
+        (** An ID that represents an "in-flight" message that has been pulled from a Queue. You must hold on to this ID and use it to acknowledge this message. *)
   }
 
   val jsont : t Jsont.t
@@ -135,10 +130,7 @@ module Ack_body_retries_item : sig
 
 Example: [10]. *)
     lease_id : string option;
-        [@ocaml.doc
-          "An ID that represents an \"in-flight\" message that has been pulled \
-           from a Queue. You must hold on to this ID and use it to acknowledge \
-           this message."]
+        (** An ID that represents an "in-flight" message that has been pulled from a Queue. You must hold on to this ID and use it to acknowledge this message. *)
   }
 
   val jsont : t Jsont.t
@@ -279,9 +271,7 @@ module Queue_peek_batch_item : sig
     body : string option;  (** Example: [hello world]. *)
     id : string option;  (** Example: [b01b5594f784d0165c2985833f5660dd]. *)
     metadata : Jsont.json option;
-        [@ocaml.doc
-          "Example: \
-           [{\"CF-Content-Type\":\"text\",\"CF-sourceMessageSource\":\"dash\"}]."]
+        (** Example: [{"CF-Content-Type":"text","CF-sourceMessageSource":"dash"}]. *)
     ref : string option;
         (** An opaque reference to a peeked message. You must hold on to this value and use it to purge the message. *)
     timestamp_ms : float option;  (** Example: [1710950954154]. *)
@@ -323,14 +313,9 @@ module Queue_pull_batch_item : sig
     body : string option;  (** Example: [hello world]. *)
     id : string option;  (** Example: [b01b5594f784d0165c2985833f5660dd]. *)
     lease_id : string option;
-        [@ocaml.doc
-          "An ID that represents an \"in-flight\" message that has been pulled \
-           from a Queue. You must hold on to this ID and use it to acknowledge \
-           this message."]
+        (** An ID that represents an "in-flight" message that has been pulled from a Queue. You must hold on to this ID and use it to acknowledge this message. *)
     metadata : Jsont.json option;
-        [@ocaml.doc
-          "Example: \
-           [{\"CF-Content-Type\":\"text\",\"CF-sourceMessageSource\":\"dash\"}]."]
+        (** Example: [{"CF-Content-Type":"text","CF-sourceMessageSource":"dash"}]. *)
     timestamp_ms : float option;  (** Example: [1710950954154]. *)
   }
 

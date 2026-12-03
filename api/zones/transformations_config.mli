@@ -25,6 +25,13 @@ module Transformations_config_value_c2pa : sig
   (** JSON codec. *)
 end
 
+(** Controls Image Transformations behavior:
+
+{ul
+{- "off": Feature disabled.}
+{- "on": Transformations enabled for same-zone images only.}
+{- "open": Transformations enabled for images from any origin.}
+{- "latest": Transformations enabled using the latest version.}} *)
 module Transformations_config_value_transformations : sig
   type t =
     | Off
@@ -42,32 +49,24 @@ module Transformations_config_value_transformations : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls Image Transformations behavior:\n\n\
-   {ul\n\
-   {- \"off\": Feature disabled.}\n\
-   {- \"on\": Transformations enabled for same-zone images only.}\n\
-   {- \"open\": Transformations enabled for images from any origin.}\n\
-   {- \"latest\": Transformations enabled using the latest version.}}"]
 
 (** Combined configuration value for Transformations. All fields are optional on PATCH; omitted fields are left unchanged. *)
 module Transformations_config_value : sig
   type t = {
     allowed_origins : string option;
-        [@ocaml.doc
-          "Comma-separated list of allowed origin domains for image and video \
-           transformations. Use \"*\" to allow all origins (default).\n\n\
-           Example: [example.com,cdn.example.com]."]
+        (** Comma-separated list of allowed origin domains for image and video transformations. Use "*" to allow all origins (default).
+
+Example: [example.com,cdn.example.com]. *)
     c2pa : Transformations_config_value_c2pa.t option;
         (** Whether C2PA signing is enabled for image transformations. *)
     transformations : Transformations_config_value_transformations.t option;
-        [@ocaml.doc
-          "Controls Image Transformations behavior:\n\n\
-           {ul\n\
-           {- \"off\": Feature disabled.}\n\
-           {- \"on\": Transformations enabled for same-zone images only.}\n\
-           {- \"open\": Transformations enabled for images from any origin.}\n\
-           {- \"latest\": Transformations enabled using the latest version.}}"]
+        (** Controls Image Transformations behavior:
+
+{ul
+{- "off": Feature disabled.}
+{- "on": Transformations enabled for same-zone images only.}
+{- "open": Transformations enabled for images from any origin.}
+{- "latest": Transformations enabled using the latest version.}} *)
   }
 
   val jsont : t Jsont.t

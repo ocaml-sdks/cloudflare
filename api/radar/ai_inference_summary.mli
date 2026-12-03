@@ -245,9 +245,7 @@ module Task_result : sig
   type t = {
     meta : Model_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Example: [{\"text \
-           generation\":\"10.274394\",\"text-to-image\":\"22.904\"}]."]
+        (** Example: [{"text generation":"10.274394","text-to-image":"22.904"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -274,45 +272,29 @@ val model :
   ?format:Model_format.t ->
   unit ->
   Model_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get Workers AI models summary.\n\n\
-   Retrieves the distribution of the number of inferences by model.\n\n\
-   {b Request:} [GET /radar/ai/inference/summary/model]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @deprecated\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param format Format in which results will be returned."]
+(** Get Workers AI models summary.
+
+Retrieves the distribution of the number of inferences by model.
+
+{b Request:} [GET /radar/ai/inference/summary/model]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param format Format in which results will be returned. *)
 
 val task :
   ?name:string list ->
@@ -323,42 +305,26 @@ val task :
   ?format:Model_format.t ->
   unit ->
   Task_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get Workers AI tasks summary.\n\n\
-   Retrieves the distribution of the number of inferences by task.\n\n\
-   {b Request:} [GET /radar/ai/inference/summary/task]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @deprecated\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param format Format in which results will be returned."]
+(** Get Workers AI tasks summary.
+
+Retrieves the distribution of the number of inferences by task.
+
+{b Request:} [GET /radar/ai/inference/summary/task]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param format Format in which results will be returned. *)

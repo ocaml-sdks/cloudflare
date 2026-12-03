@@ -19,6 +19,7 @@ module Create_body_based_on : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "datasets"] in {!Create_body_dataset_scope.t}. *)
 module Create_body_dataset_scope_Datasets : sig
   type t = { dataset_ids : string list }
 
@@ -28,8 +29,6 @@ module Create_body_dataset_scope_Datasets : sig
   val make : dataset_ids:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"datasets\"] in {!Create_body_dataset_scope.t}."]
 
 (** [default]: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. [datasets]: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. *)
 module Create_body_dataset_scope : sig
@@ -75,6 +74,7 @@ module Pir_selections_actor_types_Replace_value_item : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [mode = "replace"] in {!Pir_selections_actor_types.t}. *)
 module Pir_selections_actor_types_Replace : sig
   type t = { value : Pir_selections_actor_types_Replace_value_item.t list }
 
@@ -85,8 +85,6 @@ module Pir_selections_actor_types_Replace : sig
     value:Pir_selections_actor_types_Replace_value_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"replace\"] in {!Pir_selections_actor_types.t}."]
 
 (** Type of the [actor_types] member of {!Pir_selections.t}. *)
 module Pir_selections_actor_types : sig
@@ -117,6 +115,7 @@ module Pir_selections_actors : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [mode = "replace"] in {!Pir_selections_countries.t}. *)
 module Pir_selections_countries_Replace : sig
   type t = { value : string list }
 
@@ -126,8 +125,6 @@ module Pir_selections_countries_Replace : sig
   val make : value:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"replace\"] in {!Pir_selections_countries.t}."]
 
 (** Type of the [countries] member of {!Pir_selections.t}. *)
 module Pir_selections_countries : sig
@@ -158,6 +155,7 @@ module Pir_organization_reference : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [mode = "replace"] in {!Pir_selections_key_suppliers.t}. *)
 module Pir_selections_key_suppliers_Replace : sig
   type t = { value : Pir_organization_reference.t list }
 
@@ -167,9 +165,6 @@ module Pir_selections_key_suppliers_Replace : sig
   val make : value:Pir_organization_reference.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"replace\"] in \
-   {!Pir_selections_key_suppliers.t}."]
 
 (** Type of the [key_suppliers] member of {!Pir_selections.t}. *)
 module Pir_selections_key_suppliers : sig
@@ -211,6 +206,7 @@ module Pir_selections_motivations_Replace_value_item : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [mode = "replace"] in {!Pir_selections_motivations.t}. *)
 module Pir_selections_motivations_Replace : sig
   type t = { value : Pir_selections_motivations_Replace_value_item.t list }
 
@@ -221,8 +217,6 @@ module Pir_selections_motivations_Replace : sig
     value:Pir_selections_motivations_Replace_value_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"replace\"] in {!Pir_selections_motivations.t}."]
 
 (** Type of the [motivations] member of {!Pir_selections.t}. *)
 module Pir_selections_motivations : sig
@@ -287,6 +281,7 @@ module Pir_selections_sectors_Replace_value_item : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [mode = "replace"] in {!Pir_selections_sectors.t}. *)
 module Pir_selections_sectors_Replace : sig
   type t = { value : Pir_selections_sectors_Replace_value_item.t list }
 
@@ -296,8 +291,6 @@ module Pir_selections_sectors_Replace : sig
   val make : value:Pir_selections_sectors_Replace_value_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"replace\"] in {!Pir_selections_sectors.t}."]
 
 (** Type of the [sectors] member of {!Pir_selections.t}. *)
 module Pir_selections_sectors : sig
@@ -339,6 +332,7 @@ module Pir_selections_targets_Replace_value_item : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [mode = "replace"] in {!Pir_selections_targets.t}. *)
 module Pir_selections_targets_Replace : sig
   type t = { value : Pir_selections_targets_Replace_value_item.t list }
 
@@ -348,8 +342,6 @@ module Pir_selections_targets_Replace : sig
   val make : value:Pir_selections_targets_Replace_value_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"replace\"] in {!Pir_selections_targets.t}."]
 
 (** Type of the [targets] member of {!Pir_selections.t}. *)
 module Pir_selections_targets : sig
@@ -369,6 +361,7 @@ module Pir_selections_targets : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [mode = "replace"] in {!Pir_selections_technologies.t}. *)
 module Pir_selections_technologies_Replace : sig
   type t = { value : string list }
 
@@ -378,9 +371,6 @@ module Pir_selections_technologies_Replace : sig
   val make : value:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"replace\"] in \
-   {!Pir_selections_technologies.t}."]
 
 (** Type of the [technologies] member of {!Pir_selections.t}. *)
 module Pir_selections_technologies : sig
@@ -485,6 +475,7 @@ module Pir_definition_Managed_criterion_selections : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [mode = "replace"] in {!Pir_definition_Managed_question.t}. *)
 module Pir_definition_Managed_question_Replace : sig
   type t = { value : string }
 
@@ -494,9 +485,6 @@ module Pir_definition_Managed_question_Replace : sig
   val make : value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"replace\"] in \
-   {!Pir_definition_Managed_question.t}."]
 
 (** Type of the [question] member of {!Pir_definition_Managed.t}. *)
 module Pir_definition_Managed_question : sig
@@ -516,6 +504,7 @@ module Pir_definition_Managed_question : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [mode = "replace"] in {!Pir_definition_Managed_title.t}. *)
 module Pir_definition_Managed_title_Replace : sig
   type t = { value : string }
 
@@ -525,9 +514,6 @@ module Pir_definition_Managed_title_Replace : sig
   val make : value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"replace\"] in \
-   {!Pir_definition_Managed_title.t}."]
 
 (** Type of the [title] member of {!Pir_definition_Managed.t}. *)
 module Pir_definition_Managed_title : sig
@@ -547,6 +533,7 @@ module Pir_definition_Managed_title : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [mode = "managed"] in {!Pir_definition.t}. *)
 module Pir_definition_Managed : sig
   type t = {
     additional_criteria : Pir_relevance_criterion.t list option;
@@ -569,8 +556,8 @@ module Pir_definition_Managed : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [mode = \"managed\"] in {!Pir_definition.t}."]
 
+(** Members specific to [mode = "custom"] in {!Pir_definition.t}. *)
 module Pir_definition_Custom : sig
   type t = {
     question : string;
@@ -589,7 +576,6 @@ module Pir_definition_Custom : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [mode = \"custom\"] in {!Pir_definition.t}."]
 
 (** Structured PIR answers. [managed] follows a topic from [GET /topics]; [custom] has its own question and criteria. The requirement text and event query are generated from it. *)
 module Pir_definition : sig
@@ -956,12 +942,12 @@ end
 module Create_body_query_branches_item_item_6_value : sig
   type t =
     | Bool of bool
-    | String of string
-    | String_2 of string
+    | True
+    | False
     | Number of float
     | Number_2 of float
-    | String_3 of string
-    | String_4 of string
+    | M1
+    | M0
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

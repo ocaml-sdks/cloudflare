@@ -55,9 +55,9 @@ Example: [Blocks common phishing subject lines]. *)
 
 Example: [urgent.*verify.*account]. *)
     targets : Content_policy_target.t list option;
-        [@ocaml.doc
-          "Parts of the email the pattern is matched against.\n\n\
-           Example: [[\"SUBJECT\"]]."]
+        (** Parts of the email the pattern is matched against.
+
+Example: [["SUBJECT"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -146,9 +146,9 @@ Example: [Blocks common phishing subject lines].
 
 Example: [urgent.*verify.*account]. *)
     targets : Content_policy_target.t list option;
-        [@ocaml.doc
-          "Parts of the email the pattern is matched against.\n\n\
-           Example: [[\"SUBJECT\"]]."]
+        (** Parts of the email the pattern is matched against.
+
+Example: [["SUBJECT"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -219,9 +219,9 @@ Example: [Blocks common phishing subject lines].
 
 Example: [urgent.*verify.*account]. *)
     targets : Content_policy_target.t list option;
-        [@ocaml.doc
-          "Parts of the email the pattern is matched against.\n\n\
-           Example: [[\"SUBJECT\"]]."]
+        (** Parts of the email the pattern is matched against.
+
+Example: [["SUBJECT"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -276,9 +276,9 @@ Example: [Blocks common phishing subject lines].
 
 Example: [urgent.*verify.*account]. *)
     targets : Content_policy_target.t list option;
-        [@ocaml.doc
-          "Parts of the email the pattern is matched against.\n\n\
-           Example: [[\"SUBJECT\"]]."]
+        (** Parts of the email the pattern is matched against.
+
+Example: [["SUBJECT"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -396,9 +396,9 @@ Example: [Blocks common phishing subject lines].
 
 Example: [urgent.*verify.*account]. *)
     targets : Content_policy_target.t list option;
-        [@ocaml.doc
-          "Parts of the email the pattern is matched against.\n\n\
-           Example: [[\"SUBJECT\"]]."]
+        (** Parts of the email the pattern is matched against.
+
+Example: [["SUBJECT"]]. *)
   }
 
   val jsont : t Jsont.t

@@ -45,11 +45,9 @@ end
 module Direct_upload_request : sig
   type t = {
     allowed_origins : string list option;
-        [@ocaml.doc
-          "Lists the origins allowed to display the video. Enter allowed \
-           origin domains in an array and use [*] for wildcard subdomains. \
-           Empty arrays allow the video to be viewed on any origin.\n\n\
-           Example: [[\"example.com\"]]."]
+        (** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use [*] for wildcard subdomains. Empty arrays allow the video to be viewed on any origin.
+
+Example: [["example.com"]]. *)
     creator : string option;
         (** A user-defined identifier for the media creator.
 
@@ -63,10 +61,9 @@ Example: [2021-01-02T02:20:00Z]. *)
     max_duration_seconds : int;
         (** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of [-1] means the value is unknown. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "A user modifiable key-value store used to reference other systems \
-           of record for managing videos.\n\n\
-           Example: [{\"name\":\"video12345.mp4\"}]."]
+        (** A user modifiable key-value store used to reference other systems of record for managing videos.
+
+Example: [{"name":"video12345.mp4"}]. *)
     require_signed_ur_ls : bool option;
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 

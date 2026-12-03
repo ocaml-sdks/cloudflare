@@ -8,6 +8,12 @@
 
 (** {1 Types} *)
 
+(** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation
+
+{ul
+{- ["log"] - log request when request does not conform to schema for this operation}
+{- ["block"] - deny access to the site when request does not conform to schema for this operation}
+{- ["none"] - will skip mitigation for this operation}} *)
 module Per_operation_setting_mitigation_action : sig
   type t =
     | Log
@@ -24,31 +30,19 @@ module Per_operation_setting_mitigation_action : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "When set, this applies a mitigation action to this operation which \
-   supersedes a global schema validation setting just for this operation\n\n\
-   {ul\n\
-   {- [\"log\"] - log request when request does not conform to schema for this \
-   operation}\n\
-   {- [\"block\"] - deny access to the site when request does not conform to \
-   schema for this operation}\n\
-   {- [\"none\"] - will skip mitigation for this operation}}"]
 
 (** An item of the response of {!val-list}. *)
 module Per_operation_setting : sig
   type t = {
     mitigation_action : Per_operation_setting_mitigation_action.t;
-        [@ocaml.doc
-          "When set, this applies a mitigation action to this operation which \
-           supersedes a global schema validation setting just for this \
-           operation\n\n\
-           {ul\n\
-           {- [\"log\"] - log request when request does not conform to schema \
-           for this operation}\n\
-           {- [\"block\"] - deny access to the site when request does not \
-           conform to schema for this operation}\n\
-           {- [\"none\"] - will skip mitigation for this operation}}\n\n\
-           Example: [block]."]
+        (** When set, this applies a mitigation action to this operation which supersedes a global schema validation setting just for this operation
+
+{ul
+{- ["log"] - log request when request does not conform to schema for this operation}
+{- ["block"] - deny access to the site when request does not conform to schema for this operation}
+{- ["none"] - will skip mitigation for this operation}}
+
+Example: [block]. *)
     operation_id : string;
   }
 
@@ -108,6 +102,13 @@ Example: [block].
   (** A {!type-t}, from its fields. *)
 end
 
+(** When set, this applies a mitigation action to this operation
+
+{ul
+{- ["log"] - log request when request does not conform to schema for this operation}
+{- ["block"] - deny access to the site when request does not conform to schema for this operation}
+{- ["none"] - will skip mitigation for this operation}
+{- [null] - clears any mitigation action}} *)
 module Per_operation_setting_change_base_mitigation_action : sig
   type t =
     | Log
@@ -124,31 +125,21 @@ module Per_operation_setting_change_base_mitigation_action : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "When set, this applies a mitigation action to this operation\n\n\
-   {ul\n\
-   {- [\"log\"] - log request when request does not conform to schema for this \
-   operation}\n\
-   {- [\"block\"] - deny access to the site when request does not conform to \
-   schema for this operation}\n\
-   {- [\"none\"] - will skip mitigation for this operation}\n\
-   {- [null] - clears any mitigation action}}"]
 
 (** Response of {!val-bulk_edit}. *)
 module Per_operation_setting_change_base : sig
   type t = {
     mitigation_action :
       Per_operation_setting_change_base_mitigation_action.t option;
-        [@ocaml.doc
-          "When set, this applies a mitigation action to this operation\n\n\
-           {ul\n\
-           {- [\"log\"] - log request when request does not conform to schema \
-           for this operation}\n\
-           {- [\"block\"] - deny access to the site when request does not \
-           conform to schema for this operation}\n\
-           {- [\"none\"] - will skip mitigation for this operation}\n\
-           {- [null] - clears any mitigation action}}\n\n\
-           Example: [block]."]
+        (** When set, this applies a mitigation action to this operation
+
+{ul
+{- ["log"] - log request when request does not conform to schema for this operation}
+{- ["block"] - deny access to the site when request does not conform to schema for this operation}
+{- ["none"] - will skip mitigation for this operation}
+{- [null] - clears any mitigation action}}
+
+Example: [block]. *)
   }
 
   val jsont : t Jsont.t
@@ -166,16 +157,15 @@ module Update_body : sig
   type t = {
     mitigation_action :
       Per_operation_setting_change_base_mitigation_action.t option;
-        [@ocaml.doc
-          "When set, this applies a mitigation action to this operation\n\n\
-           {ul\n\
-           {- [\"log\"] - log request when request does not conform to schema \
-           for this operation}\n\
-           {- [\"block\"] - deny access to the site when request does not \
-           conform to schema for this operation}\n\
-           {- [\"none\"] - will skip mitigation for this operation}\n\
-           {- [null] - clears any mitigation action}}\n\n\
-           Example: [block]."]
+        (** When set, this applies a mitigation action to this operation
+
+{ul
+{- ["log"] - log request when request does not conform to schema for this operation}
+{- ["block"] - deny access to the site when request does not conform to schema for this operation}
+{- ["none"] - will skip mitigation for this operation}
+{- [null] - clears any mitigation action}}
+
+Example: [block]. *)
   }
 
   val jsont : t Jsont.t

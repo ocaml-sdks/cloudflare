@@ -125,7 +125,9 @@ module Label : sig
 Example: [All endpoints that deal with logins]. *)
     last_updated : Ptime.t option;
     metadata : Jsont.json;
-        [@ocaml.doc "Metadata for the label\n\nExample: [{\"foo\":\"bar\"}]."]
+        (** Metadata for the label
+
+Example: [{"foo":"bar"}]. *)
     name : string;  (** The name of the label
 
 Example: [login]. *)

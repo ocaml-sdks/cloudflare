@@ -184,18 +184,17 @@ Example: [npx wrangler deploy]. *)
     environment_variables :
       Environment_variables_request_value.t Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Map of environment-variable names to build-time values. Names must \
-           begin with a letter or underscore and contain only letters, \
-           numbers, and underscores.\n\n\
-           Example: \
-           [{\"API_KEY\":{\"is_secret\":true,\"value\":\"secret-key\"},\"NODE_ENV\":{\"is_secret\":false,\"value\":\"production\"}}]."]
+        (** Map of environment-variable names to build-time values. Names must begin with a letter or underscore and contain only letters, numbers, and underscores.
+
+Example: [{"API_KEY":{"is_secret":true,"value":"secret-key"},"NODE_ENV":{"is_secret":false,"value":"production"}}]. *)
     path_excludes : string list option;
-        [@ocaml.doc
-          "Path patterns that must not start builds.\n\nExample: [[\"*.md\"]]."]
+        (** Path patterns that must not start builds.
+
+Example: [["*.md"]]. *)
     path_includes : string list option;
-        [@ocaml.doc
-          "Path patterns that can start builds.\n\nExample: [[\"*\"]]."]
+        (** Path patterns that can start builds.
+
+Example: [["*"]]. *)
     root_directory : string option;
         (** Repository directory in which build and deploy commands run.
 
@@ -357,11 +356,13 @@ Example: [npx wrangler deploy]. *)
       Environment_variables_response_value.t Cloudflare_runtime.String_map.t
       option;
     path_excludes : string list option;
-        [@ocaml.doc
-          "Path patterns that must not start builds.\n\nExample: [[\"*.md\"]]."]
+        (** Path patterns that must not start builds.
+
+Example: [["*.md"]]. *)
     path_includes : string list option;
-        [@ocaml.doc
-          "Path patterns that can start builds.\n\nExample: [[\"*\"]]."]
+        (** Path patterns that can start builds.
+
+Example: [["*"]]. *)
     proposed_deploy_command : string option;
         (** Deploy command proposed for migrating this Worker to Previews. Only returned on previews_base_config, and only while the Worker still has a legacy non-production trigger to migrate. Null when the existing deploy command cannot be rewritten automatically, in which case migrate_to_previews needs an explicit deploy_command.
 
@@ -481,11 +482,13 @@ Example: [npx wrangler deploy]. *)
       option;
         (** Environment variable updates. Set the variable entry to null to delete it. *)
     path_excludes : string list option;
-        [@ocaml.doc
-          "Path patterns that must not start builds.\n\nExample: [[\"*.md\"]]."]
+        (** Path patterns that must not start builds.
+
+Example: [["*.md"]]. *)
     path_includes : string list option;
-        [@ocaml.doc
-          "Path patterns that can start builds.\n\nExample: [[\"*\"]]."]
+        (** Path patterns that can start builds.
+
+Example: [["*"]]. *)
     root_directory : string option;
         (** Repository directory in which build and deploy commands run.
 

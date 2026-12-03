@@ -26,7 +26,7 @@ Example: [1]. *)
 
 Example: [20]. *)
     subnets : string list option;
-        [@ocaml.doc "Example: [[\"192.0.2.0/24\",\"2001:DB8::/32\"]]."]
+        (** Example: [["192.0.2.0/24","2001:DB8::/32"]]. *)
   }
 
   val jsont : t Jsont.t

@@ -743,10 +743,9 @@ module User_risk_score_rule_user_risk_score : sig
   type t = {
     user_risk_score :
       User_risk_score_rule_user_risk_score_user_risk_score_item.t list;
-        [@ocaml.doc
-          "A list of risk score levels to match. Values can be low, medium, \
-           high, or unscored.\n\n\
-           Example: [[\"low\",\"medium\"]]."]
+        (** A list of risk score levels to match. Values can be low, medium, high, or unscored.
+
+Example: [["low","medium"]]. *)
   }
 
   val jsont : t Jsont.t

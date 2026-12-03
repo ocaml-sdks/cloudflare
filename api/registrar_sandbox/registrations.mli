@@ -12,17 +12,15 @@
 module Domain_check_request : sig
   type t = {
     domains : string list;
-        [@ocaml.doc
-          "List of fully qualified domain names (FQDNs) to check for \
-           availability. Each domain must include the extension.\n\n\
-           {ul\n\
-           {- Minimum: 1 domain.}\n\
-           {- Maximum: 20 domains per request.}\n\
-           {- The response returns domains on unsupported extensions with \
-           [registrable: false] and a [reason] field.}\n\
-           {- The response may omit malformed domain names (e.g., names \
-           missing an extension).}}\n\n\
-           Example: [[\"example.com\",\"example.net\"]]."]
+        (** List of fully qualified domain names (FQDNs) to check for availability. Each domain must include the extension.
+
+{ul
+{- Minimum: 1 domain.}
+{- Maximum: 20 domains per request.}
+{- The response returns domains on unsupported extensions with [registrable: false] and a [reason] field.}
+{- The response may omit malformed domain names (e.g., names missing an extension).}}
+
+Example: [["example.com","example.net"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -40,10 +38,9 @@ For a multi-year operations, the operation's cost applies to the first year and 
 module Pricing_registration : sig
   type t = {
     currency : string;
-        [@ocaml.doc
-          "ISO-4217 currency code for the prices (e.g., \"USD\", \"EUR\", \
-           \"GBP\").\n\n\
-           Example: [USD]."]
+        (** ISO-4217 currency code for the prices (e.g., "USD", "EUR", "GBP").
+
+Example: [USD]. *)
     renewal_cost : string;
         (** Per-year renewal cost for this domain. Applied to each year beyond the first year of a multi-year registration, and to each annual auto-renewal thereafter. May differ from [registration_cost], especially for premium domains where initial registration often costs more than renewals.
 
@@ -586,28 +583,19 @@ end
 module Registration_create_request : sig
   type t = {
     acknowledgements : Jsont.json option;
-        [@ocaml.doc
-          "Provides user acknowledgements for a specific extension or premium \
-           registration flow. The extension registration schema from the \
-           extension discovery endpoint identifies the required keys.\n\n\
-           Example: \
-           [{\"fees\":{\"currency\":\"USD\",\"registration_fee\":10,\"renewal_fee\":10}}]."]
+        (** Provides user acknowledgements for a specific extension or premium registration flow. The extension registration schema from the extension discovery endpoint identifies the required keys.
+
+Example: [{"fees":{"currency":"USD","registration_fee":10,"renewal_fee":10}}]. *)
     auto_renew : bool option;
         (** Enable or disable automatic renewal. Defaults to [false] if omitted. Setting this field to [true] is an explicit opt-in authorizing Cloudflare to charge the account's default payment method up to 30 days before domain expiry to renew the domain automatically. Renewal pricing may change over time based on registry pricing.
 
 Example: [false]. *)
     contact_extensions : Jsont.json option;
-        [@ocaml.doc
-          "Provides registry-specific contact extension values for the \
-           registrant. [GET \
-           /accounts/{account_id}/registrar/extensions/{extension}] identifies \
-           the required keys and allowed values for each extension in the \
-           [registration_schema.properties.contact_extensions] object.\n\n\
-           Examples include [.us] nexus fields, [.uk] registrant type fields, \
-           and [.ca] legal type fields. Omit this object when the extension's \
-           registration schema excludes [contact_extensions].\n\n\
-           Example: \
-           [{\"application_purpose\":\"P3\",\"nexus_category\":\"C11\"}]."]
+        (** Provides registry-specific contact extension values for the registrant. [GET /accounts/{account_id}/registrar/extensions/{extension}] identifies the required keys and allowed values for each extension in the [registration_schema.properties.contact_extensions] object.
+
+Examples include [.us] nexus fields, [.uk] registrant type fields, and [.ca] legal type fields. Omit this object when the extension's registration schema excludes [contact_extensions].
+
+Example: [{"application_purpose":"P3","nexus_category":"C11"}]. *)
     contacts : Registration_contacts.t option;
         (** Provides contact data for the registration request.
 
@@ -794,56 +782,47 @@ val check :
   body:Domain_check_request.t ->
   unit ->
   Check_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Check domain availability.\n\n\
-   Performs real-time, authoritative availability checks directly against \
-   domain registries. Use this endpoint to verify a domain is available before \
-   attempting registration via [POST /registrations].\n\n\
-   {b Important:} Unlike the Search endpoint, these results are authoritative \
-   and reflect current registry status. Always check availability immediately \
-   before registration as domain status can change rapidly.\n\n\
-   {b Note:} This endpoint uses POST to accept a list of domains in the \
-   request body. It is a read-only operation \226\128\148 it does not create, \
-   modify, or reserve any domains.\n\n\
-   {b Extension support}\n\n\
-   Only domains on extensions supported for programmatic registration by this \
-   API can be registered. If you check a domain on an unsupported extension, \
-   the response will include [registrable: false] with a [reason] field \
-   explaining why:\n\n\
-   {ul\n\
-   {- [extension_not_supported_via_api] \226\128\148 Cloudflare Registrar \
-   supports this extension in the dashboard, but it is not yet available for \
-   programmatic registration via this API. Register via \
-   [https://dash.cloudflare.com/{account_id}/domains/registrations] instead.}\n\
-   {- [extension_not_supported] \226\128\148 This extension is not supported \
-   by Cloudflare Registrar.}\n\
-   {- [extension_disallows_registration] \226\128\148 The extension's registry \
-   has temporarily or permanently frozen new registrations. No registrar can \
-   register domains on this extension at this time.}\n\
-   {- [domain_premium] \226\128\148 The domain is premium priced. Premium \
-   registration is not currently supported by this API.}\n\
-   {- [domain_unavailable] \226\128\148 The domain is already registered, \
-   reserved, or otherwise not available for registration on a supported \
-   extension.}}\n\n\
-   The [reason] field is only present when [registrable] is [false].\n\n\
-   {b Behavior}\n\n\
-   {ul\n\
-   {- Maximum 20 domains per request}\n\
-   {- Pricing is only returned for domains where [registrable: true]}\n\
-   {- Results are not cached; each request queries the registry}}\n\n\
-   {b Workflow}\n\n\
-   {ol\n\
-   {- Call this endpoint with domains the user wants to register.}\n\
-   {- For each domain where [registrable: true], present pricing to the user.}\n\
-   {- If [tier: premium], note that premium registration is not currently \
-   supported by this API and do not proceed to [POST /registrations].}\n\
-   {- Proceed to [POST /registrations] only for supported non-premium \
-   domains.}}\n\n\
-   {b Request:} [POST /accounts/{account_id}/registrar-sandbox/domain-check]\n\n\
-   @param account_id Cloudflare account ID. Required for all Registrar API \
-   operations.\n\n\
-   @param body List of fully qualified domain names (FQDNs) to check. Each \
-   domain must include the extension (e.g., \"example.com\", not \"example\")."]
+(** Check domain availability.
+
+Performs real-time, authoritative availability checks directly against domain registries. Use this endpoint to verify a domain is available before attempting registration via [POST /registrations].
+
+{b Important:} Unlike the Search endpoint, these results are authoritative and reflect current registry status. Always check availability immediately before registration as domain status can change rapidly.
+
+{b Note:} This endpoint uses POST to accept a list of domains in the request body. It is a read-only operation — it does not create, modify, or reserve any domains.
+
+{b Extension support}
+
+Only domains on extensions supported for programmatic registration by this API can be registered. If you check a domain on an unsupported extension, the response will include [registrable: false] with a [reason] field explaining why:
+
+{ul
+{- [extension_not_supported_via_api] — Cloudflare Registrar supports this extension in the dashboard, but it is not yet available for programmatic registration via this API. Register via [https://dash.cloudflare.com/{account_id}/domains/registrations] instead.}
+{- [extension_not_supported] — This extension is not supported by Cloudflare Registrar.}
+{- [extension_disallows_registration] — The extension's registry has temporarily or permanently frozen new registrations. No registrar can register domains on this extension at this time.}
+{- [domain_premium] — The domain is premium priced. Premium registration is not currently supported by this API.}
+{- [domain_unavailable] — The domain is already registered, reserved, or otherwise not available for registration on a supported extension.}}
+
+The [reason] field is only present when [registrable] is [false].
+
+{b Behavior}
+
+{ul
+{- Maximum 20 domains per request}
+{- Pricing is only returned for domains where [registrable: true]}
+{- Results are not cached; each request queries the registry}}
+
+{b Workflow}
+
+{ol
+{- Call this endpoint with domains the user wants to register.}
+{- For each domain where [registrable: true], present pricing to the user.}
+{- If [tier: premium], note that premium registration is not currently supported by this API and do not proceed to [POST /registrations].}
+{- Proceed to [POST /registrations] only for supported non-premium domains.}}
+
+{b Request:} [POST /accounts/{account_id}/registrar-sandbox/domain-check]
+
+@param account_id Cloudflare account ID. Required for all Registrar API operations.
+
+@param body List of fully qualified domain names (FQDNs) to check. Each domain must include the extension (e.g., "example.com", not "example"). *)
 
 val search :
   account_id:string ->
@@ -852,50 +831,44 @@ val search :
   ?limit:int ->
   unit ->
   Search_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Search for available domains.\n\n\
-   Searches for domain name suggestions based on a keyword, phrase, or partial \
-   domain name. Returns a list of potentially available domains with pricing \
-   information.\n\n\
-   {b Important:} Results are non-authoritative and based on cached data. \
-   Always use the [/domain-check] endpoint to verify real-time availability \
-   before attempting registration.\n\n\
-   Suggestions are scoped to extensions supported for programmatic \
-   registration via this API ([POST /registrations]). Domains on unsupported \
-   extensions will not appear in results, even if they are available at the \
-   registry level.\n\n\
-   {b Use cases}\n\n\
-   {ul\n\
-   {- Brand name discovery (e.g., \"acme corp\" \226\134\146 acmecorp.com, \
-   acmecorp.dev)}\n\
-   {- Keyword-based suggestions (e.g., \"coffee shop\" \226\134\146 \
-   coffeeshop.com, mycoffeeshop.net)}\n\
-   {- Alternative extension discovery (e.g., \"example.com\" \226\134\146 \
-   example.com, example.app, example.xyz)}}\n\n\
-   {b Workflow}\n\n\
-   {ol\n\
-   {- Call this endpoint with a keyword or domain name.}\n\
-   {- Present suggestions to the user.}\n\
-   {- Call [/domain-check] with the user's chosen domains to confirm real-time \
-   availability and pricing.}\n\
-   {- Proceed to [POST /registrations] only for supported non-premium domains \
-   where the Check response returns [registrable: true].}}\n\n\
-   {b Note:} Searching with just a domain extension (e.g., \"com\" or \
-   \".app\") is not supported. Provide a keyword or domain name.\n\n\
-   {b Request:} [GET /accounts/{account_id}/registrar-sandbox/domain-search]\n\n\
-   @param account_id Cloudflare account ID. Required for all Registrar API \
-   operations.\n\n\
-   @param q The search term to find domain suggestions. Accepts keywords, \
-   phrases, or full domain names.\n\n\
-   {ul\n\
-   {- Phrases: \"coffee shop\" returns coffeeshop.com, mycoffeeshop.net, etc.}\n\
-   {- Domain names: \"example.com\" returns example.com and variations across \
-   extensions}}\n\n\
-   @param extensions Limits results to specific domain extensions from the \
-   supported set. If not specified, returns results across all supported \
-   extensions. Extensions not in the supported set are silently ignored.\n\n\
-   @param limit Maximum number of domain suggestions to return. Defaults to 20 \
-   if not specified."]
+(** Search for available domains.
+
+Searches for domain name suggestions based on a keyword, phrase, or partial domain name. Returns a list of potentially available domains with pricing information.
+
+{b Important:} Results are non-authoritative and based on cached data. Always use the [/domain-check] endpoint to verify real-time availability before attempting registration.
+
+Suggestions are scoped to extensions supported for programmatic registration via this API ([POST /registrations]). Domains on unsupported extensions will not appear in results, even if they are available at the registry level.
+
+{b Use cases}
+
+{ul
+{- Brand name discovery (e.g., "acme corp" → acmecorp.com, acmecorp.dev)}
+{- Keyword-based suggestions (e.g., "coffee shop" → coffeeshop.com, mycoffeeshop.net)}
+{- Alternative extension discovery (e.g., "example.com" → example.com, example.app, example.xyz)}}
+
+{b Workflow}
+
+{ol
+{- Call this endpoint with a keyword or domain name.}
+{- Present suggestions to the user.}
+{- Call [/domain-check] with the user's chosen domains to confirm real-time availability and pricing.}
+{- Proceed to [POST /registrations] only for supported non-premium domains where the Check response returns [registrable: true].}}
+
+{b Note:} Searching with just a domain extension (e.g., "com" or ".app") is not supported. Provide a keyword or domain name.
+
+{b Request:} [GET /accounts/{account_id}/registrar-sandbox/domain-search]
+
+@param account_id Cloudflare account ID. Required for all Registrar API operations.
+
+@param q The search term to find domain suggestions. Accepts keywords, phrases, or full domain names.
+
+{ul
+{- Phrases: "coffee shop" returns coffeeshop.com, mycoffeeshop.net, etc.}
+{- Domain names: "example.com" returns example.com and variations across extensions}}
+
+@param extensions Limits results to specific domain extensions from the supported set. If not specified, returns results across all supported extensions. Extensions not in the supported set are silently ignored.
+
+@param limit Maximum number of domain suggestions to return. Defaults to 20 if not specified. *)
 
 val list :
   account_id:string ->

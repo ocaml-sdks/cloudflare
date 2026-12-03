@@ -145,14 +145,18 @@ module Response_length : sig
   (** JSON codec. *)
 end
 
+(** Options for the recall() method.
+
+    [referenceDate] accepts a Date object, an ISO-8601 date string (YYYY-MM-DD),
+    or a full ISO-8601 datetime string. When provided, this date is used as
+    "today" for resolving relative time references ("how many days ago", "last
+    week") instead of the server's wall-clock time. *)
 module Recall_options : sig
   type t = {
     thinking_level : Thinking_level.t option;
-        [@ocaml.doc
-          "Recall intensity: \"low\" (default), \"medium\", or \"high\"."]
+        (** Recall intensity: "low" (default), "medium", or "high". *)
     response_length : Response_length.t option;
-        [@ocaml.doc
-          "Response verbosity: \"short\", \"medium\" (default), or \"long\"."]
+        (** Response verbosity: "short", "medium" (default), or "long". *)
     reference_date : Jsont.json option;
         (** Temporal anchor for date arithmetic. *)
   }
@@ -168,12 +172,6 @@ module Recall_options : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Options for the recall() method.\n\n\
-   [referenceDate] accepts a Date object, an ISO-8601 date string \
-   (YYYY-MM-DD), or a full ISO-8601 datetime string. When provided, this date \
-   is used as \"today\" for resolving relative time references (\"how many \
-   days ago\", \"last week\") instead of the server's wall-clock time."]
 
 (** A scored memory candidate in a recall result. *)
 module Scored_candidate : sig

@@ -446,32 +446,16 @@ val list :
   ?filters:List_filters_item.t list ->
   unit ->
   List_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "List threat actors.\n\n\
-   Lists threat actors from the Cloudforce One actor catalog. Use [value] to \
-   match actor names and [filters] to filter by fields such as origin country. \
-   Accounts outside Cloudforce One receive only public fields: identity, \
-   description, discovery date, TLP, confidence, custom properties, origin \
-   country, public aliases, and external references. Fields such as internal \
-   aliases, attribution, motive, and OPSEC level are omitted.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/cloudforce-one/events/tags/categories/actors]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Cloudforce \
-   One Write, Cloudforce One Read.\n\n\
-   @param account_id Account ID.\n\n\
-   @param value Free-text substring match on actor name (Tag.value).\n\n\
-   @param filters Structured filters as a JSON array of \\{field, op, value\\} \
-   objects. Same shape as the events search API. Common use: filter actors by \
-   country with \
-   filters=\\[\\{\"field\":\"originCountryISO\",\"op\":\"in\",\"value\":\\[\"IR\",\"CN\"\\]\\}\\]. \
-   Country values may be passed as alpha-2, alpha-3, name, or alias (e.g. \
-   \"iran\"). Max 10 entries per request, max 100 values per 'in'. Accounts \
-   other than the catalog owner may only filter on fields that are also \
-   public-readable ([uuid], [value], [categoryName], [aliasGroupNames], \
-   [originCountryISO]); filtering on a redacted field returns 400. [uuid] \
-   filters accept only the [equals] and [in] operators. Performance notes: \
-   [originCountryISO] uses its B-tree index for equals/in. [endsWith] and \
-   [aliasGroupNames] contains/like are leading-wildcard scans and slow on \
-   large result sets. [aliasGroupNames] matches on JSON-encoded text, so \
-   substrings can cross alias boundaries (\"apt28\" also matches \"apt280\" \
-   when both appear in the same tag's alias list)."]
+(** List threat actors.
+
+Lists threat actors from the Cloudforce One actor catalog. Use [value] to match actor names and [filters] to filter by fields such as origin country. Accounts outside Cloudforce One receive only public fields: identity, description, discovery date, TLP, confidence, custom properties, origin country, public aliases, and external references. Fields such as internal aliases, attribution, motive, and OPSEC level are omitted.
+
+{b Request:} [GET /accounts/{account_id}/cloudforce-one/events/tags/categories/actors]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
+@param account_id Account ID.
+
+@param value Free-text substring match on actor name (Tag.value).
+
+@param filters Structured filters as a JSON array of \{field, op, value\} objects. Same shape as the events search API. Common use: filter actors by country with filters=\[\{"field":"originCountryISO","op":"in","value":\["IR","CN"\]\}\]. Country values may be passed as alpha-2, alpha-3, name, or alias (e.g. "iran"). Max 10 entries per request, max 100 values per 'in'. Accounts other than the catalog owner may only filter on fields that are also public-readable ([uuid], [value], [categoryName], [aliasGroupNames], [originCountryISO]); filtering on a redacted field returns 400. [uuid] filters accept only the [equals] and [in] operators. Performance notes: [originCountryISO] uses its B-tree index for equals/in. [endsWith] and [aliasGroupNames] contains/like are leading-wildcard scans and slow on large result sets. [aliasGroupNames] matches on JSON-encoded text, so substrings can cross alias boundaries ("apt28" also matches "apt280" when both appear in the same tag's alias list). *)

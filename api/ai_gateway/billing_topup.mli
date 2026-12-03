@@ -505,6 +505,7 @@ module Get_topup_eligibility_result_aig_default_payment_method_state : sig
   (** JSON codec. *)
 end
 
+(** Card to reference in the UI, e.g. "use card ending 1234". *)
 module Get_topup_eligibility_result_display_payment_method : sig
   type t = {
     brand : string option;  (** Card brand, when known.
@@ -521,7 +522,6 @@ Example: [1234]. *)
   val make : ?brand:string -> last4:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Card to reference in the UI, e.g. \"use card ending 1234\"."]
 
 (** Canonical eligibility outcome for display and support triage. *)
 module Get_topup_eligibility_result_reason : sig
@@ -588,8 +588,7 @@ Example: [RESOLVED]. *)
 Example: [MISSING]. *)
     display_payment_method :
       Get_topup_eligibility_result_display_payment_method.t option;
-        [@ocaml.doc
-          "Card to reference in the UI, e.g. \"use card ending 1234\"."]
+        (** Card to reference in the UI, e.g. "use card ending 1234". *)
     eligible : bool;
         (** True only when reason === ELIGIBLE.
 

@@ -141,9 +141,9 @@ module Bulk_get_result_2 : sig
   type t = {
     values :
       Bulk_get_result_2_values_value.t Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Requested keys are paired with their values in an object.\n\n\
-           Example: [{\"key1\":\"value1\",\"key2\":\"value2\"}]."]
+        (** Requested keys are paired with their values in an object.
+
+Example: [{"key1":"value1","key2":"value2"}]. *)
   }
 
   val jsont : t Jsont.t

@@ -16,11 +16,9 @@ module Get_result : sig
 
 Example: [false]. *)
     trusting_accounts : string list option;
-        [@ocaml.doc
-          "Explicit account IDs trusted to use this account's cross-account \
-           Access resources. At most 100 unique valid account IDs are \
-           accepted. Omitted from responses when empty.\n\n\
-           Example: [[\"023e105f4ecef8ad9ca31a8372d0c353\"]]."]
+        (** Explicit account IDs trusted to use this account's cross-account Access resources. At most 100 unique valid account IDs are accepted. Omitted from responses when empty.
+
+Example: [["023e105f4ecef8ad9ca31a8372d0c353"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -48,11 +46,9 @@ module Update_body : sig
 
 Example: [false]. *)
     trusting_accounts : string list option;
-        [@ocaml.doc
-          "Explicit account IDs trusted to use this account's cross-account \
-           Access resources. At most 100 unique valid account IDs are \
-           accepted. Omitted from responses when empty.\n\n\
-           Example: [[\"023e105f4ecef8ad9ca31a8372d0c353\"]]."]
+        (** Explicit account IDs trusted to use this account's cross-account Access resources. At most 100 unique valid account IDs are accepted. Omitted from responses when empty.
+
+Example: [["023e105f4ecef8ad9ca31a8372d0c353"]]. *)
   }
 
   val jsont : t Jsont.t

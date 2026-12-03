@@ -117,7 +117,7 @@ Example: [false]. *)
     meta : Rule_meta_entry.t list option;
         (** Structured meta entries for the rule (parsed from content plus any request-supplied meta). Returned in source order. *)
     name : string;  (** Example: [block-malicious-workers]. *)
-    namespaces : string list; [@ocaml.doc "Example: [[\"yara/workers\"]]."]
+    namespaces : string list;  (** Example: [["yara/workers"]]. *)
     path : string;  (** Example: [yara/workers]. *)
     pending_approval_id : float option;
         (** ID of an open approval workflow targeting this rule, or null if none is pending. *)
@@ -203,6 +203,7 @@ module Email_rule_scalar_condition_value : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "scalar"] in {!Email_rule_condition.t}. *)
 module Email_rule_scalar_condition : sig
   type t = {
     field : string;
@@ -221,8 +222,6 @@ module Email_rule_scalar_condition : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"scalar\"] in {!Email_rule_condition.t}."]
 
 (** Type of the [conditions] member of {!Email_rule_array_condition.t}. *)
 module Email_rule_array_condition_conditions_item : sig
@@ -261,6 +260,7 @@ module Email_rule_array_condition_quantifier : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "array"] in {!Email_rule_condition.t}. *)
 module Email_rule_array_condition : sig
   type t = {
     conditions : Email_rule_array_condition_conditions_item.t list;
@@ -279,8 +279,6 @@ module Email_rule_array_condition : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"array\"] in {!Email_rule_condition.t}."]
 
 (** Type of the [match_type] member of {!Email_rule_header_condition.t}. *)
 module Email_rule_header_condition_match_type : sig
@@ -313,6 +311,7 @@ module Email_rule_header_condition_value : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "header"] in {!Email_rule_condition.t}. *)
 module Email_rule_header_condition : sig
   type t = {
     header_name : string;
@@ -333,8 +332,6 @@ module Email_rule_header_condition : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"header\"] in {!Email_rule_condition.t}."]
 
 (** Type of the [operator] member of {!Email_rule_condition_group_2.t}. *)
 module Email_rule_condition_group_2_operator : sig

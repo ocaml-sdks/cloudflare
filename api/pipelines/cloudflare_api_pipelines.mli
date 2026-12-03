@@ -132,7 +132,7 @@ module Legacy_create_body_destination : sig
     credentials : Legacy_create_body_destination_credentials.t;
     format : string;  (** Specifies the format of data to deliver. *)
     path : Legacy_create_body_destination_path.t;
-        [@ocaml.doc "Example: [{\"bucket\":\"bucket\",\"prefix\":\"base\"}]."]
+        (** Example: [{"bucket":"bucket","prefix":"base"}]. *)
     type_ : string;  (** Specifies the type of destination. *)
   }
 
@@ -155,9 +155,9 @@ end
 module Workers_pipelines_http_source_cors : sig
   type t = {
     origins : string list option;
-        [@ocaml.doc
-          "Specifies allowed origins to allow Cross Origin HTTP Requests.\n\n\
-           Example: [[\"*\"]]."]
+        (** Specifies allowed origins to allow Cross Origin HTTP Requests.
+
+Example: [["*"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -280,7 +280,7 @@ module Workers_pipelines_pipeline_destination : sig
     compression : Workers_pipelines_pipeline_destination_compression.t;
     format : string;  (** Specifies the format of data to deliver. *)
     path : Legacy_create_body_destination_path.t;
-        [@ocaml.doc "Example: [{\"bucket\":\"bucket\",\"prefix\":\"base\"}]."]
+        (** Example: [{"bucket":"bucket","prefix":"base"}]. *)
     type_ : string;  (** Specifies the type of destination. *)
   }
 
@@ -641,7 +641,7 @@ module Legacy_update_body_destination : sig
     credentials : Legacy_create_body_destination_credentials.t option;
     format : string;  (** Specifies the format of data to deliver. *)
     path : Legacy_create_body_destination_path.t;
-        [@ocaml.doc "Example: [{\"bucket\":\"bucket\",\"prefix\":\"base\"}]."]
+        (** Example: [{"bucket":"bucket","prefix":"base"}]. *)
     type_ : string;  (** Specifies the type of destination. *)
   }
 

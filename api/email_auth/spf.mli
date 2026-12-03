@@ -72,15 +72,15 @@ module Inspect_error : sig
 
 Example: [max_lookups]. *)
     details : string option;
-        [@ocaml.doc
-          "Additional error-specific details (optional).\n\n\
-           {ul\n\
-           {- For [invalid_domain] errors: the invalid domain string}\n\
-           {- For [invalid_mechanism] errors: the invalid mechanism text \
-           (e.g., \"invalidmech123\")}\n\
-           {- For [loop_detected] errors: the domain that caused the loop}\n\
-           {- For other error types: not present}}\n\n\
-           Example: [invalid]."]
+        (** Additional error-specific details (optional).
+
+{ul
+{- For [invalid_domain] errors: the invalid domain string}
+{- For [invalid_mechanism] errors: the invalid mechanism text (e.g., "invalidmech123")}
+{- For [loop_detected] errors: the domain that caused the loop}
+{- For other error types: not present}}
+
+Example: [invalid]. *)
     domain : string;
         (** Domain where the error occurred
 
@@ -104,6 +104,9 @@ Example: [RFC 7208 10-lookup limit exceeded]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** A single SPF component (mechanism) in the inspection tree.
+
+The [value] field includes the qualifier prefix (e.g., "-all", "~mx:example.com") to match the raw SPF record syntax. The qualifier is also available separately in the [result] field for programmatic access. *)
 module rec Spf_component : sig
   type t = {
     lookup_count : int;
@@ -122,12 +125,9 @@ Example: [0]. *)
 
 Example: [IP4]. *)
     value : string;
-        [@ocaml.doc
-          "Component value with qualifier prefix. For IP4/IP6, stores just the \
-           IP address (no \"ip4:\" or \"ip6:\" prefix). Examples: \
-           \"203.0.113.1\", \"203.0.113.0/24\", \"2001:db8::1/64\", \"-all\", \
-           \"~mx:example.com\", \"include:_spf.example.com\"\n\n\
-           Example: [203.0.113.1]."]
+        (** Component value with qualifier prefix. For IP4/IP6, stores just the IP address (no "ip4:" or "ip6:" prefix). Examples: "203.0.113.1", "203.0.113.0/24", "2001:db8::1/64", "-all", "~mx:example.com", "include:_spf.example.com"
+
+Example: [203.0.113.1]. *)
   }
 
   val jsont : t Jsont.t
@@ -143,11 +143,6 @@ Example: [IP4]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "A single SPF component (mechanism) in the inspection tree.\n\n\
-   The [value] field includes the qualifier prefix (e.g., \"-all\", \
-   \"~mx:example.com\") to match the raw SPF record syntax. The qualifier is \
-   also available separately in the [result] field for programmatic access."]
 
 (** Recursive SPF inspection tree *)
 and Spf_tree : sig

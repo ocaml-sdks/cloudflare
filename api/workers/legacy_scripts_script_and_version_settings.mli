@@ -37,6 +37,7 @@ Example: [upload]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "ai"] in {!Binding_item.t}. *)
 module Binding_kind_ai : sig
   type t = {
     name : string;
@@ -51,8 +52,8 @@ Example: [myBinding]. *)
   val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"ai\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "ai_search"] in {!Binding_item.t}. *)
 module Binding_kind_ai_search : sig
   type t = {
     instance_name : string;
@@ -64,11 +65,9 @@ Example: [cloudflare-blog]. *)
 
 Example: [myBinding]. *)
     namespace : string option;
-        [@ocaml.doc
-          "The namespace the instance belongs to. Defaults to \"default\" if \
-           omitted. Customers who don't use namespaces can simply omit this \
-           field.\n\n\
-           Example: [production]."]
+        (** The namespace the instance belongs to. Defaults to "default" if omitted. Customers who don't use namespaces can simply omit this field.
+
+Example: [production]. *)
   }
 
   val jsont : t Jsont.t
@@ -78,8 +77,8 @@ Example: [myBinding]. *)
     instance_name:string -> name:string -> ?namespace:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"ai_search\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "ai_search_namespace"] in {!Binding_item.t}. *)
 module Binding_kind_ai_search_namespace : sig
   type t = {
     name : string;
@@ -87,13 +86,9 @@ module Binding_kind_ai_search_namespace : sig
 
 Example: [myBinding]. *)
     namespace : string;
-        [@ocaml.doc
-          "The user-chosen namespace name. Must exist before deploy -- \
-           Wrangler handles auto-creation on deploy failure (R2 bucket \
-           pattern). The \"default\" namespace is auto-created by config-api \
-           for new accounts. Grants full access (CRUD + search + chat) to all \
-           instances within the namespace.\n\n\
-           Example: [production]."]
+        (** The user-chosen namespace name. Must exist before deploy -- Wrangler handles auto-creation on deploy failure (R2 bucket pattern). The "default" namespace is auto-created by config-api for new accounts. Grants full access (CRUD + search + chat) to all instances within the namespace.
+
+Example: [production]. *)
   }
 
   val jsont : t Jsont.t
@@ -102,9 +97,8 @@ Example: [myBinding]. *)
   val make : name:string -> namespace:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"ai_search_namespace\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "messaging"] in {!Binding_item.t}. *)
 module Binding_kind_messaging : sig
   type t = {
     name : string;
@@ -123,8 +117,8 @@ Example: [production]. *)
   val make : name:string -> namespace:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"messaging\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "analytics_engine"] in {!Binding_item.t}. *)
 module Binding_kind_analytics_engine : sig
   type t = {
     dataset : string;
@@ -143,9 +137,8 @@ Example: [myBinding]. *)
   val make : dataset:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"analytics_engine\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "artifacts"] in {!Binding_item.t}. *)
 module Binding_kind_artifacts : sig
   type t = {
     name : string;
@@ -164,8 +157,8 @@ Example: [agent-workspace]. *)
   val make : name:string -> namespace:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"artifacts\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "assets"] in {!Binding_item.t}. *)
 module Binding_kind_assets : sig
   type t = {
     name : string;
@@ -180,8 +173,8 @@ Example: [myBinding]. *)
   val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"assets\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "browser"] in {!Binding_item.t}. *)
 module Binding_kind_browser : sig
   type t = {
     name : string;
@@ -196,8 +189,8 @@ Example: [myBinding]. *)
   val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"browser\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "d1"] in {!Binding_item.t}. *)
 module Binding_kind_d1 : sig
   type t = {
     database_id : string;
@@ -222,8 +215,8 @@ Example: [myBinding]. *)
   val make : database_id:string -> ?id:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"d1\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "data_blob"] in {!Binding_item.t}. *)
 module Binding_kind_data_blob : sig
   type t = {
     name : string;
@@ -242,7 +235,6 @@ Example: [my-module.bin]. *)
   val make : name:string -> part:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"data_blob\"] in {!Binding_item.t}."]
 
 (** Type of the [params] member of {!Binding_kind_dispatch_namespace_outbound.t}. *)
 module Binding_kind_dispatch_namespace_outbound_params_item : sig
@@ -296,6 +288,7 @@ module Binding_kind_dispatch_namespace_outbound : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "dispatch_namespace"] in {!Binding_item.t}. *)
 module Binding_kind_dispatch_namespace : sig
   type t = {
     name : string;
@@ -321,9 +314,8 @@ Example: [my-namespace]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"dispatch_namespace\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "durable_object_namespace"] in {!Binding_item.t}. *)
 module Binding_kind_durable_object_namespace : sig
   type t = {
     class_name : string option;
@@ -363,10 +355,8 @@ Example: [my-other-worker]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"durable_object_namespace\"] in \
-   {!Binding_item.t}."]
 
+(** Members specific to [type = "hyperdrive"] in {!Binding_item.t}. *)
 module Binding_kind_hyperdrive : sig
   type t = {
     id : string;
@@ -385,9 +375,8 @@ Example: [myBinding]. *)
   val make : id:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"hyperdrive\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "inherit"] in {!Binding_item.t}. *)
 module Binding_kind_inherit : sig
   type t = {
     name : string;
@@ -399,16 +388,9 @@ Example: [MY_BINDING]. *)
 
 Example: [MY_OLD_BINDING]. *)
     version_id : string option;
-        [@ocaml.doc
-          "Identifier for the version to inherit the binding from. This can be \
-           a version ID, or the literal \"latest\" to inherit from the most \
-           recently uploaded version, which may not be the deployed version. \
-           Defaults to \"latest\". Only the Workers API version endpoints \
-           under [/accounts/{account_id}/workers/workers/{worker_id}/versions] \
-           accept a version ID. Other endpoints, including script upload and \
-           script version upload, accept only \"latest\" and reject a version \
-           ID with error 10057.\n\n\
-           Example: [latest]."]
+        (** Identifier for the version to inherit the binding from. This can be a version ID, or the literal "latest" to inherit from the most recently uploaded version, which may not be the deployed version. Defaults to "latest". Only the Workers API version endpoints under [/accounts/{account_id}/workers/workers/{worker_id}/versions] accept a version ID. Other endpoints, including script upload and script version upload, accept only "latest" and reject a version ID with error 10057.
+
+Example: [latest]. *)
   }
 
   val jsont : t Jsont.t
@@ -417,8 +399,8 @@ Example: [MY_OLD_BINDING]. *)
   val make : name:string -> ?old_name:string -> ?version_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"inherit\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "images"] in {!Binding_item.t}. *)
 module Binding_kind_images : sig
   type t = {
     name : string;
@@ -433,8 +415,8 @@ Example: [myBinding]. *)
   val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"images\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "json"] in {!Binding_item.t}. *)
 module Binding_kind_json : sig
   type t = {
     json : Jsont.json;  (** JSON data to use. *)
@@ -450,8 +432,8 @@ Example: [myBinding]. *)
   val make : json:Jsont.json -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"json\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "kv_namespace"] in {!Binding_item.t}. *)
 module Binding_kind_kv_namespace : sig
   type t = {
     name : string;
@@ -470,9 +452,8 @@ Example: [0f2ac74b498b48028cb68387c421e279]. *)
   val make : name:string -> namespace_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"kv_namespace\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "media"] in {!Binding_item.t}. *)
 module Binding_kind_media : sig
   type t = {
     name : string;
@@ -487,8 +468,8 @@ Example: [myBinding]. *)
   val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"media\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "mtls_certificate"] in {!Binding_item.t}. *)
 module Binding_kind_mtls_certificate : sig
   type t = {
     certificate_id : string;
@@ -507,9 +488,8 @@ Example: [myBinding]. *)
   val make : certificate_id:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"mtls_certificate\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "plain_text"] in {!Binding_item.t}. *)
 module Binding_kind_plain_text : sig
   type t = {
     name : string;
@@ -527,9 +507,8 @@ Example: [Hello, world!]. *)
   val make : name:string -> text:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"plain_text\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "pipelines"] in {!Binding_item.t}. *)
 module Binding_kind_pipelines : sig
   type t = {
     name : string;
@@ -548,7 +527,6 @@ Example: [my-pipeline]. *)
   val make : name:string -> pipeline:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"pipelines\"] in {!Binding_item.t}."]
 
 (** A K2 stream binding. Available only to accounts enabled for K2. *)
 module Binding_kind_k2 : sig
@@ -570,6 +548,7 @@ Example: [0123456789abcdef0123456789abcdef]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "queue"] in {!Binding_item.t}. *)
 module Binding_kind_queue : sig
   type t = {
     name : string;
@@ -588,7 +567,6 @@ Example: [my-queue]. *)
   val make : name:string -> queue_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"queue\"] in {!Binding_item.t}."]
 
 (** The rate limit configuration. *)
 module Binding_kind_ratelimit_simple : sig
@@ -612,6 +590,7 @@ Example: [60]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "ratelimit"] in {!Binding_item.t}. *)
 module Binding_kind_ratelimit : sig
   type t = {
     name : string;
@@ -637,7 +616,6 @@ Example: [1234]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"ratelimit\"] in {!Binding_item.t}."]
 
 (** The {{:https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions} jurisdiction} of the R2 bucket. *)
 module Binding_kind_r2_bucket_jurisdiction : sig
@@ -658,6 +636,7 @@ module Binding_kind_r2_bucket_jurisdiction : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "r2_bucket"] in {!Binding_item.t}. *)
 module Binding_kind_r2_bucket : sig
   type t = {
     bucket_name : string;
@@ -685,8 +664,8 @@ Example: [myBinding]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"r2_bucket\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "secret_text"] in {!Binding_item.t}. *)
 module Binding_kind_secret_text : sig
   type t = {
     name : string;
@@ -704,19 +683,18 @@ Example: [My secret.]. *)
   val make : name:string -> text:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"secret_text\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "send_email"] in {!Binding_item.t}. *)
 module Binding_kind_send_email : sig
   type t = {
     allowed_destination_addresses : string list option;
-        [@ocaml.doc
-          "List of allowed destination addresses.\n\n\
-           Example: [[\"user1@example.com\",\"user2@example.com\"]]."]
+        (** List of allowed destination addresses.
+
+Example: [["user1@example.com","user2@example.com"]]. *)
     allowed_sender_addresses : string list option;
-        [@ocaml.doc
-          "List of allowed sender addresses.\n\n\
-           Example: [[\"user1@example.com\",\"user2@example.com\"]]."]
+        (** List of allowed sender addresses.
+
+Example: [["user1@example.com","user2@example.com"]]. *)
     destination_address : string option;
         (** Destination address for the email.
 
@@ -739,9 +717,8 @@ Example: [myBinding]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"send_email\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "service"] in {!Binding_item.t}. *)
 module Binding_kind_service : sig
   type t = {
     entrypoint : string option;
@@ -773,8 +750,8 @@ Example: [my-worker]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"service\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "text_blob"] in {!Binding_item.t}. *)
 module Binding_kind_text_blob : sig
   type t = {
     name : string;
@@ -793,8 +770,8 @@ Example: [my-module.txt]. *)
   val make : name:string -> part:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"text_blob\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "vectorize"] in {!Binding_item.t}. *)
 module Binding_kind_vectorize : sig
   type t = {
     index_name : string;
@@ -813,8 +790,8 @@ Example: [myBinding]. *)
   val make : index_name:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"vectorize\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "version_metadata"] in {!Binding_item.t}. *)
 module Binding_kind_version_metadata : sig
   type t = {
     name : string;
@@ -829,9 +806,8 @@ Example: [myBinding]. *)
   val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"version_metadata\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "secrets_store_secret"] in {!Binding_item.t}. *)
 module Binding_kind_secrets_store_secret : sig
   type t = {
     name : string;
@@ -854,9 +830,8 @@ Example: [8c8b1387108e49be85669169793e7bd2]. *)
   val make : name:string -> secret_name:string -> store_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"secrets_store_secret\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "flagship"] in {!Binding_item.t}. *)
 module Binding_kind_flagship : sig
   type t = {
     app_id : string;
@@ -875,7 +850,6 @@ Example: [myBinding]. *)
   val make : app_id:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"flagship\"] in {!Binding_item.t}."]
 
 (** Data format of the key. {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format} Learn more}. *)
 module Binding_kind_secret_key_format : sig
@@ -919,6 +893,7 @@ module Binding_kind_secret_key_usages_item : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "secret_key"] in {!Binding_item.t}. *)
 module Binding_kind_secret_key : sig
   type t = {
     algorithm : Jsont.json;
@@ -928,24 +903,17 @@ module Binding_kind_secret_key : sig
 
 Example: [raw]. *)
     key_base64 : string option;
-        [@ocaml.doc
-          "Base64-encoded key data. Required if [format] is \"raw\", \
-           \"pkcs8\", or \"spki\"."]
+        (** Base64-encoded key data. Required if [format] is "raw", "pkcs8", or "spki". *)
     key_jwk : Jsont.json option;
-        [@ocaml.doc
-          "Key data in \
-           {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key} \
-           JSON Web Key} format. Required if [format] is \"jwk\"."]
+        (** Key data in {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key} JSON Web Key} format. Required if [format] is "jwk". *)
     name : string;
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
     usages : Binding_kind_secret_key_usages_item.t list;
-        [@ocaml.doc
-          "Allowed operations with the key. \
-           {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages} \
-           Learn more}.\n\n\
-           Example: [[\"encrypt\",\"decrypt\"]]."]
+        (** Allowed operations with the key. {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages} Learn more}.
+
+Example: [["encrypt","decrypt"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -962,9 +930,8 @@ Example: [myBinding]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"secret_key\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "workflow"] in {!Binding_item.t}. *)
 module Binding_kind_workflow : sig
   type t = {
     class_name : string option;
@@ -997,8 +964,8 @@ Example: [my-workflow]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"workflow\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "wasm_module"] in {!Binding_item.t}. *)
 module Binding_kind_wasm_module : sig
   type t = {
     name : string;
@@ -1017,9 +984,8 @@ Example: [my-module.wasm]. *)
   val make : name:string -> part:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"wasm_module\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "vpc_service"] in {!Binding_item.t}. *)
 module Binding_kind_vpc_service : sig
   type t = {
     name : string;
@@ -1038,27 +1004,20 @@ Example: [8c8b1387108e49be85669169793e7bd2]. *)
   val make : name:string -> service_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"vpc_service\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "vpc_network"] in {!Binding_item.t}. *)
 module Binding_kind_vpc_network : sig
   type t = {
     identity : string option;
-        [@ocaml.doc
-          "Enables Gateway identity for the binding. Requires network_id to be \
-           \"cf1:network\" and cannot be combined with tunnel_id or an \
-           explicit \"cf1:vnet:<UUID>\" network_id."]
+        (** Enables Gateway identity for the binding. Requires network_id to be "cf1:network" and cannot be combined with tunnel_id or an explicit "cf1:vnet:<UUID>" network_id. *)
     name : string;
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
     network_id : string option;
-        [@ocaml.doc
-          "Identifier of the network to bind to. Use \"cf1:network\" to select \
-           the account's default virtual network at runtime, or \
-           \"cf1:vnet:<UUID>\" to select an explicit virtual network in the \
-           Worker's account. Mutually exclusive with tunnel_id.\n\n\
-           Example: [cf1:network]."]
+        (** Identifier of the network to bind to. Use "cf1:network" to select the account's default virtual network at runtime, or "cf1:vnet:<UUID>" to select an explicit virtual network in the Worker's account. Mutually exclusive with tunnel_id.
+
+Example: [cf1:network]. *)
     tunnel_id : string option;
         (** UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
 
@@ -1077,9 +1036,8 @@ Example: [abcd1234-5678-90ef-ghij-klmnopqrstuv]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"vpc_network\"] in {!Binding_item.t}."]
 
+(** Members specific to [type = "worker_loader"] in {!Binding_item.t}. *)
 module Binding_kind_worker_loader : sig
   type t = {
     name : string;
@@ -1094,8 +1052,6 @@ Example: [myBinding]. *)
   val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"worker_loader\"] in {!Binding_item.t}."]
 
 (** A binding to allow the Worker to communicate with resources. *)
 module Binding_item : sig
@@ -1504,6 +1460,7 @@ module Exports_reconciliation_warning : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Summary of what the declarative exports reconciliation did on this upload. Present only on uploads that included an [exports] block. Reconciliation acts on Durable Object entries; [type: worker] entries in the same map do not participate. Every array is always present (possibly empty) so clients can iterate unconditionally. Clients should surface [warnings] prominently, render [info] at lower visibility, and use [removable_entries] as the "safe to delete from your config" hint. *)
 module Exports_reconciliation_result : sig
   type t = {
     created : string list;
@@ -1543,14 +1500,6 @@ module Exports_reconciliation_result : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Summary of what the declarative exports reconciliation did on this upload. \
-   Present only on uploads that included an [exports] block. Reconciliation \
-   acts on Durable Object entries; [type: worker] entries in the same map do \
-   not participate. Every array is always present (possibly empty) so clients \
-   can iterate unconditionally. Clients should surface [warnings] prominently, \
-   render [info] at lower visibility, and use [removable_entries] as the \
-   \"safe to delete from your config\" hint."]
 
 (** Limits to apply for this Worker. *)
 module Limits : sig
@@ -1757,9 +1706,9 @@ end
 module Observability_2_logs : sig
   type t = {
     destinations : string list option;
-        [@ocaml.doc
-          "A list of destinations where logs will be exported to.\n\n\
-           Example: [[\"cloudflare\"]]."]
+        (** A list of destinations where logs will be exported to.
+
+Example: [["cloudflare"]]. *)
     enabled : bool;
         (** Whether logs are enabled for the Worker.
 
@@ -1794,6 +1743,7 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. *)
 module Observability_2_traces_propagation_policy : sig
   type t =
     | Authenticated
@@ -1809,21 +1759,14 @@ module Observability_2_traces_propagation_policy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls how inbound trace context (traceparent/tracestate) headers on \
-   incoming requests are handled. \"authenticated\" honors inbound trace \
-   context only when accompanied by a valid trace auth token. \"accept\" \
-   unconditionally accepts inbound trace context. Requires the trace \
-   propagation feature to be enabled. Returns null when the trace propagation \
-   feature is not enabled for the account."]
 
 (** Trace settings for the Worker. *)
 module Observability_2_traces : sig
   type t = {
     destinations : string list option;
-        [@ocaml.doc
-          "A list of destinations where traces will be exported to.\n\n\
-           Example: [[\"cloudflare\"]]."]
+        (** A list of destinations where traces will be exported to.
+
+Example: [["cloudflare"]]. *)
     enabled : bool option;
         (** Whether traces are enabled for the Worker.
 
@@ -1840,14 +1783,9 @@ Example: [0.1].
 Example: [true]. *)
     propagation_policy :
       Observability_2_traces_propagation_policy.t option option;
-        [@ocaml.doc
-          "Controls how inbound trace context (traceparent/tracestate) headers \
-           on incoming requests are handled. \"authenticated\" honors inbound \
-           trace context only when accompanied by a valid trace auth token. \
-           \"accept\" unconditionally accepts inbound trace context. Requires \
-           the trace propagation feature to be enabled. Returns null when the \
-           trace propagation feature is not enabled for the account.\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t

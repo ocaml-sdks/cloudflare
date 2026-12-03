@@ -27,7 +27,7 @@ module Domain_history_categorizations_item : sig
   type t = {
     categories :
       Domain_history_categorizations_item_categories_item.t list option;
-        [@ocaml.doc "Example: [[{\"id\":155,\"name\":\"Technology\"}]]."]
+        (** Example: [[{"id":155,"name":"Technology"}]]. *)
     end_ : Ptime.date option;  (** Example: [2021-04-30]. *)
     start : Ptime.date option;  (** Example: [2021-04-01]. *)
   }

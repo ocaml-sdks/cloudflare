@@ -42,10 +42,9 @@ Example: [github]. *)
 
 Example: [CI/CD token]. *)
     tags : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tags associated with the service token, as key-value pairs. On \
-           update, replaces all existing tags.\n\n\
-           Example: [{\"environment\":\"production\"}]."]
+        (** Tags associated with the service token, as key-value pairs. On update, replaces all existing tags.
+
+Example: [{"environment":"production"}]. *)
     updated_at : Ptime.t option;
     doh_jwt_duration : string option;
         (** The duration the DoH JWT is valid for. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.  Note that the maximum duration for this setting is the same as the key rotation period on the account.
@@ -130,10 +129,9 @@ Example: [github]. *)
 
 Example: [CI/CD token]. *)
     tags : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tags associated with the service token, as key-value pairs. On \
-           update, replaces all existing tags.\n\n\
-           Example: [{\"environment\":\"production\"}]."]
+        (** Tags associated with the service token, as key-value pairs. On update, replaces all existing tags.
+
+Example: [{"environment":"production"}]. *)
     updated_at : Ptime.t option;
     doh_jwt_duration : string option;
         (** The duration the DoH JWT is valid for. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.  Note that the maximum duration for this setting is the same as the key rotation period on the account. Default expiration is 24h

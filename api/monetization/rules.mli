@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field. *)
 module Monetization_rule_input_fixed_price_scheme : sig
   type t =
     | Exact
@@ -23,10 +24,6 @@ module Monetization_rule_input_fixed_price_scheme : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "X402 payment scheme. \"exact\" requires the specified payment amount; \
-   \"upto\" permits a payment up to the specified amount. Both fixed-price \
-   schemes require the price field."]
 
 (** Payment rule with a fixed price set at configuration time. *)
 module Monetization_rule_input_fixed_price : sig
@@ -38,39 +35,21 @@ Example: [0x1234567890abcdef1234567890abcdef12345678]. *)
     description : string option;  (** Example: [Premium API endpoint]. *)
     enabled : bool option;
     expression : string;
-        [@ocaml.doc
-          "Wirefilter expression identifying the requests that require \
-           payment. Forwarded verbatim to the Rulesets API, which validates \
-           its syntax.\n\n\
-           Example: [(http.request.uri.path eq \"/premium\" and \
-           http.request.method in {\"GET\" \"POST\"})]."]
+        (** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax.
+
+Example: [(http.request.uri.path eq "/premium" and http.request.method in {"GET" "POST"})]. *)
     id : string option;
         (** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     price : string;
-        [@ocaml.doc
-          "Price in the smallest indivisible unit of the configured payment \
-           token, encoded as a decimal string. Must be a canonical decimal \
-           integer in \\[1000, 100000000\\]: no leading zeros, and a bare JSON \
-           number is rejected. The price is required for the fixed-price \
-           schemes (\"exact\" and \"upto\") and must be at least 1000, the \
-           smallest amount the payment facilitator can settle ([0.001 for a \
-           6-decimal token such as USDC), and at most 100000000 (]100 for a \
-           6-decimal token). When the scheme is \"origin_controlled\" the \
-           origin server sets pricing dynamically and the rule carries no \
-           price: the field must be omitted \226\128\148 any provided value, \
-           including \"0\", is rejected because it would not be enforced. \
-           Responses always encode this as a string and omit it for \
-           \"origin_controlled\" rules; the pattern matches exactly the set of \
-           values the server accepts.\n\n\
-           Example: [250000]."]
+        (** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in \[1000, 100000000\]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ([0.001 for a 6-decimal token such as USDC), and at most 100000000 (]100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted — any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts.
+
+Example: [250000]. *)
     scheme : Monetization_rule_input_fixed_price_scheme.t;
-        [@ocaml.doc
-          "X402 payment scheme. \"exact\" requires the specified payment \
-           amount; \"upto\" permits a payment up to the specified amount. Both \
-           fixed-price schemes require the price field.\n\n\
-           Example: [exact]."]
+        (** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount. Both fixed-price schemes require the price field.
+
+Example: [exact]. *)
   }
 
   val jsont : t Jsont.t
@@ -89,6 +68,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Payment rule whose price the origin server sets dynamically. The rule carries no price and the price field must be omitted — any provided value, including "0", is rejected because it would not be enforced. *)
 module Monetization_rule_input_origin_controlled : sig
   type t = {
     address : string;
@@ -98,22 +78,17 @@ Example: [0x1234567890abcdef1234567890abcdef12345678]. *)
     description : string option;  (** Example: [Premium API endpoint]. *)
     enabled : bool option;
     expression : string;
-        [@ocaml.doc
-          "Wirefilter expression identifying the requests that require \
-           payment. Forwarded verbatim to the Rulesets API, which validates \
-           its syntax.\n\n\
-           Example: [(http.request.uri.path eq \"/premium\" and \
-           http.request.method in {\"GET\" \"POST\"})]."]
+        (** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax.
+
+Example: [(http.request.uri.path eq "/premium" and http.request.method in {"GET" "POST"})]. *)
     id : string option;
         (** Optional on input. Include the ID of an existing payment rule to update it in place, preserving its stable identity across the full-ruleset replacement; omit it to create a new rule. An ID that does not match an existing payment rule in the zone is rejected. Rules omitted from the request are deleted.
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     scheme : string;
-        [@ocaml.doc
-          "X402 payment scheme. \"origin_controlled\" lets the origin server \
-           set pricing dynamically; the rule carries no price and the price \
-           field must be omitted.\n\n\
-           Example: [origin_controlled]."]
+        (** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted.
+
+Example: [origin_controlled]. *)
   }
 
   val jsont : t Jsont.t
@@ -130,11 +105,6 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Payment rule whose price the origin server sets dynamically. The rule \
-   carries no price and the price field must be omitted \226\128\148 any \
-   provided value, including \"0\", is rejected because it would not be \
-   enforced."]
 
 (** Response of {!val-get}. *)
 module Monetization_rule : sig
@@ -144,11 +114,7 @@ module Monetization_rule : sig
         (** Payment rule with a fixed price set at configuration time. *)
     | Monetization_rule_input_origin_controlled of
         Monetization_rule_input_origin_controlled.t
-        [@ocaml.doc
-          "Payment rule whose price the origin server sets dynamically. The \
-           rule carries no price and the price field must be omitted \
-           \226\128\148 any provided value, including \"0\", is rejected \
-           because it would not be enforced."]
+        (** Payment rule whose price the origin server sets dynamically. The rule carries no price and the price field must be omitted — any provided value, including "0", is rejected because it would not be enforced. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -177,11 +143,7 @@ module Monetization_rule_input : sig
         (** Payment rule with a fixed price set at configuration time. *)
     | Monetization_rule_input_origin_controlled of
         Monetization_rule_input_origin_controlled.t
-        [@ocaml.doc
-          "Payment rule whose price the origin server sets dynamically. The \
-           rule carries no price and the price field must be omitted \
-           \226\128\148 any provided value, including \"0\", is rejected \
-           because it would not be enforced."]
+        (** Payment rule whose price the origin server sets dynamically. The rule carries no price and the price field must be omitted — any provided value, including "0", is rejected because it would not be enforced. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -202,6 +164,7 @@ module Monetization_ruleset_input : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount; "origin_controlled" lets the origin server set pricing dynamically, in which case the rule carries no price and the price field must be omitted. *)
 module Monetization_scheme : sig
   type t =
     | Exact
@@ -218,11 +181,6 @@ module Monetization_scheme : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "X402 payment scheme. \"exact\" requires the specified payment amount; \
-   \"upto\" permits a payment up to the specified amount; \
-   \"origin_controlled\" lets the origin server set pricing dynamically, in \
-   which case the rule carries no price and the price field must be omitted."]
 
 (** Partial update to a single payment rule. Only the fields present are modified; omitted fields keep their existing values. *)
 module Monetization_rule_patch : sig
@@ -234,37 +192,17 @@ Example: [0x1234567890abcdef1234567890abcdef12345678]. *)
     description : string option;  (** Example: [Premium API endpoint]. *)
     enabled : bool option;
     expression : string option;
-        [@ocaml.doc
-          "Wirefilter expression identifying the requests that require \
-           payment. Forwarded verbatim to the Rulesets API, which validates \
-           its syntax.\n\n\
-           Example: [(http.request.uri.path eq \"/premium\" and \
-           http.request.method in {\"GET\" \"POST\"})]."]
+        (** Wirefilter expression identifying the requests that require payment. Forwarded verbatim to the Rulesets API, which validates its syntax.
+
+Example: [(http.request.uri.path eq "/premium" and http.request.method in {"GET" "POST"})]. *)
     price : string option;
-        [@ocaml.doc
-          "Price in the smallest indivisible unit of the configured payment \
-           token, encoded as a decimal string. Must be a canonical decimal \
-           integer in \\[1000, 100000000\\]: no leading zeros, and a bare JSON \
-           number is rejected. The price is required for the fixed-price \
-           schemes (\"exact\" and \"upto\") and must be at least 1000, the \
-           smallest amount the payment facilitator can settle ([0.001 for a \
-           6-decimal token such as USDC), and at most 100000000 (]100 for a \
-           6-decimal token). When the scheme is \"origin_controlled\" the \
-           origin server sets pricing dynamically and the rule carries no \
-           price: the field must be omitted \226\128\148 any provided value, \
-           including \"0\", is rejected because it would not be enforced. \
-           Responses always encode this as a string and omit it for \
-           \"origin_controlled\" rules; the pattern matches exactly the set of \
-           values the server accepts.\n\n\
-           Example: [250000]."]
+        (** Price in the smallest indivisible unit of the configured payment token, encoded as a decimal string. Must be a canonical decimal integer in \[1000, 100000000\]: no leading zeros, and a bare JSON number is rejected. The price is required for the fixed-price schemes ("exact" and "upto") and must be at least 1000, the smallest amount the payment facilitator can settle ([0.001 for a 6-decimal token such as USDC), and at most 100000000 (]100 for a 6-decimal token). When the scheme is "origin_controlled" the origin server sets pricing dynamically and the rule carries no price: the field must be omitted — any provided value, including "0", is rejected because it would not be enforced. Responses always encode this as a string and omit it for "origin_controlled" rules; the pattern matches exactly the set of values the server accepts.
+
+Example: [250000]. *)
     scheme : Monetization_scheme.t option;
-        [@ocaml.doc
-          "X402 payment scheme. \"exact\" requires the specified payment \
-           amount; \"upto\" permits a payment up to the specified amount; \
-           \"origin_controlled\" lets the origin server set pricing \
-           dynamically, in which case the rule carries no price and the price \
-           field must be omitted.\n\n\
-           Example: [exact]."]
+        (** X402 payment scheme. "exact" requires the specified payment amount; "upto" permits a payment up to the specified amount; "origin_controlled" lets the origin server set pricing dynamically, in which case the rule carries no price and the price field must be omitted.
+
+Example: [exact]. *)
   }
 
   val jsont : t Jsont.t

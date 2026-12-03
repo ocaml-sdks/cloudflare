@@ -174,10 +174,9 @@ end
 module Schemas_rule : sig
   type t = {
     allowed_modes : Schemas_mode.t list;
-        [@ocaml.doc
-          "The available actions that a rule can apply to a matched request.\n\n\
-           Example: \
-           [[\"whitelist\",\"block\",\"challenge\",\"js_challenge\",\"managed_challenge\"]]."]
+        (** The available actions that a rule can apply to a matched request.
+
+Example: [["whitelist","block","challenge","js_challenge","managed_challenge"]]. *)
     configuration : Configuration.t;  (** The rule configuration. *)
     created_on : Ptime.t option;
         (** The timestamp of when the rule was created.
@@ -317,6 +316,9 @@ module Create_body : sig
 
 Example: [challenge]. *)
     notes : string option;
+        (** An informative summary of the rule, typically used as a reminder or explanation.
+
+Example: [This rule is enabled because of an event that occurred on date X.]. *)
   }
 
   val jsont : t Jsont.t

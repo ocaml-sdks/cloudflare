@@ -64,20 +64,19 @@ module Http_config : sig
 
 Example: [success]. *)
     expected_codes : string list option option;
-        [@ocaml.doc
-          "The expected HTTP response codes (e.g. \"200\") or code ranges \
-           (e.g. \"2xx\" for all codes starting with 2) of the health check.\n\n\
-           Example: [[\"2xx\",\"302\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** The expected HTTP response codes (e.g. "200") or code ranges (e.g. "2xx" for all codes starting with 2) of the health check.
+
+Example: [["2xx","302"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     follow_redirects : bool option;
         (** Follow redirects if the origin returns a 3xx status code. *)
     header : string list Cloudflare_runtime.String_map.t option option;
-        [@ocaml.doc
-          "The HTTP request headers to send in the health check. It is \
-           recommended you set a Host header by default. The User-Agent header \
-           cannot be overridden.\n\n\
-           Example: [{\"Host\":[\"example.com\"],\"X-App-ID\":[\"abc123\"]}].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** The HTTP request headers to send in the health check. It is recommended you set a Host header by default. The User-Agent header cannot be overridden.
+
+Example: [{"Host":["example.com"],"X-App-ID":["abc123"]}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     method_ : Http_config_method.t option;
         (** The HTTP method to use for the health check. *)
     path : string option;
@@ -129,11 +128,11 @@ module Query_healthcheck : sig
 
 Example: [www.example.com]. *)
     check_regions : Check_regions_item.t list option option;
-        [@ocaml.doc
-          "A list of regions from which to run health checks. Null means \
-           Cloudflare will pick a default region.\n\n\
-           Example: [[\"WEU\",\"ENAM\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** A list of regions from which to run health checks. Null means Cloudflare will pick a default region.
+
+Example: [["WEU","ENAM"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     consecutive_fails : int option;
         (** The number of consecutive fails required from a health check before changing the health to unhealthy. *)
     consecutive_successes : int option;
@@ -217,10 +216,9 @@ module Healthchecks : sig
 
 Example: [www.example.com]. *)
     check_regions : Check_regions_item.t list option;
-        [@ocaml.doc
-          "A list of regions from which to run health checks. Null means \
-           Cloudflare will pick a default region.\n\n\
-           Example: [[\"WEU\",\"ENAM\"]]."]
+        (** A list of regions from which to run health checks. Null means Cloudflare will pick a default region.
+
+Example: [["WEU","ENAM"]]. *)
     consecutive_fails : int option;
         (** The number of consecutive fails required from a health check before changing the health to unhealthy. *)
     consecutive_successes : int option;

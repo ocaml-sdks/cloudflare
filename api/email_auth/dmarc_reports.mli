@@ -25,9 +25,9 @@ Example: [2024-01-15T10:30:00.12345Z]. *)
 
 Example: [sendgrid.net]. *)
     ips : string list option;
-        [@ocaml.doc
-          "Resolved IP addresses from SPF\n\n\
-           Example: [[\"192.168.1.1\",\"10.0.0.1\"]]."]
+        (** Resolved IP addresses from SPF
+
+Example: [["192.168.1.1","10.0.0.1"]]. *)
     modified : Ptime.t option;
         (** Deprecated, use modified_at
 
@@ -86,16 +86,9 @@ Example: [e5bb46707a802688812d5d1c9f7977d4]. *)
 
 Example: [_dmarc.example.com]. *)
     resolved : string list option;
-        [@ocaml.doc
-          "For a CNAME record, the TXT content(s) found by following the CNAME \
-           chain to its target. An empty array means the chain was resolved \
-           but nothing usable was found there; omitted/null means resolution \
-           was not attempted for this record (always the case for non-CNAME \
-           entries). A CNAME chain that terminates in more than one TXT value \
-           at the target yields multiple entries. Populated on entries in \
-           cname_dmarc_records, cname_spf_records, and cname_dkim_records.\n\n\
-           Example: [[\"v=DMARC1; p=reject; \
-           rua=mailto:rua@dmarc-reports.cloudflare.net\"]]."]
+        (** For a CNAME record, the TXT content(s) found by following the CNAME chain to its target. An empty array means the chain was resolved but nothing usable was found there; omitted/null means resolution was not attempted for this record (always the case for non-CNAME entries). A CNAME chain that terminates in more than one TXT value at the target yields multiple entries. Populated on entries in cname_dmarc_records, cname_spf_records, and cname_dkim_records.
+
+Example: [["v=DMARC1; p=reject; rua=mailto:rua@dmarc-reports.cloudflare.net"]]. *)
     ttl : int option;  (** Time to live in seconds
 
 Example: [300]. *)

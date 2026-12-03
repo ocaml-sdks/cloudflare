@@ -24,6 +24,11 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Determines the authoritative location when ECS is not preferred, does not exist in the request, or its GeoIP lookup is unsuccessful.
+
+{ul
+{- ["pop"]: Use the Cloudflare PoP location.}
+{- ["resolver_ip"]: Use the DNS resolver GeoIP location. If the GeoIP lookup is unsuccessful, use the Cloudflare PoP location.}} *)
 module Location_strategy_mode : sig
   type t =
     | Pop
@@ -39,14 +44,14 @@ module Location_strategy_mode : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Determines the authoritative location when ECS is not preferred, does not \
-   exist in the request, or its GeoIP lookup is unsuccessful.\n\n\
-   {ul\n\
-   {- [\"pop\"]: Use the Cloudflare PoP location.}\n\
-   {- [\"resolver_ip\"]: Use the DNS resolver GeoIP location. If the GeoIP \
-   lookup is unsuccessful, use the Cloudflare PoP location.}}"]
 
+(** Whether the EDNS Client Subnet (ECS) GeoIP should be preferred as the authoritative location.
+
+{ul
+{- ["always"]: Always prefer ECS.}
+{- ["never"]: Never prefer ECS.}
+{- ["proximity"]: Prefer ECS only when [steering_policy="proximity"].}
+{- ["geo"]: Prefer ECS only when [steering_policy="geo"].}} *)
 module Location_strategy_prefer_ecs : sig
   type t =
     | Always
@@ -64,39 +69,28 @@ module Location_strategy_prefer_ecs : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Whether the EDNS Client Subnet (ECS) GeoIP should be preferred as the \
-   authoritative location.\n\n\
-   {ul\n\
-   {- [\"always\"]: Always prefer ECS.}\n\
-   {- [\"never\"]: Never prefer ECS.}\n\
-   {- [\"proximity\"]: Prefer ECS only when [steering_policy=\"proximity\"].}\n\
-   {- [\"geo\"]: Prefer ECS only when [steering_policy=\"geo\"].}}"]
 
 (** Controls location-based steering for non-proxied requests. See [steering_policy] to learn how steering is affected. *)
 module Location_strategy : sig
   type t = {
     mode : Location_strategy_mode.t option;
-        [@ocaml.doc
-          "Determines the authoritative location when ECS is not preferred, \
-           does not exist in the request, or its GeoIP lookup is \
-           unsuccessful.\n\n\
-           {ul\n\
-           {- [\"pop\"]: Use the Cloudflare PoP location.}\n\
-           {- [\"resolver_ip\"]: Use the DNS resolver GeoIP location. If the \
-           GeoIP lookup is unsuccessful, use the Cloudflare PoP location.}}\n\n\
-           Example: [resolver_ip]."]
+        (** Determines the authoritative location when ECS is not preferred, does not exist in the request, or its GeoIP lookup is unsuccessful.
+
+{ul
+{- ["pop"]: Use the Cloudflare PoP location.}
+{- ["resolver_ip"]: Use the DNS resolver GeoIP location. If the GeoIP lookup is unsuccessful, use the Cloudflare PoP location.}}
+
+Example: [resolver_ip]. *)
     prefer_ecs : Location_strategy_prefer_ecs.t option;
-        [@ocaml.doc
-          "Whether the EDNS Client Subnet (ECS) GeoIP should be preferred as \
-           the authoritative location.\n\n\
-           {ul\n\
-           {- [\"always\"]: Always prefer ECS.}\n\
-           {- [\"never\"]: Never prefer ECS.}\n\
-           {- [\"proximity\"]: Prefer ECS only when \
-           [steering_policy=\"proximity\"].}\n\
-           {- [\"geo\"]: Prefer ECS only when [steering_policy=\"geo\"].}}\n\n\
-           Example: [always]."]
+        (** Whether the EDNS Client Subnet (ECS) GeoIP should be preferred as the authoritative location.
+
+{ul
+{- ["always"]: Always prefer ECS.}
+{- ["never"]: Never prefer ECS.}
+{- ["proximity"]: Prefer ECS only when [steering_policy="proximity"].}
+{- ["geo"]: Prefer ECS only when [steering_policy="geo"].}}
+
+Example: [always]. *)
   }
 
   val jsont : t Jsont.t
@@ -141,6 +135,7 @@ Example: [Testing Hello]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Matches requests by location. Set any combination of [pops], [countries], and [regions] (at least one is required); a request matches when its value appears in any populated list (e.g. [regions: ["WNAM"]] with [countries: ["US"]] matches a request in either WNAM or the US). *)
 module Topology_match : sig
   type t = {
     countries : string list option;
@@ -162,11 +157,6 @@ module Topology_match : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Matches requests by location. Set any combination of [pops], [countries], \
-   and [regions] (at least one is required); a request matches when its value \
-   appears in any populated list (e.g. [regions: [\"WNAM\"]] with [countries: \
-   [\"US\"]] matches a request in either WNAM or the US)."]
 
 (** Determines which requests a pool set applies to. Set [topology] to match by location or [default: true] to match all requests; the two are mutually exclusive. A pool set with no [match] matches all requests. *)
 module Match : sig
@@ -174,12 +164,7 @@ module Match : sig
     default : bool option;
         (** When true, matches every request. Cannot be combined with [topology]. *)
     topology : Topology_match.t option;
-        [@ocaml.doc
-          "Matches requests by location. Set any combination of [pops], \
-           [countries], and [regions] (at least one is required); a request \
-           matches when its value appears in any populated list (e.g. \
-           [regions: [\"WNAM\"]] with [countries: [\"US\"]] matches a request \
-           in either WNAM or the US)."]
+        (** Matches requests by location. Set any combination of [pops], [countries], and [regions] (at least one is required); a request matches when its value appears in any populated list (e.g. [regions: ["WNAM"]] with [countries: ["US"]] matches a request in either WNAM or the US). *)
   }
 
   val jsont : t Jsont.t
@@ -189,6 +174,17 @@ module Match : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Steering Policy for this load balancer.
+
+{ul
+{- ["off"]: Use [default_pools].}
+{- ["geo"]: Use [region_pools]/[country_pools]/[pop_pools]. For non-proxied requests, the country for [country_pools] is determined by [location_strategy].}
+{- ["random"]: Select a pool randomly.}
+{- ["dynamic_latency"]: Use round trip time to select the closest pool in default_pools (requires pool health checks).}
+{- ["proximity"]: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by [location_strategy] for non-proxied requests.}
+{- ["least_outstanding_requests"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others.}
+{- ["least_connections"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections.}
+{- [""]: Will map to ["geo"] if you use [region_pools]/[country_pools]/[pop_pools] otherwise ["off"].}} *)
 module Steering_policy : sig
   type t =
     | Off
@@ -198,7 +194,7 @@ module Steering_policy : sig
     | Proximity
     | Least_outstanding_requests
     | Least_connections
-    | M
+    | Empty
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -210,29 +206,6 @@ module Steering_policy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Steering Policy for this load balancer.\n\n\
-   {ul\n\
-   {- [\"off\"]: Use [default_pools].}\n\
-   {- [\"geo\"]: Use [region_pools]/[country_pools]/[pop_pools]. For \
-   non-proxied requests, the country for [country_pools] is determined by \
-   [location_strategy].}\n\
-   {- [\"random\"]: Select a pool randomly.}\n\
-   {- [\"dynamic_latency\"]: Use round trip time to select the closest pool in \
-   default_pools (requires pool health checks).}\n\
-   {- [\"proximity\"]: Use the pools' latitude and longitude to select the \
-   closest pool using the Cloudflare PoP location for proxied requests or the \
-   location determined by [location_strategy] for non-proxied requests.}\n\
-   {- [\"least_outstanding_requests\"]: Select a pool by taking into \
-   consideration [random_steering] weights, as well as each pool's number of \
-   outstanding requests. Pools with more pending requests are weighted \
-   proportionately less relative to others.}\n\
-   {- [\"least_connections\"]: Select a pool by taking into consideration \
-   [random_steering] weights, as well as each pool's number of open \
-   connections. Pools with more open connections are weighted proportionately \
-   less relative to others. Supported for HTTP/1 and HTTP/2 connections.}\n\
-   {- [\"\"]: Will map to [\"geo\"] if you use \
-   [region_pools]/[country_pools]/[pop_pools] otherwise [\"off\"].}}"]
 
 (** The behavior a pool set applies when its [match] succeeds. A strict subset of a rule's [overrides]: a pool set replaces the topology wholesale with a flat pool list ([pools]), so only the declarative pool-routing fields plus [fallback_pool] and [steering_policy] are settable. All fields are optional. *)
 module Pool_set_overrides : sig
@@ -244,46 +217,27 @@ module Pool_set_overrides : sig
 
 Example: [0.2]. *)
     pool_weights : float Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A mapping of pool IDs to custom weights, relative to the other \
-           pools. The declarative alternative to \
-           [random_steering.pool_weights]; mutually exclusive with \
-           [random_steering].\n\n\
-           Example: \
-           [{\"9290f38c5d07c2e2f4df57b1f61d4196\":0.5,\"de90f38ced07c2e2f4df50b1f61d4194\":0.3}]."]
+        (** A mapping of pool IDs to custom weights, relative to the other pools. The declarative alternative to [random_steering.pool_weights]; mutually exclusive with [random_steering].
+
+Example: [{"9290f38c5d07c2e2f4df57b1f61d4196":0.5,"de90f38ced07c2e2f4df50b1f61d4194":0.3}]. *)
     pools : string list option;
-        [@ocaml.doc
-          "A flat, ordered list of pool IDs to route the matched audience to. \
-           Replaces the resolved topology with exactly these pools. Mutually \
-           exclusive with [fixed_response].\n\n\
-           Example: [[\"17b5962d775c646f3f9725cbc7a53df4\"]]."]
+        (** A flat, ordered list of pool IDs to route the matched audience to. Replaces the resolved topology with exactly these pools. Mutually exclusive with [fixed_response].
+
+Example: [["17b5962d775c646f3f9725cbc7a53df4"]]. *)
     steering_policy : Steering_policy.t option;
-        [@ocaml.doc
-          "Steering Policy for this load balancer.\n\n\
-           {ul\n\
-           {- [\"off\"]: Use [default_pools].}\n\
-           {- [\"geo\"]: Use [region_pools]/[country_pools]/[pop_pools]. For \
-           non-proxied requests, the country for [country_pools] is determined \
-           by [location_strategy].}\n\
-           {- [\"random\"]: Select a pool randomly.}\n\
-           {- [\"dynamic_latency\"]: Use round trip time to select the closest \
-           pool in default_pools (requires pool health checks).}\n\
-           {- [\"proximity\"]: Use the pools' latitude and longitude to select \
-           the closest pool using the Cloudflare PoP location for proxied \
-           requests or the location determined by [location_strategy] for \
-           non-proxied requests.}\n\
-           {- [\"least_outstanding_requests\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of outstanding requests. Pools with more pending requests \
-           are weighted proportionately less relative to others.}\n\
-           {- [\"least_connections\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of open connections. Pools with more open connections are \
-           weighted proportionately less relative to others. Supported for \
-           HTTP/1 and HTTP/2 connections.}\n\
-           {- [\"\"]: Will map to [\"geo\"] if you use \
-           [region_pools]/[country_pools]/[pop_pools] otherwise [\"off\"].}}\n\n\
-           Example: [dynamic_latency]."]
+        (** Steering Policy for this load balancer.
+
+{ul
+{- ["off"]: Use [default_pools].}
+{- ["geo"]: Use [region_pools]/[country_pools]/[pop_pools]. For non-proxied requests, the country for [country_pools] is determined by [location_strategy].}
+{- ["random"]: Select a pool randomly.}
+{- ["dynamic_latency"]: Use round trip time to select the closest pool in default_pools (requires pool health checks).}
+{- ["proximity"]: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by [location_strategy] for non-proxied requests.}
+{- ["least_outstanding_requests"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others.}
+{- ["least_connections"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections.}
+{- [""]: Will map to ["geo"] if you use [region_pools]/[country_pools]/[pop_pools] otherwise ["off"].}}
+
+Example: [dynamic_latency]. *)
   }
 
   val jsont : t Jsont.t
@@ -331,6 +285,12 @@ Example: [wnam-primary]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Configures pool weights.
+
+{ul
+{- [steering_policy="random"]: A random pool is selected with probability proportional to pool weights.}
+{- [steering_policy="least_outstanding_requests"]: Use pool weights to scale each pool's outstanding requests.}
+{- [steering_policy="least_connections"]: Use pool weights to scale each pool's open connections.}} *)
 module Random_steering : sig
   type t = {
     default_weight : float option;
@@ -338,11 +298,9 @@ module Random_steering : sig
 
 Example: [0.2]. *)
     pool_weights : float Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A mapping of pool IDs to custom weights. The weight is relative to \
-           other pools in the load balancer.\n\n\
-           Example: \
-           [{\"9290f38c5d07c2e2f4df57b1f61d4196\":0.5,\"de90f38ced07c2e2f4df50b1f61d4194\":0.3}]."]
+        (** A mapping of pool IDs to custom weights. The weight is relative to other pools in the load balancer.
+
+Example: [{"9290f38c5d07c2e2f4df57b1f61d4196":0.5,"de90f38ced07c2e2f4df50b1f61d4194":0.3}]. *)
   }
 
   val jsont : t Jsont.t
@@ -355,16 +313,13 @@ Example: [0.2]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Configures pool weights.\n\n\
-   {ul\n\
-   {- [steering_policy=\"random\"]: A random pool is selected with probability \
-   proportional to pool weights.}\n\
-   {- [steering_policy=\"least_outstanding_requests\"]: Use pool weights to \
-   scale each pool's outstanding requests.}\n\
-   {- [steering_policy=\"least_connections\"]: Use pool weights to scale each \
-   pool's open connections.}}"]
 
+(** Configures pool weights for a rule override. An omitted default_weight inherits the load balancer's default weight.
+
+{ul
+{- [steering_policy="random"]: A random pool is selected with probability proportional to pool weights.}
+{- [steering_policy="least_outstanding_requests"]: Use pool weights to scale each pool's outstanding requests.}
+{- [steering_policy="least_connections"]: Use pool weights to scale each pool's open connections.}} *)
 module Rule_overrides_random_steering : sig
   type t = {
     default_weight : float option;
@@ -372,11 +327,9 @@ module Rule_overrides_random_steering : sig
 
 Example: [0.2]. *)
     pool_weights : float Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A mapping of pool IDs to custom weights. The weight is relative to \
-           other pools in the load balancer.\n\n\
-           Example: \
-           [{\"9290f38c5d07c2e2f4df57b1f61d4196\":0.5,\"de90f38ced07c2e2f4df50b1f61d4194\":0.3}]."]
+        (** A mapping of pool IDs to custom weights. The weight is relative to other pools in the load balancer.
+
+Example: [{"9290f38c5d07c2e2f4df57b1f61d4196":0.5,"de90f38ced07c2e2f4df50b1f61d4194":0.3}]. *)
   }
 
   val jsont : t Jsont.t
@@ -389,17 +342,8 @@ Example: [0.2]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Configures pool weights for a rule override. An omitted default_weight \
-   inherits the load balancer's default weight.\n\n\
-   {ul\n\
-   {- [steering_policy=\"random\"]: A random pool is selected with probability \
-   proportional to pool weights.}\n\
-   {- [steering_policy=\"least_outstanding_requests\"]: Use pool weights to \
-   scale each pool's outstanding requests.}\n\
-   {- [steering_policy=\"least_connections\"]: Use pool weights to scale each \
-   pool's open connections.}}"]
 
+(** Specifies the type of session affinity the load balancer should use unless specified as ["none"]. The supported types are: - ["cookie"]: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - ["ip_cookie"]: Behaves the same as ["cookie"] except the initial origin selection is stable and based on the client's ip address. - ["header"]: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see [session_affinity_attributes.headers]) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of [session_affinity_ttl] seconds or the origin server is unhealthy, then a new origin server is calculated and used. See [headers] in [session_affinity_attributes] for additional required configuration. *)
 module Session_affinity : sig
   type t =
     | None
@@ -417,29 +361,8 @@ module Session_affinity : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Specifies the type of session affinity the load balancer should use unless \
-   specified as [\"none\"]. The supported types are: - [\"cookie\"]: On the \
-   first request to a proxied load balancer, a cookie is generated, encoding \
-   information of which origin the request will be forwarded to. Subsequent \
-   requests, by the same client to the same load balancer, will be sent to the \
-   origin server the cookie encodes, for the duration of the cookie and as \
-   long as the origin server remains healthy. If the cookie has expired or the \
-   origin server is unhealthy, then a new origin server is calculated and \
-   used. - [\"ip_cookie\"]: Behaves the same as [\"cookie\"] except the \
-   initial origin selection is stable and based on the client's ip address. - \
-   [\"header\"]: On the first request to a proxied load balancer, a session \
-   key based on the configured HTTP headers (see \
-   [session_affinity_attributes.headers]) is generated, encoding the request \
-   headers used for storing in the load balancer session state which origin \
-   the request will be forwarded to. Subsequent requests to the load balancer \
-   with the same headers will be sent to the same origin server, for the \
-   duration of the session and as long as the origin server remains healthy. \
-   If the session has been idle for the duration of [session_affinity_ttl] \
-   seconds or the origin server is unhealthy, then a new origin server is \
-   calculated and used. See [headers] in [session_affinity_attributes] for \
-   additional required configuration."]
 
+(** Configures the SameSite attribute on session affinity cookie. Value "Auto" will be translated to "Lax" or "None" depending if Always Use HTTPS is enabled. Note: when using value "None", the secure attribute can not be set to "Never". *)
 module Session_affinity_attributes_samesite : sig
   type t =
     | Auto
@@ -457,12 +380,8 @@ module Session_affinity_attributes_samesite : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configures the SameSite attribute on session affinity cookie. Value \
-   \"Auto\" will be translated to \"Lax\" or \"None\" depending if Always Use \
-   HTTPS is enabled. Note: when using value \"None\", the secure attribute can \
-   not be set to \"Never\"."]
 
+(** Configures the Secure attribute on session affinity cookie. Value "Always" indicates the Secure attribute will be set in the Set-Cookie header, "Never" indicates the Secure attribute will not be set, and "Auto" will set the Secure attribute depending if Always Use HTTPS is enabled. *)
 module Session_affinity_attributes_secure : sig
   type t =
     | Auto
@@ -479,13 +398,8 @@ module Session_affinity_attributes_secure : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configures the Secure attribute on session affinity cookie. Value \
-   \"Always\" indicates the Secure attribute will be set in the Set-Cookie \
-   header, \"Never\" indicates the Secure attribute will not be set, and \
-   \"Auto\" will set the Secure attribute depending if Always Use HTTPS is \
-   enabled."]
 
+(** Configures the zero-downtime failover between origins within a pool when session affinity is enabled. This feature is currently incompatible with Argo, Tiered Cache, and Bandwidth Alliance. The supported values are: - ["none"]: No failover takes place for sessions pinned to the origin (default). - ["temporary"]: Traffic will be sent to another other healthy origin until the originally pinned origin is available; note that this can potentially result in heavy origin flapping. - ["sticky"]: The session affinity cookie is updated and subsequent requests are sent to the new origin. Note: Zero-downtime failover with sticky sessions is currently not supported for session affinity by header. *)
 module Session_affinity_attributes_zero_downtime_failover : sig
   type t =
     | None
@@ -502,17 +416,6 @@ module Session_affinity_attributes_zero_downtime_failover : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configures the zero-downtime failover between origins within a pool when \
-   session affinity is enabled. This feature is currently incompatible with \
-   Argo, Tiered Cache, and Bandwidth Alliance. The supported values are: - \
-   [\"none\"]: No failover takes place for sessions pinned to the origin \
-   (default). - [\"temporary\"]: Traffic will be sent to another other healthy \
-   origin until the originally pinned origin is available; note that this can \
-   potentially result in heavy origin flapping. - [\"sticky\"]: The session \
-   affinity cookie is updated and subsequent requests are sent to the new \
-   origin. Note: Zero-downtime failover with sticky sessions is currently not \
-   supported for session affinity by header."]
 
 (** Configures attributes for session affinity. *)
 module Session_affinity_attributes : sig
@@ -522,57 +425,22 @@ module Session_affinity_attributes : sig
 
 Example: [100]. *)
     headers : string list option;
-        [@ocaml.doc
-          "Configures the names of HTTP headers to base session affinity on \
-           when header [session_affinity] is enabled. At least one HTTP header \
-           name must be provided. To specify the exact cookies to be used, \
-           include an item in the following format: \
-           [\"cookie:<cookie-name-1>,<cookie-name-2>\"] (example) where \
-           everything after the colon is a comma-separated list of cookie \
-           names. Providing only [\"cookie\"] will result in all cookies being \
-           used. The default max number of HTTP header names that can be \
-           provided depends on your plan: 5 for Enterprise, 1 for all other \
-           plans."]
+        (** Configures the names of HTTP headers to base session affinity on when header [session_affinity] is enabled. At least one HTTP header name must be provided. To specify the exact cookies to be used, include an item in the following format: ["cookie:<cookie-name-1>,<cookie-name-2>"] (example) where everything after the colon is a comma-separated list of cookie names. Providing only ["cookie"] will result in all cookies being used. The default max number of HTTP header names that can be provided depends on your plan: 5 for Enterprise, 1 for all other plans. *)
     require_all_headers : bool option;
-        [@ocaml.doc
-          "When header [session_affinity] is enabled, this option can be used \
-           to specify how HTTP headers on load balancing requests will be \
-           used. The supported values are: - [\"true\"]: Load balancing \
-           requests must contain {e all} of the HTTP headers specified by the \
-           [headers] session affinity attribute, otherwise sessions aren't \
-           created. - [\"false\"]: Load balancing requests must contain {e at \
-           least one} of the HTTP headers specified by the [headers] session \
-           affinity attribute, otherwise sessions aren't created."]
+        (** When header [session_affinity] is enabled, this option can be used to specify how HTTP headers on load balancing requests will be used. The supported values are: - ["true"]: Load balancing requests must contain {e all} of the HTTP headers specified by the [headers] session affinity attribute, otherwise sessions aren't created. - ["false"]: Load balancing requests must contain {e at least one} of the HTTP headers specified by the [headers] session affinity attribute, otherwise sessions aren't created. *)
     samesite : Session_affinity_attributes_samesite.t option;
-        [@ocaml.doc
-          "Configures the SameSite attribute on session affinity cookie. Value \
-           \"Auto\" will be translated to \"Lax\" or \"None\" depending if \
-           Always Use HTTPS is enabled. Note: when using value \"None\", the \
-           secure attribute can not be set to \"Never\".\n\n\
-           Example: [Auto]."]
+        (** Configures the SameSite attribute on session affinity cookie. Value "Auto" will be translated to "Lax" or "None" depending if Always Use HTTPS is enabled. Note: when using value "None", the secure attribute can not be set to "Never".
+
+Example: [Auto]. *)
     secure : Session_affinity_attributes_secure.t option;
-        [@ocaml.doc
-          "Configures the Secure attribute on session affinity cookie. Value \
-           \"Always\" indicates the Secure attribute will be set in the \
-           Set-Cookie header, \"Never\" indicates the Secure attribute will \
-           not be set, and \"Auto\" will set the Secure attribute depending if \
-           Always Use HTTPS is enabled.\n\n\
-           Example: [Auto]."]
+        (** Configures the Secure attribute on session affinity cookie. Value "Always" indicates the Secure attribute will be set in the Set-Cookie header, "Never" indicates the Secure attribute will not be set, and "Auto" will set the Secure attribute depending if Always Use HTTPS is enabled.
+
+Example: [Auto]. *)
     zero_downtime_failover :
       Session_affinity_attributes_zero_downtime_failover.t option;
-        [@ocaml.doc
-          "Configures the zero-downtime failover between origins within a pool \
-           when session affinity is enabled. This feature is currently \
-           incompatible with Argo, Tiered Cache, and Bandwidth Alliance. The \
-           supported values are: - [\"none\"]: No failover takes place for \
-           sessions pinned to the origin (default). - [\"temporary\"]: Traffic \
-           will be sent to another other healthy origin until the originally \
-           pinned origin is available; note that this can potentially result \
-           in heavy origin flapping. - [\"sticky\"]: The session affinity \
-           cookie is updated and subsequent requests are sent to the new \
-           origin. Note: Zero-downtime failover with sticky sessions is \
-           currently not supported for session affinity by header.\n\n\
-           Example: [sticky]."]
+        (** Configures the zero-downtime failover between origins within a pool when session affinity is enabled. This feature is currently incompatible with Argo, Tiered Cache, and Bandwidth Alliance. The supported values are: - ["none"]: No failover takes place for sessions pinned to the origin (default). - ["temporary"]: Traffic will be sent to another other healthy origin until the originally pinned origin is available; note that this can potentially result in heavy origin flapping. - ["sticky"]: The session affinity cookie is updated and subsequent requests are sent to the new origin. Note: Zero-downtime failover with sticky sessions is currently not supported for session affinity by header.
+
+Example: [sticky]. *)
   }
 
   val jsont : t Jsont.t
@@ -598,12 +466,9 @@ module Rule_overrides : sig
     country_pools : string list Cloudflare_runtime.String_map.t option;
         (** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. *)
     default_pools : string list option;
-        [@ocaml.doc
-          "A list of pool IDs ordered by their failover priority. Pools \
-           defined here are used by default, or when region_pools are not \
-           configured for a given region.\n\n\
-           Example: \
-           [[\"17b5962d775c646f3f9725cbc7a53df4\",\"9290f38c5d07c2e2f4df57b1f61d4196\",\"00920f38ce07c2e2f4df50b1f61d4194\"]]."]
+        (** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region.
+
+Example: [["17b5962d775c646f3f9725cbc7a53df4","9290f38c5d07c2e2f4df57b1f61d4196","00920f38ce07c2e2f4df50b1f61d4194"]]. *)
     fallback_pool : string option;
         (** The pool ID to use when all other pools are detected as unhealthy. *)
     location_strategy : Location_strategy.t option;
@@ -613,103 +478,48 @@ module Rule_overrides : sig
 
 Example: [0.2]. *)
     pool_weights : float Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A mapping of pool IDs to custom weights, relative to the other \
-           pools. The declarative alternative to \
-           [random_steering.pool_weights]; mutually exclusive with \
-           [random_steering].\n\n\
-           Example: \
-           [{\"9290f38c5d07c2e2f4df57b1f61d4196\":0.5,\"de90f38ced07c2e2f4df50b1f61d4194\":0.3}]."]
+        (** A mapping of pool IDs to custom weights, relative to the other pools. The declarative alternative to [random_steering.pool_weights]; mutually exclusive with [random_steering].
+
+Example: [{"9290f38c5d07c2e2f4df57b1f61d4196":0.5,"de90f38ced07c2e2f4df50b1f61d4194":0.3}]. *)
     pools : string list option;
-        [@ocaml.doc
-          "A flat, ordered list of pool IDs to route the matched audience to. \
-           Replaces the resolved topology with exactly these pools. Mutually \
-           exclusive with [fixed_response].\n\n\
-           Example: [[\"17b5962d775c646f3f9725cbc7a53df4\"]]."]
+        (** A flat, ordered list of pool IDs to route the matched audience to. Replaces the resolved topology with exactly these pools. Mutually exclusive with [fixed_response].
+
+Example: [["17b5962d775c646f3f9725cbc7a53df4"]]. *)
     pop_pools : string list Cloudflare_runtime.String_map.t option;
         (** Enterprise only: A mapping of Cloudflare PoP identifiers to a list of pool IDs (ordered by their failover priority) for the PoP (datacenter). Any PoPs not explicitly defined will fall back to using the corresponding country_pool, then region_pool mapping if it exists else to default_pools. *)
     random_steering : Rule_overrides_random_steering.t option;
-        [@ocaml.doc
-          "Configures pool weights for a rule override. An omitted \
-           default_weight inherits the load balancer's default weight.\n\n\
-           {ul\n\
-           {- [steering_policy=\"random\"]: A random pool is selected with \
-           probability proportional to pool weights.}\n\
-           {- [steering_policy=\"least_outstanding_requests\"]: Use pool \
-           weights to scale each pool's outstanding requests.}\n\
-           {- [steering_policy=\"least_connections\"]: Use pool weights to \
-           scale each pool's open connections.}}"]
+        (** Configures pool weights for a rule override. An omitted default_weight inherits the load balancer's default weight.
+
+{ul
+{- [steering_policy="random"]: A random pool is selected with probability proportional to pool weights.}
+{- [steering_policy="least_outstanding_requests"]: Use pool weights to scale each pool's outstanding requests.}
+{- [steering_policy="least_connections"]: Use pool weights to scale each pool's open connections.}} *)
     region_pools : string list Cloudflare_runtime.String_map.t option;
         (** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. *)
     session_affinity : Session_affinity.t option;
-        [@ocaml.doc
-          "Specifies the type of session affinity the load balancer should use \
-           unless specified as [\"none\"]. The supported types are: - \
-           [\"cookie\"]: On the first request to a proxied load balancer, a \
-           cookie is generated, encoding information of which origin the \
-           request will be forwarded to. Subsequent requests, by the same \
-           client to the same load balancer, will be sent to the origin server \
-           the cookie encodes, for the duration of the cookie and as long as \
-           the origin server remains healthy. If the cookie has expired or the \
-           origin server is unhealthy, then a new origin server is calculated \
-           and used. - [\"ip_cookie\"]: Behaves the same as [\"cookie\"] \
-           except the initial origin selection is stable and based on the \
-           client's ip address. - [\"header\"]: On the first request to a \
-           proxied load balancer, a session key based on the configured HTTP \
-           headers (see [session_affinity_attributes.headers]) is generated, \
-           encoding the request headers used for storing in the load balancer \
-           session state which origin the request will be forwarded to. \
-           Subsequent requests to the load balancer with the same headers will \
-           be sent to the same origin server, for the duration of the session \
-           and as long as the origin server remains healthy. If the session \
-           has been idle for the duration of [session_affinity_ttl] seconds or \
-           the origin server is unhealthy, then a new origin server is \
-           calculated and used. See [headers] in [session_affinity_attributes] \
-           for additional required configuration.\n\n\
-           Example: [cookie]."]
+        (** Specifies the type of session affinity the load balancer should use unless specified as ["none"]. The supported types are: - ["cookie"]: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - ["ip_cookie"]: Behaves the same as ["cookie"] except the initial origin selection is stable and based on the client's ip address. - ["header"]: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see [session_affinity_attributes.headers]) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of [session_affinity_ttl] seconds or the origin server is unhealthy, then a new origin server is calculated and used. See [headers] in [session_affinity_attributes] for additional required configuration.
+
+Example: [cookie]. *)
     session_affinity_attributes : Session_affinity_attributes.t option;
         (** Configures attributes for session affinity. *)
     session_affinity_ttl : float option;
-        [@ocaml.doc
-          "Time, in seconds, until a client's session expires after being \
-           created. Once the expiry time has been reached, subsequent requests \
-           may get sent to a different origin server. The accepted ranges per \
-           [session_affinity] policy are: - [\"cookie\"] / [\"ip_cookie\"]: \
-           The current default of 23 hours will be used unless explicitly set. \
-           The accepted range of values is between \\[1800, 604800\\]. - \
-           [\"header\"]: The current default of 1800 seconds will be used \
-           unless explicitly set. The accepted range of values is between \
-           \\[30, 3600\\]. Note: With session affinity by header, sessions \
-           only expire after they haven't been used for the number of seconds \
-           specified.\n\n\
-           Example: [1800]."]
+        (** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per [session_affinity] policy are: - ["cookie"] / ["ip_cookie"]: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between \[1800, 604800\]. - ["header"]: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between \[30, 3600\]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified.
+
+Example: [1800]. *)
     steering_policy : Steering_policy.t option;
-        [@ocaml.doc
-          "Steering Policy for this load balancer.\n\n\
-           {ul\n\
-           {- [\"off\"]: Use [default_pools].}\n\
-           {- [\"geo\"]: Use [region_pools]/[country_pools]/[pop_pools]. For \
-           non-proxied requests, the country for [country_pools] is determined \
-           by [location_strategy].}\n\
-           {- [\"random\"]: Select a pool randomly.}\n\
-           {- [\"dynamic_latency\"]: Use round trip time to select the closest \
-           pool in default_pools (requires pool health checks).}\n\
-           {- [\"proximity\"]: Use the pools' latitude and longitude to select \
-           the closest pool using the Cloudflare PoP location for proxied \
-           requests or the location determined by [location_strategy] for \
-           non-proxied requests.}\n\
-           {- [\"least_outstanding_requests\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of outstanding requests. Pools with more pending requests \
-           are weighted proportionately less relative to others.}\n\
-           {- [\"least_connections\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of open connections. Pools with more open connections are \
-           weighted proportionately less relative to others. Supported for \
-           HTTP/1 and HTTP/2 connections.}\n\
-           {- [\"\"]: Will map to [\"geo\"] if you use \
-           [region_pools]/[country_pools]/[pop_pools] otherwise [\"off\"].}}\n\n\
-           Example: [dynamic_latency]."]
+        (** Steering Policy for this load balancer.
+
+{ul
+{- ["off"]: Use [default_pools].}
+{- ["geo"]: Use [region_pools]/[country_pools]/[pop_pools]. For non-proxied requests, the country for [country_pools] is determined by [location_strategy].}
+{- ["random"]: Select a pool randomly.}
+{- ["dynamic_latency"]: Use round trip time to select the closest pool in default_pools (requires pool health checks).}
+{- ["proximity"]: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by [location_strategy] for non-proxied requests.}
+{- ["least_outstanding_requests"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others.}
+{- ["least_connections"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections.}
+{- [""]: Will map to ["geo"] if you use [region_pools]/[country_pools]/[pop_pools] otherwise ["off"].}}
+
+Example: [dynamic_latency]. *)
     ttl : float option;
         (** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers.
 
@@ -745,13 +555,9 @@ end
 module Rules_item : sig
   type t = {
     condition : string option;
-        [@ocaml.doc
-          "The condition expressions to evaluate. If the condition evaluates \
-           to true, the overrides or fixed_response in this rule will be \
-           applied. An empty condition is always true. For more details on \
-           condition expressions, please see \
-           https://developers.cloudflare.com/load-balancing/understand-basics/load-balancing-rules/expressions.\n\n\
-           Example: [http.request.uri.path contains \"/testing\"]."]
+        (** The condition expressions to evaluate. If the condition evaluates to true, the overrides or fixed_response in this rule will be applied. An empty condition is always true. For more details on condition expressions, please see https://developers.cloudflare.com/load-balancing/understand-basics/load-balancing-rules/expressions.
+
+Example: [http.request.uri.path contains "/testing"]. *)
     disabled : bool option;
         (** Disable this specific rule. It will no longer be evaluated by this load balancer. *)
     fixed_response : Fixed_response.t option;
@@ -793,12 +599,9 @@ module Load_balancer : sig
         (** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. *)
     created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     default_pools : string list option;
-        [@ocaml.doc
-          "A list of pool IDs ordered by their failover priority. Pools \
-           defined here are used by default, or when region_pools are not \
-           configured for a given region.\n\n\
-           Example: \
-           [[\"17b5962d775c646f3f9725cbc7a53df4\",\"9290f38c5d07c2e2f4df57b1f61d4196\",\"00920f38ce07c2e2f4df50b1f61d4194\"]]."]
+        (** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region.
+
+Example: [["17b5962d775c646f3f9725cbc7a53df4","9290f38c5d07c2e2f4df57b1f61d4196","00920f38ce07c2e2f4df50b1f61d4194"]]. *)
     description : string option;
         (** Object description.
 
@@ -818,9 +621,9 @@ Example: [true]. *)
 
 Example: [www.example.com]. *)
     networks : string list option;
-        [@ocaml.doc
-          "List of networks where Load Balancer or Pool is enabled.\n\n\
-           Example: [[\"cloudflare\",\"jdcloud\"]]."]
+        (** List of networks where Load Balancer or Pool is enabled.
+
+Example: [["cloudflare","jdcloud"]]. *)
     pool_sets : Pool_set.t list option;
         (** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields ([region_pools] / [country_pools] / [pop_pools] / [default_pools] / [steering_policy] / [random_steering] / [fallback_pool] / [rules]). On a PATCH, an empty array ([pool_sets: []]) clears all pool sets, while omitting the field leaves existing pool sets unchanged. *)
     pop_pools : string list Cloudflare_runtime.String_map.t option;
@@ -830,88 +633,40 @@ Example: [www.example.com]. *)
 
 Example: [true]. *)
     random_steering : Random_steering.t option;
-        [@ocaml.doc
-          "Configures pool weights.\n\n\
-           {ul\n\
-           {- [steering_policy=\"random\"]: A random pool is selected with \
-           probability proportional to pool weights.}\n\
-           {- [steering_policy=\"least_outstanding_requests\"]: Use pool \
-           weights to scale each pool's outstanding requests.}\n\
-           {- [steering_policy=\"least_connections\"]: Use pool weights to \
-           scale each pool's open connections.}}"]
+        (** Configures pool weights.
+
+{ul
+{- [steering_policy="random"]: A random pool is selected with probability proportional to pool weights.}
+{- [steering_policy="least_outstanding_requests"]: Use pool weights to scale each pool's outstanding requests.}
+{- [steering_policy="least_connections"]: Use pool weights to scale each pool's open connections.}} *)
     region_pools : string list Cloudflare_runtime.String_map.t option;
         (** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. *)
     rules : Rules_item.t list option;
         (** BETA Field Not General Access: A list of rules for this load balancer to execute. *)
     session_affinity : Session_affinity.t option;
-        [@ocaml.doc
-          "Specifies the type of session affinity the load balancer should use \
-           unless specified as [\"none\"]. The supported types are: - \
-           [\"cookie\"]: On the first request to a proxied load balancer, a \
-           cookie is generated, encoding information of which origin the \
-           request will be forwarded to. Subsequent requests, by the same \
-           client to the same load balancer, will be sent to the origin server \
-           the cookie encodes, for the duration of the cookie and as long as \
-           the origin server remains healthy. If the cookie has expired or the \
-           origin server is unhealthy, then a new origin server is calculated \
-           and used. - [\"ip_cookie\"]: Behaves the same as [\"cookie\"] \
-           except the initial origin selection is stable and based on the \
-           client's ip address. - [\"header\"]: On the first request to a \
-           proxied load balancer, a session key based on the configured HTTP \
-           headers (see [session_affinity_attributes.headers]) is generated, \
-           encoding the request headers used for storing in the load balancer \
-           session state which origin the request will be forwarded to. \
-           Subsequent requests to the load balancer with the same headers will \
-           be sent to the same origin server, for the duration of the session \
-           and as long as the origin server remains healthy. If the session \
-           has been idle for the duration of [session_affinity_ttl] seconds or \
-           the origin server is unhealthy, then a new origin server is \
-           calculated and used. See [headers] in [session_affinity_attributes] \
-           for additional required configuration.\n\n\
-           Example: [cookie]."]
+        (** Specifies the type of session affinity the load balancer should use unless specified as ["none"]. The supported types are: - ["cookie"]: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - ["ip_cookie"]: Behaves the same as ["cookie"] except the initial origin selection is stable and based on the client's ip address. - ["header"]: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see [session_affinity_attributes.headers]) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of [session_affinity_ttl] seconds or the origin server is unhealthy, then a new origin server is calculated and used. See [headers] in [session_affinity_attributes] for additional required configuration.
+
+Example: [cookie]. *)
     session_affinity_attributes : Session_affinity_attributes.t option;
         (** Configures attributes for session affinity. *)
     session_affinity_ttl : float option;
-        [@ocaml.doc
-          "Time, in seconds, until a client's session expires after being \
-           created. Once the expiry time has been reached, subsequent requests \
-           may get sent to a different origin server. The accepted ranges per \
-           [session_affinity] policy are: - [\"cookie\"] / [\"ip_cookie\"]: \
-           The current default of 23 hours will be used unless explicitly set. \
-           The accepted range of values is between \\[1800, 604800\\]. - \
-           [\"header\"]: The current default of 1800 seconds will be used \
-           unless explicitly set. The accepted range of values is between \
-           \\[30, 3600\\]. Note: With session affinity by header, sessions \
-           only expire after they haven't been used for the number of seconds \
-           specified.\n\n\
-           Example: [1800]."]
+        (** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per [session_affinity] policy are: - ["cookie"] / ["ip_cookie"]: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between \[1800, 604800\]. - ["header"]: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between \[30, 3600\]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified.
+
+Example: [1800]. *)
     steering_policy : Steering_policy.t option;
-        [@ocaml.doc
-          "Steering Policy for this load balancer.\n\n\
-           {ul\n\
-           {- [\"off\"]: Use [default_pools].}\n\
-           {- [\"geo\"]: Use [region_pools]/[country_pools]/[pop_pools]. For \
-           non-proxied requests, the country for [country_pools] is determined \
-           by [location_strategy].}\n\
-           {- [\"random\"]: Select a pool randomly.}\n\
-           {- [\"dynamic_latency\"]: Use round trip time to select the closest \
-           pool in default_pools (requires pool health checks).}\n\
-           {- [\"proximity\"]: Use the pools' latitude and longitude to select \
-           the closest pool using the Cloudflare PoP location for proxied \
-           requests or the location determined by [location_strategy] for \
-           non-proxied requests.}\n\
-           {- [\"least_outstanding_requests\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of outstanding requests. Pools with more pending requests \
-           are weighted proportionately less relative to others.}\n\
-           {- [\"least_connections\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of open connections. Pools with more open connections are \
-           weighted proportionately less relative to others. Supported for \
-           HTTP/1 and HTTP/2 connections.}\n\
-           {- [\"\"]: Will map to [\"geo\"] if you use \
-           [region_pools]/[country_pools]/[pop_pools] otherwise [\"off\"].}}\n\n\
-           Example: [dynamic_latency]."]
+        (** Steering Policy for this load balancer.
+
+{ul
+{- ["off"]: Use [default_pools].}
+{- ["geo"]: Use [region_pools]/[country_pools]/[pop_pools]. For non-proxied requests, the country for [country_pools] is determined by [location_strategy].}
+{- ["random"]: Select a pool randomly.}
+{- ["dynamic_latency"]: Use round trip time to select the closest pool in default_pools (requires pool health checks).}
+{- ["proximity"]: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by [location_strategy] for non-proxied requests.}
+{- ["least_outstanding_requests"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others.}
+{- ["least_connections"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections.}
+{- [""]: Will map to ["geo"] if you use [region_pools]/[country_pools]/[pop_pools] otherwise ["off"].}}
+
+Example: [dynamic_latency]. *)
     ttl : float option;
         (** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers.
 
@@ -977,12 +732,9 @@ module Create_body : sig
     country_pools : string list Cloudflare_runtime.String_map.t option;
         (** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. *)
     default_pools : string list;
-        [@ocaml.doc
-          "A list of pool IDs ordered by their failover priority. Pools \
-           defined here are used by default, or when region_pools are not \
-           configured for a given region.\n\n\
-           Example: \
-           [[\"17b5962d775c646f3f9725cbc7a53df4\",\"9290f38c5d07c2e2f4df57b1f61d4196\",\"00920f38ce07c2e2f4df50b1f61d4194\"]]."]
+        (** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region.
+
+Example: [["17b5962d775c646f3f9725cbc7a53df4","9290f38c5d07c2e2f4df57b1f61d4196","00920f38ce07c2e2f4df50b1f61d4194"]]. *)
     description : string option;
         (** Object description.
 
@@ -1000,9 +752,9 @@ Example: [true]. *)
 
 Example: [www.example.com]. *)
     networks : string list option;
-        [@ocaml.doc
-          "List of networks where Load Balancer or Pool is enabled.\n\n\
-           Example: [[\"cloudflare\",\"jdcloud\"]]."]
+        (** List of networks where Load Balancer or Pool is enabled.
+
+Example: [["cloudflare","jdcloud"]]. *)
     pool_sets : Pool_set.t list option;
         (** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields ([region_pools] / [country_pools] / [pop_pools] / [default_pools] / [steering_policy] / [random_steering] / [fallback_pool] / [rules]). On a PATCH, an empty array ([pool_sets: []]) clears all pool sets, while omitting the field leaves existing pool sets unchanged. *)
     pop_pools : string list Cloudflare_runtime.String_map.t option;
@@ -1012,88 +764,40 @@ Example: [www.example.com]. *)
 
 Example: [true]. *)
     random_steering : Random_steering.t option;
-        [@ocaml.doc
-          "Configures pool weights.\n\n\
-           {ul\n\
-           {- [steering_policy=\"random\"]: A random pool is selected with \
-           probability proportional to pool weights.}\n\
-           {- [steering_policy=\"least_outstanding_requests\"]: Use pool \
-           weights to scale each pool's outstanding requests.}\n\
-           {- [steering_policy=\"least_connections\"]: Use pool weights to \
-           scale each pool's open connections.}}"]
+        (** Configures pool weights.
+
+{ul
+{- [steering_policy="random"]: A random pool is selected with probability proportional to pool weights.}
+{- [steering_policy="least_outstanding_requests"]: Use pool weights to scale each pool's outstanding requests.}
+{- [steering_policy="least_connections"]: Use pool weights to scale each pool's open connections.}} *)
     region_pools : string list Cloudflare_runtime.String_map.t option;
         (** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. *)
     rules : Rules_item.t list option;
         (** BETA Field Not General Access: A list of rules for this load balancer to execute. *)
     session_affinity : Session_affinity.t option;
-        [@ocaml.doc
-          "Specifies the type of session affinity the load balancer should use \
-           unless specified as [\"none\"]. The supported types are: - \
-           [\"cookie\"]: On the first request to a proxied load balancer, a \
-           cookie is generated, encoding information of which origin the \
-           request will be forwarded to. Subsequent requests, by the same \
-           client to the same load balancer, will be sent to the origin server \
-           the cookie encodes, for the duration of the cookie and as long as \
-           the origin server remains healthy. If the cookie has expired or the \
-           origin server is unhealthy, then a new origin server is calculated \
-           and used. - [\"ip_cookie\"]: Behaves the same as [\"cookie\"] \
-           except the initial origin selection is stable and based on the \
-           client's ip address. - [\"header\"]: On the first request to a \
-           proxied load balancer, a session key based on the configured HTTP \
-           headers (see [session_affinity_attributes.headers]) is generated, \
-           encoding the request headers used for storing in the load balancer \
-           session state which origin the request will be forwarded to. \
-           Subsequent requests to the load balancer with the same headers will \
-           be sent to the same origin server, for the duration of the session \
-           and as long as the origin server remains healthy. If the session \
-           has been idle for the duration of [session_affinity_ttl] seconds or \
-           the origin server is unhealthy, then a new origin server is \
-           calculated and used. See [headers] in [session_affinity_attributes] \
-           for additional required configuration.\n\n\
-           Example: [cookie]."]
+        (** Specifies the type of session affinity the load balancer should use unless specified as ["none"]. The supported types are: - ["cookie"]: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - ["ip_cookie"]: Behaves the same as ["cookie"] except the initial origin selection is stable and based on the client's ip address. - ["header"]: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see [session_affinity_attributes.headers]) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of [session_affinity_ttl] seconds or the origin server is unhealthy, then a new origin server is calculated and used. See [headers] in [session_affinity_attributes] for additional required configuration.
+
+Example: [cookie]. *)
     session_affinity_attributes : Session_affinity_attributes.t option;
         (** Configures attributes for session affinity. *)
     session_affinity_ttl : float option;
-        [@ocaml.doc
-          "Time, in seconds, until a client's session expires after being \
-           created. Once the expiry time has been reached, subsequent requests \
-           may get sent to a different origin server. The accepted ranges per \
-           [session_affinity] policy are: - [\"cookie\"] / [\"ip_cookie\"]: \
-           The current default of 23 hours will be used unless explicitly set. \
-           The accepted range of values is between \\[1800, 604800\\]. - \
-           [\"header\"]: The current default of 1800 seconds will be used \
-           unless explicitly set. The accepted range of values is between \
-           \\[30, 3600\\]. Note: With session affinity by header, sessions \
-           only expire after they haven't been used for the number of seconds \
-           specified.\n\n\
-           Example: [1800]."]
+        (** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per [session_affinity] policy are: - ["cookie"] / ["ip_cookie"]: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between \[1800, 604800\]. - ["header"]: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between \[30, 3600\]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified.
+
+Example: [1800]. *)
     steering_policy : Steering_policy.t option;
-        [@ocaml.doc
-          "Steering Policy for this load balancer.\n\n\
-           {ul\n\
-           {- [\"off\"]: Use [default_pools].}\n\
-           {- [\"geo\"]: Use [region_pools]/[country_pools]/[pop_pools]. For \
-           non-proxied requests, the country for [country_pools] is determined \
-           by [location_strategy].}\n\
-           {- [\"random\"]: Select a pool randomly.}\n\
-           {- [\"dynamic_latency\"]: Use round trip time to select the closest \
-           pool in default_pools (requires pool health checks).}\n\
-           {- [\"proximity\"]: Use the pools' latitude and longitude to select \
-           the closest pool using the Cloudflare PoP location for proxied \
-           requests or the location determined by [location_strategy] for \
-           non-proxied requests.}\n\
-           {- [\"least_outstanding_requests\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of outstanding requests. Pools with more pending requests \
-           are weighted proportionately less relative to others.}\n\
-           {- [\"least_connections\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of open connections. Pools with more open connections are \
-           weighted proportionately less relative to others. Supported for \
-           HTTP/1 and HTTP/2 connections.}\n\
-           {- [\"\"]: Will map to [\"geo\"] if you use \
-           [region_pools]/[country_pools]/[pop_pools] otherwise [\"off\"].}}\n\n\
-           Example: [dynamic_latency]."]
+        (** Steering Policy for this load balancer.
+
+{ul
+{- ["off"]: Use [default_pools].}
+{- ["geo"]: Use [region_pools]/[country_pools]/[pop_pools]. For non-proxied requests, the country for [country_pools] is determined by [location_strategy].}
+{- ["random"]: Select a pool randomly.}
+{- ["dynamic_latency"]: Use round trip time to select the closest pool in default_pools (requires pool health checks).}
+{- ["proximity"]: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by [location_strategy] for non-proxied requests.}
+{- ["least_outstanding_requests"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others.}
+{- ["least_connections"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections.}
+{- [""]: Will map to ["geo"] if you use [region_pools]/[country_pools]/[pop_pools] otherwise ["off"].}}
+
+Example: [dynamic_latency]. *)
     ttl : float option;
         (** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers.
 
@@ -1140,12 +844,9 @@ module Load_balancer_editable : sig
     country_pools : string list Cloudflare_runtime.String_map.t option;
         (** A mapping of country codes to a list of pool IDs (ordered by their failover priority) for the given country. Any country not explicitly defined will fall back to using the corresponding region_pool mapping if it exists else to default_pools. *)
     default_pools : string list option;
-        [@ocaml.doc
-          "A list of pool IDs ordered by their failover priority. Pools \
-           defined here are used by default, or when region_pools are not \
-           configured for a given region.\n\n\
-           Example: \
-           [[\"17b5962d775c646f3f9725cbc7a53df4\",\"9290f38c5d07c2e2f4df57b1f61d4196\",\"00920f38ce07c2e2f4df50b1f61d4194\"]]."]
+        (** A list of pool IDs ordered by their failover priority. Pools defined here are used by default, or when region_pools are not configured for a given region.
+
+Example: [["17b5962d775c646f3f9725cbc7a53df4","9290f38c5d07c2e2f4df57b1f61d4196","00920f38ce07c2e2f4df50b1f61d4194"]]. *)
     description : string option;
         (** Object description.
 
@@ -1163,9 +864,9 @@ Example: [true]. *)
 
 Example: [www.example.com]. *)
     networks : string list option;
-        [@ocaml.doc
-          "List of networks where Load Balancer or Pool is enabled.\n\n\
-           Example: [[\"cloudflare\",\"jdcloud\"]]."]
+        (** List of networks where Load Balancer or Pool is enabled.
+
+Example: [["cloudflare","jdcloud"]]. *)
     pool_sets : Pool_set.t list option;
         (** An optional list of pool sets, evaluated in array order with first match wins. Pool sets are independent from the standard steering fields ([region_pools] / [country_pools] / [pop_pools] / [default_pools] / [steering_policy] / [random_steering] / [fallback_pool] / [rules]). On a PATCH, an empty array ([pool_sets: []]) clears all pool sets, while omitting the field leaves existing pool sets unchanged. *)
     pop_pools : string list Cloudflare_runtime.String_map.t option;
@@ -1175,88 +876,40 @@ Example: [www.example.com]. *)
 
 Example: [true]. *)
     random_steering : Random_steering.t option;
-        [@ocaml.doc
-          "Configures pool weights.\n\n\
-           {ul\n\
-           {- [steering_policy=\"random\"]: A random pool is selected with \
-           probability proportional to pool weights.}\n\
-           {- [steering_policy=\"least_outstanding_requests\"]: Use pool \
-           weights to scale each pool's outstanding requests.}\n\
-           {- [steering_policy=\"least_connections\"]: Use pool weights to \
-           scale each pool's open connections.}}"]
+        (** Configures pool weights.
+
+{ul
+{- [steering_policy="random"]: A random pool is selected with probability proportional to pool weights.}
+{- [steering_policy="least_outstanding_requests"]: Use pool weights to scale each pool's outstanding requests.}
+{- [steering_policy="least_connections"]: Use pool weights to scale each pool's open connections.}} *)
     region_pools : string list Cloudflare_runtime.String_map.t option;
         (** A mapping of region codes to a list of pool IDs (ordered by their failover priority) for the given region. Any regions not explicitly defined will fall back to using default_pools. *)
     rules : Rules_item.t list option;
         (** BETA Field Not General Access: A list of rules for this load balancer to execute. *)
     session_affinity : Session_affinity.t option;
-        [@ocaml.doc
-          "Specifies the type of session affinity the load balancer should use \
-           unless specified as [\"none\"]. The supported types are: - \
-           [\"cookie\"]: On the first request to a proxied load balancer, a \
-           cookie is generated, encoding information of which origin the \
-           request will be forwarded to. Subsequent requests, by the same \
-           client to the same load balancer, will be sent to the origin server \
-           the cookie encodes, for the duration of the cookie and as long as \
-           the origin server remains healthy. If the cookie has expired or the \
-           origin server is unhealthy, then a new origin server is calculated \
-           and used. - [\"ip_cookie\"]: Behaves the same as [\"cookie\"] \
-           except the initial origin selection is stable and based on the \
-           client's ip address. - [\"header\"]: On the first request to a \
-           proxied load balancer, a session key based on the configured HTTP \
-           headers (see [session_affinity_attributes.headers]) is generated, \
-           encoding the request headers used for storing in the load balancer \
-           session state which origin the request will be forwarded to. \
-           Subsequent requests to the load balancer with the same headers will \
-           be sent to the same origin server, for the duration of the session \
-           and as long as the origin server remains healthy. If the session \
-           has been idle for the duration of [session_affinity_ttl] seconds or \
-           the origin server is unhealthy, then a new origin server is \
-           calculated and used. See [headers] in [session_affinity_attributes] \
-           for additional required configuration.\n\n\
-           Example: [cookie]."]
+        (** Specifies the type of session affinity the load balancer should use unless specified as ["none"]. The supported types are: - ["cookie"]: On the first request to a proxied load balancer, a cookie is generated, encoding information of which origin the request will be forwarded to. Subsequent requests, by the same client to the same load balancer, will be sent to the origin server the cookie encodes, for the duration of the cookie and as long as the origin server remains healthy. If the cookie has expired or the origin server is unhealthy, then a new origin server is calculated and used. - ["ip_cookie"]: Behaves the same as ["cookie"] except the initial origin selection is stable and based on the client's ip address. - ["header"]: On the first request to a proxied load balancer, a session key based on the configured HTTP headers (see [session_affinity_attributes.headers]) is generated, encoding the request headers used for storing in the load balancer session state which origin the request will be forwarded to. Subsequent requests to the load balancer with the same headers will be sent to the same origin server, for the duration of the session and as long as the origin server remains healthy. If the session has been idle for the duration of [session_affinity_ttl] seconds or the origin server is unhealthy, then a new origin server is calculated and used. See [headers] in [session_affinity_attributes] for additional required configuration.
+
+Example: [cookie]. *)
     session_affinity_attributes : Session_affinity_attributes.t option;
         (** Configures attributes for session affinity. *)
     session_affinity_ttl : float option;
-        [@ocaml.doc
-          "Time, in seconds, until a client's session expires after being \
-           created. Once the expiry time has been reached, subsequent requests \
-           may get sent to a different origin server. The accepted ranges per \
-           [session_affinity] policy are: - [\"cookie\"] / [\"ip_cookie\"]: \
-           The current default of 23 hours will be used unless explicitly set. \
-           The accepted range of values is between \\[1800, 604800\\]. - \
-           [\"header\"]: The current default of 1800 seconds will be used \
-           unless explicitly set. The accepted range of values is between \
-           \\[30, 3600\\]. Note: With session affinity by header, sessions \
-           only expire after they haven't been used for the number of seconds \
-           specified.\n\n\
-           Example: [1800]."]
+        (** Time, in seconds, until a client's session expires after being created. Once the expiry time has been reached, subsequent requests may get sent to a different origin server. The accepted ranges per [session_affinity] policy are: - ["cookie"] / ["ip_cookie"]: The current default of 23 hours will be used unless explicitly set. The accepted range of values is between \[1800, 604800\]. - ["header"]: The current default of 1800 seconds will be used unless explicitly set. The accepted range of values is between \[30, 3600\]. Note: With session affinity by header, sessions only expire after they haven't been used for the number of seconds specified.
+
+Example: [1800]. *)
     steering_policy : Steering_policy.t option;
-        [@ocaml.doc
-          "Steering Policy for this load balancer.\n\n\
-           {ul\n\
-           {- [\"off\"]: Use [default_pools].}\n\
-           {- [\"geo\"]: Use [region_pools]/[country_pools]/[pop_pools]. For \
-           non-proxied requests, the country for [country_pools] is determined \
-           by [location_strategy].}\n\
-           {- [\"random\"]: Select a pool randomly.}\n\
-           {- [\"dynamic_latency\"]: Use round trip time to select the closest \
-           pool in default_pools (requires pool health checks).}\n\
-           {- [\"proximity\"]: Use the pools' latitude and longitude to select \
-           the closest pool using the Cloudflare PoP location for proxied \
-           requests or the location determined by [location_strategy] for \
-           non-proxied requests.}\n\
-           {- [\"least_outstanding_requests\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of outstanding requests. Pools with more pending requests \
-           are weighted proportionately less relative to others.}\n\
-           {- [\"least_connections\"]: Select a pool by taking into \
-           consideration [random_steering] weights, as well as each pool's \
-           number of open connections. Pools with more open connections are \
-           weighted proportionately less relative to others. Supported for \
-           HTTP/1 and HTTP/2 connections.}\n\
-           {- [\"\"]: Will map to [\"geo\"] if you use \
-           [region_pools]/[country_pools]/[pop_pools] otherwise [\"off\"].}}\n\n\
-           Example: [dynamic_latency]."]
+        (** Steering Policy for this load balancer.
+
+{ul
+{- ["off"]: Use [default_pools].}
+{- ["geo"]: Use [region_pools]/[country_pools]/[pop_pools]. For non-proxied requests, the country for [country_pools] is determined by [location_strategy].}
+{- ["random"]: Select a pool randomly.}
+{- ["dynamic_latency"]: Use round trip time to select the closest pool in default_pools (requires pool health checks).}
+{- ["proximity"]: Use the pools' latitude and longitude to select the closest pool using the Cloudflare PoP location for proxied requests or the location determined by [location_strategy] for non-proxied requests.}
+{- ["least_outstanding_requests"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of outstanding requests. Pools with more pending requests are weighted proportionately less relative to others.}
+{- ["least_connections"]: Select a pool by taking into consideration [random_steering] weights, as well as each pool's number of open connections. Pools with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections.}
+{- [""]: Will map to ["geo"] if you use [region_pools]/[country_pools]/[pop_pools] otherwise ["off"].}}
+
+Example: [dynamic_latency]. *)
     ttl : float option;
         (** Time to live (TTL) of the DNS entry for the IP address returned by this load balancer. This only applies to gray-clouded (unproxied) load balancers.
 

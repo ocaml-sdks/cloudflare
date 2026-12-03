@@ -63,9 +63,7 @@ module Analytics : sig
     id : int option;
     origins : Origin_analytics.t list option;
     pool : Jsont.json option;
-        [@ocaml.doc
-          "Example: \
-           [{\"changed\":true,\"healthy\":true,\"id\":\"74bc6a8b9b0dda3d651707a2928bad0c\",\"minimum_origins\":1,\"name\":\"some-pool\"}]."]
+        (** Example: [{"changed":true,"healthy":true,"id":"74bc6a8b9b0dda3d651707a2928bad0c","minimum_origins":1,"name":"some-pool"}]. *)
     timestamp : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
   }
 

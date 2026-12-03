@@ -15,9 +15,9 @@ module Tag_key_summary : sig
 
 Example: [environment]. *)
     values : string list;
-        [@ocaml.doc
-          "All distinct values for this tag key.\n\n\
-           Example: [[\"production\",\"staging\"]]."]
+        (** All distinct values for this tag key.
+
+Example: [["production","staging"]]. *)
   }
 
   val jsont : t Jsont.t

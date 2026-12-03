@@ -117,7 +117,7 @@ Example: [false]. *)
     meta : Rule_meta_entry.t list option;
         (** Structured meta entries for the rule (parsed from content plus any request-supplied meta). Returned in source order. *)
     name : string;  (** Example: [block-malicious-workers]. *)
-    namespaces : string list; [@ocaml.doc "Example: [[\"yara/workers\"]]."]
+    namespaces : string list;  (** Example: [["yara/workers"]]. *)
     path : string;  (** Example: [yara/workers]. *)
     pending_approval_id : float option;
         (** ID of an open approval workflow targeting this rule, or null if none is pending. *)
@@ -371,7 +371,7 @@ Example: [false]. *)
     meta : Rule_meta_entry.t list option;
         (** Structured meta entries for the rule (parsed from content plus any request-supplied meta). Returned in source order. *)
     name : string;  (** Example: [block-malicious-workers]. *)
-    namespaces : string list; [@ocaml.doc "Example: [[\"yara/workers\"]]."]
+    namespaces : string list;  (** Example: [["yara/workers"]]. *)
     path : string;  (** Example: [yara/workers]. *)
     pending_approval_id : float option;
         (** ID of an open approval workflow targeting this rule, or null if none is pending. *)
@@ -511,7 +511,7 @@ Example: [false]. *)
     meta : Rule_meta_entry.t list option;
         (** Structured meta entries for the rule (parsed from content plus any request-supplied meta). Returned in source order. *)
     name : string;  (** Example: [block-malicious-workers]. *)
-    namespaces : string list; [@ocaml.doc "Example: [[\"yara/workers\"]]."]
+    namespaces : string list;  (** Example: [["yara/workers"]]. *)
     path : string;  (** Example: [yara/workers]. *)
     pending_approval_id : float option;
         (** ID of an open approval workflow targeting this rule, or null if none is pending. *)
@@ -685,8 +685,7 @@ Example: [false]. *)
     meta : Meta_input_entry.t list option;
         (** Adds YARA meta entries to the rule's meta block and stores them in rule_meta alongside content metadata. Use valid YARA identifiers for keys; exclude 'name', 'enabled', and 'description'. You may repeat keys. *)
     name : string option;  (** Example: [block-malicious-workers]. *)
-    namespaces : string list option;
-        [@ocaml.doc "Example: [[\"yara/workers\"]]."]
+    namespaces : string list option;  (** Example: [["yara/workers"]]. *)
     path : string option;
         (** Path change goes through approval workflow.
 

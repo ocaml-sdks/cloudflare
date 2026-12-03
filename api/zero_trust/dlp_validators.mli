@@ -127,7 +127,7 @@ end
 module Worker_default : sig
   type t =
     | Number of float
-    | String of string
+    | Veto
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

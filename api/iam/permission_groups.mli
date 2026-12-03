@@ -53,10 +53,9 @@ module Permission_group : sig
 
 Example: [6d7f2f5f5b1d4a0e9081fdc98d432fd1]. *)
     meta : Permission_group_meta.t option;
-        [@ocaml.doc
-          "Attributes associated to the permission group.\n\n\
-           Example: \
-           [{\"label\":\"load_balancer_admin\",\"scopes\":\"com.cloudflare.api.account\"}]."]
+        (** Attributes associated to the permission group.
+
+Example: [{"label":"load_balancer_admin","scopes":"com.cloudflare.api.account"}]. *)
     name : string option;
         (** Name of the permission group.
 

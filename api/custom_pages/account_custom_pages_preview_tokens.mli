@@ -12,20 +12,17 @@
 module Preview_request : sig
   type t = {
     act : string;
-        [@ocaml.doc
-          "The preview action type. Required for request parsing but not used \
-           in token generation. Typically set to \"preview\".\n\n\
-           Example: [preview]."]
+        (** The preview action type. Required for request parsing but not used in token generation. Typically set to "preview".
+
+Example: [preview]. *)
     target : string;
-        [@ocaml.doc
-          "The target custom page type to preview (e.g. \"block:waf\"). \
-           Encoded as the \"endpoint\" claim in the resulting JWT.\n\n\
-           Example: [block:waf]."]
+        (** The target custom page type to preview (e.g. "block:waf"). Encoded as the "endpoint" claim in the resulting JWT.
+
+Example: [block:waf]. *)
     url : string;
-        [@ocaml.doc
-          "The URL of the custom page content to preview. Encoded as the \
-           \"zone\" claim in the resulting JWT.\n\n\
-           Example: [https://example.com/error.html]."]
+        (** The URL of the custom page content to preview. Encoded as the "zone" claim in the resulting JWT.
+
+Example: [https://example.com/error.html]. *)
   }
 
   val jsont : t Jsont.t

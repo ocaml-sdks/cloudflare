@@ -367,42 +367,31 @@ val create :
   body:Create_body.t ->
   unit ->
   R2_bucket_job.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Create Bucket Job.\n\n\
-   Creates a background job for an R2 bucket. The [jobType] field selects the \
-   job:\n\n\
-   {ul\n\
-   {- {b [prefixDelete]}: deletes every object whose key begins with [prefix]. \
-   A non-empty prefix must end in [/]. An empty prefix ([\"\"]) empties the \
-   entire bucket.}\n\
-   {- {b [storageClassMigration]}: migrates every object in the bucket between \
-   storage classes. [sourceStorageClass] and [destinationStorageClass] must be \
-   provided together and must differ; omitting both migrates from \
-   [InfrequentAccess] to [Standard].}}\n\n\
-   Poll the returned [id] with the Get Bucket Job endpoint. Small \
-   prefix-delete jobs can finish synchronously and return [COMPLETED]. Objects \
-   uploaded after a background job starts are not affected by that job.\n\n\
-   For prefix-delete jobs: abort active multipart uploads before submitting \
-   the request, since a synchronously completed job does not abort them, and \
-   avoid writing objects or starting multipart uploads while a bucket-emptying \
-   job is in progress. Each request creates a distinct job, and the number of \
-   active prefix-delete jobs is limited per bucket; wait for an existing job \
-   to finish before retrying a request rejected with HTTP 429. A bucket cannot \
-   be emptied while event notifications are configured (HTTP 409 / error code \
-   10083). To protect a bucket with R2 Data Catalog enabled, send the \
-   [cf-r2-data-catalog-check] header; a conflict is returned with HTTP 409 / \
-   error code 10081.\n\n\
-   Prefix-delete jobs require permission to delete objects; storage-class \
-   migration jobs require permission to write to the bucket.\n\n\
-   {b Request:} [POST /accounts/{account_id}/r2/buckets/{bucket_name}/jobs]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Auto Rag \
-   Write Run Engine, Workers R2 Storage Write.\n\n\
-   @param account_id Cloudflare account ID that owns the R2 resource.\n\n\
-   @param bucket_name Name of the bucket.\n\n\
-   @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are \
-   guaranteed to be stored.\n\n\
-   @param cf_r2_data_catalog_check For prefix-delete jobs, set this header to \
-   reject the request when R2 Data Catalog is enabled for the bucket."]
+(** Create Bucket Job.
+
+Creates a background job for an R2 bucket. The [jobType] field selects the job:
+
+{ul
+{- {b [prefixDelete]}: deletes every object whose key begins with [prefix]. A non-empty prefix must end in [/]. An empty prefix ([""]) empties the entire bucket.}
+{- {b [storageClassMigration]}: migrates every object in the bucket between storage classes. [sourceStorageClass] and [destinationStorageClass] must be provided together and must differ; omitting both migrates from [InfrequentAccess] to [Standard].}}
+
+Poll the returned [id] with the Get Bucket Job endpoint. Small prefix-delete jobs can finish synchronously and return [COMPLETED]. Objects uploaded after a background job starts are not affected by that job.
+
+For prefix-delete jobs: abort active multipart uploads before submitting the request, since a synchronously completed job does not abort them, and avoid writing objects or starting multipart uploads while a bucket-emptying job is in progress. Each request creates a distinct job, and the number of active prefix-delete jobs is limited per bucket; wait for an existing job to finish before retrying a request rejected with HTTP 429. A bucket cannot be emptied while event notifications are configured (HTTP 409 / error code 10083). To protect a bucket with R2 Data Catalog enabled, send the [cf-r2-data-catalog-check] header; a conflict is returned with HTTP 409 / error code 10081.
+
+Prefix-delete jobs require permission to delete objects; storage-class migration jobs require permission to write to the bucket.
+
+{b Request:} [POST /accounts/{account_id}/r2/buckets/{bucket_name}/jobs]
+
+{b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Write.
+
+@param account_id Cloudflare account ID that owns the R2 resource.
+
+@param bucket_name Name of the bucket.
+
+@param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored.
+
+@param cf_r2_data_catalog_check For prefix-delete jobs, set this header to reject the request when R2 Data Catalog is enabled for the bucket. *)
 
 val get :
   account_id:string ->

@@ -20,17 +20,13 @@ Example: [7]. *)
 
 Example: [uuid]. *)
     ips : string list;
-        [@ocaml.doc
-          "Defines a list of IP addresses or CIDR blocks to scan. The maximum \
-           number of total IP addresses allowed is 5000.\n\n\
-           Example: [[\"1.1.1.1\",\"2606:4700:4700::1111\"]]."]
+        (** Defines a list of IP addresses or CIDR blocks to scan. The maximum number of total IP addresses allowed is 5000.
+
+Example: [["1.1.1.1","2606:4700:4700::1111"]]. *)
     ports : string list;
-        [@ocaml.doc
-          "Defines a list of ports to scan. Valid values are:\"default\", \
-           \"all\", or a comma-separated list of ports or range of ports (e.g. \
-           \\[\"1-80\", \"443\"\\]). \"default\" scans the 100 most commonly \
-           open ports.\n\n\
-           Example: [[\"default\"]]."]
+        (** Defines a list of ports to scan. Valid values are:"default", "all", or a comma-separated list of ports or range of ports (e.g. \["1-80", "443"\]). "default" scans the 100 most commonly open ports.
+
+Example: [["default"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -55,17 +51,13 @@ module Create_body : sig
 
 Example: [7]. *)
     ips : string list;
-        [@ocaml.doc
-          "Defines a list of IP addresses or CIDR blocks to scan. The maximum \
-           number of total IP addresses allowed is 5000.\n\n\
-           Example: [[\"1.1.1.1\",\"2606:4700:4700::1111\"]]."]
+        (** Defines a list of IP addresses or CIDR blocks to scan. The maximum number of total IP addresses allowed is 5000.
+
+Example: [["1.1.1.1","2606:4700:4700::1111"]]. *)
     ports : string list option;
-        [@ocaml.doc
-          "Defines a list of ports to scan. Valid values are:\"default\", \
-           \"all\", or a comma-separated list of ports or range of ports (e.g. \
-           \\[\"1-80\", \"443\"\\]). \"default\" scans the 100 most commonly \
-           open ports.\n\n\
-           Example: [[\"default\"]]."]
+        (** Defines a list of ports to scan. Valid values are:"default", "all", or a comma-separated list of ports or range of ports (e.g. \["1-80", "443"\]). "default" scans the 100 most commonly open ports.
+
+Example: [["default"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -84,17 +76,13 @@ module Edit_body : sig
 
 Example: [7]. *)
     ips : string list option;
-        [@ocaml.doc
-          "Defines a list of IP addresses or CIDR blocks to scan. The maximum \
-           number of total IP addresses allowed is 5000.\n\n\
-           Example: [[\"1.1.1.1\",\"2606:4700:4700::1111\"]]."]
+        (** Defines a list of IP addresses or CIDR blocks to scan. The maximum number of total IP addresses allowed is 5000.
+
+Example: [["1.1.1.1","2606:4700:4700::1111"]]. *)
     ports : string list option;
-        [@ocaml.doc
-          "Defines a list of ports to scan. Valid values are:\"default\", \
-           \"all\", or a comma-separated list of ports or range of ports (e.g. \
-           \\[\"1-80\", \"443\"\\]). \"default\" scans the 100 most commonly \
-           open ports.\n\n\
-           Example: [[\"default\"]]."]
+        (** Defines a list of ports to scan. Valid values are:"default", "all", or a comma-separated list of ports or range of ports (e.g. \["1-80", "443"\]). "default" scans the 100 most commonly open ports.
+
+Example: [["default"]]. *)
   }
 
   val jsont : t Jsont.t

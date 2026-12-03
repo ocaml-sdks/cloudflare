@@ -228,11 +228,11 @@ module Mode = struct
   let jsont = Jsont.map ~kind:"Mode" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Custom_response_with_body = struct
+module Custom_response = struct
   type t = { body : string option; content_type : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Custom_response_with_body" (fun body content_type ->
+    Jsont.Object.map ~kind:"Custom_response" (fun body content_type ->
         { body; content_type })
     |> Jsont.Object.mem "body" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -245,29 +245,7 @@ module Custom_response_with_body = struct
   let make ?body ?content_type () = { body; content_type }
 end
 
-module Custom_response = struct
-  type t = With_body of Custom_response_with_body.t | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "body"; "content_type" ], []))
-            Custom_response_with_body.jsont
-            (fun x -> With_body x);
-        ]
-    in
-    let enc = function
-      | With_body x ->
-          Cloudflare_runtime.Untagged.encode Custom_response_with_body.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Custom_response" ~dec ~enc Jsont.json
-end
-
-module Action_with_mode = struct
+module Action = struct
   type t = {
     mode : Mode.t option;
     response : Custom_response.t option;
@@ -275,7 +253,7 @@ module Action_with_mode = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Action_with_mode" (fun mode response timeout ->
+    Jsont.Object.map ~kind:"Action" (fun mode response timeout ->
         { mode; response; timeout })
     |> Jsont.Object.mem "mode" (Jsont.option Mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -289,29 +267,6 @@ module Action_with_mode = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?mode ?response ?timeout () = { mode; response; timeout }
-end
-
-module Action = struct
-  type t = With_mode of Action_with_mode.t | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "mode"; "response"; "timeout" ], []))
-            Action_with_mode.jsont
-            (fun x -> With_mode x);
-        ]
-    in
-    let enc = function
-      | With_mode x ->
-          Cloudflare_runtime.Untagged.encode Action_with_mode.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Action" ~dec ~enc Jsont.json
 end
 
 module Create_body = struct

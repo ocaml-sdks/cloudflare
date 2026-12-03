@@ -775,6 +775,7 @@ module List_tag_search_item_field : sig
   (** JSON codec. *)
 end
 
+(** Search operator. Use 'in' for bulk OR within a single field, e.g. \{field:"originCountryISO", op:"in", value:\["IR","CN"\]\}. *)
 module List_tag_search_item_op : sig
   type t =
     | Equals
@@ -800,9 +801,6 @@ module List_tag_search_item_op : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Search operator. Use 'in' for bulk OR within a single field, e.g. \
-   \\{field:\"originCountryISO\", op:\"in\", value:\\[\"IR\",\"CN\"\\]\\}."]
 
 (** An alternative of {!List_tag_search_item_value.t}. *)
 module List_tag_search_item_value_3_item : sig
@@ -815,6 +813,7 @@ module List_tag_search_item_value_3_item : sig
   (** JSON codec. *)
 end
 
+(** Search value. String or number for most operators. Array for 'in' (max 100 items). Country values may be passed as alpha-2, alpha-3, name, or common alias (e.g. "iran", "IR", "IRN") and are normalized to alpha-2 server-side. *)
 module List_tag_search_item_value : sig
   type t =
     | String of string
@@ -825,11 +824,6 @@ module List_tag_search_item_value : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Search value. String or number for most operators. Array for 'in' (max 100 \
-   items). Country values may be passed as alpha-2, alpha-3, name, or common \
-   alias (e.g. \"iran\", \"IR\", \"IRN\") and are normalized to alpha-2 \
-   server-side."]
 
 (** Type of the [tagSearch] parameter of {!val-list}. *)
 module List_tag_search_item : sig
@@ -839,17 +833,11 @@ module List_tag_search_item : sig
 
 Example: [originCountryISO]. *)
     op : List_tag_search_item_op.t;
-        [@ocaml.doc
-          "Search operator. Use 'in' for bulk OR within a single field, e.g. \
-           \\{field:\"originCountryISO\", op:\"in\", \
-           value:\\[\"IR\",\"CN\"\\]\\}.\n\n\
-           Example: [in]."]
+        (** Search operator. Use 'in' for bulk OR within a single field, e.g. \{field:"originCountryISO", op:"in", value:\["IR","CN"\]\}.
+
+Example: [in]. *)
     value : List_tag_search_item_value.t option;
-        [@ocaml.doc
-          "Search value. String or number for most operators. Array for 'in' \
-           (max 100 items). Country values may be passed as alpha-2, alpha-3, \
-           name, or common alias (e.g. \"iran\", \"IR\", \"IRN\") and are \
-           normalized to alpha-2 server-side."]
+        (** Search value. String or number for most operators. Array for 'in' (max 100 items). Country values may be passed as alpha-2, alpha-3, name, or common alias (e.g. "iran", "IR", "IRN") and are normalized to alpha-2 server-side. *)
   }
 
   val jsont : t Jsont.t

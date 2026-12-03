@@ -260,31 +260,39 @@ val list :
   ?include_:string ->
   unit ->
   Registration.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List registrations.\n\n\
-   Lists WARP registrations.\n\n\
-   {b Request:} [GET /accounts/{account_id}/devices/registrations]\n\n\
-   @param user_id Filter by user ID.\n\n\
-   @param seen_after Filter by the last_seen timestamp - returns only \
-   registrations last seen after this timestamp.\n\n\
-   @param seen_before Filter by the last_seen timestamp - returns only \
-   registrations last seen before this timestamp.\n\n\
-   @param status Filter by registration status. Defaults to 'active'.\n\n\
-   @param registration_type Filter by registration client type.\n\n\
-   @param per_page The maximum number of devices to return in a single \
-   response.\n\n\
-   @param search Filter by registration details.\n\n\
-   @param sort_by The registration field to order results by.\n\n\
-   @param sort_order Sort direction.\n\n\
-   @param cursor Opaque token indicating the starting position when requesting \
-   the next set of records. A cursor value can be obtained from the \
-   result_info.cursor field in the response.\n\n\
-   @param id Filter by registration ID.\n\n\
-   @param device_id Filter by WARP device ID.\n\n\
-   @param policy_id Filter by the ID of the device settings profile assigned \
-   to the registration.\n\n\
-   @param include_ Comma-separated list of additional information that should \
-   be included in the registration response. Supported values are: \"policy\"."]
+(** List registrations.
+
+Lists WARP registrations.
+
+{b Request:} [GET /accounts/{account_id}/devices/registrations]
+
+@param user_id Filter by user ID.
+
+@param seen_after Filter by the last_seen timestamp - returns only registrations last seen after this timestamp.
+
+@param seen_before Filter by the last_seen timestamp - returns only registrations last seen before this timestamp.
+
+@param status Filter by registration status. Defaults to 'active'.
+
+@param registration_type Filter by registration client type.
+
+@param per_page The maximum number of devices to return in a single response.
+
+@param search Filter by registration details.
+
+@param sort_by The registration field to order results by.
+
+@param sort_order Sort direction.
+
+@param cursor Opaque token indicating the starting position when requesting the next set of records. A cursor value can be obtained from the result_info.cursor field in the response.
+
+@param id Filter by registration ID.
+
+@param device_id Filter by WARP device ID.
+
+@param policy_id Filter by the ID of the device settings profile assigned to the registration.
+
+@param include_ Comma-separated list of additional information that should be included in the registration response. Supported values are: "policy". *)
 
 val bulk_delete :
   account_id:string -> id:string list -> unit -> unit Cloudflare_runtime.op
@@ -303,15 +311,17 @@ val revoke :
   id:string list ->
   unit ->
   Jsont.json option Cloudflare_runtime.op
-[@@ocaml.doc
-  "Revoke registrations.\n\n\
-   Revokes a list of WARP registrations. Prefer \"delete\" operation instead, \
-   \"revoke\" does not release virtual IPs.\n\n\
-   {b Request:} [POST /accounts/{account_id}/devices/registrations/revoke]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zero Trust \
-   Write.\n\n\
-   @deprecated\n\n\
-   @param id A list of registration IDs to revoke."]
+(** Revoke registrations.
+
+Revokes a list of WARP registrations. Prefer "delete" operation instead, "revoke" does not release virtual IPs.
+
+{b Request:} [POST /accounts/{account_id}/devices/registrations/revoke]
+
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
+
+@deprecated
+
+@param id A list of registration IDs to revoke. *)
 
 val unrevoke :
   account_id:string ->
@@ -336,13 +346,13 @@ val get :
   ?include_:string ->
   unit ->
   Registration.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get registration.\n\n\
-   Fetches a single WARP registration.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/devices/registrations/{registration_id}]\n\n\
-   @param include_ Comma-separated list of additional information that should \
-   be included in the registration response. Supported values are: \"policy\"."]
+(** Get registration.
+
+Fetches a single WARP registration.
+
+{b Request:} [GET /accounts/{account_id}/devices/registrations/{registration_id}]
+
+@param include_ Comma-separated list of additional information that should be included in the registration response. Supported values are: "policy". *)
 
 val delete :
   account_id:string ->

@@ -59,9 +59,9 @@ end
 module Script_settings_item_observability_logs : sig
   type t = {
     destinations : string list option;
-        [@ocaml.doc
-          "A list of destinations where logs will be exported to.\n\n\
-           Example: [[\"cloudflare\"]]."]
+        (** A list of destinations where logs will be exported to.
+
+Example: [["cloudflare"]]. *)
     enabled : bool;
         (** Whether logs are enabled for the Worker.
 
@@ -96,6 +96,7 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. *)
 module Script_settings_item_observability_traces_propagation_policy : sig
   type t =
     | Authenticated
@@ -111,21 +112,14 @@ module Script_settings_item_observability_traces_propagation_policy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls how inbound trace context (traceparent/tracestate) headers on \
-   incoming requests are handled. \"authenticated\" honors inbound trace \
-   context only when accompanied by a valid trace auth token. \"accept\" \
-   unconditionally accepts inbound trace context. Requires the trace \
-   propagation feature to be enabled. Returns null when the trace propagation \
-   feature is not enabled for the account."]
 
 (** Trace settings for the Worker. *)
 module Script_settings_item_observability_traces : sig
   type t = {
     destinations : string list option;
-        [@ocaml.doc
-          "A list of destinations where traces will be exported to.\n\n\
-           Example: [[\"cloudflare\"]]."]
+        (** A list of destinations where traces will be exported to.
+
+Example: [["cloudflare"]]. *)
     enabled : bool option;
         (** Whether traces are enabled for the Worker.
 
@@ -143,14 +137,9 @@ Example: [true]. *)
     propagation_policy :
       Script_settings_item_observability_traces_propagation_policy.t option
       option;
-        [@ocaml.doc
-          "Controls how inbound trace context (traceparent/tracestate) headers \
-           on incoming requests are handled. \"authenticated\" honors inbound \
-           trace context only when accompanied by a valid trace auth token. \
-           \"accept\" unconditionally accepts inbound trace context. Requires \
-           the trace propagation feature to be enabled. Returns null when the \
-           trace propagation feature is not enabled for the account.\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t

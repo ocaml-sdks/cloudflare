@@ -25,6 +25,7 @@ Example: [/health/*]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "public"] in {!End_user_destinations_item.t}. *)
 module End_user_public_destination : sig
   type t = {
     uri : string;
@@ -37,9 +38,8 @@ module End_user_public_destination : sig
   val make : uri:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"public\"] in {!End_user_destinations_item.t}."]
 
+(** Members specific to [type = "worker"] in {!End_user_destinations_item.t}. *)
 module End_user_worker_destination : sig
   type t = {
     worker_id : string;  (** The ID of the Cloudflare Worker to secure. *)
@@ -51,9 +51,8 @@ module End_user_worker_destination : sig
   val make : worker_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"worker\"] in {!End_user_destinations_item.t}."]
 
+(** Members specific to [type = "preview_worker"] in {!End_user_destinations_item.t}. *)
 module End_user_preview_worker_destination : sig
   type t = {
     worker_id : string;
@@ -66,9 +65,6 @@ module End_user_preview_worker_destination : sig
   val make : worker_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"preview_worker\"] in \
-   {!End_user_destinations_item.t}."]
 
 (** Type of the [destinations] member of {!App_response_end_user_application.t}. *)
 module End_user_destinations_item : sig
@@ -104,13 +100,9 @@ module End_user_oauth_configuration_dynamic_client_registration : sig
     allow_any_on_loopback : bool option;
         (** Allows any client with redirect URIs on 127.0.0.1. *)
     allowed_uris : string list option;
-        [@ocaml.doc
-          "The URIs that are allowed as redirect URIs for dynamically \
-           registered clients. HTTP and HTTPS paths may end in [/*] to match \
-           all sub-paths. Custom-scheme URIs must be explicitly configured and \
-           match exactly.\n\n\
-           Example: \
-           [[\"https://example.com/callback\",\"com.example.app:/oauth/callback\"]]."]
+        (** The URIs that are allowed as redirect URIs for dynamically registered clients. HTTP and HTTPS paths may end in [/*] to match all sub-paths. Custom-scheme URIs must be explicitly configured and match exactly.
+
+Example: [["https://example.com/callback","com.example.app:/oauth/callback"]]. *)
     enabled : bool option;
         (** Whether dynamic client registration is enabled. *)
   }
@@ -231,14 +223,11 @@ Example: [test.example.com/admin]. *)
 Example: [Admin Site]. *)
     oauth_configuration : End_user_oauth_configuration.t;
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     type_ : App_response_end_user_application_type.t;
     user_populations : string list;
         (** The single user population associated with this application. *)
@@ -302,9 +291,13 @@ Example: [true]. *)
         (** When set to [true], includes credentials (cookies, authorization headers, or TLS client certificates) with requests. *)
     allowed_headers : string list option;  (** Allowed HTTP request headers. *)
     allowed_methods : Allowed_methods_item.t list option;
-        [@ocaml.doc "Allowed HTTP request methods.\n\nExample: [[\"GET\"]]."]
+        (** Allowed HTTP request methods.
+
+Example: [["GET"]]. *)
     allowed_origins : string list option;
-        [@ocaml.doc "Allowed origins.\n\nExample: [[\"https://example.com\"]]."]
+        (** Allowed origins.
+
+Example: [["https://example.com"]]. *)
     max_age : float option;
         (** The maximum number of seconds the results of a preflight request can be cached.
 
@@ -519,9 +512,9 @@ module Mfa_config : sig
   type t = {
     allowed_authenticators :
       Mfa_config_allowed_authenticators_item.t list option;
-        [@ocaml.doc
-          "Lists the MFA methods that users can authenticate with.\n\n\
-           Example: [[\"totp\",\"biometrics\",\"security_key\"]]."]
+        (** Lists the MFA methods that users can authenticate with.
+
+Example: [["totp","biometrics","security_key"]]. *)
     mfa_disabled : bool option;
         (** Indicates whether to disable MFA for this resource. This option is available at the application and policy level.
 
@@ -812,11 +805,9 @@ module Scim_config_mapping : sig
   type t = {
     enabled : bool option;  (** Whether or not this mapping is enabled. *)
     filter : string option;
-        [@ocaml.doc
-          "A {{:https://datatracker.ietf.org/doc/html/rfc7644#section-3.4.2.2} \
-           SCIM filter expression} that matches resources that should be \
-           provisioned to this application.\n\n\
-           Example: [title pr or userType eq \"Intern\"]."]
+        (** A {{:https://datatracker.ietf.org/doc/html/rfc7644#section-3.4.2.2} SCIM filter expression} that matches resources that should be provisioned to this application.
+
+Example: [title pr or userType eq "Intern"]. *)
     operations : Scim_config_mapping_operations.t option;
         (** Whether or not this mapping applies to creates, updates, or deletes. *)
     schema : string;
@@ -915,9 +906,9 @@ module Approval_group : sig
 
 Example: [1]. *)
     email_addresses : string list option;
-        [@ocaml.doc
-          "A list of emails that can approve the access request.\n\n\
-           Example: [[\"test@cloudflare.com\",\"test2@cloudflare.com\"]]."]
+        (** A list of emails that can approve the access request.
+
+Example: [["test@cloudflare.com","test2@cloudflare.com"]]. *)
     email_list_uuid : string option;  (** The UUID of an re-usable email list. *)
   }
 
@@ -955,16 +946,14 @@ module Connection_rules_rdp : sig
   type t = {
     allowed_clipboard_local_to_remote_formats :
       Rdp_clipboard_format.t list option;
-        [@ocaml.doc
-          "Clipboard formats allowed when copying from local machine to remote \
-           RDP session.\n\n\
-           Example: [[\"text\",\"file\"]]."]
+        (** Clipboard formats allowed when copying from local machine to remote RDP session.
+
+Example: [["text","file"]]. *)
     allowed_clipboard_remote_to_local_formats :
       Rdp_clipboard_format.t list option;
-        [@ocaml.doc
-          "Clipboard formats allowed when copying from remote RDP session to \
-           local machine.\n\n\
-           Example: [[\"text\",\"file\"]]."]
+        (** Clipboard formats allowed when copying from remote RDP session to local machine.
+
+Example: [["text","file"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -1746,10 +1735,9 @@ module User_risk_score_rule_user_risk_score : sig
   type t = {
     user_risk_score :
       User_risk_score_rule_user_risk_score_user_risk_score_item.t list;
-        [@ocaml.doc
-          "A list of risk score levels to match. Values can be low, medium, \
-           high, or unscored.\n\n\
-           Example: [[\"low\",\"medium\"]]."]
+        (** A list of risk score levels to match. Values can be low, medium, high, or unscored.
+
+Example: [["low","medium"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -2026,17 +2014,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     read_service_tokens_from_header : string option;
-        [@ocaml.doc
-          "Allows matching Access Service Tokens passed HTTP in a single \
-           header with this name. This works as an alternative to the \
-           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
-           header value will be interpreted as a json object similar to: \\{ \
-           \"cf-access-client-id\": \
-           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
-           \"cf-access-client-secret\": \
-           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
-           \\}\n\n\
-           Example: [Authorization]."]
+        (** Allows matching Access Service Tokens passed HTTP in a single header with this name. This works as an alternative to the (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The header value will be interpreted as a json object similar to: \{ "cf-access-client-id": "88bf3b6d86161464f6509f7219099e57.access.example.com", "cf-access-client-secret": "bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5" \}
+
+Example: [Authorization]. *)
     same_site_cookie_attribute : string option;
         (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
 
@@ -2044,14 +2024,11 @@ Example: [strict]. *)
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     service_auth_401_redirect : bool option;
         (** Returns a 401 status code when the request is blocked by a Service Auth policy.
 
@@ -2119,6 +2096,7 @@ Example: [false]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Optional identifier indicating the authentication protocol used for the saas app. Required for OIDC. Default if unset is "saml" *)
 module Saml_saas_app_auth_type : sig
   type t =
     | Saml
@@ -2134,9 +2112,6 @@ module Saml_saas_app_auth_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Optional identifier indicating the authentication protocol used for the \
-   saas app. Required for OIDC. Default if unset is \"saml\""]
 
 (** A globally unique name for an identity or service provider. *)
 module Saml_saas_app_custom_attributes_item_name_format : sig
@@ -2257,10 +2232,9 @@ end
 module Saml_saas_app : sig
   type t = {
     auth_type : Saml_saas_app_auth_type.t option;
-        [@ocaml.doc
-          "Optional identifier indicating the authentication protocol used for \
-           the saas app. Required for OIDC. Default if unset is \"saml\"\n\n\
-           Example: [saml]."]
+        (** Optional identifier indicating the authentication protocol used for the saas app. Required for OIDC. Default if unset is "saml"
+
+Example: [saml]. *)
     consumer_service_url : string option;
         (** The service provider's endpoint that is responsible for receiving and parsing a SAML assertion.
 
@@ -2366,10 +2340,9 @@ module Oidc_saas_app_custom_claims_item_source : sig
 
 Example: [last_name]. *)
     name_by_idp : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A mapping from IdP ID to claim name.\n\n\
-           Example: \
-           [{\"exampleIdPID1\":\"ClaimName1\",\"exampleIdPID2\":\"ClaimName2\"}]."]
+        (** A mapping from IdP ID to claim name.
+
+Example: [{"exampleIdPID1":"ClaimName1","exampleIdPID2":"ClaimName2"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -2519,9 +2492,9 @@ Example: [oidc client secret]. *)
     created_at : Ptime.t option;
     custom_claims : Oidc_saas_app_custom_claims_item.t list option;
     grant_types : Oidc_saas_app_grant_types_item.t list option;
-        [@ocaml.doc
-          "The OIDC flows supported by this application\n\n\
-           Example: [[\"authorization_code\"]]."]
+        (** The OIDC flows supported by this application
+
+Example: [["authorization_code"]]. *)
     group_filter_regex : string option;
         (** A regex to filter Cloudflare groups returned in ID token and userinfo endpoint
 
@@ -2533,16 +2506,14 @@ Example: [^GROUP_FILTER-*$]. *)
 
 Example: [example unique name]. *)
     redirect_uris : string list option;
-        [@ocaml.doc
-          "The permitted URL's for Cloudflare to return Authorization codes \
-           and Access/ID tokens\n\n\
-           Example: [[\"https://example.com\"]]."]
+        (** The permitted URL's for Cloudflare to return Authorization codes and Access/ID tokens
+
+Example: [["https://example.com"]]. *)
     refresh_token_options : Oidc_saas_app_refresh_token_options.t option;
     scopes : Oidc_saas_app_scopes_item.t list option;
-        [@ocaml.doc
-          "Define the user information shared with access, \"offline_access\" \
-           scope will be automatically enabled if refresh tokens are enabled\n\n\
-           Example: [[\"openid\",\"groups\",\"email\",\"profile\"]]."]
+        (** Define the user information shared with access, "offline_access" scope will be automatically enabled if refresh tokens are enabled
+
+Example: [["openid","groups","email","profile"]]. *)
     updated_at : Ptime.t option;
   }
 
@@ -2781,17 +2752,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     read_service_tokens_from_header : string option;
-        [@ocaml.doc
-          "Allows matching Access Service Tokens passed HTTP in a single \
-           header with this name. This works as an alternative to the \
-           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
-           header value will be interpreted as a json object similar to: \\{ \
-           \"cf-access-client-id\": \
-           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
-           \"cf-access-client-secret\": \
-           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
-           \\}\n\n\
-           Example: [Authorization]."]
+        (** Allows matching Access Service Tokens passed HTTP in a single header with this name. This works as an alternative to the (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The header value will be interpreted as a json object similar to: \{ "cf-access-client-id": "88bf3b6d86161464f6509f7219099e57.access.example.com", "cf-access-client-secret": "bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5" \}
+
+Example: [Authorization]. *)
     same_site_cookie_attribute : string option;
         (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
 
@@ -2799,14 +2762,11 @@ Example: [strict]. *)
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     service_auth_401_redirect : bool option;
         (** Returns a 401 status code when the request is blocked by a Service Auth policy.
 
@@ -2979,17 +2939,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     read_service_tokens_from_header : string option;
-        [@ocaml.doc
-          "Allows matching Access Service Tokens passed HTTP in a single \
-           header with this name. This works as an alternative to the \
-           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
-           header value will be interpreted as a json object similar to: \\{ \
-           \"cf-access-client-id\": \
-           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
-           \"cf-access-client-secret\": \
-           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
-           \\}\n\n\
-           Example: [Authorization]."]
+        (** Allows matching Access Service Tokens passed HTTP in a single header with this name. This works as an alternative to the (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The header value will be interpreted as a json object similar to: \{ "cf-access-client-id": "88bf3b6d86161464f6509f7219099e57.access.example.com", "cf-access-client-secret": "bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5" \}
+
+Example: [Authorization]. *)
     same_site_cookie_attribute : string option;
         (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
 
@@ -2997,14 +2949,11 @@ Example: [strict]. *)
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     service_auth_401_redirect : bool option;
         (** Returns a 401 status code when the request is blocked by a Service Auth policy.
 
@@ -3200,10 +3149,9 @@ Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg
 
 Example: [#ff0000]. *)
     footer_links : Footer_links_item.t list option;
-        [@ocaml.doc
-          "The links in the App Launcher footer.\n\n\
-           Example: [[{\"name\":\"Cloudflare's Privacy \
-           Policy\",\"url\":\"https://www.cloudflare.com/privacypolicy/\"}]]."]
+        (** The links in the App Launcher footer.
+
+Example: [[{"name":"Cloudflare's Privacy Policy","url":"https://www.cloudflare.com/privacypolicy/"}]]. *)
     header_bg_color : string option;
         (** The background color of the App Launcher header.
 
@@ -3616,11 +3564,9 @@ module Infra_mfa_config : sig
   type t = {
     allowed_authenticators :
       Infra_mfa_config_allowed_authenticators_item.t list option;
-        [@ocaml.doc
-          "Lists the MFA methods that users can authenticate with. For \
-           infrastructure applications, supported values are [piv_key] and \
-           [ssh_fido2_key].\n\n\
-           Example: [[\"piv_key\",\"ssh_fido2_key\"]]."]
+        (** Lists the MFA methods that users can authenticate with. For infrastructure applications, supported values are [piv_key] and [ssh_fido2_key].
+
+Example: [["piv_key","ssh_fido2_key"]]. *)
     mfa_disabled : bool option;
         (** Indicates whether to disable MFA for this resource. This option is available at the application and policy level.
 
@@ -3688,10 +3634,9 @@ module Connection_rules_ssh : sig
     allow_email_alias : bool option;
         (** Enables using Identity Provider email alias as SSH username. *)
     usernames : string list;
-        [@ocaml.doc
-          "Contains the Unix usernames that may be used when connecting over \
-           SSH.\n\n\
-           Example: [[\"root\",\"ubuntu\"]]."]
+        (** Contains the Unix usernames that may be used when connecting over SSH.
+
+Example: [["root","ubuntu"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -3928,17 +3873,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     read_service_tokens_from_header : string option;
-        [@ocaml.doc
-          "Allows matching Access Service Tokens passed HTTP in a single \
-           header with this name. This works as an alternative to the \
-           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
-           header value will be interpreted as a json object similar to: \\{ \
-           \"cf-access-client-id\": \
-           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
-           \"cf-access-client-secret\": \
-           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
-           \\}\n\n\
-           Example: [Authorization]."]
+        (** Allows matching Access Service Tokens passed HTTP in a single header with this name. This works as an alternative to the (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The header value will be interpreted as a json object similar to: \{ "cf-access-client-id": "88bf3b6d86161464f6509f7219099e57.access.example.com", "cf-access-client-secret": "bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5" \}
+
+Example: [Authorization]. *)
     same_site_cookie_attribute : string option;
         (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
 
@@ -3946,14 +3883,11 @@ Example: [strict]. *)
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     service_auth_401_redirect : bool option;
         (** Returns a 401 status code when the request is blocked by a Service Auth policy.
 
@@ -4356,14 +4290,11 @@ Example: [test.example.com/admin]. *)
 Example: [Admin Site]. *)
     oauth_configuration : End_user_oauth_configuration.t;
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     type_ : App_response_end_user_application_type.t;
     user_populations : string list;
         (** The single user population associated with this application. *)
@@ -4567,17 +4498,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     read_service_tokens_from_header : string option;
-        [@ocaml.doc
-          "Allows matching Access Service Tokens passed HTTP in a single \
-           header with this name. This works as an alternative to the \
-           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
-           header value will be interpreted as a json object similar to: \\{ \
-           \"cf-access-client-id\": \
-           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
-           \"cf-access-client-secret\": \
-           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
-           \\}\n\n\
-           Example: [Authorization]."]
+        (** Allows matching Access Service Tokens passed HTTP in a single header with this name. This works as an alternative to the (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The header value will be interpreted as a json object similar to: \{ "cf-access-client-id": "88bf3b6d86161464f6509f7219099e57.access.example.com", "cf-access-client-secret": "bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5" \}
+
+Example: [Authorization]. *)
     same_site_cookie_attribute : string option;
         (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
 
@@ -4585,14 +4508,11 @@ Example: [strict]. *)
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     service_auth_401_redirect : bool option;
         (** Returns a 401 status code when the request is blocked by a Service Auth policy.
 
@@ -4773,17 +4693,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     read_service_tokens_from_header : string option;
-        [@ocaml.doc
-          "Allows matching Access Service Tokens passed HTTP in a single \
-           header with this name. This works as an alternative to the \
-           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
-           header value will be interpreted as a json object similar to: \\{ \
-           \"cf-access-client-id\": \
-           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
-           \"cf-access-client-secret\": \
-           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
-           \\}\n\n\
-           Example: [Authorization]."]
+        (** Allows matching Access Service Tokens passed HTTP in a single header with this name. This works as an alternative to the (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The header value will be interpreted as a json object similar to: \{ "cf-access-client-id": "88bf3b6d86161464f6509f7219099e57.access.example.com", "cf-access-client-secret": "bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5" \}
+
+Example: [Authorization]. *)
     same_site_cookie_attribute : string option;
         (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
 
@@ -4791,14 +4703,11 @@ Example: [strict]. *)
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     service_auth_401_redirect : bool option;
         (** Returns a 401 status code when the request is blocked by a Service Auth policy.
 
@@ -4928,17 +4837,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     read_service_tokens_from_header : string option;
-        [@ocaml.doc
-          "Allows matching Access Service Tokens passed HTTP in a single \
-           header with this name. This works as an alternative to the \
-           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
-           header value will be interpreted as a json object similar to: \\{ \
-           \"cf-access-client-id\": \
-           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
-           \"cf-access-client-secret\": \
-           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
-           \\}\n\n\
-           Example: [Authorization]."]
+        (** Allows matching Access Service Tokens passed HTTP in a single header with this name. This works as an alternative to the (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The header value will be interpreted as a json object similar to: \{ "cf-access-client-id": "88bf3b6d86161464f6509f7219099e57.access.example.com", "cf-access-client-secret": "bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5" \}
+
+Example: [Authorization]. *)
     same_site_cookie_attribute : string option;
         (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
 
@@ -4946,14 +4847,11 @@ Example: [strict]. *)
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     service_auth_401_redirect : bool option;
         (** Returns a 401 status code when the request is blocked by a Service Auth policy.
 
@@ -5047,10 +4945,9 @@ Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg
 
 Example: [#ff0000]. *)
     footer_links : Footer_links_item.t list option;
-        [@ocaml.doc
-          "The links in the App Launcher footer.\n\n\
-           Example: [[{\"name\":\"Cloudflare's Privacy \
-           Policy\",\"url\":\"https://www.cloudflare.com/privacypolicy/\"}]]."]
+        (** The links in the App Launcher footer.
+
+Example: [[{"name":"Cloudflare's Privacy Policy","url":"https://www.cloudflare.com/privacypolicy/"}]]. *)
     header_bg_color : string option;
         (** The background color of the App Launcher header.
 
@@ -5408,17 +5305,9 @@ Example: [true]. *)
 
 Example: [true]. *)
     read_service_tokens_from_header : string option;
-        [@ocaml.doc
-          "Allows matching Access Service Tokens passed HTTP in a single \
-           header with this name. This works as an alternative to the \
-           (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The \
-           header value will be interpreted as a json object similar to: \\{ \
-           \"cf-access-client-id\": \
-           \"88bf3b6d86161464f6509f7219099e57.access.example.com\", \
-           \"cf-access-client-secret\": \
-           \"bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5\" \
-           \\}\n\n\
-           Example: [Authorization]."]
+        (** Allows matching Access Service Tokens passed HTTP in a single header with this name. This works as an alternative to the (CF-Access-Client-Id, CF-Access-Client-Secret) pair of headers. The header value will be interpreted as a json object similar to: \{ "cf-access-client-id": "88bf3b6d86161464f6509f7219099e57.access.example.com", "cf-access-client-secret": "bdd31cbc4dec990953e39163fbbb194c93313ca9f0a6e420346af9d326b1d2a5" \}
+
+Example: [Authorization]. *)
     same_site_cookie_attribute : string option;
         (** Sets the SameSite cookie setting, which provides increased security against CSRF attacks.
 
@@ -5426,14 +5315,11 @@ Example: [strict]. *)
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     self_hosted_domains : string list option;
-        [@ocaml.doc
-          "List of public domains that Access will secure. This field is \
-           deprecated in favor of [destinations] and will be supported until \
-           {b November 21, 2025.} If [destinations] are provided, then \
-           [self_hosted_domains] will be ignored.\n\n\
-           Example: \
-           [[\"test.example.com/admin\",\"test.anotherexample.com/staff\"]].\n\n\
-           {b Deprecated.}"]
+        (** List of public domains that Access will secure. This field is deprecated in favor of [destinations] and will be supported until {b November 21, 2025.} If [destinations] are provided, then [self_hosted_domains] will be ignored.
+
+Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
+
+{b Deprecated.} *)
     service_auth_401_redirect : bool option;
         (** Returns a 401 status code when the request is blocked by a Service Auth policy.
 

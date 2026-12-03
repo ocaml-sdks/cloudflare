@@ -226,6 +226,7 @@ module Reclassification_submission : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "reclassification"] in {!Create_body.t}. *)
 module Create_body_Reclassification : sig
   type t = { messages : Reclassification_submission.t list }
 
@@ -235,8 +236,6 @@ module Create_body_Reclassification : sig
   val make : messages:Reclassification_submission.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"reclassification\"] in {!Create_body.t}."]
 
 (** Type of the [messages] member of {!Create_body_Missed_detection.t}. *)
 module Missed_detection_submission : sig
@@ -271,6 +270,7 @@ Example: [4Njp3P0STMz2c02Q]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "missed_detection"] in {!Create_body.t}. *)
 module Create_body_Missed_detection : sig
   type t = { messages : Missed_detection_submission.t list }
 
@@ -280,8 +280,6 @@ module Create_body_Missed_detection : sig
   val make : messages:Missed_detection_submission.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"missed_detection\"] in {!Create_body.t}."]
 
 (** Request body of {!val-create}. *)
 module Create_body : sig

@@ -186,7 +186,7 @@ module Get_result : sig
     device_id : string option;  (** Example: []. *)
     device_sessions : Device_session.t Cloudflare_runtime.String_map.t option;
     email : string option;  (** Example: [test@cloudflare.com]. *)
-    geo : Geo.t option; [@ocaml.doc "Example: [{\"country\":\"US\"}]."]
+    geo : Geo.t option;  (** Example: [{"country":"US"}]. *)
     iat : float option;  (** Example: [1694791905]. *)
     idp : Get_result_idp.t option;
     ip : string option;  (** Example: [127.0.0.0]. *)

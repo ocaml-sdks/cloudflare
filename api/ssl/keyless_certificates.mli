@@ -72,10 +72,9 @@ Example: [2014-01-01T05:20:00Z]. *)
 
 Example: [example.com Keyless SSL]. *)
     permissions : string list;
-        [@ocaml.doc
-          "Available permissions for the Keyless SSL for the current user \
-           requesting the item.\n\n\
-           Example: [[\"#ssl:read\",\"#ssl:edit\"]]."]
+        (** Available permissions for the Keyless SSL for the current user requesting the item.
+
+Example: [["#ssl:read","#ssl:edit"]]. *)
     port : float;
         (** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server.
 
@@ -190,10 +189,9 @@ Example: [2014-01-01T05:20:00Z]. *)
 
 Example: [example.com Keyless SSL]. *)
     permissions : string list;
-        [@ocaml.doc
-          "Available permissions for the Keyless SSL for the current user \
-           requesting the item.\n\n\
-           Example: [[\"#ssl:read\",\"#ssl:edit\"]]."]
+        (** Available permissions for the Keyless SSL for the current user requesting the item.
+
+Example: [["#ssl:read","#ssl:edit"]]. *)
     port : float;
         (** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server.
 

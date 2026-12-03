@@ -71,17 +71,13 @@ end
 module Rule_exposed_credential_check : sig
   type t = {
     password_expression : string;
-        [@ocaml.doc
-          "An expression that selects the password used in the credentials \
-           check.\n\n\
-           Example: \
-           [url_decode(http.request.body.form[\\\\\"password\\\\\"][0])]."]
+        (** An expression that selects the password used in the credentials check.
+
+Example: [url_decode(http.request.body.form[\\"password\\"][0])]. *)
     username_expression : string;
-        [@ocaml.doc
-          "An expression that selects the user ID used in the credentials \
-           check.\n\n\
-           Example: \
-           [url_decode(http.request.body.form[\\\\\"username\\\\\"][0])]."]
+        (** An expression that selects the user ID used in the credentials check.
+
+Example: [url_decode(http.request.body.form[\\"username\\"][0])]. *)
   }
 
   val jsont : t Jsont.t
@@ -114,10 +110,9 @@ module Rule_ratelimit : sig
     characteristics : string list;
         (** Characteristics of the request on which the rate limit counter will be incremented. *)
     counting_expression : string option;
-        [@ocaml.doc
-          "An expression that defines when the rate limit counter should be \
-           incremented. It defaults to the same as the rule's expression.\n\n\
-           Example: [http.request.body.raw eq \"abcd\"]."]
+        (** An expression that defines when the rate limit counter should be incremented. It defaults to the same as the rule's expression.
+
+Example: [http.request.body.raw eq "abcd"]. *)
     mitigation_timeout : int option;
         (** Period of time in seconds after which the action will be disabled following its first execution.
 
@@ -165,10 +160,9 @@ end
 module Block_rule_action_parameters_response : sig
   type t = {
     content : string;
-        [@ocaml.doc
-          "The content to return.\n\n\
-           Example: [{   \"success\": false,   \"error\": \"you have been \
-           blocked\" }]."]
+        (** The content to return.
+
+Example: [{   "success": false,   "error": "you have been blocked" }]. *)
     content_type : string;
         (** The type of the content to return.
 
@@ -198,6 +192,7 @@ module Block_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "block"] in {!Response_rule.t}. *)
 module Block_rule : sig
   type t = {
     action_parameters : Block_rule_action_parameters.t option;
@@ -214,8 +209,8 @@ module Block_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [action = \"block\"] in {!Response_rule.t}."]
 
+(** Members specific to [action = "challenge"] in {!Response_rule.t}. *)
 module Challenge_rule : sig
   type t = {
     action_parameters : Jsont.json option;
@@ -230,8 +225,6 @@ module Challenge_rule : sig
   val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"challenge\"] in {!Response_rule.t}."]
 
 (** Name of the compression algorithm to enable. *)
 module Compress_response_rule_action_parameters_algorithms_item_name : sig
@@ -291,6 +284,7 @@ module Compress_response_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "compress_response"] in {!Response_rule.t}. *)
 module Compress_response_rule : sig
   type t = {
     action_parameters : Compress_response_rule_action_parameters.t option;
@@ -308,9 +302,8 @@ module Compress_response_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"compress_response\"] in {!Response_rule.t}."]
 
+(** Members specific to [action = "ddos_dynamic"] in {!Response_rule.t}. *)
 module D_do_s_dynamic_rule : sig
   type t = {
     action_parameters : Jsont.json option;
@@ -325,8 +318,6 @@ module D_do_s_dynamic_rule : sig
   val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"ddos_dynamic\"] in {!Response_rule.t}."]
 
 (** The configuration to use for matched data logging. *)
 module Execute_matched_data : sig
@@ -497,6 +488,7 @@ module Execute_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "execute"] in {!Response_rule.t}. *)
 module Execute_rule : sig
   type t = {
     action_parameters : Execute_rule_action_parameters.t option;
@@ -513,9 +505,8 @@ module Execute_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"execute\"] in {!Response_rule.t}."]
 
+(** Members specific to [action = "force_connection_close"] in {!Response_rule.t}. *)
 module Force_connection_close_rule : sig
   type t = {
     action_parameters : Jsont.json option;
@@ -529,10 +520,8 @@ module Force_connection_close_rule : sig
   val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"force_connection_close\"] in \
-   {!Response_rule.t}."]
 
+(** Members specific to [action = "js_challenge"] in {!Response_rule.t}. *)
 module Js_challenge_rule : sig
   type t = {
     action_parameters : Jsont.json option;
@@ -546,9 +535,8 @@ module Js_challenge_rule : sig
   val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"js_challenge\"] in {!Response_rule.t}."]
 
+(** Members specific to [action = "log"] in {!Response_rule.t}. *)
 module Log_rule : sig
   type t = {
     action_parameters : Jsont.json option;
@@ -562,7 +550,6 @@ module Log_rule : sig
   val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [action = \"log\"] in {!Response_rule.t}."]
 
 (** The cookie field to log. *)
 module Log_custom_field_cookie_fields_item : sig
@@ -681,6 +668,7 @@ module Log_custom_field_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "log_custom_field"] in {!Response_rule.t}. *)
 module Log_custom_field_rule : sig
   type t = {
     action_parameters : Log_custom_field_rule_action_parameters.t option;
@@ -698,9 +686,8 @@ module Log_custom_field_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"log_custom_field\"] in {!Response_rule.t}."]
 
+(** Members specific to [action = "managed_challenge"] in {!Response_rule.t}. *)
 module Managed_challenge_rule : sig
   type t = {
     action_parameters : Jsont.json option;
@@ -714,8 +701,6 @@ module Managed_challenge_rule : sig
   val make : ?action_parameters:Jsont.json -> ?description:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"managed_challenge\"] in {!Response_rule.t}."]
 
 (** A redirect based on a bulk list lookup. *)
 module Redirect_from_list : sig
@@ -741,9 +726,9 @@ end
 module Redirect_from_value_target_url : sig
   type t = {
     expression : string option;
-        [@ocaml.doc
-          "An expression that evaluates to a URL to redirect the request to.\n\n\
-           Example: [concat(\"https://example.com\", http.request.uri.path)]."]
+        (** An expression that evaluates to a URL to redirect the request to.
+
+Example: [concat("https://example.com", http.request.uri.path)]. *)
     value : string option;
         (** A URL to redirect the request to.
 
@@ -804,6 +789,7 @@ module Redirect_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "redirect"] in {!Response_rule.t}. *)
 module Redirect_rule : sig
   type t = {
     action_parameters : Redirect_rule_action_parameters.t option;
@@ -820,8 +806,6 @@ module Redirect_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"redirect\"] in {!Response_rule.t}."]
 
 (** A header with a static value to add. *)
 module Rewrite_headers_value_add_static_header : sig
@@ -925,10 +909,9 @@ end
 module Rewrite_uri_path : sig
   type t = {
     expression : string option;
-        [@ocaml.doc
-          "An expression that evaluates to a value to rewrite the URI path to.\n\n\
-           Example: [regex_replace(http.request.uri.path, \"/foo$\", \
-           \"/bar\")]."]
+        (** An expression that evaluates to a value to rewrite the URI path to.
+
+Example: [regex_replace(http.request.uri.path, "/foo$", "/bar")]. *)
     value : string option;
         (** A value to rewrite the URI path to.
 
@@ -957,10 +940,9 @@ end
 module Rewrite_uri_query : sig
   type t = {
     expression : string option;
-        [@ocaml.doc
-          "An expression that evaluates to a value to rewrite the URI query \
-           to.\n\n\
-           Example: [regex_replace(http.request.uri.query, \"foo=bar\", \"\")]."]
+        (** An expression that evaluates to a value to rewrite the URI query to.
+
+Example: [regex_replace(http.request.uri.query, "foo=bar", "")]. *)
     value : string option;
         (** A value to rewrite the URI query to.
 
@@ -1000,10 +982,9 @@ end
 module Rewrite_rule_action_parameters : sig
   type t = {
     headers : Rewrite_headers_value.t Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A map of headers to rewrite.\n\n\
-           Example: \
-           [{\"client-http-version\":{\"expression\":\"http.request.version\",\"operation\":\"set\"}}]."]
+        (** A map of headers to rewrite.
+
+Example: [{"client-http-version":{"expression":"http.request.version","operation":"set"}}]. *)
     uri : Rewrite_uri.t option;
   }
 
@@ -1018,6 +999,7 @@ module Rewrite_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "rewrite"] in {!Response_rule.t}. *)
 module Rewrite_rule : sig
   type t = {
     action_parameters : Rewrite_rule_action_parameters.t option;
@@ -1035,8 +1017,6 @@ module Rewrite_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"rewrite\"] in {!Response_rule.t}."]
 
 (** An origin to route to. *)
 module Route_origin : sig
@@ -1096,6 +1076,7 @@ Example: [static.example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "route"] in {!Response_rule.t}. *)
 module Route_rule : sig
   type t = {
     action_parameters : Route_rule_action_parameters.t option;
@@ -1113,7 +1094,6 @@ module Route_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [action = \"route\"] in {!Response_rule.t}."]
 
 (** Type of the [action_parameters] member of {!Score_rule.t}. *)
 module Score_rule_action_parameters : sig
@@ -1131,6 +1111,7 @@ Example: [3]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "score"] in {!Response_rule.t}. *)
 module Score_rule : sig
   type t = {
     action_parameters : Score_rule_action_parameters.t option;
@@ -1148,15 +1129,14 @@ module Score_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [action = \"score\"] in {!Response_rule.t}."]
 
 (** An alternative of {!Serve_error_rule_action_parameters.t}. *)
 module Serve_error_rule_action_parameters_action_parameters_content : sig
   type t = {
     content : string;
-        [@ocaml.doc
-          "The response content.\n\n\
-           Example: [{   \"error\": \"1xxx error occurred\" }]."]
+        (** The response content.
+
+Example: [{   "error": "1xxx error occurred" }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1197,6 +1177,7 @@ module Serve_error_rule_action_parameters : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [action = "serve_error"] in {!Response_rule.t}. *)
 module Serve_error_rule : sig
   type t = {
     action_parameters : Serve_error_rule_action_parameters.t option;
@@ -1214,8 +1195,6 @@ module Serve_error_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"serve_error\"] in {!Response_rule.t}."]
 
 (** The operation to perform on the cache-control directive. *)
 module Set_cache_control_directive_set_directive_operation : sig
@@ -1354,9 +1333,7 @@ module Set_cache_control_directive_with_qualifiers_set_directive : sig
 Example: [false]. *)
     operation : Set_cache_control_directive_set_directive_operation.t;
     qualifiers : string list option;
-        [@ocaml.doc
-          "Optional list of header names to qualify the directive (e.g., for \
-           \"private\" or \"no-cache\" directives)."]
+        (** Optional list of header names to qualify the directive (e.g., for "private" or "no-cache" directives). *)
   }
 
   val jsont : t Jsont.t
@@ -1438,6 +1415,7 @@ module Set_cache_control_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "set_cache_control"] in {!Response_rule.t}. *)
 module Set_cache_control_rule : sig
   type t = {
     action_parameters : Set_cache_control_rule_action_parameters.t option;
@@ -1455,8 +1433,6 @@ module Set_cache_control_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"set_cache_control\"] in {!Response_rule.t}."]
 
 (** The browser TTL mode. *)
 module Set_cache_settings_browser_ttl_mode : sig
@@ -1481,10 +1457,9 @@ end
 module Set_cache_settings_browser_ttl : sig
   type t = {
     default : int option;
-        [@ocaml.doc
-          "The browser TTL (in seconds) if you choose the \"override_origin\" \
-           mode.\n\n\
-           Example: [60]."]
+        (** The browser TTL (in seconds) if you choose the "override_origin" mode.
+
+Example: [60]. *)
     mode : Set_cache_settings_browser_ttl_mode.t;
         (** The browser TTL mode.
 
@@ -1521,12 +1496,9 @@ module Set_cache_settings_custom_cache_key_header : sig
     check_presence : string list option;
         (** A list of headers to check for the presence of. The presence of these headers is included in the cache key. *)
     contains : string list Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A mapping of header names to a list of values. If a header is \
-           present in the request and contains any of the values provided, its \
-           value is included in the cache key.\n\n\
-           Example: \
-           [{\"my-header\":[\"my-header-value-1\",\"my-header-value-2\"]}]."]
+        (** A mapping of header names to a list of values. If a header is present in the request and contains any of the values provided, its value is included in the cache key.
+
+Example: [{"my-header":["my-header-value-1","my-header-value-2"]}]. *)
     exclude_origin : bool option;
         (** Whether to exclude the origin header in the cache key.
 
@@ -1768,12 +1740,9 @@ Example: [200]. *)
       Set_cache_settings_status_code_ttl_item_status_code_range.t option;
         (** A range of status codes to apply the TTL to. *)
     value : int;
-        [@ocaml.doc
-          "The time to cache the response for (in seconds). A value of 0 is \
-           equivalent to setting the cache control header with the value \
-           \"no-cache\". A value of -1 is equivalent to setting the cache \
-           control header with the value of \"no-store\".\n\n\
-           Example: [0]."]
+        (** The time to cache the response for (in seconds). A value of 0 is equivalent to setting the cache control header with the value "no-cache". A value of -1 is equivalent to setting the cache control header with the value of "no-store".
+
+Example: [0]. *)
   }
 
   val jsont : t Jsont.t
@@ -1793,10 +1762,9 @@ end
 module Set_cache_settings_edge_ttl : sig
   type t = {
     default : int option;
-        [@ocaml.doc
-          "The edge TTL (in seconds) if you choose the \"override_origin\" \
-           mode.\n\n\
-           Example: [60]."]
+        (** The edge TTL (in seconds) if you choose the "override_origin" mode.
+
+Example: [60]. *)
     mode : Set_cache_settings_edge_ttl_mode.t;
         (** The edge TTL mode.
 
@@ -1949,11 +1917,9 @@ module Set_cache_settings_vary : sig
         (** Controls how response Vary headers without a per-header override contribute to the cache key. *)
     headers :
       Set_cache_settings_vary_header.t Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A mapping of lowercase request header names to their vary \
-           configuration.\n\n\
-           Example: \
-           [{\"accept\":{\"action\":\"normalize\",\"media_types\":[\"image/webp\",\"image/png\"]}}]."]
+        (** A mapping of lowercase request header names to their vary configuration.
+
+Example: [{"accept":{"action":"normalize","media_types":["image/webp","image/png"]}}]. *)
   }
 
   val jsont : t Jsont.t
@@ -2048,6 +2014,7 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "set_cache_settings"] in {!Response_rule.t}. *)
 module Set_cache_settings_rule : sig
   type t = {
     action_parameters : Set_cache_settings_rule_action_parameters.t option;
@@ -2065,8 +2032,6 @@ module Set_cache_settings_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"set_cache_settings\"] in {!Response_rule.t}."]
 
 (** The operation to perform on the cache tags. *)
 module Set_cache_tags_rule_action_parameters_add_cache_tags_values_operation : sig
@@ -2278,6 +2243,7 @@ module Set_cache_tags_rule_action_parameters : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [action = "set_cache_tags"] in {!Response_rule.t}. *)
 module Set_cache_tags_rule : sig
   type t = {
     action_parameters : Set_cache_tags_rule_action_parameters.t option;
@@ -2295,8 +2261,6 @@ module Set_cache_tags_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"set_cache_tags\"] in {!Response_rule.t}."]
 
 (** Which file extensions to minify automatically. *)
 module Set_config_autominify : sig
@@ -2508,12 +2472,9 @@ Example: [true].
 
 Example: [true]. *)
     webmcp_packs : string list option;
-        [@ocaml.doc
-          "Bundled WebMCP tool packs to activate for matching requests. An \
-           empty array disables all packs. Omitting this parameter leaves the \
-           pack selection unchanged. Does not enable the WebMCP bridge \
-           itself.\n\n\
-           Example: [[\"c2pa\",\"mcp-server-client\"]]."]
+        (** Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.
+
+Example: [["c2pa","mcp-server-client"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -2551,6 +2512,7 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "set_config"] in {!Response_rule.t}. *)
 module Set_config_rule : sig
   type t = {
     action_parameters : Set_config_rule_action_parameters.t option;
@@ -2568,8 +2530,6 @@ module Set_config_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"set_config\"] in {!Response_rule.t}."]
 
 (** The phase of the ruleset. *)
 module Skip_phases_item : sig
@@ -2643,12 +2603,9 @@ module Skip_rule_action_parameters : sig
     products : Skip_products_item.t list option;
         (** A list of legacy security products to skip the execution of. *)
     rules : string list Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A mapping of ruleset IDs to a list of rule IDs in that ruleset to \
-           skip the execution of. This option is incompatible with the ruleset \
-           option.\n\n\
-           Example: \
-           [{\"4814384a9e5d4991b9815dcfc25d2f1f\":[\"8ac8bc2a661e475d940980f9317f28e1\"]}]."]
+        (** A mapping of ruleset IDs to a list of rule IDs in that ruleset to skip the execution of. This option is incompatible with the ruleset option.
+
+Example: [{"4814384a9e5d4991b9815dcfc25d2f1f":["8ac8bc2a661e475d940980f9317f28e1"]}]. *)
     ruleset : string option;
         (** A ruleset to skip the execution of. This option is incompatible with the rulesets option. *)
     rulesets : string list option;
@@ -2670,6 +2627,7 @@ module Skip_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "skip"] in {!Response_rule.t}. *)
 module Skip_rule : sig
   type t = {
     action_parameters : Skip_rule_action_parameters.t option;
@@ -2687,7 +2645,6 @@ module Skip_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [action = \"skip\"] in {!Response_rule.t}."]
 
 (** Type of the [action_parameters] member of {!Transform_response_html_rule.t}. *)
 module Transform_response_html_rule_action_parameters : sig
@@ -2703,6 +2660,7 @@ module Transform_response_html_rule_action_parameters : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [action = "transform_response_html"] in {!Response_rule.t}. *)
 module Transform_response_html_rule : sig
   type t = {
     action_parameters : Transform_response_html_rule_action_parameters.t option;
@@ -2720,9 +2678,6 @@ module Transform_response_html_rule : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [action = \"transform_response_html\"] in \
-   {!Response_rule.t}."]
 
 (** Type of the [rules] member of {!Get_result.t}. *)
 module Response_rule : sig

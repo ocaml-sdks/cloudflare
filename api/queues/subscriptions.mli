@@ -28,6 +28,7 @@ module Event_destination : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "workersAi.model"] in {!Event_source.t}. *)
 module Event_source_workers_ai_model : sig
   type t = { model_name : string option  (** Name of the Workers AI model *) }
 
@@ -37,9 +38,8 @@ module Event_source_workers_ai_model : sig
   val make : ?model_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"workersAi.model\"] in {!Event_source.t}."]
 
+(** Members specific to [type = "workersBuilds.worker"] in {!Event_source.t}. *)
 module Event_source_workers_builds_worker : sig
   type t = { worker_name : string option  (** Name of the worker *) }
 
@@ -49,9 +49,8 @@ module Event_source_workers_builds_worker : sig
   val make : ?worker_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"workersBuilds.worker\"] in {!Event_source.t}."]
 
+(** Members specific to [type = "workers.script"] in {!Event_source.t}. *)
 module Event_source_workers_script : sig
   type t = { script_tag : string option  (** Tag of the Worker script *) }
 
@@ -61,9 +60,8 @@ module Event_source_workers_script : sig
   val make : ?script_tag:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"workers.script\"] in {!Event_source.t}."]
 
+(** Members specific to [type = "workflows.workflow"] in {!Event_source.t}. *)
 module Event_source_workflows_workflow : sig
   type t = { workflow_name : string option  (** Name of the workflow *) }
 
@@ -73,8 +71,6 @@ module Event_source_workflows_workflow : sig
   val make : ?workflow_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"workflows.workflow\"] in {!Event_source.t}."]
 
 (** Source configuration for the subscription *)
 module Event_source : sig

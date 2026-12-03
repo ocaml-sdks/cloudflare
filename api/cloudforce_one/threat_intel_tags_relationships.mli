@@ -164,6 +164,7 @@ module List_search_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Target type. "tag" is not allowed (tag↔tag relationships are not supported). *)
 module Create_body_target_type : sig
   type t =
     | Event
@@ -179,9 +180,6 @@ module Create_body_target_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Target type. \"tag\" is not allowed (tag\226\134\148tag relationships are \
-   not supported)."]
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
@@ -192,10 +190,9 @@ module Create_body : sig
     metadata : Jsont.json option;  (** Arbitrary JSON metadata. *)
     target_id : string;  (** UUID of the target entity. *)
     target_type : Create_body_target_type.t;
-        [@ocaml.doc
-          "Target type. \"tag\" is not allowed (tag\226\134\148tag \
-           relationships are not supported).\n\n\
-           Example: [event]."]
+        (** Target type. "tag" is not allowed (tag↔tag relationships are not supported).
+
+Example: [event]. *)
     type_ : string;  (** Relationship type.
 
 Example: [attributed-to]. *)

@@ -41,9 +41,9 @@ Example: [idp-group-456]. *)
 Example: [cloudflare-v1-023e105f4ecef8ad9ca31a8372d0c353]. *)
     meta : Scim_group_meta.t option;  (** Resource metadata for a SCIM Group. *)
     schemas : string list;
-        [@ocaml.doc
-          "Must contain [urn:ietf:params:scim:schemas:core:2.0:Group].\n\n\
-           Example: [[\"urn:ietf:params:scim:schemas:core:2.0:Group\"]]."]
+        (** Must contain [urn:ietf:params:scim:schemas:core:2.0:Group].
+
+Example: [["urn:ietf:params:scim:schemas:core:2.0:Group"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -69,8 +69,7 @@ module Scim_group_list_response : sig
 
 Example: [5]. *)
     schemas : string list;
-        [@ocaml.doc
-          "Example: [[\"urn:ietf:params:scim:api:messages:2.0:ListResponse\"]]."]
+        (** Example: [["urn:ietf:params:scim:api:messages:2.0:ListResponse"]]. *)
     start_index : int option;
         (** The 1-based index of the first result in this set.
 
@@ -151,16 +150,12 @@ Example: [idp-group-456]. *)
 
 Example: [cloudflare-v1-023e105f4ecef8ad9ca31a8372d0c353]. *)
     members : Scim_group_members_item.t list option;
-        [@ocaml.doc
-          "A list of members of the Group. Only populated for custom (Phase 2) \
-           groups on individual GET requests. Each member object contains a \
-           [value] (user tag) and optional [display] (email).\n\n\
-           Example: \
-           [[{\"display\":\"user@example.com\",\"value\":\"023e105f4ecef8ad9ca31a8372d0c353\"}]]."]
+        (** A list of members of the Group. Only populated for custom (Phase 2) groups on individual GET requests. Each member object contains a [value] (user tag) and optional [display] (email).
+
+Example: [[{"display":"user@example.com","value":"023e105f4ecef8ad9ca31a8372d0c353"}]]. *)
     meta : Scim_group_meta.t option;  (** Resource metadata for a SCIM Group. *)
     schemas : string list;
-        [@ocaml.doc
-          "Example: [[\"urn:ietf:params:scim:schemas:core:2.0:Group\"]]."]
+        (** Example: [["urn:ietf:params:scim:schemas:core:2.0:Group"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -208,9 +203,9 @@ Example: [idp-group-456]. *)
     members : Scim_group_patch_member_value.t list option;
         (** The complete replacement member set. Omission is treated as an empty list. *)
     schemas : string list;
-        [@ocaml.doc
-          "Must contain [urn:ietf:params:scim:schemas:core:2.0:Group].\n\n\
-           Example: [[\"urn:ietf:params:scim:schemas:core:2.0:Group\"]]."]
+        (** Must contain [urn:ietf:params:scim:schemas:core:2.0:Group].
+
+Example: [["urn:ietf:params:scim:schemas:core:2.0:Group"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -263,17 +258,13 @@ module Scim_group_patch_operation : sig
 
 Example: [add]. *)
     path : string option;
-        [@ocaml.doc
-          "Attribute path targeted by this operation. Use [members] to modify \
-           group membership. May also include a filter expression to target \
-           specific members, e.g. [members[value eq \"userTag\"]].\n\n\
-           Example: [members]."]
+        (** Attribute path targeted by this operation. Use [members] to modify group membership. May also include a filter expression to target specific members, e.g. [members[value eq "userTag"]].
+
+Example: [members]. *)
     value : Scim_group_patch_operation_value.t option;
-        [@ocaml.doc
-          "The value(s) for the operation. For member add/replace operations, \
-           an array of member value objects. For [displayName] or [externalId] \
-           updates, a string value.\n\n\
-           Example: [[{\"value\":\"023e105f4ecef8ad9ca31a8372d0c353\"}]]."]
+        (** The value(s) for the operation. For member add/replace operations, an array of member value objects. For [displayName] or [externalId] updates, a string value.
+
+Example: [[{"value":"023e105f4ecef8ad9ca31a8372d0c353"}]]. *)
   }
 
   val jsont : t Jsont.t
@@ -292,13 +283,11 @@ end
 module Scim_group_patch_op_request : sig
   type t = {
     operations : Scim_group_patch_operation.t list;
-        [@ocaml.doc
-          "List of PATCH operations to apply.\n\n\
-           Example: \
-           [[{\"op\":\"add\",\"path\":\"members\",\"value\":[{\"value\":\"023e105f4ecef8ad9ca31a8372d0c353\"}]}]]."]
+        (** List of PATCH operations to apply.
+
+Example: [[{"op":"add","path":"members","value":[{"value":"023e105f4ecef8ad9ca31a8372d0c353"}]}]]. *)
     schemas : string list;
-        [@ocaml.doc
-          "Example: [[\"urn:ietf:params:scim:api:messages:2.0:PatchOp\"]]."]
+        (** Example: [["urn:ietf:params:scim:api:messages:2.0:PatchOp"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -323,23 +312,23 @@ val list :
   ?filter:string ->
   unit ->
   Scim_group_list_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "List SCIM Groups.\n\n\
-   Lists SCIM Group resources for the account. Returns both system groups \
-   (backed by Cloudflare permission groups, prefixed [cloudflare-v1-]) and \
-   custom user groups. Supports filtering by [displayName] using SCIM filter \
-   syntax.\n\n\
-   {b Request:} [GET /accounts/{account_id}/scim/v2/Groups]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} SCIM \
-   Provisioning, Account Settings Write, Account Settings Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param account_id Identifier\n\n\
-   @param start_index The 1-based index of the first result in the current set \
-   of list results. Values less than 1 are treated as 1.\n\n\
-   @param count Specifies the desired maximum number of query results per \
-   page.\n\n\
-   @param filter SCIM filter expression (RFC 7644 Section 3.4.2.2). Only \
-   [displayName eq \"value\"] is supported."]
+(** List SCIM Groups.
+
+Lists SCIM Group resources for the account. Returns both system groups (backed by Cloudflare permission groups, prefixed [cloudflare-v1-]) and custom user groups. Supports filtering by [displayName] using SCIM filter syntax.
+
+{b Request:} [GET /accounts/{account_id}/scim/v2/Groups]
+
+{b Accepted API token permissions} (at least one required){b :} SCIM Provisioning, Account Settings Write, Account Settings Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Identifier
+
+@param start_index The 1-based index of the first result in the current set of list results. Values less than 1 are treated as 1.
+
+@param count Specifies the desired maximum number of query results per page.
+
+@param filter SCIM filter expression (RFC 7644 Section 3.4.2.2). Only [displayName eq "value"] is supported. *)
 
 val create :
   account_id:string ->

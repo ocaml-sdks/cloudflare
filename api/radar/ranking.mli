@@ -253,9 +253,7 @@ module Timeseries_groups_result : sig
   type t = {
     meta : Timeseries_groups_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Timeseries_groups_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"google.com\":[2],\"timestamps\":[\"2022-09-02T00:00:00Z\"]}]."]
+        (** Example: [{"google.com":[2],"timestamps":["2022-09-02T00:00:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t

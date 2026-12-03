@@ -45,10 +45,9 @@ end
 module Browser_cache_ttl : sig
   type t = {
     value : int option;
-        [@ocaml.doc
-          "The number of seconds to cache resources for. Setting this to 0 \
-           enables \"Respect Existing Headers\".\n\n\
-           Example: [3600]."]
+        (** The number of seconds to cache resources for. Setting this to 0 enables "Respect Existing Headers".
+
+Example: [3600]. *)
   }
 
   val jsont : t Jsont.t
@@ -177,13 +176,13 @@ end
 module Cache_key_fields_value_cookie : sig
   type t = {
     check_presence : string list option;
-        [@ocaml.doc
-          "A list of cookies to check for the presence of, without including \
-           their actual values.\n\n\
-           Example: [[\"foo\",\"bar\"]]."]
+        (** A list of cookies to check for the presence of, without including their actual values.
+
+Example: [["foo","bar"]]. *)
     include_ : string list option;
-        [@ocaml.doc
-          "A list of cookies to include.\n\nExample: [[\"foo\",\"bar\"]]."]
+        (** A list of cookies to include.
+
+Example: [["foo","bar"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -197,16 +196,17 @@ end
 module Cache_key_fields_value_header : sig
   type t = {
     check_presence : string list option;
-        [@ocaml.doc
-          "A list of headers to check for the presence of, without including \
-           their actual values.\n\n\
-           Example: [[\"foo\",\"bar\"]]."]
+        (** A list of headers to check for the presence of, without including their actual values.
+
+Example: [["foo","bar"]]. *)
     exclude : string list option;
-        [@ocaml.doc
-          "A list of headers to ignore.\n\nExample: [[\"foo\",\"bar\"]]."]
+        (** A list of headers to ignore.
+
+Example: [["foo","bar"]]. *)
     include_ : string list option;
-        [@ocaml.doc
-          "A list of headers to include.\n\nExample: [[\"foo\",\"bar\"]]."]
+        (** A list of headers to include.
+
+Example: [["foo","bar"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -238,7 +238,7 @@ end
 (** Type of the [exclude] member of {!Cache_key_fields_value_query_string.t}. *)
 module Cache_key_fields_value_query_string_exclude : sig
   type t =
-    | String of string  (** Ignore all query string parameters. *)
+    | M  (** Ignore all query string parameters. *)
     | List of string list  (** A list of query string parameters to ignore. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -249,7 +249,7 @@ end
 (** Type of the [include] member of {!Cache_key_fields_value_query_string.t}. *)
 module Cache_key_fields_value_query_string_include : sig
   type t =
-    | String of string  (** Include all query string parameters. *)
+    | M  (** Include all query string parameters. *)
     | List of string list  (** A list of query string parameters to include. *)
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -430,22 +430,14 @@ module Cache_ttl_by_status : sig
   type t = {
     value :
       Cache_ttl_by_status_value_value.t Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "A JSON object containing status codes and their corresponding TTLs. \
-           Each key-value pair in the cache TTL by status cache rule has the \
-           following syntax\n\n\
-           {ul\n\
-           {- [status_code]: An integer value such as 200 or 500. status_code \
-           matches the exact status code from the origin web server. Valid \
-           status codes are between 100-999.}\n\
-           {- [status_code_range]: Integer values for from and to. \
-           status_code_range matches any status code from the origin web \
-           server within the specified range.}\n\
-           {- [value]: An integer value that defines the duration an asset is \
-           valid in seconds or one of the following strings: no-store \
-           (equivalent to -1), no-cache (equivalent to 0).}}\n\n\
-           Example: \
-           [{\"200-299\":86400,\"300-499\":\"no-cache\",\"500-599\":\"no-store\"}]."]
+        (** A JSON object containing status codes and their corresponding TTLs. Each key-value pair in the cache TTL by status cache rule has the following syntax
+
+{ul
+{- [status_code]: An integer value such as 200 or 500. status_code matches the exact status code from the origin web server. Valid status codes are between 100-999.}
+{- [status_code_range]: Integer values for from and to. status_code_range matches any status code from the origin web server within the specified range.}
+{- [value]: An integer value that defines the duration an asset is valid in seconds or one of the following strings: no-store (equivalent to -1), no-cache (equivalent to 0).}}
+
+Example: [{"200-299":86400,"300-499":"no-cache","500-599":"no-store"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -1160,11 +1152,9 @@ end
 module Page_rule : sig
   type t = {
     actions : Actions_item.t list;
-        [@ocaml.doc
-          "The set of actions to perform if the targets of this rule match the \
-           request. Actions can redirect to another URL or override settings, \
-           but not both.\n\n\
-           Example: [[{\"id\":\"browser_check\",\"value\":\"on\"}]]."]
+        (** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both.
+
+Example: [[{"id":"browser_check","value":"on"}]]. *)
     created_on : Ptime.t option;
         (** The timestamp of when the Page Rule was created.
 
@@ -1183,10 +1173,9 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
 Example: [active]. *)
     targets : Target.t list;
-        [@ocaml.doc
-          "The rule targets to evaluate on each request.\n\n\
-           Example: \
-           [[{\"constraint\":{\"operator\":\"matches\",\"value\":\"*example.com/images/*\"},\"target\":\"url\"}]]."]
+        (** The rule targets to evaluate on each request.
+
+Example: [[{"constraint":{"operator":"matches","value":"*example.com/images/*"},"target":"url"}]]. *)
   }
 
   val jsont : t Jsont.t
@@ -1277,11 +1266,9 @@ end
 module Create_body : sig
   type t = {
     actions : Actions_item.t list;
-        [@ocaml.doc
-          "The set of actions to perform if the targets of this rule match the \
-           request. Actions can redirect to another URL or override settings, \
-           but not both.\n\n\
-           Example: [[{\"id\":\"browser_check\",\"value\":\"on\"}]]."]
+        (** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both.
+
+Example: [[{"id":"browser_check","value":"on"}]]. *)
     priority : int option;
         (** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: [/images/*]) but want a more specific Page Rule to take precedence (rule B: [/images/special/*]), specify a higher priority for rule B so it overrides rule A. *)
     status : Status.t option;
@@ -1289,10 +1276,9 @@ module Create_body : sig
 
 Example: [active]. *)
     targets : Target.t list;
-        [@ocaml.doc
-          "The rule targets to evaluate on each request.\n\n\
-           Example: \
-           [[{\"constraint\":{\"operator\":\"matches\",\"value\":\"*example.com/images/*\"},\"target\":\"url\"}]]."]
+        (** The rule targets to evaluate on each request.
+
+Example: [[{"constraint":{"operator":"matches","value":"*example.com/images/*"},"target":"url"}]]. *)
   }
 
   val jsont : t Jsont.t
@@ -1315,11 +1301,9 @@ module Update_body = Create_body
 module Edit_body : sig
   type t = {
     actions : Actions_item.t list option;
-        [@ocaml.doc
-          "The set of actions to perform if the targets of this rule match the \
-           request. Actions can redirect to another URL or override settings, \
-           but not both.\n\n\
-           Example: [[{\"id\":\"browser_check\",\"value\":\"on\"}]]."]
+        (** The set of actions to perform if the targets of this rule match the request. Actions can redirect to another URL or override settings, but not both.
+
+Example: [[{"id":"browser_check","value":"on"}]]. *)
     priority : int option;
         (** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: [/images/*]) but want a more specific Page Rule to take precedence (rule B: [/images/special/*]), specify a higher priority for rule B so it overrides rule A. *)
     status : Status.t option;
@@ -1327,10 +1311,9 @@ module Edit_body : sig
 
 Example: [active]. *)
     targets : Target.t list option;
-        [@ocaml.doc
-          "The rule targets to evaluate on each request.\n\n\
-           Example: \
-           [[{\"constraint\":{\"operator\":\"matches\",\"value\":\"*example.com/images/*\"},\"target\":\"url\"}]]."]
+        (** The rule targets to evaluate on each request.
+
+Example: [[{"constraint":{"operator":"matches","value":"*example.com/images/*"},"target":"url"}]]. *)
   }
 
   val jsont : t Jsont.t

@@ -33,9 +33,9 @@ Example: [country]. *)
 
 Example: [in]. *)
     values : Filter_values_item.t list;
-        [@ocaml.doc
-          "Values to match against. Type depends on the column.\n\n\
-           Example: [[\"US\",\"CA\",\"GB\"]]."]
+        (** Values to match against. Type depends on the column.
+
+Example: [["US","CA","GB"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -58,15 +58,13 @@ Example: [[]]. *)
 
 Example: [2024-11-05T00:00:00Z]. *)
     group_by : string list;
-        [@ocaml.doc
-          "Specifies the column names to group results by. Requires valid \
-           columns for the target dataset.\n\n\
-           Example: [[\"country\",\"allowed\"]]."]
+        (** Specifies the column names to group results by. Requires valid columns for the target dataset.
+
+Example: [["country","allowed"]]. *)
     stats : string list;
-        [@ocaml.doc
-          "Specifies the stat names to include in results. Requires valid \
-           stats for the target dataset (e.g. [attemptsTotal], [bytesTotal]).\n\n\
-           Example: [[\"attemptsTotal\"]]."]
+        (** Specifies the stat names to include in results. Requires valid stats for the target dataset (e.g. [attemptsTotal], [bytesTotal]).
+
+Example: [["attemptsTotal"]]. *)
     to_ : Ptime.t option;
         (** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone.
 
@@ -91,14 +89,13 @@ end
 module Summary_result : sig
   type t = {
     current_total : Jsont.json list;
-        [@ocaml.doc
-          "Aggregated stats for the requested time range.\n\n\
-           Example: [[{\"attemptsTotal\":48291}]]."]
+        (** Aggregated stats for the requested time range.
+
+Example: [[{"attemptsTotal":48291}]]. *)
     previous_total : Jsont.json list;
-        [@ocaml.doc
-          "Aggregated stats for the equivalent preceding time range, for trend \
-           comparison.\n\n\
-           Example: [[{\"attemptsTotal\":41033}]]."]
+        (** Aggregated stats for the equivalent preceding time range, for trend comparison.
+
+Example: [[{"attemptsTotal":41033}]]. *)
   }
 
   val jsont : t Jsont.t
@@ -121,15 +118,13 @@ Example: [[]]. *)
 
 Example: [2024-11-05T00:00:00Z]. *)
     group_by : string list;
-        [@ocaml.doc
-          "Specifies the column names to group results by. Requires valid \
-           columns for the target dataset.\n\n\
-           Example: [[\"country\",\"allowed\"]]."]
+        (** Specifies the column names to group results by. Requires valid columns for the target dataset.
+
+Example: [["country","allowed"]]. *)
     stats : string list;
-        [@ocaml.doc
-          "Specifies the stat names to include in results. Requires valid \
-           stats for the target dataset (e.g. [attemptsTotal], [bytesTotal]).\n\n\
-           Example: [[\"attemptsTotal\"]]."]
+        (** Specifies the stat names to include in results. Requires valid stats for the target dataset (e.g. [attemptsTotal], [bytesTotal]).
+
+Example: [["attemptsTotal"]]. *)
     to_ : Ptime.t option;
         (** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone.
 
@@ -163,11 +158,9 @@ module Timeseries_result : sig
 
 Example: [hour]. *)
     slots : Jsont.json list;
-        [@ocaml.doc
-          "Time-bucketed result rows. Each slot contains a [time_bucket] field \
-           plus the requested stats and group-by dimensions.\n\n\
-           Example: \
-           [[{\"attemptsTotal\":1234,\"country\":\"US\",\"time_bucket\":\"2024-11-05T00:00:00Z\"}]]."]
+        (** Time-bucketed result rows. Each slot contains a [time_bucket] field plus the requested stats and group-by dimensions.
+
+Example: [[{"attemptsTotal":1234,"country":"US","time_bucket":"2024-11-05T00:00:00Z"}]]. *)
   }
 
   val jsont : t Jsont.t
@@ -189,15 +182,13 @@ Example: [[]]. *)
 
 Example: [2024-11-05T00:00:00Z]. *)
     group_by : string list;
-        [@ocaml.doc
-          "Specifies the column names to group results by. Requires valid \
-           columns for the target dataset.\n\n\
-           Example: [[\"country\",\"allowed\"]]."]
+        (** Specifies the column names to group results by. Requires valid columns for the target dataset.
+
+Example: [["country","allowed"]]. *)
     stats : string list;
-        [@ocaml.doc
-          "Specifies the stat names to include in results. Requires valid \
-           stats for the target dataset (e.g. [attemptsTotal], [bytesTotal]).\n\n\
-           Example: [[\"attemptsTotal\"]]."]
+        (** Specifies the stat names to include in results. Requires valid stats for the target dataset (e.g. [attemptsTotal], [bytesTotal]).
+
+Example: [["attemptsTotal"]]. *)
     to_ : Ptime.t option;
         (** Specifies the end of the query time range (exclusive). Requires RFC3339 format with timezone.
 

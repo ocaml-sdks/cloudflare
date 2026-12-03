@@ -107,13 +107,11 @@ Example: [My Ecommerce zones].
 Example: [true].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    ips : string list option; [@ocaml.doc "Example: [[\"192.0.2.1\"]]."]
+    ips : string list option;  (** Example: [["192.0.2.1"]]. *)
     memberships : Address_maps_membership_request.t list option;
-        [@ocaml.doc
-          "Zones and Accounts which will be assigned IPs on this Address Map. \
-           A zone membership will take priority over an account membership.\n\n\
-           Example: \
-           [[{\"identifier\":\"023e105f4ecef8ad9ca31a8372d0c353\",\"kind\":\"zone\"}]]."]
+        (** Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership.
+
+Example: [[{"identifier":"023e105f4ecef8ad9ca31a8372d0c353","kind":"zone"}]]. *)
   }
 
   val jsont : t Jsont.t

@@ -77,9 +77,9 @@ Example: [Cloudflare, Inc.]. *)
 
 Example: [Engineering]. *)
     sans : string list option;
-        [@ocaml.doc
-          "Subject Alternative Names included in the CSR.\n\n\
-           Example: [[\"example.com\",\"www.example.com\"]]."]
+        (** Subject Alternative Names included in the CSR.
+
+Example: [["example.com","www.example.com"]]. *)
     state : string option;
         (** State or province name.
 
@@ -213,10 +213,9 @@ Example: [Cloudflare, Inc.]. *)
 
 Example: [Engineering]. *)
     sans : string list;
-        [@ocaml.doc
-          "Subject Alternative Names for the CSR. At least one SAN is \
-           required.\n\n\
-           Example: [[\"example.com\",\"www.example.com\"]]."]
+        (** Subject Alternative Names for the CSR. At least one SAN is required.
+
+Example: [["example.com","www.example.com"]]. *)
     state : string;  (** State or province name.
 
 Example: [California]. *)

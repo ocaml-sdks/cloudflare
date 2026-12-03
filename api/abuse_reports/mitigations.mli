@@ -117,6 +117,7 @@ module List_sort : sig
   (** JSON codec. *)
 end
 
+(** Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. A "content_removed" appeal takes an optional explanation instead and is accepted only while the report is in its Notice and Takedown notice period ([has_pending_notice] on the eligibility response). Reports that allow a single appeal ([max_appeals] of 1) never have a notice period and accept it whenever [appealable] is true. *)
 module Mitigation_appeal_request : sig
   type t = Jsont.json
   (** Not typed by these bindings: one of [object]. *)
@@ -124,15 +125,6 @@ module Mitigation_appeal_request : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Submit an appeal for a report. Provide either a list of mitigations to \
-   appeal, or an appeal type with its supporting details, but not both. When \
-   type is \"counter_notice\", the counter-notice details are required. A \
-   \"content_removed\" appeal takes an optional explanation instead and is \
-   accepted only while the report is in its Notice and Takedown notice period \
-   ([has_pending_notice] on the eligibility response). Reports that allow a \
-   single appeal ([max_appeals] of 1) never have a notice period and accept it \
-   whenever [appealable] is true."]
 
 (** {1 Operations}
 

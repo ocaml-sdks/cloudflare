@@ -16,9 +16,9 @@ module Approval_group : sig
 
 Example: [1]. *)
     email_addresses : string list option;
-        [@ocaml.doc
-          "A list of emails that can approve the access request.\n\n\
-           Example: [[\"test@cloudflare.com\",\"test2@cloudflare.com\"]]."]
+        (** A list of emails that can approve the access request.
+
+Example: [["test@cloudflare.com","test2@cloudflare.com"]]. *)
     email_list_uuid : string option;  (** The UUID of an re-usable email list. *)
   }
 
@@ -56,16 +56,14 @@ module Connection_rules_rdp : sig
   type t = {
     allowed_clipboard_local_to_remote_formats :
       Rdp_clipboard_format.t list option;
-        [@ocaml.doc
-          "Clipboard formats allowed when copying from local machine to remote \
-           RDP session.\n\n\
-           Example: [[\"text\",\"file\"]]."]
+        (** Clipboard formats allowed when copying from local machine to remote RDP session.
+
+Example: [["text","file"]]. *)
     allowed_clipboard_remote_to_local_formats :
       Rdp_clipboard_format.t list option;
-        [@ocaml.doc
-          "Clipboard formats allowed when copying from remote RDP session to \
-           local machine.\n\n\
-           Example: [[\"text\",\"file\"]]."]
+        (** Clipboard formats allowed when copying from remote RDP session to local machine.
+
+Example: [["text","file"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -116,9 +114,9 @@ module Mfa_config : sig
   type t = {
     allowed_authenticators :
       Mfa_config_allowed_authenticators_item.t list option;
-        [@ocaml.doc
-          "Lists the MFA methods that users can authenticate with.\n\n\
-           Example: [[\"totp\",\"biometrics\",\"security_key\"]]."]
+        (** Lists the MFA methods that users can authenticate with.
+
+Example: [["totp","biometrics","security_key"]]. *)
     mfa_disabled : bool option;
         (** Indicates whether to disable MFA for this resource. This option is available at the application and policy level.
 
@@ -895,10 +893,9 @@ module User_risk_score_rule_user_risk_score : sig
   type t = {
     user_risk_score :
       User_risk_score_rule_user_risk_score_user_risk_score_item.t list;
-        [@ocaml.doc
-          "A list of risk score levels to match. Values can be low, medium, \
-           high, or unscored.\n\n\
-           Example: [[\"low\",\"medium\"]]."]
+        (** A list of risk score levels to match. Values can be low, medium, high, or unscored.
+
+Example: [["low","medium"]]. *)
   }
 
   val jsont : t Jsont.t

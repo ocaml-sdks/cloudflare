@@ -38,10 +38,9 @@ Example: [<your client id>]. *)
 
 Example: [<your client secret>]. *)
     claims : string list option;
-        [@ocaml.doc
-          "Custom claims\n\n\
-           Example: \
-           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+        (** Custom claims
+
+Example: [["email_verified","preferred_username","custom_claim_name"]]. *)
     email_claim_name : string option;
         (** The claim name for email in the id_token response.
 
@@ -144,6 +143,7 @@ Example: [2026-05-07T19:16:19.821162Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate. *)
 module Azure_ad_scim_config_identity_update_behavior : sig
   type t =
     | Automatic
@@ -160,15 +160,6 @@ module Azure_ad_scim_config_identity_update_behavior : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Indicates how a SCIM event updates a user identity used for policy \
-   evaluation. Use \"automatic\" to automatically update a user's identity and \
-   augment it with fields from the SCIM user resource. Use \"reauth\" to force \
-   re-authentication on group membership updates, user identity update will \
-   only occur after successful re-authentication. With \"reauth\" identities \
-   will not contain fields from the SCIM user resource. With \"no_action\" \
-   identities will not be changed by SCIM updates in any way and users will \
-   not be prompted to reauthenticate."]
 
 (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
 module Azure_ad_scim_config : sig
@@ -177,16 +168,7 @@ module Azure_ad_scim_config : sig
         (** A flag to enable or disable SCIM for the identity provider. *)
     identity_update_behavior :
       Azure_ad_scim_config_identity_update_behavior.t option;
-        [@ocaml.doc
-          "Indicates how a SCIM event updates a user identity used for policy \
-           evaluation. Use \"automatic\" to automatically update a user's \
-           identity and augment it with fields from the SCIM user resource. \
-           Use \"reauth\" to force re-authentication on group membership \
-           updates, user identity update will only occur after successful \
-           re-authentication. With \"reauth\" identities will not contain \
-           fields from the SCIM user resource. With \"no_action\" identities \
-           will not be changed by SCIM updates in any way and users will not \
-           be prompted to reauthenticate."]
+        (** Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate. *)
     scim_base_url : string option;
         (** The base URL of Cloudflare's SCIM V2.0 API endpoint. *)
     seat_deprovision : bool option;
@@ -303,10 +285,9 @@ Example: [<your client id>]. *)
 
 Example: [<your client secret>]. *)
     claims : string list option;
-        [@ocaml.doc
-          "Custom claims\n\n\
-           Example: \
-           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+        (** Custom claims
+
+Example: [["email_verified","preferred_username","custom_claim_name"]]. *)
     email_claim_name : string option;
         (** The claim name for email in the id_token response.
 
@@ -509,10 +490,9 @@ Example: [<your client id>]. *)
 
 Example: [<your client secret>]. *)
     claims : string list option;
-        [@ocaml.doc
-          "Custom claims\n\n\
-           Example: \
-           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+        (** Custom claims
+
+Example: [["email_verified","preferred_username","custom_claim_name"]]. *)
     email_claim_name : string option;
         (** The claim name for email in the id_token response.
 
@@ -609,10 +589,9 @@ Example: [<your client id>]. *)
 
 Example: [<your client secret>]. *)
     claims : string list option;
-        [@ocaml.doc
-          "Custom claims\n\n\
-           Example: \
-           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+        (** Custom claims
+
+Example: [["email_verified","preferred_username","custom_claim_name"]]. *)
     email_claim_name : string option;
         (** The claim name for email in the id_token response.
 
@@ -753,10 +732,9 @@ Example: [<your client id>]. *)
 
 Example: [<your client secret>]. *)
     claims : string list option;
-        [@ocaml.doc
-          "Custom claims\n\n\
-           Example: \
-           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+        (** Custom claims
+
+Example: [["email_verified","preferred_username","custom_claim_name"]]. *)
     email_claim_name : string option;
         (** The claim name for email in the id_token response.
 
@@ -772,8 +750,9 @@ Example: [https://www.googleapis.com/oauth2/v3/certs]. *)
     pkce_enabled : bool option;
         (** Enable Proof Key for Code Exchange (PKCE) *)
     scopes : string list option;
-        [@ocaml.doc
-          "OAuth scopes\n\nExample: [[\"openid\",\"email\",\"profile\"]]."]
+        (** OAuth scopes
+
+Example: [["openid","email","profile"]]. *)
     token_url : string option;
         (** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
 
@@ -930,10 +909,9 @@ Example: [<your client id>]. *)
 
 Example: [<your client secret>]. *)
     claims : string list option;
-        [@ocaml.doc
-          "Custom claims\n\n\
-           Example: \
-           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+        (** Custom claims
+
+Example: [["email_verified","preferred_username","custom_claim_name"]]. *)
     email_claim_name : string option;
         (** The claim name for email in the id_token response.
 
@@ -1022,10 +1000,9 @@ Example: [<your client id>]. *)
 
 Example: [<your client secret>]. *)
     claims : string list option;
-        [@ocaml.doc
-          "Custom claims\n\n\
-           Example: \
-           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+        (** Custom claims
+
+Example: [["email_verified","preferred_username","custom_claim_name"]]. *)
     email_claim_name : string option;
         (** The claim name for email in the id_token response.
 
@@ -1109,10 +1086,9 @@ Example: [<your client id>]. *)
 
 Example: [<your client secret>]. *)
     claims : string list option;
-        [@ocaml.doc
-          "Custom claims\n\n\
-           Example: \
-           [[\"email_verified\",\"preferred_username\",\"custom_claim_name\"]]."]
+        (** Custom claims
+
+Example: [["email_verified","preferred_username","custom_claim_name"]]. *)
     email_claim_name : string option;
         (** The claim name for email in the id_token response.
 
@@ -1203,10 +1179,9 @@ end
 module Saml_config : sig
   type t = {
     attributes : string list option;
-        [@ocaml.doc
-          "A list of SAML attribute names that will be added to your signed \
-           JWT token and can be used in SAML policy rules.\n\n\
-           Example: [[\"group\",\"department_code\",\"divison\"]]."]
+        (** A list of SAML attribute names that will be added to your signed JWT token and can be used in SAML policy rules.
+
+Example: [["group","department_code","divison"]]. *)
     email_attribute_name : string option;
         (** The attribute name for email in the SAML response.
 

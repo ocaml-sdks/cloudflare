@@ -54,8 +54,9 @@ Example: [2022-04-01T05:20:00Z]. *)
     id : string;  (** UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
-    labels : string list;
-        [@ocaml.doc "List of labels.\n\nExample: [[\"DoS\",\"CVE\"]]."]
+    labels : string list;  (** List of labels.
+
+Example: [["DoS","CVE"]]. *)
     priority : int;  (** Priority.
 
 Example: [1]. *)
@@ -89,8 +90,9 @@ end
 (** Request body of {!val-create}. *)
 module Priority_edit : sig
   type t = {
-    labels : string list;
-        [@ocaml.doc "List of labels.\n\nExample: [[\"DoS\",\"CVE\"]]."]
+    labels : string list;  (** List of labels.
+
+Example: [["DoS","CVE"]]. *)
     priority : int;  (** Priority.
 
 Example: [1]. *)

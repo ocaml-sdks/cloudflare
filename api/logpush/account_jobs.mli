@@ -81,7 +81,7 @@ end
 (** The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset). *)
 module Kind : sig
   type t =
-    | M
+    | Empty
     | Edge
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -152,11 +152,9 @@ module Output_options : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     field_names : string list option;
-        [@ocaml.doc
-          "List of field names to be included in the Logpush output. For the \
-           moment, there is no option to add all fields at once, so you must \
-           specify all the fields names you are interested in.\n\n\
-           Example: [[\"ClientIP\",\"EdgeStartTimestamp\",\"RayID\"]]."]
+        (** List of field names to be included in the Logpush output. For the moment, there is no option to add all fields at once, so you must specify all the fields names you are interested in.
+
+Example: [["ClientIP","EdgeStartTimestamp","RayID"]]. *)
     merge_subrequests : bool option option;
         (** If set to true, subrequests will be merged into the parent request. Only supported for the [http_requests] dataset.
 

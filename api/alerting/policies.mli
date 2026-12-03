@@ -188,40 +188,26 @@ Example: [4c231tkdlpcl]. *)
     alert_trigger_preferences : string list option;
         (** Usage depends on specific alert type *)
     alert_trigger_preferences_long_window : string list option;
-        [@ocaml.doc
-          "Usage depends on specific alert type. Takes at most one value, a \
-           duration such as [4h]. custom_analytics requires it when \
-           alert_trigger_preferences is slo, zscore_spike, zscore_drop or \
-           zscore_spike_and_drop. There it must be at most 24h, and for the \
-           z-score types at least six times \
-           alert_trigger_preferences_short_window.\n\n\
-           Example: [[\"4h\"]]."]
+        (** Usage depends on specific alert type. Takes at most one value, a duration such as [4h]. custom_analytics requires it when alert_trigger_preferences is slo, zscore_spike, zscore_drop or zscore_spike_and_drop. There it must be at most 24h, and for the z-score types at least six times alert_trigger_preferences_short_window.
+
+Example: [["4h"]]. *)
     alert_trigger_preferences_minimum_threshold : string list option;
         (** Usage depends on specific alert type. Takes at most one value, a number as a string. *)
     alert_trigger_preferences_operator :
       Filters_alert_trigger_preferences_operator_item.t list option;
-        [@ocaml.doc
-          "Used for configuring custom_analytics, which requires it. Takes \
-           exactly one value, the operator that compares the result with \
-           alert_trigger_preferences_value. It must be [<] unless \
-           alert_trigger_preferences is threshold.\n\n\
-           Example: [[\">\"]]."]
+        (** Used for configuring custom_analytics, which requires it. Takes exactly one value, the operator that compares the result with alert_trigger_preferences_value. It must be [<] unless alert_trigger_preferences is threshold.
+
+Example: [[">"]]. *)
     alert_trigger_preferences_short_window : string list option;
-        [@ocaml.doc
-          "Usage depends on specific alert type. Takes at most one value, a \
-           duration such as [5m]. custom_analytics requires it, and it must be \
-           at least 1m there. queues_lag_alert requires it, at least 5m.\n\n\
-           Example: [[\"5m\"]]."]
+        (** Usage depends on specific alert type. Takes at most one value, a duration such as [5m]. custom_analytics requires it, and it must be at least 1m there. queues_lag_alert requires it, at least 5m.
+
+Example: [["5m"]]. *)
     alert_trigger_preferences_value : string list option;
         (** Usage depends on specific alert type *)
     check_id : string list option;
-        [@ocaml.doc
-          "Used for configuring magic_endpoint_healthcheck_alert. Takes one or \
-           more health check IDs, each a UUID. That alert type requires \
-           check_id together with alert_trigger_preferences set to slo, a \
-           numeric alert_trigger_preferences_value, and selectors set to \
-           failures.\n\n\
-           Example: [[\"699d9864-2c56-4d2e-855e-9661899b7252\"]]."]
+        (** Used for configuring magic_endpoint_healthcheck_alert. Takes one or more health check IDs, each a UUID. That alert type requires check_id together with alert_trigger_preferences set to slo, a numeric alert_trigger_preferences_value, and selectors set to failures.
+
+Example: [["699d9864-2c56-4d2e-855e-9661899b7252"]]. *)
     enabled : string list option;
         (** Used for configuring load_balancing_pool_enablement_alert *)
     environment : string list option;
@@ -232,14 +218,9 @@ Example: [4c231tkdlpcl]. *)
     event_type : string list option;
         (** Usage depends on specific alert type *)
     execution_interval : string list option;
-        [@ocaml.doc
-          "Used for configuring custom_analytics when source is sql_api. Other \
-           sources reject it. Takes at most one value, how often the query \
-           runs, as a duration in whole seconds such as [5m]. It can't be \
-           shorter than the minimum for the query, which is 1m, or 10m for Log \
-           Explorer datasets. If it's omitted, the API sets it to that \
-           minimum.\n\n\
-           Example: [[\"5m\"]]."]
+        (** Used for configuring custom_analytics when source is sql_api. Other sources reject it. Takes at most one value, how often the query runs, as a duration in whole seconds such as [5m]. It can't be shorter than the minimum for the query, which is 1m, or 10m for Log Explorer datasets. If it's omitted, the API sets it to that minimum.
+
+Example: [["5m"]]. *)
     group_by : string list option;  (** Usage depends on specific alert type *)
     health_check_id : string list option;
         (** Used for configuring health_check_status_notification *)
@@ -277,10 +258,9 @@ Example: [4c231tkdlpcl]. *)
         (** Used for configuring clickhouse_alert_fw_ent_anomaly *)
     slo : string list option;  (** Usage depends on specific alert type *)
     source : Filters_source_item.t list option;
-        [@ocaml.doc
-          "Used for configuring custom_analytics, which requires it. Takes \
-           exactly one value, the dataset the alert queries.\n\n\
-           Example: [[\"sql_api\"]]."]
+        (** Used for configuring custom_analytics, which requires it. Takes exactly one value, the dataset the alert queries.
+
+Example: [["sql_api"]]. *)
     status : string list option;
         (** Used for configuring health_check_status_notification *)
     target_hostname : string list option;
@@ -292,10 +272,9 @@ Example: [4c231tkdlpcl]. *)
     token_id : string list option;
         (** Access service token IDs to include for expiring_service_token_alert. Omit this property to include all current and future service tokens. *)
     total_spend_dollars : string list option;
-        [@ocaml.doc
-          "Used for configuring billing_budget_alert. Takes exactly one value, \
-           the budget threshold in US dollars, as a string greater than zero.\n\n\
-           Example: [[\"100\"]]."]
+        (** Used for configuring billing_budget_alert. Takes exactly one value, the budget threshold in US dollars, as a string greater than zero.
+
+Example: [["100"]]. *)
     traffic_exclusions : string list option;
         (** Used for configuring traffic_anomalies_alert *)
     tunnel_id : string list option;
@@ -438,12 +417,9 @@ Example: [Something describing the policy.]. *)
 
 Example: [true]. *)
     filters : Filters.t option;
-        [@ocaml.doc
-          "Optional filters that allow you to be alerted only on a subset of \
-           events for that alert type based on some criteria. This is only \
-           available for select alert types. See alert type documentation for \
-           more details.\n\n\
-           Example: [{\"slo\":[\"99.9\"]}]."]
+        (** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details.
+
+Example: [{"slo":["99.9"]}]. *)
     id : string option;
         (** The unique identifier of a notification policy
 
@@ -496,12 +472,9 @@ Example: [Something describing the policy.]. *)
 
 Example: [true]. *)
     filters : Filters.t option;
-        [@ocaml.doc
-          "Optional filters that allow you to be alerted only on a subset of \
-           events for that alert type based on some criteria. This is only \
-           available for select alert types. See alert type documentation for \
-           more details.\n\n\
-           Example: [{\"slo\":[\"99.9\"]}]."]
+        (** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details.
+
+Example: [{"slo":["99.9"]}]. *)
     mechanisms : Mechanisms.t;
         (** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. *)
     name : string;
@@ -562,12 +535,9 @@ Example: [Something describing the policy.]. *)
 
 Example: [true]. *)
     filters : Filters.t option;
-        [@ocaml.doc
-          "Optional filters that allow you to be alerted only on a subset of \
-           events for that alert type based on some criteria. This is only \
-           available for select alert types. See alert type documentation for \
-           more details.\n\n\
-           Example: [{\"slo\":[\"99.9\"]}]."]
+        (** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details.
+
+Example: [{"slo":["99.9"]}]. *)
     mechanisms : Mechanisms.t option;
         (** List of IDs that will be used when dispatching a notification. IDs for email type will be the email address. *)
     name : string option;

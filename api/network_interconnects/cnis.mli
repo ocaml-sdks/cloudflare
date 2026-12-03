@@ -13,11 +13,9 @@ module Bgp_control : sig
   type t = {
     customer_asn : int;  (** ASN used on the customer end of the BGP session *)
     extra_prefixes : string list;
-        [@ocaml.doc
-          "Extra set of static prefixes to advertise to the customer's end of \
-           the session Prefixes containing host bits will be normalized to \
-           contain network bits only. Duplicates are not allowed.\n\n\
-           Example: [[\"192.168.3.4/31\"]]."]
+        (** Extra set of static prefixes to advertise to the customer's end of the session Prefixes containing host bits will be normalized to contain network bits only. Duplicates are not allowed.
+
+Example: [["192.168.3.4/31"]]. *)
     md5_key : string option option;
         [@ocaml.doc
           "MD5 key to use for session authentication.\n\n\

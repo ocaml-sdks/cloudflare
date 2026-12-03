@@ -20,10 +20,9 @@ Example: [2025-03-18T17:25:38.695977Z]. *)
 
 Example: [2025-03-18T17:25:38.695977Z]. *)
     entry_ids : string list;
-        [@ocaml.doc
-          "DLP Entry IDs.\n\n\
-           Example: \
-           [[\"21befc68-a297-4090-ac10-17a051b901cd\",\"d6dd1e16-f78c-401a-b564-45c4e44aa467\"]]."]
+        (** DLP Entry IDs.
+
+Example: [["21befc68-a297-4090-ac10-17a051b901cd","d6dd1e16-f78c-401a-b564-45c4e44aa467"]]. *)
     id : string option;
         (** Unique identifier for the DLP context.
 
@@ -156,9 +155,9 @@ Example: [[]]. *)
 
 Example: [https://onprem.cloudflare.come/DetectionPack_Logos/GoogleWorkspace/g.png]. *)
     zt_enrollments : string list;
-        [@ocaml.doc
-          "The vendor's compatible Zero Trust products.\n\n\
-           Example: [[\"casb\"]]."]
+        (** The vendor's compatible Zero Trust products.
+
+Example: [["casb"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -244,9 +243,9 @@ Example: [2025-03-18T17:25:38.697894Z]. *)
 
 Example: [Example integration]. *)
     permissions : string list;
-        [@ocaml.doc
-          "The vendor-specific permissions associated with the integration.\n\n\
-           Example: [[\"GroupMember.Read.All\",\"Group.Read.All\"]]."]
+        (** The vendor-specific permissions associated with the integration.
+
+Example: [["GroupMember.Read.All","Group.Read.All"]]. *)
     policy : Integration_policy.t;
         (** Policy configuration for an integration. *)
     status : string;
@@ -311,10 +310,9 @@ Example: [Test Asset Name]. *)
 
 Example: [2]. *)
     dlp_profile_ids : string list;
-        [@ocaml.doc
-          "IDs of DLP profiles that flagged this asset.\n\n\
-           Example: \
-           [[\"c12f2059-8df4-43f8-9eb9-d27112d92b63\",\"822c051b-0bb4-4747-8929-471a1d506eef\"]]."]
+        (** IDs of DLP profiles that flagged this asset.
+
+Example: [["c12f2059-8df4-43f8-9eb9-d27112d92b63","822c051b-0bb4-4747-8929-471a1d506eef"]]. *)
     integration : Integration_summary.t;
         (** Summary information about an integration. *)
     latest_affliction_date : Ptime.t option;
@@ -514,15 +512,15 @@ end
 module Content_export_request : sig
   type t = {
     dlp_profile_id : string list option;
-        [@ocaml.doc
-          "Filter by DLP profile IDs.\n\n\
-           Example: [[\"e91a2360-da51-4fdf-9711-bcdecd462614\"]]."]
+        (** Filter by DLP profile IDs.
+
+Example: [["e91a2360-da51-4fdf-9711-bcdecd462614"]]. *)
     dlp_profile_information : Dlp_profile.t list;
         (** DLP profile metadata for the export. *)
     integration_id : string list option;
-        [@ocaml.doc
-          "Filter by integration IDs.\n\n\
-           Example: [[\"c416bc38-75dc-425f-ae25-c37b5df5c37f\"]]."]
+        (** Filter by integration IDs.
+
+Example: [["c416bc38-75dc-425f-ae25-c37b5df5c37f"]]. *)
     max_affliction_date : Ptime.t option;
         (** Filter to view content flagged on or before this date.
 
@@ -538,8 +536,9 @@ Example: [2023-01-01T00:00:00Z]. *)
 
 Example: [sensitive]. *)
     vendors : Vendors_enum.t list option;
-        [@ocaml.doc
-          "Filter by vendor types.\n\nExample: [[\"GOOGLE_WORKSPACE\"]]."]
+        (** Filter by vendor types.
+
+Example: [["GOOGLE_WORKSPACE"]]. *)
   }
 
   val jsont : t Jsont.t

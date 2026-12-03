@@ -8,6 +8,12 @@
 
 (** {1 Types} *)
 
+(** Controls HTTP/2 Prioritization behavior:
+
+{ul
+{- "off": Use browser default prioritization.}
+{- "on": Use Cloudflare's optimized prioritization.}
+{- "custom": Use custom prioritization rules.}} *)
 module H2_prioritization_value : sig
   type t =
     | Off
@@ -24,12 +30,6 @@ module H2_prioritization_value : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls HTTP/2 Prioritization behavior:\n\n\
-   {ul\n\
-   {- \"off\": Use browser default prioritization.}\n\
-   {- \"on\": Use Cloudflare's optimized prioritization.}\n\
-   {- \"custom\": Use custom prioritization rules.}}"]
 
 (** Controls HTTP/2 Prioritization for the zone. *)
 module H2_prioritization_response : sig
@@ -45,12 +45,12 @@ Example: [h2_prioritization]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : H2_prioritization_value.t option;
-        [@ocaml.doc
-          "Controls HTTP/2 Prioritization behavior:\n\n\
-           {ul\n\
-           {- \"off\": Use browser default prioritization.}\n\
-           {- \"on\": Use Cloudflare's optimized prioritization.}\n\
-           {- \"custom\": Use custom prioritization rules.}}"]
+        (** Controls HTTP/2 Prioritization behavior:
+
+{ul
+{- "off": Use browser default prioritization.}
+{- "on": Use Cloudflare's optimized prioritization.}
+{- "custom": Use custom prioritization rules.}} *)
   }
 
   val jsont : t Jsont.t
@@ -70,12 +70,12 @@ end
 module Edit_body : sig
   type t = {
     value : H2_prioritization_value.t;
-        [@ocaml.doc
-          "Controls HTTP/2 Prioritization behavior:\n\n\
-           {ul\n\
-           {- \"off\": Use browser default prioritization.}\n\
-           {- \"on\": Use Cloudflare's optimized prioritization.}\n\
-           {- \"custom\": Use custom prioritization rules.}}"]
+        (** Controls HTTP/2 Prioritization behavior:
+
+{ul
+{- "off": Use browser default prioritization.}
+{- "on": Use Cloudflare's optimized prioritization.}
+{- "custom": Use custom prioritization rules.}} *)
   }
 
   val jsont : t Jsont.t

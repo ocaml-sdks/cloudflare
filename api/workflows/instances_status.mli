@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** Members specific to [status = "terminate"] in {!Edit_body.t}. *)
 module Edit_body_Terminate : sig
   type t = { rollback : bool option  (** Run rollback before terminating. *) }
 
@@ -17,7 +18,6 @@ module Edit_body_Terminate : sig
   val make : ?rollback:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [status = \"terminate\"] in {!Edit_body.t}."]
 
 (** Type of the [type] member of {!Edit_body_Restart_from.t}. *)
 module Edit_body_Restart_from_type : sig
@@ -57,6 +57,7 @@ module Edit_body_Restart_from : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [status = "restart"] in {!Edit_body.t}. *)
 module Edit_body_Restart : sig
   type t = {
     from : Edit_body_Restart_from.t option;  (** Step to restart from. *)
@@ -68,7 +69,6 @@ module Edit_body_Restart : sig
   val make : ?from:Edit_body_Restart_from.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [status = \"restart\"] in {!Edit_body.t}."]
 
 (** Request body of {!val-edit}. *)
 module Edit_body : sig

@@ -53,10 +53,9 @@ module Application_list_item : sig
 
 Example: [0.92]. *)
     application_score_composition : Jsont.json option;
-        [@ocaml.doc
-          "Returns the score composition breakdown for the application.\n\n\
-           Example: \
-           [{\"categories\":[{\"confidence\":0.95,\"name\":\"Security\"}],\"plan\":\"free\"}]."]
+        (** Returns the score composition breakdown for the application.
+
+Example: [{"categories":[{"confidence":0.95,"name":"Security"}],"plan":"free"}]. *)
     application_source : string option;
         (** Returns the application source.
 
@@ -82,9 +81,9 @@ Example: [2025-01-01T00:00:00Z]. *)
 
 Example: [1.5]. *)
     hostnames : string list option;
-        [@ocaml.doc
-          "Hostnames matched by the application.\n\n\
-           Example: [[\"example.com\",\"foo.com\"]]."]
+        (** Hostnames matched by the application.
+
+Example: [["example.com","foo.com"]]. *)
     human_id : string option;
         (** Human-readable identifier for the application.
 
@@ -93,30 +92,26 @@ Example: [HR]. *)
 
 Example: [498]. *)
     ip_subnets : string list option;
-        [@ocaml.doc
-          "IP subnets for this application. Custom application create and \
-           update requests accept IPv4 prefix lengths /8 through /32 and IPv6 \
-           prefix lengths /32 through /128.\n\n\
-           Example: [[\"192.168.1.0/24\",\"2001:db8::/48\"]]."]
+        (** IP subnets for this application. Custom application create and update requests accept IPv4 prefix lengths /8 through /32 and IPv6 prefix lengths /32 through /128.
+
+Example: [["192.168.1.0/24","2001:db8::/48"]]. *)
     name : string option;  (** Application name.
 
 Example: [HR]. *)
     port_protocols : string list option;
-        [@ocaml.doc
-          "Ports matched by the application, in [protocol/port] or inclusive \
-           [protocol/start-end] format (for example, [tcp/443] or \
-           [udp/10000-20000]). TCP and UDP ports must be between 0 and 65535.\n\n\
-           Example: [[\"tcp/443\",\"udp/10000-20000\"]]."]
+        (** Ports matched by the application, in [protocol/port] or inclusive [protocol/start-end] format (for example, [tcp/443] or [udp/10000-20000]). TCP and UDP ports must be between 0 and 65535.
+
+Example: [["tcp/443","udp/10000-20000"]]. *)
     review_status : Application_list_item_review_status.t option;
         (** The account-specific Gateway review status. Applications with no assigned review status are returned as [unreviewed]. *)
     support_domains : string list option;
-        [@ocaml.doc
-          "Support domains matched by the application.\n\n\
-           Example: [[\"example.com\",\"foo.com\"]]."]
+        (** Support domains matched by the application.
+
+Example: [["example.com","foo.com"]]. *)
     supported : Application_supported_item.t list option;
-        [@ocaml.doc
-          "Cloudflare products that support this application.\n\n\
-           Example: [[\"GATEWAY\",\"ACCESS\"]]."]
+        (** Cloudflare products that support this application.
+
+Example: [["GATEWAY","ACCESS"]]. *)
     updated_at : string option;
         (** Returns the application update time.
 
@@ -196,10 +191,9 @@ module Application : sig
 
 Example: [0.92]. *)
     application_score_composition : Jsont.json option;
-        [@ocaml.doc
-          "Returns the score composition breakdown for the application.\n\n\
-           Example: \
-           [{\"categories\":[{\"confidence\":0.95,\"name\":\"Security\"}],\"plan\":\"free\"}]."]
+        (** Returns the score composition breakdown for the application.
+
+Example: [{"categories":[{"confidence":0.95,"name":"Security"}],"plan":"free"}]. *)
     application_source : string;
         (** Returns the application source.
 
@@ -225,9 +219,9 @@ Example: [2025-01-01T00:00:00Z]. *)
 
 Example: [1.5]. *)
     hostnames : string list;
-        [@ocaml.doc
-          "Hostnames matched by the application.\n\n\
-           Example: [[\"example.com\",\"foo.com\"]]."]
+        (** Hostnames matched by the application.
+
+Example: [["example.com","foo.com"]]. *)
     human_id : string;
         (** Human-readable identifier for the application.
 
@@ -236,28 +230,24 @@ Example: [HR]. *)
 
 Example: [498]. *)
     ip_subnets : string list;
-        [@ocaml.doc
-          "IP subnets for this application. Custom application create and \
-           update requests accept IPv4 prefix lengths /8 through /32 and IPv6 \
-           prefix lengths /32 through /128.\n\n\
-           Example: [[\"192.168.1.0/24\",\"2001:db8::/48\"]]."]
+        (** IP subnets for this application. Custom application create and update requests accept IPv4 prefix lengths /8 through /32 and IPv6 prefix lengths /32 through /128.
+
+Example: [["192.168.1.0/24","2001:db8::/48"]]. *)
     name : string;  (** Application name.
 
 Example: [HR]. *)
     port_protocols : string list;
-        [@ocaml.doc
-          "Ports matched by the application, in [protocol/port] or inclusive \
-           [protocol/start-end] format (for example, [tcp/443] or \
-           [udp/10000-20000]). TCP and UDP ports must be between 0 and 65535.\n\n\
-           Example: [[\"tcp/443\",\"udp/10000-20000\"]]."]
+        (** Ports matched by the application, in [protocol/port] or inclusive [protocol/start-end] format (for example, [tcp/443] or [udp/10000-20000]). TCP and UDP ports must be between 0 and 65535.
+
+Example: [["tcp/443","udp/10000-20000"]]. *)
     support_domains : string list;
-        [@ocaml.doc
-          "Support domains matched by the application.\n\n\
-           Example: [[\"example.com\",\"foo.com\"]]."]
+        (** Support domains matched by the application.
+
+Example: [["example.com","foo.com"]]. *)
     supported : Application_supported_item.t list;
-        [@ocaml.doc
-          "Cloudflare products that support this application.\n\n\
-           Example: [[\"GATEWAY\",\"ACCESS\"]]."]
+        (** Cloudflare products that support this application.
+
+Example: [["GATEWAY","ACCESS"]]. *)
     updated_at : string;
         (** Returns the application update time.
 
@@ -315,25 +305,21 @@ end
 module Update_application_request : sig
   type t = {
     hostnames : string list option;
-        [@ocaml.doc
-          "Hostnames matched by the application.\n\n\
-           Example: [[\"example.com\",\"foo.com\"]]."]
+        (** Hostnames matched by the application.
+
+Example: [["example.com","foo.com"]]. *)
     ip_subnets : string list option;
-        [@ocaml.doc
-          "IP subnets for this application. Custom application create and \
-           update requests accept IPv4 prefix lengths /8 through /32 and IPv6 \
-           prefix lengths /32 through /128.\n\n\
-           Example: [[\"192.168.1.0/24\",\"2001:db8::/48\"]]."]
+        (** IP subnets for this application. Custom application create and update requests accept IPv4 prefix lengths /8 through /32 and IPv6 prefix lengths /32 through /128.
+
+Example: [["192.168.1.0/24","2001:db8::/48"]]. *)
     port_protocols : string list option;
-        [@ocaml.doc
-          "Ports matched by the application, in [protocol/port] or inclusive \
-           [protocol/start-end] format (for example, [tcp/443] or \
-           [udp/10000-20000]). TCP and UDP ports must be between 0 and 65535.\n\n\
-           Example: [[\"tcp/443\",\"udp/10000-20000\"]]."]
+        (** Ports matched by the application, in [protocol/port] or inclusive [protocol/start-end] format (for example, [tcp/443] or [udp/10000-20000]). TCP and UDP ports must be between 0 and 65535.
+
+Example: [["tcp/443","udp/10000-20000"]]. *)
     support_domains : string list option;
-        [@ocaml.doc
-          "Support domains matched by the application.\n\n\
-           Example: [[\"example.com\",\"foo.com\"]]."]
+        (** Support domains matched by the application.
+
+Example: [["example.com","foo.com"]]. *)
   }
 
   val jsont : t Jsont.t

@@ -247,9 +247,7 @@ module Http_method_result : sig
   type t = {
     meta : Http_method_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Http_method_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"GET\":[\"70.970199\"],\"timestamps\":[\"2023-10-01T00:00:00Z\"]}]."]
+        (** Example: [{"GET":["70.970199"],"timestamps":["2023-10-01T00:00:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -400,9 +398,7 @@ module Http_version_result : sig
   type t = {
     meta : Http_method_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Http_version_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"HTTP/1.x\":[\"50.338734\"],\"HTTP/2\":[\"48.661266\"],\"HTTP/3\":[\"1.22108\"],\"timestamps\":[\"2023-10-01T00:00:00Z\"]}]."]
+        (** Example: [{"HTTP/1.x":["50.338734"],"HTTP/2":["48.661266"],"HTTP/3":["1.22108"],"timestamps":["2023-10-01T00:00:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -493,9 +489,7 @@ module Industry_result : sig
   type t = {
     meta : Http_method_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Industry_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"Internet\":[\"5.519081\"],\"timestamps\":[\"2023-08-08T10:15:00Z\"]}]."]
+        (** Example: [{"Internet":["5.519081"],"timestamps":["2023-08-08T10:15:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -534,9 +528,7 @@ module Ip_version_result : sig
   type t = {
     meta : Http_method_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Ip_version_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"IPv4\":[\"99.935733\"],\"IPv6\":[\"0.064267\"],\"timestamps\":[\"2023-10-01T00:00:00Z\"]}]."]
+        (** Example: [{"IPv4":["99.935733"],"IPv6":["0.064267"],"timestamps":["2023-10-01T00:00:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -566,9 +558,7 @@ module Managed_rules_result : sig
   type t = {
     meta : Http_method_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Managed_rules_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"XSS\":[\"0.324198\"],\"timestamps\":[\"2023-10-01T00:00:00Z\"]}]."]
+        (** Example: [{"XSS":["0.324198"],"timestamps":["2023-10-01T00:00:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -598,9 +588,7 @@ module Mitigation_product_result : sig
   type t = {
     meta : Http_method_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Mitigation_product_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"DDOS\":[\"48.926354\"],\"timestamps\":[\"2023-10-01T00:00:00Z\"]}]."]
+        (** Example: [{"DDOS":["48.926354"],"timestamps":["2023-10-01T00:00:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -630,9 +618,7 @@ module Vertical_result : sig
   type t = {
     meta : Http_method_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Vertical_result_serie_0.t;
-        [@ocaml.doc
-          "Example: [{\"Internet and \
-           Telecom\":[\"5.519081\"],\"timestamps\":[\"2023-08-08T10:15:00Z\"]}]."]
+        (** Example: [{"Internet and Telecom":["5.519081"],"timestamps":["2023-08-08T10:15:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -667,71 +653,45 @@ val http_method :
   ?format:Http_method_format.t ->
   unit ->
   Http_method_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get layer 7 attacks by HTTP method time series.\n\n\
-   Retrieves the distribution of layer 7 attacks by HTTP method over time.\n\n\
-   {b Request:} [GET /radar/attacks/layer7/timeseries_groups/http_method]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @deprecated\n\n\
-   @param agg_interval Aggregation interval of the results (e.g., in 15 \
-   minutes or 1 hour intervals). Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} \
-   Aggregation intervals}. When omitted, the interval is auto-selected from \
-   the requested date range; finer intervals are only available for shorter \
-   ranges. If the requested interval is too granular for the date range, the \
-   request is rejected.\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param asn Filters results by Autonomous System. Specify one or more \
-   Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] \
-   to exclude ASNs from results. For example, [-174, 3356] excludes results \
-   from AS174, but includes results from AS3356.\n\n\
-   @param location Filters results by location. Specify a comma-separated list \
-   of alpha-2 codes. Prefix with [-] to exclude locations from results. For \
-   example, [-US,PT] excludes results from the US, but includes results from \
-   PT.\n\n\
-   @param continent Filters results by continent. Specify a comma-separated \
-   list of alpha-2 codes. Prefix with [-] to exclude continents from results. \
-   For example, [-EU,NA] excludes results from EU, but includes results from \
-   NA.\n\n\
-   @param ip_version Filters results by IP version (Ipv4 vs. IPv6).\n\n\
-   @param http_version Filters results by HTTP version.\n\n\
-   @param mitigation_product Filters the results by layer 7 mitigation \
-   product.\n\n\
-   @param normalization Normalization method applied to the results. Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/normalization/} \
-   Normalization methods}.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param format Format in which results will be returned."]
+(** Get layer 7 attacks by HTTP method time series.
+
+Retrieves the distribution of layer 7 attacks by HTTP method over time.
+
+{b Request:} [GET /radar/attacks/layer7/timeseries_groups/http_method]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param agg_interval Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected.
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param asn Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] to exclude ASNs from results. For example, [-174, 3356] excludes results from AS174, but includes results from AS3356.
+
+@param location Filters results by location. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude locations from results. For example, [-US,PT] excludes results from the US, but includes results from PT.
+
+@param continent Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude continents from results. For example, [-EU,NA] excludes results from EU, but includes results from NA.
+
+@param ip_version Filters results by IP version (Ipv4 vs. IPv6).
+
+@param http_version Filters results by HTTP version.
+
+@param mitigation_product Filters the results by layer 7 mitigation product.
+
+@param normalization Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param format Format in which results will be returned. *)
 
 val http_version :
   ?agg_interval:Http_method_agg_interval.t ->
@@ -805,73 +765,47 @@ val industry :
   ?format:Http_method_format.t ->
   unit ->
   Industry_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get layer 7 attacks by target industries time series.\n\n\
-   Retrieves the distribution of layer 7 attacks by targeted industry over \
-   time.\n\n\
-   {b Request:} [GET /radar/attacks/layer7/timeseries_groups/industry]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @deprecated\n\n\
-   @param agg_interval Aggregation interval of the results (e.g., in 15 \
-   minutes or 1 hour intervals). Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} \
-   Aggregation intervals}. When omitted, the interval is auto-selected from \
-   the requested date range; finer intervals are only available for shorter \
-   ranges. If the requested interval is too granular for the date range, the \
-   request is rejected.\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param asn Filters results by Autonomous System. Specify one or more \
-   Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] \
-   to exclude ASNs from results. For example, [-174, 3356] excludes results \
-   from AS174, but includes results from AS3356.\n\n\
-   @param location Filters results by location. Specify a comma-separated list \
-   of alpha-2 codes. Prefix with [-] to exclude locations from results. For \
-   example, [-US,PT] excludes results from the US, but includes results from \
-   PT.\n\n\
-   @param continent Filters results by continent. Specify a comma-separated \
-   list of alpha-2 codes. Prefix with [-] to exclude continents from results. \
-   For example, [-EU,NA] excludes results from EU, but includes results from \
-   NA.\n\n\
-   @param ip_version Filters results by IP version (Ipv4 vs. IPv6).\n\n\
-   @param http_version Filters results by HTTP version.\n\n\
-   @param http_method Filters results by HTTP method.\n\n\
-   @param mitigation_product Filters the results by layer 7 mitigation \
-   product.\n\n\
-   @param normalization Normalization method applied to the results. Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/normalization/} \
-   Normalization methods}.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param format Format in which results will be returned."]
+(** Get layer 7 attacks by target industries time series.
+
+Retrieves the distribution of layer 7 attacks by targeted industry over time.
+
+{b Request:} [GET /radar/attacks/layer7/timeseries_groups/industry]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param agg_interval Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected.
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param asn Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] to exclude ASNs from results. For example, [-174, 3356] excludes results from AS174, but includes results from AS3356.
+
+@param location Filters results by location. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude locations from results. For example, [-US,PT] excludes results from the US, but includes results from PT.
+
+@param continent Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude continents from results. For example, [-EU,NA] excludes results from EU, but includes results from NA.
+
+@param ip_version Filters results by IP version (Ipv4 vs. IPv6).
+
+@param http_version Filters results by HTTP version.
+
+@param http_method Filters results by HTTP method.
+
+@param mitigation_product Filters the results by layer 7 mitigation product.
+
+@param normalization Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param format Format in which results will be returned. *)
 
 val ip_version :
   ?agg_interval:Http_method_agg_interval.t ->
@@ -945,72 +879,47 @@ val managed_rules :
   ?format:Http_method_format.t ->
   unit ->
   Managed_rules_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get layer 7 attacks by managed rules time series.\n\n\
-   Retrieves the distribution of layer 7 attacks by managed rules over time.\n\n\
-   {b Request:} [GET /radar/attacks/layer7/timeseries_groups/managed_rules]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @deprecated\n\n\
-   @param agg_interval Aggregation interval of the results (e.g., in 15 \
-   minutes or 1 hour intervals). Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} \
-   Aggregation intervals}. When omitted, the interval is auto-selected from \
-   the requested date range; finer intervals are only available for shorter \
-   ranges. If the requested interval is too granular for the date range, the \
-   request is rejected.\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param asn Filters results by Autonomous System. Specify one or more \
-   Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] \
-   to exclude ASNs from results. For example, [-174, 3356] excludes results \
-   from AS174, but includes results from AS3356.\n\n\
-   @param location Filters results by location. Specify a comma-separated list \
-   of alpha-2 codes. Prefix with [-] to exclude locations from results. For \
-   example, [-US,PT] excludes results from the US, but includes results from \
-   PT.\n\n\
-   @param continent Filters results by continent. Specify a comma-separated \
-   list of alpha-2 codes. Prefix with [-] to exclude continents from results. \
-   For example, [-EU,NA] excludes results from EU, but includes results from \
-   NA.\n\n\
-   @param ip_version Filters results by IP version (Ipv4 vs. IPv6).\n\n\
-   @param http_version Filters results by HTTP version.\n\n\
-   @param http_method Filters results by HTTP method.\n\n\
-   @param mitigation_product Filters the results by layer 7 mitigation \
-   product.\n\n\
-   @param normalization Normalization method applied to the results. Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/normalization/} \
-   Normalization methods}.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param format Format in which results will be returned."]
+(** Get layer 7 attacks by managed rules time series.
+
+Retrieves the distribution of layer 7 attacks by managed rules over time.
+
+{b Request:} [GET /radar/attacks/layer7/timeseries_groups/managed_rules]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param agg_interval Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected.
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param asn Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] to exclude ASNs from results. For example, [-174, 3356] excludes results from AS174, but includes results from AS3356.
+
+@param location Filters results by location. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude locations from results. For example, [-US,PT] excludes results from the US, but includes results from PT.
+
+@param continent Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude continents from results. For example, [-EU,NA] excludes results from EU, but includes results from NA.
+
+@param ip_version Filters results by IP version (Ipv4 vs. IPv6).
+
+@param http_version Filters results by HTTP version.
+
+@param http_method Filters results by HTTP method.
+
+@param mitigation_product Filters the results by layer 7 mitigation product.
+
+@param normalization Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param format Format in which results will be returned. *)
 
 val mitigation_product :
   ?agg_interval:Http_method_agg_interval.t ->
@@ -1029,72 +938,45 @@ val mitigation_product :
   ?format:Http_method_format.t ->
   unit ->
   Mitigation_product_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get layer 7 attacks by mitigation product time series.\n\n\
-   Retrieves the distribution of layer 7 attacks by mitigation product over \
-   time.\n\n\
-   {b Request:} [GET \
-   /radar/attacks/layer7/timeseries_groups/mitigation_product]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @deprecated\n\n\
-   @param agg_interval Aggregation interval of the results (e.g., in 15 \
-   minutes or 1 hour intervals). Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} \
-   Aggregation intervals}. When omitted, the interval is auto-selected from \
-   the requested date range; finer intervals are only available for shorter \
-   ranges. If the requested interval is too granular for the date range, the \
-   request is rejected.\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param asn Filters results by Autonomous System. Specify one or more \
-   Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] \
-   to exclude ASNs from results. For example, [-174, 3356] excludes results \
-   from AS174, but includes results from AS3356.\n\n\
-   @param location Filters results by location. Specify a comma-separated list \
-   of alpha-2 codes. Prefix with [-] to exclude locations from results. For \
-   example, [-US,PT] excludes results from the US, but includes results from \
-   PT.\n\n\
-   @param continent Filters results by continent. Specify a comma-separated \
-   list of alpha-2 codes. Prefix with [-] to exclude continents from results. \
-   For example, [-EU,NA] excludes results from EU, but includes results from \
-   NA.\n\n\
-   @param ip_version Filters results by IP version (Ipv4 vs. IPv6).\n\n\
-   @param http_version Filters results by HTTP version.\n\n\
-   @param http_method Filters results by HTTP method.\n\n\
-   @param normalization Normalization method applied to the results. Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/normalization/} \
-   Normalization methods}.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param format Format in which results will be returned."]
+(** Get layer 7 attacks by mitigation product time series.
+
+Retrieves the distribution of layer 7 attacks by mitigation product over time.
+
+{b Request:} [GET /radar/attacks/layer7/timeseries_groups/mitigation_product]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param agg_interval Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected.
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param asn Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] to exclude ASNs from results. For example, [-174, 3356] excludes results from AS174, but includes results from AS3356.
+
+@param location Filters results by location. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude locations from results. For example, [-US,PT] excludes results from the US, but includes results from PT.
+
+@param continent Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude continents from results. For example, [-EU,NA] excludes results from EU, but includes results from NA.
+
+@param ip_version Filters results by IP version (Ipv4 vs. IPv6).
+
+@param http_version Filters results by HTTP version.
+
+@param http_method Filters results by HTTP method.
+
+@param normalization Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param format Format in which results will be returned. *)
 
 val vertical :
   ?agg_interval:Http_method_agg_interval.t ->
@@ -1114,70 +996,44 @@ val vertical :
   ?format:Http_method_format.t ->
   unit ->
   Vertical_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get layer 7 attacks by vertical time series.\n\n\
-   Retrieves the distribution of layer 7 attacks by targeted vertical over \
-   time.\n\n\
-   {b Request:} [GET /radar/attacks/layer7/timeseries_groups/vertical]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @deprecated\n\n\
-   @param agg_interval Aggregation interval of the results (e.g., in 15 \
-   minutes or 1 hour intervals). Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} \
-   Aggregation intervals}. When omitted, the interval is auto-selected from \
-   the requested date range; finer intervals are only available for shorter \
-   ranges. If the requested interval is too granular for the date range, the \
-   request is rejected.\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param asn Filters results by Autonomous System. Specify one or more \
-   Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] \
-   to exclude ASNs from results. For example, [-174, 3356] excludes results \
-   from AS174, but includes results from AS3356.\n\n\
-   @param location Filters results by location. Specify a comma-separated list \
-   of alpha-2 codes. Prefix with [-] to exclude locations from results. For \
-   example, [-US,PT] excludes results from the US, but includes results from \
-   PT.\n\n\
-   @param continent Filters results by continent. Specify a comma-separated \
-   list of alpha-2 codes. Prefix with [-] to exclude continents from results. \
-   For example, [-EU,NA] excludes results from EU, but includes results from \
-   NA.\n\n\
-   @param ip_version Filters results by IP version (Ipv4 vs. IPv6).\n\n\
-   @param http_version Filters results by HTTP version.\n\n\
-   @param http_method Filters results by HTTP method.\n\n\
-   @param mitigation_product Filters the results by layer 7 mitigation \
-   product.\n\n\
-   @param normalization Normalization method applied to the results. Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/normalization/} \
-   Normalization methods}.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param format Format in which results will be returned."]
+(** Get layer 7 attacks by vertical time series.
+
+Retrieves the distribution of layer 7 attacks by targeted vertical over time.
+
+{b Request:} [GET /radar/attacks/layer7/timeseries_groups/vertical]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param agg_interval Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected.
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param asn Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] to exclude ASNs from results. For example, [-174, 3356] excludes results from AS174, but includes results from AS3356.
+
+@param location Filters results by location. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude locations from results. For example, [-US,PT] excludes results from the US, but includes results from PT.
+
+@param continent Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude continents from results. For example, [-EU,NA] excludes results from EU, but includes results from NA.
+
+@param ip_version Filters results by IP version (Ipv4 vs. IPv6).
+
+@param http_version Filters results by HTTP version.
+
+@param http_method Filters results by HTTP method.
+
+@param mitigation_product Filters the results by layer 7 mitigation product.
+
+@param normalization Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param format Format in which results will be returned. *)

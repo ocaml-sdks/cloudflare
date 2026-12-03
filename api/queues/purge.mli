@@ -79,6 +79,7 @@ Example: [10]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "worker"] in {!Consumer_response.t}. *)
 module Worker_consumer_response : sig
   type t = {
     script_name : string option;
@@ -98,8 +99,6 @@ Example: [my-consumer-worker]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"worker\"] in {!Consumer_response.t}."]
 
 (** Type of the [settings] member of {!Http_consumer_response.t}. *)
 module Http_consumer_response_settings : sig
@@ -135,6 +134,7 @@ Example: [6000]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "http_pull"] in {!Consumer_response.t}. *)
 module Http_consumer_response : sig
   type t = { settings : Http_consumer_response_settings.t option }
 
@@ -144,8 +144,6 @@ module Http_consumer_response : sig
   val make : ?settings:Http_consumer_response_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"http_pull\"] in {!Consumer_response.t}."]
 
 (** Response body representing a consumer *)
 module Consumer_response : sig
@@ -200,6 +198,7 @@ module Jurisdiction : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "worker"] in {!Producer.t}. *)
 module Worker_producer : sig
   type t = { script : string option }
 
@@ -209,8 +208,8 @@ module Worker_producer : sig
   val make : ?script:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"worker\"] in {!Producer.t}."]
 
+(** Members specific to [type = "r2_bucket"] in {!Producer.t}. *)
 module R2_producer : sig
   type t = { bucket_name : string option }
 
@@ -220,7 +219,6 @@ module R2_producer : sig
   val make : ?bucket_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"r2_bucket\"] in {!Producer.t}."]
 
 (** Type of the [producers] member of {!Queue.t}. *)
 module Producer : sig

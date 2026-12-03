@@ -94,7 +94,7 @@ end
 (** Specify whether to redirect users to a Cloudflare-hosted block page or a customer-provided URI. *)
 module Block_page_settings_mode : sig
   type t =
-    | M
+    | Empty
     | Customized_block_page
     | Redirect_uri
     | Other of string
@@ -549,15 +549,11 @@ Example: [3600].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     regions : Region_setting.t Cloudflare_runtime.String_map.t option option;
-        [@ocaml.doc
-          "Specify per-region TLS interception and certificate settings for \
-           Gateway, keyed by Data Localization Suite region key. Relies on the \
-           Zero Trust account region setting  ([GET]/[PUT \
-           /accounts/{account_id}/zerotrust/region]) - the account must select \
-           a region before Gateway applies these settings for it.\n\n\
-           Example: \
-           [{\"wnam\":{\"certificate\":{\"id\":\"d1b364c5-1311-466e-a194-f0e943e0799f\"},\"tls_decrypt\":{\"enabled\":true}}}].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  ([GET]/[PUT /accounts/{account_id}/zerotrust/region]) - the account must select a region before Gateway applies these settings for it.
+
+Example: [{"wnam":{"certificate":{"id":"d1b364c5-1311-466e-a194-f0e943e0799f"},"tls_decrypt":{"enabled":true}}}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     sandbox : Sandbox.t option option;
         (** Specify whether to enable the sandbox.
 

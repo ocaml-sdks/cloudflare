@@ -211,8 +211,7 @@ module Summary_result : sig
   type t = {
     meta : Summary_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Example: [{\"CLEAN\":\"85.123456\",\"COMPROMISED\":\"14.876544\"}]."]
+        (** Example: [{"CLEAN":"85.123456","COMPROMISED":"14.876544"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -359,9 +358,7 @@ module Timeseries_groups_result : sig
   type t = {
     meta : Timeseries_groups_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Timeseries_groups_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"CLEAN\":[\"85.123456\"],\"COMPROMISED\":[\"14.876544\"],\"timestamps\":[\"2024-07-30T03:00:00Z\"]}]."]
+        (** Example: [{"CLEAN":["85.123456"],"COMPROMISED":["14.876544"],"timestamps":["2024-07-30T03:00:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -450,63 +447,39 @@ val summary :
   ?format:Summary_format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get HTTP authentication requests distribution by dimension.\n\n\
-   Retrieves an aggregated summary of HTTP authentication requests grouped by \
-   the specified dimension.\n\n\
-   {b Request:} [GET /radar/leaked_credential_checks/summary/{dimension}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param dimension Specifies the attribute by which to group the results.\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param asn Filters results by Autonomous System. Specify one or more \
-   Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] \
-   to exclude ASNs from results. For example, [-174, 3356] excludes results \
-   from AS174, but includes results from AS3356.\n\n\
-   @param location Filters results by location. Specify a comma-separated list \
-   of alpha-2 codes. Prefix with [-] to exclude locations from results. For \
-   example, [-US,PT] excludes results from the US, but includes results from \
-   PT.\n\n\
-   @param continent Filters results by continent. Specify a comma-separated \
-   list of alpha-2 codes. Prefix with [-] to exclude continents from results. \
-   For example, [-EU,NA] excludes results from EU, but includes results from \
-   NA.\n\n\
-   @param bot_class Filters results by bot class. Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/bot-classes/} Bot \
-   classes}.\n\n\
-   @param compromised Filters results by compromised credential status (clean \
-   vs. compromised).\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param format Format in which results will be returned."]
+(** Get HTTP authentication requests distribution by dimension.
+
+Retrieves an aggregated summary of HTTP authentication requests grouped by the specified dimension.
+
+{b Request:} [GET /radar/leaked_credential_checks/summary/{dimension}]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param dimension Specifies the attribute by which to group the results.
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param asn Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] to exclude ASNs from results. For example, [-174, 3356] excludes results from AS174, but includes results from AS3356.
+
+@param location Filters results by location. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude locations from results. For example, [-US,PT] excludes results from the US, but includes results from PT.
+
+@param continent Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude continents from results. For example, [-EU,NA] excludes results from EU, but includes results from NA.
+
+@param bot_class Filters results by bot class. Refer to {{:https://developers.cloudflare.com/radar/concepts/bot-classes/} Bot classes}.
+
+@param compromised Filters results by compromised credential status (clean vs. compromised).
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param format Format in which results will be returned. *)
 
 val timeseries_groups :
   dimension:Summary_dimension.t ->
@@ -526,76 +499,45 @@ val timeseries_groups :
   ?format:Summary_format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get time series distribution of HTTP authentication requests by dimension.\n\n\
-   Retrieves the distribution of HTTP authentication requests, grouped by the \
-   specified dimension over time.\n\n\
-   {b Request:} [GET \
-   /radar/leaked_credential_checks/timeseries_groups/{dimension}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param dimension Specifies the attribute by which to group the results.\n\n\
-   @param agg_interval Aggregation interval of the results (e.g., in 15 \
-   minutes or 1 hour intervals). Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} \
-   Aggregation intervals}. When omitted, the interval is auto-selected from \
-   the requested date range; finer intervals are only available for shorter \
-   ranges. If the requested interval is too granular for the date range, the \
-   request is rejected.\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param asn Filters results by Autonomous System. Specify one or more \
-   Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] \
-   to exclude ASNs from results. For example, [-174, 3356] excludes results \
-   from AS174, but includes results from AS3356.\n\n\
-   @param location Filters results by location. Specify a comma-separated list \
-   of alpha-2 codes. Prefix with [-] to exclude locations from results. For \
-   example, [-US,PT] excludes results from the US, but includes results from \
-   PT.\n\n\
-   @param continent Filters results by continent. Specify a comma-separated \
-   list of alpha-2 codes. Prefix with [-] to exclude continents from results. \
-   For example, [-EU,NA] excludes results from EU, but includes results from \
-   NA.\n\n\
-   @param bot_class Filters results by bot class. Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/bot-classes/} Bot \
-   classes}.\n\n\
-   @param compromised Filters results by compromised credential status (clean \
-   vs. compromised).\n\n\
-   @param check_result Filters results by leaked credential check result.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param normalization Normalization method applied to the results. Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/normalization/} \
-   Normalization methods}. [PERCENTAGE_CHANGE] requires exactly one comparison \
-   series (e.g. a [control] date range).\n\n\
-   @param format Format in which results will be returned."]
+(** Get time series distribution of HTTP authentication requests by dimension.
+
+Retrieves the distribution of HTTP authentication requests, grouped by the specified dimension over time.
+
+{b Request:} [GET /radar/leaked_credential_checks/timeseries_groups/{dimension}]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param dimension Specifies the attribute by which to group the results.
+
+@param agg_interval Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected.
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param asn Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with [-] to exclude ASNs from results. For example, [-174, 3356] excludes results from AS174, but includes results from AS3356.
+
+@param location Filters results by location. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude locations from results. For example, [-US,PT] excludes results from the US, but includes results from PT.
+
+@param continent Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with [-] to exclude continents from results. For example, [-EU,NA] excludes results from EU, but includes results from NA.
+
+@param bot_class Filters results by bot class. Refer to {{:https://developers.cloudflare.com/radar/concepts/bot-classes/} Bot classes}.
+
+@param compromised Filters results by compromised credential status (clean vs. compromised).
+
+@param check_result Filters results by leaked credential check result.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param normalization Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. [PERCENTAGE_CHANGE] requires exactly one comparison series (e.g. a [control] date range).
+
+@param format Format in which results will be returned. *)
 
 (** {1 Subgroups} *)
 

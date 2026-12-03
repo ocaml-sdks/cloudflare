@@ -111,12 +111,12 @@ val patch :
   body:Schemas_patch.t ->
   unit ->
   Result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Patch Automatic SSL/TLS Enrollment status for given zone.\n\n\
-   The automatic system is enabled when this endpoint is hit with value in the \
-   request body is set to \"auto\", and disabled when the request body value \
-   is set to \"custom\".\n\n\
-   {b Request:} [PATCH /zones/{zone_id}/settings/ssl_automatic_mode]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zone \
-   Settings Write, Workers Routes Write, SSL and Certificates Write.\n\n\
-   {b Plans:} business, enterprise, free, pro."]
+(** Patch Automatic SSL/TLS Enrollment status for given zone.
+
+The automatic system is enabled when this endpoint is hit with value in the request body is set to "auto", and disabled when the request body value is set to "custom".
+
+{b Request:} [PATCH /zones/{zone_id}/settings/ssl_automatic_mode]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Workers Routes Write, SSL and Certificates Write.
+
+{b Plans:} business, enterprise, free, pro. *)

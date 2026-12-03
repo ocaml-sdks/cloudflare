@@ -22,11 +22,9 @@ Example: [true]. *)
 
 Example: [abcd1234567890abcd1234567890abcd1234567890abcd1234567890abcd1234]. *)
     external_emergency_signal_interval : string option;
-        [@ocaml.doc
-          "The interval at which the WARP client fetches the emergency \
-           disconnect signal, formatted as a duration string (e.g., \"5m\", \
-           \"2m30s\", \"1h\"). Minimum 30 seconds.\n\n\
-           Example: [5m]."]
+        (** The interval at which the WARP client fetches the emergency disconnect signal, formatted as a duration string (e.g., "5m", "2m30s", "1h"). Minimum 30 seconds.
+
+Example: [5m]. *)
     external_emergency_signal_url : string option;
         (** The HTTPS URL from which to fetch the emergency disconnect signal. Must use HTTPS and have an IPv4 or IPv6 address as the host.
 

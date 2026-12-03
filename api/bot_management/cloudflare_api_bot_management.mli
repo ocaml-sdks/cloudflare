@@ -818,63 +818,71 @@ val update :
   body:Config_single.t ->
   unit ->
   Update_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Update Zone Bot Management Config.\n\n\
-   Updates the Bot Management configuration for a zone.\n\n\
-   This API is used to update:\n\n\
-   {ul\n\
-   {- {b Bot Fight Mode}}\n\
-   {- {b Super Bot Fight Mode}}\n\
-   {- {b Bot Management for Enterprise}}}\n\n\
-   See {{:https://developers.cloudflare.com/bots/plans/} Bot Plans} for more \
-   information on the different plans  If you recently upgraded or downgraded \
-   your plan, refer to the following examples to clean up old configurations. \
-   Copy and paste the example body to remove old zone configurations based on \
-   your current plan.\n\n\
-   {b Clean up configuration for Bot Fight Mode plan}\n\n\
-   {[\n\
-   {\n\
-  \  \"sbfm_likely_automated\": \"allow\",\n\
-  \  \"sbfm_definitely_automated\": \"allow\",\n\
-  \  \"sbfm_verified_bots\": \"allow\",\n\
-  \  \"sbfm_static_resource_protection\": false,\n\
-  \  \"optimize_wordpress\": false,\n\
-  \  \"suppress_session_score\": false\n\
-   }\n\
-   ]}\n\n\
-   {b Clean up configuration for SBFM Pro plan}\n\n\
-   {[\n\
-   {\n\
-  \  \"sbfm_likely_automated\": \"allow\",\n\
-  \  \"fight_mode\": false\n\
-   }\n\
-   ]}\n\n\
-   {b Clean up configuration for SBFM Biz plan}\n\n\
-   {[\n\
-   {\n\
-  \  \"fight_mode\": false\n\
-   }\n\
-   ]}\n\n\
-   {b Clean up configuration for BM Enterprise Subscription plan}\n\n\
-   It is strongly recommended that you ensure you have \
-   {{:https://developers.cloudflare.com/waf/custom-rules/} custom rules} in \
-   place to protect your zone before disabling the SBFM rules. Without these \
-   protections, your zone is vulnerable to attacks.\n\n\
-   {[\n\
-   {\n\
-  \  \"sbfm_likely_automated\": \"allow\",\n\
-  \  \"sbfm_definitely_automated\": \"allow\",\n\
-  \  \"sbfm_verified_bots\": \"allow\",\n\
-  \  \"sbfm_static_resource_protection\": false,\n\
-  \  \"optimize_wordpress\": false,\n\
-  \  \"fight_mode\": false\n\
-   }\n\
-   ]}\n\n\
-   {b Request:} [PUT /zones/{zone_id}/bot_management]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Bot \
-   Management Write.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param zone_id Identifier."]
+(** Update Zone Bot Management Config.
+
+Updates the Bot Management configuration for a zone.
+
+This API is used to update:
+
+{ul
+{- {b Bot Fight Mode}}
+{- {b Super Bot Fight Mode}}
+{- {b Bot Management for Enterprise}}}
+
+See {{:https://developers.cloudflare.com/bots/plans/} Bot Plans} for more information on the different plans  If you recently upgraded or downgraded your plan, refer to the following examples to clean up old configurations. Copy and paste the example body to remove old zone configurations based on your current plan.
+
+{b Clean up configuration for Bot Fight Mode plan}
+
+{[
+{
+  "sbfm_likely_automated": "allow",
+  "sbfm_definitely_automated": "allow",
+  "sbfm_verified_bots": "allow",
+  "sbfm_static_resource_protection": false,
+  "optimize_wordpress": false,
+  "suppress_session_score": false
+}
+]}
+
+{b Clean up configuration for SBFM Pro plan}
+
+{[
+{
+  "sbfm_likely_automated": "allow",
+  "fight_mode": false
+}
+]}
+
+{b Clean up configuration for SBFM Biz plan}
+
+{[
+{
+  "fight_mode": false
+}
+]}
+
+{b Clean up configuration for BM Enterprise Subscription plan}
+
+It is strongly recommended that you ensure you have {{:https://developers.cloudflare.com/waf/custom-rules/} custom rules} in place to protect your zone before disabling the SBFM rules. Without these protections, your zone is vulnerable to attacks.
+
+{[
+{
+  "sbfm_likely_automated": "allow",
+  "sbfm_definitely_automated": "allow",
+  "sbfm_verified_bots": "allow",
+  "sbfm_static_resource_protection": false,
+  "optimize_wordpress": false,
+  "fight_mode": false
+}
+]}
+
+{b Request:} [PUT /zones/{zone_id}/bot_management]
+
+{b Accepted API token permissions} (at least one required){b :} Bot Management Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param zone_id Identifier. *)
 
 (** {1 Subgroups} *)
 

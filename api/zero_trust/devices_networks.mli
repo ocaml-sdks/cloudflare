@@ -16,10 +16,9 @@ module Tls_config_response : sig
 
 Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
     tls_sockaddr : string;
-        [@ocaml.doc
-          "A network address of the form \"host:port\" that the WARP client \
-           will use to detect the presence of a TLS host.\n\n\
-           Example: [foobar:1234]."]
+        (** A network address of the form "host:port" that the WARP client will use to detect the presence of a TLS host.
+
+Example: [foobar:1234]. *)
   }
 
   val jsont : t Jsont.t
@@ -29,26 +28,16 @@ Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+module Schemas_config_response = Tls_config_response
 (** The configuration object containing information for the WARP client to detect the managed network. *)
-module Schemas_config_response : sig
-  type t =
-    | Tls_config_response of Tls_config_response.t
-        (** The Managed Network TLS Config Response. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
 
 (** An item of the response of {!val-list}. *)
 module Device_managed_networks : sig
   type t = {
     config : Schemas_config_response.t option;
-        [@ocaml.doc
-          "The configuration object containing information for the WARP client \
-           to detect the managed network.\n\n\
-           Example: \
-           [{\"sha256\":\"b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c\",\"tls_sockaddr\":\"foo.bar:1234\"}]."]
+        (** The configuration object containing information for the WARP client to detect the managed network.
+
+Example: [{"sha256":"b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c","tls_sockaddr":"foo.bar:1234"}]. *)
     name : string option;
         (** The name of the device managed network. This name must be unique.
 
@@ -76,7 +65,6 @@ Example: [tls]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Schemas_config_request.t}. *)
 module Tls_config_request : sig
   type t = {
     sha256 : string option;
@@ -84,10 +72,9 @@ module Tls_config_request : sig
 
 Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
     tls_sockaddr : string;
-        [@ocaml.doc
-          "A network address of the form \"host:port\" that the WARP client \
-           will use to detect the presence of a TLS host.\n\n\
-           Example: [foobar:1234]."]
+        (** A network address of the form "host:port" that the WARP client will use to detect the presence of a TLS host.
+
+Example: [foobar:1234]. *)
   }
 
   val jsont : t Jsont.t
@@ -97,25 +84,16 @@ Example: [b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+module Schemas_config_request = Tls_config_request
 (** The configuration object containing information for the WARP client to detect the managed network. *)
-module Schemas_config_request : sig
-  type t =
-    | Tls_config_request of Tls_config_request.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
     config : Schemas_config_request.t;
-        [@ocaml.doc
-          "The configuration object containing information for the WARP client \
-           to detect the managed network.\n\n\
-           Example: \
-           [{\"sha256\":\"b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c\",\"tls_sockaddr\":\"foo.bar:1234\"}]."]
+        (** The configuration object containing information for the WARP client to detect the managed network.
+
+Example: [{"sha256":"b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c","tls_sockaddr":"foo.bar:1234"}]. *)
     name : string;
         (** The name of the device managed network. This name must be unique.
 
@@ -137,11 +115,9 @@ end
 module Update_body : sig
   type t = {
     config : Schemas_config_request.t option;
-        [@ocaml.doc
-          "The configuration object containing information for the WARP client \
-           to detect the managed network.\n\n\
-           Example: \
-           [{\"sha256\":\"b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c\",\"tls_sockaddr\":\"foo.bar:1234\"}]."]
+        (** The configuration object containing information for the WARP client to detect the managed network.
+
+Example: [{"sha256":"b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c","tls_sockaddr":"foo.bar:1234"}]. *)
     name : string option;
         (** The name of the device managed network. This name must be unique.
 

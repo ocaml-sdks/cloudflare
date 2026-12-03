@@ -23,11 +23,9 @@ Example: [logo.png]. *)
 
 Example: [107b9558-dd06-4bbd-5fef-9c2c16bb7900]. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "User modifiable key-value store. Can be used for keeping references \
-           to another system of record for managing images. Metadata must not \
-           exceed 1024 bytes.\n\n\
-           Example: [{\"key\":\"value\"}]."]
+        (** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes.
+
+Example: [{"key":"value"}]. *)
     require_signed_ur_ls : bool option;
         (** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image.
 
@@ -362,90 +360,103 @@ val list :
   ?meta_field_operator:string ->
   unit ->
   List_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "List images V2.\n\n\
-   List up to 10000 images from CF Images, with up to 1000 results per page. \
-   Use the optional parameters below to get a specific range of images. \
-   Pagination is supported via continuation_token.\n\n\
-   {b Metadata Filtering (Optional):}\n\n\
-   You can optionally filter images by custom metadata fields using the \
-   [meta.<field>[<operator>]=<value>] syntax.\n\n\
-   {b Supported Operators:}\n\n\
-   {ul\n\
-   {- [eq] / [eq:string] / [eq:number] / [eq:boolean] - Exact match}\n\
-   {- [gt] / [gt:number] - Greater than (number only)}\n\
-   {- [gte] / [gte:number] - Greater than or equal (number only)}\n\
-   {- [lt] / [lt:number] - Less than (number only)}\n\
-   {- [lte] / [lte:number] - Less than or equal (number only)}\n\
-   {- [in] / [in:string] / [in:number] - Match any value in list \
-   (pipe-separated)}}\n\n\
-   {b Metadata Filter Constraints:}\n\n\
-   {ul\n\
-   {- Maximum 5 metadata filters per request}\n\
-   {- Maximum 5 levels of nesting (e.g., \
-   [meta.first.second.third.fourth.fifth])}\n\
-   {- Maximum 10 elements for list operators ([in])}\n\
-   {- Supports string, number, and boolean value types}\n\
-   {- Range operators ([gt], [gte], [lt], [lte]) only accept numeric values}}\n\n\
-   {b Filter Consistency:} Filters are combined with AND logic. The system \
-   does not validate whether filter combinations are logically consistent. For \
-   example, [meta.priority[eq:number]=5&meta.priority[lte:number]=3] will \
-   return zero results because no value can satisfy both conditions \
-   simultaneously. It is the caller's responsibility to ensure filter \
-   combinations make sense.\n\n\
-   {b Examples:}\n\n\
-   {[\n\
-   # List all images\n\
-   /images/v2\n\n\
-   # Filter by metadata [eq]\n\
-   /images/v2?meta.status[eq:string]=active\n\n\
-   # Filter by metadata [in]\n\
-   /images/v2?meta.status[in]=pending|deleted|flagged\n\n\
-   # Filter by metadata [in:number]\n\
-   /images/v2?meta.ratings[in:number]=4|5\n\n\
-   # Filter by metadata range [gte:number]\n\
-   /images/v2?meta.priority[gte:number]=1\n\n\
-   # Filter by bounded range\n\
-   /images/v2?meta.priority[gte:number]=1&meta.priority[lte:number]=5\n\n\
-   # Filter by nested metadata\n\
-   /images/v2?meta.region.name[eq]=eu-west\n\n\
-   # Combine metadata filters with creator\n\
-   /images/v2?meta.status[eq]=active&creator=user123\n\n\
-   # Multiple metadata filters (AND logic)\n\
-   /images/v2?meta.status[eq]=active&meta.priority[eq:number]=5\n\
-   ]}\n\n\
-   {b Request:} [GET /accounts/{account_id}/images/v2]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Images \
-   Metadata Read, Images Read, Images Write.\n\n\
-   @param account_id Account identifier tag.\n\n\
-   @param continuation_token Continuation token to fetch next page. Passed as \
-   a query param when requesting List V2 api endpoint.\n\n\
-   @param per_page Number of items per page\n\n\
-   @param sort_order Sorting order by upload time\n\n\
-   @param creator Internal user ID set within the creator field. Setting to \
-   empty string \"\" will return images where creator field is not set\n\n\
-   @param meta_field_operator Optional metadata filter(s). Multiple filters \
-   can be combined with AND logic.\n\n\
-   {b Operators:}\n\n\
-   {ul\n\
-   {- [eq], [eq:string], [eq:number], [eq:boolean] - Exact match}\n\
-   {- [gt], [gt:number] - Greater than (number only)}\n\
-   {- [gte], [gte:number] - Greater than or equal (number only)}\n\
-   {- [lt], [lt:number] - Less than (number only)}\n\
-   {- [lte], [lte:number] - Less than or equal (number only)}\n\
-   {- [in], [in:string], [in:number] - Match any value in pipe-separated \
-   list}}\n\n\
-   {b Examples:}\n\n\
-   {ul\n\
-   {- [meta.status[eq]=active]}\n\
-   {- [meta.priority[eq:number]=5]}\n\
-   {- [meta.enabled[eq:boolean]=true]}\n\
-   {- [meta.priority[gte:number]=1]}\n\
-   {- [meta.score[lt:number]=100]}\n\
-   {- [meta.region[in]=us-east|us-west|eu-west]}}\n\n\
-   {b Note:} Filter consistency is not validated. Contradictory filters (e.g., \
-   [meta.priority[eq:number]=5&meta.priority[lte:number]=3]) will return zero \
-   results."]
+(** List images V2.
+
+List up to 10000 images from CF Images, with up to 1000 results per page. Use the optional parameters below to get a specific range of images. Pagination is supported via continuation_token.
+
+{b Metadata Filtering (Optional):}
+
+You can optionally filter images by custom metadata fields using the [meta.<field>[<operator>]=<value>] syntax.
+
+{b Supported Operators:}
+
+{ul
+{- [eq] / [eq:string] / [eq:number] / [eq:boolean] - Exact match}
+{- [gt] / [gt:number] - Greater than (number only)}
+{- [gte] / [gte:number] - Greater than or equal (number only)}
+{- [lt] / [lt:number] - Less than (number only)}
+{- [lte] / [lte:number] - Less than or equal (number only)}
+{- [in] / [in:string] / [in:number] - Match any value in list (pipe-separated)}}
+
+{b Metadata Filter Constraints:}
+
+{ul
+{- Maximum 5 metadata filters per request}
+{- Maximum 5 levels of nesting (e.g., [meta.first.second.third.fourth.fifth])}
+{- Maximum 10 elements for list operators ([in])}
+{- Supports string, number, and boolean value types}
+{- Range operators ([gt], [gte], [lt], [lte]) only accept numeric values}}
+
+{b Filter Consistency:} Filters are combined with AND logic. The system does not validate whether filter combinations are logically consistent. For example, [meta.priority[eq:number]=5&meta.priority[lte:number]=3] will return zero results because no value can satisfy both conditions simultaneously. It is the caller's responsibility to ensure filter combinations make sense.
+
+{b Examples:}
+
+{[
+# List all images
+/images/v2
+
+# Filter by metadata [eq]
+/images/v2?meta.status[eq:string]=active
+
+# Filter by metadata [in]
+/images/v2?meta.status[in]=pending|deleted|flagged
+
+# Filter by metadata [in:number]
+/images/v2?meta.ratings[in:number]=4|5
+
+# Filter by metadata range [gte:number]
+/images/v2?meta.priority[gte:number]=1
+
+# Filter by bounded range
+/images/v2?meta.priority[gte:number]=1&meta.priority[lte:number]=5
+
+# Filter by nested metadata
+/images/v2?meta.region.name[eq]=eu-west
+
+# Combine metadata filters with creator
+/images/v2?meta.status[eq]=active&creator=user123
+
+# Multiple metadata filters (AND logic)
+/images/v2?meta.status[eq]=active&meta.priority[eq:number]=5
+]}
+
+{b Request:} [GET /accounts/{account_id}/images/v2]
+
+{b Accepted API token permissions} (at least one required){b :} Images Metadata Read, Images Read, Images Write.
+
+@param account_id Account identifier tag.
+
+@param continuation_token Continuation token to fetch next page. Passed as a query param when requesting List V2 api endpoint.
+
+@param per_page Number of items per page
+
+@param sort_order Sorting order by upload time
+
+@param creator Internal user ID set within the creator field. Setting to empty string "" will return images where creator field is not set
+
+@param meta_field_operator Optional metadata filter(s). Multiple filters can be combined with AND logic.
+
+{b Operators:}
+
+{ul
+{- [eq], [eq:string], [eq:number], [eq:boolean] - Exact match}
+{- [gt], [gt:number] - Greater than (number only)}
+{- [gte], [gte:number] - Greater than or equal (number only)}
+{- [lt], [lt:number] - Less than (number only)}
+{- [lte], [lte:number] - Less than or equal (number only)}
+{- [in], [in:string], [in:number] - Match any value in pipe-separated list}}
+
+{b Examples:}
+
+{ul
+{- [meta.status[eq]=active]}
+{- [meta.priority[eq:number]=5]}
+{- [meta.enabled[eq:boolean]=true]}
+{- [meta.priority[gte:number]=1]}
+{- [meta.score[lt:number]=100]}
+{- [meta.region[in]=us-east|us-west|eu-west]}}
+
+{b Note:} Filter consistency is not validated. Contradictory filters (e.g., [meta.priority[eq:number]=5&meta.priority[lte:number]=3]) will return zero results. *)
 
 val direct_upload :
   account_id:string ->

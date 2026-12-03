@@ -234,11 +234,9 @@ end
 module Videos : sig
   type t = {
     allowed_origins : string list option;
-        [@ocaml.doc
-          "Lists the origins allowed to display the video. Enter allowed \
-           origin domains in an array and use [*] for wildcard subdomains. \
-           Empty arrays allow the video to be viewed on any origin.\n\n\
-           Example: [[\"example.com\"]]."]
+        (** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use [*] for wildcard subdomains. Empty arrays allow the video to be viewed on any origin.
+
+Example: [["example.com"]]. *)
     clipped_from : string option;
         (** The unique identifier of the source video this video was clipped from.
 
@@ -269,10 +267,9 @@ Example: [fc0a8dc887b16759bfd9ad922230a014]. *)
     max_size_bytes : int64 option;
         (** The maximum size in bytes for the video upload. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "A user modifiable key-value store used to reference other systems \
-           of record for managing videos.\n\n\
-           Example: [{\"name\":\"video12345.mp4\"}]."]
+        (** A user modifiable key-value store used to reference other systems of record for managing videos.
+
+Example: [{"name":"video12345.mp4"}]. *)
     modified : Ptime.t option;
         (** The date and time the media item was last modified.
 
@@ -389,11 +386,9 @@ end
 module Video_clip_standard : sig
   type t = {
     allowed_origins : string list option;
-        [@ocaml.doc
-          "Lists the origins allowed to display the video. Enter allowed \
-           origin domains in an array and use [*] for wildcard subdomains. \
-           Empty arrays allow the video to be viewed on any origin.\n\n\
-           Example: [[\"example.com\"]]."]
+        (** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use [*] for wildcard subdomains. Empty arrays allow the video to be viewed on any origin.
+
+Example: [["example.com"]]. *)
     clipped_from_video_uid : string;
         (** The unique video identifier (UID).
 
@@ -409,10 +404,9 @@ Example: [creator-id_abcde12345]. *)
 
 Example: [https://example.com/myvideo.mp4]. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "A user modifiable key-value store used to reference other systems \
-           of record for managing videos.\n\n\
-           Example: [{\"name\":\"video12345.mp4\"}]."]
+        (** A user modifiable key-value store used to reference other systems of record for managing videos.
+
+Example: [{"name":"video12345.mp4"}]. *)
     name : string option;  (** A name for the video.
 
 Example: [myvideo.mp4]. *)
@@ -498,11 +492,9 @@ end
 module Video_update : sig
   type t = {
     allowed_origins : string list option;
-        [@ocaml.doc
-          "Lists the origins allowed to display the video. Enter allowed \
-           origin domains in an array and use [*] for wildcard subdomains. \
-           Empty arrays allow the video to be viewed on any origin.\n\n\
-           Example: [[\"example.com\"]]."]
+        (** Lists the origins allowed to display the video. Enter allowed origin domains in an array and use [*] for wildcard subdomains. Empty arrays allow the video to be viewed on any origin.
+
+Example: [["example.com"]]. *)
     creator : string option;
         (** A user-defined identifier for the media creator.
 
@@ -510,10 +502,9 @@ Example: [creator-id_abcde12345]. *)
     max_duration_seconds : int option;
         (** The maximum duration in seconds for a video upload. Can be set for a video that is not yet uploaded to limit its duration. Uploads that exceed the specified duration will fail during processing. A value of [-1] means the value is unknown. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "A user modifiable key-value store used to reference other systems \
-           of record for managing videos.\n\n\
-           Example: [{\"name\":\"video12345.mp4\"}]."]
+        (** A user modifiable key-value store used to reference other systems of record for managing videos.
+
+Example: [{"name":"video12345.mp4"}]. *)
     public_details : Video_update_public_details.t option;
         (** Public details for the video including title, share link, channel link, and logo. *)
     require_signed_ur_ls : bool option;

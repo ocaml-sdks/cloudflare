@@ -238,11 +238,9 @@ module Supported_cloud_region : sig
 
 Example: [us-east-1]. *)
     upper_tier_colos : string list;
-        [@ocaml.doc
-          "Cloudflare Tiered Cache upper-tier colocation codes co-located with \
-           this cloud region. Requests from zones with a matching origin \
-           mapping will be routed through these colos.\n\n\
-           Example: [[\"IAD\",\"EWR\"]]."]
+        (** Cloudflare Tiered Cache upper-tier colocation codes co-located with this cloud region. Requests from zones with a matching origin mapping will be routed through these colos.
+
+Example: [["IAD","EWR"]]. *)
   }
 
   val jsont : t Jsont.t

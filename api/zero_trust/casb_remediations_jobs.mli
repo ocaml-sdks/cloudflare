@@ -239,11 +239,9 @@ Example: [user]. *)
 
 Example: [0123456789abcdef0123456789abcdef]. *)
     triggered_by_user : string;
-        [@ocaml.doc
-          "Email of the user who triggered the remediation. For account-token \
-           actors this is the literal \"Account API Token\"; for policy actors \
-           this is empty.\n\n\
-           Example: [user@example.com]."]
+        (** Email of the user who triggered the remediation. For account-token actors this is the literal "Account API Token"; for policy actors this is empty.
+
+Example: [user@example.com]. *)
   }
 
   val jsont : t Jsont.t
@@ -329,10 +327,9 @@ end
 module Remediation_jobs_create_request : sig
   type t = {
     finding_instance_ids : string list;
-        [@ocaml.doc
-          "UUIDs identifying Finding Instances.\n\n\
-           Example: \
-           [[\"3f7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d5e\",\"ab7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d7g\"]]."]
+        (** UUIDs identifying Finding Instances.
+
+Example: [["3f7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d5e","ab7b8c9d-6e5a-4f3b-9c2d-1e0a8b7c6d7g"]]. *)
     remediation_type_id : string;
         (** A UUID identifying this Remediation Type.
 
@@ -452,9 +449,9 @@ end
 module Remediation_jobs_export_filter_request : sig
   type t = {
     integration_id : string list option;
-        [@ocaml.doc
-          "Filter by multiple integration IDs.\n\n\
-           Example: [[\"55d7337e-1d0a-49fc-9826-925ba40df035\"]]."]
+        (** Filter by multiple integration IDs.
+
+Example: [["55d7337e-1d0a-49fc-9826-925ba40df035"]]. *)
     max_updated_at : Ptime.t option;
         (** Filter to view remediation jobs updated on or before this datetime. Can be a date-time in ISO 8601 format or an epoch timestamp.
 
@@ -469,9 +466,9 @@ Example: [2024-01-01T00:00:00Z]. *)
 
 Example: [public access]. *)
     status : Remediation_job_status_enum.t list option;
-        [@ocaml.doc
-          "Filter by remediation job status.\n\n\
-           Example: [[\"pending\",\"completed\"]]."]
+        (** Filter by remediation job status.
+
+Example: [["pending","completed"]]. *)
   }
 
   val jsont : t Jsont.t

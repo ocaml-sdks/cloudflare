@@ -290,6 +290,7 @@ module Filter_leaf : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [kind = "group"] in {!Filter_node.t}. *)
 module rec Filter_node_Group : sig
   type t = {
     filter_combination : Filter_node_Group_filter_combination.t;
@@ -306,7 +307,6 @@ module rec Filter_node_Group : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [kind = \"group\"] in {!Filter_node.t}."]
 
 (** Supports nested groups via kind: 'group'. *)
 and Filter_node : sig

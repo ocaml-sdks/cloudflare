@@ -34,10 +34,9 @@ end
 module Url_intelligence : sig
   type t = {
     content_categories : Url_intelligence_category_with_source.t list;
-        [@ocaml.doc
-          "Content categories associated with this URL.\n\n\
-           Example: \
-           [[{\"id\":155,\"name\":\"Technology\",\"source_id\":1,\"super_category_id\":26}]]."]
+        (** Content categories associated with this URL.
+
+Example: [[{"id":155,"name":"Technology","source_id":1,"super_category_id":26}]]. *)
     full_url : string;
         (** The full URL that was looked up.
 

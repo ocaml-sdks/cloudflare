@@ -20,7 +20,7 @@ Example: [true]. *)
         (** Whether the rule is paused or not.
 
 Example: [false]. *)
-    paths : string list option; [@ocaml.doc "Example: [[\"*\"]]."]
+    paths : string list option;  (** Example: [["*"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -57,8 +57,9 @@ Example: [true]. *)
 
 Example: [false]. *)
     paths : string list option;
-        [@ocaml.doc
-          "The paths the rule will be applied to.\n\nExample: [[\"*\"]]."]
+        (** The paths the rule will be applied to.
+
+Example: [["*"]]. *)
     priority : float option;  (** Example: [1000]. *)
   }
 
@@ -149,7 +150,7 @@ module Modify_rules_request_rules_item : sig
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     inclusive : bool option;  (** Example: [true]. *)
     is_paused : bool option;  (** Example: [false]. *)
-    paths : string list option; [@ocaml.doc "Example: [[\"*\"]]."]
+    paths : string list option;  (** Example: [["*"]]. *)
   }
 
   val jsont : t Jsont.t

@@ -219,7 +219,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     inbox_provider : Domain_inbox_provider.t option;
     integration_id : string option;
     ip_restrictions : string list option;
-        [@ocaml.doc "Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
+        (** Example: [["192.0.2.0/24","2001:db8::/32"]]. *)
     last_modified : Ptime.t option;
         (** Deprecated, use [modified_at] instead. End of life: November 1, 2026.
 
@@ -309,9 +309,7 @@ module Create_domain : sig
         (** Delivery modes to onboard the domain through. *)
     domain : string;  (** The email domain to protect. *)
     drop_dispositions : Disposition_label.t list;
-        [@ocaml.doc
-          "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
-           \"SPAM\"]]."]
+        (** Dispositions to drop instead of delivering, e.g. [["MALICIOUS", "SPAM"]]. *)
     folder : Scannable_folder.t option option;
         (** The mailbox folder to scan, for API-scanning domains.
 
@@ -321,18 +319,15 @@ module Create_domain : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list;
-        [@ocaml.doc
-          "Source IP ranges mail is accepted from. Any other source is \
-           rejected.\n\n\
-           Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
+        (** Source IP ranges mail is accepted from. Any other source is rejected.
+
+Example: [["192.0.2.0/24","2001:db8::/32"]]. *)
     lookback_hops : int option option;
         (** Number of hops to trace back through received headers when reconstructing the original message (1-20).
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     regions : Region.t list;
-        [@ocaml.doc
-          "Regions that process messages for this domain, e.g. [[\"GLOBAL\"]] \
-           or [[\"US\"]]."]
+        (** Regions that process messages for this domain, e.g. [["GLOBAL"]] or [["US"]]. *)
     require_tls_inbound : bool option option;
         (** Require TLS on inbound connections.
 
@@ -405,9 +400,7 @@ module Bulk_apply_body_patches_item : sig
     allowed_delivery_modes : Delivery_mode.t list option;
         (** Delivery modes to onboard the domain through. *)
     drop_dispositions : Disposition_label.t list option;
-        [@ocaml.doc
-          "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
-           \"SPAM\"]]."]
+        (** Dispositions to drop instead of delivering, e.g. [["MALICIOUS", "SPAM"]]. *)
     folder : Scannable_folder.t option option;
         (** The mailbox folder to scan, for API-scanning domains.
 
@@ -417,16 +410,13 @@ module Bulk_apply_body_patches_item : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list option;
-        [@ocaml.doc
-          "Source IP ranges mail is accepted from. Any other source is \
-           rejected.\n\n\
-           Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
+        (** Source IP ranges mail is accepted from. Any other source is rejected.
+
+Example: [["192.0.2.0/24","2001:db8::/32"]]. *)
     lookback_hops : int option;
         (** Number of hops to trace back through received headers when reconstructing the original message (1-20). *)
     regions : Region.t list option;
-        [@ocaml.doc
-          "Regions that process messages for this domain, e.g. [[\"GLOBAL\"]] \
-           or [[\"US\"]]."]
+        (** Regions that process messages for this domain, e.g. [["GLOBAL"]] or [["US"]]. *)
     require_tls_inbound : bool option;
         (** Require TLS on inbound connections. *)
     require_tls_outbound : bool option;
@@ -465,9 +455,7 @@ module Bulk_apply_body_puts_item : sig
     allowed_delivery_modes : Delivery_mode.t list;
         (** Delivery modes to onboard the domain through. *)
     drop_dispositions : Disposition_label.t list;
-        [@ocaml.doc
-          "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
-           \"SPAM\"]]."]
+        (** Dispositions to drop instead of delivering, e.g. [["MALICIOUS", "SPAM"]]. *)
     folder : Scannable_folder.t option option;
         (** The mailbox folder to scan, for API-scanning domains.
 
@@ -477,18 +465,15 @@ module Bulk_apply_body_puts_item : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list;
-        [@ocaml.doc
-          "Source IP ranges mail is accepted from. Any other source is \
-           rejected.\n\n\
-           Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
+        (** Source IP ranges mail is accepted from. Any other source is rejected.
+
+Example: [["192.0.2.0/24","2001:db8::/32"]]. *)
     lookback_hops : int option option;
         (** Number of hops to trace back through received headers when reconstructing the original message (1-20).
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     regions : Region.t list;
-        [@ocaml.doc
-          "Regions that process messages for this domain, e.g. [[\"GLOBAL\"]] \
-           or [[\"US\"]]."]
+        (** Regions that process messages for this domain, e.g. [["GLOBAL"]] or [["US"]]. *)
     require_tls_inbound : bool option option;
         (** Require TLS on inbound connections.
 
@@ -580,9 +565,7 @@ module Replace_domain : sig
     allowed_delivery_modes : Delivery_mode.t list;
         (** Delivery modes to onboard the domain through. *)
     drop_dispositions : Disposition_label.t list;
-        [@ocaml.doc
-          "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
-           \"SPAM\"]]."]
+        (** Dispositions to drop instead of delivering, e.g. [["MALICIOUS", "SPAM"]]. *)
     folder : Scannable_folder.t option option;
         (** The mailbox folder to scan, for API-scanning domains.
 
@@ -592,18 +575,15 @@ module Replace_domain : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list;
-        [@ocaml.doc
-          "Source IP ranges mail is accepted from. Any other source is \
-           rejected.\n\n\
-           Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
+        (** Source IP ranges mail is accepted from. Any other source is rejected.
+
+Example: [["192.0.2.0/24","2001:db8::/32"]]. *)
     lookback_hops : int option option;
         (** Number of hops to trace back through received headers when reconstructing the original message (1-20).
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     regions : Region.t list;
-        [@ocaml.doc
-          "Regions that process messages for this domain, e.g. [[\"GLOBAL\"]] \
-           or [[\"US\"]]."]
+        (** Regions that process messages for this domain, e.g. [["GLOBAL"]] or [["US"]]. *)
     require_tls_inbound : bool option option;
         (** Require TLS on inbound connections.
 
@@ -643,9 +623,7 @@ module Update_domain : sig
     allowed_delivery_modes : Delivery_mode.t list option;
         (** Delivery modes to onboard the domain through. *)
     drop_dispositions : Disposition_label.t list option;
-        [@ocaml.doc
-          "Dispositions to drop instead of delivering, e.g. [[\"MALICIOUS\", \
-           \"SPAM\"]]."]
+        (** Dispositions to drop instead of delivering, e.g. [["MALICIOUS", "SPAM"]]. *)
     folder : Scannable_folder.t option option;
         (** The mailbox folder to scan, for API-scanning domains.
 
@@ -655,16 +633,13 @@ module Update_domain : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     ip_restrictions : string list option;
-        [@ocaml.doc
-          "Source IP ranges mail is accepted from. Any other source is \
-           rejected.\n\n\
-           Example: [[\"192.0.2.0/24\",\"2001:db8::/32\"]]."]
+        (** Source IP ranges mail is accepted from. Any other source is rejected.
+
+Example: [["192.0.2.0/24","2001:db8::/32"]]. *)
     lookback_hops : int option;
         (** Number of hops to trace back through received headers when reconstructing the original message (1-20). *)
     regions : Region.t list option;
-        [@ocaml.doc
-          "Regions that process messages for this domain, e.g. [[\"GLOBAL\"]] \
-           or [[\"US\"]]."]
+        (** Regions that process messages for this domain, e.g. [["GLOBAL"]] or [["US"]]. *)
     require_tls_inbound : bool option;
         (** Require TLS on inbound connections. *)
     require_tls_outbound : bool option;

@@ -134,13 +134,12 @@ end
 
 val list :
   account_id:string -> unit -> Organization.t list Cloudflare_runtime.op
-[@@ocaml.doc
-  "List account organizations.\n\n\
-   Retrieve a list of the organizations that \"contain\" this account or are \
-   managing it.\n\n\
-   The returned list will be in order from \"root\" to \"leaf\", where the \
-   \"leaf\" will be the organization that {e immediately} contains the \
-   specified account.\n\n\
-   {b Request:} [GET /accounts/{account_id}/organizations]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Account \
-   Settings Read."]
+(** List account organizations.
+
+Retrieve a list of the organizations that "contain" this account or are managing it.
+
+The returned list will be in order from "root" to "leaf", where the "leaf" will be the organization that {e immediately} contains the specified account.
+
+{b Request:} [GET /accounts/{account_id}/organizations]
+
+{b Accepted API token permissions} (at least one required){b :} Account Settings Read. *)

@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** Members specific to [type = "Org"] in {!Addin_auth.t}. *)
 module Addin_auth_Org : sig
   type t = { allowed_microsoft_organizations : string list }
 
@@ -17,7 +18,6 @@ module Addin_auth_Org : sig
   val make : allowed_microsoft_organizations:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"Org\"] in {!Addin_auth.t}."]
 
 (** Type of the [auth_requirements] member of {!Addin_account_mapping.t}. *)
 module Addin_auth : sig

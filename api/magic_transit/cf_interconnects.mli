@@ -257,13 +257,14 @@ Example: [2017-06-14T05:20:00Z]. *)
 
 Example: [pni_ord]. *)
     version : string option;
-        [@ocaml.doc
-          "Immutable interconnect version configured at creation time. One of:\n\n\
-           {ul\n\
-           {- \"1\"}\n\
-           {- \"1.5\"}\n\
-           {- \"2\"}}\n\n\
-           Example: [1.5]."]
+        (** Immutable interconnect version configured at creation time. One of:
+
+{ul
+{- "1"}
+{- "1.5"}
+{- "2"}}
+
+Example: [1.5]. *)
     virtual_port_reservation_id : string option;
   }
 

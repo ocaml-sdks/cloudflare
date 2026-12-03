@@ -32,9 +32,9 @@ end
 module Queues_config_rules_item : sig
   type t = {
     actions : R2_action.t list;
-        [@ocaml.doc
-          "Array of R2 object actions that will trigger notifications.\n\n\
-           Example: [[\"PutObject\",\"CopyObject\"]]."]
+        (** Array of R2 object actions that will trigger notifications.
+
+Example: [["PutObject","CopyObject"]]. *)
     description : string option;
         (** A description that can be used to identify the event notification rule after creation.
 
@@ -137,9 +137,9 @@ end
 module Rule : sig
   type t = {
     actions : R2_action.t list;
-        [@ocaml.doc
-          "Array of R2 object actions that will trigger notifications.\n\n\
-           Example: [[\"PutObject\",\"CopyObject\"]]."]
+        (** Array of R2 object actions that will trigger notifications.
+
+Example: [["PutObject","CopyObject"]]. *)
     description : string option;
         (** A description that can be used to identify the event notification rule after creation.
 

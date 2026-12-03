@@ -12,14 +12,9 @@
 module Worker_transformations_result : sig
   type t = {
     allowed_origins : string list option;
-        [@ocaml.doc
-          "Origins that source images may be fetched from, without a protocol, \
-           e.g. [images.example.com], [*.example.com] or \
-           [images.example.com/uploads/]. When set, only these origins are \
-           allowed, so include the Worker's own hostname if it serves the \
-           images. Omit to allow only images from the zone of the request. Use \
-           [[\"*\"]] to allow any origin. Ignored when [enabled] is [false].\n\n\
-           Example: [[\"images.example.com\"]]."]
+        (** Origins that source images may be fetched from, without a protocol, e.g. [images.example.com], [*.example.com] or [images.example.com/uploads/]. When set, only these origins are allowed, so include the Worker's own hostname if it serves the images. Omit to allow only images from the zone of the request. Use [["*"]] to allow any origin. Ignored when [enabled] is [false].
+
+Example: [["images.example.com"]]. *)
     enabled : bool;
         (** Whether URL transformations are enabled for the Worker. Set to [false] to disable them, overriding the zone-level setting.
 
@@ -42,14 +37,9 @@ end
 module Worker_transformations : sig
   type t = {
     allowed_origins : string list option;
-        [@ocaml.doc
-          "Origins that source images may be fetched from, without a protocol, \
-           e.g. [images.example.com], [*.example.com] or \
-           [images.example.com/uploads/]. When set, only these origins are \
-           allowed, so include the Worker's own hostname if it serves the \
-           images. Omit to allow only images from the zone of the request. Use \
-           [[\"*\"]] to allow any origin. Ignored when [enabled] is [false].\n\n\
-           Example: [[\"images.example.com\"]]."]
+        (** Origins that source images may be fetched from, without a protocol, e.g. [images.example.com], [*.example.com] or [images.example.com/uploads/]. When set, only these origins are allowed, so include the Worker's own hostname if it serves the images. Omit to allow only images from the zone of the request. Use [["*"]] to allow any origin. Ignored when [enabled] is [false].
+
+Example: [["images.example.com"]]. *)
     enabled : bool;
         (** Whether URL transformations are enabled for the Worker. Set to [false] to disable them, overriding the zone-level setting.
 

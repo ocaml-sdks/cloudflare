@@ -146,27 +146,25 @@ module Global_acceleration : sig
 
 Example: [true]. *)
     api_endpoints : string list;
-        [@ocaml.doc
-          "IP:port entries for the API endpoints.\n\n\
-           Example: [[\"198.51.100.1:443\"]]."]
+        (** IP:port entries for the API endpoints.
+
+Example: [["198.51.100.1:443"]]. *)
     autoswitch : bool option;
         (** Automatically switch Global Acceleration regions based on device location. Defaults to false when not provided.
 
 Example: [true]. *)
     enabled : bool;
-        [@ocaml.doc
-          "Global acceleration settings are used only when \"enabled\".\n\n\
-           Example: [true]."]
+        (** Global acceleration settings are used only when "enabled".
+
+Example: [true]. *)
     masque_endpoints : string list;
-        [@ocaml.doc
-          "IP:port entries for the MASQUE tunnel endpoints. Either \
-           wireguard_endpoints or masque_endpoints must be provided.\n\n\
-           Example: [[\"198.51.100.1:443\"]]."]
+        (** IP:port entries for the MASQUE tunnel endpoints. Either wireguard_endpoints or masque_endpoints must be provided.
+
+Example: [["198.51.100.1:443"]]. *)
     wireguard_endpoints : string list;
-        [@ocaml.doc
-          "IP:port entries for the WireGuard tunnel endpoints. Either \
-           wireguard_endpoints or masque_endpoints must be provided.\n\n\
-           Example: [[\"198.51.100.1:2408\"]]."]
+        (** IP:port entries for the WireGuard tunnel endpoints. Either wireguard_endpoints or masque_endpoints must be provided.
+
+Example: [["198.51.100.1:2408"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -290,10 +288,9 @@ end
 module Virtual_networks : sig
   type t = {
     allowed : string list;
-        [@ocaml.doc
-          "List of virtual network IDs the device is allowed to access. When \
-           virtual_networks is set, at least one entry is required.\n\n\
-           Example: [[\"f174e90a-fafe-4643-bbbc-4a0ed4fc8415\"]]."]
+        (** List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.
+
+Example: [["f174e90a-fafe-4643-bbbc-4a0ed4fc8415"]]. *)
     default : string;
         (** The default virtual network ID. Must be included in the [allowed] list.
 
@@ -380,13 +377,9 @@ Example: [30]. *)
 
 Example: [24]. *)
     match_ : string option;
-        [@ocaml.doc
-          "The wirefilter expression to match devices. Available values: \
-           \"identity.email\", \"identity.groups.id\", \
-           \"identity.groups.name\", \"identity.groups.email\", \
-           \"identity.service_token_uuid\", \"identity.saml_attributes\", \
-           \"network\", \"os.name\", \"os.version\", \"device.tags\".\n\n\
-           Example: [identity.email == \"test@cloudflare.com\"]."]
+        (** The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service_token_uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".
+
+Example: [identity.email == "test@cloudflare.com"]. *)
     name : string option;
         (** The name of the device settings profile.
 
@@ -668,13 +661,9 @@ Example: [24].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     match_ : string option;
-        [@ocaml.doc
-          "The wirefilter expression to match devices. Available values: \
-           \"identity.email\", \"identity.groups.id\", \
-           \"identity.groups.name\", \"identity.groups.email\", \
-           \"identity.service_token_uuid\", \"identity.saml_attributes\", \
-           \"network\", \"os.name\", \"os.version\", \"device.tags\".\n\n\
-           Example: [identity.email == \"test@cloudflare.com\"]."]
+        (** The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service_token_uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".
+
+Example: [identity.email == "test@cloudflare.com"]. *)
     name : string;
         (** The name of the device settings profile.
 
@@ -837,13 +826,9 @@ Example: [24].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     match_ : string option;
-        [@ocaml.doc
-          "The wirefilter expression to match devices. Available values: \
-           \"identity.email\", \"identity.groups.id\", \
-           \"identity.groups.name\", \"identity.groups.email\", \
-           \"identity.service_token_uuid\", \"identity.saml_attributes\", \
-           \"network\", \"os.name\", \"os.version\", \"device.tags\".\n\n\
-           Example: [identity.email == \"test@cloudflare.com\"]."]
+        (** The wirefilter expression to match devices. Available values: "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.service_token_uuid", "identity.saml_attributes", "network", "os.name", "os.version", "device.tags".
+
+Example: [identity.email == "test@cloudflare.com"]. *)
     name : string option;
         (** The name of the device settings profile.
 

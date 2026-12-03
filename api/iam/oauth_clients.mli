@@ -122,9 +122,9 @@ end
 module Oauth_client : sig
   type t = {
     allowed_cors_origins : string list option;
-        [@ocaml.doc
-          "Array of allowed CORS origins.\n\n\
-           Example: [[\"https://example.com\"]]."]
+        (** Array of allowed CORS origins.
+
+Example: [["https://example.com"]]. *)
     client_name : string option;
         (** Human-readable name of the OAuth client.
 
@@ -134,46 +134,37 @@ Example: [My OAuth App]. *)
 
 Example: [https://example.com]. *)
     grant_types : Oauth_client_grant_types_item.t list option;
-        [@ocaml.doc
-          "Array of OAuth grant types the client is allowed to use. \
-           [authorization_code] is required; [refresh_token] may be included \
-           optionally.\n\n\
-           Example: [[\"authorization_code\",\"refresh_token\"]]."]
+        (** Array of OAuth grant types the client is allowed to use. [authorization_code] is required; [refresh_token] may be included optionally.
+
+Example: [["authorization_code","refresh_token"]]. *)
     logo_uri : string option;
         (** URL of the client's logo.
 
 Example: [https://example.com/logo.png]. *)
     optional_scopes : string list option;
-        [@ocaml.doc
-          "Scopes that the authorizing user may decline during consent. Each \
-           value must also appear in [scopes]. The scopes [openid], [offline], \
-           and [offline_access] cannot be optional.\n\n\
-           Example: [[\"account.write\"]]."]
+        (** Scopes that the authorizing user may decline during consent. Each value must also appear in [scopes]. The scopes [openid], [offline], and [offline_access] cannot be optional.
+
+Example: [["account.write"]]. *)
     policy_uri : string option;
         (** URL that points to a privacy policy document.
 
 Example: [https://example.com/privacy]. *)
     post_logout_redirect_uris : string list option;
-        [@ocaml.doc
-          "Array of allowed post-logout redirect URIs.\n\n\
-           Example: [[\"https://example.com/logout\"]]."]
+        (** Array of allowed post-logout redirect URIs.
+
+Example: [["https://example.com/logout"]]. *)
     redirect_uris : string list option;
-        [@ocaml.doc
-          "Array of allowed redirect URIs for the client.\n\n\
-           Example: [[\"https://example.com/callback\"]]."]
+        (** Array of allowed redirect URIs for the client.
+
+Example: [["https://example.com/callback"]]. *)
     response_types : Oauth_client_response_types_item.t list option;
-        [@ocaml.doc
-          "Array of OAuth response types the client is allowed to use.\n\n\
-           Example: [[\"code\"]]."]
+        (** Array of OAuth response types the client is allowed to use.
+
+Example: [["code"]]. *)
     scopes : string list option;
-        [@ocaml.doc
-          "Array of OAuth scopes the client is allowed to request. \
-           Colon-delimited scopes are not accepted. Dot-delimited scopes are \
-           validated against available OAuth API scopes; simple identity \
-           scopes are allowed. Protocol scopes [offline_access] and [openid] \
-           are added or removed automatically based on [grant_types] and \
-           [response_types].\n\n\
-           Example: [[\"account.read\"]]."]
+        (** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes [offline_access] and [openid] are added or removed automatically based on [grant_types] and [response_types].
+
+Example: [["account.read"]]. *)
     token_endpoint_auth_method :
       Oauth_client_token_endpoint_auth_method.t option;
         (** The authentication method the client uses at the token endpoint.
@@ -244,9 +235,9 @@ end
 module Oauth_client_create_request : sig
   type t = {
     allowed_cors_origins : string list option;
-        [@ocaml.doc
-          "Array of allowed CORS origins.\n\n\
-           Example: [[\"https://example.com\"]]."]
+        (** Array of allowed CORS origins.
+
+Example: [["https://example.com"]]. *)
     client_name : string;
         (** Human-readable name of the OAuth client.
 
@@ -256,46 +247,37 @@ Example: [My OAuth App]. *)
 
 Example: [https://example.com]. *)
     grant_types : Oauth_client_grant_types_item.t list;
-        [@ocaml.doc
-          "Array of OAuth grant types the client is allowed to use. \
-           [authorization_code] is required; [refresh_token] may be included \
-           optionally.\n\n\
-           Example: [[\"authorization_code\",\"refresh_token\"]]."]
+        (** Array of OAuth grant types the client is allowed to use. [authorization_code] is required; [refresh_token] may be included optionally.
+
+Example: [["authorization_code","refresh_token"]]. *)
     logo_uri : string option;
         (** URL of the client's logo.
 
 Example: [https://example.com/logo.png]. *)
     optional_scopes : string list option;
-        [@ocaml.doc
-          "Scopes that the authorizing user may decline during consent. Each \
-           value must also appear in [scopes]. The scopes [openid], [offline], \
-           and [offline_access] cannot be optional.\n\n\
-           Example: [[\"account.write\"]]."]
+        (** Scopes that the authorizing user may decline during consent. Each value must also appear in [scopes]. The scopes [openid], [offline], and [offline_access] cannot be optional.
+
+Example: [["account.write"]]. *)
     policy_uri : string option;
         (** URL that points to a privacy policy document.
 
 Example: [https://example.com/privacy]. *)
     post_logout_redirect_uris : string list option;
-        [@ocaml.doc
-          "Array of allowed post-logout redirect URIs.\n\n\
-           Example: [[\"https://example.com/logout\"]]."]
+        (** Array of allowed post-logout redirect URIs.
+
+Example: [["https://example.com/logout"]]. *)
     redirect_uris : string list;
-        [@ocaml.doc
-          "Array of allowed redirect URIs for the client.\n\n\
-           Example: [[\"https://example.com/callback\"]]."]
+        (** Array of allowed redirect URIs for the client.
+
+Example: [["https://example.com/callback"]]. *)
     response_types : Oauth_client_response_types_item.t list;
-        [@ocaml.doc
-          "Array of OAuth response types the client is allowed to use.\n\n\
-           Example: [[\"code\"]]."]
+        (** Array of OAuth response types the client is allowed to use.
+
+Example: [["code"]]. *)
     scopes : string list;
-        [@ocaml.doc
-          "Array of OAuth scopes the client is allowed to request. \
-           Colon-delimited scopes are not accepted. Dot-delimited scopes are \
-           validated against available OAuth API scopes; simple identity \
-           scopes are allowed. Protocol scopes [offline_access] and [openid] \
-           are added or removed automatically based on [grant_types] and \
-           [response_types].\n\n\
-           Example: [[\"account.read\"]]."]
+        (** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes [offline_access] and [openid] are added or removed automatically based on [grant_types] and [response_types].
+
+Example: [["account.read"]]. *)
     token_endpoint_auth_method : Oauth_client_token_endpoint_auth_method.t;
         (** The authentication method the client uses at the token endpoint.
 
@@ -332,9 +314,9 @@ end
 module Oauth_client_with_secret : sig
   type t = {
     allowed_cors_origins : string list option;
-        [@ocaml.doc
-          "Array of allowed CORS origins.\n\n\
-           Example: [[\"https://example.com\"]]."]
+        (** Array of allowed CORS origins.
+
+Example: [["https://example.com"]]. *)
     client_name : string option;
         (** Human-readable name of the OAuth client.
 
@@ -344,46 +326,37 @@ Example: [My OAuth App]. *)
 
 Example: [https://example.com]. *)
     grant_types : Oauth_client_grant_types_item.t list option;
-        [@ocaml.doc
-          "Array of OAuth grant types the client is allowed to use. \
-           [authorization_code] is required; [refresh_token] may be included \
-           optionally.\n\n\
-           Example: [[\"authorization_code\",\"refresh_token\"]]."]
+        (** Array of OAuth grant types the client is allowed to use. [authorization_code] is required; [refresh_token] may be included optionally.
+
+Example: [["authorization_code","refresh_token"]]. *)
     logo_uri : string option;
         (** URL of the client's logo.
 
 Example: [https://example.com/logo.png]. *)
     optional_scopes : string list option;
-        [@ocaml.doc
-          "Scopes that the authorizing user may decline during consent. Each \
-           value must also appear in [scopes]. The scopes [openid], [offline], \
-           and [offline_access] cannot be optional.\n\n\
-           Example: [[\"account.write\"]]."]
+        (** Scopes that the authorizing user may decline during consent. Each value must also appear in [scopes]. The scopes [openid], [offline], and [offline_access] cannot be optional.
+
+Example: [["account.write"]]. *)
     policy_uri : string option;
         (** URL that points to a privacy policy document.
 
 Example: [https://example.com/privacy]. *)
     post_logout_redirect_uris : string list option;
-        [@ocaml.doc
-          "Array of allowed post-logout redirect URIs.\n\n\
-           Example: [[\"https://example.com/logout\"]]."]
+        (** Array of allowed post-logout redirect URIs.
+
+Example: [["https://example.com/logout"]]. *)
     redirect_uris : string list option;
-        [@ocaml.doc
-          "Array of allowed redirect URIs for the client.\n\n\
-           Example: [[\"https://example.com/callback\"]]."]
+        (** Array of allowed redirect URIs for the client.
+
+Example: [["https://example.com/callback"]]. *)
     response_types : Oauth_client_response_types_item.t list option;
-        [@ocaml.doc
-          "Array of OAuth response types the client is allowed to use.\n\n\
-           Example: [[\"code\"]]."]
+        (** Array of OAuth response types the client is allowed to use.
+
+Example: [["code"]]. *)
     scopes : string list option;
-        [@ocaml.doc
-          "Array of OAuth scopes the client is allowed to request. \
-           Colon-delimited scopes are not accepted. Dot-delimited scopes are \
-           validated against available OAuth API scopes; simple identity \
-           scopes are allowed. Protocol scopes [offline_access] and [openid] \
-           are added or removed automatically based on [grant_types] and \
-           [response_types].\n\n\
-           Example: [[\"account.read\"]]."]
+        (** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes [offline_access] and [openid] are added or removed automatically based on [grant_types] and [response_types].
+
+Example: [["account.read"]]. *)
     token_endpoint_auth_method :
       Oauth_client_token_endpoint_auth_method.t option;
         (** The authentication method the client uses at the token endpoint.
@@ -459,9 +432,9 @@ end
 module Oauth_client_update_request : sig
   type t = {
     allowed_cors_origins : string list option;
-        [@ocaml.doc
-          "Array of allowed CORS origins.\n\n\
-           Example: [[\"https://example.com\"]]."]
+        (** Array of allowed CORS origins.
+
+Example: [["https://example.com"]]. *)
     client_name : string option;
         (** Human-readable name of the OAuth client.
 
@@ -471,46 +444,37 @@ Example: [My OAuth App]. *)
 
 Example: [https://example.com]. *)
     grant_types : Oauth_client_grant_types_item.t list option;
-        [@ocaml.doc
-          "Array of OAuth grant types the client is allowed to use. \
-           [authorization_code] is required; [refresh_token] may be included \
-           optionally.\n\n\
-           Example: [[\"authorization_code\",\"refresh_token\"]]."]
+        (** Array of OAuth grant types the client is allowed to use. [authorization_code] is required; [refresh_token] may be included optionally.
+
+Example: [["authorization_code","refresh_token"]]. *)
     logo_uri : string option;
         (** URL of the client's logo.
 
 Example: [https://example.com/logo.png]. *)
     optional_scopes : string list option;
-        [@ocaml.doc
-          "Scopes that the authorizing user may decline during consent. Each \
-           value must also appear in [scopes]. The scopes [openid], [offline], \
-           and [offline_access] cannot be optional.\n\n\
-           Example: [[\"account.write\"]]."]
+        (** Scopes that the authorizing user may decline during consent. Each value must also appear in [scopes]. The scopes [openid], [offline], and [offline_access] cannot be optional.
+
+Example: [["account.write"]]. *)
     policy_uri : string option;
         (** URL that points to a privacy policy document.
 
 Example: [https://example.com/privacy]. *)
     post_logout_redirect_uris : string list option;
-        [@ocaml.doc
-          "Array of allowed post-logout redirect URIs.\n\n\
-           Example: [[\"https://example.com/logout\"]]."]
+        (** Array of allowed post-logout redirect URIs.
+
+Example: [["https://example.com/logout"]]. *)
     redirect_uris : string list option;
-        [@ocaml.doc
-          "Array of allowed redirect URIs for the client.\n\n\
-           Example: [[\"https://example.com/callback\"]]."]
+        (** Array of allowed redirect URIs for the client.
+
+Example: [["https://example.com/callback"]]. *)
     response_types : Oauth_client_response_types_item.t list option;
-        [@ocaml.doc
-          "Array of OAuth response types the client is allowed to use.\n\n\
-           Example: [[\"code\"]]."]
+        (** Array of OAuth response types the client is allowed to use.
+
+Example: [["code"]]. *)
     scopes : string list option;
-        [@ocaml.doc
-          "Array of OAuth scopes the client is allowed to request. \
-           Colon-delimited scopes are not accepted. Dot-delimited scopes are \
-           validated against available OAuth API scopes; simple identity \
-           scopes are allowed. Protocol scopes [offline_access] and [openid] \
-           are added or removed automatically based on [grant_types] and \
-           [response_types].\n\n\
-           Example: [[\"account.read\"]]."]
+        (** Array of OAuth scopes the client is allowed to request. Colon-delimited scopes are not accepted. Dot-delimited scopes are validated against available OAuth API scopes; simple identity scopes are allowed. Protocol scopes [offline_access] and [openid] are added or removed automatically based on [grant_types] and [response_types].
+
+Example: [["account.read"]]. *)
     token_endpoint_auth_method :
       Oauth_client_token_endpoint_auth_method.t option;
         (** The authentication method the client uses at the token endpoint.

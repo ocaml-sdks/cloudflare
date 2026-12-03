@@ -111,11 +111,9 @@ end
 module Run_body : sig
   type t = {
     input : Jsont.json;
-        [@ocaml.doc
-          "JSON object containing the selected model's input fields, such as \
-           prompt or messages. Do not include model or options inside this \
-           object.\n\n\
-           Example: [{\"prompt\":\"Tell me a joke\"}]."]
+        (** JSON object containing the selected model's input fields, such as prompt or messages. Do not include model or options inside this object.
+
+Example: [{"prompt":"Tell me a joke"}]. *)
     model : string;
         (** The AI model to execute (e.g., \@cf/google/gemma-4-26b-a4b-it, openai/gpt-5.5, anthropic/claude-opus-4.7)
 

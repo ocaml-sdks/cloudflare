@@ -384,9 +384,7 @@ module Submitted_abuse_report_detail : sig
     comments : string option;
         (** Additional comments supplied with the report. *)
     court : string option;
-        [@ocaml.doc
-          "The string \"on\" when a court proceeding applies to the report; \
-           otherwise omitted."]
+        (** The string "on" when a court proceeding applies to the report; otherwise omitted. *)
     destination_ips : string list option;
         (** Destination IP addresses supplied with a network abuse report. *)
     dsa_attestation : bool;
@@ -416,14 +414,10 @@ module Submitted_abuse_report_detail : sig
         (** Additional abuse classifications supplied with the report. *)
     title : string option;  (** Title supplied with the report. *)
     udrp : string option;
-        [@ocaml.doc
-          "The string \"on\" when a UDRP proceeding applies to the report; \
-           otherwise omitted."]
+        (** The string "on" when a UDRP proceeding applies to the report; otherwise omitted. *)
     urls : string list;  (** URLs supplied with the report. *)
     urs : string option;
-        [@ocaml.doc
-          "The string \"on\" when a URS proceeding applies to the report; \
-           otherwise omitted."]
+        (** The string "on" when a URS proceeding applies to the report; otherwise omitted. *)
   }
 
   val jsont : t Jsont.t
@@ -463,6 +457,7 @@ module Submitted_abuse_report_detail : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [act = "abuse_dmca"] in {!Submit_report_request.t}. *)
 module Dmca_report : sig
   type t = {
     address1 : string;
@@ -505,9 +500,8 @@ module Dmca_report : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [act = \"abuse_dmca\"] in {!Submit_report_request.t}."]
 
+(** Members specific to [act = "abuse_trademark"] in {!Submit_report_request.t}. *)
 module Trademark_report : sig
   type t = {
     host_notification : string;
@@ -535,9 +529,6 @@ module Trademark_report : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [act = \"abuse_trademark\"] in \
-   {!Submit_report_request.t}."]
 
 (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
 module General_report_host_notification : sig
@@ -556,6 +547,7 @@ module General_report_host_notification : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [act = "abuse_general"] in {!Submit_report_request.t}. *)
 module General_report : sig
   type t = {
     destination_ips : string option;
@@ -586,9 +578,8 @@ module General_report : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [act = \"abuse_general\"] in {!Submit_report_request.t}."]
 
+(** Members specific to [act = "abuse_phishing"] in {!Submit_report_request.t}. *)
 module Phishing_report : sig
   type t = {
     host_notification : General_report_host_notification.t;
@@ -613,9 +604,6 @@ module Phishing_report : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [act = \"abuse_phishing\"] in \
-   {!Submit_report_request.t}."]
 
 (** Notification type based on the abuse type. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
 module Csam_report_ncmec_notification : sig
@@ -652,6 +640,7 @@ module Csam_report_owner_notification : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [act = "abuse_children"] in {!Submit_report_request.t}. *)
 module Csam_report : sig
   type t = {
     country : string option;
@@ -679,10 +668,8 @@ module Csam_report : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [act = \"abuse_children\"] in \
-   {!Submit_report_request.t}."]
 
+(** Members specific to [act = "abuse_threat"] in {!Submit_report_request.t}. *)
 module Threat_report : sig
   type t = {
     host_notification : General_report_host_notification.t;
@@ -704,9 +691,8 @@ module Threat_report : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [act = \"abuse_threat\"] in {!Submit_report_request.t}."]
 
+(** Members specific to [act = "abuse_registrar_whois"] in {!Submit_report_request.t}. *)
 module Registrar_whois_report : sig
   type t = {
     owner_notification : Csam_report_owner_notification.t;
@@ -725,10 +711,8 @@ module Registrar_whois_report : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [act = \"abuse_registrar_whois\"] in \
-   {!Submit_report_request.t}."]
 
+(** Members specific to [act = "abuse_ncsei"] in {!Submit_report_request.t}. *)
 module Ncsei_report : sig
   type t = {
     country : string option;
@@ -753,8 +737,6 @@ module Ncsei_report : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [act = \"abuse_ncsei\"] in {!Submit_report_request.t}."]
 
 (** Request body of {!val-create}. *)
 module Submit_report_request : sig

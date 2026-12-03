@@ -12,15 +12,13 @@
 module Create_webhook_jobs_request : sig
   type t = {
     finding_instance_ids : string list;
-        [@ocaml.doc
-          "Array of finding instance IDs to send to the webhooks.\n\n\
-           Example: \
-           [[\"770e8400-e29b-41d4-a716-446655440002\",\"660e8400-e29b-41d4-a716-446655440001\"]]."]
+        (** Array of finding instance IDs to send to the webhooks.
+
+Example: [["770e8400-e29b-41d4-a716-446655440002","660e8400-e29b-41d4-a716-446655440001"]]. *)
     webhook_ids : string list;
-        [@ocaml.doc
-          "Array of webhook IDs to trigger jobs for.\n\n\
-           Example: \
-           [[\"550e8400-e29b-41d4-a716-446655440000\",\"660e8400-e29b-41d4-a716-446655440001\"]]."]
+        (** Array of webhook IDs to trigger jobs for.
+
+Example: [["550e8400-e29b-41d4-a716-446655440000","660e8400-e29b-41d4-a716-446655440001"]]. *)
   }
 
   val jsont : t Jsont.t

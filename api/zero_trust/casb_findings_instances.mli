@@ -62,10 +62,9 @@ end
 module Asset : sig
   type t = {
     category : Asset_category.t;
-        [@ocaml.doc
-          "Category information for an asset.\n\n\
-           Example: \
-           [{\"id\":\"1a78cbf3-b98f-4289-b1f2-22db64130f4f\",\"service\":null,\"type\":\"file\",\"vendor\":\"Slack\"}]."]
+        (** Category information for an asset.
+
+Example: [{"id":"1a78cbf3-b98f-4289-b1f2-22db64130f4f","service":null,"type":"file","vendor":"Slack"}]. *)
     external_id : string;
         (** External identifier from the source system.
 
@@ -117,10 +116,9 @@ Example: [2025-03-18T17:25:38.695977Z]. *)
 
 Example: [2025-03-18T17:25:38.695977Z]. *)
     entry_ids : string list;
-        [@ocaml.doc
-          "DLP Entry IDs.\n\n\
-           Example: \
-           [[\"21befc68-a297-4090-ac10-17a051b901cd\",\"d6dd1e16-f78c-401a-b564-45c4e44aa467\"]]."]
+        (** DLP Entry IDs.
+
+Example: [["21befc68-a297-4090-ac10-17a051b901cd","d6dd1e16-f78c-401a-b564-45c4e44aa467"]]. *)
     id : string option;
         (** Unique identifier for the DLP context.
 
@@ -399,9 +397,9 @@ end
 module Finding_instance_bulk_action_request : sig
   type t = {
     check_instances : string list;
-        [@ocaml.doc
-          "A list of finding instance IDs to pass along.\n\n\
-           Example: [[\"497f6eca-6276-4993-bfeb-53cbbbba6f08\"]]."]
+        (** A list of finding instance IDs to pass along.
+
+Example: [["497f6eca-6276-4993-bfeb-53cbbbba6f08"]]. *)
   }
 
   val jsont : t Jsont.t

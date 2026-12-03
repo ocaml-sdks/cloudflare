@@ -710,26 +710,21 @@ val get :
   ?order:Get_order.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get logs and status from instance.\n\n\
-   Retrieves logs and execution status for a specific workflow instance.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Workers \
-   Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers \
-   Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, \
-   Individual Workers Content Read-Only, Individual Workers Admin, Granular \
-   Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers \
-   Scripts Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param instance_id Instance identifier. User-created instances match \
-   [^[a-zA-Z0-9_][a-zA-Z0-9-_]*$] (max 100 characters); cron-triggered \
-   instances can use a longer, system-generated id derived from the cron \
-   expression.\n\n\
-   @param simple When true, omits step details and returns only metadata with \
-   step_count.\n\n\
-   @param order Step ordering: \"asc\" (default, oldest first) or \"desc\" \
-   (newest first)."]
+(** Get logs and status from instance.
+
+Retrieves logs and execution status for a specific workflow instance.
+
+{b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param instance_id Instance identifier. User-created instances match [^[a-zA-Z0-9_][a-zA-Z0-9-_]*$] (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression.
+
+@param simple When true, omits step details and returns only metadata with step_count.
+
+@param order Step ordering: "asc" (default, oldest first) or "desc" (newest first). *)
 
 val delete :
   account_id:string ->

@@ -59,48 +59,36 @@ val preview :
   body:Query_preview.t ->
   unit ->
   Preview_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Create a custom waiting room page preview.\n\n\
-   Creates a waiting room page preview. Upload a custom waiting room page for \
-   preview. You will receive a preview URL in the form \
-   [http://waitingrooms.dev/preview/<uuid>]. You can use the following query \
-   parameters to change the state of the preview:\n\n\
-   {ol\n\
-   {- [force_queue]: Boolean indicating if all users will be queued in the \
-   waiting room and no one will be let into the origin website (also known as \
-   queueAll).}\n\
-   {- [queue_is_full]: Boolean indicating if the waiting room's queue is \
-   currently full and not accepting new users at the moment.}\n\
-   {- [queueing_method]: The queueing method currently used by the waiting \
-   room.\n\n\
-   {ul\n\
-   {- {b fifo} indicates a FIFO queue.}\n\
-   {- {b random} indicates a Random queue.}\n\
-   {- {b passthrough} indicates a Passthrough queue. Keep in mind that the \
-   waiting room page will only be displayed if [force_queue=true] or \
-   [event=prequeueing] \226\128\148 for other cases the request will pass \
-   through to the origin. For our preview, this will be a fake origin website \
-   returning \"Welcome\".}\n\
-   {- {b reject} indicates a Reject queue.}}}\n\
-   {- [event]: Used to preview a waiting room event.\n\n\
-   {ul\n\
-   {- {b none} indicates no event is occurring.}\n\
-   {- {b prequeueing} indicates that an event is prequeueing (between \
-   [prequeue_start_time] and [event_start_time]).}\n\
-   {- {b started} indicates that an event has started (between \
-   [event_start_time] and [event_end_time]).}}}\n\
-   {- [shuffle_at_event_start]: Boolean indicating if the event will shuffle \
-   users in the prequeue when it starts. This can only be set to {b true} if \
-   an event is active ([event] is not {b none}).}}\n\n\
-   For example, you can make a request to \
-   [http://waitingrooms.dev/preview/<uuid>?force_queue=false&queue_is_full=false&queueing_method=random&event=started&shuffle_at_event_start=true] \
-   6. [waitTime]: Non-zero, positive integer indicating the estimated wait \
-   time in minutes. The default value is 10 minutes.\n\n\
-   For example, you can make a request to \
-   [http://waitingrooms.dev/preview/<uuid>?waitTime=50] to configure the \
-   estimated wait time as 50 minutes.\n\n\
-   {b Request:} [POST /zones/{zone_id}/waiting_rooms/preview]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Waiting \
-   Rooms Write.\n\n\
-   {b Plans:} enterprise.\n\n\
-   @param zone_id Identifier."]
+(** Create a custom waiting room page preview.
+
+Creates a waiting room page preview. Upload a custom waiting room page for preview. You will receive a preview URL in the form [http://waitingrooms.dev/preview/<uuid>]. You can use the following query parameters to change the state of the preview:
+
+{ol
+{- [force_queue]: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website (also known as queueAll).}
+{- [queue_is_full]: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment.}
+{- [queueing_method]: The queueing method currently used by the waiting room.
+
+{ul
+{- {b fifo} indicates a FIFO queue.}
+{- {b random} indicates a Random queue.}
+{- {b passthrough} indicates a Passthrough queue. Keep in mind that the waiting room page will only be displayed if [force_queue=true] or [event=prequeueing] — for other cases the request will pass through to the origin. For our preview, this will be a fake origin website returning "Welcome".}
+{- {b reject} indicates a Reject queue.}}}
+{- [event]: Used to preview a waiting room event.
+
+{ul
+{- {b none} indicates no event is occurring.}
+{- {b prequeueing} indicates that an event is prequeueing (between [prequeue_start_time] and [event_start_time]).}
+{- {b started} indicates that an event has started (between [event_start_time] and [event_end_time]).}}}
+{- [shuffle_at_event_start]: Boolean indicating if the event will shuffle users in the prequeue when it starts. This can only be set to {b true} if an event is active ([event] is not {b none}).}}
+
+For example, you can make a request to [http://waitingrooms.dev/preview/<uuid>?force_queue=false&queue_is_full=false&queueing_method=random&event=started&shuffle_at_event_start=true] 6. [waitTime]: Non-zero, positive integer indicating the estimated wait time in minutes. The default value is 10 minutes.
+
+For example, you can make a request to [http://waitingrooms.dev/preview/<uuid>?waitTime=50] to configure the estimated wait time as 50 minutes.
+
+{b Request:} [POST /zones/{zone_id}/waiting_rooms/preview]
+
+{b Accepted API token permissions} (at least one required){b :} Waiting Rooms Write.
+
+{b Plans:} enterprise.
+
+@param zone_id Identifier. *)

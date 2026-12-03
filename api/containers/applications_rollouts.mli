@@ -8,6 +8,11 @@
 
 (** {1 Types} *)
 
+(** Kind of the rollout process. Defaults to "full_auto".
+
+{ul
+{- "full_auto": For rolling rollouts, starts progressing steps upon rollout creation. For new_instances rollouts, advances percentage targets automatically after target-version health is observed.}
+{- "full_manual": Requires manually progressing each step in the rollout using the UpdateRollout's action parameter.}} *)
 module Containers_create_application_rollout_request_kind : sig
   type t =
     | Full_auto
@@ -23,14 +28,6 @@ module Containers_create_application_rollout_request_kind : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Kind of the rollout process. Defaults to \"full_auto\".\n\n\
-   {ul\n\
-   {- \"full_auto\": For rolling rollouts, starts progressing steps upon \
-   rollout creation. For new_instances rollouts, advances percentage targets \
-   automatically after target-version health is observed.}\n\
-   {- \"full_manual\": Requires manually progressing each step in the rollout \
-   using the UpdateRollout's action parameter.}}"]
 
 (** Type of the [step_size] member of {!Rollout_step_request.t}. *)
 module Rollout_step_request_step_size : sig
@@ -64,6 +61,11 @@ module Rollout_step_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Strategy used for the rollout.
+
+{ul
+{- "rolling": Step-based rollout with health gates. Actively replaces instances to reach each step's target percentage.}
+{- "new_instances": Percentage control over version distribution. Version sync actively replaces instances to match the configured percentage. The "full_auto" kind advances through fixed percentage targets after target-version health is observed.}} *)
 module Containers_create_application_rollout_request_strategy : sig
   type t =
     | Rolling
@@ -79,15 +81,6 @@ module Containers_create_application_rollout_request_strategy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Strategy used for the rollout.\n\n\
-   {ul\n\
-   {- \"rolling\": Step-based rollout with health gates. Actively replaces \
-   instances to reach each step's target percentage.}\n\
-   {- \"new_instances\": Percentage control over version distribution. Version \
-   sync actively replaces instances to match the configured percentage. The \
-   \"full_auto\" kind advances through fixed percentage targets after \
-   target-version health is observed.}}"]
 
 (** User-provided SSH public key. *)
 module User_ssh_public_key : sig
@@ -115,6 +108,35 @@ module Environment_variable : sig
 
   val make : name:string -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** The instance type configures vCPU, memory, and disk.
+
+{ul
+{- "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk}
+{- "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk}
+{- "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk}
+{- "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk}
+{- "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk}
+{- "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk}} *)
+module Instance_type : sig
+  type t =
+    | Lite
+    | Basic
+    | Standard_1
+    | Standard_2
+    | Standard_3
+    | Standard_4
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Observability logging settings. *)
@@ -146,34 +168,28 @@ module Modify_user_deployment_configuration : sig
   type t = {
     authorized_keys : User_ssh_public_key.t list option;
     command : string list option;
-        [@ocaml.doc
-          "The command that runs when the container starts, passed to the \
-           entrypoint. You can override this at run-time. If you override only \
-           the command, it gets passed to the default entrypoint specified in \
-           the image.\n\n\
-           Example: [[\"myapp\",\"--default-option\"]]."]
+        (** The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
+
+Example: [["myapp","--default-option"]]. *)
     entrypoint : string list option;
-        [@ocaml.doc
-          "The entry point for the container, specifying the executable to run \
-           when the container starts. You can override this at run-time. If \
-           you do, the default command from the image is ignored. Specify both \
-           entrypoint and command at run-time to completely replace the image \
-           defaults.\n\n\
-           Example: [[\"/bin/bash\"]]."]
+        (** The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
+
+Example: [["/bin/bash"]]. *)
     environment_variables : Environment_variable.t list option;
         (** Container environment variables. *)
     image : string option;  (** Image url. *)
-    instance_type : string option;
-        [@ocaml.doc
-          "The instance type configures vCPU, memory, and disk.\n\n\
-           {ul\n\
-           {- \"lite\": 1/16 vCPU, 256 MiB memory, 2 GB disk}\n\
-           {- \"basic\": 1/4 vCPU, 1 GiB memory, 4 GB disk}\n\
-           {- \"standard-1\": 1/2 vCPU, 4 GiB memory, 8 GB disk}\n\
-           {- \"standard-2\": 1 vCPU, 6 GiB memory, 12 GB disk}\n\
-           {- \"standard-3\": 2 vCPU, 8 GiB memory, 16 GB disk}\n\
-           {- \"standard-4\": 4 vCPU, 12 GiB memory, 20 GB disk}}\n\n\
-           Example: [lite]."]
+    instance_type : Instance_type.t option;
+        (** The instance type configures vCPU, memory, and disk.
+
+{ul
+{- "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk}
+{- "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk}
+{- "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk}
+{- "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk}
+{- "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk}
+{- "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk}}
+
+Example: [lite]. *)
     observability : Deployment_observability.t option;
         (** Settings for deployment observability such as logging. *)
   }
@@ -187,7 +203,7 @@ module Modify_user_deployment_configuration : sig
     ?entrypoint:string list ->
     ?environment_variables:Environment_variable.t list ->
     ?image:string ->
-    ?instance_type:string ->
+    ?instance_type:Instance_type.t ->
     ?observability:Deployment_observability.t ->
     unit ->
     t
@@ -199,45 +215,23 @@ module Containers_create_application_rollout_request : sig
   type t = {
     description : string;  (** Description of the rollout process. *)
     kind : Containers_create_application_rollout_request_kind.t option;
-        [@ocaml.doc
-          "Kind of the rollout process. Defaults to \"full_auto\".\n\n\
-           {ul\n\
-           {- \"full_auto\": For rolling rollouts, starts progressing steps \
-           upon rollout creation. For new_instances rollouts, advances \
-           percentage targets automatically after target-version health is \
-           observed.}\n\
-           {- \"full_manual\": Requires manually progressing each step in the \
-           rollout using the UpdateRollout's action parameter.}}"]
+        (** Kind of the rollout process. Defaults to "full_auto".
+
+{ul
+{- "full_auto": For rolling rollouts, starts progressing steps upon rollout creation. For new_instances rollouts, advances percentage targets automatically after target-version health is observed.}
+{- "full_manual": Requires manually progressing each step in the rollout using the UpdateRollout's action parameter.}} *)
     percentage : int option;
-        [@ocaml.doc
-          "Initial target version percentage (0-100). Version sync actively \
-           replaces instances to match. Required when strategy is \
-           \"new_instances\" and kind is \"full_manual\". When strategy is \
-           \"new_instances\" and kind is \"full_auto\", omitted percentage \
-           starts at 10% or the smallest percentage that targets at least one \
-           instance. Unused for \"rolling\"."]
+        (** Initial target version percentage (0-100). Version sync actively replaces instances to match. Required when strategy is "new_instances" and kind is "full_manual". When strategy is "new_instances" and kind is "full_auto", omitted percentage starts at 10% or the smallest percentage that targets at least one instance. Unused for "rolling". *)
     step_percentage : int option;
-        [@ocaml.doc
-          "Percentage of rollout to increase in each step when \"steps\" is \
-           absent. Applicable values: 5, 10, 20, 25, 50, 100. These create \
-           rollouts with 20, 10, 5, 4, 2, 1 steps respectively. Only valid for \
-           \"rolling\" strategy."]
+        (** Percentage of rollout to increase in each step when "steps" is absent. Applicable values: 5, 10, 20, 25, 50, 100. These create rollouts with 20, 10, 5, 4, 2, 1 steps respectively. Only valid for "rolling" strategy. *)
     steps : Rollout_step_request.t list option;
-        [@ocaml.doc
-          "Steps defining the rollout process, used when \"step_percentage\" \
-           is absent. Specify only one of \"step_percentage\" or \"steps\" \
-           when creating a rollout. \"steps\" allow granular control over each \
-           step. Only valid for \"rolling\" strategy."]
+        (** Steps defining the rollout process, used when "step_percentage" is absent. Specify only one of "step_percentage" or "steps" when creating a rollout. "steps" allow granular control over each step. Only valid for "rolling" strategy. *)
     strategy : Containers_create_application_rollout_request_strategy.t;
-        [@ocaml.doc
-          "Strategy used for the rollout.\n\n\
-           {ul\n\
-           {- \"rolling\": Step-based rollout with health gates. Actively \
-           replaces instances to reach each step's target percentage.}\n\
-           {- \"new_instances\": Percentage control over version distribution. \
-           Version sync actively replaces instances to match the configured \
-           percentage. The \"full_auto\" kind advances through fixed \
-           percentage targets after target-version health is observed.}}"]
+        (** Strategy used for the rollout.
+
+{ul
+{- "rolling": Step-based rollout with health gates. Actively replaces instances to reach each step's target percentage.}
+{- "new_instances": Percentage control over version distribution. Version sync actively replaces instances to match the configured percentage. The "full_auto" kind advances through fixed percentage targets after target-version health is observed.}} *)
     target_configuration : Modify_user_deployment_configuration.t;
         (** User-specified container configuration changes. *)
   }
@@ -393,21 +387,9 @@ end
 module Application_health_instances : sig
   type t = {
     active : int;
-        [@ocaml.doc
-          "Number of instances whose runtime reports the container as running \
-           (container_status = \"running\"). This is a subset of the \
-           placements that remain up: an instance that is already bound to a \
-           Durable Object and serving traffic is counted under \"assigned\" \
-           until its container_status catches up to \"running\", so \
-           container_status can briefly lag Durable Object attachment under \
-           churn. To estimate running, Durable-Object-bound instances, sum \
-           \"active\" + \"assigned\" rather than reading \"active\" alone."]
+        (** Number of instances whose runtime reports the container as running (container_status = "running"). This is a subset of the placements that remain up: an instance that is already bound to a Durable Object and serving traffic is counted under "assigned" until its container_status catches up to "running", so container_status can briefly lag Durable Object attachment under churn. To estimate running, Durable-Object-bound instances, sum "active" + "assigned" rather than reading "active" alone. *)
     assigned : int;
-        [@ocaml.doc
-          "Number of instances bound to a Durable Object with a running \
-           placement whose container_status remains behind \"running\". These \
-           count as live, serving instances; \"active\" + \"assigned\" \
-           approximates the running, Durable-Object-bound count."]
+        (** Number of instances bound to a Durable Object with a running placement whose container_status remains behind "running". These count as live, serving instances; "active" + "assigned" approximates the running, Durable-Object-bound count. *)
   }
 
   val jsont : t Jsont.t
@@ -417,6 +399,13 @@ module Application_health_instances : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** High-level health assessment. Only populated for "new_instances" strategy. Based on a sample of target-version instances rather than a full count.
+
+{ul
+{- "pending": Zero target-version instances exist yet.}
+{- "healthy": Every sampled target-version instance reports running or active.}
+{- "degraded": Some sampled instances remain starting or scheduling.}
+{- "unhealthy": One or more sampled instances have failed.}} *)
 module Application_health_summary : sig
   type t =
     | Healthy
@@ -434,16 +423,6 @@ module Application_health_summary : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "High-level health assessment. Only populated for \"new_instances\" \
-   strategy. Based on a sample of target-version instances rather than a full \
-   count.\n\n\
-   {ul\n\
-   {- \"pending\": Zero target-version instances exist yet.}\n\
-   {- \"healthy\": Every sampled target-version instance reports running or \
-   active.}\n\
-   {- \"degraded\": Some sampled instances remain starting or scheduling.}\n\
-   {- \"unhealthy\": One or more sampled instances have failed.}}"]
 
 (** Type of the [health] member of {!Application_rollout.t}. *)
 module Application_health : sig
@@ -452,17 +431,13 @@ module Application_health : sig
     instances : Application_health_instances.t;
         (** Shows a count of application instance states. *)
     summary : Application_health_summary.t option;
-        [@ocaml.doc
-          "High-level health assessment. Only populated for \"new_instances\" \
-           strategy. Based on a sample of target-version instances rather than \
-           a full count.\n\n\
-           {ul\n\
-           {- \"pending\": Zero target-version instances exist yet.}\n\
-           {- \"healthy\": Every sampled target-version instance reports \
-           running or active.}\n\
-           {- \"degraded\": Some sampled instances remain starting or \
-           scheduling.}\n\
-           {- \"unhealthy\": One or more sampled instances have failed.}}"]
+        (** High-level health assessment. Only populated for "new_instances" strategy. Based on a sample of target-version instances rather than a full count.
+
+{ul
+{- "pending": Zero target-version instances exist yet.}
+{- "healthy": Every sampled target-version instance reports running or active.}
+{- "degraded": Some sampled instances remain starting or scheduling.}
+{- "unhealthy": One or more sampled instances have failed.}} *)
   }
 
   val jsont : t Jsont.t
@@ -477,6 +452,12 @@ module Application_health : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Kind of the rollout process.
+
+{ul
+{- "full_auto": For rolling rollouts, starts progressing steps upon rollout creation. For new_instances rollouts, advances percentage targets automatically after target-version health is observed.}
+{- "full_manual": Requires manually progressing each step in the rollout using the UpdateRollout's action paramater.}
+{- "durable_objects_auto": Default when the application is a DO application.}} *)
 module Application_rollout_kind : sig
   type t =
     | Full_auto
@@ -493,41 +474,18 @@ module Application_rollout_kind : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Kind of the rollout process.\n\n\
-   {ul\n\
-   {- \"full_auto\": For rolling rollouts, starts progressing steps upon \
-   rollout creation. For new_instances rollouts, advances percentage targets \
-   automatically after target-version health is observed.}\n\
-   {- \"full_manual\": Requires manually progressing each step in the rollout \
-   using the UpdateRollout's action paramater.}\n\
-   {- \"durable_objects_auto\": Default when the application is a DO \
-   application.}}"]
 
 (** Expected distribution of instances per version, based on the current percentage split. Populated during active rollouts. Values derive from the version percentage weights rather than actual running instance counts. *)
 module Application_rollout_progress_version_distribution : sig
   type t = {
     current_version_instances : int option;
-        [@ocaml.doc
-          "Expected number of instances remaining on the current (old) version \
-           based on the current percentage split. Only populated for \
-           \"rolling\" strategy."]
+        (** Expected number of instances remaining on the current (old) version based on the current percentage split. Only populated for "rolling" strategy. *)
     current_version_percentage : int option;
-        [@ocaml.doc
-          "The percentage of new instances being scheduled on the current \
-           version (100 - target_version_percentage). Only populated for \
-           \"new_instances\" strategy."]
+        (** The percentage of new instances being scheduled on the current version (100 - target_version_percentage). Only populated for "new_instances" strategy. *)
     target_version_instances : int option;
-        [@ocaml.doc
-          "Expected number of instances scheduled for the target (new) version \
-           based on the current percentage split. Only populated for \
-           \"rolling\" strategy."]
+        (** Expected number of instances scheduled for the target (new) version based on the current percentage split. Only populated for "rolling" strategy. *)
     target_version_percentage : int option;
-        [@ocaml.doc
-          "The active percentage of new instances being scheduled on the \
-           target version. For \"rolling\", this reflects the \
-           step_size.percentage of the current active step. For \
-           \"new_instances\", this reflects the user-set percentage."]
+        (** The active percentage of new instances being scheduled on the target version. For "rolling", this reflects the step_size.percentage of the current active step. For "new_instances", this reflects the user-set percentage. *)
   }
 
   val jsont : t Jsont.t
@@ -647,6 +605,11 @@ Example: [2021-04-01T12:32:41.488Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** The rollout strategy.
+
+{ul
+{- "rolling": Step-based rollout with health gates. Actively replaces instances to reach each step's target percentage. Response includes steps and progress.}
+{- "new_instances": Percentage control over version distribution. Version sync actively replaces instances to match the configured percentage. "full_auto" ramps through fixed percentage targets after target-version health is observed. Response includes percentage, version_distribution, and health.summary.}} *)
 module Application_rollout_strategy : sig
   type t =
     | Rolling
@@ -662,18 +625,8 @@ module Application_rollout_strategy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The rollout strategy.\n\n\
-   {ul\n\
-   {- \"rolling\": Step-based rollout with health gates. Actively replaces \
-   instances to reach each step's target percentage. Response includes steps \
-   and progress.}\n\
-   {- \"new_instances\": Percentage control over version distribution. Version \
-   sync actively replaces instances to match the configured percentage. \
-   \"full_auto\" ramps through fixed percentage targets after target-version \
-   health is observed. Response includes percentage, version_distribution, and \
-   health.summary.}}"]
 
+(** Version percentage distribution. Only present for "new_instances" strategy. For "rolling" strategy, see progress.version_distribution instead. *)
 module Application_rollout_version_distribution : sig
   type t = {
     current_version_percentage : int;
@@ -689,11 +642,8 @@ module Application_rollout_version_distribution : sig
     current_version_percentage:int -> target_version_percentage:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Version percentage distribution. Only present for \"new_instances\" \
-   strategy. For \"rolling\" strategy, see progress.version_distribution \
-   instead."]
 
+(** Represents the status and metadata of a rollout process for an application. For "rolling" strategy: includes steps and progress with instance counts. For "new_instances" strategy: the response omits steps and progress. Use percentage, version_distribution, and health.summary for status. *)
 module Application_rollout : sig
   type t = {
     created_at : string;
@@ -709,25 +659,18 @@ Example: [2021-04-01T12:32:41.488Z]. *)
     id : string;
         (** An identifier for a specific rollout within an application. *)
     kind : Application_rollout_kind.t;
-        [@ocaml.doc
-          "Kind of the rollout process.\n\n\
-           {ul\n\
-           {- \"full_auto\": For rolling rollouts, starts progressing steps \
-           upon rollout creation. For new_instances rollouts, advances \
-           percentage targets automatically after target-version health is \
-           observed.}\n\
-           {- \"full_manual\": Requires manually progressing each step in the \
-           rollout using the UpdateRollout's action paramater.}\n\
-           {- \"durable_objects_auto\": Default when the application is a DO \
-           application.}}"]
+        (** Kind of the rollout process.
+
+{ul
+{- "full_auto": For rolling rollouts, starts progressing steps upon rollout creation. For new_instances rollouts, advances percentage targets automatically after target-version health is observed.}
+{- "full_manual": Requires manually progressing each step in the rollout using the UpdateRollout's action paramater.}
+{- "durable_objects_auto": Default when the application is a DO application.}} *)
     last_updated_at : string;
         (** Timestamp of the most recent update to status, health, or progress.
 
 Example: [2021-04-01T12:32:41.488Z]. *)
     percentage : int option;
-        [@ocaml.doc
-          "Current target version percentage (0-100). Only present for \
-           \"new_instances\" strategy."]
+        (** Current target version percentage (0-100). Only present for "new_instances" strategy. *)
     progress : Application_rollout_progress.t option;
         (** Progress details of an application rollout. *)
     started_at : Ptime.t option;  (** Timestamp when the rollout started. *)
@@ -735,26 +678,17 @@ Example: [2021-04-01T12:32:41.488Z]. *)
         (** Current status of the rollout. *)
     steps : Rollout_step.t list option;
     strategy : Application_rollout_strategy.t;
-        [@ocaml.doc
-          "The rollout strategy.\n\n\
-           {ul\n\
-           {- \"rolling\": Step-based rollout with health gates. Actively \
-           replaces instances to reach each step's target percentage. Response \
-           includes steps and progress.}\n\
-           {- \"new_instances\": Percentage control over version distribution. \
-           Version sync actively replaces instances to match the configured \
-           percentage. \"full_auto\" ramps through fixed percentage targets \
-           after target-version health is observed. Response includes \
-           percentage, version_distribution, and health.summary.}}"]
+        (** The rollout strategy.
+
+{ul
+{- "rolling": Step-based rollout with health gates. Actively replaces instances to reach each step's target percentage. Response includes steps and progress.}
+{- "new_instances": Percentage control over version distribution. Version sync actively replaces instances to match the configured percentage. "full_auto" ramps through fixed percentage targets after target-version health is observed. Response includes percentage, version_distribution, and health.summary.}} *)
     target_configuration : Modify_user_deployment_configuration.t;
         (** User-specified container configuration changes. *)
     target_version : int;
         (** Target application version after the rollout is complete and applied to all current instances. *)
     version_distribution : Application_rollout_version_distribution.t option;
-        [@ocaml.doc
-          "Version percentage distribution. Only present for \"new_instances\" \
-           strategy. For \"rolling\" strategy, see \
-           progress.version_distribution instead."]
+        (** Version percentage distribution. Only present for "new_instances" strategy. For "rolling" strategy, see progress.version_distribution instead. *)
   }
 
   val jsont : t Jsont.t
@@ -782,11 +716,6 @@ Example: [2021-04-01T12:32:41.488Z]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Represents the status and metadata of a rollout process for an application. \
-   For \"rolling\" strategy: includes steps and progress with instance counts. \
-   For \"new_instances\" strategy: the response omits steps and progress. Use \
-   percentage, version_distribution, and health.summary for status."]
 
 (** {1 Operations}
 
@@ -798,14 +727,12 @@ val create :
   body:Containers_create_application_rollout_request.t ->
   unit ->
   Application_rollout.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Create a new rollout for an application.\n\n\
-   Creates a rollout to update the application's configuration across \
-   instances with minimal downtime. Rollouts apply only to scheduler-backed \
-   applications with [scheduling_policy: \"default\"]. Versions and rollouts \
-   do not apply to applications with [scheduling_policy: \"durable_object\"].\n\n\
-   {b Request:} [POST \
-   /accounts/{account_id}/containers/applications/{application_id}/rollouts]\n\n\
-   @param account_id Account identifier.\n\n\
-   @param application_id An Application ID represents an identifier of an \
-   application."]
+(** Create a new rollout for an application.
+
+Creates a rollout to update the application's configuration across instances with minimal downtime. Rollouts apply only to scheduler-backed applications with [scheduling_policy: "default"]. Versions and rollouts do not apply to applications with [scheduling_policy: "durable_object"].
+
+{b Request:} [POST /accounts/{account_id}/containers/applications/{application_id}/rollouts]
+
+@param account_id Account identifier.
+
+@param application_id An Application ID represents an identifier of an application. *)

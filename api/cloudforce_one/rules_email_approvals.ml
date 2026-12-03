@@ -1101,62 +1101,6 @@ module Rule_preview = struct
     }
 end
 
-module Edit_approval_response_approval_current_rule = struct
-  type t = Rule_preview of Rule_preview.t | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [
-                   "content";
-                   "created_at";
-                   "created_by";
-                   "description";
-                   "enabled";
-                   "id";
-                   "is_public";
-                   "meta";
-                   "name";
-                   "namespaces";
-                   "path";
-                   "pending_approval_id";
-                   "pending_change";
-                   "structured_source";
-                   "updated_at";
-                   "updated_by";
-                 ],
-                 [
-                   "id";
-                   "name";
-                   "path";
-                   "description";
-                   "namespaces";
-                   "is_public";
-                   "enabled";
-                   "created_at";
-                   "updated_at";
-                   "created_by";
-                   "updated_by";
-                   "pending_approval_id";
-                   "pending_change";
-                 ] ))
-            Rule_preview.jsont
-            (fun x -> Rule_preview x);
-        ]
-    in
-    let enc = function
-      | Rule_preview x ->
-          Cloudflare_runtime.Untagged.encode Rule_preview.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Edit_approval_response_approval_current_rule" ~dec ~enc
-      Jsont.json
-end
-
 module Edit_approval_response_approval = struct
   type t = {
     audit_log_id : float;
@@ -1181,7 +1125,7 @@ module Edit_approval_response_approval = struct
     status : Edit_approval_response_approval_status.t;
     superseded_by_approval_id : float option;
     supersedes_approval_id : float option;
-    current_rule : Edit_approval_response_approval_current_rule.t option;
+    current_rule : Rule_preview.t option;
   }
 
   let jsont =
@@ -1292,8 +1236,7 @@ module Edit_approval_response_approval = struct
     |> Jsont.Object.mem "supersedes_approval_id" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.supersedes_approval_id)
-    |> Jsont.Object.mem "current_rule"
-         (Jsont.option Edit_approval_response_approval_current_rule.jsont)
+    |> Jsont.Object.mem "current_rule" (Jsont.option Rule_preview.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.current_rule)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

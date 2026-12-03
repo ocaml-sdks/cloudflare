@@ -36,6 +36,35 @@ module Environment_variable : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The instance type configures vCPU, memory, and disk.
+
+{ul
+{- "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk}
+{- "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk}
+{- "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk}
+{- "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk}
+{- "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk}
+{- "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk}} *)
+module Instance_type : sig
+  type t =
+    | Lite
+    | Basic
+    | Standard_1
+    | Standard_2
+    | Standard_3
+    | Standard_4
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Observability logging settings. *)
 module Observability_logs : sig
   type t = { enabled : bool option }
@@ -65,34 +94,28 @@ module Modify_user_deployment_configuration : sig
   type t = {
     authorized_keys : User_ssh_public_key.t list option;
     command : string list option;
-        [@ocaml.doc
-          "The command that runs when the container starts, passed to the \
-           entrypoint. You can override this at run-time. If you override only \
-           the command, it gets passed to the default entrypoint specified in \
-           the image.\n\n\
-           Example: [[\"myapp\",\"--default-option\"]]."]
+        (** The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
+
+Example: [["myapp","--default-option"]]. *)
     entrypoint : string list option;
-        [@ocaml.doc
-          "The entry point for the container, specifying the executable to run \
-           when the container starts. You can override this at run-time. If \
-           you do, the default command from the image is ignored. Specify both \
-           entrypoint and command at run-time to completely replace the image \
-           defaults.\n\n\
-           Example: [[\"/bin/bash\"]]."]
+        (** The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
+
+Example: [["/bin/bash"]]. *)
     environment_variables : Environment_variable.t list option;
         (** Container environment variables. *)
     image : string option;  (** Image url. *)
-    instance_type : string option;
-        [@ocaml.doc
-          "The instance type configures vCPU, memory, and disk.\n\n\
-           {ul\n\
-           {- \"lite\": 1/16 vCPU, 256 MiB memory, 2 GB disk}\n\
-           {- \"basic\": 1/4 vCPU, 1 GiB memory, 4 GB disk}\n\
-           {- \"standard-1\": 1/2 vCPU, 4 GiB memory, 8 GB disk}\n\
-           {- \"standard-2\": 1 vCPU, 6 GiB memory, 12 GB disk}\n\
-           {- \"standard-3\": 2 vCPU, 8 GiB memory, 16 GB disk}\n\
-           {- \"standard-4\": 4 vCPU, 12 GiB memory, 20 GB disk}}\n\n\
-           Example: [lite]."]
+    instance_type : Instance_type.t option;
+        (** The instance type configures vCPU, memory, and disk.
+
+{ul
+{- "lite": 1/16 vCPU, 256 MiB memory, 2 GB disk}
+{- "basic": 1/4 vCPU, 1 GiB memory, 4 GB disk}
+{- "standard-1": 1/2 vCPU, 4 GiB memory, 8 GB disk}
+{- "standard-2": 1 vCPU, 6 GiB memory, 12 GB disk}
+{- "standard-3": 2 vCPU, 8 GiB memory, 16 GB disk}
+{- "standard-4": 4 vCPU, 12 GiB memory, 20 GB disk}}
+
+Example: [lite]. *)
     observability : Deployment_observability.t option;
         (** Settings for deployment observability such as logging. *)
   }
@@ -106,7 +129,7 @@ module Modify_user_deployment_configuration : sig
     ?entrypoint:string list ->
     ?environment_variables:Environment_variable.t list ->
     ?image:string ->
-    ?instance_type:string ->
+    ?instance_type:Instance_type.t ->
     ?observability:Deployment_observability.t ->
     unit ->
     t
@@ -143,14 +166,14 @@ val list :
   application_id:string ->
   unit ->
   Application_version.t list Cloudflare_runtime.op
-[@@ocaml.doc
-  "List all application versions.\n\n\
-   Returns configuration history for applications with [scheduling_policy: \
-   \"default\"] and for Durable Object applications with versioning enabled.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/containers/applications/{application_id}/versions]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Workers \
-   Containers Write, Workers Containers Read.\n\n\
-   @param account_id Account identifier.\n\n\
-   @param application_id An Application ID represents an identifier of an \
-   application."]
+(** List all application versions.
+
+Returns configuration history for applications with [scheduling_policy: "default"] and for Durable Object applications with versioning enabled.
+
+{b Request:} [GET /accounts/{account_id}/containers/applications/{application_id}/versions]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Containers Write, Workers Containers Read.
+
+@param account_id Account identifier.
+
+@param application_id An Application ID represents an identifier of an application. *)

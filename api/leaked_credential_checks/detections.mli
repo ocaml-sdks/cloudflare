@@ -16,15 +16,13 @@ module Custom_detection : sig
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     password : string option;
-        [@ocaml.doc
-          "Defines ehe ruleset expression to use in matching the password in a \
-           request.\n\n\
-           Example: [lookup_json_string(http.request.body.raw, \"secret\")]."]
+        (** Defines ehe ruleset expression to use in matching the password in a request.
+
+Example: [lookup_json_string(http.request.body.raw, "secret")]. *)
     username : string option;
-        [@ocaml.doc
-          "Defines the ruleset expression to use in matching the username in a \
-           request.\n\n\
-           Example: [lookup_json_string(http.request.body.raw, \"user\")]."]
+        (** Defines the ruleset expression to use in matching the username in a request.
+
+Example: [lookup_json_string(http.request.body.raw, "user")]. *)
   }
 
   val jsont : t Jsont.t
@@ -67,17 +65,15 @@ val create :
   body:Custom_detection.t ->
   unit ->
   Custom_detection.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Create a custom detection location for a zone.\n\n\
-   Create a detection location for credentials that the default scan locations \
-   do not cover, using Rules language expressions such as \
-   [lookup_json_string(http.request.body.raw, \"user\")]. Only the username \
-   expression is required, and Leaked Credential Checks must be enabled on the \
-   zone.\n\n\
-   {b Request:} [POST /zones/{zone_id}/leaked-credential-checks/detections]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zone WAF \
-   Write, Account WAF Write.\n\n\
-   @param zone_id Defines an identifier."]
+(** Create a custom detection location for a zone.
+
+Create a detection location for credentials that the default scan locations do not cover, using Rules language expressions such as [lookup_json_string(http.request.body.raw, "user")]. Only the username expression is required, and Leaked Credential Checks must be enabled on the zone.
+
+{b Request:} [POST /zones/{zone_id}/leaked-credential-checks/detections]
+
+{b Accepted API token permissions} (at least one required){b :} Zone WAF Write, Account WAF Write.
+
+@param zone_id Defines an identifier. *)
 
 val get :
   zone_id:string ->

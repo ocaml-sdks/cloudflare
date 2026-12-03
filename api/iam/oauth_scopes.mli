@@ -24,10 +24,9 @@ Example: [account.read]. *)
 
 Example: [Account Read]. *)
     scopes : string list option;
-        [@ocaml.doc
-          "The underlying resource scopes (Bach scopes) that define which \
-           resources this OAuth scope can act upon.\n\n\
-           Example: [[\"com.cloudflare.api.account\"]]."]
+        (** The underlying resource scopes (Bach scopes) that define which resources this OAuth scope can act upon.
+
+Example: [["com.cloudflare.api.account"]]. *)
   }
 
   val jsont : t Jsont.t

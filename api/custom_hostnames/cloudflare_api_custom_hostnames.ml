@@ -543,11 +543,11 @@ module Ownership_verification = struct
   let make ?name ?value ~type_ () = { name; value; type_ }
 end
 
-module Ownership_verification_http_with_http_body = struct
+module Ownership_verification_http = struct
   type t = { http_body : string option; http_url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ownership_verification_http_with_http_body"
+    Jsont.Object.map ~kind:"Ownership_verification_http"
       (fun http_body http_url -> { http_body; http_url })
     |> Jsont.Object.mem "http_body" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -558,31 +558,6 @@ module Ownership_verification_http_with_http_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?http_body ?http_url () = { http_body; http_url }
-end
-
-module Ownership_verification_http = struct
-  type t =
-    | With_http_body of Ownership_verification_http_with_http_body.t
-    | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "http_body"; "http_url" ], []))
-            Ownership_verification_http_with_http_body.jsont
-            (fun x -> With_http_body x);
-        ]
-    in
-    let enc = function
-      | With_http_body x ->
-          Cloudflare_runtime.Untagged.encode
-            Ownership_verification_http_with_http_body.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Ownership_verification_http" ~dec ~enc Jsont.json
 end
 
 module Status_3 = struct

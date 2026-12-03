@@ -32,17 +32,13 @@ module Requests_by_colo : sig
     all : int option;  (** Total number of requests served. *)
     cached : int option;  (** Total number of cached requests served. *)
     country : Jsont.json option;
-        [@ocaml.doc
-          "Key/value pairs where the key is a two-digit country code and the \
-           value is the number of requests served to that country.\n\n\
-           Example: [{\"AG\":37298,\"GI\":293846,\"US\":4181364}]."]
+        (** Key/value pairs where the key is a two-digit country code and the value is the number of requests served to that country.
+
+Example: [{"AG":37298,"GI":293846,"US":4181364}]. *)
     http_status : Jsont.json option;
-        [@ocaml.doc
-          "A variable list of key/value pairs where the key is a HTTP status \
-           code and the value is the number of requests with that code \
-           served.\n\n\
-           Example: \
-           [{\"200\":13496983,\"301\":283,\"400\":187936,\"402\":1828,\"404\":1293}]."]
+        (** A variable list of key/value pairs where the key is a HTTP status code and the value is the number of requests with that code served.
+
+Example: [{"200":13496983,"301":283,"400":187936,"402":1828,"404":1293}]. *)
     uncached : int option;
         (** Total number of requests served from the origin. *)
   }
@@ -87,17 +83,13 @@ module Threats : sig
     all : int option;
         (** The total number of identifiable threats received over the time frame. *)
     country : Jsont.json option;
-        [@ocaml.doc
-          "A list of key/value pairs where the key is a two-digit country code \
-           and the value is the number of malicious requests received from \
-           that country.\n\n\
-           Example: [{\"AU\":91,\"CN\":523423,\"US\":123}]."]
+        (** A list of key/value pairs where the key is a two-digit country code and the value is the number of malicious requests received from that country.
+
+Example: [{"AU":91,"CN":523423,"US":123}]. *)
     type_ : Jsont.json option;
-        [@ocaml.doc
-          "The list of key/value pairs where the key is a threat category and \
-           the value is the number of requests.\n\n\
-           Example: \
-           [{\"hot.ban.unknown\":5324,\"macro.chl.captchaErr\":1341,\"macro.chl.jschlErr\":5323,\"user.ban.ip\":123}]."]
+        (** The list of key/value pairs where the key is a threat category and the value is the number of requests.
+
+Example: [{"hot.ban.unknown":5324,"macro.chl.captchaErr":1341,"macro.chl.jschlErr":5323,"user.ban.ip":123}]. *)
   }
 
   val jsont : t Jsont.t

@@ -115,9 +115,9 @@ Example: [5a7d9e2f-1b3c-4d5e-8f6a-7b8c9d0e1f2a]. *)
 
 Example: [497f6eca-6276-4993-bfeb-53cbbbba6f08]. *)
     integration_ids : string list;
-        [@ocaml.doc
-          "The integrations this policy applies to.\n\n\
-           Example: [[\"497f6eca-6276-4993-bfeb-53cbbbba6f08\"]]."]
+        (** The integrations this policy applies to.
+
+Example: [["497f6eca-6276-4993-bfeb-53cbbbba6f08"]]. *)
     last_triggered_at : Ptime.t option;
         (** Timestamp of the most recent successful policy invocation. Omitted from the response when the policy has never been successfully triggered. Only populated on GET responses; absent on responses from create/update endpoints.
 
@@ -227,10 +227,9 @@ Example: [true]. *)
 
 Example: [5a7d9e2f-1b3c-4d5e-8f6a-7b8c9d0e1f2a]. *)
     integration_ids : string list option;
-        [@ocaml.doc
-          "The integrations this policy applies to. Required when \
-           applies_to_all_integrations is false.\n\n\
-           Example: [[\"497f6eca-6276-4993-bfeb-53cbbbba6f08\"]]."]
+        (** The integrations this policy applies to. Required when applies_to_all_integrations is false.
+
+Example: [["497f6eca-6276-4993-bfeb-53cbbbba6f08"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -271,10 +270,9 @@ Example: [Auto-remediate public files]. *)
 
 Example: [true]. *)
     integration_ids : string list option;
-        [@ocaml.doc
-          "The integrations this policy applies to. Required when \
-           applies_to_all_integrations is false.\n\n\
-           Example: [[\"497f6eca-6276-4993-bfeb-53cbbbba6f08\"]]."]
+        (** The integrations this policy applies to. Required when applies_to_all_integrations is false.
+
+Example: [["497f6eca-6276-4993-bfeb-53cbbbba6f08"]]. *)
   }
 
   val jsont : t Jsont.t

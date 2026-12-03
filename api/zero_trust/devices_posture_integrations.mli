@@ -32,16 +32,8 @@ Example: [example client id]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+module Config_response = Workspace_one_config_response
 (** The configuration object containing third-party integration information. *)
-module Config_response : sig
-  type t =
-    | Workspace_one_config_response of Workspace_one_config_response.t
-        (** The Workspace One Config Response. *)
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
 
 (** The type of device posture integration. *)
 module Schemas_type : sig

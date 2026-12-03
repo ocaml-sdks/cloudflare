@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values \["1m","5m","10m","15m","20m","30m","45m","60m"\]. *)
 module Mnm_rule_duration : sig
   type t =
     | M1m
@@ -29,11 +30,6 @@ module Mnm_rule_duration : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The amount of time that the rule threshold must be exceeded to send an \
-   alert notification. The final value must be equivalent to one of the \
-   following 8 values \
-   \\[\"1m\",\"5m\",\"10m\",\"15m\",\"20m\",\"30m\",\"45m\",\"60m\"\\]."]
 
 (** Prefix match type to be applied for a prefix auto advertisement when using an advanced_ddos rule. *)
 module Mnm_rule_prefix_match : sig
@@ -118,12 +114,9 @@ Example: [false]. *)
 
 Example: [1000]. *)
     duration : Mnm_rule_duration.t option;
-        [@ocaml.doc
-          "The amount of time that the rule threshold must be exceeded to send \
-           an alert notification. The final value must be equivalent to one of \
-           the following 8 values \
-           \\[\"1m\",\"5m\",\"10m\",\"15m\",\"20m\",\"30m\",\"45m\",\"60m\"\\].\n\n\
-           Example: [300s]."]
+        (** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values \["1m","5m","10m","15m","20m","30m","45m","60m"\].
+
+Example: [300s]. *)
     id : string;
         (** The id of the rule. Must be unique.
 
@@ -186,12 +179,9 @@ Example: [false]. *)
 
 Example: [1000]. *)
     duration : Mnm_rule_duration.t option;
-        [@ocaml.doc
-          "The amount of time that the rule threshold must be exceeded to send \
-           an alert notification. The final value must be equivalent to one of \
-           the following 8 values \
-           \\[\"1m\",\"5m\",\"10m\",\"15m\",\"20m\",\"30m\",\"45m\",\"60m\"\\].\n\n\
-           Example: [300s]."]
+        (** The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values \["1m","5m","10m","15m","20m","30m","45m","60m"\].
+
+Example: [300s]. *)
     name : string;
         (** The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can’t have a space in the rule name. Max 256 characters.
 

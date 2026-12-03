@@ -296,14 +296,9 @@ module Tagged_resource_object : sig
 
   type t = {
     etag : string;
-        [@ocaml.doc
-          "ETag identifier for optimistic concurrency control. Formatted as \
-           \"v1:<hash>\" where the hash is the base64url-encoded SHA-256 \
-           (truncated to 128 bits) of the tags map canonicalized using RFC \
-           8785 (JSON Canonicalization Scheme). Clients should treat ETags as \
-           opaque strings and pass them back via the If-Match header on write \
-           operations.\n\n\
-           Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]."]
+        (** ETag identifier for optimistic concurrency control. Formatted as "v1:<hash>" where the hash is the base64url-encoded SHA-256 (truncated to 128 bits) of the tags map canonicalized using RFC 8785 (JSON Canonicalization Scheme). Clients should treat ETags as opaque strings and pass them back via the If-Match header on write operations.
+
+Example: [v1:RBNvo1WzZ4oRRq0W9-hkng]. *)
     id : string;
         (** Identifies the unique resource.
 
@@ -313,12 +308,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [my-worker-script]. *)
     tags : string Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Contains key-value pairs of tags. Keys may contain at most 256 \
-           characters. Values may contain at most 1024 characters and may be \
-           empty for key-only tags.\n\n\
-           Example: \
-           [{\"environment\":\"production\",\"team\":\"engineering\"}]."]
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
     tags_updated_at : Ptime.t option;
         (** Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
 
@@ -425,12 +417,9 @@ Example: [worker_version]. *)
 
 Example: [3f72a691-44b3-4c11-8642-c18a88ddaa5e]. *)
     tags : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Contains key-value pairs of tags. Keys may contain at most 256 \
-           characters. Values may contain at most 1024 characters and may be \
-           empty for key-only tags.\n\n\
-           Example: \
-           [{\"environment\":\"production\",\"team\":\"engineering\"}]."]
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -508,12 +497,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [worker]. *)
     tags : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Contains key-value pairs of tags. Keys may contain at most 256 \
-           characters. Values may contain at most 1024 characters and may be \
-           empty for key-only tags.\n\n\
-           Example: \
-           [{\"environment\":\"production\",\"team\":\"engineering\"}]."]
+        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+
+Example: [{"environment":"production","team":"engineering"}]. *)
   }
 
   val jsont : t Jsont.t

@@ -426,7 +426,7 @@ end
 module Request_init_cf_properties_image_trim = struct
   type t =
     | With_top of Request_init_cf_properties_image_trim_with_top.t
-    | String of string
+    | Border
     | Other of Jsont.json
 
   let jsont =
@@ -444,14 +444,14 @@ module Request_init_cf_properties_image_trim = struct
             (fun x -> With_top x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Enum [ "border" ]) Jsont.string
-            (fun x -> String x);
+            (fun _ -> Border);
         ]
     in
     let enc = function
       | With_top x ->
           Cloudflare_runtime.Untagged.encode
             Request_init_cf_properties_image_trim_with_top.jsont x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Border -> Cloudflare_runtime.Untagged.encode Jsont.string "border"
       | Other j -> j
     in
     Jsont.map ~kind:"Request_init_cf_properties_image_trim" ~dec ~enc Jsont.json

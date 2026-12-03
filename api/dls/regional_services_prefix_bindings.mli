@@ -42,9 +42,9 @@ Example: [10.0.1.0/24]. *)
 
 Example: [a1b2c3d4-e5f6-7890-abcd-ef1234567890]. *)
     region_key : string;
-        [@ocaml.doc
-          "Region key from managed regions (e.g., \"us\", \"eu\").\n\n\
-           Example: [eu]."]
+        (** Region key from managed regions (e.g., "us", "eu").
+
+Example: [eu]. *)
   }
 
   val jsont : t Jsont.t
@@ -58,9 +58,9 @@ end
 module Update_prefix_binding_input : sig
   type t = {
     region_key : string;
-        [@ocaml.doc
-          "New region key to assign (e.g., \"us\", \"eu\", \"cfcanary\").\n\n\
-           Example: [eu]."]
+        (** New region key to assign (e.g., "us", "eu", "cfcanary").
+
+Example: [eu]. *)
   }
 
   val jsont : t Jsont.t

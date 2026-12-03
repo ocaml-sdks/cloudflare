@@ -76,9 +76,7 @@ module Schemas_ip : sig
         (** Specifies a reference to the autonomous systems (AS) that the IP address belongs to. *)
     ip : string option;
     risk_types : Schemas_ip_risk_types_item.t list option;
-        [@ocaml.doc
-          "Example: \
-           [[{\"id\":131,\"name\":\"Phishing\",\"super_category_id\":21}]]."]
+        (** Example: [[{"id":131,"name":"Phishing","super_category_id":21}]]. *)
   }
 
   val jsont : t Jsont.t

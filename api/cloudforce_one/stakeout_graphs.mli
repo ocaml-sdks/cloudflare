@@ -77,41 +77,30 @@ val get :
   ?expand:string list ->
   unit ->
   Get_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Query graph neighborhood from R2 Data Catalog.\n\n\
-   Expands the single-level relationship neighborhood of one or more seed \
-   nodes (event, indicator, or tag) from R2 Data Catalog. Seeds use compact id \
-   format (type:uuid), e.g. \"event:550e8400-...\". Multi-seed requests merge \
-   and deduplicate results server-side. Hydrates neighbor entities with \
-   summary data from Durable Objects. Supports filtering by relationship type \
-   and dataset scope.\n\n\
-   {b Request:} [GET /accounts/{account_id}/cloudforce-one/events/graph]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Cloudforce \
-   One Write, Cloudforce One Read.\n\n\
-   @param account_id Account ID.\n\n\
-   @param seeds Comma-separated compact seed ids (type:uuid). Example: \
-   seeds=event:550e8400-...,indicator:661fa920-... Provide 1\226\128\14750 \
-   entries; omitting seeds returns 400.\n\n\
-   @param direction Edge direction relative to each seed: out \
-   (seed\226\134\146neighbors), in (neighbors\226\134\146seed), both \
-   (default).\n\n\
-   @param hydration Hydration strategy for neighbor nodes when expand=nodes is \
-   set. r2_join (default): use R2 JOIN query + DO fallback. do_only: use plain \
-   R2 query + hydrate all neighbors via Durable Objects.\n\n\
-   @param limit Max neighbors per seed (default: 100, max: 1000). Values above \
-   1000 return 400.\n\n\
-   @param max_nodes Total accumulated node cap across all seeds (default: 500, \
-   max: 1000). Values above 1000 return 400.\n\n\
-   @param relationship_types Comma-separated relationship types to filter by. \
-   Allowed: tagged_with, appears_in, related_to, caused_by, attributed_to.\n\n\
-   @param dataset_ids Comma-separated dataset UUIDs to restrict neighbor \
-   scope, or one standalone scope value: 'operational' for readable \
-   intelligence datasets (isAnalytics=false), 'analytics' for readable \
-   analytics datasets (isAnalytics=true), or 'all'/'*' for every readable \
-   dataset including analytics datasets (the graph reads analytics \
-   relationships from R2). Intersected with access grants.\n\n\
-   @param cursor Opaque pagination token. Only valid when seeds has exactly 1 \
-   entry; 400 otherwise.\n\n\
-   @param expand Comma-separated list of response sections to expand \
-   (hydrate). Allowed: [nodes]. Omitting [expand] returns identifier-only \
-   nodes."]
+(** Query graph neighborhood from R2 Data Catalog.
+
+Expands the single-level relationship neighborhood of one or more seed nodes (event, indicator, or tag) from R2 Data Catalog. Seeds use compact id format (type:uuid), e.g. "event:550e8400-...". Multi-seed requests merge and deduplicate results server-side. Hydrates neighbor entities with summary data from Durable Objects. Supports filtering by relationship type and dataset scope.
+
+{b Request:} [GET /accounts/{account_id}/cloudforce-one/events/graph]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
+@param account_id Account ID.
+
+@param seeds Comma-separated compact seed ids (type:uuid). Example: seeds=event:550e8400-...,indicator:661fa920-... Provide 1–50 entries; omitting seeds returns 400.
+
+@param direction Edge direction relative to each seed: out (seed→neighbors), in (neighbors→seed), both (default).
+
+@param hydration Hydration strategy for neighbor nodes when expand=nodes is set. r2_join (default): use R2 JOIN query + DO fallback. do_only: use plain R2 query + hydrate all neighbors via Durable Objects.
+
+@param limit Max neighbors per seed (default: 100, max: 1000). Values above 1000 return 400.
+
+@param max_nodes Total accumulated node cap across all seeds (default: 500, max: 1000). Values above 1000 return 400.
+
+@param relationship_types Comma-separated relationship types to filter by. Allowed: tagged_with, appears_in, related_to, caused_by, attributed_to.
+
+@param dataset_ids Comma-separated dataset UUIDs to restrict neighbor scope, or one standalone scope value: 'operational' for readable intelligence datasets (isAnalytics=false), 'analytics' for readable analytics datasets (isAnalytics=true), or 'all'/'*' for every readable dataset including analytics datasets (the graph reads analytics relationships from R2). Intersected with access grants.
+
+@param cursor Opaque pagination token. Only valid when seeds has exactly 1 entry; 400 otherwise.
+
+@param expand Comma-separated list of response sections to expand (hydrate). Allowed: [nodes]. Omitting [expand] returns identifier-only nodes. *)

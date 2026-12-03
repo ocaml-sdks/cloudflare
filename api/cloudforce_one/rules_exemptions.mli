@@ -11,9 +11,9 @@
 (** Response of {!val-get}. *)
 module Account_exemptions : sig
   type t = {
-    namespace : string list; [@ocaml.doc "Example: [[\"^test-.*$\"]]."]
-    tag_match : string list; [@ocaml.doc "Example: [[\"^staging-.*$\"]]."]
-    worker_name : string list; [@ocaml.doc "Example: [[\"^demo-.*$\"]]."]
+    namespace : string list;  (** Example: [["^test-.*$"]]. *)
+    tag_match : string list;  (** Example: [["^staging-.*$"]]. *)
+    worker_name : string list;  (** Example: [["^demo-.*$"]]. *)
   }
 
   val jsont : t Jsont.t

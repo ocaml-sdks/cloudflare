@@ -72,9 +72,7 @@ module List_result : sig
   type t = {
     asn_info :
       List_result_asn_info_value.t Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Example: \
-           [{\"13335\":{\"asn\":13335,\"country\":\"US\",\"name\":\"Cloudflare\"}}]."]
+        (** Example: [{"13335":{"asn":13335,"country":"US","name":"Cloudflare"}}]. *)
     collectors : string list;
     meta : List_result_meta.t;
     paths : List_result_paths_item.t list;
@@ -138,24 +136,20 @@ val list :
   ?format:List_format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get tier-1 path segments for an AS.\n\n\
-   Retrieves the paths an AS uses to reach the tier-1 clique, derived from \
-   RouteViews RIB snapshots. Each entry is an ordered AS-path segment (from \
-   the queried AS toward a tier-1) with the number of observed paths and \
-   peers, and the collectors that observed it. By default segments are merged \
-   across all active collectors; pass \"collector\" to scope to one. The \
-   response also includes an \"asnInfo\" map (keyed by ASN) with the name and \
-   country for every ASN in the returned segments plus the queried ASN \
-   (best-effort; null when unavailable).\n\n\
-   {b Request:} [GET /radar/bgp/routes/paths/{asn}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param asn Single Autonomous System Number (ASN) as integer.\n\n\
-   @param ip_version Address family of the observed paths. Defaults to IPv4.\n\n\
-   @param collector Scope to a single RouteViews collector (e.g. \
-   \"route-views3\"). Omit to merge across all active collectors (identical \
-   path segments are deduplicated, observation counts summed, and every \
-   contributing collector listed).\n\n\
-   @param format Format in which results will be returned."]
+(** Get tier-1 path segments for an AS.
+
+Retrieves the paths an AS uses to reach the tier-1 clique, derived from RouteViews RIB snapshots. Each entry is an ordered AS-path segment (from the queried AS toward a tier-1) with the number of observed paths and peers, and the collectors that observed it. By default segments are merged across all active collectors; pass "collector" to scope to one. The response also includes an "asnInfo" map (keyed by ASN) with the name and country for every ASN in the returned segments plus the queried ASN (best-effort; null when unavailable).
+
+{b Request:} [GET /radar/bgp/routes/paths/{asn}]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param asn Single Autonomous System Number (ASN) as integer.
+
+@param ip_version Address family of the observed paths. Defaults to IPv4.
+
+@param collector Scope to a single RouteViews collector (e.g. "route-views3"). Omit to merge across all active collectors (identical path segments are deduplicated, observation counts summed, and every contributing collector listed).
+
+@param format Format in which results will be returned. *)

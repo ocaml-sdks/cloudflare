@@ -14,11 +14,9 @@ module Namespace_details : sig
     created_at : Ptime.t option;
         (** Indicates the creation timestamp in ISO 8601 format. *)
     namespace : string list;
-        [@ocaml.doc
-          "Specifies the hierarchical namespace parts as an array of strings. \
-           For example, \\[\"bronze\", \"analytics\"\\] represents the \
-           namespace \"bronze.analytics\".\n\n\
-           Example: [[\"bronze\",\"analytics\"]]."]
+        (** Specifies the hierarchical namespace parts as an array of strings. For example, \["bronze", "analytics"\] represents the namespace "bronze.analytics".
+
+Example: [["bronze","analytics"]]. *)
     namespace_uuid : string;
         (** Contains the UUID that persists across renames. *)
     updated_at : Ptime.t option;
@@ -44,11 +42,9 @@ module Namespace_list_response : sig
     details : Namespace_details.t list option;
         (** Contains detailed metadata for each namespace when return_details is true. Each object includes the namespace, UUID, and timestamps. *)
     namespace_uuids : string list option;
-        [@ocaml.doc
-          "Contains UUIDs for each namespace when return_uuids is true. The \
-           order corresponds to the namespaces array.\n\n\
-           Example: \
-           [[\"0199b999-6869-7383-bb1f-d30e059d5326\",\"0199b99b-2c88-73b3-8dbb-421e0e8f2757\"]]."]
+        (** Contains UUIDs for each namespace when return_uuids is true. The order corresponds to the namespaces array.
+
+Example: [["0199b999-6869-7383-bb1f-d30e059d5326","0199b99b-2c88-73b3-8dbb-421e0e8f2757"]]. *)
     namespaces : string list list;  (** Lists namespaces in the catalog. *)
     next_page_token : string option;
         (** Use this opaque token to fetch the next page of results. A null or absent value indicates the last page.
@@ -83,29 +79,29 @@ val list :
   ?return_details:bool ->
   unit ->
   Namespace_list_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "List namespaces in catalog.\n\n\
-   Returns a list of namespaces in the specified R2 catalog. Supports \
-   hierarchical filtering and pagination for efficient traversal of large \
-   namespace hierarchies.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/r2-catalog/{bucket_name}/namespaces]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Workers R2 \
-   SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.\n\n\
-   @deprecated\n\n\
-   @param account_id Identifies the account.\n\n\
-   @param bucket_name Specifies the R2 bucket name.\n\n\
-   @param page_token Opaque pagination token from a previous response. Use \
-   this to fetch the next page of results.\n\n\
-   @param page_size Maximum number of namespaces to return per page. Defaults \
-   to 100, maximum 1000.\n\n\
-   @param parent Parent namespace to filter by. Only returns direct children \
-   of this namespace. For nested namespaces, use %1F as separator (e.g., \
-   \"bronze%1Fanalytics\"). Omit this parameter to list top-level namespaces.\n\n\
-   @param return_uuids Whether to include namespace UUIDs in the response. Set \
-   to true to receive the namespace_uuids array.\n\n\
-   @param return_details Whether to include additional metadata (timestamps). \
-   When true, response includes created_at and updated_at arrays."]
+(** List namespaces in catalog.
+
+Returns a list of namespaces in the specified R2 catalog. Supports hierarchical filtering and pagination for efficient traversal of large namespace hierarchies.
+
+{b Request:} [GET /accounts/{account_id}/r2-catalog/{bucket_name}/namespaces]
+
+{b Accepted API token permissions} (at least one required){b :} Workers R2 SQL Read, Workers R2 Data Catalog Write, Workers R2 Data Catalog Read.
+
+@deprecated
+
+@param account_id Identifies the account.
+
+@param bucket_name Specifies the R2 bucket name.
+
+@param page_token Opaque pagination token from a previous response. Use this to fetch the next page of results.
+
+@param page_size Maximum number of namespaces to return per page. Defaults to 100, maximum 1000.
+
+@param parent Parent namespace to filter by. Only returns direct children of this namespace. For nested namespaces, use %1F as separator (e.g., "bronze%1Fanalytics"). Omit this parameter to list top-level namespaces.
+
+@param return_uuids Whether to include namespace UUIDs in the response. Set to true to receive the namespace_uuids array.
+
+@param return_details Whether to include additional metadata (timestamps). When true, response includes created_at and updated_at arrays. *)
 
 (** {1 Subgroups} *)
 

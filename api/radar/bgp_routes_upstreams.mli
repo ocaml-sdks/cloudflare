@@ -46,9 +46,7 @@ module Timeseries_result : sig
   type t = {
     meta : Timeseries_result_meta.t;
     serie_0 : Timeseries_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"174\":[\"0.7\",\"0.6\"],\"OTHER\":[\"0.1\",\"0.4\"],\"timestamps\":[\"2026-06-01T00:00:00Z\",\"2026-06-01T00:15:00Z\"]}]."]
+        (** Example: [{"174":["0.7","0.6"],"OTHER":["0.1","0.4"],"timestamps":["2026-06-01T00:00:00Z","2026-06-01T00:15:00Z"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -109,25 +107,24 @@ val timeseries :
   ?format:Timeseries_format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get upstream composition time series for an AS.\n\n\
-   Retrieves the share of an AS\226\128\153s observed paths carried by each \
-   direct upstream over time, derived from RouteViews RIB snapshots across all \
-   collectors (the combined product). Each upstream ASN is returned as its own \
-   series of shares (0\226\128\1471); the least-significant upstreams beyond \
-   the requested limit are grouped into an \"OTHER\" series. Series share a \
-   common set of timestamps.\n\n\
-   {b Request:} [GET /radar/bgp/routes/upstreams/{asn}/timeseries]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param asn Single Autonomous System Number (ASN) as integer.\n\n\
-   @param ip_version Address family of the observed paths. Defaults to IPv4.\n\n\
-   @param date_start Start of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateEnd].\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart].\n\n\
-   @param limit Number of upstream ASNs to return as separate series, ranked \
-   by the first bucket. Remaining upstreams are grouped into an \"OTHER\" \
-   series. Defaults to 5.\n\n\
-   @param format Format in which results will be returned."]
+(** Get upstream composition time series for an AS.
+
+Retrieves the share of an AS’s observed paths carried by each direct upstream over time, derived from RouteViews RIB snapshots across all collectors (the combined product). Each upstream ASN is returned as its own series of shares (0–1); the least-significant upstreams beyond the requested limit are grouped into an "OTHER" series. Series share a common set of timestamps.
+
+{b Request:} [GET /radar/bgp/routes/upstreams/{asn}/timeseries]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param asn Single Autonomous System Number (ASN) as integer.
+
+@param ip_version Address family of the observed paths. Defaults to IPv4.
+
+@param date_start Start of the date range (inclusive). Alternative to [dateRange]; provide together with [dateEnd].
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart].
+
+@param limit Number of upstream ASNs to return as separate series, ranked by the first bucket. Remaining upstreams are grouped into an "OTHER" series. Defaults to 5.
+
+@param format Format in which results will be returned. *)

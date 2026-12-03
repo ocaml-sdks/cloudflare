@@ -47,10 +47,9 @@ Example: [2025-06-01T00:00:00Z]. *)
 
 Example: [2025-05-01T00:00:00Z]. *)
     charge_category : string;
-        [@ocaml.doc
-          "Highest-level classification of a charge based on the nature of how \
-           it gets billed. Currently only \"Usage\" is supported.\n\n\
-           Example: [Usage]."]
+        (** Highest-level classification of a charge based on the nature of how it gets billed. Currently only "Usage" is supported.
+
+Example: [Usage]. *)
     charge_class : string option;
         (** Indicates whether the row represents a correction to one or more charges invoiced in a previous billing period. *)
     charge_description : string;
@@ -58,10 +57,9 @@ Example: [2025-05-01T00:00:00Z]. *)
 
 Example: [Workers Standard Requests]. *)
     charge_frequency : string;
-        [@ocaml.doc
-          "Indicates how often a charge occurs. Currently only \"Usage-Based\" \
-           is supported.\n\n\
-           Example: [Usage-Based]."]
+        (** Indicates how often a charge occurs. Currently only "Usage-Based" is supported.
+
+Example: [Usage-Based]. *)
     charge_period_end : Ptime.t option;
         (** Exclusive end of the time interval during which the usage was consumed.
 
@@ -75,10 +73,9 @@ Example: [2025-05-01T00:00:00Z]. *)
 
 Example: [150000]. *)
     consumed_unit : string;
-        [@ocaml.doc
-          "Unit of measure for the consumed quantity (e.g., \"GB\", \
-           \"Requests\", \"vCPU-Hours\").\n\n\
-           Example: [Requests]."]
+        (** Unit of measure for the consumed quantity (e.g., "GB", "Requests", "vCPU-Hours").
+
+Example: [Requests]. *)
     contracted_cost : float option;
         (** Cost calculated by multiplying ContractedUnitPrice and the corresponding PricingQuantity.
 
@@ -137,11 +134,9 @@ Example: [c9bd752d-9ca8-411d-b804-be44a758057f]. *)
 Example: [My Subscription]. *)
     tags :
       Cost_and_usage_data_tags_value.t Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tag values for the requested [GroupBy] keys. Omitted when [GroupBy] \
-           is not provided. Missing keys are omitted, and key-only tags are \
-           returned as boolean [true]. All other tag values are strings.\n\n\
-           Example: [{\"team\":\"fintech\"}]."]
+        (** Tag values for the requested [GroupBy] keys. Omitted when [GroupBy] is not provided. Missing keys are omitted, and key-only tags are returned as boolean [true]. All other tag values are strings.
+
+Example: [{"team":"fintech"}]. *)
     x_billable_metric_id : string;
         (** The unique identifier for the billable metric in the Cloudflare catalog. For cost billed under a since-archived billable metric this is the metric's catalog public id (a UUID) rather than its usage metric name, so it stays separate from the live metric that replaced it. Cloudflare extension; replaces FOCUS SkuId.
 
@@ -151,20 +146,17 @@ Example: [workers_standard_requests]. *)
 
 Example: [Workers Standard Requests]. *)
     x_product_category_name : string option;
-        [@ocaml.doc
-          "The product category the charge belongs to (e.g., \"Developer\", \
-           \"Cloudflare One\"). Cloudflare extension; replaces FOCUS \
-           ServiceCategory.\n\n\
-           Example: [Developer]."]
+        (** The product category the charge belongs to (e.g., "Developer", "Cloudflare One"). Cloudflare extension; replaces FOCUS ServiceCategory.
+
+Example: [Developer]. *)
     x_product_family_id : string option;
         (** The unique identifier for the product family in the Cloudflare catalog. Cloudflare extension; replaces FOCUS ServiceId.
 
 Example: [workers]. *)
     x_product_family_name : string option;
-        [@ocaml.doc
-          "The product family the charge belongs to (e.g., \"R2\", \
-           \"Workers\"). Cloudflare extension; replaces FOCUS ServiceName.\n\n\
-           Example: [Workers]."]
+        (** The product family the charge belongs to (e.g., "R2", "Workers"). Cloudflare extension; replaces FOCUS ServiceName.
+
+Example: [Workers]. *)
     x_zone_id : string option;
         (** The identifier for the Cloudflare zone (zone tag). Omitted when zone is not part of the requested grouping, and always omitted for usage measured at contract level, even when grouping by zone. Cloudflare extension.
 

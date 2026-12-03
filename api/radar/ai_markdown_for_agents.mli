@@ -226,8 +226,7 @@ end
 module Summary_result : sig
   type t = {
     meta : Summary_result_meta.t;  (** Metadata for the results. *)
-    summary_0 : Summary_result_summary_0.t;
-        [@ocaml.doc "Example: [{\"value\":\"10.6\"}]."]
+    summary_0 : Summary_result_summary_0.t;  (** Example: [{"value":"10.6"}]. *)
   }
 
   val jsont : t Jsont.t

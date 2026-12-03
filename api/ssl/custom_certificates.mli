@@ -119,10 +119,9 @@ Example: [2014-01-01T05:20:00Z]. *)
 
 Example: [example.com Keyless SSL]. *)
     permissions : string list;
-        [@ocaml.doc
-          "Available permissions for the Keyless SSL for the current user \
-           requesting the item.\n\n\
-           Example: [[\"#ssl:read\",\"#ssl:edit\"]]."]
+        (** Available permissions for the Keyless SSL for the current user requesting the item.
+
+Example: [["#ssl:read","#ssl:edit"]]. *)
     port : float;
         (** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server.
 
@@ -205,15 +204,11 @@ Example: [GlobalSign]. *)
 
 Example: [2014-01-01T05:20:00Z]. *)
     policy_restrictions : string option;
-        [@ocaml.doc
-          "The policy restrictions returned by the API. This field is returned \
-           in responses when a policy has been set. The API accepts the \
-           \"policy\" field in requests but returns this field as \
-           \"policy_restrictions\" in responses.\n\n\
-           Specifies the region(s) where your private key can be held locally \
-           for optimal TLS performance. Format is a boolean expression, for \
-           example: \"(country: US) or (region: EU)\"\n\n\
-           Example: [(country: US) or (region: EU)]."]
+        (** The policy restrictions returned by the API. This field is returned in responses when a policy has been set. The API accepts the "policy" field in requests but returns this field as "policy_restrictions" in responses.
+
+Specifies the region(s) where your private key can be held locally for optimal TLS performance. Format is a boolean expression, for example: "(country: US) or (region: EU)"
+
+Example: [(country: US) or (region: EU)]. *)
     priority : float option;
         (** The order/priority in which the certificate will be used in a request. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates.
 
@@ -351,20 +346,9 @@ Example: [staging]. *)
     geo_restrictions : Geo_restrictions.t option;
         (** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. *)
     policy : string option;
-        [@ocaml.doc
-          "Specify the policy that determines the region where your private \
-           key will be held locally. HTTPS connections to any excluded data \
-           center will still be fully encrypted, but will incur some latency \
-           while Keyless SSL is used to complete the handshake with the \
-           nearest allowed data center. Any combination of countries, \
-           specified by their two letter country code \
-           (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) \
-           can be chosen, such as 'country: IN', as well as 'region: EU' which \
-           refers to the EU region. If there are too few data centers \
-           satisfying the policy, it will be rejected. Note: The API accepts \
-           this field as either \"policy\" or \"policy_restrictions\" in \
-           requests. Responses return this field as \"policy_restrictions\".\n\n\
-           Example: [(country: US) or (region: EU)]."]
+        (** Specify the policy that determines the region where your private key will be held locally. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Any combination of countries, specified by their two letter country code (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) can be chosen, such as 'country: IN', as well as 'region: EU' which refers to the EU region. If there are too few data centers satisfying the policy, it will be rejected. Note: The API accepts this field as either "policy" or "policy_restrictions" in requests. Responses return this field as "policy_restrictions".
+
+Example: [(country: US) or (region: EU)]. *)
     private_key : string option;
         (** The zone's private key. Not required if custom_csr_id is provided, in which case the private key is retrieved from the CSR record held by Cloudflare. *)
     type_ : Type.t option;
@@ -410,20 +394,9 @@ Example: [staging]. *)
     geo_restrictions : Geo_restrictions.t option;
         (** Specify the region where your private key can be held locally for optimal TLS performance. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Options allow distribution to only to U.S. data centers, only to E.U. data centers, or only to highest security data centers. Default distribution is to all Cloudflare datacenters, for optimal performance. *)
     policy : string option;
-        [@ocaml.doc
-          "Specify the policy that determines the region where your private \
-           key will be held locally. HTTPS connections to any excluded data \
-           center will still be fully encrypted, but will incur some latency \
-           while Keyless SSL is used to complete the handshake with the \
-           nearest allowed data center. Any combination of countries, \
-           specified by their two letter country code \
-           (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) \
-           can be chosen, such as 'country: IN', as well as 'region: EU' which \
-           refers to the EU region. If there are too few data centers \
-           satisfying the policy, it will be rejected. Note: The API accepts \
-           this field as either \"policy\" or \"policy_restrictions\" in \
-           requests. Responses return this field as \"policy_restrictions\".\n\n\
-           Example: [(country: US) or (region: EU)]."]
+        (** Specify the policy that determines the region where your private key will be held locally. HTTPS connections to any excluded data center will still be fully encrypted, but will incur some latency while Keyless SSL is used to complete the handshake with the nearest allowed data center. Any combination of countries, specified by their two letter country code (https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2#Officially_assigned_code_elements) can be chosen, such as 'country: IN', as well as 'region: EU' which refers to the EU region. If there are too few data centers satisfying the policy, it will be rejected. Note: The API accepts this field as either "policy" or "policy_restrictions" in requests. Responses return this field as "policy_restrictions".
+
+Example: [(country: US) or (region: EU)]. *)
     private_key : string option;
         (** The zone's private key. Not required if custom_csr_id is provided, in which case the private key is retrieved from the CSR record held by Cloudflare. *)
   }

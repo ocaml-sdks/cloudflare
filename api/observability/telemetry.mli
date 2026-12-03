@@ -128,6 +128,7 @@ module Filter_leaf : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [kind = "group"] in {!Filter_node.t}. *)
 module rec Filter_node_Group : sig
   type t = {
     filter_combination : Keys_body_filters_item_Group_filter_combination.t;
@@ -144,7 +145,6 @@ module rec Filter_node_Group : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [kind = \"group\"] in {!Filter_node.t}."]
 
 (** Supports nested groups via kind: 'group'. *)
 and Filter_node : sig
@@ -164,6 +164,7 @@ and Filter_node : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [kind = "group"] in {!Keys_body_filters_item.t}. *)
 module Keys_body_filters_item_Group : sig
   type t = {
     filter_combination : Keys_body_filters_item_Group_filter_combination.t;
@@ -180,8 +181,6 @@ module Keys_body_filters_item_Group : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [kind = \"group\"] in {!Keys_body_filters_item.t}."]
 
 (** Supports nested groups via kind: 'group'. *)
 module Keys_body_filters_item : sig

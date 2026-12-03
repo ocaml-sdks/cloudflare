@@ -103,7 +103,7 @@ end
 
 module Error = struct
   type t =
-    | M
+    | Empty
     | Could_not_gather_traceroute_data_code_1
     | Could_not_gather_traceroute_data_code_2
     | Could_not_gather_traceroute_data_code_3
@@ -111,7 +111,7 @@ module Error = struct
     | Other of string
 
   let of_string = function
-    | "" -> M
+    | "" -> Empty
     | "Could not gather traceroute data: Code 1" ->
         Could_not_gather_traceroute_data_code_1
     | "Could not gather traceroute data: Code 2" ->
@@ -123,7 +123,7 @@ module Error = struct
     | s -> Other s
 
   let to_string = function
-    | M -> ""
+    | Empty -> ""
     | Could_not_gather_traceroute_data_code_1 ->
         "Could not gather traceroute data: Code 1"
     | Could_not_gather_traceroute_data_code_2 ->

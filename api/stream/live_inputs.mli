@@ -24,10 +24,9 @@ Example: [45]. *)
 
 Example: [true]. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "A user modifiable key-value store used to reference other systems \
-           of record for managing live inputs.\n\n\
-           Example: [{\"name\":\"test stream 1\"}]."]
+        (** A user modifiable key-value store used to reference other systems of record for managing live inputs.
+
+Example: [{"name":"test stream 1"}]. *)
     modified : Ptime.t option;
         (** The date and time the live input was last modified.
 
@@ -100,12 +99,9 @@ end
 module Live_input_recording_settings : sig
   type t = {
     allowed_origins : string list option;
-        [@ocaml.doc
-          "Lists the origins allowed to display videos created with this \
-           input. Enter allowed origin domains in an array and use [*] for \
-           wildcard subdomains. An empty array allows videos to be viewed on \
-           any origin.\n\n\
-           Example: [[\"example.com\"]]."]
+        (** Lists the origins allowed to display videos created with this input. Enter allowed origin domains in an array and use [*] for wildcard subdomains. An empty array allows videos to be viewed on any origin.
+
+Example: [["example.com"]]. *)
     hide_live_viewer_count : bool option;
         (** Disables reporting the number of live viewers when this property is set to [true].
 
@@ -150,22 +146,17 @@ Example: [45]. *)
 
 Example: [true]. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "A user modifiable key-value store used to reference other systems \
-           of record for managing live inputs.\n\n\
-           Example: [{\"name\":\"test stream 1\"}]."]
+        (** A user modifiable key-value store used to reference other systems of record for managing live inputs.
+
+Example: [{"name":"test stream 1"}]. *)
     prefer_low_latency : bool option;
         (** When enabled, the live stream is delivered using Low-Latency HLS (LL-HLS), reducing glass-to-glass latency for viewers at the cost of reduced player compatibility.
 
 Example: [true]. *)
     recording : Live_input_recording_settings.t option;
-        [@ocaml.doc
-          "Records the input to a Cloudflare Stream video. Behavior depends on \
-           the mode. In most cases, the video will initially be viewable as a \
-           live video and transition to on-demand after a condition is \
-           satisfied.\n\n\
-           Example: \
-           [{\"hideLiveViewerCount\":false,\"mode\":\"off\",\"requireSignedURLs\":false,\"timeoutSeconds\":0}]."]
+        (** Records the input to a Cloudflare Stream video. Behavior depends on the mode. In most cases, the video will initially be viewable as a live video and transition to on-demand after a condition is satisfied.
+
+Example: [{"hideLiveViewerCount":false,"mode":"off","requireSignedURLs":false,"timeoutSeconds":0}]. *)
   }
 
   val jsont : t Jsont.t
@@ -361,10 +352,9 @@ Example: [true]. *)
 
 Example: [2014-01-02T02:20:00Z]. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "A user modifiable key-value store used to reference other systems \
-           of record for managing live inputs.\n\n\
-           Example: [{\"name\":\"test stream 1\"}]."]
+        (** A user modifiable key-value store used to reference other systems of record for managing live inputs.
+
+Example: [{"name":"test stream 1"}]. *)
     modified : Ptime.t option;
         (** The date and time the live input was last modified.
 
@@ -376,13 +366,9 @@ Example: [2014-01-02T02:20:00Z]. *)
 
 Example: [true]. *)
     recording : Live_input_recording_settings.t option;
-        [@ocaml.doc
-          "Records the input to a Cloudflare Stream video. Behavior depends on \
-           the mode. In most cases, the video will initially be viewable as a \
-           live video and transition to on-demand after a condition is \
-           satisfied.\n\n\
-           Example: \
-           [{\"hideLiveViewerCount\":false,\"mode\":\"off\",\"requireSignedURLs\":false,\"timeoutSeconds\":0}]."]
+        (** Records the input to a Cloudflare Stream video. Behavior depends on the mode. In most cases, the video will initially be viewable as a live video and transition to on-demand after a condition is satisfied.
+
+Example: [{"hideLiveViewerCount":false,"mode":"off","requireSignedURLs":false,"timeoutSeconds":0}]. *)
     rtmps : Input_rtmps.t option;
         (** Details for streaming to an live input using RTMPS. *)
     rtmps_playback : Playback_rtmps.t option;
@@ -443,22 +429,17 @@ Example: [45]. *)
 
 Example: [true]. *)
     meta : Jsont.json option;
-        [@ocaml.doc
-          "A user modifiable key-value store used to reference other systems \
-           of record for managing live inputs.\n\n\
-           Example: [{\"name\":\"test stream 1\"}]."]
+        (** A user modifiable key-value store used to reference other systems of record for managing live inputs.
+
+Example: [{"name":"test stream 1"}]. *)
     prefer_low_latency : bool option;
         (** When enabled, the live stream is delivered using Low-Latency HLS (LL-HLS), reducing glass-to-glass latency for viewers at the cost of reduced player compatibility.
 
 Example: [true]. *)
     recording : Live_input_recording_settings.t option;
-        [@ocaml.doc
-          "Records the input to a Cloudflare Stream video. Behavior depends on \
-           the mode. In most cases, the video will initially be viewable as a \
-           live video and transition to on-demand after a condition is \
-           satisfied.\n\n\
-           Example: \
-           [{\"hideLiveViewerCount\":false,\"mode\":\"off\",\"requireSignedURLs\":false,\"timeoutSeconds\":0}]."]
+        (** Records the input to a Cloudflare Stream video. Behavior depends on the mode. In most cases, the video will initially be viewable as a live video and transition to on-demand after a condition is satisfied.
+
+Example: [{"hideLiveViewerCount":false,"mode":"off","requireSignedURLs":false,"timeoutSeconds":0}]. *)
   }
 
   val jsont : t Jsont.t

@@ -262,12 +262,12 @@ end
 module Generate_result_branches_item_item_6_value : sig
   type t =
     | Bool of bool
-    | String of string
-    | String_2 of string
+    | True
+    | False
     | Number of float
     | Number_2 of float
-    | String_3 of string
-    | String_4 of string
+    | M1
+    | M0
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

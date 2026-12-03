@@ -55,16 +55,13 @@ module Config_autofill_response : sig
 
 Example: [cf]. *)
     env_worker_names : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Example: \
-           [{\"production\":\"my-worker-prod\",\"staging\":\"my-worker-staging\"}]."]
+        (** Example: [{"production":"my-worker-prod","staging":"my-worker-staging"}]. *)
     package_manager : Package_manager.t option;
         (** Package manager inferred from repository lockfiles; defaults to npm when none is detected.
 
 Example: [npm]. *)
     scripts : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Example: [{\"build\":\"npm run build\",\"test\":\"npm test\"}]."]
+        (** Example: [{"build":"npm run build","test":"npm test"}]. *)
   }
 
   val jsont : t Jsont.t

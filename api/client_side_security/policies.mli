@@ -41,10 +41,9 @@ Example: [Checkout page CSP policy]. *)
 
 Example: [true]. *)
     expression : string;
-        [@ocaml.doc
-          "The expression which must match for the policy to be applied, using \
-           the Cloudflare Firewall rule expression syntax\n\n\
-           Example: [ends_with(http.request.uri.path, \"/checkout\")]."]
+        (** The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
+
+Example: [ends_with(http.request.uri.path, "/checkout")]. *)
     value : string;
         (** The policy which will be applied
 
@@ -84,10 +83,9 @@ Example: [Checkout page CSP policy]. *)
 
 Example: [true]. *)
     expression : string;
-        [@ocaml.doc
-          "The expression which must match for the policy to be applied, using \
-           the Cloudflare Firewall rule expression syntax\n\n\
-           Example: [ends_with(http.request.uri.path, \"/checkout\")]."]
+        (** The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
+
+Example: [ends_with(http.request.uri.path, "/checkout")]. *)
     value : string;
         (** The policy which will be applied
 
@@ -124,10 +122,9 @@ Example: [Checkout page CSP policy]. *)
 
 Example: [true]. *)
     expression : string option;
-        [@ocaml.doc
-          "The expression which must match for the policy to be applied, using \
-           the Cloudflare Firewall rule expression syntax\n\n\
-           Example: [ends_with(http.request.uri.path, \"/checkout\")]."]
+        (** The expression which must match for the policy to be applied, using the Cloudflare Firewall rule expression syntax
+
+Example: [ends_with(http.request.uri.path, "/checkout")]. *)
     value : string option;
         (** The policy which will be applied
 

@@ -423,10 +423,9 @@ Optional description of the asset *)
 
 The file to upload (can also use 'source') *)
     metadata : string option;
-        [@ocaml.doc
-          "Text part [metadata].\n\n\
-           Optional JSON string of key-value pairs (e.g., \
-           '\\{\"key1\":\"value1\"\\}')"]
+        (** Text part [metadata].
+
+Optional JSON string of key-value pairs (e.g., '\{"key1":"value1"\}') *)
     source : Cloudflare_runtime.Multipart.file option;
         (** File part [source].
 

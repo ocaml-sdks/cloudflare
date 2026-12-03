@@ -386,10 +386,9 @@ Optional description *)
 
 File to upload (CSV, JSON, or JSONL) *)
     metadata : string option;
-        [@ocaml.doc
-          "Text part [metadata].\n\n\
-           Optional custom metadata as JSON object (e.g., \
-           '\\{\"key\":\"value\"\\}')"]
+        (** Text part [metadata].
+
+Optional custom metadata as JSON object (e.g., '\{"key":"value"\}') *)
     name : string;
         (** Text part [name].
 
@@ -399,9 +398,9 @@ Collection name (alphanumeric with underscores) *)
 
 Optional project ID *)
     tags : string option;
-        [@ocaml.doc
-          "Text part [tags].\n\n\
-           Optional tags as JSON array (e.g., '\\[\"tag1\",\"tag2\"\\]')"]
+        (** Text part [tags].
+
+Optional tags as JSON array (e.g., '\["tag1","tag2"\]') *)
   }
 
   val to_parts : t -> Cloudflare_runtime.Multipart.part list

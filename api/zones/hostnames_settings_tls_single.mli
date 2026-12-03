@@ -44,6 +44,12 @@ module Value_3 : sig
   (** JSON codec. *)
 end
 
+(** The TLS setting value. The type depends on the [setting_id] used in the request path:
+
+{ul
+{- [ciphers]: an array of allowed cipher suite strings in BoringSSL format (e.g., [["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]]).}
+{- [min_tls_version]: a string indicating the minimum TLS version — one of ["1.0"], ["1.1"], ["1.2"], or ["1.3"] (e.g., ["1.2"]).}
+{- [http2]: a string indicating whether HTTP/2 is enabled — ["on"] or ["off"] (e.g., ["on"]).}} *)
 module Value : sig
   type t =
     | List of string list
@@ -57,17 +63,6 @@ module Value : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The TLS setting value. The type depends on the [setting_id] used in the \
-   request path:\n\n\
-   {ul\n\
-   {- [ciphers]: an array of allowed cipher suite strings in BoringSSL format \
-   (e.g., [[\"ECDHE-RSA-AES128-GCM-SHA256\", \"AES128-GCM-SHA256\"]]).}\n\
-   {- [min_tls_version]: a string indicating the minimum TLS version \
-   \226\128\148 one of [\"1.0\"], [\"1.1\"], [\"1.2\"], or [\"1.3\"] (e.g., \
-   [\"1.2\"]).}\n\
-   {- [http2]: a string indicating whether HTTP/2 is enabled \226\128\148 \
-   [\"on\"] or [\"off\"] (e.g., [\"on\"]).}}"]
 
 (** Response of {!val-get}. *)
 module Setting_object : sig
@@ -89,18 +84,12 @@ Example: [pending_deployment]. *)
 
 Example: [2023-07-10T20:01:50.219171Z]. *)
     value : Value.t option;
-        [@ocaml.doc
-          "The TLS setting value. The type depends on the [setting_id] used in \
-           the request path:\n\n\
-           {ul\n\
-           {- [ciphers]: an array of allowed cipher suite strings in BoringSSL \
-           format (e.g., [[\"ECDHE-RSA-AES128-GCM-SHA256\", \
-           \"AES128-GCM-SHA256\"]]).}\n\
-           {- [min_tls_version]: a string indicating the minimum TLS version \
-           \226\128\148 one of [\"1.0\"], [\"1.1\"], [\"1.2\"], or [\"1.3\"] \
-           (e.g., [\"1.2\"]).}\n\
-           {- [http2]: a string indicating whether HTTP/2 is enabled \
-           \226\128\148 [\"on\"] or [\"off\"] (e.g., [\"on\"]).}}"]
+        (** The TLS setting value. The type depends on the [setting_id] used in the request path:
+
+{ul
+{- [ciphers]: an array of allowed cipher suite strings in BoringSSL format (e.g., [["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]]).}
+{- [min_tls_version]: a string indicating the minimum TLS version — one of ["1.0"], ["1.1"], ["1.2"], or ["1.3"] (e.g., ["1.2"]).}
+{- [http2]: a string indicating whether HTTP/2 is enabled — ["on"] or ["off"] (e.g., ["on"]).}} *)
   }
 
   val jsont : t Jsont.t
@@ -117,6 +106,12 @@ Example: [2023-07-10T20:01:50.219171Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** The TLS Setting name. The value type depends on the setting:
+
+{ul
+{- [ciphers]: value is an array of cipher suite strings (e.g., [["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]]).}
+{- [min_tls_version]: value is a TLS version string (["1.0"], ["1.1"], ["1.2"], or ["1.3"]).}
+{- [http2]: value is ["on"] or ["off"].}} *)
 module Setting_id : sig
   type t =
     | Ciphers
@@ -133,14 +128,6 @@ module Setting_id : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The TLS Setting name. The value type depends on the setting:\n\n\
-   {ul\n\
-   {- [ciphers]: value is an array of cipher suite strings (e.g., \
-   [[\"ECDHE-RSA-AES128-GCM-SHA256\", \"AES128-GCM-SHA256\"]]).}\n\
-   {- [min_tls_version]: value is a TLS version string ([\"1.0\"], [\"1.1\"], \
-   [\"1.2\"], or [\"1.3\"]).}\n\
-   {- [http2]: value is [\"on\"] or [\"off\"].}}"]
 
 (** {1 Operations}
 
@@ -152,19 +139,21 @@ val get :
   hostname:string ->
   unit ->
   Setting_object.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get TLS setting for hostname.\n\n\
-   Get the requested TLS setting for the hostname.\n\n\
-   {b Request:} [GET \
-   /zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}]\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param zone_id Identifier.\n\n\
-   @param setting_id The TLS Setting name. The value type depends on the \
-   setting:\n\n\
-   {ul\n\
-   {- [ciphers]: value is an array of cipher suite strings (e.g., \
-   [[\"ECDHE-RSA-AES128-GCM-SHA256\", \"AES128-GCM-SHA256\"]]).}\n\
-   {- [min_tls_version]: value is a TLS version string ([\"1.0\"], [\"1.1\"], \
-   [\"1.2\"], or [\"1.3\"]).}\n\
-   {- [http2]: value is [\"on\"] or [\"off\"].}}\n\n\
-   @param hostname The hostname for which the tls settings are set."]
+(** Get TLS setting for hostname.
+
+Get the requested TLS setting for the hostname.
+
+{b Request:} [GET /zones/{zone_id}/hostnames/settings/{setting_id}/{hostname}]
+
+{b Plans:} business, enterprise, free, pro.
+
+@param zone_id Identifier.
+
+@param setting_id The TLS Setting name. The value type depends on the setting:
+
+{ul
+{- [ciphers]: value is an array of cipher suite strings (e.g., [["ECDHE-RSA-AES128-GCM-SHA256", "AES128-GCM-SHA256"]]).}
+{- [min_tls_version]: value is a TLS version string (["1.0"], ["1.1"], ["1.2"], or ["1.3"]).}
+{- [http2]: value is ["on"] or ["off"].}}
+
+@param hostname The hostname for which the tls settings are set. *)

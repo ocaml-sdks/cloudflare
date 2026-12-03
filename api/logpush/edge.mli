@@ -17,16 +17,13 @@ module Instant_logs_job : sig
 Example: [wss://logs.cloudflare.com/instant-logs/ws/sessions/99d471b1ca3c23cc8e30b6acec5db987]. *)
     fields : string option;  (** Comma-separated list of fields. *)
     filter : string option;
-        [@ocaml.doc
-          "Filters to drill down into specific events.\n\n\
-           Example: \
-           [{\"where\":{\"and\":[{\"key\":\"ClientCountry\",\"operator\":\"neq\",\"value\":\"ca\"}]}}]."]
+        (** Filters to drill down into specific events.
+
+Example: [{"where":{"and":[{"key":"ClientCountry","operator":"neq","value":"ca"}]}}]. *)
     sample : int option;
-        [@ocaml.doc
-          "The sample parameter is the sample rate of the records set by the \
-           client: \"sample\": 1 is 100% of records \"sample\": 10 is 10% and \
-           so on.\n\n\
-           Example: [1]."]
+        (** The sample parameter is the sample rate of the records set by the client: "sample": 1 is 100% of records "sample": 10 is 10% and so on.
+
+Example: [1]. *)
     session_id : string option;
         (** Unique session id of the job.
 
@@ -52,16 +49,13 @@ module Create_body : sig
   type t = {
     fields : string option;  (** Comma-separated list of fields. *)
     filter : string option;
-        [@ocaml.doc
-          "Filters to drill down into specific events.\n\n\
-           Example: \
-           [{\"where\":{\"and\":[{\"key\":\"ClientCountry\",\"operator\":\"neq\",\"value\":\"ca\"}]}}]."]
+        (** Filters to drill down into specific events.
+
+Example: [{"where":{"and":[{"key":"ClientCountry","operator":"neq","value":"ca"}]}}]. *)
     sample : int option;
-        [@ocaml.doc
-          "The sample parameter is the sample rate of the records set by the \
-           client: \"sample\": 1 is 100% of records \"sample\": 10 is 10% and \
-           so on.\n\n\
-           Example: [1]."]
+        (** The sample parameter is the sample rate of the records set by the client: "sample": 1 is 100% of records "sample": 10 is 10% and so on.
+
+Example: [1]. *)
   }
 
   val jsont : t Jsont.t

@@ -74,12 +74,9 @@ Example: [600]. *)
 
 Example: [2]. *)
     upstream_ips : string list;
-        [@ocaml.doc
-          "Example: [[\"192.0.2.1\",\"198.51.100.1\",\"2001:DB8:100::CF\"]]."]
+        (** Example: [["192.0.2.1","198.51.100.1","2001:DB8:100::CF"]]. *)
     dns_firewall_ips : string list;
-        [@ocaml.doc
-          "Example: \
-           [[\"203.0.113.1\",\"203.0.113.254\",\"2001:DB8:AB::CF\",\"2001:DB8:CD::CF\"]]."]
+        (** Example: [["203.0.113.1","203.0.113.254","2001:DB8:AB::CF","2001:DB8:CD::CF"]]. *)
     id : string;
         (** Identifier.
 
@@ -164,8 +161,7 @@ Example: [600].
 
 Example: [2]. *)
     upstream_ips : string list;
-        [@ocaml.doc
-          "Example: [[\"192.0.2.1\",\"198.51.100.1\",\"2001:DB8:100::CF\"]]."]
+        (** Example: [["192.0.2.1","198.51.100.1","2001:DB8:100::CF"]]. *)
     dns_firewall_ip_count : int option;
         (** Number of IPv4 addresses to assign to the DNS Firewall cluster. Only used during cluster creation and cannot be changed later.
 
@@ -244,8 +240,7 @@ Example: [600].
 
 Example: [2]. *)
     upstream_ips : string list option;
-        [@ocaml.doc
-          "Example: [[\"192.0.2.1\",\"198.51.100.1\",\"2001:DB8:100::CF\"]]."]
+        (** Example: [["192.0.2.1","198.51.100.1","2001:DB8:100::CF"]]. *)
   }
 
   val jsont : t Jsont.t

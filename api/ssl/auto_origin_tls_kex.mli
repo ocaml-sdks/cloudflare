@@ -64,12 +64,10 @@ val edit :
   body:Auto_origin_tls_kex_patch.t ->
   unit ->
   Auto_origin_tls_kex_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Patch Auto-Origin TLS KEX enrollment status for the given zone.\n\n\
-   Enable or disable Auto-Origin TLS KEX selection for the zone by sending \
-   [{\"enabled\": true}] or [{\"enabled\": false}]. When enabled, Cloudflare \
-   runs a periodic scan of the zone's origins to determine the preferred \
-   key-exchange algorithm and writes that preference to the edge so it is sent \
-   first in the TLS ClientHello to the origin.\n\n\
-   {b Request:} [PATCH /zones/{zone_id}/settings/auto_origin_tls_kex]\n\n\
-   {b Plans:} business, enterprise, free, pro."]
+(** Patch Auto-Origin TLS KEX enrollment status for the given zone.
+
+Enable or disable Auto-Origin TLS KEX selection for the zone by sending [{"enabled": true}] or [{"enabled": false}]. When enabled, Cloudflare runs a periodic scan of the zone's origins to determine the preferred key-exchange algorithm and writes that preference to the edge so it is sent first in the TLS ClientHello to the origin.
+
+{b Request:} [PATCH /zones/{zone_id}/settings/auto_origin_tls_kex]
+
+{b Plans:} business, enterprise, free, pro. *)

@@ -144,20 +144,23 @@ val list :
   ?per_page:int ->
   unit ->
   Share_recipient_object.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List share recipients by share ID.\n\n\
-   List share recipients by share ID. Returns {b all} recipients regardless of \
-   their [association_status] (associating, associated, disassociating, \
-   disassociated). Callers that want only \"active\" recipients must filter \
-   client-side on the [association_status] field.\n\n\
-   {b Request:} [GET /accounts/{account_id}/shares/{share_id}/recipients]\n\n\
-   {b Plans:} enterprise.\n\n\
-   @param account_id Account identifier.\n\n\
-   @param share_id Share identifier tag.\n\n\
-   @param include_resources Include resources in the response.\n\n\
-   @param page Page number. Defaults to [1] when omitted.\n\n\
-   @param per_page Number of objects to return per page. Defaults to [20] when \
-   omitted."]
+(** List share recipients by share ID.
+
+List share recipients by share ID. Returns {b all} recipients regardless of their [association_status] (associating, associated, disassociating, disassociated). Callers that want only "active" recipients must filter client-side on the [association_status] field.
+
+{b Request:} [GET /accounts/{account_id}/shares/{share_id}/recipients]
+
+{b Plans:} enterprise.
+
+@param account_id Account identifier.
+
+@param share_id Share identifier tag.
+
+@param include_resources Include resources in the response.
+
+@param page Page number. Defaults to [1] when omitted.
+
+@param per_page Number of objects to return per page. Defaults to [20] when omitted. *)
 
 val create :
   account_id:string ->

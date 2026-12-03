@@ -637,6 +637,7 @@ module Issue_occurrence_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "log"] in {!Issue_occurrence_trail_item.t}. *)
 module Issue_occurrence_trail_item_Log : sig
   type t = { level : string; message : string }
 
@@ -646,9 +647,8 @@ module Issue_occurrence_trail_item_Log : sig
   val make : level:string -> message:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"log\"] in {!Issue_occurrence_trail_item.t}."]
 
+(** Members specific to [type = "span"] in {!Issue_occurrence_trail_item.t}. *)
 module Issue_occurrence_trail_item_Span : sig
   type t = {
     name : string;
@@ -669,8 +669,6 @@ module Issue_occurrence_trail_item_Span : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"span\"] in {!Issue_occurrence_trail_item.t}."]
 
 (** Type of the [trail] member of {!Issue_occurrence.t}. *)
 module Issue_occurrence_trail_item : sig

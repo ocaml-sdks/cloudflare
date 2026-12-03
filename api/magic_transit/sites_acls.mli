@@ -63,11 +63,7 @@ module Acl : sig
 
 Example: [Allows local traffic between PIN pads and cash register.]. *)
     forward_locally : bool option;
-        [@ocaml.doc
-          "The desired forwarding action for this ACL policy. If set to \
-           \"false\", the policy will forward traffic to Cloudflare. If set to \
-           \"true\", the policy will forward traffic locally on the Magic \
-           Connector. If not included in request, will default to false."]
+        (** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. *)
     id : string option;
         (** Identifier
 
@@ -80,11 +76,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 Example: [PIN Pad - Cash Register]. *)
     protocols : Acl_protocols_item.t list option;
     unidirectional : bool option;
-        [@ocaml.doc
-          "The desired traffic direction for this ACL policy. If set to \
-           \"false\", the policy will allow bidirectional traffic. If set to \
-           \"true\", the policy will only allow traffic in one direction. If \
-           not included in request, will default to false."]
+        (** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. *)
   }
 
   val jsont : t Jsont.t
@@ -112,11 +104,7 @@ module Acls_add_single_request : sig
 
 Example: [Allows local traffic between PIN pads and cash register.]. *)
     forward_locally : bool option;
-        [@ocaml.doc
-          "The desired forwarding action for this ACL policy. If set to \
-           \"false\", the policy will forward traffic to Cloudflare. If set to \
-           \"true\", the policy will forward traffic locally on the Magic \
-           Connector. If not included in request, will default to false."]
+        (** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. *)
     lan_1 : Lan_acl_configuration.t;
     lan_2 : Lan_acl_configuration.t;
     name : string;
@@ -125,11 +113,7 @@ Example: [Allows local traffic between PIN pads and cash register.]. *)
 Example: [PIN Pad - Cash Register]. *)
     protocols : Acl_protocols_item.t list option;
     unidirectional : bool option;
-        [@ocaml.doc
-          "The desired traffic direction for this ACL policy. If set to \
-           \"false\", the policy will allow bidirectional traffic. If set to \
-           \"true\", the policy will only allow traffic in one direction. If \
-           not included in request, will default to false."]
+        (** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. *)
   }
 
   val jsont : t Jsont.t
@@ -156,11 +140,7 @@ module Acl_update_request : sig
 
 Example: [Allows local traffic between PIN pads and cash register.]. *)
     forward_locally : bool option;
-        [@ocaml.doc
-          "The desired forwarding action for this ACL policy. If set to \
-           \"false\", the policy will forward traffic to Cloudflare. If set to \
-           \"true\", the policy will forward traffic locally on the Magic \
-           Connector. If not included in request, will default to false."]
+        (** The desired forwarding action for this ACL policy. If set to "false", the policy will forward traffic to Cloudflare. If set to "true", the policy will forward traffic locally on the Magic Connector. If not included in request, will default to false. *)
     lan_1 : Lan_acl_configuration.t option;
     lan_2 : Lan_acl_configuration.t option;
     name : string option;
@@ -169,11 +149,7 @@ Example: [Allows local traffic between PIN pads and cash register.]. *)
 Example: [PIN Pad - Cash Register]. *)
     protocols : Acl_protocols_item.t list option;
     unidirectional : bool option;
-        [@ocaml.doc
-          "The desired traffic direction for this ACL policy. If set to \
-           \"false\", the policy will allow bidirectional traffic. If set to \
-           \"true\", the policy will only allow traffic in one direction. If \
-           not included in request, will default to false."]
+        (** The desired traffic direction for this ACL policy. If set to "false", the policy will allow bidirectional traffic. If set to "true", the policy will only allow traffic in one direction. If not included in request, will default to false. *)
   }
 
   val jsont : t Jsont.t

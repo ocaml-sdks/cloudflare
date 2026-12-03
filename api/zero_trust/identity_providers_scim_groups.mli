@@ -45,10 +45,9 @@ Example: [all_employees]. *)
 Example: [bd97ef8d-7986-43e3-9ee0-c25dda33e4b0]. *)
     meta : Meta.t option;  (** The metadata of the SCIM resource. *)
     schemas : string list option;
-        [@ocaml.doc
-          "The list of URIs which indicate the attributes contained within a \
-           SCIM resource.\n\n\
-           Example: [[\"urn:ietf:params:scim:schemas:core:2.0:Group\"]]."]
+        (** The list of URIs which indicate the attributes contained within a SCIM resource.
+
+Example: [["urn:ietf:params:scim:schemas:core:2.0:Group"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -135,10 +134,9 @@ Example: [bd97ef8d-7986-43e3-9ee0-c25dda33e4b0]. *)
         (** The direct members of the SCIM Group resource. *)
     meta : Meta.t option;  (** The metadata of the SCIM resource. *)
     schemas : string list option;
-        [@ocaml.doc
-          "The list of URIs which indicate the attributes contained within a \
-           SCIM resource.\n\n\
-           Example: [[\"urn:ietf:params:scim:schemas:core:2.0:Group\"]]."]
+        (** The list of URIs which indicate the attributes contained within a SCIM resource.
+
+Example: [["urn:ietf:params:scim:schemas:core:2.0:Group"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -170,35 +168,27 @@ val list :
   ?per_page:int ->
   unit ->
   Groups.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List SCIM Group resources.\n\n\
-   Lists SCIM Group resources synced to Cloudflare via the System for \
-   Cross-domain Identity Management (SCIM).\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/access/identity_providers/{identity_provider_id}/scim/groups]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Individual \
-   Access Identity Provider Read, Individual Access Identity Provider Admin, \
-   Access: Identity Providers Write, Access: Identity Providers Read, Zero \
-   Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, \
-   and Groups Write, Access: Organizations, Identity Providers, and Groups \
-   Read.\n\n\
-   @param account_id Identifier.\n\n\
-   @param identity_provider_id UUID.\n\n\
-   @param cf_resource_id The unique Cloudflare-generated Id of the SCIM Group \
-   resource; also known as the \"Id\". Pass once for a single lookup \
-   ([?cf_resource_id=A]) or repeat the parameter \
-   ([?cf_resource_id=A&cf_resource_id=B]) to look up multiple groups in one \
-   request, up to 50 values. Mutually exclusive with [idp_resource_id], \
-   [name], [search_contains], and [search_starts_with].\n\n\
-   @param idp_resource_id The IdP-generated Id of the SCIM Group resource; \
-   also known as the \"external Id\". Pass once for a single lookup \
-   ([?idp_resource_id=A]) or repeat the parameter \
-   ([?idp_resource_id=A&idp_resource_id=B]) to look up multiple groups in one \
-   request, up to 50 values. Mutually exclusive with [cf_resource_id], [name], \
-   [search_contains], and [search_starts_with].\n\n\
-   @param name The display name of the SCIM Group resource.\n\n\
-   @param page Page number of results.\n\n\
-   @param per_page Number of results per page."]
+(** List SCIM Group resources.
+
+Lists SCIM Group resources synced to Cloudflare via the System for Cross-domain Identity Management (SCIM).
+
+{b Request:} [GET /accounts/{account_id}/access/identity_providers/{identity_provider_id}/scim/groups]
+
+{b Accepted API token permissions} (at least one required){b :} Individual Access Identity Provider Read, Individual Access Identity Provider Admin, Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+
+@param account_id Identifier.
+
+@param identity_provider_id UUID.
+
+@param cf_resource_id The unique Cloudflare-generated Id of the SCIM Group resource; also known as the "Id". Pass once for a single lookup ([?cf_resource_id=A]) or repeat the parameter ([?cf_resource_id=A&cf_resource_id=B]) to look up multiple groups in one request, up to 50 values. Mutually exclusive with [idp_resource_id], [name], [search_contains], and [search_starts_with].
+
+@param idp_resource_id The IdP-generated Id of the SCIM Group resource; also known as the "external Id". Pass once for a single lookup ([?idp_resource_id=A]) or repeat the parameter ([?idp_resource_id=A&idp_resource_id=B]) to look up multiple groups in one request, up to 50 values. Mutually exclusive with [cf_resource_id], [name], [search_contains], and [search_starts_with].
+
+@param name The display name of the SCIM Group resource.
+
+@param page Page number of results.
+
+@param per_page Number of results per page. *)
 
 val get :
   account_id:string ->

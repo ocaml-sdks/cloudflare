@@ -32,10 +32,9 @@ end
 module Update_body : sig
   type t = {
     certificates : Update_body_certificates_item.t list;
-        [@ocaml.doc
-          "Array of ordered certificates.\n\n\
-           Example: \
-           [[{\"id\":\"5a7805061c76ada191ed06f989cc3dac\",\"priority\":2},{\"id\":\"9a7806061c88ada191ed06f989cc3dac\",\"priority\":1}]]."]
+        (** Array of ordered certificates.
+
+Example: [[{"id":"5a7805061c76ada191ed06f989cc3dac","priority":2},{"id":"9a7806061c88ada191ed06f989cc3dac","priority":1}]]. *)
   }
 
   val jsont : t Jsont.t
@@ -156,10 +155,9 @@ Example: [2014-01-01T05:20:00Z]. *)
 
 Example: [example.com Keyless SSL]. *)
     permissions : string list;
-        [@ocaml.doc
-          "Available permissions for the Keyless SSL for the current user \
-           requesting the item.\n\n\
-           Example: [[\"#ssl:read\",\"#ssl:edit\"]]."]
+        (** Available permissions for the Keyless SSL for the current user requesting the item.
+
+Example: [["#ssl:read","#ssl:edit"]]. *)
     port : float;
         (** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server.
 
@@ -242,15 +240,11 @@ Example: [GlobalSign]. *)
 
 Example: [2014-01-01T05:20:00Z]. *)
     policy_restrictions : string option;
-        [@ocaml.doc
-          "The policy restrictions returned by the API. This field is returned \
-           in responses when a policy has been set. The API accepts the \
-           \"policy\" field in requests but returns this field as \
-           \"policy_restrictions\" in responses.\n\n\
-           Specifies the region(s) where your private key can be held locally \
-           for optimal TLS performance. Format is a boolean expression, for \
-           example: \"(country: US) or (region: EU)\"\n\n\
-           Example: [(country: US) or (region: EU)]."]
+        (** The policy restrictions returned by the API. This field is returned in responses when a policy has been set. The API accepts the "policy" field in requests but returns this field as "policy_restrictions" in responses.
+
+Specifies the region(s) where your private key can be held locally for optimal TLS performance. Format is a boolean expression, for example: "(country: US) or (region: EU)"
+
+Example: [(country: US) or (region: EU)]. *)
     priority : float option;
         (** The order/priority in which the certificate will be used in a request. The higher priority will break ties across overlapping 'legacy_custom' certificates, but 'legacy_custom' certificates will always supercede 'sni_custom' certificates.
 

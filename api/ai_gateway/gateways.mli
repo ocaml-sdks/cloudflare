@@ -149,6 +149,7 @@ module List_result_item_fedramp_level : sig
   (** JSON codec. *)
 end
 
+(** FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters. *)
 module List_result_item_fedramp_mode : sig
   type t =
     | Prefer
@@ -164,9 +165,6 @@ module List_result_item_fedramp_mode : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "FedRAMP enforcement mode. \"prefer\" prioritizes compliant connectors but \
-   allows fallback. \"require\" strictly filters."]
 
 (** Type of the [prompt] member of {!List_result_item_guardrails.t}. *)
 module List_result_item_guardrails_prompt : sig
@@ -321,6 +319,7 @@ module List_result_item_retry_backoff : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [mode = "filter"] in {!List_result_item_spend_limits_rules_item_metadata_value.t}. *)
 module List_result_item_spend_limits_rules_item_metadata_value_Filter : sig
   type t = { values : string list }
 
@@ -330,9 +329,6 @@ module List_result_item_spend_limits_rules_item_metadata_value_Filter : sig
   val make : values:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [mode = \"filter\"] in \
-   {!List_result_item_spend_limits_rules_item_metadata_value.t}."]
 
 (** Type of the [metadata] member of {!List_result_item_spend_limits_rules_item.t}. *)
 module List_result_item_spend_limits_rules_item_metadata_value : sig
@@ -496,9 +492,7 @@ module List_result_item : sig
     fedramp_level : List_result_item_fedramp_level.t option;
         (** FedRAMP compliance level: fedramp-medium or fedramp-high. *)
     fedramp_mode : List_result_item_fedramp_mode.t option;
-        [@ocaml.doc
-          "FedRAMP enforcement mode. \"prefer\" prioritizes compliant \
-           connectors but allows fallback. \"require\" strictly filters."]
+        (** FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters. *)
     guardrails : List_result_item_guardrails.t option;
     id : string;
         (** Unique identifier of the AI Gateway within the account.
@@ -685,9 +679,7 @@ module Create_result : sig
     fedramp_level : List_result_item_fedramp_level.t option;
         (** FedRAMP compliance level: fedramp-medium or fedramp-high. *)
     fedramp_mode : List_result_item_fedramp_mode.t option;
-        [@ocaml.doc
-          "FedRAMP enforcement mode. \"prefer\" prioritizes compliant \
-           connectors but allows fallback. \"require\" strictly filters."]
+        (** FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters. *)
     guardrails : List_result_item_guardrails.t option;
     id : string;
         (** Unique identifier of the AI Gateway within the account.

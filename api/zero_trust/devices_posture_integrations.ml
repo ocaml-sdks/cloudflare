@@ -19,32 +19,7 @@ module Workspace_one_config_response = struct
   let make ~api_url ~auth_url ~client_id () = { api_url; auth_url; client_id }
 end
 
-module Config_response = struct
-  type t =
-    | Workspace_one_config_response of Workspace_one_config_response.t
-    | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ( [ "api_url"; "auth_url"; "client_id" ],
-                 [ "api_url"; "auth_url"; "client_id" ] ))
-            Workspace_one_config_response.jsont
-            (fun x -> Workspace_one_config_response x);
-        ]
-    in
-    let enc = function
-      | Workspace_one_config_response x ->
-          Cloudflare_runtime.Untagged.encode Workspace_one_config_response.jsont
-            x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Config_response" ~dec ~enc Jsont.json
-end
+module Config_response = Workspace_one_config_response
 
 module Schemas_type = struct
   type t =

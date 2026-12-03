@@ -70,12 +70,9 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
 
 Example: [MY_API_KEY]. *)
     scopes : Inheritable_scopes_item.t list option;
-        [@ocaml.doc
-          "The list of services that can use this secret, or null when the \
-           secret inherits its store's scopes. Set it to null in a patch to \
-           inherit again. An empty list lets no service use the secret.\n\n\
-           Example: \
-           [[\"workers\",\"ai_gateway\",\"dex\",\"access\",\"websearch\"]]."]
+        (** The list of services that can use this secret, or null when the secret inherits its store's scopes. Set it to null in a patch to inherit again. An empty list lets no service use the secret.
+
+Example: [["workers","ai_gateway","dex","access","websearch"]]. *)
     status : Secret_status.t;
     store_id : string;
         (** Store Identifier.
@@ -148,12 +145,9 @@ Example: [info about my secret]. *)
 
 Example: [MY_API_KEY]. *)
     scopes : Inheritable_scopes_item.t list option;
-        [@ocaml.doc
-          "The list of services that can use this secret. Omit it on create or \
-           duplicate to inherit the store's scopes. An empty list lets no \
-           service use the secret.\n\n\
-           Example: \
-           [[\"workers\",\"ai_gateway\",\"dex\",\"access\",\"websearch\"]]."]
+        (** The list of services that can use this secret. Omit it on create or duplicate to inherit the store's scopes. An empty list lets no service use the secret.
+
+Example: [["workers","ai_gateway","dex","access","websearch"]]. *)
     value : string;
         (** The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is 'write only' - the API never returns this value; it exists only to create or modify secrets.
 
@@ -177,9 +171,9 @@ end
 module Delete_secrets_request : sig
   type t = {
     ids : string list;
-        [@ocaml.doc
-          "List of secret identifier tags to delete.\n\n\
-           Example: [[\"3fd85f74b32742f1bff64a85009dda07\"]]."]
+        (** List of secret identifier tags to delete.
+
+Example: [["3fd85f74b32742f1bff64a85009dda07"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -197,13 +191,11 @@ module Patch_secret_object : sig
 
 Example: [info about my secret]. *)
     scopes : Inheritable_scopes_item.t list option option;
-        [@ocaml.doc
-          "The list of services that can use this secret, or null when the \
-           secret inherits its store's scopes. Set it to null in a patch to \
-           inherit again. An empty list lets no service use the secret.\n\n\
-           Example: \
-           [[\"workers\",\"ai_gateway\",\"dex\",\"access\",\"websearch\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** The list of services that can use this secret, or null when the secret inherits its store's scopes. Set it to null in a patch to inherit again. An empty list lets no service use the secret.
+
+Example: [["workers","ai_gateway","dex","access","websearch"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     value : string option;
         (** The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is 'write only' - the API never returns this value; it exists only to create or modify secrets.
 
@@ -233,12 +225,9 @@ Example: [info about my secret]. *)
 
 Example: [MY_API_KEY]. *)
     scopes : Inheritable_scopes_item.t list option;
-        [@ocaml.doc
-          "The list of services that can use this secret. Omit it on create or \
-           duplicate to inherit the store's scopes. An empty list lets no \
-           service use the secret.\n\n\
-           Example: \
-           [[\"workers\",\"ai_gateway\",\"dex\",\"access\",\"websearch\"]]."]
+        (** The list of services that can use this secret. Omit it on create or duplicate to inherit the store's scopes. An empty list lets no service use the secret.
+
+Example: [["workers","ai_gateway","dex","access","websearch"]]. *)
   }
 
   val jsont : t Jsont.t

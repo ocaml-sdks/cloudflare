@@ -8,6 +8,15 @@
 
 (** {1 Types} *)
 
+(** Represents a single billable usage record.
+
+This schema carries 19 of the 21 columns FOCUS 1.3 marks as mandatory. Mandatory columns are always present, using an explicit null when the value is unknown, so consumers can distinguish "unknown" from "not provided".
+
+Known gap 1: [ServiceCategory] (FOCUS 1.3 section 3.1.55) is not yet implemented and does not appear in this schema. Cloudflare's product catalog does not yet have a stakeholder-approved mapping from product family to a FOCUS ServiceCategory value, so the column is omitted entirely rather than shipping unapproved values. It will be added once that mapping exists.
+
+Known gap 2: [BillingPeriodEnd] (FOCUS 1.3 section 3.1.4) is not yet implemented and does not appear in this schema, because no authoritative source for it exists today. Deriving it by calendar arithmetic drifts for billing cycle anchors on day 29-31, and the billing provider's current period end describes only the current period, so it is wrong for backdated records. [BillingPeriodStart] is correctly sourced and is still reported, so records carry a billing period start with no corresponding end until an authoritative end date is available.
+
+Per FOCUS 1.3 section 4.1.4.1, the columns that are not part of FOCUS ([ServiceFamilyName], [CumulatedPricingQuantity], [CumulatedContractedCost], [ZoneId], [ZoneName] and [SubscriptionId]) would normally carry an [x_] prefix. They are kept unprefixed here to avoid a breaking change for existing consumers. *)
 module Usage_record : sig
   type t = {
     billed_cost : float;
@@ -31,10 +40,9 @@ Example: [USD]. *)
 
 Example: [2025-02-01T00:00:00Z]. *)
     charge_category : string;
-        [@ocaml.doc
-          "Describes the nature of the charge. Always \"Usage\" for this \
-           endpoint, which only returns metered usage.\n\n\
-           Example: [Usage]."]
+        (** Describes the nature of the charge. Always "Usage" for this endpoint, which only returns metered usage.
+
+Example: [Usage]. *)
     charge_class : string option;
         (** Indicates whether the row corrects a previously invoiced billing period. Always null for this endpoint, which does not return corrections. *)
     charge_description : string option;
@@ -54,11 +62,9 @@ Example: [2025-02-01T00:00:00Z]. *)
 
 Example: [150000]. *)
     consumed_unit : string;
-        [@ocaml.doc
-          "A display name for the unit of measurement used for the product \
-           (for example, \"GB-months\", \"GB-seconds\"). May be empty when the \
-           unit is implicit in the service name.\n\n\
-           Example: [GB-months]."]
+        (** A display name for the unit of measurement used for the product (for example, "GB-months", "GB-seconds"). May be empty when the unit is implicit in the service name.
+
+Example: [GB-months]. *)
     contracted_cost : float;
         (** Specifies the cost for this charge period in the billing currency.
 
@@ -92,11 +98,9 @@ Example: [0.75]. *)
 
 Example: [150000]. *)
     pricing_unit : string;
-        [@ocaml.doc
-          "The unit that PricingQuantity is expressed in. Unlike ConsumedUnit \
-           this is never empty; it falls back to \"Count\" when the service \
-           has no explicit unit.\n\n\
-           Example: [Count]."]
+        (** The unit that PricingQuantity is expressed in. Unlike ConsumedUnit this is never empty; it falls back to "Count" when the service has no explicit unit.
+
+Example: [Count]. *)
     service_family_name : string option;
         (** Identifies the product family for the Cloudflare service.
 
@@ -158,31 +162,6 @@ Example: [example.com]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Represents a single billable usage record.\n\n\
-   This schema carries 19 of the 21 columns FOCUS 1.3 marks as mandatory. \
-   Mandatory columns are always present, using an explicit null when the value \
-   is unknown, so consumers can distinguish \"unknown\" from \"not \
-   provided\".\n\n\
-   Known gap 1: [ServiceCategory] (FOCUS 1.3 section 3.1.55) is not yet \
-   implemented and does not appear in this schema. Cloudflare's product \
-   catalog does not yet have a stakeholder-approved mapping from product \
-   family to a FOCUS ServiceCategory value, so the column is omitted entirely \
-   rather than shipping unapproved values. It will be added once that mapping \
-   exists.\n\n\
-   Known gap 2: [BillingPeriodEnd] (FOCUS 1.3 section 3.1.4) is not yet \
-   implemented and does not appear in this schema, because no authoritative \
-   source for it exists today. Deriving it by calendar arithmetic drifts for \
-   billing cycle anchors on day 29-31, and the billing provider's current \
-   period end describes only the current period, so it is wrong for backdated \
-   records. [BillingPeriodStart] is correctly sourced and is still reported, \
-   so records carry a billing period start with no corresponding end until an \
-   authoritative end date is available.\n\n\
-   Per FOCUS 1.3 section 4.1.4.1, the columns that are not part of FOCUS \
-   ([ServiceFamilyName], [CumulatedPricingQuantity], \
-   [CumulatedContractedCost], [ZoneId], [ZoneName] and [SubscriptionId]) would \
-   normally carry an [x_] prefix. They are kept unprefixed here to avoid a \
-   breaking change for existing consumers."]
 
 (** Type of the [subscriptions] member of {!Get_info_v1_result.t}. *)
 module Get_info_v1_result_subscriptions_item : sig
@@ -279,10 +258,9 @@ Example: [2025-06-01T00:00:00Z]. *)
 
 Example: [2025-05-01T00:00:00Z]. *)
     charge_category : string;
-        [@ocaml.doc
-          "Highest-level classification of a charge based on the nature of how \
-           it gets billed. Currently only \"Usage\" is supported.\n\n\
-           Example: [Usage]."]
+        (** Highest-level classification of a charge based on the nature of how it gets billed. Currently only "Usage" is supported.
+
+Example: [Usage]. *)
     charge_class : string option;
         (** Indicates whether the row represents a correction to one or more charges invoiced in a previous billing period. *)
     charge_description : string;
@@ -290,10 +268,9 @@ Example: [2025-05-01T00:00:00Z]. *)
 
 Example: [Workers Standard Requests]. *)
     charge_frequency : string;
-        [@ocaml.doc
-          "Indicates how often a charge occurs. Currently only \"Usage-Based\" \
-           is supported.\n\n\
-           Example: [Usage-Based]."]
+        (** Indicates how often a charge occurs. Currently only "Usage-Based" is supported.
+
+Example: [Usage-Based]. *)
     charge_period_end : Ptime.t option;
         (** Exclusive end of the time interval during which the usage was consumed.
 
@@ -307,10 +284,9 @@ Example: [2025-05-01T00:00:00Z]. *)
 
 Example: [150000]. *)
     consumed_unit : string;
-        [@ocaml.doc
-          "Unit of measure for the consumed quantity (e.g., \"GB\", \
-           \"Requests\", \"vCPU-Hours\").\n\n\
-           Example: [Requests]."]
+        (** Unit of measure for the consumed quantity (e.g., "GB", "Requests", "vCPU-Hours").
+
+Example: [Requests]. *)
     contracted_cost : float option;
         (** Cost calculated by multiplying ContractedUnitPrice and the corresponding PricingQuantity.
 
@@ -369,11 +345,9 @@ Example: [c9bd752d-9ca8-411d-b804-be44a758057f]. *)
 Example: [My Subscription]. *)
     tags :
       Cost_and_usage_data_tags_value.t Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Tag values for the requested [GroupBy] keys. Omitted when [GroupBy] \
-           is not provided. Missing keys are omitted, and key-only tags are \
-           returned as boolean [true]. All other tag values are strings.\n\n\
-           Example: [{\"team\":\"fintech\"}]."]
+        (** Tag values for the requested [GroupBy] keys. Omitted when [GroupBy] is not provided. Missing keys are omitted, and key-only tags are returned as boolean [true]. All other tag values are strings.
+
+Example: [{"team":"fintech"}]. *)
     x_billable_metric_id : string;
         (** The unique identifier for the billable metric in the Cloudflare catalog. For cost billed under a since-archived billable metric this is the metric's catalog public id (a UUID) rather than its usage metric name, so it stays separate from the live metric that replaced it. Cloudflare extension; replaces FOCUS SkuId.
 
@@ -383,20 +357,17 @@ Example: [workers_standard_requests]. *)
 
 Example: [Workers Standard Requests]. *)
     x_product_category_name : string option;
-        [@ocaml.doc
-          "The product category the charge belongs to (e.g., \"Developer\", \
-           \"Cloudflare One\"). Cloudflare extension; replaces FOCUS \
-           ServiceCategory.\n\n\
-           Example: [Developer]."]
+        (** The product category the charge belongs to (e.g., "Developer", "Cloudflare One"). Cloudflare extension; replaces FOCUS ServiceCategory.
+
+Example: [Developer]. *)
     x_product_family_id : string option;
         (** The unique identifier for the product family in the Cloudflare catalog. Cloudflare extension; replaces FOCUS ServiceId.
 
 Example: [workers]. *)
     x_product_family_name : string option;
-        [@ocaml.doc
-          "The product family the charge belongs to (e.g., \"R2\", \
-           \"Workers\"). Cloudflare extension; replaces FOCUS ServiceName.\n\n\
-           Example: [Workers]."]
+        (** The product family the charge belongs to (e.g., "R2", "Workers"). Cloudflare extension; replaces FOCUS ServiceName.
+
+Example: [Workers]. *)
     x_zone_id : string option;
         (** The identifier for the Cloudflare zone (zone tag). Omitted when zone is not part of the requested grouping, and always omitted for usage measured at contract level, even when grouping by zone. Cloudflare extension.
 
@@ -459,10 +430,9 @@ module V2_tag_filter : sig
 
 Example: [team]. *)
     values : string list;
-        [@ocaml.doc
-          "Tag values to match. Values are combined with OR and must be \
-           unique. An empty string matches a key-only tag.\n\n\
-           Example: [[\"fintech\"]]."]
+        (** Tag values to match. Values are combined with OR and must be unique. An empty string matches a key-only tag.
+
+Example: [["fintech"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -476,20 +446,13 @@ end
 module V2_filter_by : sig
   type t = {
     billable_metric_ids : string list option;
-        [@ocaml.doc
-          "Restrict results to rows whose [x_BillableMetricId] matches one of \
-           these billable metric ids (e.g. [workers_standard_requests]). \
-           Values must be unique. Cost billed under an archived billable \
-           metric carries that metric's catalog public id as \
-           [x_BillableMetricId] and is never matched by this filter; omit the \
-           filter to include it.\n\n\
-           Example: \
-           [[\"workers_standard_requests\",\"http_transferred_bytes\"]]."]
+        (** Restrict results to rows whose [x_BillableMetricId] matches one of these billable metric ids (e.g. [workers_standard_requests]). Values must be unique. Cost billed under an archived billable metric carries that metric's catalog public id as [x_BillableMetricId] and is never matched by this filter; omit the filter to include it.
+
+Example: [["workers_standard_requests","http_transferred_bytes"]]. *)
     product_family_ids : string list option;
-        [@ocaml.doc
-          "Restrict results to billable metrics belonging to these product \
-           families. Values must be unique UUIDs.\n\n\
-           Example: [[\"3f1b9c1e-0000-4000-8000-000000000000\"]]."]
+        (** Restrict results to billable metrics belonging to these product families. Values must be unique UUIDs.
+
+Example: [["3f1b9c1e-0000-4000-8000-000000000000"]]. *)
     tags : V2_tag_filter.t list option;
         (** Restrict results by resource tags. Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. *)
   }
@@ -655,26 +618,17 @@ end
 module V2_account_billable_metric : sig
   type t = {
     dimension_keys : string list;
-        [@ocaml.doc
-          "Dimension keys defined for this billable metric. Use them as [Key] \
-           in a [DIMENSION] [GroupBy] on the account usage endpoint. They do \
-           not depend on the requested period, and a key can be listed even \
-           when no usage in the period carries it. Empty when the metric \
-           defines no dimensions.\n\n\
-           Example: [[\"ZONE_ID\",\"REGION\"]]."]
+        (** Dimension keys defined for this billable metric. Use them as [Key] in a [DIMENSION] [GroupBy] on the account usage endpoint. They do not depend on the requested period, and a key can be listed even when no usage in the period carries it. Empty when the metric defines no dimensions.
+
+Example: [["ZONE_ID","REGION"]]. *)
     id : string;  (** Public catalog identifier of the billable metric. *)
     name : string;  (** Human-readable billable metric name. *)
     product_category : V2_product_category.t list;
     product_family : V2_product_family.t list;
     tag_keys : string list;
-        [@ocaml.doc
-          "Resource-tag keys observed on this metric's usage within the \
-           requested period, sorted and deduplicated. Use them as [Key] in a \
-           [TAG] [GroupBy] or in [FilterBy.Tags] on the account usage \
-           endpoint. Because the list reflects recorded usage, it changes with \
-           [from] and [to], and is empty when no tagged usage exists in the \
-           period or tag-key discovery is not available.\n\n\
-           Example: [[\"environment\",\"team\"]]."]
+        (** Resource-tag keys observed on this metric's usage within the requested period, sorted and deduplicated. Use them as [Key] in a [TAG] [GroupBy] or in [FilterBy.Tags] on the account usage endpoint. Because the list reflects recorded usage, it changes with [from] and [to], and is empty when no tagged usage exists in the period or tag-key discovery is not available.
+
+Example: [["environment","team"]]. *)
   }
 
   val jsont : t Jsont.t

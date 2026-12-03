@@ -850,49 +850,21 @@ val list :
   ?cache:string ->
   unit ->
   List_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "List tags.\n\n\
-   Lists the account's tags. Use [search] to match tag values, [categoryUuid] \
-   to limit results to one category, and [filters] (a JSON array) to filter by \
-   fields such as [originCountryISO], [actorCategory], [motive], or \
-   [priority]. Country filters accept alpha-2 or alpha-3 codes, names, or \
-   common aliases. Tags marked TLP:PURPLE are visible only to Cloudforce One.\n\n\
-   {b Request:} [GET /accounts/{account_id}/cloudforce-one/events/tags]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Cloudforce \
-   One Write, Cloudforce One Read.\n\n\
-   @param account_id Account ID.\n\n\
-   @param search Free-text substring match on tag value AND custom-field \
-   properties. Searches case-insensitively inside both [Tag.value] and the \
-   serialized [Tag.properties] JSON blob (keys, values, and annotation \
-   metadata like confidence/tlp are all searchable). Same serialized-text \
-   tradeoff as [aliasGroupNames] \226\128\148 substrings can cross JSON \
-   boundaries.\n\n\
-   @param filters Structured filters as a JSON array of \\{field, op, value\\} \
-   objects. Searchable fields: uuid, value, categoryName, description, \
-   dateOfDiscovery, tlp, confidence, actorCategory, motive, \
-   attributionOrganization, originCountryISO, aliases, externalReferences, \
-   opsecLevel, sophisticationLevel, activeDuration, priority, lastSeen, \
-   aliasGroupNames. Operators: equals, not, contains, startsWith, endsWith, \
-   gt, lt, gte, lte, like, in, find. Use 'in' for bulk OR within a single \
-   field, e.g. \
-   filters=\\[\\{\"field\":\"originCountryISO\",\"op\":\"in\",\"value\":\\[\"IR\",\"CN\"\\]\\}\\]. \
-   Multiple entries are AND-joined. Max 10 entries per request, max 100 values \
-   per 'in'. Per-field notes: [uuid] accepts only 'equals' and 'in' (other \
-   operators throw ValidationError) \226\128\148 matched against the canonical \
-   lowercase storage but callers may pass either case (the server lowercases \
-   before comparison); index-backed by the column's UNIQUE constraint and \
-   intended for batched UUID \226\134\146 tag resolution. [originCountryISO] \
-   uses its B-tree index for equals/not/in. [priority] uses its B-tree index \
-   for numeric comparisons. Other string columns ([actorCategory], [motive], \
-   etc.) are case-insensitive and unindexed; current catalog size makes this a \
-   non-issue. [endsWith] and [aliasGroupNames] contains/like are \
-   leading-wildcard scans and slow on large result sets. [aliasGroupNames] \
-   matches on the JSON-encoded text, so substrings can cross alias boundaries \
-   (a search for \"apt28\" will also match \"apt280\" if both appear in the \
-   same tag's alias list).\n\n\
-   @param cache Cache strategy. 'from-graph' serves results from the \
-   graph-node KV cache when all requested UUIDs are cached; falls back to \
-   normal path on partial/zero hit."]
+(** List tags.
+
+Lists the account's tags. Use [search] to match tag values, [categoryUuid] to limit results to one category, and [filters] (a JSON array) to filter by fields such as [originCountryISO], [actorCategory], [motive], or [priority]. Country filters accept alpha-2 or alpha-3 codes, names, or common aliases. Tags marked TLP:PURPLE are visible only to Cloudforce One.
+
+{b Request:} [GET /accounts/{account_id}/cloudforce-one/events/tags]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
+@param account_id Account ID.
+
+@param search Free-text substring match on tag value AND custom-field properties. Searches case-insensitively inside both [Tag.value] and the serialized [Tag.properties] JSON blob (keys, values, and annotation metadata like confidence/tlp are all searchable). Same serialized-text tradeoff as [aliasGroupNames] — substrings can cross JSON boundaries.
+
+@param filters Structured filters as a JSON array of \{field, op, value\} objects. Searchable fields: uuid, value, categoryName, description, dateOfDiscovery, tlp, confidence, actorCategory, motive, attributionOrganization, originCountryISO, aliases, externalReferences, opsecLevel, sophisticationLevel, activeDuration, priority, lastSeen, aliasGroupNames. Operators: equals, not, contains, startsWith, endsWith, gt, lt, gte, lte, like, in, find. Use 'in' for bulk OR within a single field, e.g. filters=\[\{"field":"originCountryISO","op":"in","value":\["IR","CN"\]\}\]. Multiple entries are AND-joined. Max 10 entries per request, max 100 values per 'in'. Per-field notes: [uuid] accepts only 'equals' and 'in' (other operators throw ValidationError) — matched against the canonical lowercase storage but callers may pass either case (the server lowercases before comparison); index-backed by the column's UNIQUE constraint and intended for batched UUID → tag resolution. [originCountryISO] uses its B-tree index for equals/not/in. [priority] uses its B-tree index for numeric comparisons. Other string columns ([actorCategory], [motive], etc.) are case-insensitive and unindexed; current catalog size makes this a non-issue. [endsWith] and [aliasGroupNames] contains/like are leading-wildcard scans and slow on large result sets. [aliasGroupNames] matches on the JSON-encoded text, so substrings can cross alias boundaries (a search for "apt28" will also match "apt280" if both appear in the same tag's alias list).
+
+@param cache Cache strategy. 'from-graph' serves results from the graph-node KV cache when all requested UUIDs are cached; falls back to normal path on partial/zero hit. *)
 
 val create :
   account_id:string ->

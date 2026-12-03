@@ -54,6 +54,7 @@ module Search_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "article"] in {!Search_result_items_item.t}. *)
 module Search_result_items_item_Article : sig
   type t = {
     article_id : string;
@@ -74,9 +75,8 @@ module Search_result_items_item_Article : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"article\"] in {!Search_result_items_item.t}."]
 
+(** Members specific to [type = "actor"] in {!Search_result_items_item.t}. *)
 module Search_result_items_item_Actor : sig
   type t = {
     actor_id : string;
@@ -98,9 +98,8 @@ module Search_result_items_item_Actor : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"actor\"] in {!Search_result_items_item.t}."]
 
+(** Members specific to [type = "tag"] in {!Search_result_items_item.t}. *)
 module Search_result_items_item_Tag : sig
   type t = { description : string option; tag_id : string; value : string }
 
@@ -110,9 +109,8 @@ module Search_result_items_item_Tag : sig
   val make : ?description:string -> tag_id:string -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"tag\"] in {!Search_result_items_item.t}."]
 
+(** Members specific to [type = "event"] in {!Search_result_items_item.t}. *)
 module Search_result_items_item_Event : sig
   type t = { dataset_id : string; event_id : string; title : string }
 
@@ -122,8 +120,6 @@ module Search_result_items_item_Event : sig
   val make : dataset_id:string -> event_id:string -> title:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"event\"] in {!Search_result_items_item.t}."]
 
 (** Type of the [tags] member of {!Search_result_items_item_Indicator.t}. *)
 module Search_result_items_item_Indicator_tags_item : sig
@@ -136,6 +132,7 @@ module Search_result_items_item_Indicator_tags_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [type = "indicator"] in {!Search_result_items_item.t}. *)
 module Search_result_items_item_Indicator : sig
   type t = {
     dataset_id : string;
@@ -158,8 +155,6 @@ module Search_result_items_item_Indicator : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"indicator\"] in {!Search_result_items_item.t}."]
 
 (** Type of the [items] member of {!Search_result.t}. *)
 module Search_result_items_item : sig

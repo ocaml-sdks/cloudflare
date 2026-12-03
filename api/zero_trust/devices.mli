@@ -148,10 +148,9 @@ Example: [1.1.1.1].
 
 Example: [ABS765ASD8A]. *)
     tags : string Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Tags assigned to the device. An empty object if the device has no \
-           tags.\n\n\
-           Example: [{\"environment\":\"production\",\"fleet\":\"warehouse\"}]."]
+        (** Tags assigned to the device. An empty object if the device has no tags.
+
+Example: [{"environment":"production","fleet":"warehouse"}]. *)
     updated_at : string;
         (** The RFC3339 timestamp when the device was last updated.
 
@@ -266,10 +265,9 @@ end
 module Physical_device_update_request : sig
   type t = {
     tags : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Replaces all tags assigned to the physical device. An empty object \
-           removes all tags.\n\n\
-           Example: [{\"environment\":\"production\",\"fleet\":\"warehouse\"}]."]
+        (** Replaces all tags assigned to the physical device. An empty object removes all tags.
+
+Example: [{"environment":"production","fleet":"warehouse"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -301,38 +299,41 @@ val list :
   ?include_:string ->
   unit ->
   Physical_device.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List devices.\n\n\
-   Lists WARP devices.\n\n\
-   {b Request:} [GET /accounts/{account_id}/devices/physical-devices]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zero Trust \
-   Read, Zero Trust Write.\n\n\
-   @param cursor Opaque token indicating the starting position when requesting \
-   the next set of records. A cursor value can be obtained from the \
-   result_info.cursor field in the response.\n\n\
-   @param sort_by The device field to order results by.\n\n\
-   @param sort_order Sort direction.\n\n\
-   @param last_seen_user_email Filter by the last seen user's email.\n\n\
-   @param seen_after Filter by the last_seen timestamp - returns only devices \
-   last seen after this timestamp.\n\n\
-   @param seen_before Filter by the last_seen timestamp - returns only devices \
-   last seen before this timestamp.\n\n\
-   @param per_page The maximum number of devices to return in a single \
-   response.\n\n\
-   @param search Search by device details.\n\n\
-   @param active_registrations Include or exclude devices with active \
-   registrations. The default is \"only\" - return only devices with active \
-   registrations.\n\n\
-   @param has_registration_type Filter by the type of active registration \
-   associated with the device.\n\n\
-   @param id Filter by a one or more device IDs.\n\n\
-   @param tag Filter by one or more device tags in key:value format. Devices \
-   must match all provided tags.\n\n\
-   @param last_seen_registration_policy_id Filter by the ID of the device \
-   settings profile assigned to the device registration.\n\n\
-   @param include_ Comma-separated list of additional information that should \
-   be included in the device response. Supported values are: \
-   \"last_seen_registration.policy\"."]
+(** List devices.
+
+Lists WARP devices.
+
+{b Request:} [GET /accounts/{account_id}/devices/physical-devices]
+
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
+
+@param cursor Opaque token indicating the starting position when requesting the next set of records. A cursor value can be obtained from the result_info.cursor field in the response.
+
+@param sort_by The device field to order results by.
+
+@param sort_order Sort direction.
+
+@param last_seen_user_email Filter by the last seen user's email.
+
+@param seen_after Filter by the last_seen timestamp - returns only devices last seen after this timestamp.
+
+@param seen_before Filter by the last_seen timestamp - returns only devices last seen before this timestamp.
+
+@param per_page The maximum number of devices to return in a single response.
+
+@param search Search by device details.
+
+@param active_registrations Include or exclude devices with active registrations. The default is "only" - return only devices with active registrations.
+
+@param has_registration_type Filter by the type of active registration associated with the device.
+
+@param id Filter by a one or more device IDs.
+
+@param tag Filter by one or more device tags in key:value format. Devices must match all provided tags.
+
+@param last_seen_registration_policy_id Filter by the ID of the device settings profile assigned to the device registration.
+
+@param include_ Comma-separated list of additional information that should be included in the device response. Supported values are: "last_seen_registration.policy". *)
 
 val get :
   account_id:string ->
@@ -340,14 +341,13 @@ val get :
   ?include_:string ->
   unit ->
   Physical_device.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get device.\n\n\
-   Fetches a single WARP device.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/devices/physical-devices/{device_id}]\n\n\
-   @param include_ Comma-separated list of additional information that should \
-   be included in the device response. Supported values are: \
-   \"last_seen_registration.policy\"."]
+(** Get device.
+
+Fetches a single WARP device.
+
+{b Request:} [GET /accounts/{account_id}/devices/physical-devices/{device_id}]
+
+@param include_ Comma-separated list of additional information that should be included in the device response. Supported values are: "last_seen_registration.policy". *)
 
 val update :
   account_id:string ->
@@ -376,15 +376,15 @@ val revoke :
   device_id:string ->
   unit ->
   Jsont.json option Cloudflare_runtime.op
-[@@ocaml.doc
-  "Revoke device registrations.\n\n\
-   Revokes all WARP registrations associated with the specified device. Prefer \
-   \"delete\" operation instead, \"revoke\" does not release virtual IPs.\n\n\
-   {b Request:} [POST \
-   /accounts/{account_id}/devices/physical-devices/{device_id}/revoke]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zero Trust \
-   Write.\n\n\
-   @deprecated"]
+(** Revoke device registrations.
+
+Revokes all WARP registrations associated with the specified device. Prefer "delete" operation instead, "revoke" does not release virtual IPs.
+
+{b Request:} [POST /accounts/{account_id}/devices/physical-devices/{device_id}/revoke]
+
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
+
+@deprecated *)
 
 (** {1 Subgroups} *)
 

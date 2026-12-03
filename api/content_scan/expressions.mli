@@ -16,10 +16,9 @@ module Custom_scan : sig
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     payload : string option;
-        [@ocaml.doc
-          "Defines the custom content extraction expression used to reach \
-           content objects in the request.\n\n\
-           Example: [lookup_json_string(http.request.body.raw, \"file\")]."]
+        (** Defines the custom content extraction expression used to reach content objects in the request.
+
+Example: [lookup_json_string(http.request.body.raw, "file")]. *)
   }
 
   val jsont : t Jsont.t
@@ -33,10 +32,9 @@ end
 module Create_body_item : sig
   type t = {
     payload : string;
-        [@ocaml.doc
-          "Defines the custom content extraction expression used to reach \
-           content objects in the request.\n\n\
-           Example: [lookup_json_string(http.request.body.raw, \"file\")]."]
+        (** Defines the custom content extraction expression used to reach content objects in the request.
+
+Example: [lookup_json_string(http.request.body.raw, "file")]. *)
   }
 
   val jsont : t Jsont.t
@@ -50,10 +48,9 @@ end
 module Update_body : sig
   type t = {
     payload : string;
-        [@ocaml.doc
-          "Defines the custom content extraction expression used to reach \
-           content objects in the request.\n\n\
-           Example: [lookup_json_string(http.request.body.raw, \"file\")]."]
+        (** Defines the custom content extraction expression used to reach content objects in the request.
+
+Example: [lookup_json_string(http.request.body.raw, "file")]. *)
   }
 
   val jsont : t Jsont.t
@@ -83,17 +80,17 @@ val create :
   body:Create_body_item.t list ->
   unit ->
   Custom_scan.t list Cloudflare_runtime.op
-[@@ocaml.doc
-  "Create Content Scanning custom expressions for a zone.\n\n\
-   Create one or more Content Scanning custom expressions, appending them to \
-   the existing list of the zone, and return the updated list. Each expression \
-   reaches content objects the scanner cannot find automatically, for example \
-   [lookup_json_string(http.request.body.raw, \"file\")].\n\n\
-   {b Request:} [POST /zones/{zone_id}/content-upload-scan/payloads]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zone WAF \
-   Write, Account WAF Write.\n\n\
-   @param zone_id Defines an identifier.\n\n\
-   @param body Array of Content Scanning custom expressions to create."]
+(** Create Content Scanning custom expressions for a zone.
+
+Create one or more Content Scanning custom expressions, appending them to the existing list of the zone, and return the updated list. Each expression reaches content objects the scanner cannot find automatically, for example [lookup_json_string(http.request.body.raw, "file")].
+
+{b Request:} [POST /zones/{zone_id}/content-upload-scan/payloads]
+
+{b Accepted API token permissions} (at least one required){b :} Zone WAF Write, Account WAF Write.
+
+@param zone_id Defines an identifier.
+
+@param body Array of Content Scanning custom expressions to create. *)
 
 val update :
   zone_id:string ->

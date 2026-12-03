@@ -212,12 +212,9 @@ module Waitingroom : sig
     cookie_attributes : Cookie_attributes.t option;
         (** Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position. *)
     cookie_suffix : string option;
-        [@ocaml.doc
-          "Appends a '_' + a custom suffix to the end of Cloudflare Waiting \
-           Room's cookie name(__cf_waitingroom). If [cookie_suffix] is \
-           \"abcd\", the cookie name will be [__cf_waitingroom_abcd]. This \
-           field is required if using [additional_routes].\n\n\
-           Example: [abcd]."]
+        (** Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(__cf_waitingroom). If [cookie_suffix] is "abcd", the cookie name will be [__cf_waitingroom_abcd]. This field is required if using [additional_routes].
+
+Example: [abcd]. *)
     created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     custom_page_html : string option;
         (** Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom_page_html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge:
@@ -253,172 +250,107 @@ Example: [false]. *)
 Example: [shop.example.com]. *)
     id : string option;  (** Example: [699d98642c564d2e855e9661899b7252]. *)
     json_response_enabled : bool option;
-        [@ocaml.doc
-          "Only available for the Waiting Room Advanced subscription. If \
-           [true], requests to the waiting room with the header [Accept: \
-           application/json] will receive a JSON response object with \
-           information on the user's status in the waiting room as opposed to \
-           the configured static HTML page. This JSON response object has one \
-           property [cfWaitingRoom] which is an object containing the \
-           following fields:\n\n\
-           {ol\n\
-           {- [inWaitingRoom]: Boolean indicating if the user is in the \
-           waiting room (always {b true}).}\n\
-           {- [waitTimeKnown]: Boolean indicating if the current estimated \
-           wait times are accurate. If {b false}, they are not available.}\n\
-           {- [waitTime]: Valid only when [waitTimeKnown] is {b true}. Integer \
-           indicating the current estimated time in minutes the user will wait \
-           in the waiting room. When [queueingMethod] is {b random}, this is \
-           set to [waitTime50Percentile].}\n\
-           {- [waitTime25Percentile]: Valid only when [queueingMethod] is {b \
-           random} and [waitTimeKnown] is {b true}. Integer indicating the \
-           current estimated maximum wait time for the 25% of users that gain \
-           entry the fastest (25th percentile).}\n\
-           {- [waitTime50Percentile]: Valid only when [queueingMethod] is {b \
-           random} and [waitTimeKnown] is {b true}. Integer indicating the \
-           current estimated maximum wait time for the 50% of users that gain \
-           entry the fastest (50th percentile). In other words, half of the \
-           queued users are expected to let into the origin website before \
-           [waitTime50Percentile] and half are expected to be let in after it.}\n\
-           {- [waitTime75Percentile]: Valid only when [queueingMethod] is {b \
-           random} and [waitTimeKnown] is {b true}. Integer indicating the \
-           current estimated maximum wait time for the 75% of users that gain \
-           entry the fastest (75th percentile).}\n\
-           {- [waitTimeFormatted]: String displaying the [waitTime] formatted \
-           in English for users. If [waitTimeKnown] is {b false}, \
-           [waitTimeFormatted] will display {b unavailable}.}\n\
-           {- [queueIsFull]: Boolean indicating if the waiting room's queue is \
-           currently full and not accepting new users at the moment.}\n\
-           {- [queueAll]: Boolean indicating if all users will be queued in \
-           the waiting room and no one will be let into the origin website.}\n\
-           {- [lastUpdated]: String displaying the timestamp as an ISO 8601 \
-           string of the user's last attempt to leave the waiting room and be \
-           let into the origin website. The user is able to make another \
-           attempt after [refreshIntervalSeconds] past this time. If the user \
-           makes a request too soon, it will be ignored and [lastUpdated] will \
-           not change.}\n\
-           {- [refreshIntervalSeconds]: Integer indicating the number of \
-           seconds after [lastUpdated] until the user is able to make another \
-           attempt to leave the waiting room and be let into the origin \
-           website. When the [queueingMethod] is [reject], there is no \
-           specified refresh time \226\128\148_it will always be {b zero}.}\n\
-           {- [queueingMethod]: The queueing method currently used by the \
-           waiting room. It is either {b fifo}, {b random}, {b passthrough}, \
-           or {b reject}.}\n\
-           {- [isFIFOQueue]: Boolean indicating if the waiting room uses a \
-           FIFO (First-In-First-Out) queue.}\n\
-           {- [isRandomQueue]: Boolean indicating if the waiting room uses a \
-           Random queue where users gain access randomly.}\n\
-           {- [isPassthroughQueue]: Boolean indicating if the waiting room \
-           uses a passthrough queue. Keep in mind that when passthrough is \
-           enabled, this JSON response will only exist when [queueAll] is {b \
-           true} or [isEventPrequeueing] is {b true} because in all other \
-           cases requests will go directly to the origin.}\n\
-           {- [isRejectQueue]: Boolean indicating if the waiting room uses a \
-           reject queue.}\n\
-           {- [isEventActive]: Boolean indicating if an event is currently \
-           occurring. Events are able to change a waiting room's behavior \
-           during a specified period of time. For additional information, look \
-           at the event properties [prequeue_start_time], [event_start_time], \
-           and [event_end_time] in the documentation for creating waiting room \
-           events. Events are considered active between these start and end \
-           times, as well as during the prequeueing period if it exists.}\n\
-           {- [isEventPrequeueing]: Valid only when [isEventActive] is {b \
-           true}. Boolean indicating if an event is currently prequeueing \
-           users before it starts.}\n\
-           {- [timeUntilEventStart]: Valid only when [isEventPrequeueing] is \
-           {b true}. Integer indicating the number of minutes until the event \
-           starts.}\n\
-           {- [timeUntilEventStartFormatted]: String displaying the \
-           [timeUntilEventStart] formatted in English for users. If \
-           [isEventPrequeueing] is {b false}, [timeUntilEventStartFormatted] \
-           will display {b unavailable}.}\n\
-           {- [timeUntilEventEnd]: Valid only when [isEventActive] is {b \
-           true}. Integer indicating the number of minutes until the event \
-           ends.}\n\
-           {- [timeUntilEventEndFormatted]: String displaying the \
-           [timeUntilEventEnd] formatted in English for users. If \
-           [isEventActive] is {b false}, [timeUntilEventEndFormatted] will \
-           display {b unavailable}.}\n\
-           {- [shuffleAtEventStart]: Valid only when [isEventActive] is {b \
-           true}. Boolean indicating if the users in the prequeue are shuffled \
-           randomly when the event starts.}\n\
-           {- [turnstile]: Empty when turnstile isn't enabled. String \
-           displaying an html tag to display the Turnstile widget. Please add \
-           the [{{{turnstile}}}] tag to the [custom_html] template to ensure \
-           the Turnstile widget appears.}\n\
-           {- [infiniteQueue]: Boolean indicating whether the response is for \
-           a user in the infinite queue.}}\n\n\
-           An example cURL to a waiting room could be:\n\n\
-           {[\n\
-           curl -X GET \"https://example.com/waitingroom\" \\\n\
-           \t-H \"Accept: application/json\"\n\
-           ]}\n\n\
-           If [json_response_enabled] is {b true} and the request hits the \
-           waiting room, an example JSON response when [queueingMethod] is {b \
-           fifo} and no event is active could be:\n\n\
-           {[\n\
-           {\n\
-           \t\"cfWaitingRoom\": {\n\
-           \t\t\"inWaitingRoom\": true,\n\
-           \t\t\"waitTimeKnown\": true,\n\
-           \t\t\"waitTime\": 10,\n\
-           \t\t\"waitTime25Percentile\": 0,\n\
-           \t\t\"waitTime50Percentile\": 0,\n\
-           \t\t\"waitTime75Percentile\": 0,\n\
-           \t\t\"waitTimeFormatted\": \"10 minutes\",\n\
-           \t\t\"queueIsFull\": false,\n\
-           \t\t\"queueAll\": false,\n\
-           \t\t\"lastUpdated\": \"2020-08-03T23:46:00.000Z\",\n\
-           \t\t\"refreshIntervalSeconds\": 20,\n\
-           \t\t\"queueingMethod\": \"fifo\",\n\
-           \t\t\"isFIFOQueue\": true,\n\
-           \t\t\"isRandomQueue\": false,\n\
-           \t\t\"isPassthroughQueue\": false,\n\
-           \t\t\"isRejectQueue\": false,\n\
-           \t\t\"isEventActive\": false,\n\
-           \t\t\"isEventPrequeueing\": false,\n\
-           \t\t\"timeUntilEventStart\": 0,\n\
-           \t\t\"timeUntilEventStartFormatted\": \"unavailable\",\n\
-           \t\t\"timeUntilEventEnd\": 0,\n\
-           \t\t\"timeUntilEventEndFormatted\": \"unavailable\",\n\
-           \t\t\"shuffleAtEventStart\": false\n\
-           \t}\n\
-           }\n\
-           ]}\n\n\
-           If [json_response_enabled] is {b true} and the request hits the \
-           waiting room, an example JSON response when [queueingMethod] is {b \
-           random} and an event is active could be:\n\n\
-           {[\n\
-           {\n\
-           \t\"cfWaitingRoom\": {\n\
-           \t\t\"inWaitingRoom\": true,\n\
-           \t\t\"waitTimeKnown\": true,\n\
-           \t\t\"waitTime\": 10,\n\
-           \t\t\"waitTime25Percentile\": 5,\n\
-           \t\t\"waitTime50Percentile\": 10,\n\
-           \t\t\"waitTime75Percentile\": 15,\n\
-           \t\t\"waitTimeFormatted\": \"5 minutes to 15 minutes\",\n\
-           \t\t\"queueIsFull\": false,\n\
-           \t\t\"queueAll\": false,\n\
-           \t\t\"lastUpdated\": \"2020-08-03T23:46:00.000Z\",\n\
-           \t\t\"refreshIntervalSeconds\": 20,\n\
-           \t\t\"queueingMethod\": \"random\",\n\
-           \t\t\"isFIFOQueue\": false,\n\
-           \t\t\"isRandomQueue\": true,\n\
-           \t\t\"isPassthroughQueue\": false,\n\
-           \t\t\"isRejectQueue\": false,\n\
-           \t\t\"isEventActive\": true,\n\
-           \t\t\"isEventPrequeueing\": false,\n\
-           \t\t\"timeUntilEventStart\": 0,\n\
-           \t\t\"timeUntilEventStartFormatted\": \"unavailable\",\n\
-           \t\t\"timeUntilEventEnd\": 15,\n\
-           \t\t\"timeUntilEventEndFormatted\": \"15 minutes\",\n\
-           \t\t\"shuffleAtEventStart\": true\n\
-           \t}\n\
-           }\n\
-           ]}\n\n\
-           Example: [false]."]
+        (** Only available for the Waiting Room Advanced subscription. If [true], requests to the waiting room with the header [Accept: application/json] will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property [cfWaitingRoom] which is an object containing the following fields:
+
+{ol
+{- [inWaitingRoom]: Boolean indicating if the user is in the waiting room (always {b true}).}
+{- [waitTimeKnown]: Boolean indicating if the current estimated wait times are accurate. If {b false}, they are not available.}
+{- [waitTime]: Valid only when [waitTimeKnown] is {b true}. Integer indicating the current estimated time in minutes the user will wait in the waiting room. When [queueingMethod] is {b random}, this is set to [waitTime50Percentile].}
+{- [waitTime25Percentile]: Valid only when [queueingMethod] is {b random} and [waitTimeKnown] is {b true}. Integer indicating the current estimated maximum wait time for the 25% of users that gain entry the fastest (25th percentile).}
+{- [waitTime50Percentile]: Valid only when [queueingMethod] is {b random} and [waitTimeKnown] is {b true}. Integer indicating the current estimated maximum wait time for the 50% of users that gain entry the fastest (50th percentile). In other words, half of the queued users are expected to let into the origin website before [waitTime50Percentile] and half are expected to be let in after it.}
+{- [waitTime75Percentile]: Valid only when [queueingMethod] is {b random} and [waitTimeKnown] is {b true}. Integer indicating the current estimated maximum wait time for the 75% of users that gain entry the fastest (75th percentile).}
+{- [waitTimeFormatted]: String displaying the [waitTime] formatted in English for users. If [waitTimeKnown] is {b false}, [waitTimeFormatted] will display {b unavailable}.}
+{- [queueIsFull]: Boolean indicating if the waiting room's queue is currently full and not accepting new users at the moment.}
+{- [queueAll]: Boolean indicating if all users will be queued in the waiting room and no one will be let into the origin website.}
+{- [lastUpdated]: String displaying the timestamp as an ISO 8601 string of the user's last attempt to leave the waiting room and be let into the origin website. The user is able to make another attempt after [refreshIntervalSeconds] past this time. If the user makes a request too soon, it will be ignored and [lastUpdated] will not change.}
+{- [refreshIntervalSeconds]: Integer indicating the number of seconds after [lastUpdated] until the user is able to make another attempt to leave the waiting room and be let into the origin website. When the [queueingMethod] is [reject], there is no specified refresh time —_it will always be {b zero}.}
+{- [queueingMethod]: The queueing method currently used by the waiting room. It is either {b fifo}, {b random}, {b passthrough}, or {b reject}.}
+{- [isFIFOQueue]: Boolean indicating if the waiting room uses a FIFO (First-In-First-Out) queue.}
+{- [isRandomQueue]: Boolean indicating if the waiting room uses a Random queue where users gain access randomly.}
+{- [isPassthroughQueue]: Boolean indicating if the waiting room uses a passthrough queue. Keep in mind that when passthrough is enabled, this JSON response will only exist when [queueAll] is {b true} or [isEventPrequeueing] is {b true} because in all other cases requests will go directly to the origin.}
+{- [isRejectQueue]: Boolean indicating if the waiting room uses a reject queue.}
+{- [isEventActive]: Boolean indicating if an event is currently occurring. Events are able to change a waiting room's behavior during a specified period of time. For additional information, look at the event properties [prequeue_start_time], [event_start_time], and [event_end_time] in the documentation for creating waiting room events. Events are considered active between these start and end times, as well as during the prequeueing period if it exists.}
+{- [isEventPrequeueing]: Valid only when [isEventActive] is {b true}. Boolean indicating if an event is currently prequeueing users before it starts.}
+{- [timeUntilEventStart]: Valid only when [isEventPrequeueing] is {b true}. Integer indicating the number of minutes until the event starts.}
+{- [timeUntilEventStartFormatted]: String displaying the [timeUntilEventStart] formatted in English for users. If [isEventPrequeueing] is {b false}, [timeUntilEventStartFormatted] will display {b unavailable}.}
+{- [timeUntilEventEnd]: Valid only when [isEventActive] is {b true}. Integer indicating the number of minutes until the event ends.}
+{- [timeUntilEventEndFormatted]: String displaying the [timeUntilEventEnd] formatted in English for users. If [isEventActive] is {b false}, [timeUntilEventEndFormatted] will display {b unavailable}.}
+{- [shuffleAtEventStart]: Valid only when [isEventActive] is {b true}. Boolean indicating if the users in the prequeue are shuffled randomly when the event starts.}
+{- [turnstile]: Empty when turnstile isn't enabled. String displaying an html tag to display the Turnstile widget. Please add the [{{{turnstile}}}] tag to the [custom_html] template to ensure the Turnstile widget appears.}
+{- [infiniteQueue]: Boolean indicating whether the response is for a user in the infinite queue.}}
+
+An example cURL to a waiting room could be:
+
+{[
+curl -X GET "https://example.com/waitingroom" \
+	-H "Accept: application/json"
+]}
+
+If [json_response_enabled] is {b true} and the request hits the waiting room, an example JSON response when [queueingMethod] is {b fifo} and no event is active could be:
+
+{[
+{
+	"cfWaitingRoom": {
+		"inWaitingRoom": true,
+		"waitTimeKnown": true,
+		"waitTime": 10,
+		"waitTime25Percentile": 0,
+		"waitTime50Percentile": 0,
+		"waitTime75Percentile": 0,
+		"waitTimeFormatted": "10 minutes",
+		"queueIsFull": false,
+		"queueAll": false,
+		"lastUpdated": "2020-08-03T23:46:00.000Z",
+		"refreshIntervalSeconds": 20,
+		"queueingMethod": "fifo",
+		"isFIFOQueue": true,
+		"isRandomQueue": false,
+		"isPassthroughQueue": false,
+		"isRejectQueue": false,
+		"isEventActive": false,
+		"isEventPrequeueing": false,
+		"timeUntilEventStart": 0,
+		"timeUntilEventStartFormatted": "unavailable",
+		"timeUntilEventEnd": 0,
+		"timeUntilEventEndFormatted": "unavailable",
+		"shuffleAtEventStart": false
+	}
+}
+]}
+
+If [json_response_enabled] is {b true} and the request hits the waiting room, an example JSON response when [queueingMethod] is {b random} and an event is active could be:
+
+{[
+{
+	"cfWaitingRoom": {
+		"inWaitingRoom": true,
+		"waitTimeKnown": true,
+		"waitTime": 10,
+		"waitTime25Percentile": 5,
+		"waitTime50Percentile": 10,
+		"waitTime75Percentile": 15,
+		"waitTimeFormatted": "5 minutes to 15 minutes",
+		"queueIsFull": false,
+		"queueAll": false,
+		"lastUpdated": "2020-08-03T23:46:00.000Z",
+		"refreshIntervalSeconds": 20,
+		"queueingMethod": "random",
+		"isFIFOQueue": false,
+		"isRandomQueue": true,
+		"isPassthroughQueue": false,
+		"isRejectQueue": false,
+		"isEventActive": true,
+		"isEventPrequeueing": false,
+		"timeUntilEventStart": 0,
+		"timeUntilEventStartFormatted": "unavailable",
+		"timeUntilEventEnd": 15,
+		"timeUntilEventEndFormatted": "15 minutes",
+		"shuffleAtEventStart": true
+	}
+}
+]}
+
+Example: [false]. *)
     modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
         (** A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed.

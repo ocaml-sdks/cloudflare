@@ -370,9 +370,9 @@ module Introspection_dataset_kind_states : sig
     sampling : Introspection_sampling.t;
         (** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
     valid_aggregations : string list;
-        [@ocaml.doc
-          "Which aggregation function names are allowed for this dataset.\n\n\
-           Example: [[\"count\",\"max\"]]."]
+        (** Which aggregation function names are allowed for this dataset.
+
+Example: [["count","max"]]. *)
   }
 
   val jsont : t Jsont.t

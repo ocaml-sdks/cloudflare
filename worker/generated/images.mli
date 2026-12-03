@@ -466,7 +466,7 @@ end
 module Transform_trim : sig
   type t =
     | With_top of Transform_trim_with_top.t
-    | String of string
+    | Border
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

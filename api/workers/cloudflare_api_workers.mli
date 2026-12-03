@@ -73,6 +73,7 @@ Example: [1]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. *)
 module Worker_observability_traces_propagation_policy : sig
   type t =
     | Authenticated
@@ -88,13 +89,6 @@ module Worker_observability_traces_propagation_policy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls how inbound trace context (traceparent/tracestate) headers on \
-   incoming requests are handled. \"authenticated\" honors inbound trace \
-   context only when accompanied by a valid trace auth token. \"accept\" \
-   unconditionally accepts inbound trace context. Requires the trace \
-   propagation feature to be enabled. Returns null when the trace propagation \
-   feature is not enabled for the account."]
 
 (** Trace settings for the Worker. *)
 module Worker_observability_traces : sig
@@ -110,14 +104,9 @@ Example: [1]. *)
         (** Whether trace persistence is enabled for the Worker. *)
     propagation_policy :
       Worker_observability_traces_propagation_policy.t option option;
-        [@ocaml.doc
-          "Controls how inbound trace context (traceparent/tracestate) headers \
-           on incoming requests are handled. \"authenticated\" honors inbound \
-           trace context only when accompanied by a valid trace auth token. \
-           \"accept\" unconditionally accepts inbound trace context. Requires \
-           the trace propagation feature to be enabled. Returns null when the \
-           trace propagation feature is not enabled for the account.\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
 
   val jsont : t Jsont.t
@@ -500,10 +489,9 @@ module Previews_base_config : sig
     cache_options : Cache_options.t option;
         (** Cache options used when creating new Previews. *)
     env : Env_binding_item.t Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Bindings used when creating new Previews, keyed by binding name.\n\n\
-           Example: \
-           [{\"MY_ENV_VAR\":{\"text\":\"my_data\",\"type\":\"plain_text\"}}]."]
+        (** Bindings used when creating new Previews, keyed by binding name.
+
+Example: [{"MY_ENV_VAR":{"text":"my_data","type":"plain_text"}}]. *)
     limits : Limits.t option;
         (** Resource limits enforced at runtime for newly created Previews. *)
     logpush : bool option;
@@ -766,9 +754,9 @@ Example: [my-worker]. *)
         (** Other resources that reference the Worker and depend on it existing. *)
     subdomain : Worker_subdomain.t;  (** Subdomain settings for the Worker. *)
     tags : string list;
-        [@ocaml.doc
-          "Tags associated with the Worker.\n\n\
-           Example: [[\"my-team\",\"my-public-api\"]]."]
+        (** Tags associated with the Worker.
+
+Example: [["my-team","my-public-api"]]. *)
     tail_consumers : Previews_base_config_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Worker. *)
     updated_on : Ptime.t option;
@@ -854,9 +842,9 @@ Example: [my-worker]. *)
         (** Other resources that reference the Worker and depend on it existing. *)
     subdomain : Worker_subdomain.t;  (** Subdomain settings for the Worker. *)
     tags : string list;
-        [@ocaml.doc
-          "Tags associated with the Worker.\n\n\
-           Example: [[\"my-team\",\"my-public-api\"]]."]
+        (** Tags associated with the Worker.
+
+Example: [["my-team","my-public-api"]]. *)
     tail_consumers : Previews_base_config_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Worker. *)
     updated_on : Ptime.t option;
@@ -909,9 +897,9 @@ Example: [my-worker]. *)
         (** Other resources that reference the Worker and depend on it existing. *)
     subdomain : Worker_subdomain.t;  (** Subdomain settings for the Worker. *)
     tags : string list;
-        [@ocaml.doc
-          "Tags associated with the Worker.\n\n\
-           Example: [[\"my-team\",\"my-public-api\"]]."]
+        (** Tags associated with the Worker.
+
+Example: [["my-team","my-public-api"]]. *)
     tail_consumers : Previews_base_config_tail_consumers_item.t list;
         (** Other Workers that should consume logs from the Worker. *)
     updated_on : Ptime.t option;

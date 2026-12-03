@@ -181,10 +181,9 @@ Example: [This finding indicates that a file in your Slack workspace is publicly
 
 Example: [a20895dd-9c3b-43bd-a608-71c98c6c2d94]. *)
     integration_ids : string list option;
-        [@ocaml.doc
-          "Integrations this finding type applies to when \
-           applies_to_all_integrations is false.\n\n\
-           Example: [[\"550e8400-e29b-41d4-a716-446655440000\"]]."]
+        (** Integrations this finding type applies to when applies_to_all_integrations is false.
+
+Example: [["550e8400-e29b-41d4-a716-446655440000"]]. *)
     match_count : int64 option;
         (** Number of currently active finding instances across the account's integrations. Zero when none have been detected.
 
@@ -391,18 +390,13 @@ Example: [GoogleWorkspaceFile]. *)
 
 Example: [Detects files shared with too many users]. *)
     expression : string;
-        [@ocaml.doc
-          "Rego expression body for the policy. [package \
-           cloudflare.casb.custom] and [import rego.v1] are added \
-           automatically. Do not include package or import declarations. This \
-           field cannot be changed after creation. Maximum 4096 characters.\n\n\
-           Example: [default result := \"pass\"  result := \"fail\" if \
-           input.asset.publicLinkDisabled == false ]."]
+        (** Rego expression body for the policy. [package cloudflare.casb.custom] and [import rego.v1] are added automatically. Do not include package or import declarations. This field cannot be changed after creation. Maximum 4096 characters.
+
+Example: [default result := "pass"  result := "fail" if input.asset.publicLinkDisabled == false ]. *)
     integration_ids : string list option;
-        [@ocaml.doc
-          "Required and non-empty when applies_to_all_integrations is false; \
-           omit when it is true.\n\n\
-           Example: [[\"550e8400-e29b-41d4-a716-446655440000\"]]."]
+        (** Required and non-empty when applies_to_all_integrations is false; omit when it is true.
+
+Example: [["550e8400-e29b-41d4-a716-446655440000"]]. *)
     name : string;
         (** Human-readable name for the finding type. Maximum 256 characters.
 
@@ -453,10 +447,9 @@ Example: [This finding indicates that a file in your Slack workspace is publicly
 
 Example: [a20895dd-9c3b-43bd-a608-71c98c6c2d94]. *)
     integration_ids : string list option;
-        [@ocaml.doc
-          "Integrations this finding type applies to when \
-           applies_to_all_integrations is false.\n\n\
-           Example: [[\"550e8400-e29b-41d4-a716-446655440000\"]]."]
+        (** Integrations this finding type applies to when applies_to_all_integrations is false.
+
+Example: [["550e8400-e29b-41d4-a716-446655440000"]]. *)
     match_count : int64 option;
         (** Number of currently active finding instances across the account's integrations. Zero when none have been detected.
 
@@ -520,9 +513,9 @@ Example: [REGO_COMPILE_ERROR]. *)
 
 Example: [14]. *)
     detail : string;
-        [@ocaml.doc
-          "Description of the problem.\n\n\
-           Example: [\"result\" must be the string \"pass\" or \"fail\"]."]
+        (** Description of the problem.
+
+Example: ["result" must be the string "pass" or "fail"]. *)
     field : string option;
         (** Request field the problem belongs to, matching the property names of [ValidateFindingTypeRequest]. Array properties are reported per entry with a zero-based index, for example [integration_ids[0]]. Empty when the problem cannot be attributed to a single submitted field.
 
@@ -602,10 +595,9 @@ Example: [true]. *)
 
 Example: [Detects files shared with too many users]. *)
     integration_ids : string list option;
-        [@ocaml.doc
-          "Required and non-empty when applies_to_all_integrations is false; \
-           omit when it is true.\n\n\
-           Example: [[\"550e8400-e29b-41d4-a716-446655440000\"]]."]
+        (** Required and non-empty when applies_to_all_integrations is false; omit when it is true.
+
+Example: [["550e8400-e29b-41d4-a716-446655440000"]]. *)
     name : string option;
         (** Human-readable name for the finding type. Cannot be empty if provided. Maximum 256 characters.
 

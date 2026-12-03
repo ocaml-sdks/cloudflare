@@ -170,20 +170,18 @@ val delete :
   ?force:bool ->
   unit ->
   unit Cloudflare_runtime.op
-[@@ocaml.doc
-  "Delete a store.\n\n\
-   Deletes a single store. By default, a store that still contains secrets \
-   cannot be deleted and returns HTTP 409 (Conflict) with the \
-   \"store_not_empty\" error. Pass [force=true] to cascade-delete all secrets \
-   in the store. Empty stores are always deleted regardless of the force \
-   parameter.\n\n\
-   {b Request:} [DELETE \
-   /accounts/{account_id}/secrets_store/stores/{store_id}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Secrets \
-   Store Write.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param account_id Account identifier.\n\n\
-   @param store_id Store identifier.\n\n\
-   @param force When true, cascade-deletes all secrets in the store before \
-   deleting the store itself. Required when deleting a non-empty store. \
-   Without this parameter, attempting to delete a non-empty store returns 409."]
+(** Delete a store.
+
+Deletes a single store. By default, a store that still contains secrets cannot be deleted and returns HTTP 409 (Conflict) with the "store_not_empty" error. Pass [force=true] to cascade-delete all secrets in the store. Empty stores are always deleted regardless of the force parameter.
+
+{b Request:} [DELETE /accounts/{account_id}/secrets_store/stores/{store_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Secrets Store Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account identifier.
+
+@param store_id Store identifier.
+
+@param force When true, cascade-deletes all secrets in the store before deleting the store itself. Required when deleting a non-empty store. Without this parameter, attempting to delete a non-empty store returns 409. *)

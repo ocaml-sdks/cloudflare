@@ -92,17 +92,15 @@ module Fraud_settings : sig
 
 Example: [disabled]. *)
     username_expressions : string list option;
-        [@ocaml.doc
-          "List of expressions to detect usernames in write HTTP requests.\n\n\
-           {ul\n\
-           {- Maximum of 10 expressions.}\n\
-           {- Omit or set to null to leave unchanged on update.}\n\
-           {- Provide an empty array [[]] to clear all expressions on update.}\n\
-           {- Invalid expressions will result in a 10400 Bad Request with \
-           details in the [messages] array.}}\n\n\
-           Example: \
-           [[\"http.request.body.form[\\\\\"username\\\\\"][0]\",\"lookup_json_string(http.request.body.raw, \
-           \\\\\"username\\\\\")\"]]."]
+        (** List of expressions to detect usernames in write HTTP requests.
+
+{ul
+{- Maximum of 10 expressions.}
+{- Omit or set to null to leave unchanged on update.}
+{- Provide an empty array [[]] to clear all expressions on update.}
+{- Invalid expressions will result in a 10400 Bad Request with details in the [messages] array.}}
+
+Example: [["http.request.body.form[\\"username\\"][0]","lookup_json_string(http.request.body.raw, \\"username\\")"]]. *)
   }
 
   val jsont : t Jsont.t

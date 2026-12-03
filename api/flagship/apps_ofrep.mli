@@ -197,19 +197,18 @@ val evaluate :
   body:Ofrep_evaluation_request.t ->
   unit ->
   Ofrep_evaluation_success.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Evaluate flag (OFREP).\n\n\
-   Evaluates a single flag following the \
-   {{:https://github.com/open-feature/protocol} OpenFeature Remote Evaluation \
-   Protocol} (OFREP). Send the evaluation context as [{ \"context\": { ... } \
-   }]; it may be omitted. A disabled flag returns [reason: DISABLED] without \
-   [value] or [variant] so the client uses its own default. Failures use the \
-   OFREP error shape [{ key, errorCode, errorDetails }].\n\n\
-   {b Request:} [POST \
-   /accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags/{flag_key}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Flagship \
-   Read, Flagship Write, Flagship Evaluate.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param account_id Cloudflare account ID that owns the Flagship app.\n\n\
-   @param app_id Flagship app ID returned when the app was created.\n\n\
-   @param flag_key Case-sensitive key identifying the flag within the app."]
+(** Evaluate flag (OFREP).
+
+Evaluates a single flag following the {{:https://github.com/open-feature/protocol} OpenFeature Remote Evaluation Protocol} (OFREP). Send the evaluation context as [{ "context": { ... } }]; it may be omitted. A disabled flag returns [reason: DISABLED] without [value] or [variant] so the client uses its own default. Failures use the OFREP error shape [{ key, errorCode, errorDetails }].
+
+{b Request:} [POST /accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags/{flag_key}]
+
+{b Accepted API token permissions} (at least one required){b :} Flagship Read, Flagship Write, Flagship Evaluate.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Cloudflare account ID that owns the Flagship app.
+
+@param app_id Flagship app ID returned when the app was created.
+
+@param flag_key Case-sensitive key identifying the flag within the app. *)

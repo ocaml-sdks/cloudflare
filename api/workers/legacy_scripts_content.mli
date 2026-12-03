@@ -218,9 +218,9 @@ end
 module Script_response_named_handlers_item : sig
   type t = {
     handlers : string list option;
-        [@ocaml.doc
-          "The names of handlers exported as part of the named export.\n\n\
-           Example: [[\"class\"]]."]
+        (** The names of handlers exported as part of the named export.
+
+Example: [["class"]]. *)
     name : string option;
         (** The name of the export.
 
@@ -279,9 +279,9 @@ end
 module Observability_2_logs : sig
   type t = {
     destinations : string list option;
-        [@ocaml.doc
-          "A list of destinations where logs will be exported to.\n\n\
-           Example: [[\"cloudflare\"]]."]
+        (** A list of destinations where logs will be exported to.
+
+Example: [["cloudflare"]]. *)
     enabled : bool;
         (** Whether logs are enabled for the Worker.
 
@@ -314,6 +314,7 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. *)
 module Observability_2_traces_propagation_policy : sig
   type t =
     | Authenticated
@@ -329,21 +330,14 @@ module Observability_2_traces_propagation_policy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Controls how inbound trace context (traceparent/tracestate) headers on \
-   incoming requests are handled. \"authenticated\" honors inbound trace \
-   context only when accompanied by a valid trace auth token. \"accept\" \
-   unconditionally accepts inbound trace context. Requires the trace \
-   propagation feature to be enabled. Returns null when the trace propagation \
-   feature is not enabled for the account."]
 
 (** Trace settings for the Worker. *)
 module Observability_2_traces : sig
   type t = {
     destinations : string list option;
-        [@ocaml.doc
-          "A list of destinations where traces will be exported to.\n\n\
-           Example: [[\"cloudflare\"]]."]
+        (** A list of destinations where traces will be exported to.
+
+Example: [["cloudflare"]]. *)
     enabled : bool option;
         (** Whether traces are enabled for the Worker.
 
@@ -357,13 +351,7 @@ Example: [0.1]. *)
 
 Example: [true]. *)
     propagation_policy : Observability_2_traces_propagation_policy.t option;
-        [@ocaml.doc
-          "Controls how inbound trace context (traceparent/tracestate) headers \
-           on incoming requests are handled. \"authenticated\" honors inbound \
-           trace context only when accompanied by a valid trace auth token. \
-           \"accept\" unconditionally accepts inbound trace context. Requires \
-           the trace propagation feature to be enabled. Returns null when the \
-           trace propagation feature is not enabled for the account."]
+        (** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. *)
   }
 
   val jsont : t Jsont.t
@@ -713,11 +701,9 @@ module Script_response : sig
 
 Example: [2021-01-01T00:00:00Z]. *)
     compatibility_flags : string list option;
-        [@ocaml.doc
-          "Flags that enable or disable certain features in the Workers \
-           runtime. Used to enable upcoming features or opt in or out of \
-           specific changes not included in a [compatibility_date].\n\n\
-           Example: [[\"nodejs_compat\"]]."]
+        (** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a [compatibility_date].
+
+Example: [["nodejs_compat"]]. *)
     created_on : Ptime.t option;
         (** When the script was created.
 
@@ -729,9 +715,9 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
     exports : Export_config.t Cloudflare_runtime.String_map.t option;
         (** Declarative exports for the Worker's most recent version, including Durable Object classes (with their [storage] backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports ([created] and [expecting-transfer]) are returned. *)
     handlers : string list option;
-        [@ocaml.doc
-          "The names of handlers exported as part of the default export.\n\n\
-           Example: [[\"fetch\",\"scheduled\"]]."]
+        (** The names of handlers exported as part of the default export.
+
+Example: [["fetch","scheduled"]]. *)
     has_assets : bool option;
         (** Whether a Worker contains assets.
 
@@ -773,9 +759,9 @@ Example: [2017-01-01T00:00:00Z]. *)
 
 Example: [e8f70fdbc8b1fb0b8ddb1af166186758]. *)
     tags : string list option;
-        [@ocaml.doc
-          "Tags associated with the Worker.\n\n\
-           Example: [[\"my-team\",\"my-public-api\"]]."]
+        (** Tags associated with the Worker.
+
+Example: [["my-team","my-public-api"]]. *)
     tail_consumers : Tail_consumers_script.t list option;
         (** List of Workers that will consume logs from the attached Worker. *)
     usage_model : Usage_model.t option;

@@ -45,6 +45,7 @@ module Catalog_maintenance_state : sig
   (** JSON codec. *)
 end
 
+(** Sets the target file size for compaction in megabytes. Defaults to "128". *)
 module Catalog_target_file_size : sig
   type t =
     | M64
@@ -62,8 +63,6 @@ module Catalog_target_file_size : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Sets the target file size for compaction in megabytes. Defaults to \"128\"."]
 
 (** Configures compaction settings for table optimization. *)
 module Table_compaction_config : sig
@@ -77,10 +76,9 @@ module Table_compaction_config : sig
 
 Example: [enabled]. *)
     target_size_mb : Catalog_target_file_size.t;
-        [@ocaml.doc
-          "Sets the target file size for compaction in megabytes. Defaults to \
-           \"128\".\n\n\
-           Example: [128]."]
+        (** Sets the target file size for compaction in megabytes. Defaults to "128".
+
+Example: [128]. *)
   }
 
   val jsont : t Jsont.t
@@ -177,10 +175,9 @@ module Table_compaction_update_params : sig
 
 Example: [enabled]. *)
     target_size_mb : Catalog_target_file_size.t option;
-        [@ocaml.doc
-          "Sets the target file size for compaction in megabytes. Defaults to \
-           \"128\".\n\n\
-           Example: [128]."]
+        (** Sets the target file size for compaction in megabytes. Defaults to "128".
+
+Example: [128]. *)
   }
 
   val jsont : t Jsont.t

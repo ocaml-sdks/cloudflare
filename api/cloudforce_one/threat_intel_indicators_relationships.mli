@@ -160,6 +160,7 @@ module List_search_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Target type. "indicator" is not allowed (indicator↔indicator relationships are not supported). *)
 module Create_body_target_type : sig
   type t =
     | Event
@@ -175,9 +176,6 @@ module Create_body_target_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Target type. \"indicator\" is not allowed (indicator\226\134\148indicator \
-   relationships are not supported)."]
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
@@ -186,10 +184,9 @@ module Create_body : sig
     metadata : Jsont.json option;  (** Arbitrary JSON metadata. *)
     target_id : string;  (** UUID of the target entity. *)
     target_type : Create_body_target_type.t;
-        [@ocaml.doc
-          "Target type. \"indicator\" is not allowed \
-           (indicator\226\134\148indicator relationships are not supported).\n\n\
-           Example: [event]."]
+        (** Target type. "indicator" is not allowed (indicator↔indicator relationships are not supported).
+
+Example: [event]. *)
     type_ : string;  (** Relationship type.
 
 Example: [related-to]. *)
@@ -260,25 +257,27 @@ val list :
   ?page_size:int ->
   unit ->
   List_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "List indicator relationships.\n\n\
-   Lists the relationships that start at an indicator. Use [search] to filter \
-   them and [expand] to include the related entities in the response.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}/relationships]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Cloudforce \
-   One Write, Cloudforce One Read.\n\n\
-   @param account_id Account ID.\n\n\
-   @param dataset_id Dataset UUID.\n\n\
-   @param indicator_id Indicator UUID.\n\n\
-   @param search JSON array of \\{field, op, value\\} filters, AND-combined. \
-   Fields: entityType (other-end type), type (relationship type), confidence \
-   (0\226\128\147100), metadata.<key>. Example: \
-   \\[\\{\"field\":\"type\",\"op\":\"equals\",\"value\":\"appears_in\"\\},\\{\"field\":\"confidence\",\"op\":\"gte\",\"value\":50\\}\\]\n\n\
-   @param expand Comma-separated entity types to hydrate (event, indicator, \
-   tag).\n\n\
-   @param cursor Keyset cursor from a previous page.\n\n\
-   @param page_size Page size (1\226\128\147100, default 25)."]
+(** List indicator relationships.
+
+Lists the relationships that start at an indicator. Use [search] to filter them and [expand] to include the related entities in the response.
+
+{b Request:} [GET /accounts/{account_id}/cloudforce-one/events/dataset/{dataset_id}/indicators/{indicator_id}/relationships]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
+@param account_id Account ID.
+
+@param dataset_id Dataset UUID.
+
+@param indicator_id Indicator UUID.
+
+@param search JSON array of \{field, op, value\} filters, AND-combined. Fields: entityType (other-end type), type (relationship type), confidence (0–100), metadata.<key>. Example: \[\{"field":"type","op":"equals","value":"appears_in"\},\{"field":"confidence","op":"gte","value":50\}\]
+
+@param expand Comma-separated entity types to hydrate (event, indicator, tag).
+
+@param cursor Keyset cursor from a previous page.
+
+@param page_size Page size (1–100, default 25). *)
 
 val create :
   account_id:string ->

@@ -122,6 +122,7 @@ Example: [1]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** A header to include in webhook requests. On Create/Evaluate, both key and value are required. On Update, omitting value means "keep existing value". *)
 module Webhook_header_input : sig
   type t = {
     key : string;  (** Header key name.
@@ -141,10 +142,6 @@ Example: [Bearer token123].
   val make : key:string -> ?value:string option -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "A header to include in webhook requests. On Create/Evaluate, both key and \
-   value are required. On Update, omitting value means \"keep existing \
-   value\"."]
 
 (** Status of the webhook configuration. Defaults to enabled when omitted. *)
 module Create_webhook_request_status : sig
@@ -175,18 +172,17 @@ Example: [HMAC-Signing]. *)
 
 Example: [https://example.com/webhook]. *)
     headers : Webhook_header_input.t list option;
-        [@ocaml.doc
-          "List of custom headers to include in webhook requests.\n\n\
-           Example: [[{\"key\":\"X-Custom-Header\",\"value\":\"value\"}]]."]
+        (** List of custom headers to include in webhook requests.
+
+Example: [[{"key":"X-Custom-Header","value":"value"}]]. *)
     label : string;
         (** Account-specified display label for the webhook configuration.
 
 Example: [Send to Slack]. *)
     signing_secret : string option;
-        [@ocaml.doc
-          "Secret key used for HMAC signing when authentication_type is \
-           \"HMAC-Signing\".\n\n\
-           Example: [my-secret-key]."]
+        (** Secret key used for HMAC signing when authentication_type is "HMAC-Signing".
+
+Example: [my-secret-key]. *)
     status : Create_webhook_request_status.t option;
         (** Status of the webhook configuration. Defaults to enabled when omitted.
 
@@ -240,14 +236,13 @@ Example: [HMAC-Signing]. *)
 
 Example: [https://example.com/webhook]. *)
     headers : Webhook_header_input.t list option;
-        [@ocaml.doc
-          "List of custom headers to include in the test webhook request.\n\n\
-           Example: [[{\"key\":\"X-Custom-Header\",\"value\":\"value\"}]]."]
+        (** List of custom headers to include in the test webhook request.
+
+Example: [[{"key":"X-Custom-Header","value":"value"}]]. *)
     signing_secret : string option;
-        [@ocaml.doc
-          "Secret key used for HMAC signing when authentication_type is \
-           \"HMAC-Signing\".\n\n\
-           Example: [my-secret-key]."]
+        (** Secret key used for HMAC signing when authentication_type is "HMAC-Signing".
+
+Example: [my-secret-key]. *)
   }
 
   val jsont : t Jsont.t
@@ -316,18 +311,17 @@ Example: [HMAC-Signing]. *)
 
 Example: [https://example.com/webhook]. *)
     headers : Webhook_header_input.t list option;
-        [@ocaml.doc
-          "List of custom headers to include in webhook requests.\n\n\
-           Example: [[{\"key\":\"X-Custom-Header\",\"value\":\"value\"}]]."]
+        (** List of custom headers to include in webhook requests.
+
+Example: [[{"key":"X-Custom-Header","value":"value"}]]. *)
     label : string;
         (** Account-specified display label for the webhook configuration.
 
 Example: [Send to Slack]. *)
     signing_secret : string option;
-        [@ocaml.doc
-          "Secret key used for HMAC signing when authentication_type is \
-           \"HMAC-Signing\".\n\n\
-           Example: [my-secret-key]."]
+        (** Secret key used for HMAC signing when authentication_type is "HMAC-Signing".
+
+Example: [my-secret-key]. *)
     status : Update_webhook_request_status.t;
         (** Status of the webhook configuration.
 
@@ -384,23 +378,23 @@ val evaluate :
   body:Evaluate_new_webhook_request.t ->
   unit ->
   Evaluate_new_webhook_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Test a webhook configuration before creating it.\n\n\
-   Sends a test webhook event to the specified destination URL to verify the \
-   webhook endpoint is reachable and properly configured. This allows \
-   customers to validate their webhook configuration before creating the \
-   actual webhook resource.\n\n\
-   The test payload includes:\n\n\
-   {ul\n\
-   {- event_type: \"webhook.test\"}\n\
-   {- timestamp: Current UTC timestamp}\n\
-   {- message: Test message indicating this is from Cloudflare CASB}\n\
-   {- data: Object with test: true}}\n\n\
-   {b Request:} [POST \
-   /accounts/{account_id}/data-security/posture/webhooks/evaluate]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} CASB Write, \
-   Zero Trust Write.\n\n\
-   @param account_id Cloudflare account ID for the user making the request."]
+(** Test a webhook configuration before creating it.
+
+Sends a test webhook event to the specified destination URL to verify the webhook endpoint is reachable and properly configured. This allows customers to validate their webhook configuration before creating the actual webhook resource.
+
+The test payload includes:
+
+{ul
+{- event_type: "webhook.test"}
+{- timestamp: Current UTC timestamp}
+{- message: Test message indicating this is from Cloudflare CASB}
+{- data: Object with test: true}}
+
+{b Request:} [POST /accounts/{account_id}/data-security/posture/webhooks/evaluate]
+
+{b Accepted API token permissions} (at least one required){b :} CASB Write, Zero Trust Write.
+
+@param account_id Cloudflare account ID for the user making the request. *)
 
 val get :
   account_id:string ->
@@ -456,23 +450,25 @@ val evaluate_existing :
   webhook_id:string ->
   unit ->
   Evaluate_new_webhook_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Test an existing webhook configuration.\n\n\
-   Sends a test webhook event using an existing webhook configuration. This \
-   allows customers to verify their webhook endpoint is still reachable and \
-   properly configured after creating the webhook resource.\n\n\
-   The test payload includes:\n\n\
-   {ul\n\
-   {- event_type: \"webhook.test\"}\n\
-   {- timestamp: Current UTC timestamp}\n\
-   {- message: Test message indicating this is from Cloudflare CASB}\n\
-   {- data: Object with test: true}}\n\n\
-   {b Request:} [POST \
-   /accounts/{account_id}/data-security/posture/webhooks/{webhook_id}/evaluate]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} CASB Write, \
-   Zero Trust Write.\n\n\
-   @param account_id Cloudflare account ID for the user making the request.\n\n\
-   @param webhook_id A UUID identifying the webhook configuration."]
+(** Test an existing webhook configuration.
+
+Sends a test webhook event using an existing webhook configuration. This allows customers to verify their webhook endpoint is still reachable and properly configured after creating the webhook resource.
+
+The test payload includes:
+
+{ul
+{- event_type: "webhook.test"}
+{- timestamp: Current UTC timestamp}
+{- message: Test message indicating this is from Cloudflare CASB}
+{- data: Object with test: true}}
+
+{b Request:} [POST /accounts/{account_id}/data-security/posture/webhooks/{webhook_id}/evaluate]
+
+{b Accepted API token permissions} (at least one required){b :} CASB Write, Zero Trust Write.
+
+@param account_id Cloudflare account ID for the user making the request.
+
+@param webhook_id A UUID identifying the webhook configuration. *)
 
 (** {1 Subgroups} *)
 

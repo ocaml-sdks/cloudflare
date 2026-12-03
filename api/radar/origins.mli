@@ -272,9 +272,7 @@ module Summary_result : sig
   type t = {
     meta : Summary_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"eu-west-1\":\"52.14\",\"us-east-1\":\"45.23\",\"us-west-2\":\"38.67\"}]."]
+        (** Example: [{"eu-west-1":"52.14","us-east-1":"45.23","us-west-2":"38.67"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -463,9 +461,7 @@ module Timeseries_groups_result : sig
   type t = {
     meta : Timeseries_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Timeseries_groups_result_serie_0.t;
-        [@ocaml.doc
-          "Example: \
-           [{\"eu-west-1\":[\"52.14\"],\"timestamps\":[\"2023-08-08T10:15:00Z\"],\"us-east-1\":[\"45.23\"],\"us-west-2\":[\"38.67\"]}]."]
+        (** Example: [{"eu-west-1":["52.14"],"timestamps":["2023-08-08T10:15:00Z"],"us-east-1":["45.23"],"us-west-2":["38.67"]}]. *)
   }
 
   val jsont : t Jsont.t
@@ -585,59 +581,35 @@ val summary :
   ?format:List_format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get origin metrics distribution by dimension.\n\n\
-   Retrieves an aggregated summary of origin metrics grouped by the specified \
-   dimension.\n\n\
-   {b Request:} [GET /radar/origins/summary/{dimension}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param dimension Specifies the origin attribute by which to group the \
-   results. [ORIGIN] groups across all providers and does not accept an \
-   [origin] or [region]. [REGION] requires an [origin]. [SUCCESS_RATE] and \
-   [PERCENTILE] require both an [origin] and a [region] and constrain the \
-   [metric] ([SUCCESS_RATE] supports only [REQUESTS]; [PERCENTILE] supports \
-   any metric except [REQUESTS]). [limitPerGroup] is only supported on the \
-   [REGION] dimension.\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param origin Filters results by origin. Required for every dimension \
-   except [ORIGIN]; must not be set on the [ORIGIN] dimension, which groups \
-   across all providers.\n\n\
-   @param metric Specifies the metric to retrieve. Allowed metrics depend on \
-   the selected dimension (see the [dimension] path parameter).\n\n\
-   @param region Filters results by origin region. Requires [origin] to be set \
-   and is validated against it.\n\n\
-   @param format Format in which results will be returned."]
+(** Get origin metrics distribution by dimension.
+
+Retrieves an aggregated summary of origin metrics grouped by the specified dimension.
+
+{b Request:} [GET /radar/origins/summary/{dimension}]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param dimension Specifies the origin attribute by which to group the results. [ORIGIN] groups across all providers and does not accept an [origin] or [region]. [REGION] requires an [origin]. [SUCCESS_RATE] and [PERCENTILE] require both an [origin] and a [region] and constrain the [metric] ([SUCCESS_RATE] supports only [REQUESTS]; [PERCENTILE] supports any metric except [REQUESTS]). [limitPerGroup] is only supported on the [REGION] dimension.
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param origin Filters results by origin. Required for every dimension except [ORIGIN]; must not be set on the [ORIGIN] dimension, which groups across all providers.
+
+@param metric Specifies the metric to retrieve. Allowed metrics depend on the selected dimension (see the [dimension] path parameter).
+
+@param region Filters results by origin region. Requires [origin] to be set and is validated against it.
+
+@param format Format in which results will be returned. *)
 
 val timeseries :
   ?agg_interval:Timeseries_agg_interval.t ->
@@ -694,69 +666,39 @@ val timeseries_groups :
   ?format:List_format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Get origin metrics time series grouped by dimension.\n\n\
-   Retrieves the distribution of origin metrics grouped by the specified \
-   dimension over time.\n\n\
-   {b Request:} [GET /radar/origins/timeseries_groups/{dimension}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} User \
-   Details Write, User Details Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param dimension Specifies the origin attribute by which to group the \
-   results. [ORIGIN] groups across all providers and does not accept an \
-   [origin] or [region]. [REGION] requires an [origin]. [SUCCESS_RATE] and \
-   [PERCENTILE] require both an [origin] and a [region] and constrain the \
-   [metric] ([SUCCESS_RATE] supports only [REQUESTS]; [PERCENTILE] supports \
-   any metric except [REQUESTS]). [limitPerGroup] is only supported on the \
-   [REGION] dimension.\n\n\
-   @param agg_interval Aggregation interval of the results (e.g., in 15 \
-   minutes or 1 hour intervals). Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} \
-   Aggregation intervals}. When omitted, the interval is auto-selected from \
-   the requested date range; finer intervals are only available for shorter \
-   ranges. If the requested interval is too granular for the date range, the \
-   request is rejected.\n\n\
-   @param name Array of names used to label the series in the response.\n\n\
-   @param date_range Filters results by relative date range ending at the \
-   current time, with each value producing a separate series. Use [<n>d] for \
-   days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to \
-   request the equivalent previous period for comparison: the comparison \
-   window is shifted back by the current window's length rounded up to a whole \
-   number of weeks, so it keeps the same weekday alignment and does not \
-   overlap the current window (e.g. [7dcontrol] covers days -14 to -7, \
-   [10dcontrol] covers days -24 to -14). For example, pass [7d] and \
-   [7dcontrol] to compare this week with the previous week. All series must \
-   resolve to the same duration as the main series; relative ranges (including \
-   [control]) satisfy this automatically. Use this parameter or set specific \
-   start and end dates ([dateStart] and [dateEnd] parameters).\n\n\
-   @param date_start Start of the date range. Alternative to [dateRange]; \
-   provide together with [dateEnd]. When requesting comparison series, every \
-   series must resolve to the same duration as the main series. Each \
-   [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param date_end End of the date range (inclusive). Alternative to \
-   [dateRange]; provide together with [dateStart]. When requesting comparison \
-   series, every series must resolve to the same duration as the main series. \
-   Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before \
-   evaluation, so windows whose durations match only before alignment may be \
-   rejected.\n\n\
-   @param limit_per_group Limits the number of objects per group to the top \
-   items within the specified time range. When item count exceeds the limit, \
-   extra items appear grouped under an \"other\" category. Only supported on \
-   high-cardinality dimensions; otherwise the request is rejected. Minimum \
-   value is 2.\n\n\
-   @param origin Filters results by origin. Required for every dimension \
-   except [ORIGIN]; must not be set on the [ORIGIN] dimension, which groups \
-   across all providers.\n\n\
-   @param metric Specifies the metric to retrieve. Allowed metrics depend on \
-   the selected dimension (see the [dimension] path parameter).\n\n\
-   @param region Filters results by origin region. Requires [origin] to be set \
-   and is validated against it.\n\n\
-   @param normalization Normalization method applied to the results. Refer to \
-   {{:https://developers.cloudflare.com/radar/concepts/normalization/} \
-   Normalization methods}.\n\n\
-   @param format Format in which results will be returned."]
+(** Get origin metrics time series grouped by dimension.
+
+Retrieves the distribution of origin metrics grouped by the specified dimension over time.
+
+{b Request:} [GET /radar/origins/timeseries_groups/{dimension}]
+
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param dimension Specifies the origin attribute by which to group the results. [ORIGIN] groups across all providers and does not accept an [origin] or [region]. [REGION] requires an [origin]. [SUCCESS_RATE] and [PERCENTILE] require both an [origin] and a [region] and constrain the [metric] ([SUCCESS_RATE] supports only [REQUESTS]; [PERCENTILE] supports any metric except [REQUESTS]). [limitPerGroup] is only supported on the [REGION] dimension.
+
+@param agg_interval Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected.
+
+@param name Array of names used to label the series in the response.
+
+@param date_range Filters results by relative date range ending at the current time, with each value producing a separate series. Use [<n>d] for days (up to [364d]) or [<n>w] for weeks (up to [52w]). Append [control] to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. [7dcontrol] covers days -14 to -7, [10dcontrol] covers days -24 to -14). For example, pass [7d] and [7dcontrol] to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including [control]) satisfy this automatically. Use this parameter or set specific start and end dates ([dateStart] and [dateEnd] parameters).
+
+@param date_start Start of the date range. Alternative to [dateRange]; provide together with [dateEnd]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param date_end End of the date range (inclusive). Alternative to [dateRange]; provide together with [dateStart]. When requesting comparison series, every series must resolve to the same duration as the main series. Each [dateStart]/[dateEnd] is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
+
+@param limit_per_group Limits the number of objects per group to the top items within the specified time range. When item count exceeds the limit, extra items appear grouped under an "other" category. Only supported on high-cardinality dimensions; otherwise the request is rejected. Minimum value is 2.
+
+@param origin Filters results by origin. Required for every dimension except [ORIGIN]; must not be set on the [ORIGIN] dimension, which groups across all providers.
+
+@param metric Specifies the metric to retrieve. Allowed metrics depend on the selected dimension (see the [dimension] path parameter).
+
+@param region Filters results by origin region. Requires [origin] to be set and is validated against it.
+
+@param normalization Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}.
+
+@param format Format in which results will be returned. *)
 
 val get :
   slug:Get_slug.t ->

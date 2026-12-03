@@ -44,9 +44,9 @@ Example: [550e8400-e29b-41d4-a716-446655440000]. *)
 
 Example: [Engineering Ring 0]. *)
     policy_ids : string list option;
-        [@ocaml.doc
-          "Contains a list of policy IDs assigned to this deployment group.\n\n\
-           Example: [[\"policy-uuid-1\",\"policy-uuid-2\"]]."]
+        (** Contains a list of policy IDs assigned to this deployment group.
+
+Example: [["policy-uuid-1","policy-uuid-2"]]. *)
     updated_at : string;
         (** The RFC3339Nano timestamp when the deployment group was last updated.
 

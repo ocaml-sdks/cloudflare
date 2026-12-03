@@ -51,10 +51,9 @@ end
 module Create_body : sig
   type t = {
     contents : string;
-        [@ocaml.doc
-          "Actual contents of the PAC file\n\n\
-           Example: [function FindProxyForURL(url, host) { return \"DIRECT\"; \
-           }]."]
+        (** Actual contents of the PAC file
+
+Example: [function FindProxyForURL(url, host) { return "DIRECT"; }]. *)
     description : string option;
         (** Detailed description of the PAC file.
 
@@ -85,10 +84,9 @@ end
 module Pacfile : sig
   type t = {
     contents : string option;
-        [@ocaml.doc
-          "Actual contents of the PAC file\n\n\
-           Example: [function FindProxyForURL(url, host) { return \"DIRECT\"; \
-           }]."]
+        (** Actual contents of the PAC file
+
+Example: [function FindProxyForURL(url, host) { return "DIRECT"; }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** Detailed description of the PAC file.
@@ -130,10 +128,9 @@ end
 module Update_body : sig
   type t = {
     contents : string;
-        [@ocaml.doc
-          "Actual contents of the PAC file\n\n\
-           Example: [function FindProxyForURL(url, host) { return \"DIRECT\"; \
-           }]."]
+        (** Actual contents of the PAC file
+
+Example: [function FindProxyForURL(url, host) { return "DIRECT"; }]. *)
     description : string;
         (** Detailed description of the PAC file.
 

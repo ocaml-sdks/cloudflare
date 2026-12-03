@@ -267,9 +267,7 @@ module Post_commands_response_commands_item : sig
     status : Post_commands_response_commands_item_status.t option;
         (** Current status of the command *)
     type_ : string option;
-        [@ocaml.doc
-          "Type of the command (e.g., \"pcap\", \"speed-test\", or \
-           \"warp-diag\")"]
+        (** Type of the command (e.g., "pcap", "speed-test", or "warp-diag") *)
   }
 
   val jsont : t Jsont.t

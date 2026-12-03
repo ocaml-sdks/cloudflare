@@ -77,6 +77,7 @@ module Lan_dhcp_relay : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). *)
 module Dhcp_option_type : sig
   type t =
     | Text
@@ -96,12 +97,6 @@ module Dhcp_option_type : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The type of the option value. text: a string (max 255 bytes). hex: \
-   colon-separated hex bytes (e.g. \"01:04:aa:bb:cc\", max 255 bytes). ip: an \
-   IPv4 address (e.g. \"10.20.30.40\"). byte: an unsigned integer 0-255 (1 \
-   byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned \
-   integer 0-4294967295 (4 bytes)."]
 
 (** A custom DHCP option to include in DHCP responses. *)
 module Dhcp_option : sig
@@ -109,12 +104,7 @@ module Dhcp_option : sig
     code : int;
         (** DHCP option number (1-254). Options 0 and 255 are reserved by RFC 2132. Options 3, 6, and 51 are not allowed because they conflict with connector-managed configuration. *)
     type_ : Dhcp_option_type.t;
-        [@ocaml.doc
-          "The type of the option value. text: a string (max 255 bytes). hex: \
-           colon-separated hex bytes (e.g. \"01:04:aa:bb:cc\", max 255 bytes). \
-           ip: an IPv4 address (e.g. \"10.20.30.40\"). byte: an unsigned \
-           integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 \
-           bytes). integer: an unsigned integer 0-4294967295 (4 bytes)."]
+        (** The type of the option value. text: a string (max 255 bytes). hex: colon-separated hex bytes (e.g. "01:04:aa:bb:cc", max 255 bytes). ip: an IPv4 address (e.g. "10.20.30.40"). byte: an unsigned integer 0-255 (1 byte). short: an unsigned integer 0-65535 (2 bytes). integer: an unsigned integer 0-4294967295 (4 bytes). *)
     value : string;
         (** The option value, interpreted according to the type field. *)
   }
@@ -147,10 +137,9 @@ Example: [192.0.2.1].
 {b Deprecated.} *)
     dns_servers : string list option;
     reservations : string Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Mapping of MAC addresses to IP addresses\n\n\
-           Example: \
-           [{\"00:11:22:33:44:55\":\"192.0.2.100\",\"AA:BB:CC:DD:EE:FF\":\"192.168.1.101\"}]."]
+        (** Mapping of MAC addresses to IP addresses
+
+Example: [{"00:11:22:33:44:55":"192.0.2.100","AA:BB:CC:DD:EE:FF":"192.168.1.101"}]. *)
   }
 
   val jsont : t Jsont.t

@@ -19,9 +19,9 @@ module Sending_domain_restriction : sig
 
 Example: [example.com]. *)
     exclude : string list option;
-        [@ocaml.doc
-          "Subdomains to exempt from TLS requirements.\n\n\
-           Example: [[\"subdomain.example.com\"]]."]
+        (** Subdomains to exempt from TLS requirements.
+
+Example: [["subdomain.example.com"]]. *)
     id : string option;
         (** Sending domain restriction identifier.
 
@@ -98,9 +98,9 @@ module Create_sending_domain_restriction : sig
 
 Example: [example.com]. *)
     exclude : string list option;
-        [@ocaml.doc
-          "Subdomains to exempt from TLS requirements.\n\n\
-           Example: [[\"subdomain.example.com\"]]."]
+        (** Subdomains to exempt from TLS requirements.
+
+Example: [["subdomain.example.com"]]. *)
     id : string option;
         (** Sending domain restriction identifier.
 
@@ -184,9 +184,9 @@ module Update_sending_domain_restriction : sig
 
 Example: [example.com]. *)
     exclude : string list option;
-        [@ocaml.doc
-          "Subdomains to exempt from TLS requirements.\n\n\
-           Example: [[\"subdomain.example.com\"]]."]
+        (** Subdomains to exempt from TLS requirements.
+
+Example: [["subdomain.example.com"]]. *)
     id : string option;
         (** Sending domain restriction identifier.
 

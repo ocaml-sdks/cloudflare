@@ -61,14 +61,12 @@ end
 module Create_body : sig
   type t = {
     colos : string list option;
-        [@ocaml.doc
-          "If no source colo names specified, all colos will be used. China \
-           colos are unavailable for traceroutes.\n\n\
-           Example: [[\"den\",\"sin\"]]."]
+        (** If no source colo names specified, all colos will be used. China colos are unavailable for traceroutes.
+
+Example: [["den","sin"]]. *)
     options : Options.t option;
-        [@ocaml.doc "Example: [{\"max_ttl\":15,\"packet_type\":\"icmp\"}]."]
-    targets : string list;
-        [@ocaml.doc "Example: [[\"203.0.113.1\",\"cloudflare.com\"]]."]
+        (** Example: [{"max_ttl":15,"packet_type":"icmp"}]. *)
+    targets : string list;  (** Example: [["203.0.113.1","cloudflare.com"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -100,7 +98,7 @@ end
 (** Errors resulting from collecting traceroute from colo to target. *)
 module Error : sig
   type t =
-    | M
+    | Empty
     | Could_not_gather_traceroute_data_code_1
     | Could_not_gather_traceroute_data_code_2
     | Could_not_gather_traceroute_data_code_3

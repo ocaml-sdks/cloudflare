@@ -20,9 +20,9 @@ Example: [max-age=3600]. *)
 
 Example: [2024-12-31T23:59:59Z]. *)
     content_disposition : string option;
-        [@ocaml.doc
-          "Specifies presentational information for the object.\n\n\
-           Example: [attachment; filename=\"example.jpg\"]."]
+        (** Specifies presentational information for the object.
+
+Example: [attachment; filename="example.jpg"]. *)
     content_encoding : string option;
         (** Specifies the content encoding applied to the object.
 

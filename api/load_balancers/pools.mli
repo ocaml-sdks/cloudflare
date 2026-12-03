@@ -143,6 +143,13 @@ module Notification_filter : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The type of origin steering policy to use.
+
+{ul
+{- ["random"]: Select an origin randomly.}
+{- ["hash"]: Select an origin by computing a hash over the CF-Connecting-IP address.}
+{- ["least_outstanding_requests"]: Select an origin by taking into consideration origin weights, as well as each origin's number of outstanding requests. Origins with more pending requests are weighted proportionately less relative to others.}
+{- ["least_connections"]: Select an origin by taking into consideration origin weights, as well as each origin's number of open connections. Origins with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections.}} *)
 module Origin_steering_policy : sig
   type t =
     | Random
@@ -160,40 +167,18 @@ module Origin_steering_policy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The type of origin steering policy to use.\n\n\
-   {ul\n\
-   {- [\"random\"]: Select an origin randomly.}\n\
-   {- [\"hash\"]: Select an origin by computing a hash over the \
-   CF-Connecting-IP address.}\n\
-   {- [\"least_outstanding_requests\"]: Select an origin by taking into \
-   consideration origin weights, as well as each origin's number of \
-   outstanding requests. Origins with more pending requests are weighted \
-   proportionately less relative to others.}\n\
-   {- [\"least_connections\"]: Select an origin by taking into consideration \
-   origin weights, as well as each origin's number of open connections. \
-   Origins with more open connections are weighted proportionately less \
-   relative to others. Supported for HTTP/1 and HTTP/2 connections.}}"]
 
 (** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. *)
 module Origin_steering : sig
   type t = {
     policy : Origin_steering_policy.t option;
-        [@ocaml.doc
-          "The type of origin steering policy to use.\n\n\
-           {ul\n\
-           {- [\"random\"]: Select an origin randomly.}\n\
-           {- [\"hash\"]: Select an origin by computing a hash over the \
-           CF-Connecting-IP address.}\n\
-           {- [\"least_outstanding_requests\"]: Select an origin by taking \
-           into consideration origin weights, as well as each origin's number \
-           of outstanding requests. Origins with more pending requests are \
-           weighted proportionately less relative to others.}\n\
-           {- [\"least_connections\"]: Select an origin by taking into \
-           consideration origin weights, as well as each origin's number of \
-           open connections. Origins with more open connections are weighted \
-           proportionately less relative to others. Supported for HTTP/1 and \
-           HTTP/2 connections.}}"]
+        (** The type of origin steering policy to use.
+
+{ul
+{- ["random"]: Select an origin randomly.}
+{- ["hash"]: Select an origin by computing a hash over the CF-Connecting-IP address.}
+{- ["least_outstanding_requests"]: Select an origin by taking into consideration origin weights, as well as each origin's number of outstanding requests. Origins with more pending requests are weighted proportionately less relative to others.}
+{- ["least_connections"]: Select an origin by taking into consideration origin weights, as well as each origin's number of open connections. Origins with more open connections are weighted proportionately less relative to others. Supported for HTTP/1 and HTTP/2 connections.}} *)
   }
 
   val jsont : t Jsont.t
@@ -245,16 +230,13 @@ Example: [app-server-1]. *)
 
 Example: [a5624d4e-044a-4ff0-b3e1-e2465353d4b4]. *)
     weight : float option;
-        [@ocaml.doc
-          "The weight of this origin relative to other origins in the pool. \
-           Based on the configured weight the total traffic is distributed \
-           among origins within the pool.\n\n\
-           {ul\n\
-           {- [origin_steering.policy=\"least_outstanding_requests\"]: Use \
-           weight to scale the origin's outstanding requests.}\n\
-           {- [origin_steering.policy=\"least_connections\"]: Use weight to \
-           scale the origin's open connections.}}\n\n\
-           Example: [0.6]."]
+        (** The weight of this origin relative to other origins in the pool. Based on the configured weight the total traffic is distributed among origins within the pool.
+
+{ul
+{- [origin_steering.policy="least_outstanding_requests"]: Use weight to scale the origin's outstanding requests.}
+{- [origin_steering.policy="least_connections"]: Use weight to scale the origin's open connections.}}
+
+Example: [0.6]. *)
   }
 
   val jsont : t Jsont.t
@@ -279,10 +261,9 @@ end
 module Pool : sig
   type t = {
     check_regions : Check_regions_item.t list option;
-        [@ocaml.doc
-          "A list of regions from which to run health checks. Null means every \
-           Cloudflare data center.\n\n\
-           Example: [[\"WEU\",\"ENAM\"]]."]
+        (** A list of regions from which to run health checks. Null means every Cloudflare data center.
+
+Example: [["WEU","ENAM"]]. *)
     created_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     description : string option;
         (** A human-readable description of the pool.
@@ -295,18 +276,9 @@ Example: [Primary data center - Provider XYZ]. *)
 
 Example: [false]. *)
     health_sources : Health_sources_item.t list option;
-        [@ocaml.doc
-          "A list of health sources, ordered from highest to lowest priority, \
-           used to evaluate individual origin health and overall pool health. \
-           The load balancer uses the first source that has data and falls \
-           back to the next. Currently accepted values are null or the exact \
-           array \\[\"regional\", \"global\"\\]; any other combination is \
-           rejected. Null (the default) behaves like \\[\"local\", \
-           \"global\"\\]. \\[\"regional\", \"global\"\\] makes each region \
-           steer on its own health, falling back to the global decision when a \
-           region has no fresh data. Setting regional requires at least one \
-           region in check_regions.\n\n\
-           Example: [[\"regional\",\"global\"]]."]
+        (** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array \["regional", "global"\]; any other combination is rejected. Null (the default) behaves like \["local", "global"\]. \["regional", "global"\] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.
+
+Example: [["regional","global"]]. *)
     id : string option;  (** Example: [17b5962d775c646f3f9725cbc7a53df4]. *)
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
@@ -326,19 +298,17 @@ Example: [false]. *)
 
 Example: [primary-dc-1]. *)
     networks : string list option;
-        [@ocaml.doc
-          "List of networks where Load Balancer or Pool is enabled.\n\n\
-           Example: [[\"cloudflare\",\"jdcloud\"]]."]
+        (** List of networks where Load Balancer or Pool is enabled.
+
+Example: [["cloudflare","jdcloud"]]. *)
     notification_email : string option;
         (** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list.
 
 Example: [someone@example.com,sometwo@example.com]. *)
     notification_filter : Notification_filter.t option;
-        [@ocaml.doc
-          "Filter pool and origin health notifications by resource type or \
-           health status. Use null to reset.\n\n\
-           Example: \
-           [{\"origin\":{\"disable\":true},\"pool\":{\"healthy\":false}}]."]
+        (** Filter pool and origin health notifications by resource type or health status. Use null to reset.
+
+Example: [{"origin":{"disable":true},"pool":{"healthy":false}}]. *)
     origin_steering : Origin_steering.t option;
         (** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity. *)
     origins : Origin.t list option;
@@ -378,11 +348,11 @@ end
 module Create_body : sig
   type t = {
     check_regions : Check_regions_item.t list option option;
-        [@ocaml.doc
-          "A list of regions from which to run health checks. Null means every \
-           Cloudflare data center.\n\n\
-           Example: [[\"WEU\",\"ENAM\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** A list of regions from which to run health checks. Null means every Cloudflare data center.
+
+Example: [["WEU","ENAM"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     description : string option;
         (** A human-readable description of the pool.
 
@@ -392,19 +362,11 @@ Example: [Primary data center - Provider XYZ]. *)
 
 Example: [false]. *)
     health_sources : Health_sources_item.t list option option;
-        [@ocaml.doc
-          "A list of health sources, ordered from highest to lowest priority, \
-           used to evaluate individual origin health and overall pool health. \
-           The load balancer uses the first source that has data and falls \
-           back to the next. Currently accepted values are null or the exact \
-           array \\[\"regional\", \"global\"\\]; any other combination is \
-           rejected. Null (the default) behaves like \\[\"local\", \
-           \"global\"\\]. \\[\"regional\", \"global\"\\] makes each region \
-           steer on its own health, falling back to the global decision when a \
-           region has no fresh data. Setting regional requires at least one \
-           region in check_regions.\n\n\
-           Example: [[\"regional\",\"global\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array \["regional", "global"\]; any other combination is rejected. Null (the default) behaves like \["local", "global"\]. \["regional", "global"\] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.
+
+Example: [["regional","global"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option option;
@@ -424,20 +386,19 @@ Example: [false]. *)
 
 Example: [primary-dc-1]. *)
     networks : string list option;
-        [@ocaml.doc
-          "List of networks where Load Balancer or Pool is enabled.\n\n\
-           Example: [[\"cloudflare\",\"jdcloud\"]]."]
+        (** List of networks where Load Balancer or Pool is enabled.
+
+Example: [["cloudflare","jdcloud"]]. *)
     notification_email : string option;
         (** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list.
 
 Example: [someone@example.com,sometwo@example.com]. *)
     notification_filter : Notification_filter.t option option;
-        [@ocaml.doc
-          "Filter pool and origin health notifications by resource type or \
-           health status. Use null to reset.\n\n\
-           Example: \
-           [{\"origin\":{\"disable\":true},\"pool\":{\"healthy\":false}}].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Filter pool and origin health notifications by resource type or health status. Use null to reset.
+
+Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     origin_steering : Origin_steering.t option option;
         (** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity.
 
@@ -475,12 +436,9 @@ end
 module Bulk_edit_body : sig
   type t = {
     notification_email : string option;
-        [@ocaml.doc
-          "The email address to send health status notifications to. This \
-           field is now deprecated in favor of Cloudflare Notifications for \
-           Load Balancing, so only resetting this field with an empty string \
-           [\"\"] is accepted.\n\n\
-           Example: []."]
+        (** The email address to send health status notifications to. This field is now deprecated in favor of Cloudflare Notifications for Load Balancing, so only resetting this field with an empty string [""] is accepted.
+
+Example: []. *)
   }
 
   val jsont : t Jsont.t
@@ -494,11 +452,11 @@ end
 module Update_body : sig
   type t = {
     check_regions : Check_regions_item.t list option option;
-        [@ocaml.doc
-          "A list of regions from which to run health checks. Null means every \
-           Cloudflare data center.\n\n\
-           Example: [[\"WEU\",\"ENAM\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** A list of regions from which to run health checks. Null means every Cloudflare data center.
+
+Example: [["WEU","ENAM"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     description : string option;
         (** A human-readable description of the pool.
 
@@ -510,19 +468,11 @@ Example: [Primary data center - Provider XYZ]. *)
 
 Example: [false]. *)
     health_sources : Health_sources_item.t list option option;
-        [@ocaml.doc
-          "A list of health sources, ordered from highest to lowest priority, \
-           used to evaluate individual origin health and overall pool health. \
-           The load balancer uses the first source that has data and falls \
-           back to the next. Currently accepted values are null or the exact \
-           array \\[\"regional\", \"global\"\\]; any other combination is \
-           rejected. Null (the default) behaves like \\[\"local\", \
-           \"global\"\\]. \\[\"regional\", \"global\"\\] makes each region \
-           steer on its own health, falling back to the global decision when a \
-           region has no fresh data. Setting regional requires at least one \
-           region in check_regions.\n\n\
-           Example: [[\"regional\",\"global\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array \["regional", "global"\]; any other combination is rejected. Null (the default) behaves like \["local", "global"\]. \["regional", "global"\] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.
+
+Example: [["regional","global"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option option;
@@ -542,20 +492,19 @@ Example: [false]. *)
 
 Example: [primary-dc-1]. *)
     networks : string list option;
-        [@ocaml.doc
-          "List of networks where Load Balancer or Pool is enabled.\n\n\
-           Example: [[\"cloudflare\",\"jdcloud\"]]."]
+        (** List of networks where Load Balancer or Pool is enabled.
+
+Example: [["cloudflare","jdcloud"]]. *)
     notification_email : string option;
         (** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list.
 
 Example: [someone@example.com,sometwo@example.com]. *)
     notification_filter : Notification_filter.t option option;
-        [@ocaml.doc
-          "Filter pool and origin health notifications by resource type or \
-           health status. Use null to reset.\n\n\
-           Example: \
-           [{\"origin\":{\"disable\":true},\"pool\":{\"healthy\":false}}].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Filter pool and origin health notifications by resource type or health status. Use null to reset.
+
+Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     origin_steering : Origin_steering.t option option;
         (** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity.
 
@@ -594,11 +543,11 @@ end
 module Edit_body : sig
   type t = {
     check_regions : Check_regions_item.t list option option;
-        [@ocaml.doc
-          "A list of regions from which to run health checks. Null means every \
-           Cloudflare data center.\n\n\
-           Example: [[\"WEU\",\"ENAM\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** A list of regions from which to run health checks. Null means every Cloudflare data center.
+
+Example: [["WEU","ENAM"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     description : string option;
         (** A human-readable description of the pool.
 
@@ -610,19 +559,11 @@ Example: [Primary data center - Provider XYZ]. *)
 
 Example: [false]. *)
     health_sources : Health_sources_item.t list option option;
-        [@ocaml.doc
-          "A list of health sources, ordered from highest to lowest priority, \
-           used to evaluate individual origin health and overall pool health. \
-           The load balancer uses the first source that has data and falls \
-           back to the next. Currently accepted values are null or the exact \
-           array \\[\"regional\", \"global\"\\]; any other combination is \
-           rejected. Null (the default) behaves like \\[\"local\", \
-           \"global\"\\]. \\[\"regional\", \"global\"\\] makes each region \
-           steer on its own health, falling back to the global decision when a \
-           region has no fresh data. Setting regional requires at least one \
-           region in check_regions.\n\n\
-           Example: [[\"regional\",\"global\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array \["regional", "global"\]; any other combination is rejected. Null (the default) behaves like \["local", "global"\]. \["regional", "global"\] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.
+
+Example: [["regional","global"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option option;
@@ -642,20 +583,19 @@ Example: [false]. *)
 
 Example: [primary-dc-1]. *)
     networks : string list option;
-        [@ocaml.doc
-          "List of networks where Load Balancer or Pool is enabled.\n\n\
-           Example: [[\"cloudflare\",\"jdcloud\"]]."]
+        (** List of networks where Load Balancer or Pool is enabled.
+
+Example: [["cloudflare","jdcloud"]]. *)
     notification_email : string option;
         (** This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list.
 
 Example: [someone@example.com,sometwo@example.com]. *)
     notification_filter : Notification_filter.t option option;
-        [@ocaml.doc
-          "Filter pool and origin health notifications by resource type or \
-           health status. Use null to reset.\n\n\
-           Example: \
-           [{\"origin\":{\"disable\":true},\"pool\":{\"healthy\":false}}].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Filter pool and origin health notifications by resource type or health status. Use null to reset.
+
+Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     origin_steering : Origin_steering.t option option;
         (** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity.
 

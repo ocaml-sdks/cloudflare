@@ -432,9 +432,9 @@ end
 module Project_canonical_deployment : sig
   type t = {
     aliases : string list option;
-        [@ocaml.doc
-          "A list of alias URLs pointing to this deployment.\n\n\
-           Example: [[\"https://branchname.projectname.pages.dev\"]]."]
+        (** A list of alias URLs pointing to this deployment.
+
+Example: [["https://branchname.projectname.pages.dev"]]. *)
     build_config : Build_config.t;
         (** Configs for the project build process. *)
     created_on : Ptime.t option;
@@ -725,9 +725,9 @@ module Deployment_config_values : sig
       Deployment_config_values_ai_bindings_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Constellation bindings used for Pages Functions.\n\n\
-           Example: [{\"AI_BINDING\":{\"project_id\":\"some-project-id\"}}]."]
+        (** Constellation bindings used for Pages Functions.
+
+Example: [{"AI_BINDING":{"project_id":"some-project-id"}}]. *)
     always_use_latest_compatibility_date : bool;
         (** Whether to always use the latest compatibility date for Pages Functions.
 
@@ -736,14 +736,13 @@ Example: [false]. *)
       Deployment_config_values_analytics_engine_datasets_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Analytics Engine bindings used for Pages Functions.\n\n\
-           Example: \
-           [{\"ANALYTICS_ENGINE_BINDING\":{\"dataset\":\"api_analytics\"}}]."]
+        (** Analytics Engine bindings used for Pages Functions.
+
+Example: [{"ANALYTICS_ENGINE_BINDING":{"dataset":"api_analytics"}}]. *)
     browsers : Jsont.json option Cloudflare_runtime.String_map.t option;
-        [@ocaml.doc
-          "Browser bindings used for Pages Functions.\n\n\
-           Example: [{\"BROWSER\":{}}]."]
+        (** Browser bindings used for Pages Functions.
+
+Example: [{"BROWSER":{}}]. *)
     build_image_major_version : int;
         (** The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, this is the version the builds run on and [build_image_auto_upgrade] is set on the project.
 
@@ -753,25 +752,23 @@ Example: [3]. *)
 
 Example: [2025-01-01T00:00:00Z]. *)
     compatibility_flags : string list;
-        [@ocaml.doc
-          "Compatibility flags used for Pages Functions.\n\n\
-           Example: [[\"url_standard\"]]."]
+        (** Compatibility flags used for Pages Functions.
+
+Example: [["url_standard"]]. *)
     d1_databases :
       Deployment_config_values_d1_databases_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "D1 databases used for Pages Functions.\n\n\
-           Example: \
-           [{\"D1_BINDING\":{\"id\":\"445e2955-951a-43f8-a35b-a4d0c8138f63\"}}]."]
+        (** D1 databases used for Pages Functions.
+
+Example: [{"D1_BINDING":{"id":"445e2955-951a-43f8-a35b-a4d0c8138f63"}}]. *)
     durable_object_namespaces :
       Deployment_config_values_durable_object_namespaces_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Durable Object namespaces used for Pages Functions.\n\n\
-           Example: \
-           [{\"DO_BINDING\":{\"namespace_id\":\"5eb63bbbe01eeed093cb22bb8f5acdc3\"}}]."]
+        (** Durable Object namespaces used for Pages Functions.
+
+Example: [{"DO_BINDING":{"namespace_id":"5eb63bbbe01eeed093cb22bb8f5acdc3"}}]. *)
     env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
     fail_open : bool;
@@ -782,54 +779,51 @@ Example: [true]. *)
       Deployment_config_values_hyperdrive_bindings_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Hyperdrive bindings used for Pages Functions.\n\n\
-           Example: \
-           [{\"HYPERDRIVE\":{\"id\":\"a76a99bc342644deb02c38d66082262a\"}}]."]
+        (** Hyperdrive bindings used for Pages Functions.
+
+Example: [{"HYPERDRIVE":{"id":"a76a99bc342644deb02c38d66082262a"}}]. *)
     kv_namespaces :
       Deployment_config_values_kv_namespaces_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "KV namespaces used for Pages Functions.\n\n\
-           Example: \
-           [{\"KV_BINDING\":{\"namespace_id\":\"5eb63bbbe01eeed093cb22bb8f5acdc3\"}}]."]
+        (** KV namespaces used for Pages Functions.
+
+Example: [{"KV_BINDING":{"namespace_id":"5eb63bbbe01eeed093cb22bb8f5acdc3"}}]. *)
     limits : Deployment_config_values_limits.t option;
-        [@ocaml.doc
-          "Limits for Pages Functions.\n\nExample: [{\"cpu_ms\":100}]."]
+        (** Limits for Pages Functions.
+
+Example: [{"cpu_ms":100}]. *)
     mtls_certificates :
       Deployment_config_values_mtls_certificates_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "mTLS bindings used for Pages Functions.\n\n\
-           Example: \
-           [{\"MTLS\":{\"certificate_id\":\"d7cdd17c-916f-4cb7-aabe-585eb382ec4e\"}}]."]
+        (** mTLS bindings used for Pages Functions.
+
+Example: [{"MTLS":{"certificate_id":"d7cdd17c-916f-4cb7-aabe-585eb382ec4e"}}]. *)
     placement : Deployment_config_values_placement.t option;
-        [@ocaml.doc
-          "Placement setting used for Pages Functions.\n\n\
-           Example: [{\"mode\":\"smart\"}]."]
+        (** Placement setting used for Pages Functions.
+
+Example: [{"mode":"smart"}]. *)
     queue_producers :
       Deployment_config_values_queue_producers_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Queue Producer bindings used for Pages Functions.\n\n\
-           Example: [{\"QUEUE_PRODUCER_BINDING\":{\"name\":\"some-queue\"}}]."]
+        (** Queue Producer bindings used for Pages Functions.
+
+Example: [{"QUEUE_PRODUCER_BINDING":{"name":"some-queue"}}]. *)
     r2_buckets :
       Deployment_config_values_r2_buckets_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "R2 buckets used for Pages Functions.\n\n\
-           Example: [{\"R2_BINDING\":{\"name\":\"some-bucket\"}}]."]
+        (** R2 buckets used for Pages Functions.
+
+Example: [{"R2_BINDING":{"name":"some-bucket"}}]. *)
     services :
       Deployment_config_values_services_value.t Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Services used for Pages Functions.\n\n\
-           Example: \
-           [{\"SERVICE_BINDING\":{\"entrypoint\":\"MyHandler\",\"environment\":\"production\",\"service\":\"example-worker\"}}]."]
+        (** Services used for Pages Functions.
+
+Example: [{"SERVICE_BINDING":{"entrypoint":"MyHandler","environment":"production","service":"example-worker"}}]. *)
     usage_model : Deployment_config_values_usage_model.t;
         (** The usage model for Pages Functions.
 
@@ -840,9 +834,9 @@ Example: [standard].
       Deployment_config_values_vectorize_bindings_value.t
       Cloudflare_runtime.String_map.t
       option;
-        [@ocaml.doc
-          "Vectorize bindings used for Pages Functions.\n\n\
-           Example: [{\"VECTORIZE\":{\"index_name\":\"my_index\"}}]."]
+        (** Vectorize bindings used for Pages Functions.
+
+Example: [{"VECTORIZE":{"index_name":"my_index"}}]. *)
     wrangler_config_hash : string option;
         (** Hash of the Wrangler configuration used for the deployment.
 
@@ -924,9 +918,9 @@ end
 module Project_latest_deployment : sig
   type t = {
     aliases : string list option;
-        [@ocaml.doc
-          "A list of alias URLs pointing to this deployment.\n\n\
-           Example: [[\"https://branchname.projectname.pages.dev\"]]."]
+        (** A list of alias URLs pointing to this deployment.
+
+Example: [["https://branchname.projectname.pages.dev"]]. *)
     build_config : Build_config.t;
         (** Configs for the project build process. *)
     created_on : Ptime.t option;
@@ -1021,9 +1015,9 @@ Example: [2017-01-01T00:00:00Z]. *)
     deployment_configs : Project_deployment_configs.t;
         (** Configs for deployments in a project. *)
     domains : string list option;
-        [@ocaml.doc
-          "A list of associated custom domains for the project.\n\n\
-           Example: [[\"customdomain.com\",\"customdomain.org\"]]."]
+        (** A list of associated custom domains for the project.
+
+Example: [["customdomain.com","customdomain.org"]]. *)
     framework : string;  (** Framework the project is using. *)
     framework_version : string;
         (** Version of the framework the project is using. *)

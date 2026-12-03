@@ -419,7 +419,7 @@ let list ~account_id ?type_ ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "type" Stdlib.Fun.id type_;
+           Cloudflare_runtime.Query.opt "type" Service_type.to_string type_;
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])

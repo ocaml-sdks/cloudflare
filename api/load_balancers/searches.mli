@@ -90,10 +90,11 @@ module Search : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The type of references to include. "*" to include both referral and referrer references. "" to not include any reference information. *)
 module List_references : sig
   type t =
+    | Empty
     | M
-    | M_2
     | Referral
     | Referrer
     | Other of string
@@ -107,9 +108,6 @@ module List_references : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "The type of references to include. \"*\" to include both referral and \
-   referrer references. \"\" to not include any reference information."]
 
 (** {1 Operations}
 
@@ -123,15 +121,16 @@ val list :
   ?per_page:float ->
   unit ->
   Search.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Search Resources.\n\n\
-   Search for Load Balancing resources.\n\n\
-   {b Request:} [GET /accounts/{account_id}/load_balancers/search]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Load \
-   Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools \
-   Read.\n\n\
-   @param account_id Identifier.\n\n\
-   @param query Search query term.\n\n\
-   @param references The type of references to include. \"*\" to include both \
-   referral and referrer references. \"\" to not include any reference \
-   information."]
+(** Search Resources.
+
+Search for Load Balancing resources.
+
+{b Request:} [GET /accounts/{account_id}/load_balancers/search]
+
+{b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+
+@param account_id Identifier.
+
+@param query Search query term.
+
+@param references The type of references to include. "*" to include both referral and referrer references. "" to not include any reference information. *)

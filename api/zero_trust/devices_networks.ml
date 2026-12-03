@@ -19,28 +19,7 @@ module Tls_config_response = struct
   let make ?sha256 ~tls_sockaddr () = { sha256; tls_sockaddr }
 end
 
-module Schemas_config_response = struct
-  type t = Tls_config_response of Tls_config_response.t | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "sha256"; "tls_sockaddr" ], [ "tls_sockaddr" ]))
-            Tls_config_response.jsont
-            (fun x -> Tls_config_response x);
-        ]
-    in
-    let enc = function
-      | Tls_config_response x ->
-          Cloudflare_runtime.Untagged.encode Tls_config_response.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Schemas_config_response" ~dec ~enc Jsont.json
-end
+module Schemas_config_response = Tls_config_response
 
 module Device_managed_networks = struct
   type t = {
@@ -88,28 +67,7 @@ module Tls_config_request = struct
   let make ?sha256 ~tls_sockaddr () = { sha256; tls_sockaddr }
 end
 
-module Schemas_config_request = struct
-  type t = Tls_config_request of Tls_config_request.t | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "sha256"; "tls_sockaddr" ], [ "tls_sockaddr" ]))
-            Tls_config_request.jsont
-            (fun x -> Tls_config_request x);
-        ]
-    in
-    let enc = function
-      | Tls_config_request x ->
-          Cloudflare_runtime.Untagged.encode Tls_config_request.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Schemas_config_request" ~dec ~enc Jsont.json
-end
+module Schemas_config_request = Tls_config_request
 
 module Create_body = struct
   type t = { config : Schemas_config_request.t; name : string; type_ : string }

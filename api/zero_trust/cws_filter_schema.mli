@@ -18,9 +18,7 @@ module Filter_field : sig
     field_type : string;
         (** Semantic value type of the field (e.g. text, ip_address, host, uri_path, http_method, protocol, int, bool) *)
     map : bool;
-        [@ocaml.doc
-          "True for a string-keyed (map) field, indexed with \
-           wf_string\\[\"key\"\\]"]
+        (** True for a string-keyed (map) field, indexed with wf_string\["key"\] *)
     operators : string list option;
         (** Advisory operator labels for filter builders; some labels are not expression tokens *)
     splat : bool;
@@ -31,8 +29,7 @@ module Filter_field : sig
     values : string list option;
         (** Advisory value suggestions for an enum field (a hint for populating a builder UI, not a server-enforced set) *)
     wf_string : string;
-        [@ocaml.doc
-          "Identifier used in filter expressions, e.g. \"http.request.host\""]
+        (** Identifier used in filter expressions, e.g. "http.request.host" *)
   }
 
   val jsont : t Jsont.t

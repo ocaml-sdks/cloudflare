@@ -21,6 +21,7 @@ module Create_token_scope : sig
   (** JSON codec. *)
 end
 
+(** Token scope: "read" or "write". *)
 module Create_token_result_scope : sig
   type t =
     | Read
@@ -36,7 +37,6 @@ module Create_token_result_scope : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc "Token scope: \"read\" or \"write\"."]
 
 (** Result of creating an access token. *)
 module Create_token_result : sig
@@ -44,8 +44,7 @@ module Create_token_result : sig
     id : string;  (** Unique token ID. *)
     plaintext : string;
         (** Plaintext token (only returned at creation time). *)
-    scope : Create_token_result_scope.t;
-        [@ocaml.doc "Token scope: \"read\" or \"write\"."]
+    scope : Create_token_result_scope.t;  (** Token scope: "read" or "write". *)
     expires_at : string;  (** ISO 8601 token expiry timestamp. *)
   }
 
@@ -62,6 +61,7 @@ module Create_token_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Token state: "active", "expired", or "revoked". *)
 module Token_info_state : sig
   type t =
     | Active
@@ -78,16 +78,14 @@ module Token_info_state : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc "Token state: \"active\", \"expired\", or \"revoked\"."]
 
 (** Token metadata (no plaintext). *)
 module Token_info : sig
   type t = {
     id : string;  (** Unique token ID. *)
-    scope : Create_token_result_scope.t;
-        [@ocaml.doc "Token scope: \"read\" or \"write\"."]
+    scope : Create_token_result_scope.t;  (** Token scope: "read" or "write". *)
     state : Token_info_state.t;
-        [@ocaml.doc "Token state: \"active\", \"expired\", or \"revoked\"."]
+        (** Token state: "active", "expired", or "revoked". *)
     created_at : string;  (** ISO 8601 creation timestamp. *)
     expires_at : string;  (** ISO 8601 expiry timestamp. *)
   }
@@ -127,15 +125,14 @@ module Repo_info : sig
     name : string;  (** Repository name. *)
     description : string option;
         (** Repository description, or null if not set. *)
-    default_branch : string; [@ocaml.doc "Default branch name (e.g. \"main\")."]
+    default_branch : string;  (** Default branch name (e.g. "main"). *)
     created_at : string;  (** ISO 8601 creation timestamp. *)
     updated_at : string;  (** ISO 8601 last-updated timestamp. *)
     last_push_at : string option;
         (** ISO 8601 timestamp of the last push, or null if never pushed. *)
     source : string option;
-        [@ocaml.doc
-          "Fork source (e.g. \"github:owner/repo\", \
-           \"artifacts:namespace/repo\"), or null if not a fork."]
+        (** Fork source (e.g. "github:owner/repo", "artifacts:namespace/repo"),
+            or null if not a fork. *)
     read_only : bool;  (** Whether the repository is read-only. *)
     remote : string;  (** HTTPS git remote URL. *)
   }
@@ -413,15 +410,14 @@ module Repo_list_result_repos_item : sig
     name : string;  (** Repository name. *)
     description : string option;
         (** Repository description, or null if not set. *)
-    default_branch : string; [@ocaml.doc "Default branch name (e.g. \"main\")."]
+    default_branch : string;  (** Default branch name (e.g. "main"). *)
     created_at : string;  (** ISO 8601 creation timestamp. *)
     updated_at : string;  (** ISO 8601 last-updated timestamp. *)
     last_push_at : string option;
         (** ISO 8601 timestamp of the last push, or null if never pushed. *)
     source : string option;
-        [@ocaml.doc
-          "Fork source (e.g. \"github:owner/repo\", \
-           \"artifacts:namespace/repo\"), or null if not a fork."]
+        (** Fork source (e.g. "github:owner/repo", "artifacts:namespace/repo"),
+            or null if not a fork. *)
     read_only : bool;  (** Whether the repository is read-only. *)
   }
 
@@ -477,10 +473,11 @@ module Repo : sig
     ?ttl:float ->
     t ->
     Create_token_result.t Lwt.t
-  [@@ocaml.doc
-    "Create an access token for this repo.\n\n\
-     @param scope Token scope: \"write\" (default) or \"read\".\n\
-     @param ttl Time-to-live in seconds (default 86400, min 60, max 31536000)."]
+  (** Create an access token for this repo.
+
+      @param scope Token scope: "write" (default) or "read".
+      @param ttl Time-to-live in seconds (default 86400, min 60, max 31536000).
+  *)
 
   val list_tokens : t -> Token_list_result.t Lwt.t
   (** List tokens for this repo (metadata only, no plaintext). *)

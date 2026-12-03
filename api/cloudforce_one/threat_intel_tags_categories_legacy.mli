@@ -92,7 +92,7 @@ end
 module Field_definition : sig
   type t = {
     allowed_values : string list option;
-        [@ocaml.doc "Example: [[\"low\",\"medium\",\"high\",\"critical\"]]."]
+        (** Example: [["low","medium","high","critical"]]. *)
     annotations : Field_definition_annotations.t option;
     deprecated : bool option;
         (** Marks a field as unavailable for new values while retaining its definition for historical values. *)

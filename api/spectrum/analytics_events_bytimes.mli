@@ -78,19 +78,11 @@ end
 module Query : sig
   type t = {
     dimensions : Dimensions_item.t list option;
-        [@ocaml.doc
-          "Can be used to break down the data by given attributes. Options \
-           are:\n\n\
-           Dimension                 | Name                            | \
-           Example \
-           --------------------------|---------------------------------|-------------------------- \
-           event                     | Connection Event                | \
-           connect, progress, disconnect, originError, clientFiltered \
-           appID                     | Application ID                  | \
-           40d67c87c6cd4b889a4fd57805225e85 coloName                  | Colo \
-           Name                       | SFO ipVersion                 | IP \
-           version used by the client   | 4, 6.\n\n\
-           Example: [[\"event\",\"appID\"]]."]
+        (** Can be used to break down the data by given attributes. Options are:
+
+Dimension                 | Name                            | Example --------------------------|---------------------------------|-------------------------- event                     | Connection Event                | connect, progress, disconnect, originError, clientFiltered appID                     | Application ID                  | 40d67c87c6cd4b889a4fd57805225e85 coloName                  | Colo Name                       | SFO ipVersion                 | IP version used by the client   | 4, 6.
+
+Example: [["event","appID"]]. *)
     filters : string option;
         (** Used to filter rows by one or more dimensions. Filters can be combined using OR and AND boolean logic. AND takes precedence over OR in all the expressions. The OR operator is defined using a comma (,) or OR keyword surrounded by whitespace. The AND operator is defined using a semicolon (;) or AND keyword surrounded by whitespace. Note that the semicolon is a reserved character in URLs (rfc1738) and needs to be percent-encoded as %3B. Comparison options are:
 
@@ -101,30 +93,16 @@ Use the above to construct filters.
 Example: [event==disconnect%20AND%20coloName!=SFO]. *)
     limit : float option;  (** Limit number of returned metrics. *)
     metrics : Metrics_item.t list option;
-        [@ocaml.doc
-          "One or more metrics to compute. Options are:\n\n\
-           Metric                    | Name                                | \
-           Example                  | Unit \
-           --------------------------|-------------------------------------|--------------------------|-------------------------- \
-           count                     | Count of total events               | \
-           1000                     | Count bytesIngress              | Sum of \
-           ingress bytes                | 1000                     | Sum \
-           bytesEgress               | Sum of egress bytes                 | \
-           1000                     | Sum durationAvg               | Average \
-           connection duration         | 1.0                      | Time in \
-           milliseconds durationMedian            | Median connection \
-           duration          | 1.0                      | Time in milliseconds \
-           duration90th              | 90th percentile connection duration | \
-           1.0                      | Time in milliseconds \
-           duration99th              | 99th percentile connection duration | \
-           1.0                      | Time in milliseconds.\n\n\
-           Example: [[\"count\",\"bytesIngress\"]]."]
+        (** One or more metrics to compute. Options are:
+
+Metric                    | Name                                | Example                  | Unit --------------------------|-------------------------------------|--------------------------|-------------------------- count                     | Count of total events               | 1000                     | Count bytesIngress              | Sum of ingress bytes                | 1000                     | Sum bytesEgress               | Sum of egress bytes                 | 1000                     | Sum durationAvg               | Average connection duration         | 1.0                      | Time in milliseconds durationMedian            | Median connection duration          | 1.0                      | Time in milliseconds duration90th              | 90th percentile connection duration | 1.0                      | Time in milliseconds duration99th              | 99th percentile connection duration | 1.0                      | Time in milliseconds.
+
+Example: [["count","bytesIngress"]]. *)
     since : Ptime.t option;
     sort : string list option;
-        [@ocaml.doc
-          "The sort order for the result set; sort fields must be included in \
-           [metrics] or [dimensions].\n\n\
-           Example: [[\"+count\",\"-bytesIngress\"]]."]
+        (** The sort order for the result set; sort fields must be included in [metrics] or [dimensions].
+
+Example: [["+count","-bytesIngress"]]. *)
     until : Ptime.t option;
   }
 
@@ -154,13 +132,13 @@ module Get_result : sig
 
 Example: [3]. *)
     max : float Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Maximum result for each selected metrics across all data.\n\n\
-           Example: [{\"bytesEgress\":100,\"bytesIngress\":50}]."]
+        (** Maximum result for each selected metrics across all data.
+
+Example: [{"bytesEgress":100,"bytesIngress":50}]. *)
     min : float Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Minimum result for each selected metrics across all data.\n\n\
-           Example: [{\"bytesEgress\":100,\"bytesIngress\":50}]."]
+        (** Minimum result for each selected metrics across all data.
+
+Example: [{"bytesEgress":100,"bytesIngress":50}]. *)
     query : Query.t;
     rows : float;  (** Total number of rows in the result.
 
@@ -168,9 +146,9 @@ Example: [5]. *)
     time_intervals : Ptime.t list list option;
         (** List of time interval buckets: \[start, end\]. *)
     totals : float Cloudflare_runtime.String_map.t;
-        [@ocaml.doc
-          "Total result for each selected metrics across all data.\n\n\
-           Example: [{\"bytesEgress\":100,\"bytesIngress\":50}]."]
+        (** Total result for each selected metrics across all data.
+
+Example: [{"bytesEgress":100,"bytesIngress":50}]. *)
   }
 
   val jsont : t Jsont.t

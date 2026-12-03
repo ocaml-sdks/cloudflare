@@ -682,7 +682,7 @@ end
 module Single_query : sig
   type t = {
     params : Jsont.json list option;
-        [@ocaml.doc "Example: [[\"firstParam\",\"secondParam\"]]."]
+        (** Example: [["firstParam","secondParam"]]. *)
     sql : string;
         (** Your SQL query. Supports multiple statements, joined by semicolons, which will be executed as a batch.
 

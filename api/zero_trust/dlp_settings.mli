@@ -82,6 +82,7 @@ module Dlp_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Request model for payload log settings within the DLP settings endpoint. Unlike the legacy endpoint, null and missing are treated identically here (both mean "not provided" for PATCH, "reset to default" for PUT). *)
 module Payload_log_setting_update : sig
   type t = {
     masking_level : Payload_log_masking_level.t option;
@@ -113,10 +114,6 @@ module Payload_log_setting_update : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Request model for payload log settings within the DLP settings endpoint. \
-   Unlike the legacy endpoint, null and missing are treated identically here \
-   (both mean \"not provided\" for PATCH, \"reset to default\" for PUT)."]
 
 (** Request model for updating DLP account-level settings. All fields are optional. Missing fields behave differently for PUT vs PATCH:
 
@@ -134,11 +131,7 @@ module Dlp_settings_update : sig
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     payload_logging : Payload_log_setting_update.t option;
-        [@ocaml.doc
-          "Request model for payload log settings within the DLP settings \
-           endpoint. Unlike the legacy endpoint, null and missing are treated \
-           identically here (both mean \"not provided\" for PATCH, \"reset to \
-           default\" for PUT)."]
+        (** Request model for payload log settings within the DLP settings endpoint. Unlike the legacy endpoint, null and missing are treated identically here (both mean "not provided" for PATCH, "reset to default" for PUT). *)
   }
 
   val jsont : t Jsont.t

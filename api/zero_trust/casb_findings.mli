@@ -159,9 +159,9 @@ end
 module Finding_remediation : sig
   type t = {
     frameworks : string list;
-        [@ocaml.doc
-          "Relevant Compliance Frameworks.\n\n\
-           Example: [[\"SOC2\",\"ISO27001\"]]."]
+        (** Relevant Compliance Frameworks.
+
+Example: [["SOC2","ISO27001"]]. *)
     guide : string;
         (** Remediation guide text.
 
@@ -224,10 +224,9 @@ Example: [This finding indicates that a file in your Slack workspace is publicly
 
 Example: [a20895dd-9c3b-43bd-a608-71c98c6c2d94]. *)
     integration_ids : string list option;
-        [@ocaml.doc
-          "Integrations this finding type applies to when \
-           applies_to_all_integrations is false.\n\n\
-           Example: [[\"550e8400-e29b-41d4-a716-446655440000\"]]."]
+        (** Integrations this finding type applies to when applies_to_all_integrations is false.
+
+Example: [["550e8400-e29b-41d4-a716-446655440000"]]. *)
     match_count : int64 option;
         (** Number of currently active finding instances across the account's integrations. Zero when none have been detected.
 
@@ -370,9 +369,9 @@ Example: [[]]. *)
 
 Example: [https://onprem.cloudflare.come/DetectionPack_Logos/GoogleWorkspace/g.png]. *)
     zt_enrollments : string list;
-        [@ocaml.doc
-          "The vendor's compatible Zero Trust products.\n\n\
-           Example: [[\"casb\"]]."]
+        (** The vendor's compatible Zero Trust products.
+
+Example: [["casb"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -458,9 +457,9 @@ Example: [2025-03-18T17:25:38.697894Z]. *)
 
 Example: [Example integration]. *)
     permissions : string list;
-        [@ocaml.doc
-          "The vendor-specific permissions associated with the integration.\n\n\
-           Example: [[\"GroupMember.Read.All\",\"Group.Read.All\"]]."]
+        (** The vendor-specific permissions associated with the integration.
+
+Example: [["GroupMember.Read.All","Group.Read.All"]]. *)
     policy : Integration_policy.t;
         (** Policy configuration for an integration. *)
     status : string;
@@ -578,9 +577,9 @@ Example: [7]. *)
 
 Example: [2025-03-18T17:25:38.700131Z]. *)
     severity_override : Finding_severity_override.t option;
-        [@ocaml.doc
-          "Override information for finding severity.\n\n\
-           Example: [{\"created_by\":\"1234\",\"severity\":\"Critical\"}]."]
+        (** Override information for finding severity.
+
+Example: [{"created_by":"1234","severity":"Critical"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -845,9 +844,9 @@ module Finding_export_filter_request : sig
 
 Example: [true]. *)
     integration_id : string list option;
-        [@ocaml.doc
-          "Filter by multiple integration IDs.\n\n\
-           Example: [[\"55d7337e-1d0a-49fc-9826-925ba40df035\"]]."]
+        (** Filter by multiple integration IDs.
+
+Example: [["55d7337e-1d0a-49fc-9826-925ba40df035"]]. *)
     max_affliction_date : Ptime.t option;
         (** Filter to view findings that occurred on or before the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
 
@@ -866,9 +865,13 @@ Example: [SaaS]. *)
 
 Example: [public access]. *)
     severities : Severities_enum.t list option;
-        [@ocaml.doc "Filter by severity levels.\n\nExample: [[\"CRITICAL\"]]."]
+        (** Filter by severity levels.
+
+Example: [["CRITICAL"]]. *)
     vendors : Vendors_enum.t list option;
-        [@ocaml.doc "Filter by vendor types.\n\nExample: [[\"AWS\"]]."]
+        (** Filter by vendor types.
+
+Example: [["AWS"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -984,10 +987,9 @@ end
 module Finding_bulk_action_request : sig
   type t = {
     checks : string list;
-        [@ocaml.doc
-          "A list of finding IDs to pass along.\n\n\
-           Example: \
-           [[\"MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxOjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMgo=\"]]."]
+        (** A list of finding IDs to pass along.
+
+Example: [["MDAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxOjAwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMgo="]]. *)
   }
 
   val jsont : t Jsont.t
@@ -1035,38 +1037,47 @@ val list :
   ?finding_type_ids:string ->
   unit ->
   Finding.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List posture findings.\n\n\
-   List all security findings that have been identified as being problematic. \
-   This will return a list of findings regardless if they have been ignored or \
-   not.\n\n\
-   {b Request:} [GET /accounts/{account_id}/data-security/posture/findings]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} CASB Write, \
-   CASB Read, Zero Trust Read, Zero Trust Write.\n\n\
-   @param account_id Cloudflare account ID for the user making the request.\n\n\
-   @param cursor A cursor for pagination. Obtained from the \
-   [result_info.cursor] field of a previous response.\n\n\
-   @param direction Direction to order results.\n\n\
-   @param ignored Filter for only the ignored findings. Set to false to only \
-   see \"active\" items\n\n\
-   @param integration_id Filter by an integration ID\n\n\
-   @param max_affliction_date Filter to view findings that occurred on or \
-   before the affliction date. Can be a date-time in ISO 8601 format or an \
-   epoch timestamp.\n\n\
-   @param min_affliction_date Filter to view findings that occurred on or \
-   after the affliction date. Can be a date-time in ISO 8601 format or an \
-   epoch timestamp.\n\n\
-   @param observation Filter by observation type of the finding\n\n\
-   @param order Which field to use when ordering the findings.\n\n\
-   @param page A page number within the paginated result set.\n\n\
-   @param per_page Number of results to return per page.\n\n\
-   @param product Filter by product category of the finding\n\n\
-   @param search A search term.\n\n\
-   @param severity Filter by severity\n\n\
-   @param type_ Filter by type of the finding\n\n\
-   @param vendor Filter by vendor\n\n\
-   @param finding_type_ids A comma separated list of UUIDs identifying the \
-   finding type(s)."]
+(** List posture findings.
+
+List all security findings that have been identified as being problematic. This will return a list of findings regardless if they have been ignored or not.
+
+{b Request:} [GET /accounts/{account_id}/data-security/posture/findings]
+
+{b Accepted API token permissions} (at least one required){b :} CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+
+@param account_id Cloudflare account ID for the user making the request.
+
+@param cursor A cursor for pagination. Obtained from the [result_info.cursor] field of a previous response.
+
+@param direction Direction to order results.
+
+@param ignored Filter for only the ignored findings. Set to false to only see "active" items
+
+@param integration_id Filter by an integration ID
+
+@param max_affliction_date Filter to view findings that occurred on or before the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
+
+@param min_affliction_date Filter to view findings that occurred on or after the affliction date. Can be a date-time in ISO 8601 format or an epoch timestamp.
+
+@param observation Filter by observation type of the finding
+
+@param order Which field to use when ordering the findings.
+
+@param page A page number within the paginated result set.
+
+@param per_page Number of results to return per page.
+
+@param product Filter by product category of the finding
+
+@param search A search term.
+
+@param severity Filter by severity
+
+@param type_ Filter by type of the finding
+
+@param vendor Filter by vendor
+
+@param finding_type_ids A comma separated list of UUIDs identifying the finding type(s). *)
 
 val export :
   account_id:string ->

@@ -22,9 +22,7 @@ Example: [development_mode]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : string option;
-        [@ocaml.doc
-          "Whether the feature is enabled or disabled. Defaults to \"on\" for \
-           Free plans, otherwise defaults to \"off\"."]
+        (** Whether the feature is enabled or disabled. Defaults to "on" for Free plans, otherwise defaults to "off". *)
   }
 
   val jsont : t Jsont.t

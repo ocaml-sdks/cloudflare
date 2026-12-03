@@ -75,10 +75,7 @@ module List_item : sig
     namespace : string;
     next_action : List_item_next_action.t option;
     source_id : string option;
-        [@ocaml.doc
-          "Identifies which data source this item belongs to. \"builtin\" for \
-           uploaded files, \"\\{type\\}:\\{source\\}\" for external sources, \
-           null for legacy items."]
+        (** Identifies which data source this item belongs to. "builtin" for uploaded files, "\{type\}:\{source\}" for external sources, null for legacy items. *)
     status : List_item_status.t;
   }
 
@@ -104,6 +101,7 @@ module List_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Sort order for items. "status" (default) sorts items according to status priority, then last_seen_at. "modified_at" sorts items according to file modification time (most recent first), falling back to created_at. *)
 module List_sort_by : sig
   type t =
     | Status
@@ -119,10 +117,6 @@ module List_sort_by : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Sort order for items. \"status\" (default) sorts items according to status \
-   priority, then last_seen_at. \"modified_at\" sorts items according to file \
-   modification time (most recent first), falling back to created_at."]
 
 (** Type of the [status] parameter of {!val-list}. *)
 module List_status : sig
@@ -165,6 +159,7 @@ module
   (** JSON codec. *)
 end
 
+(** Members specific to [code = "custom_metadata_value_not_indexed"] in {!Upload_result_warnings_item.t}. *)
 module Upload_result_warnings_item_Custom_metadata_value_not_indexed : sig
   type t = {
     expected_type :
@@ -183,9 +178,6 @@ module Upload_result_warnings_item_Custom_metadata_value_not_indexed : sig
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [code = \"custom_metadata_value_not_indexed\"] in \
-   {!Upload_result_warnings_item.t}."]
 
 (** Type of the [warnings] member of {!Upload_result.t}. *)
 module Upload_result_warnings_item : sig
@@ -226,10 +218,7 @@ module Upload_result : sig
     namespace : string;
     next_action : List_item_next_action.t option;
     source_id : string option;
-        [@ocaml.doc
-          "Identifies which data source this item belongs to. \"builtin\" for \
-           uploaded files, \"\\{type\\}:\\{source\\}\" for external sources, \
-           null for legacy items."]
+        (** Identifies which data source this item belongs to. "builtin" for uploaded files, "\{type\}:\{source\}" for external sources, null for legacy items. *)
     status : List_item_status.t;
     warnings : Upload_result_warnings_item.t list option;
   }
@@ -291,10 +280,7 @@ module Upsert_result : sig
     namespace : string;
     next_action : List_item_next_action.t option;
     source_id : string option;
-        [@ocaml.doc
-          "Identifies which data source this item belongs to. \"builtin\" for \
-           uploaded files, \"\\{type\\}:\\{source\\}\" for external sources, \
-           null for legacy items."]
+        (** Identifies which data source this item belongs to. "builtin" for uploaded files, "\{type\}:\{source\}" for external sources, null for legacy items. *)
     status : List_item_status.t;
   }
 
@@ -495,34 +481,29 @@ val list :
   ?key:string ->
   unit ->
   List_item.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "Items List.\n\n\
-   Lists indexed items in an AI Search instance.\n\n\
-   {b Request:} [GET \
-   /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} AI Search \
-   Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag \
-   Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param namespace Namespace name.\n\n\
-   @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and \
-   underscores.\n\n\
-   @param sort_by Sort order for items. \"status\" (default) sorts items \
-   according to status priority, then last_seen_at. \"modified_at\" sorts \
-   items according to file modification time (most recent first), falling back \
-   to created_at.\n\n\
-   @param source Return only items with this source_id. Use \"builtin\" for \
-   uploaded files, or a source identifier like \
-   \"web-crawler:https://example.com\".\n\n\
-   @param metadata_filter JSON-encoded metadata filter using Vectorize filter \
-   syntax. Examples: \\{\"folder\":\"reports/\"\\}, \
-   \\{\"timestamp\":\\{\"[gte\":1700000000000}}, \
-   {\"folder\":{\"]in\":\\[\"docs/\",\"reports/\"\\]\\}\\}.\n\n\
-   @param item_id Return only the item with this unique ID. Returns at most \
-   one item.\n\n\
-   @param key Return only items with this exact key (object key / filename). \
-   Each key is unique within a source, so combine with [source] to \
-   disambiguate across data sources."]
+(** Items List.
+
+Lists indexed items in an AI Search instance.
+
+{b Request:} [GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param namespace Namespace name.
+
+@param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
+
+@param sort_by Sort order for items. "status" (default) sorts items according to status priority, then last_seen_at. "modified_at" sorts items according to file modification time (most recent first), falling back to created_at.
+
+@param source Return only items with this source_id. Use "builtin" for uploaded files, or a source identifier like "web-crawler:https://example.com".
+
+@param metadata_filter JSON-encoded metadata filter using Vectorize filter syntax. Examples: \{"folder":"reports/"\}, \{"timestamp":\{"[gte":1700000000000}}, {"folder":{"]in":\["docs/","reports/"\]\}\}.
+
+@param item_id Return only the item with this unique ID. Returns at most one item.
+
+@param key Return only items with this exact key (object key / filename). Each key is unique within a source, so combine with [source] to disambiguate across data sources. *)
 
 val upload :
   account_id:string ->

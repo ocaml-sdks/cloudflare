@@ -28,12 +28,9 @@ Example: [true]. *)
 
 Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
     match_ : string;
-        [@ocaml.doc
-          "The wirefilter expression to match registrations. Available values: \
-           \"identity.name\", \"identity.email\", \"identity.groups.id\", \
-           \"identity.groups.name\", \"identity.groups.email\", \
-           \"identity.saml_attributes\".\n\n\
-           Example: [identity.email == \"test@cloudflare.com\"]."]
+        (** The wirefilter expression to match registrations. Available values: "identity.name", "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.saml_attributes".
+
+Example: [identity.email == "test@cloudflare.com"]. *)
     name : string;
         (** A user-friendly name for the Device IP profile.
 
@@ -84,12 +81,9 @@ Example: [example comment].
 
 Example: [true]. *)
     match_ : string;
-        [@ocaml.doc
-          "The wirefilter expression to match registrations. Available values: \
-           \"identity.name\", \"identity.email\", \"identity.groups.id\", \
-           \"identity.groups.name\", \"identity.groups.email\", \
-           \"identity.saml_attributes\".\n\n\
-           Example: [identity.email == \"test@cloudflare.com\"]."]
+        (** The wirefilter expression to match registrations. Available values: "identity.name", "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.saml_attributes".
+
+Example: [identity.email == "test@cloudflare.com"]. *)
     name : string;
         (** A user-friendly name for the Device IP profile.
 
@@ -131,12 +125,9 @@ Example: [example comment]. *)
 
 Example: [true]. *)
     match_ : string option;
-        [@ocaml.doc
-          "The wirefilter expression to match registrations. Available values: \
-           \"identity.name\", \"identity.email\", \"identity.groups.id\", \
-           \"identity.groups.name\", \"identity.groups.email\", \
-           \"identity.saml_attributes\".\n\n\
-           Example: [identity.email == \"test@cloudflare.com\"]."]
+        (** The wirefilter expression to match registrations. Available values: "identity.name", "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.saml_attributes".
+
+Example: [identity.email == "test@cloudflare.com"]. *)
     name : string option;
         (** A user-friendly name for the Device IP profile.
 

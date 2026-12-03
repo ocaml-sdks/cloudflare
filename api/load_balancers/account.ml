@@ -160,7 +160,7 @@ module Steering_policy = struct
     | Proximity
     | Least_outstanding_requests
     | Least_connections
-    | M
+    | Empty
     | Other of string
 
   let of_string = function
@@ -171,7 +171,7 @@ module Steering_policy = struct
     | "proximity" -> Proximity
     | "least_outstanding_requests" -> Least_outstanding_requests
     | "least_connections" -> Least_connections
-    | "" -> M
+    | "" -> Empty
     | s -> Other s
 
   let to_string = function
@@ -182,7 +182,7 @@ module Steering_policy = struct
     | Proximity -> "proximity"
     | Least_outstanding_requests -> "least_outstanding_requests"
     | Least_connections -> "least_connections"
-    | M -> ""
+    | Empty -> ""
     | Other s -> s
 
   let jsont =

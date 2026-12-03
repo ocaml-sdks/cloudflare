@@ -37,10 +37,9 @@ Example: [Show an interstitial on the login path]. *)
 
 Example: [true]. *)
     expression : string;
-        [@ocaml.doc
-          "The filter expression that determines which requests the rule \
-           matches.\n\n\
-           Example: [http.request.uri.path eq \"/login\"]."]
+        (** The filter expression that determines which requests the rule matches.
+
+Example: [http.request.uri.path eq "/login"]. *)
     id : string option;
         (** The read-only identifier that Cloudflare assigns to the rule.
 

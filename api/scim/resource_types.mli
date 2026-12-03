@@ -68,8 +68,7 @@ Example: [urn:ietf:params:scim:schemas:core:2.0:User]. *)
     schema_extensions : Scim_schema_extension.t list option;
         (** A list of URIs of the resource type's schema extensions. *)
     schemas : string list;
-        [@ocaml.doc
-          "Example: [[\"urn:ietf:params:scim:schemas:core:2.0:ResourceType\"]]."]
+        (** Example: [["urn:ietf:params:scim:schemas:core:2.0:ResourceType"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -95,8 +94,7 @@ module Scim_resource_type_list_response : sig
     resources : Scim_resource_type.t list;
     items_per_page : int option;  (** Example: [2]. *)
     schemas : string list;
-        [@ocaml.doc
-          "Example: [[\"urn:ietf:params:scim:api:messages:2.0:ListResponse\"]]."]
+        (** Example: [["urn:ietf:params:scim:api:messages:2.0:ListResponse"]]. *)
     start_index : int option;  (** Example: [1]. *)
     total_results : int;  (** Example: [2]. *)
   }

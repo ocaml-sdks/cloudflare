@@ -35,9 +35,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     magecart_score : int option;
         (** The magecart score of the JavaScript content. *)
     malicious_domain_categories : string list option;
-        [@ocaml.doc "Example: [[\"Malware\"]]."]
+        (** Example: [["Malware"]]. *)
     malicious_url_categories : string list option;
-        [@ocaml.doc "Example: [[\"Malware\"]]."]
+        (** Example: [["Malware"]]. *)
     malware_score : int option;
         (** The malware score of the JavaScript content. *)
     obfuscation_score : int option;
@@ -45,9 +45,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 {b Deprecated.} *)
     page_urls : string list option;
-        [@ocaml.doc
-          "Example: \
-           [[\"blog.cloudflare.com/page1\",\"blog.cloudflare.com/page2\"]]."]
+        (** Example: [["blog.cloudflare.com/page1","blog.cloudflare.com/page2"]]. *)
     url : string;
         (** Example: [https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js]. *)
     url_contains_cdn_cgi_path : bool;  (** Example: [false]. *)
@@ -186,9 +184,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     magecart_score : int option;
         (** The magecart score of the JavaScript content. *)
     malicious_domain_categories : string list option;
-        [@ocaml.doc "Example: [[\"Malware\"]]."]
+        (** Example: [["Malware"]]. *)
     malicious_url_categories : string list option;
-        [@ocaml.doc "Example: [[\"Malware\"]]."]
+        (** Example: [["Malware"]]. *)
     malware_score : int option;
         (** The malware score of the JavaScript content. *)
     obfuscation_score : int option;
@@ -196,9 +194,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 {b Deprecated.} *)
     page_urls : string list option;
-        [@ocaml.doc
-          "Example: \
-           [[\"blog.cloudflare.com/page1\",\"blog.cloudflare.com/page2\"]]."]
+        (** Example: [["blog.cloudflare.com/page1","blog.cloudflare.com/page2"]]. *)
     url : string;
         (** Example: [https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.0/js/bootstrap.min.js]. *)
     url_contains_cdn_cgi_path : bool;  (** Example: [false]. *)
@@ -258,51 +254,49 @@ val list :
   ?export:string ->
   unit ->
   Script.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List detected scripts.\n\n\
-   Lists scripts detected on webpages in the zone, with filtering and \
-   pagination.\n\n\
-   {b Request:} [GET /zones/{zone_id}/page_shield/scripts]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Page \
-   Shield, Domain Page Shield Read, Domain Page Shield, Page Shield Read, Zone \
-   Settings Write, Zone Settings Read.\n\n\
-   {b Plans:} business, enterprise, pro.\n\n\
-   @param zone_id Identifier\n\n\
-   @param exclude_urls Excludes scripts whose URL contains one of the \
-   URL-encoded URLs separated by commas.\n\n\
-   @param urls Includes scripts whose URL contain one or more URL-encoded URLs \
-   separated by commas.\n\n\
-   @param hosts Includes scripts that match one or more URL-encoded hostnames \
-   separated by commas.\n\n\
-   Wildcards are supported at the start and end of each hostname to support \
-   starts with, ends with and contains. If no wildcards are used, results will \
-   be filtered by exact match\n\n\
-   @param page The current page number of the paginated results.\n\n\
-   We additionally support a special value \"all\". When \"all\" is used, the \
-   API will return all the scripts with the applied filters in a single page. \
-   This feature is best-effort and it may only work for zones with a low \
-   number of scripts\n\n\
-   @param per_page The number of results per page.\n\n\
-   @param order_by The field used to sort returned scripts.\n\n\
-   @param direction The direction used to sort returned scripts.\n\n\
-   @param prioritize_malicious When true, malicious scripts appear first in \
-   the returned scripts.\n\n\
-   @param exclude_cdn_cgi When true, excludes scripts seen in a [/cdn-cgi] \
-   path from the returned scripts. The default value is true.\n\n\
-   @param exclude_duplicates When true, excludes duplicate scripts. We \
-   consider a script duplicate of another if their javascript content matches \
-   and they share the same url host and zone hostname. In such case, we return \
-   the most recent script for the URL host and zone hostname combination.\n\n\
-   @param status Filters the returned scripts using a comma-separated list of \
-   scripts statuses. Accepted values: [active], [infrequent], and [inactive]. \
-   The default value is [active].\n\n\
-   @param page_url Includes scripts that match one or more page URLs \
-   (separated by commas) where they were last seen\n\n\
-   Wildcards are supported at the start and end of each page URL to support \
-   starts with, ends with and contains. If no wildcards are used, results will \
-   be filtered by exact match\n\n\
-   @param export Export the list of scripts as a file, limited to 50000 \
-   entries."]
+(** List detected scripts.
+
+Lists scripts detected on webpages in the zone, with filtering and pagination.
+
+{b Request:} [GET /zones/{zone_id}/page_shield/scripts]
+
+{b Accepted API token permissions} (at least one required){b :} Page Shield, Domain Page Shield Read, Domain Page Shield, Page Shield Read, Zone Settings Write, Zone Settings Read.
+
+{b Plans:} business, enterprise, pro.
+
+@param zone_id Identifier
+
+@param exclude_urls Excludes scripts whose URL contains one of the URL-encoded URLs separated by commas.
+
+@param urls Includes scripts whose URL contain one or more URL-encoded URLs separated by commas.
+
+@param hosts Includes scripts that match one or more URL-encoded hostnames separated by commas.
+
+Wildcards are supported at the start and end of each hostname to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match
+
+@param page The current page number of the paginated results.
+
+We additionally support a special value "all". When "all" is used, the API will return all the scripts with the applied filters in a single page. This feature is best-effort and it may only work for zones with a low number of scripts
+
+@param per_page The number of results per page.
+
+@param order_by The field used to sort returned scripts.
+
+@param direction The direction used to sort returned scripts.
+
+@param prioritize_malicious When true, malicious scripts appear first in the returned scripts.
+
+@param exclude_cdn_cgi When true, excludes scripts seen in a [/cdn-cgi] path from the returned scripts. The default value is true.
+
+@param exclude_duplicates When true, excludes duplicate scripts. We consider a script duplicate of another if their javascript content matches and they share the same url host and zone hostname. In such case, we return the most recent script for the URL host and zone hostname combination.
+
+@param status Filters the returned scripts using a comma-separated list of scripts statuses. Accepted values: [active], [infrequent], and [inactive]. The default value is [active].
+
+@param page_url Includes scripts that match one or more page URLs (separated by commas) where they were last seen
+
+Wildcards are supported at the start and end of each page URL to support starts with, ends with and contains. If no wildcards are used, results will be filtered by exact match
+
+@param export Export the list of scripts as a file, limited to 50000 entries. *)
 
 val get :
   zone_id:string ->

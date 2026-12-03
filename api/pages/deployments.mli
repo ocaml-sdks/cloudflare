@@ -395,9 +395,9 @@ end
 module Deployment : sig
   type t = {
     aliases : string list option;
-        [@ocaml.doc
-          "A list of alias URLs pointing to this deployment.\n\n\
-           Example: [[\"https://branchname.projectname.pages.dev\"]]."]
+        (** A list of alias URLs pointing to this deployment.
+
+Example: [["https://branchname.projectname.pages.dev"]]. *)
     build_config : Build_config.t;
         (** Configs for the project build process. *)
     created_on : Ptime.t option;
@@ -566,12 +566,11 @@ Example: [Update homepage]. *)
 
 Functions routing configuration file. *)
     manifest : string option;
-        [@ocaml.doc
-          "Text part [manifest].\n\n\
-           JSON-encoded object mapping deployment file paths to their uploaded \
-           content hashes. Required for Direct Upload deployments. Maximum \
-           20,000 entries.\n\n\
-           Example: [{\"index.html\": \"abc123\", \"style.css\": \"def456\"}]."]
+        (** Text part [manifest].
+
+JSON-encoded object mapping deployment file paths to their uploaded content hashes. Required for Direct Upload deployments. Maximum 20,000 entries.
+
+Example: [{"index.html": "abc123", "style.css": "def456"}]. *)
     pages_build_output_dir : string option;
         (** Text part [pages_build_output_dir].
 

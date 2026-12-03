@@ -263,25 +263,21 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string;
-        [@ocaml.doc
-          "The domain name. Per \
-           {{:https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4} RFC \
-           1035} the overall zone name can be up to 253 characters, with each \
-           segment (\"label\") not exceeding 63 characters.\n\n\
-           Example: [example.com]."]
+        (** The domain name. Per {{:https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4} RFC 1035} the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters.
+
+Example: [example.com]. *)
     name_servers : string list;
-        [@ocaml.doc
-          "The name servers Cloudflare assigns to a zone.\n\n\
-           Example: [[\"bob.ns.cloudflare.com\",\"lola.ns.cloudflare.com\"]]."]
+        (** The name servers Cloudflare assigns to a zone.
+
+Example: [["bob.ns.cloudflare.com","lola.ns.cloudflare.com"]]. *)
     original_dnshost : string option;
         (** DNS host at the time of switching to Cloudflare.
 
 Example: [NameCheap]. *)
     original_name_servers : string list option;
-        [@ocaml.doc
-          "Original name servers before moving to Cloudflare.\n\n\
-           Example: \
-           [[\"ns1.originaldnshost.com\",\"ns2.originaldnshost.com\"]]."]
+        (** Original name servers before moving to Cloudflare.
+
+Example: [["ns1.originaldnshost.com","ns2.originaldnshost.com"]]. *)
     original_registrar : string option;
         (** Registrar for the domain at the time of switching to Cloudflare.
 
@@ -310,10 +306,9 @@ Example: [active]. *)
 
 Example: [full]. *)
     vanity_name_servers : string list option;
-        [@ocaml.doc
-          "An array of domains used for custom name servers. This is only \
-           available for Business and Enterprise plans.\n\n\
-           Example: [[\"ns1.example.com\",\"ns2.example.com\"]]."]
+        (** An array of domains used for custom name servers. This is only available for Business and Enterprise plans.
+
+Example: [["ns1.example.com","ns2.example.com"]]. *)
     verification_key : string option;
         (** Verification key for partial zone setup.
 
@@ -465,12 +460,9 @@ module Create_body : sig
   type t = {
     account : Create_body_account.t;
     name : string;
-        [@ocaml.doc
-          "The domain name. Per \
-           {{:https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4} RFC \
-           1035} the overall zone name can be up to 253 characters, with each \
-           segment (\"label\") not exceeding 63 characters.\n\n\
-           Example: [example.com]."]
+        (** The domain name. Per {{:https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4} RFC 1035} the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters.
+
+Example: [example.com]. *)
     type_ : Type.t option;
         (** A full zone implies that DNS is hosted with Cloudflare. A partial zone is typically a partner-hosted zone or a CNAME setup.
 
@@ -532,10 +524,9 @@ module Edit_body : sig
 
 Example: [full]. *)
     vanity_name_servers : string list option;
-        [@ocaml.doc
-          "An array of domains used for custom name servers. This is only \
-           available for Business and Enterprise plans.\n\n\
-           Example: [[\"ns1.example.com\",\"ns2.example.com\"]]."]
+        (** An array of domains used for custom name servers. This is only available for Business and Enterprise plans.
+
+Example: [["ns1.example.com","ns2.example.com"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -583,47 +574,53 @@ val list :
   ?match_:List_match.t ->
   unit ->
   Zone.t Cloudflare_runtime.page Cloudflare_runtime.op
-[@@ocaml.doc
-  "List Zones.\n\n\
-   Lists, searches, sorts, and filters your zones. Listing zones across more \
-   than 500 accounts is currently not allowed.\n\n\
-   {b Request:} [GET /zones]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Zone Zone \
-   Read.\n\n\
-   @param name A domain name. Optional filter operators can be provided to \
-   extend refine the search:\n\n\
-   {ul\n\
-   {- [equal] (default)}\n\
-   {- [not_equal]}\n\
-   {- [starts_with]}\n\
-   {- [ends_with]}\n\
-   {- [contains]}\n\
-   {- [starts_with_case_sensitive]}\n\
-   {- [ends_with_case_sensitive]}\n\
-   {- [contains_case_sensitive]}}\n\n\
-   @param status Specify a zone status to filter by.\n\n\
-   @param type_ Zone types to filter by. Multiple types can be specified as a \
-   comma-separated list (e.g., ?type=full,partial,secondary). When this \
-   parameter is not provided, zones with type \"internal\" are excluded from \
-   the results.\n\n\
-   @param account_id Filter by an account ID.\n\n\
-   @param account_name An account Name. Optional filter operators can be \
-   provided to extend refine the search:\n\n\
-   {ul\n\
-   {- [equal] (default)}\n\
-   {- [not_equal]}\n\
-   {- [starts_with]}\n\
-   {- [ends_with]}\n\
-   {- [contains]}\n\
-   {- [starts_with_case_sensitive]}\n\
-   {- [ends_with_case_sensitive]}\n\
-   {- [contains_case_sensitive]}}\n\n\
-   @param page Page number of paginated results.\n\n\
-   @param per_page Number of zones per page.\n\n\
-   @param order Field to order zones by.\n\n\
-   @param direction Direction to order zones.\n\n\
-   @param match_ Whether to match all search requirements or at least one \
-   (any)."]
+(** List Zones.
+
+Lists, searches, sorts, and filters your zones. Listing zones across more than 500 accounts is currently not allowed.
+
+{b Request:} [GET /zones]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Zone Read.
+
+@param name A domain name. Optional filter operators can be provided to extend refine the search:
+
+{ul
+{- [equal] (default)}
+{- [not_equal]}
+{- [starts_with]}
+{- [ends_with]}
+{- [contains]}
+{- [starts_with_case_sensitive]}
+{- [ends_with_case_sensitive]}
+{- [contains_case_sensitive]}}
+
+@param status Specify a zone status to filter by.
+
+@param type_ Zone types to filter by. Multiple types can be specified as a comma-separated list (e.g., ?type=full,partial,secondary). When this parameter is not provided, zones with type "internal" are excluded from the results.
+
+@param account_id Filter by an account ID.
+
+@param account_name An account Name. Optional filter operators can be provided to extend refine the search:
+
+{ul
+{- [equal] (default)}
+{- [not_equal]}
+{- [starts_with]}
+{- [ends_with]}
+{- [contains]}
+{- [starts_with_case_sensitive]}
+{- [ends_with_case_sensitive]}
+{- [contains_case_sensitive]}}
+
+@param page Page number of paginated results.
+
+@param per_page Number of zones per page.
+
+@param order Field to order zones by.
+
+@param direction Direction to order zones.
+
+@param match_ Whether to match all search requirements or at least one (any). *)
 
 val create : body:Create_body.t -> unit -> Zone.t Cloudflare_runtime.op
 (** Create Zone.

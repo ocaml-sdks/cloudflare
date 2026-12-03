@@ -45,7 +45,7 @@ end
 module Accessibility_tree_result_accessibility_tree_checked : sig
   type t =
     | Bool of bool
-    | String of string
+    | Mixed
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

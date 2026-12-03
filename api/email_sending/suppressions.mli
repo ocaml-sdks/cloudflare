@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** Members specific to [type = "sending_domain"] in {!List_item_scope.t}. *)
 module List_item_scope_Sending_domain : sig
   type t = {
     value : string;
@@ -22,8 +23,6 @@ Example: [mail.example.com]. *)
   val make : value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"sending_domain\"] in {!List_item_scope.t}."]
 
 (** Where the suppression applies: [account] for every sending domain of the account, or [sending_domain] for one envelope MAIL FROM domain. *)
 module List_item_scope : sig
@@ -75,12 +74,9 @@ Example: [false]. *)
 
 Example: [hard_bounce]. *)
     scope : List_item_scope.t option;
-        [@ocaml.doc
-          "Where the suppression applies: [account] for every sending domain \
-           of the account, or [sending_domain] for one envelope MAIL FROM \
-           domain.\n\n\
-           Example: \
-           [{\"type\":\"sending_domain\",\"value\":\"mail.example.com\"}]."]
+        (** Where the suppression applies: [account] for every sending domain of the account, or [sending_domain] for one envelope MAIL FROM domain.
+
+Example: [{"type":"sending_domain","value":"mail.example.com"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -137,6 +133,7 @@ module List_scope_type : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "sending_domain"] in {!Create_body_scope.t}. *)
 module Create_body_scope_Sending_domain : sig
   type t = {
     value : string;
@@ -151,9 +148,8 @@ Example: [mail.example.com]. *)
   val make : value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Members specific to [type = \"sending_domain\"] in {!Create_body_scope.t}."]
 
+(** Where the suppression applies. Omit for [{ "type": "account" }], which blocks the recipient for every sending domain of the account. *)
 module Create_body_scope : sig
   type case =
     | Account
@@ -170,9 +166,6 @@ module Create_body_scope : sig
   val make : type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc
-  "Where the suppression applies. Omit for [{ \"type\": \"account\" }], which \
-   blocks the recipient for every sending domain of the account."]
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
@@ -192,12 +185,9 @@ Example: [2027-01-01T00:00:00Z].
 
 Example: [Imported from CRM]. *)
     scope : Create_body_scope.t option;
-        [@ocaml.doc
-          "Where the suppression applies. Omit for [{ \"type\": \"account\" \
-           }], which blocks the recipient for every sending domain of the \
-           account.\n\n\
-           Example: \
-           [{\"type\":\"sending_domain\",\"value\":\"mail.example.com\"}]."]
+        (** Where the suppression applies. Omit for [{ "type": "account" }], which blocks the recipient for every sending domain of the account.
+
+Example: [{"type":"sending_domain","value":"mail.example.com"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -221,12 +211,9 @@ module Create_result : sig
 
 Example: [396a5436-d4b0-42a6-b3fc-48e8fa522321]. *)
     scope : List_item_scope.t option;
-        [@ocaml.doc
-          "Where the suppression applies: [account] for every sending domain \
-           of the account, or [sending_domain] for one envelope MAIL FROM \
-           domain.\n\n\
-           Example: \
-           [{\"type\":\"sending_domain\",\"value\":\"mail.example.com\"}]."]
+        (** Where the suppression applies: [account] for every sending domain of the account, or [sending_domain] for one envelope MAIL FROM domain.
+
+Example: [{"type":"sending_domain","value":"mail.example.com"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -254,12 +241,9 @@ Example: [2027-01-01T00:00:00Z].
 
 Example: [Imported from CRM]. *)
     scope : Create_body_scope.t option;
-        [@ocaml.doc
-          "Where the suppression applies. Omit for [{ \"type\": \"account\" \
-           }], which blocks the recipient for every sending domain of the \
-           account.\n\n\
-           Example: \
-           [{\"type\":\"sending_domain\",\"value\":\"mail.example.com\"}]."]
+        (** Where the suppression applies. Omit for [{ "type": "account" }], which blocks the recipient for every sending domain of the account.
+
+Example: [{"type":"sending_domain","value":"mail.example.com"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -328,12 +312,9 @@ Example: [396a5436-d4b0-42a6-b3fc-48e8fa522321]. *)
 
 Example: [0]. *)
     scope : List_item_scope.t option;
-        [@ocaml.doc
-          "Where the suppression applies: [account] for every sending domain \
-           of the account, or [sending_domain] for one envelope MAIL FROM \
-           domain.\n\n\
-           Example: \
-           [{\"type\":\"sending_domain\",\"value\":\"mail.example.com\"}]."]
+        (** Where the suppression applies: [account] for every sending domain of the account, or [sending_domain] for one envelope MAIL FROM domain.
+
+Example: [{"type":"sending_domain","value":"mail.example.com"}]. *)
     status : Import_result_items_item_status.t;
         (** Outcome for this item.
 
@@ -434,12 +415,9 @@ Example: [false]. *)
 
 Example: [hard_bounce]. *)
     scope : List_item_scope.t option;
-        [@ocaml.doc
-          "Where the suppression applies: [account] for every sending domain \
-           of the account, or [sending_domain] for one envelope MAIL FROM \
-           domain.\n\n\
-           Example: \
-           [{\"type\":\"sending_domain\",\"value\":\"mail.example.com\"}]."]
+        (** Where the suppression applies: [account] for every sending domain of the account, or [sending_domain] for one envelope MAIL FROM domain.
+
+Example: [{"type":"sending_domain","value":"mail.example.com"}]. *)
   }
 
   val jsont : t Jsont.t
@@ -473,11 +451,9 @@ Example: [2027-01-01T00:00:00Z].
 
 Example: [Customer re-confirmed opt-in]. *)
     scope : Jsont.json option;
-        [@ocaml.doc
-          "Not editable. Scope is fixed when the suppression is created; any \
-           value returns 400 with code [scope_immutable]. Delete and recreate \
-           the suppression to change it.\n\n\
-           Example: [{\"type\":\"account\"}]."]
+        (** Not editable. Scope is fixed when the suppression is created; any value returns 400 with code [scope_immutable]. Delete and recreate the suppression to change it.
+
+Example: [{"type":"account"}]. *)
   }
 
   val jsont : t Jsont.t

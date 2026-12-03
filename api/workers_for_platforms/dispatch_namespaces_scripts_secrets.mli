@@ -8,6 +8,7 @@
 
 (** {1 Types} *)
 
+(** Members specific to [type = "secret_text"] in {!Secret.t}. *)
 module Binding_kind_secret_text : sig
   type t = {
     text : string;  (** The secret value to use.
@@ -21,7 +22,6 @@ Example: [My secret.]. *)
   val make : text:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"secret_text\"] in {!Secret.t}."]
 
 (** Data format of the key. {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format} Learn more}. *)
 module Binding_kind_secret_key_format : sig
@@ -65,6 +65,7 @@ module Binding_kind_secret_key_usages_item : sig
   (** JSON codec. *)
 end
 
+(** Members specific to [type = "secret_key"] in {!Secret.t}. *)
 module Binding_kind_secret_key : sig
   type t = {
     algorithm : Jsont.json;
@@ -74,20 +75,13 @@ module Binding_kind_secret_key : sig
 
 Example: [raw]. *)
     key_base64 : string option;
-        [@ocaml.doc
-          "Base64-encoded key data. Required if [format] is \"raw\", \
-           \"pkcs8\", or \"spki\"."]
+        (** Base64-encoded key data. Required if [format] is "raw", "pkcs8", or "spki". *)
     key_jwk : Jsont.json option;
-        [@ocaml.doc
-          "Key data in \
-           {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key} \
-           JSON Web Key} format. Required if [format] is \"jwk\"."]
+        (** Key data in {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key} JSON Web Key} format. Required if [format] is "jwk". *)
     usages : Binding_kind_secret_key_usages_item.t list;
-        [@ocaml.doc
-          "Allowed operations with the key. \
-           {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages} \
-           Learn more}.\n\n\
-           Example: [[\"encrypt\",\"decrypt\"]]."]
+        (** Allowed operations with the key. {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages} Learn more}.
+
+Example: [["encrypt","decrypt"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -103,7 +97,6 @@ Example: [raw]. *)
     t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [type = \"secret_key\"] in {!Secret.t}."]
 
 (** A secret value accessible through a binding. *)
 module Secret : sig
@@ -185,21 +178,21 @@ val update :
   body:Secret.t ->
   unit ->
   Secret.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Add a secret to a Workers for Platforms script.\n\n\
-   Add a secret to a Workers for Platforms script by creating a new version \
-   with that secret.\n\n\
-   When changing more than one secret at a time, prefer the \"Patch multiple \
-   script secrets\" API instead of changing many secrets individually.\n\n\
-   {b Request:} [PUT \
-   /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Workers \
-   Scripts Write, Workers Admin, Workers Namespace Admin, Workers Namespace \
-   Editor.\n\n\
-   @param account_id Identifier.\n\n\
-   @param dispatch_namespace Name of the Workers for Platforms dispatch \
-   namespace.\n\n\
-   @param script_name Name of the script."]
+(** Add a secret to a Workers for Platforms script.
+
+Add a secret to a Workers for Platforms script by creating a new version with that secret.
+
+When changing more than one secret at a time, prefer the "Patch multiple script secrets" API instead of changing many secrets individually.
+
+{b Request:} [PUT /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Scripts Write, Workers Admin, Workers Namespace Admin, Workers Namespace Editor.
+
+@param account_id Identifier.
+
+@param dispatch_namespace Name of the Workers for Platforms dispatch namespace.
+
+@param script_name Name of the script. *)
 
 val bulk_edit :
   account_id:string ->
@@ -263,21 +256,22 @@ val delete :
   ?url_encoded:bool ->
   unit ->
   unit Cloudflare_runtime.op
-[@@ocaml.doc
-  "Delete Workers for Platforms script secret.\n\n\
-   Remove a secret from a Workers for Platforms script by creating a new \
-   version without that secret.\n\n\
-   When changing more than one secret at a time, prefer the \"Patch multiple \
-   script secrets\" API instead of changing many secrets individually.\n\n\
-   {b Request:} [DELETE \
-   /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Workers \
-   Scripts Write, Workers Admin, Workers Namespace Admin, Workers Namespace \
-   Editor.\n\n\
-   @param account_id Identifier.\n\n\
-   @param dispatch_namespace Name of the Workers for Platforms dispatch \
-   namespace.\n\n\
-   @param script_name Name of the script.\n\n\
-   @param secret_name A JavaScript variable name for the secret binding.\n\n\
-   @param url_encoded Flag that indicates whether the secret name is URL \
-   encoded."]
+(** Delete Workers for Platforms script secret.
+
+Remove a secret from a Workers for Platforms script by creating a new version without that secret.
+
+When changing more than one secret at a time, prefer the "Patch multiple script secrets" API instead of changing many secrets individually.
+
+{b Request:} [DELETE /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}/secrets/{secret_name}]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Scripts Write, Workers Admin, Workers Namespace Admin, Workers Namespace Editor.
+
+@param account_id Identifier.
+
+@param dispatch_namespace Name of the Workers for Platforms dispatch namespace.
+
+@param script_name Name of the script.
+
+@param secret_name A JavaScript variable name for the secret binding.
+
+@param url_encoded Flag that indicates whether the secret name is URL encoded. *)

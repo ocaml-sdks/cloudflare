@@ -24,16 +24,16 @@ val password : t -> string
 val database : t -> string
 
 val connect : t -> Cloudflare_socket.t
-[@@ocaml.doc
-  "Connect directly to Hyperdrive as if it's your database, returning a TCP \
-   socket.\n\n\
-   Calling this method returns an identical socket to if you call \
-   [connect(\"host:port\")] using the [host] and [port] fields from this \
-   object. Pick whichever approach works better with your preferred DB client \
-   library.\n\n\
-   Note that this socket is not yet authenticated -- it's expected that your \
-   code (or preferably, the client library of your choice) will authenticate \
-   using the information in this class's readonly fields."]
+(** Connect directly to Hyperdrive as if it's your database, returning a TCP
+    socket.
+
+    Calling this method returns an identical socket to if you call
+    [connect("host:port")] using the [host] and [port] fields from this object.
+    Pick whichever approach works better with your preferred DB client library.
+
+    Note that this socket is not yet authenticated -- it's expected that your
+    code (or preferably, the client library of your choice) will authenticate
+    using the information in this class's readonly fields. *)
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 (** [of_env env name]: the binding [name] of the Worker's environment. *)

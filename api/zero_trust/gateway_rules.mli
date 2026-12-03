@@ -81,6 +81,7 @@ module Filters_item : sig
   (** JSON codec. *)
 end
 
+(** Configure copy behavior. If set to remote_only, users cannot copy isolated content from the remote browser to the local clipboard. If this field is absent, copying remains enabled. Applies only when version == "v2". *)
 module Rule_settings_biso_admin_controls_copy : sig
   type t =
     | Enabled
@@ -97,11 +98,8 @@ module Rule_settings_biso_admin_controls_copy : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configure copy behavior. If set to remote_only, users cannot copy isolated \
-   content from the remote browser to the local clipboard. If this field is \
-   absent, copying remains enabled. Applies only when version == \"v2\"."]
 
+(** Configure download behavior. When set to remote_only, users can view downloads but cannot save them. If this field is absent, downloading remains enabled. Applies only when version == "v2". *)
 module Rule_settings_biso_admin_controls_download : sig
   type t =
     | Enabled
@@ -118,11 +116,8 @@ module Rule_settings_biso_admin_controls_download : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configure download behavior. When set to remote_only, users can view \
-   downloads but cannot save them. If this field is absent, downloading \
-   remains enabled. Applies only when version == \"v2\"."]
 
+(** Configure keyboard usage behavior. When set to enable_read_only_actions, only approved browser commands (find, copy, print, zoom, and select-all) may execute; other keyboard input is blocked from reaching the page. Copy and print remain subject to their independent controls. If this field is absent, keyboard usage remains enabled. Applies only when version == "v2". The enable_read_only_actions value requires an explicit version of "v2". *)
 module Rule_settings_biso_admin_controls_keyboard : sig
   type t =
     | Enabled
@@ -139,15 +134,8 @@ module Rule_settings_biso_admin_controls_keyboard : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configure keyboard usage behavior. When set to enable_read_only_actions, \
-   only approved browser commands (find, copy, print, zoom, and select-all) \
-   may execute; other keyboard input is blocked from reaching the page. Copy \
-   and print remain subject to their independent controls. If this field is \
-   absent, keyboard usage remains enabled. Applies only when version == \
-   \"v2\". The enable_read_only_actions value requires an explicit version of \
-   \"v2\"."]
 
+(** Configure paste behavior. If set to remote_only, users cannot paste content from the local clipboard into isolated pages. If this field is absent, pasting remains enabled. Applies only when version == "v2". *)
 module Rule_settings_biso_admin_controls_paste : sig
   type t =
     | Enabled
@@ -164,11 +152,8 @@ module Rule_settings_biso_admin_controls_paste : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configure paste behavior. If set to remote_only, users cannot paste content \
-   from the local clipboard into isolated pages. If this field is absent, \
-   pasting remains enabled. Applies only when version == \"v2\"."]
 
+(** Configure print behavior. Default, Printing is enabled. Applies only when version == "v2". *)
 module Rule_settings_biso_admin_controls_printing : sig
   type t =
     | Enabled
@@ -184,10 +169,8 @@ module Rule_settings_biso_admin_controls_printing : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configure print behavior. Default, Printing is enabled. Applies only when \
-   version == \"v2\"."]
 
+(** Configure upload behavior. If this field is absent, uploading remains enabled. Applies only when version == "v2". *)
 module Rule_settings_biso_admin_controls_upload : sig
   type t =
     | Enabled
@@ -203,9 +186,6 @@ module Rule_settings_biso_admin_controls_upload : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
-[@@ocaml.doc
-  "Configure upload behavior. If this field is absent, uploading remains \
-   enabled. Applies only when version == \"v2\"."]
 
 (** Indicate which version of the browser isolation controls should apply. *)
 module Rule_settings_biso_admin_controls_version : sig
@@ -228,67 +208,41 @@ end
 module Rule_settings_biso_admin_controls : sig
   type t = {
     copy : Rule_settings_biso_admin_controls_copy.t option;
-        [@ocaml.doc
-          "Configure copy behavior. If set to remote_only, users cannot copy \
-           isolated content from the remote browser to the local clipboard. If \
-           this field is absent, copying remains enabled. Applies only when \
-           version == \"v2\".\n\n\
-           Example: [remote_only]."]
+        (** Configure copy behavior. If set to remote_only, users cannot copy isolated content from the remote browser to the local clipboard. If this field is absent, copying remains enabled. Applies only when version == "v2".
+
+Example: [remote_only]. *)
     dcp : bool option;
-        [@ocaml.doc
-          "Set to false to enable copy-pasting. Only applies when [version == \
-           \"v1\"]."]
+        (** Set to false to enable copy-pasting. Only applies when [version == "v1"]. *)
     dd : bool option;
-        [@ocaml.doc
-          "Set to false to enable downloading. Only applies when [version == \
-           \"v1\"]."]
+        (** Set to false to enable downloading. Only applies when [version == "v1"]. *)
     dk : bool option;
-        [@ocaml.doc
-          "Set to false to enable keyboard usage. Only applies when [version \
-           == \"v1\"]."]
+        (** Set to false to enable keyboard usage. Only applies when [version == "v1"]. *)
     download : Rule_settings_biso_admin_controls_download.t option;
-        [@ocaml.doc
-          "Configure download behavior. When set to remote_only, users can \
-           view downloads but cannot save them. If this field is absent, \
-           downloading remains enabled. Applies only when version == \"v2\".\n\n\
-           Example: [enabled]."]
+        (** Configure download behavior. When set to remote_only, users can view downloads but cannot save them. If this field is absent, downloading remains enabled. Applies only when version == "v2".
+
+Example: [enabled]. *)
     dp : bool option;
-        [@ocaml.doc
-          "Set to false to enable printing. Only applies when [version == \
-           \"v1\"].\n\n\
-           Example: [false]."]
+        (** Set to false to enable printing. Only applies when [version == "v1"].
+
+Example: [false]. *)
     du : bool option;
-        [@ocaml.doc
-          "Set to false to enable uploading. Only applies when [version == \
-           \"v1\"]."]
+        (** Set to false to enable uploading. Only applies when [version == "v1"]. *)
     keyboard : Rule_settings_biso_admin_controls_keyboard.t option;
-        [@ocaml.doc
-          "Configure keyboard usage behavior. When set to \
-           enable_read_only_actions, only approved browser commands (find, \
-           copy, print, zoom, and select-all) may execute; other keyboard \
-           input is blocked from reaching the page. Copy and print remain \
-           subject to their independent controls. If this field is absent, \
-           keyboard usage remains enabled. Applies only when version == \
-           \"v2\". The enable_read_only_actions value requires an explicit \
-           version of \"v2\".\n\n\
-           Example: [enabled]."]
+        (** Configure keyboard usage behavior. When set to enable_read_only_actions, only approved browser commands (find, copy, print, zoom, and select-all) may execute; other keyboard input is blocked from reaching the page. Copy and print remain subject to their independent controls. If this field is absent, keyboard usage remains enabled. Applies only when version == "v2". The enable_read_only_actions value requires an explicit version of "v2".
+
+Example: [enabled]. *)
     paste : Rule_settings_biso_admin_controls_paste.t option;
-        [@ocaml.doc
-          "Configure paste behavior. If set to remote_only, users cannot paste \
-           content from the local clipboard into isolated pages. If this field \
-           is absent, pasting remains enabled. Applies only when version == \
-           \"v2\".\n\n\
-           Example: [enabled]."]
+        (** Configure paste behavior. If set to remote_only, users cannot paste content from the local clipboard into isolated pages. If this field is absent, pasting remains enabled. Applies only when version == "v2".
+
+Example: [enabled]. *)
     printing : Rule_settings_biso_admin_controls_printing.t option;
-        [@ocaml.doc
-          "Configure print behavior. Default, Printing is enabled. Applies \
-           only when version == \"v2\".\n\n\
-           Example: [enabled]."]
+        (** Configure print behavior. Default, Printing is enabled. Applies only when version == "v2".
+
+Example: [enabled]. *)
     upload : Rule_settings_biso_admin_controls_upload.t option;
-        [@ocaml.doc
-          "Configure upload behavior. If this field is absent, uploading \
-           remains enabled. Applies only when version == \"v2\".\n\n\
-           Example: [enabled]."]
+        (** Configure upload behavior. If this field is absent, uploading remains enabled. Applies only when version == "v2".
+
+Example: [enabled]. *)
     version : Rule_settings_biso_admin_controls_version.t option;
         (** Indicate which version of the browser isolation controls should apply. *)
     wm_id : string option;
@@ -689,18 +643,11 @@ end
 module Rule_settings : sig
   type t = {
     add_headers : string list Cloudflare_runtime.String_map.t option option;
-        [@ocaml.doc
-          "Add custom headers to allowed requests as key-value pairs. Use \
-           header names as keys that map to arrays of header values. Header \
-           values may contain [@{selector.name}] variable references that are \
-           interpolated at the edge. Use [@@{] to escape a literal [@{]. A \
-           maximum of 20 header operations (add + set + delete) is allowed per \
-           policy. Each header name may not exceed 256 bytes and each header \
-           value may not exceed 4 KB. Settable only for [http] rules with the \
-           action set to [allow].\n\n\
-           Example: \
-           [{\"My-Next-Header\":[\"foo\",\"bar\"],\"X-Custom-Header-Name\":[\"somecustomvalue\"]}].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Add custom headers to allowed requests as key-value pairs. Use header names as keys that map to arrays of header values. Header values may contain [@{selector.name}] variable references that are interpolated at the edge. Use [@@{] to escape a literal [@{]. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for [http] rules with the action set to [allow].
+
+Example: [{"My-Next-Header":["foo","bar"],"X-Custom-Header-Name":["somecustomvalue"]}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     allow_child_bypass : bool option option;
         (** Set to enable MSP children to bypass this rule. Only parent MSP accounts can set this. this rule. Settable for all types of rules.
 
@@ -734,13 +681,11 @@ Example: [false].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     delete_headers : string list option option;
-        [@ocaml.doc
-          "Remove headers from allowed requests by name. A maximum of 20 \
-           header operations (add + set + delete) is allowed per policy. Each \
-           header name may not exceed 256 bytes. Settable only for [http] \
-           rules with the action set to [allow].\n\n\
-           Example: [[\"X-Old-Header\",\"X-Remove-Me\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Remove headers from allowed requests by name. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes. Settable only for [http] rules with the action set to [allow].
+
+Example: [["X-Old-Header","X-Remove-Me"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     dns_resolvers : Rule_settings_dns_resolvers.t option option;
         (** Configure custom resolvers to route queries that match the resolver policy. Unused with 'resolve_dns_through_cloudflare' or 'resolve_dns_internally' settings. DNS queries get routed to the address closest to their origin. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules.
 
@@ -786,11 +731,11 @@ Example: [true]. *)
 
 Example: [example.com]. *)
     override_ips : string list option option;
-        [@ocaml.doc
-          "Defines a an IP or set of IPs for overriding matched DNS queries. \
-           Settable only for [dns] rules with the action set to [override].\n\n\
-           Example: [[\"1.1.1.1\",\"2.2.2.2\"]].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Defines a an IP or set of IPs for overriding matched DNS queries. Settable only for [dns] rules with the action set to [override].
+
+Example: [["1.1.1.1","2.2.2.2"]].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     payload_log : Rule_settings_payload_log.t option option;
         (** Configure DLP payload logging. Settable only for [http] rules.
 
@@ -815,17 +760,11 @@ Example: [true].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     set_headers : string list Cloudflare_runtime.String_map.t option option;
-        [@ocaml.doc
-          "Replace existing headers on allowed requests with the specified \
-           key-value pairs. If a header does not exist, it is added. Header \
-           values may contain [@{selector.name}] variable references that are \
-           interpolated at the edge. Use [@@{] to escape a literal [@{]. A \
-           maximum of 20 header operations (add + set + delete) is allowed per \
-           policy. Each header name may not exceed 256 bytes and each header \
-           value may not exceed 4 KB. Settable only for [http] rules with the \
-           action set to [allow].\n\n\
-           Example: [{\"X-User-Identity\":[\"user=@{identity.name}\"]}].\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+        (** Replace existing headers on allowed requests with the specified key-value pairs. If a header does not exist, it is added. Header values may contain [@{selector.name}] variable references that are interpolated at the edge. Use [@@{] to escape a literal [@{]. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for [http] rules with the action set to [allow].
+
+Example: [{"X-User-Identity":["user=@{identity.name}"]}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     untrusted_cert : Rule_settings_untrusted_cert.t option option;
         (** Configure behavior when an upstream certificate is invalid or an SSL error occurs. Settable only for [http] rules with the action set to [allow].
 
@@ -937,13 +876,9 @@ Example: [allow]. *)
 
 Example: [Block bad websites based on their host name.]. *)
     device_posture : string option;
-        [@ocaml.doc
-          "Specify the wirefilter expression used for device posture check. \
-           The API automatically formats and sanitizes expressions before \
-           storing them. To prevent Terraform state drift, use the formatted \
-           expression returned in the API response.\n\n\
-           Example: [any(device_posture.checks.passed[*] in \
-           {\"1308749e-fcfb-4ebc-b051-fe022b632644\"})]."]
+        (** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+
+Example: [any(device_posture.checks.passed[*] in {"1308749e-fcfb-4ebc-b051-fe022b632644"})]. *)
     enabled : bool;
         (** Specify whether the rule is enabled.
 
@@ -951,21 +886,17 @@ Example: [true]. *)
     expiration : Expiration.t option;
         (** Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's [schedule] configuration, if any. This does not apply to HTTP or network policies. Settable only for [dns] rules. *)
     filters : Filters_item.t list;
-        [@ocaml.doc
-          "Specify the protocol or layer to evaluate the traffic, identity, \
-           and device posture expressions. Can only contain a single value.\n\n\
-           Example: [[\"http\"]]."]
+        (** Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
+
+Example: [["http"]]. *)
     id : string option;
         (** Identify the API resource with a UUID.
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     identity : string option;
-        [@ocaml.doc
-          "Specify the wirefilter expression used for identity matching. The \
-           API automatically formats and sanitizes expressions before storing \
-           them. To prevent Terraform state drift, use the formatted \
-           expression returned in the API response.\n\n\
-           Example: [any(identity.groups.name[*] in {\"finance\"})]."]
+        (** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+
+Example: [any(identity.groups.name[*] in {"finance"})]. *)
     name : string;
         (** Specify the rule name.
 
@@ -983,13 +914,9 @@ Example: [block bad websites]. *)
     source_account : string option;
         (** Provide the account tag of the account that created the rule. *)
     traffic : string;
-        [@ocaml.doc
-          "Specify the wirefilter expression used for traffic matching. The \
-           API automatically formats and sanitizes expressions before storing \
-           them. To prevent Terraform state drift, use the formatted \
-           expression returned in the API response.\n\n\
-           Example: [http.request.uri matches \".*a/partial/uri.*\" and \
-           http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10]."]
+        (** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+
+Example: [http.request.uri matches ".*a/partial/uri.*" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10]. *)
     updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     version : int option;
         (** Indicate the version number of the rule(read-only).
@@ -1077,13 +1004,9 @@ Example: [allow]. *)
 
 Example: [Block bad websites based on their host name.]. *)
     device_posture : string option;
-        [@ocaml.doc
-          "Specify the wirefilter expression used for device posture check. \
-           The API automatically formats and sanitizes expressions before \
-           storing them. To prevent Terraform state drift, use the formatted \
-           expression returned in the API response.\n\n\
-           Example: [any(device_posture.checks.passed[*] in \
-           {\"1308749e-fcfb-4ebc-b051-fe022b632644\"})]."]
+        (** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+
+Example: [any(device_posture.checks.passed[*] in {"1308749e-fcfb-4ebc-b051-fe022b632644"})]. *)
     enabled : bool option;
         (** Specify whether the rule is enabled.
 
@@ -1093,17 +1016,13 @@ Example: [true]. *)
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     filters : Filters_item.t list option;
-        [@ocaml.doc
-          "Specify the protocol or layer to evaluate the traffic, identity, \
-           and device posture expressions. Can only contain a single value.\n\n\
-           Example: [[\"http\"]]."]
+        (** Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
+
+Example: [["http"]]. *)
     identity : string option;
-        [@ocaml.doc
-          "Specify the wirefilter expression used for identity matching. The \
-           API automatically formats and sanitizes expressions before storing \
-           them. To prevent Terraform state drift, use the formatted \
-           expression returned in the API response.\n\n\
-           Example: [any(identity.groups.name[*] in {\"finance\"})]."]
+        (** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+
+Example: [any(identity.groups.name[*] in {"finance"})]. *)
     name : string;
         (** Specify the rule name.
 
@@ -1117,13 +1036,9 @@ Example: [block bad websites]. *)
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     traffic : string option;
-        [@ocaml.doc
-          "Specify the wirefilter expression used for traffic matching. The \
-           API automatically formats and sanitizes expressions before storing \
-           them. To prevent Terraform state drift, use the formatted \
-           expression returned in the API response.\n\n\
-           Example: [http.request.uri matches \".*a/partial/uri.*\" and \
-           http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10]."]
+        (** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+
+Example: [http.request.uri matches ".*a/partial/uri.*" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10]. *)
   }
 
   val jsont : t Jsont.t

@@ -12,20 +12,17 @@
 module Security_txt : sig
   type t = {
     acknowledgments : string list option;
-        [@ocaml.doc
-          "Link(s) to a page where security researchers are recognised for \
-           their reports.\n\n\
-           Example: [[\"https://example.com/hall-of-fame.html\"]]."]
+        (** Link(s) to a page where security researchers are recognised for their reports.
+
+Example: [["https://example.com/hall-of-fame.html"]]. *)
     canonical : string list option;
-        [@ocaml.doc
-          "Canonical URI where the security.txt file is located.\n\n\
-           Example: [[\"https://www.example.com/.well-known/security.txt\"]]."]
+        (** Canonical URI where the security.txt file is located.
+
+Example: [["https://www.example.com/.well-known/security.txt"]]. *)
     contact : string list;
-        [@ocaml.doc
-          "Methods that researchers should use for reporting vulnerabilities. \
-           Can be a URI for an email address, phone number, or URL.\n\n\
-           Example: \
-           [[\"mailto:security@example.com\",\"tel:+1-201-555-0123\",\"https://example.com/security-contact.html\"]]."]
+        (** Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL.
+
+Example: [["mailto:security@example.com","tel:+1-201-555-0123","https://example.com/security-contact.html"]]. *)
     enabled : bool option;
         (** Whether or not to serve the security.txt file in this zone. If false, security.txt requests will pass through to the origin server.
 
@@ -37,13 +34,13 @@ Example: [true]. *)
 
 Example: [2027-12-31T23:59:59Z]. *)
     hiring : string list option;
-        [@ocaml.doc
-          "Link(s) to any security-related job positions.\n\n\
-           Example: [[\"https://example.com/jobs.html\"]]."]
+        (** Link(s) to any security-related job positions.
+
+Example: [["https://example.com/jobs.html"]]. *)
     policy : string list option;
-        [@ocaml.doc
-          "Link(s) to where a vulnerability disclosure policy is located.\n\n\
-           Example: [[\"https://example.com/disclosure-policy.html\"]]."]
+        (** Link(s) to where a vulnerability disclosure policy is located.
+
+Example: [["https://example.com/disclosure-policy.html"]]. *)
     preferred_languages : string option;
         (** Comma-separated list of natural languages that are preferred when submitting security reports. Language codes should be as defined in RFC5646.
 

@@ -53,8 +53,9 @@ Example: [true]. *)
 
 Example: [false]. *)
     paths : string list option;
-        [@ocaml.doc
-          "The paths the rule will be applied to.\n\nExample: [[\"*\"]]."]
+        (** The paths the rule will be applied to.
+
+Example: [["*"]]. *)
     priority : float option;  (** Example: [1000]. *)
   }
 

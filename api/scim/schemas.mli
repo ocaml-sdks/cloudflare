@@ -186,8 +186,7 @@ Example: [urn:ietf:params:scim:schemas:core:2.0:User]. *)
 
 Example: [User]. *)
     schemas : string list;
-        [@ocaml.doc
-          "Example: [[\"urn:ietf:params:scim:schemas:core:2.0:Schema\"]]."]
+        (** Example: [["urn:ietf:params:scim:schemas:core:2.0:Schema"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -211,8 +210,7 @@ module Scim_schema_list_response : sig
     resources : Scim_schema.t list;
     items_per_page : int option;  (** Example: [2]. *)
     schemas : string list;
-        [@ocaml.doc
-          "Example: [[\"urn:ietf:params:scim:api:messages:2.0:ListResponse\"]]."]
+        (** Example: [["urn:ietf:params:scim:api:messages:2.0:ListResponse"]]. *)
     start_index : int option;  (** Example: [1]. *)
     total_results : int;  (** Example: [2]. *)
   }

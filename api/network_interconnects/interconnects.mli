@@ -198,6 +198,7 @@ module Default_name_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Members specific to [state = "Down"] in {!Status_info.t}. *)
 module Status_info_Down : sig
   type t = {
     reason : string option;  (** Diagnostic information, if available *)
@@ -209,8 +210,8 @@ module Status_info_Down : sig
   val make : ?reason:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [state = \"Down\"] in {!Status_info.t}."]
 
+(** Members specific to [state = "Unhealthy"] in {!Status_info.t}. *)
 module Status_info_Unhealthy : sig
   type t = {
     reason : string option;  (** Diagnostic information, if available *)
@@ -222,7 +223,6 @@ module Status_info_Unhealthy : sig
   val make : ?reason:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
-[@@ocaml.doc "Members specific to [state = \"Unhealthy\"] in {!Status_info.t}."]
 
 (** Response of {!val-status}. *)
 module Status_info : sig

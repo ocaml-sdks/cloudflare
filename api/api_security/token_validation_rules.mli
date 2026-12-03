@@ -29,10 +29,9 @@ end
 module Selector_exclude : sig
   type t = {
     operation_ids : string list option;
-        [@ocaml.doc
-          "Excluded operation IDs.\n\n\
-           Example: \
-           [[\"f9c5615e-fe15-48ce-bec6-cfc1946f1bec\",\"56828eae-035a-4396-ba07-51c66d680a04\"]]."]
+        (** Excluded operation IDs.
+
+Example: [["f9c5615e-fe15-48ce-bec6-cfc1946f1bec","56828eae-035a-4396-ba07-51c66d680a04"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -46,9 +45,9 @@ end
 module Selector_include : sig
   type t = {
     host : string list option;
-        [@ocaml.doc
-          "Included hostnames.\n\n\
-           Example: [[\"v1.example.com\",\"v2.example.com\"]]."]
+        (** Included hostnames.
+
+Example: [["v1.example.com","v2.example.com"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -100,14 +99,11 @@ Example: [Long description for Token Validation Rule]. *)
 
 Example: [true]. *)
     expression : string;
-        [@ocaml.doc
-          "Rule expression. Requests that fail to match this expression will \
-           be subject to [action].\n\n\
-           For details on expressions, see the \
-           {{:https://developers.cloudflare.com/api-shield/security/jwt-validation/} \
-           Cloudflare Docs}.\n\n\
-           Example: [is_jwt_valid(\"52973293-cb04-4a97-8f55-e7d2ad1107dd\") or \
-           is_jwt_valid(\"46eab8d1-6376-45e3-968f-2c649d77d423\")]."]
+        (** Rule expression. Requests that fail to match this expression will be subject to [action].
+
+For details on expressions, see the {{:https://developers.cloudflare.com/api-shield/security/jwt-validation/} Cloudflare Docs}.
+
+Example: [is_jwt_valid("52973293-cb04-4a97-8f55-e7d2ad1107dd") or is_jwt_valid("46eab8d1-6376-45e3-968f-2c649d77d423")]. *)
     id : string option;
     last_updated : Ptime.t option;
     selector : Selector.t;
@@ -153,14 +149,11 @@ Example: [Long description for Token Validation Rule]. *)
 
 Example: [true]. *)
     expression : string;
-        [@ocaml.doc
-          "Rule expression. Requests that fail to match this expression will \
-           be subject to [action].\n\n\
-           For details on expressions, see the \
-           {{:https://developers.cloudflare.com/api-shield/security/jwt-validation/} \
-           Cloudflare Docs}.\n\n\
-           Example: [is_jwt_valid(\"52973293-cb04-4a97-8f55-e7d2ad1107dd\") or \
-           is_jwt_valid(\"46eab8d1-6376-45e3-968f-2c649d77d423\")]."]
+        (** Rule expression. Requests that fail to match this expression will be subject to [action].
+
+For details on expressions, see the {{:https://developers.cloudflare.com/api-shield/security/jwt-validation/} Cloudflare Docs}.
+
+Example: [is_jwt_valid("52973293-cb04-4a97-8f55-e7d2ad1107dd") or is_jwt_valid("46eab8d1-6376-45e3-968f-2c649d77d423")]. *)
     selector : Selector.t;
         (** Select operations covered by this rule.
 
@@ -262,14 +255,11 @@ Example: [Long description for Token Validation Rule]. *)
 
 Example: [true]. *)
     expression : string option;
-        [@ocaml.doc
-          "Rule expression. Requests that fail to match this expression will \
-           be subject to [action].\n\n\
-           For details on expressions, see the \
-           {{:https://developers.cloudflare.com/api-shield/security/jwt-validation/} \
-           Cloudflare Docs}.\n\n\
-           Example: [is_jwt_valid(\"52973293-cb04-4a97-8f55-e7d2ad1107dd\") or \
-           is_jwt_valid(\"46eab8d1-6376-45e3-968f-2c649d77d423\")]."]
+        (** Rule expression. Requests that fail to match this expression will be subject to [action].
+
+For details on expressions, see the {{:https://developers.cloudflare.com/api-shield/security/jwt-validation/} Cloudflare Docs}.
+
+Example: [is_jwt_valid("52973293-cb04-4a97-8f55-e7d2ad1107dd") or is_jwt_valid("46eab8d1-6376-45e3-968f-2c649d77d423")]. *)
     selector : Selector.t option;
         (** Select operations covered by this rule.
 
@@ -444,14 +434,11 @@ Example: [Long description for Token Validation Rule]. *)
 
 Example: [true]. *)
     expression : string option;
-        [@ocaml.doc
-          "Rule expression. Requests that fail to match this expression will \
-           be subject to [action].\n\n\
-           For details on expressions, see the \
-           {{:https://developers.cloudflare.com/api-shield/security/jwt-validation/} \
-           Cloudflare Docs}.\n\n\
-           Example: [is_jwt_valid(\"52973293-cb04-4a97-8f55-e7d2ad1107dd\") or \
-           is_jwt_valid(\"46eab8d1-6376-45e3-968f-2c649d77d423\")]."]
+        (** Rule expression. Requests that fail to match this expression will be subject to [action].
+
+For details on expressions, see the {{:https://developers.cloudflare.com/api-shield/security/jwt-validation/} Cloudflare Docs}.
+
+Example: [is_jwt_valid("52973293-cb04-4a97-8f55-e7d2ad1107dd") or is_jwt_valid("46eab8d1-6376-45e3-968f-2c649d77d423")]. *)
     selector : Selector.t option;
         (** Select operations covered by this rule.
 

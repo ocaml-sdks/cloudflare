@@ -17,7 +17,7 @@ module Token_request : sig
 Example: [1000000000]. *)
     eyeball_id : string;  (** Example: [eyeball-7f3a]. *)
     source_ips : string list option;
-        [@ocaml.doc "Example: [[\"203.0.113.42\",\"2001:db8::/32\"]]."]
+        (** Example: [["203.0.113.42","2001:db8::/32"]]. *)
   }
 
   val jsont : t Jsont.t

@@ -2851,20 +2851,18 @@ val list :
   ?q:string ->
   unit ->
   List_response.t Cloudflare_runtime.op
-[@@ocaml.doc
-  "Search URL scans.\n\n\
-   Use a subset of ElasticSearch Query syntax to filter scans. Some example \
-   queries:<br/> <br/>- 'path:\"/bundles/jquery.js\"': Searches for scans who \
-   requested resources with the given path.<br/>- 'page.asn:AS24940 AND \
-   hash:xxx': Websites hosted in AS24940 where a resource with the given hash \
-   was downloaded.<br/>- 'page.domain:microsoft* AND verdicts.malicious:true \
-   AND NOT page.domain:microsoft.com': malicious scans whose hostname starts \
-   with \"microsoft\".<br/>- 'apikey:me AND date:\\[2025-01 TO 2025-02\\]': my \
-   scans from 2025 January to 2025 February.\n\n\
-   {b Request:} [GET /accounts/{account_id}/urlscanner/v2/search]\n\n\
-   {b Accepted API token permissions} (at least one required){b :} Cloudforce \
-   One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.\n\n\
-   {b Plans:} business, enterprise, free, pro.\n\n\
-   @param account_id Account ID.\n\n\
-   @param size Limit the number of objects in the response.\n\n\
-   @param q Filter scans"]
+(** Search URL scans.
+
+Use a subset of ElasticSearch Query syntax to filter scans. Some example queries:<br/> <br/>- 'path:"/bundles/jquery.js"': Searches for scans who requested resources with the given path.<br/>- 'page.asn:AS24940 AND hash:xxx': Websites hosted in AS24940 where a resource with the given hash was downloaded.<br/>- 'page.domain:microsoft* AND verdicts.malicious:true AND NOT page.domain:microsoft.com': malicious scans whose hostname starts with "microsoft".<br/>- 'apikey:me AND date:\[2025-01 TO 2025-02\]': my scans from 2025 January to 2025 February.
+
+{b Request:} [GET /accounts/{account_id}/urlscanner/v2/search]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, URL Scanner Write, URL Scanner Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param size Limit the number of objects in the response.
+
+@param q Filter scans *)

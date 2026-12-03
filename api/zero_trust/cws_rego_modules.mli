@@ -17,9 +17,7 @@ module Rego_module : sig
     package_path : string;
         (** Dotted path derived from rego_source. Begins with lib. and is unique per account. *)
     rego_source : string;
-        [@ocaml.doc
-          "Library Rego source with a package beginning with \"lib.\" Maximum \
-           16384 UTF-8 bytes."]
+        (** Library Rego source with a package beginning with "lib." Maximum 16384 UTF-8 bytes. *)
     updated_at : Ptime.t option;
   }
 
@@ -78,9 +76,7 @@ module Create_rego_module_input_body : sig
   type t = {
     name : string;  (** Name of the Rego module (unique per account) *)
     rego_source : string;
-        [@ocaml.doc
-          "Library Rego source with a package beginning with \"lib.\" Maximum \
-           16384 UTF-8 bytes."]
+        (** Library Rego source with a package beginning with "lib." Maximum 16384 UTF-8 bytes. *)
   }
 
   val jsont : t Jsont.t
@@ -95,9 +91,7 @@ module Update_rego_module_input_body : sig
   type t = {
     name : string;  (** Name of the Rego module (unique per account) *)
     rego_source : string;
-        [@ocaml.doc
-          "Library Rego source with a package beginning with \"lib.\" Maximum \
-           16384 UTF-8 bytes."]
+        (** Library Rego source with a package beginning with "lib." Maximum 16384 UTF-8 bytes. *)
   }
 
   val jsont : t Jsont.t
