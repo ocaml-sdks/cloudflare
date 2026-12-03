@@ -1,14 +1,24 @@
 # The REST API
 
-Running the generated operations of the Cloudflare REST API, with Lwt, Eio or Async.
+The `cloudflare-api` package has one OCaml function for each operation of
+Cloudflare's REST API. Calling such a function sends nothing: it returns an
+**operation**, a value that describes the request and how to decode its
+response. A **runner** sends it. There is one runner per I/O library:
 
-## Using the REST API
+- `Cloudflare_lwt` (package `cloudflare-api-lwt`), for Lwt, natively
+  (with libcurl or cohttp) or in a Worker (with `fetch`);
+- `Cloudflare_eio` (`cloudflare-api-eio`), for Eio;
+- `Cloudflare_async` (`cloudflare-api-async`), for Async.
 
-Operations describe a request and how to decode the response, with no I/O.
-`Cloudflare_lwt` runs them:
+The examples below use Lwt. The last sections show what changes with Eio
+and Async.
+
+## A first request
+
+This prints the names of a zone's DNS records:
 
 ```ocaml
-let auth = Cloudflare_runtime.Token token
+let auth = Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN")
 
 let print_records ~zone_name =
   let open Lwt.Syntax in
@@ -19,274 +29,325 @@ let print_records ~zone_name =
   Lwt.return ()
 ```
 
-- **Module paths** follow the API's groups: `dns.records` becomes
-  `Cloudflare_api_dns.Records`, `dns.analytics.reports.bytimes` becomes
-  `Cloudflare_api_dns.Analytics.Reports.Bytimes`, and an area's own
-  operations sit at the top (`Cloudflare_api_zones.list`).
-- **Results:** operations return the `result` of Cloudflare's response
-  envelope, or a `'a Cloudflare_runtime.page` for paginated lists.
-- **Pagination:** `all` and `fold_pages` follow the pages with what the
-  response gives and what the operation accepts (its `paging`, from the
-  spec): the next cursor (whether in `cursor`, `cursors.after`,
-  `next_cursor` or `next_page_token`), the next page number while the
-  totals say there are more (or, without totals, while pages are full),
-  or the next offset. Some operations select their pages in the request
-  body (searches, mostly): when such a response says there are more
-  pages, `all` fails with `Invalid_argument` instead of returning only the
-  first page. `page.info.raw` keeps the whole `result_info`.
+`Cloudflare_api_zones.list` and `Cloudflare_api_dns.Records.list` build
+the operations. `Cloudflare_lwt.all` sends them, and keeps requesting
+pages until it has the whole list. A zone or a DNS record is an OCaml
+record, so `zone.id` and `r.name` are ordinary field accesses.
+
+To build a native program, link one of the two native backends,
+`openapi-lwt-curl` or `openapi-lwt-cohttp`. In a Worker, link
+`openapi-lwt-js`, which uses `fetch`.
+
+## Finding an operation
+
+Cloudflare's documentation groups operations, and the modules follow
+those groups. Each top-level group, such as `dns` or `zones`, is a
+library, and each subgroup is a submodule:
+
+| Cloudflare's group | Module |
+|---|---|
+| `zones` | `Cloudflare_api_zones` |
+| `dns.records` | `Cloudflare_api_dns.Records` |
+| `dns.analytics.reports.bytimes` | `Cloudflare_api_dns.Analytics.Reports.Bytimes` |
+
+Within a module, the functions are named after what they do: `list`,
+`get`, `create`, `edit`, `update`, `delete`, and a few others. Their
+documentation gives the HTTP method and path, so the
+[API documentation](https://ocaml-sdks.github.io/cloudflare/) can be
+searched by path too.
+
+## Lists that span several pages
+
+Operations that return lists return them a page at a time. `all` collects
+every page. `fold_pages` gives you each page as it arrives, so you need
+not hold the whole list in memory:
+
+```ocaml
+let count_records ~zone_id =
+  Cloudflare_lwt.fold_pages ~auth
+    (fun n (page : _ Cloudflare_runtime.page) -> Lwt.return (n + List.length page.items))
+    0
+    (Cloudflare_api_dns.Records.list ~zone_id ())
+```
+
+Cloudflare paginates in several ways: cursors, page numbers or offsets.
+The runner knows which one each operation uses.
+
+A few operations, mostly searches, take their page in the request body.
+The runner cannot follow those pages, so `all` raises `Invalid_argument`
+when such a response says there are more pages, rather than return only
+the first one.
+
+## Request bodies
+
+Request bodies are OCaml records, and every record type has a `make`
+function. Its arguments for optional members are optional, so you only
+write what you set. This creates an `A` record:
+
+```ocaml
+module Dns = Cloudflare_api_dns.Records
+
+let create_a ~zone_id ~name ip =
+  Cloudflare_lwt.run ~auth
+    (Dns.create ~zone_id
+       ~body:(Dns.Dns_record_post.make ~name ~ttl:300.
+                ~type_:(A (Dns.A_record.make ~content:ip ())) ())
+       ())
+```
+
+Record literals work as well, since OCaml finds the fields from the
+expected type.
+
+**Clearing a value.** Some members may be set to `null`, for example to
+remove a DNS record's comment. In a request, such a member is an
+`option option`: `Some None` sends `null`, and leaving the argument out
+leaves the value as it is. This removes a comment:
+
+```ocaml
+let clear_comment ~zone_id ~dns_record_id =
+  Cloudflare_lwt.run ~auth
+    (Dns.edit ~zone_id ~dns_record_id
+       ~body:(Dns.Dns_record_patch.make ~comment:None ~type_:(A (Dns.A_record.make ())) ())
+       ())
+```
+
+**Files.** A `multipart/form-data` body is a record with one field per
+part. A file part is a `Cloudflare_runtime.Multipart.file`. This uploads
+a Worker written as an ES module:
+
+```ocaml
+let upload_worker ~account_id ~script_name ~metadata code =
+  Cloudflare_lwt.run ~auth
+    (Cloudflare_api_workers.Legacy.Scripts.update_multipart ~account_id ~script_name
+       ~body:
+         {
+           metadata;
+           files =
+             [ Cloudflare_runtime.Multipart.file ~filename:"worker.js"
+                 ~content_type:"application/javascript+module" code ];
+         }
+       ())
+```
+
+**Patches.** The few operations that take a JSON merge patch (the Workers
+`edit` operations) take a `patch` value instead of a record. Its
+`patch` function takes the members to change, and `patch_of ~before
+after` computes the patch between two records.
+
+## What you get back
+
+An operation returns the `result` part of Cloudflare's response. The
+rest of the response (`success`, `errors`, `messages`) is checked by the
+runner: errors become exceptions (next section).
+
 - **Dates and times** are [Ptime](https://erratique.ch/software/ptime)
-  values: `Ptime.t` for `date-time` members and parameters, `Ptime.date`
-  for `date` ones, read from RFC 3339 strings with any offset (or none,
-  read as UTC, as Pages' examples have them) and written in UTC
-  (`Cloudflare_runtime.date_time_to_string`:
-  `2026-11-16T20:45:29.697332Z`). Such members are options, even required
-  ones (`null`, absent or `""` is `None`; a malformed value fails
-  decoding), except in form bodies.
-- **Integers** are `int`s, which hold 31 bits with wasm_of_ocaml and 32
-  with js_of_ocaml (63 natively): those the specification says may be
-  larger are `int64` (`format: int64`, read from JSON numbers or decimal
-  strings) or `Openapi_runtime.Uint32.t` (`format: uint32`, a private
-  `int64`: `(asn :> int64)`).
-- **Request bodies** are records for JSON bodies, strings for raw ones,
-  and records with one field per part for `multipart/form-data` (text,
-  JSON, or a `Cloudflare_runtime.Multipart.file` for files). Uploading a
-  module Worker:
+  values: `Ptime.t` for date-times, `Ptime.date` for dates. Such members
+  are options even when the specification says they are always present,
+  because Cloudflare sometimes sends `null` or `""` for them.
+- **Integers** are OCaml `int`s. When the specification says a number may
+  be larger than 32 bits, it is an `int64` instead (or an `Openapi_runtime.Uint32.t` for
+unsigned 32-bit numbers), so that it fits on every platform: an `int` has 63 bits natively, but only 32 bits with
+  js_of_ocaml and 31 with wasm_of_ocaml.
+- **Paginated lists** come as `'a Cloudflare_runtime.page` values when you
+  use `run` rather than `all`. `page.info.raw` keeps Cloudflare's whole
+  `result_info`.
 
-  ```ocaml
-  let upload_worker ~account_id ~script_name ~metadata code =
-    Cloudflare_api_workers.Legacy.Scripts.update_multipart ~account_id ~script_name
-      ~body:
-        {
-          metadata;
-          files =
-            [ Cloudflare_runtime.Multipart.file ~filename:"worker.js"
-                ~content_type:"application/javascript+module" code ];
-        }
-      ()
-  ```
-- **Building values:** every record type has a `make` constructor, with
-  optional arguments for the members that may be absent, so that only
-  what is set needs writing:
+## When a request fails
 
-  ```ocaml
-  module Dns = Cloudflare_api_dns.Records
+Failures raise `Cloudflare_runtime.Error` (also available as
+`Cloudflare_lwt.Error`). Its argument says what went wrong:
 
-  let create_a ~zone_id ~name ip =
-    Dns.create ~zone_id
-      ~body:(Dns.Dns_record_post.make ~name ~ttl:300.
-               ~type_:(A (Dns.A_record.make ~content:ip ())) ())
-      ()
-  ```
+- `Api`: Cloudflare answered with an error status. It carries the status
+  and Cloudflare's error list, each error with its `code` and `message`.
+- `Rate_limited`: a rate limit (HTTP 429). It wraps the error above, with
+  how long the server asked to wait.
+- `Transport`: no HTTP response at all, such as a network error, a TLS
+  error or a timeout.
+- `Unexpected`: a response that could not be decoded.
 
-  Record literals work too (constructors and fields are found from the
-  expected type). In types sent in requests, an optional member that may
-  be `null` is an `option option`, to tell `null` from absent:
-  `Dns.Dns_record_patch.make ~comment:None ~type_:… ()` clears a record's
-  comment (`"comment": null`), while leaving `~comment` out leaves it as
-  it is. An operation whose body or response is the same schema
-  as an earlier operation's has a module named after it, an alias
-  (`Cloudflare_api_r2.Buckets.Cors.Update_body`).
-- **Failures** are Lwt failures with `Cloudflare_lwt.Error`:
-  - `Api` for Cloudflare's errors, with their codes;
-  - `Status` for other APIs' error bodies (`{"error": {"type",
-    "message"}}`, as Anthropic's);
-  - `Unexpected`, `Transport` and `Runtime`;
-  - `Rate_limited`, around one of the above, for a rate limit (429):
-    with the delay the server asked for and the rate-limit headers and
-    request ids (`cf-ray`).
-- **Retries and timeouts:** as in Cloudflare's official SDKs, requests are
-  retried on transport errors and on HTTP 408, 409, 429 and 5xx
-  (`Cloudflare_runtime.Api.retry_rules`; see openapi-gen's
-  `Openapi_runner.Retry`).
-  - By default there are 2 retries, with exponential backoff and jitter,
-    from 0.5 s up to 8 s.
-  - The delay the server asks for is honoured: `retry-after-ms`, or
-    `Retry-After` in seconds or as an HTTP date. It is waited for exactly,
-    up to 60 s (`max_retry_after`); for a longer one, the request fails
-    rather than retry inside the server's window.
-  - Each attempt times out after 60 s by default. For streamed bodies
-    (below), the timeout is an idle timeout.
-  - `run`, `fold_pages` and `all` take `?timeout`, `?retry` (e.g.
-    `Cloudflare_lwt.no_retry`) and `?on_retry`.
-  - All methods are retried, POST included, as in the official SDKs: a
-    request that timed out on the client's side may still have been
-    performed, so a retried D1 `INSERT` or queue send can happen twice.
-    Pass `~idempotent:false` (or `~retry:Cloudflare_lwt.no_retry`) where
-    that matters: a rate-limited request (429), which was not performed,
-    is still retried.
-  - No runner reuses connections: each request (each page of `all`)
-    opens its own, TLS handshake included.
-  - Redirects are followed (301, 302, 307, 308; 303 as a `GET`), up to 5,
-    credentials kept only on the same origin, except for operations that
-    only redirect (whose response is `Raw`); `~follow_redirects` says
-    otherwise (see openapi-gen's `Openapi_runner.Redirect`). Requests are
-    not paced (`Api.pacing` is `Pacing.none`).
-  - `Cloudflare_runtime.Retry.make` builds a policy: number of retries,
-    delays, and the longest delay waited for; which statuses are retried is
-    the API's (`Api.retry_rules`).
-  - openapi-gen's `checks/robust` checks all this against a
-    fault-injection server, with every runner (curl, cohttp, fetch in
-    node, Eio, Async); `checks/robust_check` here checks Cloudflare's
-    instances (envelope, `CLOUDFLARE_*` settings, services through a
-    client), natively and in Workers.
-- **Streaming large bodies:** `Cloudflare_lwt.download` streams a raw
-  response body as a `string Lwt_stream.t`, and `Cloudflare_lwt.upload`
-  streams a request body from one (with or without a length). Neither holds
-  the body in memory.
-  - Each backend streams: the curl one drives libcurl directly, in a
-    thread of its own per transfer, with a bounded stream for
-    backpressure; cohttp uses its body streams; `fetch` uses JS streams.
-  - **Timeouts:** `timeout` (60 s by default) bounds the wait for the
-    response headers. For the bodies, it is an idle timeout: a transfer may
-    last any time as long as it moves, but is aborted, with a timeout
-    error, once nothing has happened for `timeout` seconds. For a
-    download, that means no data arriving while a read waits, or no read
-    being made: a body left unread is aborted. For an upload, it means the
-    stream giving no chunk, or the response not coming.
-  - A body that fails is never cut short silently: reading it raises
-    `Cloudflare_runtime.Error`. `download`'s `close` gives up on a body at
-    once, releasing the connection.
-  - **Early answers:** a server may answer before it has read a request
-    body (an authentication error, a body too large) and close the
-    connection. Every runner reports that answer (e.g. HTTP 401) rather
-    than a broken connection: curl reads while it sends, and Eio and the
-    cohttp backend write requests with a body themselves, reading the
-    response at the same time. In a Worker, `fetch` does too with
-    Cloudflare's API (checked on 2026-11-29: a 20 MB streamed upload with
-    a bad token gets its 401); only from a server that resets the
-    connection with the body unread does a streamed upload fail with
-    workerd's "Network connection lost".
-  - `Cloudflare_services_lwt.R2.get_stream` and `put_stream` build on them.
-  - In a Worker, `Cloudflare_stream.of_lwt_stream` / `to_lwt_stream`
-    connect REST streams to requests and responses.
-  - `checks/stream_rest` streams 64 MiB through R2's REST API and back
-    natively (byte-identical, peak memory 23–24 MiB with curl and cohttp),
-    and 8 MiB from a Worker (js and wasm).
-- **Same code natively and in a Worker:** `examples/dns_records/demo.ml` is
-  linked with the curl backend in `native.ml` and with the fetch backend in
-  `worker.ml`.
+This deletes a DNS record, and treats "already gone" as success:
+
+```ocaml
+let delete_record ~zone_id ~dns_record_id =
+  Lwt.catch
+    (fun () ->
+      let open Lwt.Syntax in
+      let+ _ = Cloudflare_lwt.run ~auth (Dns.delete ~zone_id ~dns_record_id ()) in
+      ())
+    (function
+      | Cloudflare_runtime.Error (Api { status = 404; _ }) -> Lwt.return ()
+      | e -> Lwt.fail e)
+```
+
+## Retries and timeouts
+
+Like Cloudflare's official SDKs, the runners retry a request that failed
+on a network error, a timeout, or HTTP 408, 409, 429 or 5xx.
+
+- A request is tried at most 3 times: the first attempt and 2 retries.
+  The runner waits between attempts, starting at 0.5 s and doubling up to
+  8 s, with some randomness.
+- When the server says how long to wait (`Retry-After`), the runner waits
+  that long, if it is at most 60 s. If the server asks for longer, the
+  request fails at once, with the wait in the `Rate_limited` error.
+- Each attempt times out after 60 s.
+
+Cloudflare's SDKs retry every request, `POST` included, and so do the
+runners. A request that timed out may still have been performed, though,
+so a retried D1 `INSERT` or queue message could happen twice. Pass
+`~idempotent:false` where that matters. A rate-limited request (429) was
+not performed, so it is retried anyway.
+
+```ocaml
+let insert ~account_id ~database_id sql =
+  Cloudflare_lwt.run ~auth ~idempotent:false
+    (Cloudflare_api_d1.query ~account_id ~database_id
+       ~body:(Single_query (Cloudflare_api_d1.Single_query.make ~sql ()))
+       ())
+```
+
+Every runner function takes `?timeout` (in seconds) and `?retry`.
+`Cloudflare_runtime.Retry.make` builds a retry policy, and
+`Cloudflare_lwt.no_retry` turns retries off:
+
+```ocaml
+let patient = Cloudflare_runtime.Retry.make ~max_retries:5 ~max_delay:30. ()
+
+let list_zones () = Cloudflare_lwt.all ~auth ~timeout:120. ~retry:patient (Cloudflare_api_zones.list ())
+```
+
+Redirects are followed, up to 5 of them. Credentials are only sent along
+when the redirect stays on the same scheme, host and port.
+
+## Large bodies
+
+`run` holds the whole response in memory. For large bodies, such as R2
+objects, `download` streams the response body, and `upload` streams the
+request body:
+
+```ocaml
+let save_object ~account_id ~bucket_name ~object_key file =
+  let open Lwt.Syntax in
+  let* d =
+    Cloudflare_lwt.download ~auth
+      (Cloudflare_api_r2.Objects.get ~account_id ~bucket_name ~object_key ())
+  in
+  Lwt_io.with_file ~mode:Output file (fun oc -> Lwt_stream.iter_s (Lwt_io.write oc) d.body)
+```
+
+For streamed bodies, the timeout applies to inactivity: a transfer may
+take as long as it needs, but it is aborted once nothing has moved for
+`timeout` seconds. That includes a downloaded body that you stop reading.
+When a body fails half-way, reading it raises `Cloudflare_runtime.Error`,
+so a truncated body cannot be mistaken for a complete one.
+
+`Cloudflare_services_lwt.R2.get_stream` and `put_stream` do the same for
+R2 objects, with R2's metadata.
 
 ## Clients, credentials and logging
 
-A client holds the settings shared by requests: credentials, base URL,
-timeout, retry policy, logger and User-Agent. Every runner has one
-(`Cloudflare_lwt.Client`, `Cloudflare_eio.Client`,
-`Cloudflare_async.Client`), with the same functions as the runner, minus
-the settings:
+A **client** holds the settings that every request needs: credentials,
+timeout, retry policy, logger and `User-Agent`. Each runner has a
+`Client` module, with the same functions as the runner minus the
+settings:
 
 ```ocaml
-let client = Cloudflare_lwt.Client.from_env ~user_agent:"my-tool/1.0" () in
-let* zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
-...
+let list_zone_names () =
+  let open Lwt.Syntax in
+  let client = Cloudflare_lwt.Client.from_env ~user_agent:"my-tool/1.0" () in
+  let+ zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
+  List.map (fun (z : Cloudflare_api_zones.Zone.t) -> z.name) zones
 ```
 
-- **Credentials** (`Cloudflare_runtime.auth`): an API token (`Token`), the
-  legacy global API key with its email (`Cloudflare_runtime.key ~email
-  ~key`), or a user service key (`Cloudflare_runtime.service_key`, sent as
-  `X-Auth-User-Service-Key`, for the Origin CA certificate operations).
-  `Headers` sends credentials as given headers.
-- **From the environment**, as in Cloudflare's official SDKs:
-  `CLOUDFLARE_API_TOKEN`; or `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL`; or
-  `CLOUDFLARE_API_USER_SERVICE_KEY`. `CLOUDFLARE_BASE_URL` changes the base
-  URL (e.g. for a mock server). `Client.from_env` raises `Failure` without
-  credentials; `Cloudflare_runtime.Auth.from_env` returns an option.
-  - Both take `?getenv`: in a Worker,
-    `~getenv:(Cloudflare_worker.var env)` reads the Worker's variables and
-    secrets.
-- **Logging:** pass `~log` to a runner function or a client to receive
-  every request, response (status, duration, and rate-limit headers and
-  request ids), redirect, retry and failure, as `Cloudflare_runtime.Log.event`s
-  (request headers, and so credentials, are never included; secrets in
-  query parameters are replaced, `Api.log_redact`). `Cloudflare_runtime.Log.to_stderr` prints them.
-  - Without `~log`, `CLOUDFLARE_LOG=debug` prints every event on stderr,
-    and `CLOUDFLARE_LOG=info` only retries and failures.
+**Credentials** come in three forms: an API token
+(`Cloudflare_runtime.Token`), the legacy global API key with its account
+email (`Cloudflare_runtime.key ~email ~key`), or a user service key
+(`Cloudflare_runtime.service_key`), which only the Origin CA certificate
+operations accept.
 
-  ```
-  [cloudflare] GET https://api.cloudflare.com/client/v4/zones: 503 in 0.084s
-  [cloudflare] GET https://api.cloudflare.com/client/v4/zones: attempt 1 failed (HTTP 503; …), retrying in 0.43s
-  ```
-- **User-Agent:** requests send
-  `cloudflare-ocaml/VERSION (OCaml VERSION)`, after the application's own
-  name if given (`~user_agent:"my-tool/1.0"`). An operation's own
-  `User-Agent` header wins.
-- **Services** (KV, R2, D1, Queues, Workers AI over REST) take a client:
-  `Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client`, and likewise with
-  `Cloudflare_services_eio` and `Cloudflare_services_async`. Their
-  requests, streams included, use the client's settings.
-- **Per-request headers and query parameters** need no option:
-  operations are records, so `{ op with headers = ... }` adds headers and
-  `{ op with query = ... }` adds parameters.
+**`Client.from_env`** reads the same environment variables as
+Cloudflare's official SDKs: `CLOUDFLARE_API_TOKEN`, or
+`CLOUDFLARE_API_KEY` with `CLOUDFLARE_EMAIL`, or
+`CLOUDFLARE_API_USER_SERVICE_KEY`. It raises `Failure` when none is set.
+`CLOUDFLARE_BASE_URL` sends the requests elsewhere, to a mock server for
+instance. In a Worker, pass `~getenv:(Cloudflare_worker.var env)` to read
+the Worker's variables and secrets instead.
 
-## Eio and Async
+**Logging.** Set `CLOUDFLARE_LOG=debug` to see every request on stderr,
+or `CLOUDFLARE_LOG=info` to see only retries and failures:
 
-`Cloudflare_eio` and `Cloudflare_async` run the same operations natively,
-with the same retries, timeouts and streaming as `Cloudflare_lwt`. All
-three raise `Cloudflare_runtime.Error` (`Cloudflare_lwt.Error` is the same
-exception), and share `Cloudflare_runtime.Retry`.
+```
+[cloudflare] GET https://api.cloudflare.com/client/v4/zones: 503 in 0.084s
+[cloudflare] GET https://api.cloudflare.com/client/v4/zones: attempt 1 failed (HTTP 503; …), retrying in 0.43s
+```
+
+To handle the events yourself, pass `~log` to a client or to a runner
+function. Logs never contain request headers, so they never contain
+credentials.
+
+**Extra headers.** Every runner function takes `?headers`, added to the
+operation's own.
+
+## Connections
+
+How connections are reused depends on the backend:
+
+- The libcurl backends (`openapi-lwt-curl`, and Async's) share a pool of
+  connections within a program, and send concurrent requests to the same
+  host over one HTTP/2 connection. Requests that must not be sent twice
+  (with `~idempotent:false`) and streamed uploads get a connection of
+  their own.
+- In a Worker, `fetch` manages its own connections.
+- The cohttp and Eio backends open a connection for each request.
+
+## Eio
+
+`Cloudflare_eio` runs the same operations in direct style. Its functions
+take a connection value made from Eio's network and clock:
 
 ```ocaml
-(* Eio: direct style; a connection holds the network, the clock and TLS. *)
-Eio_main.run @@ fun env ->
-let conn = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
-let zones = Cloudflare_eio.all ~auth conn (Cloudflare_api_zones.list ()) in
-...
-
-(* Async *)
-let%bind zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()) in
-...
+let print_zone_names () =
+  Eio_main.run @@ fun env ->
+  let conn = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  let zones = Cloudflare_eio.all ~auth conn (Cloudflare_api_zones.list ()) in
+  List.iter (fun (z : Cloudflare_api_zones.Zone.t) -> print_endline z.name) zones
 ```
 
-- **Eio** (`cloudflare-api-eio`): cohttp-eio, with TLS from tls-eio,
-  checking certificates against the system's CA certificates
-  (`?authenticator` to change that). `make` seeds mirage-crypto's random
-  number generator if needed.
-  - Requests without a body and downloads connect to the first address
-    the host name resolves to; requests with a body (and uploads) try them
-    in turn.
-  - Each request has its own connection, on a switch that is finished
-    when the request is over.
-  - `download ~auth client op f` calls `f` with the response; its body (an
-    `Eio.Flow.source`) can only be read within `f`. If nothing is read for
-    `timeout` seconds, `f` is cancelled with a timeout error. `upload`
-    reads its body from any `Eio.Flow.source`.
-  - Uploads write the request themselves (through cohttp's IO functors
-    and `Cohttp_eio.Private.IO`): cohttp-eio's client only sends a
-    `Content-Length` with string bodies.
-- **Async** (`cloudflare-api-async`): libcurl, one thread per transfer, as
-  in `openapi-lwt-curl`. cohttp-async is not used: its only TLS
-  path is async_ssl, which does not build against OpenSSL 4.
-  - Catch errors with `Monitor.try_with ~extract_exn:true`.
-  - A timed-out transfer is aborted (curl's progress callback), instead of
-    running on in its thread.
-  - Bodies are `string Pipe.Reader.t`s, with pushback. A download's
-    `transfer` tells whether the body was complete (the pipe ends either
-    way). Closing the pipe aborts the transfer at once.
-- **Services:** `Cloudflare_services_eio` and `Cloudflare_services_async`
-  (packages `cloudflare-services-eio`, `cloudflare-services-async`) give
-  KV, R2, D1, Queues and Workers AI over the REST API:
-  `Cloudflare_services_eio.Kv.v ~account_id ~namespace_id client`, with a
-  `Cloudflare_eio.Client.t`.
-  R2 also streams: `get_stream`/`put_stream`, with flows (Eio) or pipes
-  (Async).
-  - The service interfaces (`Cloudflare_kv.S`, `Cloudflare_r2.S`,
-    `Cloudflare_d1.S`, `Cloudflare_queues.Producer`, `Cloudflare_ai.S`)
-    have an `Io` submodule, the I/O library of the implementation:
-    `Cloudflare_lwt.Io` for `Cloudflare_services_lwt.Kv` and `Cloudflare_worker.Kv`,
-    `Cloudflare_eio.Io` (direct style), `Cloudflare_async.Io`. Code
-    written against `S` and `S.Io` runs with every implementation
-    (`checks/{kv,r2,d1,queue,ai}_check/check.ml`).
-  - Code that uses Lwt with a service must say so:
-    `module F (K : Cloudflare_kv.S with type 'a Io.t = 'a Lwt.t)`.
-  - The REST implementations are functors over a runner
-    (`Cloudflare_runtime.RUNNER`), in `cloudflare-services.rest`, which
-    does not depend on any I/O library. `Cloudflare_services_lwt.Kv` and the others are its
-    Lwt instances, with the same interfaces as before.
-- **Checks** (2026-11-28): the fault-injection checks (`native_eio`,
-  `native_async`, now in openapi-gen); `checks/live_check`
-  (DNS pagination, TLS rejections on badssl.com, 64 MiB through R2's
-  REST API and back with and without a length, peak memory 23 MiB with
-  Eio and about 70 MiB with Async, mostly Async itself); the KV, R2, D1
-  and Queues scenarios live with Lwt, Eio and Async (`native`,
-  `native_eio`, `native_async` in `checks/{kv,r2,d1,queue}_check`),
-  and through the bindings in local workerd; the Workers AI scenario
-  once each with Eio and Async (`checks/ai_check`).
+TLS is done by tls-eio, in OCaml, and certificates are checked against
+the system's CA certificates (`?authenticator` changes that). With
+`download`, you read the body inside the function you pass, which is
+cancelled if nothing is read for `timeout` seconds. `upload` reads its
+body from any `Eio.Flow.source`.
+
+## Async
+
+`Cloudflare_async` returns Async deferreds, and uses libcurl:
+
+```ocaml
+let zone_names () =
+  Async.Deferred.map
+    (Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()))
+    ~f:(List.map (fun (z : Cloudflare_api_zones.Zone.t) -> z.name))
+```
+
+Errors are raised to the current monitor: catch them with
+`Async.Monitor.try_with ~extract_exn:true`. Streamed bodies are
+`string Pipe.Reader.t`s, and closing the pipe aborts the transfer.
+
+## Services: KV, R2, D1, Queues and Workers AI
+
+For a few products, `cloudflare-services-lwt` (and its `-eio` and
+`-async` siblings) offer smaller interfaces than the generated
+operations. They take a client:
+
+```ocaml
+let read_setting ~account_id ~namespace_id key =
+  let client = Cloudflare_lwt.Client.from_env () in
+  let kv = Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client in
+  Cloudflare_services_lwt.Kv.get kv key
+```
+
+The same interfaces exist in a Worker, where they use the Worker's
+bindings rather than the REST API. Code written against them, such as
+`Cloudflare_kv.S`, runs unchanged in both places: see
+[Writing Workers](workers.md).

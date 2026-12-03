@@ -1,5 +1,6 @@
 (lang dune 3.18)
 (using directory-targets 0.1)
+(using mdx 0.4)
 (name cloudflare-ocaml)
 (generate_opam_files true)
 (license ISC)

@@ -60,6 +60,25 @@ All of these were run on 2026-11-27, with read-only or test resources
     - email needs Email Routing on a zone.
 - **`dune test`:** fixture tests of decoding, encoding and request
   building.
+- **Runners against failures** (openapi-gen's `checks/robust`, in its
+  CI): retries, `Retry-After`, timeouts, streamed bodies and early answers,
+  against a fault-injection server, with every runner (curl, cohttp, fetch
+  in node, Eio, Async). Here, `checks/robust_check` checks Cloudflare's
+  instances (the response envelope, the `CLOUDFLARE_*` settings, services
+  through a client), natively and in Workers.
+- **Streaming through R2's REST API** (`checks/stream_rest`): 64 MiB up and
+  back natively, byte-identical, with a peak memory of 23–24 MiB with curl
+  and cohttp; 8 MiB from a Worker, under both compilers. A 20 MB streamed
+  upload with a bad token gets its 401 from a Worker too (2026-11-29).
+- **Eio and Async, live** (`checks/live_check`, 2026-11-28): DNS
+  pagination, TLS rejections on badssl.com, 64 MiB through R2 with and
+  without a length (peak memory 23 MiB with Eio, about 70 MiB with Async,
+  mostly Async itself); the KV, R2, D1 and Queues scenarios with Lwt, Eio
+  and Async (`native`, `native_eio`, `native_async` in
+  `checks/{kv,r2,d1,queue}_check`); Workers AI once each with Eio and
+  Async (`checks/ai_check`).
+- **The guides' examples** (`doc/rest-api.md`) type-check under
+  `dune test`, through mdx.
 - **The examples on the edge** (2026-12-01, release wasm builds, temporary
   resources deleted after): `notes`, `notes_eio` (all routes, the KV cache,
   the queue consumer) and `chat_room` (two users; messages still delivered
