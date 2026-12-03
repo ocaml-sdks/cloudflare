@@ -236,6 +236,16 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   users, and API keys in URLs are in the keys in clear. Google's Logging
   confirms `path_reserved`'s semantics (`a%2Fb` sent as `a%252Fb`, as
   Google's Go client).
+- [ ] From the gcloud session (2026-12-03, its notes in
+  `~/tmp/gcloud/dev/notes/patch-constructors.md`): gcloud generates
+  merge-patch constructors (`type patch`, `patch_jsont`, `patch`,
+  `patch_of`) for 227 schema modules by editing our output as text. Two
+  generator hooks would make it clean: (1) `?extra:(env -> entry ->
+  (string * string) option)` on `Emit.emit_entries` / `Shared.emit_units`
+  appending signature and structure items to a schema module (recursive
+  groups included); (2) an IR type naming another type than a module's
+  `t` (e.g. `Named_ty of string * string` with its codec) instead of a
+  `Profile.scalar`. After the runtime split (same files).
 - [x] `path_reserved`'s docs (fd38a15): RFC 3986's pchar and `/`, not
   RFC 6570's `{+name}`.
 
