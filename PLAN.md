@@ -205,6 +205,18 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   (resumable chunks); 403s classified as rate limits are wrong for Google
   (per-API rules). Done: `Emit`'s global refs (an `Emit.env`, c52d97b),
   403s as rate limits only with GitHub's rules (a6cb80b, e185029).
+- [ ] From the gcloud session (2026-12-03, its notes in
+  `~/tmp/gcloud/dev/notes/generator-pass-2.md`): (1) odoc 3.2.1 cannot
+  resolve `{!Gcloud_runtime.Error}` in a runtime including
+  `Openapi_runtime` (two `Error` exceptions for odoc): the split of
+  `Openapi_runtime` (runners' part: `error`, `exception Error`, `Retry`,
+  `Log`, `Config`, `API`) fixes it; (2) a profile hook for formats of
+  parameters only (gcloud types `uint32` query parameters as `int`,
+  members as `Uint32.t`; today by renaming the format); (3) `Cache.key`'s
+  doc: MD5 does not resist chosen collisions in a store shared between
+  users, and API keys in URLs are in the keys in clear. Google's Logging
+  confirms `path_reserved`'s semantics (`a%2Fb` sent as `a%252Fb`, as
+  Google's Go client).
 - [ ] `path_reserved` keeps only `/` unencoded, while its doc cites RFC
   6570's `{+name}` (which keeps all reserved characters): fix the doc or
   the behaviour.
