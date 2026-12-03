@@ -186,8 +186,9 @@ jobs:
           opam exec -- dune build @doc 2>&1 | grep -v 'openapi_lwt__Openapi_http.cmt' | tee doc-warnings.log
           test ! -s doc-warnings.log
       # The guides' OCaml examples type-check (mdx; definitions only, no
-      # request is sent).
-      - run: opam install mdx
+      # request is sent). They also use the libcurl backend and Async,
+      # which this job's packages do not need.
+      - run: opam install mdx openapi-lwt-curl async
       - run: opam exec -- dune build @doc/runtest
       # Published on GitHub Pages by the pages job (pushes to main).
       - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
