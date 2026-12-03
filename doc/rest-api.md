@@ -314,7 +314,21 @@ let print_zone_names () =
 ```
 
 TLS is done by tls-eio, in OCaml, and certificates are checked against
-the system's CA certificates (`?authenticator` changes that). With
+the system's CA certificates (`?authenticator` changes that).
+
+At the debug level of [Logs](https://erratique.ch/software/logs), the
+`tls` library's source `tls.tracing` dumps the data that goes through
+each TLS connection, the API token and the response bodies included. So
+do not set every Logs source to debug, or keep that one above it:
+
+```ocaml
+let quiet_tls_tracing () =
+  List.iter
+    (fun src -> if Logs.Src.name src = "tls.tracing" then Logs.Src.set_level src (Some Logs.Info))
+    (Logs.Src.list ())
+```
+
+With
 `download`, you read the body inside the function you pass, which is
 cancelled if nothing is read for `timeout` seconds. `upload` reads its
 body from any `Eio.Flow.source`.

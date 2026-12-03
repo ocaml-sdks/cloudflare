@@ -4,7 +4,7 @@
 ; release builds (dune build -p) need neither md2mld nor cmarkit.
 (documentation
  (package cloudflare-api)
- (mld_files index rest_api services workers durable_objects generated_bindings generator checks))
+ (mld_files index rest_api services workers workers_eio durable_objects generated_bindings generator checks))
 
 (rule
  (target rest_api.mld)
@@ -26,6 +26,13 @@
  (mode promote)
  (enabled_if (= %{profile} dev))
  (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../workers.md))))
+
+(rule
+ (target workers_eio.mld)
+ (deps ../workers-eio.md)
+ (mode promote)
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to %{target} (run %{exe:../md2mld.exe} cloudflare-api ../workers-eio.md))))
 
 (rule
  (target durable_objects.mld)

@@ -5,8 +5,8 @@ Cloudflare Workers in OCaml, compiled with js_of_ocaml or wasm_of_ocaml.
 {1 Guides}
 
 The guides are in the documentation of [cloudflare-api]: "Writing
-Workers", "RPC, Durable Objects, Workflows and Containers", "Generated
-Worker bindings", and "Services".
+Workers", "Workers with Eio", "RPC, Durable Objects, Workflows and
+Containers", "Generated Worker bindings", and "Services".
 
 {1 Writing Workers}
 
@@ -26,8 +26,9 @@ Optional direct-style libraries (built when [js_of_ocaml-eio] is installed):
 [cloudflare-worker.eio] ([Cloudflare_worker_eio]),
 [cloudflare-worker.eio.durable-object] ([Cloudflare_durable_object_eio]),
 [cloudflare-worker.eio.flow] ([Cloudflare_worker_eio_flow]), and
-[cloudflare-worker.eio.bindings] ([*_eio] wrappers for the generated bindings,
-HTMLRewriter, Workflows, Email, Tail and rate limiting).
+[cloudflare-worker.eio.bindings] ([Cloudflare_worker_eio_bindings]: the
+generated bindings, HTMLRewriter, Workflows, Email, Tail and rate limiting,
+in direct style).
 
 {1 For writing bindings}
 

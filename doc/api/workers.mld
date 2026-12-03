@@ -1,210 +1,327 @@
 {0 Writing Workers}
 
-Cloudflare Workers in OCaml, compiled with js_of_ocaml or wasm_of_ocaml.
+A {b Worker} is a program that Cloudflare runs on its servers, close to the users, in response to events: HTTP requests, cron triggers, queue messages, emails. Workers are usually written in JavaScript. The [cloudflare-worker] package lets you write them in OCaml, compiled to JavaScript with js_of_ocaml or to WebAssembly with wasm_of_ocaml.
 
-{1 Basics}
+This guide uses Lwt. {{!page-workers_eio} Workers with Eio} shows the same in direct style.
+
+{1 A first Worker}
+
+This Worker answers every request with a greeting:
 
 {@ocaml[
 let () =
   Cloudflare_worker.run
-    ~fetch:(fun req env _ctx ->
-      let open Lwt.Syntax in
-      let* v = Cloudflare_worker.Kv.get (Env.kv env) (Cloudflare_worker.Request.path req) in
-      Lwt.return (Cloudflare_worker.Response.text (Option.value ~default:"not found" v)))
+    ~fetch:(fun req _env _ctx ->
+      Lwt.return (Cloudflare_worker.Response.text ("Hello from " ^ Cloudflare_worker.Request.path req)))
     ()
 ]}
 
-{ul
-{- {b Building:} build the program with js_of_ocaml or wasm_of_ocaml. A dune rule turns the output into a Worker directory with [worker-bundle] (see the {{:../README.md#getting-started} README}, or [examples/kv_counter/dune] and [examples/do_counter/dune]: [dist/] is the wasm build, [dist-js/] the js build). The rule's target is a directory: [dune-project] needs [(using directory-targets 0.1)] (without it, dune says "Unexpected list"). The bundle includes the entry point and the wasm_of_ocaml loader shim ([worker/shim/]).
+[Cloudflare_worker.run] registers the Worker's {b handlers}, the functions that the runtime calls for each event. A [fetch] handler takes the request, the Worker's {b environment} and its execution context, and returns a response. The environment holds the Worker's {b bindings}: the KV namespaces, databases, secrets and other resources that the Worker's configuration gives it access to.
 
-{ul
-{- The entry point waits for OCaml initialisation with a top-level [await]. If initialisation fails, or never calls [Cloudflare_worker.run], the Worker fails to start instead of failing each request. [checks/init_check] shows each case:
+Call [run] once, at the end of the program's initialisation. A Worker that does not call it fails to start.
 
-{ul
-{- wasm, an exception: [Fatal error: exception Failure("…")], then "Top-level await in module is unsettled".}
-{- js, an exception: [OCamlException: OCaml exception during initialisation: Failure("…")]. [worker-bundle] wraps js_of_ocaml output so that the raw exception (an array, shown as "\[object Array\]") becomes a JS [Error].}
-{- [run] never called: "Top-level await in module is unsettled".}
-{- wasm, a module that cannot be instantiated (e.g. a library whose primitives have no wasm implementation, in dev builds): the [LinkError]. The shim reports it: the loader's own promise is not awaited, and workerd fires no [unhandledrejection] event during startup.}}}}}
-{- {b Typed environment:} [cloudflare-gen-env --wrangler wrangler.toml DIR] (from the [cloudflare-gen] package), run in the Worker's project directory, writes [env.ml]/[env.mli], with typed accessors for the Worker's bindings, from [wrangler types]. Bindings with an OCaml implementation get their OCaml types (see "Other bindings" for the list); variables become strings. The project needs wrangler and TypeScript from npm ([npm install --save-dev wrangler typescript]): [cloudflare-gen-env] runs [wrangler types], then its TypeScript extractor with the project's TypeScript. In this repository, [worker/gen-env.sh] does the same. [examples/kv_counter] and [examples/do_counter] use it.}
-{- {b [Cloudflare_worker]:} [run ~fetch ~methods ~scheduled ~queue], [Request] and [Response] (bytes, text, JSON with jsont, streams; [Request.make] and the [Response] accessors for outgoing requests), [fetch], [wait_until], [var], the Cache API ([Cache.default], [open_], [match_], [put], [delete]), WebSockets (see below), and built-in bindings ([Kv], [R2], [D1], [Queues], [Ai], [Service], [Rate_limit], [Analytics_engine]). An exception escaping a handler is logged and answered with a 500.}
-{- {b [Cloudflare_stream]:} JS [ReadableStream]s with Lwt ([iter], [fold], [to_string], [of_chunks]). Streams can be passed through without entering OCaml memory, e.g. from R2 to a response.}
-{- {b Exceptions:} OCaml exceptions never reach JavaScript as raw OCaml values. Raw, they are unreadable there: an array under js_of_ocaml, an opaque [WebAssembly.Exception] under wasm_of_ocaml.
+{1 Building and bundling}
 
-{ul
-{- They become JS [Error]s named [OCamlException], with [Printexc.to_string] as the message ([Cloudflare_stream.js_error_of_exn], [promise_of_lwt]).}
-{- This is applied to handlers, [wait_until] and stream producers.}
-{- [checks/exn_check] shows each case.}
-{- An exception escaping a raw [Js.wrap_callback] is still opaque; fixing that needs js_of_ocaml/wasm_of_ocaml (or [Promise.error_of_exn]) to produce a JS [Error].}}}
-{- {b Global scope:} Workers forbid random number generation, timers and I/O at global scope, i.e. during OCaml module initialisation. Seed [Random] inside handlers ([Cloudflare_lwt] seeds its retry jitter lazily).}
-{- {b Effects mode:} use [--effects=double-translation] for wasm_of_ocaml Workers. With JSPI, effect handlers fail inside request handlers. js_of_ocaml builds use [--effects=disabled].
+Build the program with js_of_ocaml or wasm_of_ocaml, then turn the output into a directory that wrangler can run, with [worker-bundle]. These [dune] rules do both, for the two compilers:
 
-{ul
-{- Released wasm_of_ocaml (6.5.0) only accepts [disabled], [cps], [jspi] and [native] for wasm. Double-translation is on master (js_of_ocaml commit 4fd1fbb61b).}
-{- The libraries themselves use no effect handlers. A program that doesn't either can build with [--effects=disabled] and released wasm_of_ocaml: the KV Worker passes its checks that way.}}}}
+{[
+(executable
+ (name worker)
+ (modes js wasm)
+ (libraries cloudflare-worker openapi-lwt-js lwt)
+ (js_of_ocaml (flags (:standard --effects=disabled)))
+ (wasm_of_ocaml (flags (:standard --effects=double-translation))))
 
-{1 Workers with Eio}
+(rule
+ (targets (dir dist))
+ (deps worker.bc.wasm.js worker.bc.wasm.assets)
+ (action (run %{bin:worker-bundle} worker.bc.wasm.js dist)))
 
-[Cloudflare_worker_eio] ([cloudflare-worker.eio]) writes Workers in direct style, with Eio fibers scheduled by eio_js.
+(rule
+ (targets (dir dist-js))
+ (deps worker.bc.js)
+ (action (run %{bin:worker-bundle} worker.bc.js dist-js)))
+]}
 
-{b Not installable from opam yet.} eio_js ([js_of_ocaml-eio], [eio_js_backend]) is not released, so [cloudflare-worker.eio] and its sublibraries are only built when it is installed by hand, e.g. pinned from {{:https://github.com/vouillon/eio_js} https://github.com/vouillon/eio_js} (branch [js-promise]), as CI does. Without it, [cloudflare-worker] installs without them, and the Eio checks are skipped.
+The rules' targets are directories, so [dune-project] needs [(using directory-targets 0.1)]. Without it, dune reports "Unexpected list". [dist/] then holds the WebAssembly Worker and [dist-js/] the JavaScript one. Point wrangler's [main] at [dist/index.js], the {b entry point}: it loads the OCaml program, waits for its initialisation, and passes each event to its handlers.
+
+{b The effects mode.} Build wasm_of_ocaml Workers with [--effects=double-translation]. With [--effects=jspi], effect handlers fail inside request handlers. Double translation needs js_of_ocaml from its master branch for now: released wasm_of_ocaml (6.5.0) refuses it. The libraries themselves use no effect handlers. A program that uses none either, such as a Lwt Worker, can build with [--effects=disabled] and the released compiler. js_of_ocaml Workers build with [--effects=disabled], or [--effects=cps] with Eio.
+
+[examples/kv_counter] and [examples/do_counter] are complete Workers, with their [dune] and [wrangler.toml] files.
+
+{1 The typed environment}
+
+[cloudflare-gen-env], from the [cloudflare-gen] package, reads the Worker's wrangler configuration and writes an [Env] module, with one function per binding. Run it in the Worker's directory:
+
+{[
+npm install --save-dev wrangler typescript
+cloudflare-gen-env --wrangler wrangler.toml .
+]}
+
+For a configuration with a KV namespace [COUNTS], the generated [env.mli] reads:
 
 {@ocaml[
-module W = Cloudflare_worker_eio
+type t = Cloudflare_worker.env
 
+val counts : t -> Cloudflare_worker.Kv.t
+(** KV namespace [COUNTS]. *)
+]}
+
+[cloudflare-gen-env] runs [wrangler types], then reads its output with the project's TypeScript compiler: hence the two npm packages. Bindings that have an OCaml implementation get their OCaml type: KV, R2, D1, queue producers, Durable Object namespaces, services, Workers AI, Analytics Engine, rate limiters, and the {{!page-generated_bindings} generated bindings}. A variable becomes a string, and any other binding a raw JavaScript value.
+
+Without [Env], [Cloudflare_worker.Kv.of_env env "COUNTS"] gives the same namespace, and [Cloudflare_worker.var env "NAME"] reads a variable or a secret.
+
+{1 Requests and responses}
+
+[Request] reads the request: its method, path, query parameters, headers and body. [Response] builds the answer: text, bytes, JSON or a stream. This handler stores a note sent as JSON, and answers with a 400 when the body does not decode:
+
+{@ocaml[
+type note = { title : string; body : string }
+
+let note_jsont =
+  Jsont.Object.map (fun title body -> { title; body })
+  |> Jsont.Object.mem "title" Jsont.string ~enc:(fun n -> n.title)
+  |> Jsont.Object.mem "body" Jsont.string ~enc:(fun n -> n.body)
+  |> Jsont.Object.finish
+
+let notes req env _ctx =
+  let open Lwt.Syntax in
+  let module W = Cloudflare_worker in
+  match (W.Request.meth req, W.Request.query req "id") with
+  | "PUT", Some id -> (
+      let* body = W.Request.body req in
+      match Cloudflare_runtime.decode_json note_jsont body with
+      | Error msg -> Lwt.return (W.Response.text ~status:400 msg)
+      | Ok note ->
+          let+ () = W.Kv.put_json (Env.kv env) note_jsont id note in
+          W.Response.make ~status:204 "")
+  | "GET", Some id -> (
+      let+ note = W.Kv.get_json (Env.kv env) note_jsont id in
+      match note with
+      | Some note -> W.Response.json note_jsont note
+      | None -> W.Response.text ~status:404 "no such note")
+  | _ -> Lwt.return (W.Response.text ~status:400 "expected GET or PUT, with ?id=")
+]}
+
+JSON goes through {{:https://erratique.ch/software/jsont} jsont} codecs, such as [note_jsont]. [Cloudflare_runtime.decode_json] gives a one-line error with the path of the bad value, such as [Expected string but found number (at .title)], fit for a 400 response. [Request.json] decodes the body too, but raises on failure: use it when a bad body is not the client's error.
+
+{1 Outgoing requests and the Cache API}
+
+[Cloudflare_worker.fetch] sends a request. [Cache] keeps responses in the data centre, keyed by URL. This handler serves a page from the cache, and fetches it on a miss:
+
+{@ocaml[
+let cached_fetch req _env _ctx =
+  let open Lwt.Syntax in
+  let module W = Cloudflare_worker in
+  let cache = W.Cache.default () in
+  let* hit = W.Cache.match_ cache req in
+  match hit with
+  | Some response -> Lwt.return response
+  | None ->
+      let* response = W.fetch (W.Request.make "https://example.com/") in
+      let+ () = W.Cache.put cache req (W.Response.clone response) in
+      response
+]}
+
+A body can be read only once, and [Cache.put] reads it: cache a clone, and send the original. A network failure of [fetch] raises [Cloudflare_lwt.Error]. An HTTP error status is a response like any other.
+
+{1 Streams}
+
+A {b stream} is a JavaScript [ReadableStream] of bytes, wrapped as a [Cloudflare_stream.t]. A stream can go from a source to a response without its bytes entering OCaml's memory. This handler serves an R2 object that way:
+
+{@ocaml[
+let serve_file req env _ctx =
+  let open Lwt.Syntax in
+  let module W = Cloudflare_worker in
+  let+ o = W.R2.get_stream (Env.files env) (W.Request.path req) in
+  match o with
+  | Some (_info, body) -> W.Response.stream body
+  | None -> W.Response.text ~status:404 "not found"
+]}
+
+[Cloudflare_stream] also reads streams chunk by chunk ([iter], [fold], [to_string]), and makes them from OCaml: [of_chunks] takes a function that produces the next chunk on demand, and [of_lwt_stream] an Lwt stream.
+
+{1 Calling the REST API}
+
+In a Worker, [Cloudflare_lwt] sends REST API requests with [fetch]: link [openapi-lwt-js]. This handler reads the API token from the Worker's secret [CLOUDFLARE_API_TOKEN], and lists the zones of the account:
+
+{@ocaml[
+let zones _req env _ctx =
+  let open Lwt.Syntax in
+  let client = Cloudflare_lwt.Client.from_env ~getenv:(Cloudflare_worker.var env) () in
+  let+ zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
+  Cloudflare_worker.Response.text
+    (String.concat "\n" (List.map (fun (z : Cloudflare_api_zones.Zone.t) -> z.name) zones))
+]}
+
+[examples/dns_records] runs the same code natively and in a Worker.
+
+{1 KV, R2, D1, Queues and Workers AI}
+
+[Cloudflare_worker.Kv], [R2], [D1], [Queues] and [Ai] use the Worker's bindings. They implement the interfaces of {{!page-services} Services}, so code written against those runs natively too. [examples/notes] uses four of them: a JSON API on D1, with a KV cache, R2 attachments and a queue.
+
+{1 Other events}
+
+Besides [fetch], [run] takes a [scheduled] handler, called by cron triggers, and a [queue] handler, which consumes batches of queue messages:
+
+{@ocaml[
 let () =
-  W.run
-    ~fetch:(fun req env _ctx ->
-      match W.Kv.get (W.Kv.of_env env "KV") (Cloudflare_worker.Request.path req) with
-      | Some v -> Cloudflare_worker.Response.text v
-      | None -> Cloudflare_worker.Response.text ~status:404 "not found")
+  Cloudflare_worker.run
+    ~scheduled:(fun event _env _ctx ->
+      print_endline ("cron: " ^ event.cron);
+      Lwt.return ())
+    ~queue:(fun batch _env _ctx ->
+      let module B = Cloudflare_worker.Queue_batch in
+      List.iter
+        (fun m ->
+          match (B.message m).body with
+          | `Text s -> print_endline s; B.ack m
+          | _ -> B.retry ~delay_seconds:60 m)
+        (B.messages batch);
+      Lwt.return ())
     ()
 ]}
 
-{ul
-{- {b Handlers} ([run ~fetch ~scheduled ~queue]), [wait_until], [fetch], [await] (JS promises) and [await_lwt] (Lwt code) are in direct style. Each handler call runs in its own group of fibers.}
-{- {b Services:} [Kv], [R2], [D1], [Queues] and [Ai] over the bindings (the same [t]s as [Cloudflare_worker.Kv] and the others, so [cloudflare-gen-env]'s typed environments work as they are), and [Rest.Kv], [Rest.R2], … over the REST API ([fetch]). Their [Io] is direct style, so code written against the service signatures runs with them: [checks/eio_worker_check] runs the KV, R2 and D1 scenarios of [checks/{kv,r2,d1}_check].}
-{- {b Requests and I/O contexts.} Workers tie I/O to the request that does it. eio_js resumes the fibers of a request in that request's own context, even when another request wakes them, e.g. through an [Eio.Promise]: their I/O is still done on behalf of their own request. With Lwt, such a request's [fetch] runs on behalf of the request that woke it, and is cancelled when that request ends.
+A message that the handler neither acknowledges nor retries is acknowledged if the handler succeeds, and retried if it fails. [print_endline] writes to the Worker's logs.
 
-{ul
-{- Waiting is not enough to stay alive: a request with no I/O of its own pending is cancelled as hung, whatever it waits for. Use Durable Objects to coordinate requests.}}}
-{- {b Durable Objects:} [Cloudflare_durable_object_eio] ([cloudflare-worker.eio.durable-object]) calls and implements them in direct style: the API of [Cloudflare_durable_object] with direct-style stubs, storage, alarms, methods ([implement]) and handlers. [create] runs outside any fiber: load state with [State.init].
+The third argument of each handler is the {b execution context}. [Cloudflare_worker.wait_until ctx p] keeps the Worker alive until [p] terminates, after the response is sent: use it for work the response does not wait for, such as logging to another service.
 
-{ul
-{- Inside an object, requests can coordinate: one waits on an [Eio.Promise] of the object, another resolves it, and the woken one then fetches and writes to storage on its own behalf. It is not cancelled as hung while waiting.}
-{- [checks/do_eio_check] runs the scenario of [checks/do_check] (methods, ids, errors, [fetch], storage, SQL, alarms) and this coordination, in local workerd and on the edge (wasm and js). On the edge, the coordination worked in all 10 tries: requests to one object reach the same instance, whatever the isolate of their callers.}}}
-{- {b Streams:} [Stream] reads and writes JavaScript streams from fibers ([reader], [iter], [fold], [to_string], [of_chunks]); [R2.get_stream] and [R2.put_stream] use them.}
-{- {b Also in direct style:} [Request.body] and [json], [Response.body]; [Websocket] (event handlers run in new groups of fibers; [connect]); [Cache]; the Worker's own RPC methods ([Rpc.implement], [run ~methods]) and service bindings ([Service]); [Ai.stream_text] and [Rest.Ai.stream_text], which give the generated text piece by piece; TCP sockets ([Socket]); and the R2 binding's object details, ranged and conditional reads, writes with options, and multipart uploads ([R2]).}
-{- {b The rest of the Workers API:} [cloudflare-worker.eio.bindings] has a direct-style version of each module whose functions use Lwt: of the generated bindings ([Cloudflare_worker_eio_bindings.Vectorize], [Cloudflare_worker_eio_bindings.Workflow], [Cloudflare_worker_eio_bindings.Hyperdrive], …) and of [Cloudflare_html_rewriter], [Cloudflare_workflow] (Workflows written in OCaml), [Cloudflare_email], [Cloudflare_tail] and [Cloudflare_worker.Rate_limit]. [Foo_eio] is [Foo] with its types, where each function returning ['a Lwt.t] returns ['a], and each callback (handlers, Workflow steps) is a direct-style function, run in a new group of fibers for each call. They are generated at build time by [eio-wrap] ([worker/eio/wrap]) from the interfaces: after [gen/gen-workers.sh] adds or removes a binding, [dune build @worker/eio/bindings/runtest] fails and [dune promote] updates the rules. [checks/eio_bindings_check] runs HTMLRewriter, a Workflow, an email handler, sending email, Hyperdrive, Hello World and rate limiting in direct style, and [checks/eio_tail_check] a tail Worker (fed by [checks/tail_check/producer]).}
-{- {b CI} builds the Eio libraries and the Eio Workers (both compilers), with eio_js pinned from its [js-promise] branch until it is released.}
-{- {b Eio flows:} [Cloudflare_worker_eio_flow] ([cloudflare-worker.eio.flow]) turns streams and sockets into Eio flows and back ([of_stream], [to_stream], [of_socket]). It is a library of its own because Eio's flows link cstruct (see below); [checks/eio_flow_check] uses it.}
-{- {b Effects:} build with [--effects=cps] or [--effects=double-translation]. JSPI cannot work, since eio_js resumes fibers from JavaScript callbacks.}
-{- {b Limits.} Direct-style functions must be called from fibers (handlers): outside, waiting raises [Effect.Unhandled].
+{{:#email} Email} and {{:#tail-workers} tail Workers} have handlers of their own, registered by their libraries.
 
-{ul
-{- Under wasm_of_ocaml, cstruct's C primitives are missing: cstruct implements them only in JavaScript, for js_of_ocaml (a fork, {{:https://github.com/ocaml-wasm/ocaml-cstruct} ocaml-wasm/ocaml-cstruct}, branch [wasm], adds them). So [Cstruct.create], [Cstruct.blit*] and [Cstruct.to_string], and the Eio functions that use them on flows (e.g. [Eio.Buf_read]), fail at run time ("not implemented"); [Cloudflare_worker_eio_flow] avoids them, and its [new_buffer] and [buffer_to_string] replace [Cstruct.create] and [Cstruct.to_string].}
-{- Worse, with separately compiled wasm modules (dune's dev profile), a Worker that links cstruct does not start: the cstruct module's imports cannot be resolved, and the Worker fails to start with a [LinkError] ([Import #15 "env" "caml_check_alignment_bigstring": imported function does not match the expected type]). Build Workers that use [Cloudflare_worker_eio_flow] in release mode for wasm. [cloudflare-worker.eio] itself does not link cstruct.}}}
-{- {b Checked} (2026-11-28, local workerd and Cloudflare's edge, wasm with double-translation and js with cps): the KV, R2 and D1 scenarios through the bindings; the KV scenario over REST (live); overlapping requests with sequential and parallel fetches; a request woken by another one through an [Eio.Promise], which then fetches; an exception in a handler (500). Locally also: a streamed response, a 1 MiB upload read as an Eio flow, 1 MiB through R2 streams, the Cache API, RPC methods and [fetch] through a binding of the Worker to itself, a WebSocket echo server (with a node client) and a client of it from the Worker, AI streaming through the binding and over REST, a TCP socket to an echo server, the R2 binding's object options (metadata, checksum, ranges, conditions) and a multipart upload, and Eio flows over a request body, R2 streams and a socket ([checks/eio_flow_check]).
+{1 When a handler fails}
 
-{ul
-{- On the edge, the waiter and the resolver were in the same isolate in 2 tries out of 15; it worked both times. In the others they were in different isolates, which share no memory ([/wait] times out after 4 s). Edge release builds: wasm 170 KiB gzipped, 24 ms startup; js 120 KiB, 16 ms.}}}}
+An exception that escapes a [fetch] handler is logged, and the client gets a 500. One that escapes a [scheduled] or [queue] handler is logged and fails the invocation, so a queue batch is retried.
+
+An OCaml exception never reaches JavaScript as it is: it would be unreadable there, an array under js_of_ocaml and an opaque [WebAssembly.Exception] under wasm_of_ocaml. The libraries turn it into a JavaScript [Error] named [OCamlException], whose message is [Printexc.to_string] of the exception. This applies to handlers, [wait_until] and the streams that OCaml produces. A callback that you wrap yourself with [Js.wrap_callback] does not get this treatment.
+
+{b At startup.} The entry point waits for the OCaml program's initialisation before taking any request. If initialisation raises, or never calls [run], the Worker fails to start, rather than failing each request. The logs show the exception, or "Top-level await in module is unsettled" when [run] was never called.
+
+Workers forbid random numbers, timers and I/O during initialisation, outside any handler. Do these inside handlers, including seeding [Random].
 
 {1 WebSockets}
 
-[Cloudflare_worker.Websocket]:
+A WebSocket server makes a pair of sockets, answers the request with one end, and keeps the other. This one echoes every message:
 
-{ul
-{- {b Server:} [pair ()] gives [(client, server)]. Answer with [Response.websocket client], then [accept server] and handle its events ([on_message], [on_close], [on_error], called one at a time, in order).}
-{- {b Client:} [connect url] sends a request with [Upgrade: websocket] through any [fetch] function, e.g. a Durable Object's [Stub.fetch]. [of_response] takes the socket from a response.}
-{- {b Messages} are [Text of string | Binary of string].
+{@ocaml[
+let echo _req _env _ctx =
+  let module Ws = Cloudflare_worker.Websocket in
+  let client, server = Ws.pair () in
+  Ws.accept server;
+  Ws.on_message server (fun msg -> Ws.send server msg; Lwt.return ());
+  Lwt.return (Cloudflare_worker.Response.websocket client)
+]}
 
-{ul
-{- Accepted sockets get [binaryType = "arraybuffer"]. workerd's default is [Blob], whose content can only be read asynchronously; a binary message read from a Blob came out empty.}}}
-{- {b Hibernation, in Durable Objects:}
+Messages are [Text of string] or [Binary of string]. The [on_message], [on_close] and [on_error] handlers are called one at a time, in order. [send_json] and [json] send and decode JSON messages.
 
-{ul
-{- [State.accept_websocket ?tags] instead of [accept], and [instance ~websocket:(websocket_handlers message)].}
-{- The object can then be evicted while connections stay open. A new instance gets the next events, so per-connection state goes in the socket's attachment ([set_attachment]/[attachment]).}
-{- Also [State.websockets ?tag], [State.tags], and [State.set_websocket_auto_response] (e.g. [ping] → [pong] without waking the object up).}}}
-{- [checks/ws_check] (run [client.mjs] with Node against [wrangler dev]) checks, under both compilers:
+A Worker can be a client too: [Websocket.connect url] sends the request with [Upgrade: websocket]. Its [~fetch] argument sends it elsewhere, such as to a Durable Object.
 
-{ul
-{- text and binary echo, and closing with a code;}
-{- a chat room broadcasting to two clients;}
-{- the auto-response;}
-{- tags and attachments;}
-{- a client leaving;}
-{- an OCaml client through the stub;}
-{- hibernation itself: after 15 s idle, workerd answers with a new instance, and the attachment survived.}}}}
+In a Durable Object, sockets can {b hibernate}: the object is evicted from memory while the connections stay open, and the next message wakes it up. See {{!page-durable_objects} Durable Objects}.
 
 {1 HTMLRewriter}
 
-[Cloudflare_html_rewriter] ([cloudflare-worker.html-rewriter]) rewrites HTML as it streams through a Worker:
+[Cloudflare_html_rewriter] (library [cloudflare-worker.html-rewriter]) rewrites HTML as it streams through the Worker, with CSS selectors. This handler fetches a page, marks its outgoing links [nofollow], and removes its scripts:
 
-{ul
-{- [create () |> on selector ~element ~comments ~text |> on_document ~doctype ~comments ~text ~end_ |> transform response];}
-{- typed [Element], [End_tag], [Text_chunk], [Comment], [Doctype] and [Document_end];}
-{- inserted content is [Text] (escaped), [Html], or a [Stream].}}
+{@ocaml[
+let rewrite req _env _ctx =
+  let open Lwt.Syntax in
+  let module H = Cloudflare_html_rewriter in
+  let rewriter =
+    H.create ()
+    |> H.on "a[href^='http:']" ~element:(fun a ->
+           H.Element.set_attribute a "rel" "nofollow";
+           Lwt.return ())
+    |> H.on "script" ~element:(fun s -> H.Element.remove s; Lwt.return ())
+  in
+  let+ page = Cloudflare_worker.fetch req in
+  H.transform rewriter page
+]}
 
-Handlers return [unit Lwt.t]. The rewriter waits for those still running; a handler whose thread has already terminated returns nothing to JS, so synchronous handlers create no promise. Hand-written: the API is callback-based, which [cloudflare-gen-workers] does not translate.
+Handlers can also wait, for instance for a [fetch]: the rewriter suspends the stream until they are done. Inserted content is [Text], which is escaped, [Html], inserted as it is, or a [Stream]. [on_document] adds handlers for the doctype, comments, text and end of the whole document.
 
-[checks/html_check] checks, under both compilers:
-
-{ul
-{- text replacement, with escaping;}
-{- removing an element, and keeping only its content;}
-{- attributes, and renaming a tag;}
-{- end tags, [:not()] selectors and comments;}
-{- the doctype and the document end;}
-{- a handler that waits, and streamed content;}
-{- a handler that raises: the body fails, with a readable log. On the edge the status (200) is already sent, so the body is cut short where the handler failed;}
-{- an invalid selector.}}
+An exception in a handler makes the response body fail. On Cloudflare, the status and headers are already sent by then, so the client sees a 200 with a body cut short. [wrangler dev] answers with a 500 instead.
 
 {1 Email}
 
-{ul
-{- {b Receiving:} [Cloudflare_email.handle (fun msg env ctx -> …)] registers the Worker's [email] handler.
+A Worker can receive the emails that Cloudflare's Email Routing sends it. [Cloudflare_email] (library [cloudflare-worker.email]) registers the [email] handler. This one rejects spam, and forwards the rest:
 
-{ul
-{- Messages are [Cloudflare_worker_bindings.Incoming_email.t] (generated): [from], [to_], [raw], [set_reject], [forward], [reply] (with a builder) and [reply_message].}
-{- [Cloudflare_email] adds [header], [headers], [raw_string], and [forward ?headers].}}}
-{- {b Sending:} [Cloudflare_worker_bindings.Send_email.send] (a builder) or [send_message] (an [Cloudflare_email_message.t], a raw message). [Cloudflare_email_message.make] constructs the runtime's [EmailMessage] class: the entry point imports it from [cloudflare:email], since OCaml can't import modules.}
-{- [checks/email_check] checks, under both compilers, with messages delivered through wrangler dev's local trigger ([POST /cdn-cgi/local/email]):
+{@ocaml[
+let () =
+  Cloudflare_email.handle (fun msg _env _ctx ->
+      if Cloudflare_email.header msg "subject" = Some "spam" then (
+        Cloudflare_worker_bindings.Incoming_email.set_reject msg "no, thanks";
+        Lwt.return ())
+      else Lwt.map ignore (Cloudflare_email.forward msg "me@example.com"))
+]}
 
-{ul
-{- reading the headers and the raw message;}
-{- rejecting (a 400 with the reason);}
-{- forwarding with an extra header;}
-{- replying;}
-{- [send_message].}}}}
+Call [handle] before [Cloudflare_worker.run]. Messages are [Cloudflare_worker_bindings.Incoming_email.t]s, a {{!page-generated_bindings} generated binding}. They also have [reply], and [raw] for the whole message as a stream.
+
+To send email, use a [send_email] binding. The message is a raw RFC 5322 message, made with [Cloudflare_email_message.make]:
+
+{@ocaml[
+let notify env text =
+  let raw =
+    String.concat "\r\n"
+      [ "From: worker@example.com"; "To: me@example.com"; "Subject: Notification";
+        "Message-ID: <notification@example.com>"; ""; text ]
+  in
+  Lwt.map ignore
+    (Cloudflare_worker_bindings.Send_email.send_message (Env.mail env)
+       (Cloudflare_email_message.make ~from:"worker@example.com" ~to_:"me@example.com" raw))
+]}
 
 {1 Tail Workers}
 
-[Cloudflare_tail.handle (fun items env ctx -> …)] registers the [tail] handler of a Worker named in another Worker's [tail_consumers].
+A {b tail Worker} receives, after each invocation of other Workers, what happened during it: the event, the logs, uncaught exceptions and the outcome. The Workers to watch name it in their [tail_consumers]. This one prints the exceptions:
 
-{ul
-{- After each invocation of that Worker, it receives [Cloudflare_worker_bindings.Trace_item.t]s (generated): the event, logs, uncaught exceptions, outcome, CPU and wall time.}
-{- [checks/tail_check] (a JS producer and the OCaml tail Worker in one [wrangler dev] session) checks, under both compilers, that the event and the logs arrive, with levels and structured arguments.}
-{- wrangler dev's simulation reports no exceptions (and an [ok] outcome) even when the producer throws, and no script name. Those fields are unchecked: tail Workers need the Workers Paid plan, which the test account doesn't have.}}
+{@ocaml[
+let () =
+  Cloudflare_tail.handle (fun items _env _ctx ->
+      let module T = Cloudflare_worker_bindings.Trace_item in
+      List.iter
+        (fun item ->
+          List.iter (fun (e : T.Trace_exception.t) -> prerr_endline e.message) (T.exceptions item))
+        items;
+      Lwt.return ())
+]}
 
 {1 TCP sockets}
 
-[Cloudflare_socket] ([cloudflare-worker.socket]) opens outgoing TCP connections ([connect] from [cloudflare:sockets]), e.g. to a database:
+[Cloudflare_socket] (library [cloudflare-worker.socket]) opens outgoing TCP connections, for instance to a database. This function sends a request and reads the answer until the server closes the connection:
 
 {@ocaml[
-let open Lwt.Syntax in
-let s = Cloudflare_socket.connect "db.example.com:5432" in
-let* () = Cloudflare_socket.write s request in
-let* reply = Cloudflare_socket.read s in   (* the next chunk, or None *)
-...
-Cloudflare_socket.close s
+let ask ~host request =
+  let open Lwt.Syntax in
+  let s = Cloudflare_socket.connect (host ^ ":7") in
+  let* () = Cloudflare_socket.write s request in
+  let* () = Cloudflare_socket.close_write s in
+  let* answer = Cloudflare_socket.read_all s in
+  let+ () = Cloudflare_socket.close s in
+  answer
 ]}
 
-{ul
-{- {b Connecting:} [connect ?secure_transport ?allow_half_open "host:port"], or [connect_to ~hostname ~port ()]. It returns at once; [opened] gives the addresses once connected, and fails if the connection does not succeed (e.g. refused). An invalid address raises right away.}
-{- {b Reading:} [read] (the next chunk of bytes), [read_all] (until the other end closes its side), or [readable], a [Cloudflare_stream.t], e.g. to send as a response body (also after some [read]s: it then has the rest).}
-{- {b Writing:} [write] (bytes as strings), [close_write] (a half close: the other end sees the end of its stream and can still answer), and [close] (both sides; a pending read fails). [closed] waits for the end.}
-{- {b TLS:} [~secure_transport:`On] from the start, or [`Starttls] and then [start_tls ?expected_server_hostname], which returns the new, encrypted socket.}
-{- {b Hyperdrive:} [Cloudflare_worker_bindings.Hyperdrive.connect] returns a [Cloudflare_socket.t] ([Socket] is an external of the generated bindings).}
-{- {b Failures} are [Cloudflare_lwt.Error (Runtime _)]. A refused connection fails [opened] and [closed] with the reason; reads then fail with "Stream was cancelled.". A failed TLS handshake (e.g. a certificate for another name) fails reads and writes with "internal error; reference = …", the reason being only in the Worker's logs.}
-{- {b The entry point} imports [connect] from [cloudflare:sockets] and sets [globalThis.__cloudflare_connect], since OCaml can't import modules.}
-{- {b Local connections:} wrangler dev lets Workers connect to local addresses, [localhost] and [127.0.0.1] alike. Its network allows public and private addresses, loopback included. It trusts the CA certificates in [NODE_EXTRA_CA_CERTS], so a local TLS server can use a certificate from a throwaway CA.}
-{- [checks/socket_check] ([run.sh] starts [echo_server.py] on port 8821 and wrangler dev on port 8822) checks, under both compilers:
+[connect] returns at once. If the connection fails, [opened] and [closed] fail with the reason, and reads fail too. Failures are [Cloudflare_lwt.Error (Runtime msg)]. [close_write] closes this side only: the server sees the end of its input and can still answer.
 
 {ul
-{- writing in pieces, half-closing, reading the echo and the server's trailer, the end of the stream, and closing;}
-{- all 256 byte values, and 256 KiB arriving in several chunks;}
-{- [readable] after a [read], as a response body;}
-{- closing with a read pending, and writing afterwards;}
-{- a refused connection ([127.0.0.1:1]): [opened], [closed], reads and writes, and invalid addresses;}
-{- [localhost] and [127.0.0.1];}
-{- TLS from the start, and STARTTLS (with [expected_server_hostname], and a wrong one);}
-{- [start_tls] on a plain socket;}
-{- [Cloudflare_worker_bindings.Hyperdrive.connect], with a local Hyperdrive configuration pointing to the echo server (with [sslmode=disable], the default, wrangler dev connects directly, without its proxy).}}}}
+{- {b Reading:} [read] gives the next chunk, [read_all] everything until the server closes its side. [readable] gives the incoming bytes as a stream, to pass on as a response body.}
+{- {b TLS:} [connect ~secure_transport:`On] uses TLS from the start. With [`Starttls], [start_tls] upgrades the connection later and returns the new socket. A failed handshake makes reads and writes fail with "internal error", and the reason is only in the Worker's logs.}
+{- {b Hyperdrive:} [Cloudflare_worker_bindings.Hyperdrive.connect] gives a [Cloudflare_socket.t] connected to the database.}}
 
-{1 Other bindings}
+Cloudflare does not allow connections to port 25. Locally, [wrangler dev] lets Workers connect to local addresses, and trusts the CA certificates in [NODE_EXTRA_CA_CERTS], which lets you test TLS against a local server.
 
-{ul
-{- {b Analytics Engine} ([Cloudflare_worker.Analytics_engine.write_data_point ?indexes ?blobs ?doubles]).}
-{- {b Rate limiting} ([Cloudflare_worker.Rate_limit.limit ?delta rl key], [true] if within the limit).}
-{- [checks/ai_check] checks both locally, under both compilers, with [wrangler-local.toml] (the configuration without the AI binding). The limiter allows 3 calls per key, then refuses. The local Analytics Engine accepts everything, even invalid points.}
-{- {b [cloudflare-gen-env] types:} KV, R2, D1, Queue (producer), Durable Object namespace, service ([Fetcher], plus typed RPC modules for TypeScript Workers—see {{!page-durable_objects} RPC and Durable Objects}), AI, Analytics Engine, rate limiter, and all generated bindings from [gen/workers/bindings.json] (see {{!page-generated_bindings} Generated Worker bindings}). Any other binding is a raw JS value.}}
+{1 Analytics Engine and rate limiting}
+
+[Cloudflare_worker] has two more bindings. [Analytics_engine] writes data points to a dataset, which you then query with SQL. [Rate_limit] counts requests per key, and says whether a request is within the limit set in the configuration:
+
+{@ocaml[
+let limited req env _ctx =
+  let open Lwt.Syntax in
+  let module W = Cloudflare_worker in
+  let ip = Option.value (W.Request.header req "cf-connecting-ip") ~default:"unknown" in
+  let* ok = W.Rate_limit.limit (Env.limiter env) ip in
+  W.Analytics_engine.write_data_point (Env.analytics env) ~indexes:[ ip ]
+    ~blobs:[ W.Request.path req ] ~doubles:[ (if ok then 1. else 0.) ];
+  Lwt.return
+    (if ok then W.Response.text "welcome" else W.Response.text ~status:429 "slow down")
+]}
+
+[write_data_point] returns at once, and the point is written in the background.

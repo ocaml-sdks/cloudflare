@@ -16,6 +16,7 @@ with [cloudflare-api-lwt] ([Cloudflare_lwt]), [cloudflare-api-eio] or
    bindings or the REST API.}
 {- {!page-workers}: Cloudflare Workers in OCaml (package
    [cloudflare-worker]).}
+{- {!page-workers_eio}: Workers in direct style, with Eio.}
 {- {!page-durable_objects}: RPC, service bindings, Durable Objects,
    Workflows and Containers.}
 {- {!page-generated_bindings}: Worker bindings generated from the

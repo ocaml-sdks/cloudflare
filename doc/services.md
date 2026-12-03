@@ -1,126 +1,229 @@
 # Services: one interface, two ways in
 
-KV, R2, D1, Queues and Workers AI, over Worker bindings or the REST API.
+KV, R2, D1, Queues and Workers AI can be reached in two ways: through a
+Worker's bindings, or through the REST API, from anywhere. Each service
+has one OCaml interface, implemented both ways, so code written against
+the interface runs in a Worker and natively alike.
 
+| Service | Interface | Bindings | REST API |
+|---|---|---|---|
+| KV | `Cloudflare_kv.S` | `Cloudflare_worker.Kv` | `Cloudflare_services_lwt.Kv` |
+| R2 | `Cloudflare_r2.S` | `Cloudflare_worker.R2` | `Cloudflare_services_lwt.R2` |
+| D1 | `Cloudflare_d1.S` | `Cloudflare_worker.D1` | `Cloudflare_services_lwt.D1` |
+| Queues | `Cloudflare_queues.Producer` | `Cloudflare_worker.Queues` | `Cloudflare_services_lwt.Queues` |
+| Workers AI | `Cloudflare_ai.S` | `Cloudflare_worker.Ai` | `Cloudflare_services_lwt.Ai` |
 
-Each signature has an implementation over Worker bindings
-(`Cloudflare_worker.Kv`, ..., in `cloudflare-worker`) and one over the
-REST API, with the same module names for every I/O library:
-`Cloudflare_services_lwt.Kv` (`cloudflare-services-lwt`, which works
-anywhere `Cloudflare_lwt` does), `Cloudflare_services_eio.Kv` and
-`Cloudflare_services_async.Kv` (see [Eio and Async](rest-api.md#eio-and-async)). Code written against the signature, and
-its `Io` submodule (the implementation's I/O library), runs with any of
-them; code that uses Lwt directly constrains it
-(`S with type 'a Io.t = 'a Lwt.t`). Each signature covers what both ways
-support.
+The interfaces are in the `cloudflare-services` package, and the
+bindings in `cloudflare-worker`. The REST implementations with Lwt are
+in `cloudflare-services-lwt`, and work wherever `Cloudflare_lwt` does,
+natively and in Workers. `Cloudflare_services_eio` and
+`Cloudflare_services_async` have the same modules, for Eio and Async.
+[Workers with Eio](workers-eio.md) has them over bindings, in direct
+style.
 
-- **KV** (`Cloudflare_kv.S`): `get`, `get_with_metadata`, `put`, `delete`
-  and `list`. The instances also have `get_json`, `put_json` (values as
-  JSON, with a codec) and `fold_keys` (all keys, following cursors):
-  `Cloudflare_kv.Ext`, which `Cloudflare_kv.Make` derives from any
-  implementation of `S`.
-  - `list` limits must be between 10 and 1000, because the REST API rejects
-    smaller ones.
-  - KV is eventually consistent. A read just after a delete can still see
-    the old value, and on the edge so can the binding's `list`.
-- **R2** (`Cloudflare_r2.S`): `head`, `get`, `put ?content_type`, `delete`,
-  `list ?prefix ?delimiter`.
-  - Custom metadata exists only on the binding (`put_with_metadata`).
-    Streaming is outside the signature, in each implementation's own
-    terms: `Cloudflare_worker.R2` (JS streams), `Cloudflare_services_lwt.R2` (`Lwt_stream`),
-    `Cloudflare_services_eio.R2` (flows), `Cloudflare_services_async.R2`
-    (pipes).
-  - The binding also has:
-    - `head_object`, with everything R2 knows about an object
-      (`object_info`): version, HTTP etag, upload time, storage class,
-      checksums, HTTP metadata (content type, language, disposition and
-      encoding, cache control and expiry) and custom metadata;
-    - `get_object` and `get_object_stream`, with a `range` (offset and
-      length, or a suffix) and a precondition (`only_if`: etag matches or
-      not, uploaded before or after). The result tells a missing object
-      from a failed precondition;
-    - `put_object` and `put_object_stream`, with HTTP and custom metadata,
-      a checksum (MD5 or SHA-1, -256, -384, -512) and a precondition. A
-      body that does not match its checksum is rejected; a failed
-      precondition stores nothing and gives `None`;
-    - `Multipart`: create, resume by key and upload id, upload parts (as
-      bytes or streams), complete, abort. Parts other than the last must be
-      at least 5 MiB.
-  - Sizes and times are floats, since they can exceed wasm_of_ocaml's
-    31-bit ints. Times are milliseconds since the Unix epoch.
-  - `checks/r2_extra_check` checks these locally, under both compilers
-    (2026-11-28). wrangler's simulation enforces checksums, preconditions
-    (including `"*"` etags) and the minimum part size, and rejects ranges
-    starting past the end. It leaves the storage class empty.
-- **D1** (`Cloudflare_d1.S`): `all` and `first` decode rows with a jsont
-  codec, plus `run` and `batch` (one transaction).
-  - REST accepts typed parameters, although the spec only declares
-    strings.
+## Code that runs everywhere
 
-- **Queues** (`Cloudflare_queues.Producer`): `send` and `send_batch` of
-  text or JSON payloads, over the binding (`Cloudflare_worker.Queues`, plus
-  `send_bytes`) or REST (`Cloudflare_services_lwt.Queues`). The instances
-  also have `send_json` and `send_batch_json`, with a codec
-  (`Cloudflare_queues.Producer_ext`, `Make_producer`), and
-  `Cloudflare_queues.json codec message` decodes a received message.
-  - Consumers are a Worker `queue` handler (`Cloudflare_worker.run ~queue`,
-    with `Queue_batch` for per-message `ack`/`retry`), or an HTTP pull
-    consumer (`Cloudflare_services_lwt.Queues.pull`/`ack`).
-  - Both give the same message type, whose `attempts` starts at 1. The REST
-    API counts previous attempts from 0; `Cloudflare_services_lwt.Queues` adds 1.
-  - `checks/queue_check` checks the Worker producer and consumer locally
-    (text, JSON, bytes, a batch, a retry), and REST push and pull live
-    (queue `ocaml-cloudflare-queue-check`).
-
-- **Workers AI** (`Cloudflare_ai.S`): `run` with a `Model.t` (a name and
-  jsont codecs for its input and output), `run_json` for any model, and
-  `run_bytes` for binary outputs (images, audio).
-  - It works over the binding (`Cloudflare_worker.Ai`) or REST (`Cloudflare_services_lwt.Ai`,
-    `POST /accounts/{id}/ai/run/{model}`).
-  - `Text_generation` (chat messages, `max_tokens`, `seed`) and
-    `Embeddings` cover common tasks. Text generation decodes both output
-    formats: `{"response": …}` (older models) and OpenAI's chat completions
-    (`choices[0].message.content`, newer ones).
-  - `Cloudflare_worker.Ai.stream_text` and `Cloudflare_services_lwt.Ai.stream_text` stream generated
-    text, chunk by chunk (`string Lwt_stream.t`), from the model's
-    server-sent events (`Cloudflare_ai.Text_stream`). They're outside
-    `Cloudflare_ai.S`, so each implementation has its own:
-    `Cloudflare_services_eio.Ai.stream_text` (a callback),
-    `Cloudflare_services_async.Ai.stream_text` (a pipe), and in Workers
-    with Eio, `Cloudflare_worker_eio.Ai.stream_text` and
-    `Rest.Ai.stream_text` (pull functions).
-  - Calls are billed, also from `wrangler dev`, where the binding is
-    always remote.
-  - `checks/ai_check` ran live on 2026-11-28: text generation (granite
-    4.0 micro), embeddings, a sentiment model through `run_json`, and an
-    unknown model. It ran natively over REST, and through the binding and
-    over REST from a Worker (js and wasm), with identical results.
-    Streamed text (7 chunks) and `run_bytes` (speech from
-    `@cf/deepgram/aura-1`, an MP3) were also checked live, the same three
-    ways, under both compilers. `test/test_ai_rest` checks the requests,
-    the decoding of both output formats, and the event parser.
-  - Model names can work over REST but not through the binding:
-    `@cf/meta/llama-3.1-8b-instruct` still answers over REST, but the
-    binding maps it to a deprecated variant (error 5028).
-
-**Dropping down to the generated layer.** The REST implementations expose
-what they are built on: their client (`client`), their identifiers
-(`account_id`, `namespace_id`, `bucket`, ...), and the operations they run
-(`Kv.get_op`, `put_op`, `delete_op`, `list_op`, `D1.query_op`,
-`batch_op`, `Queues.send_op`, `pull_op`, `ack_op`, `R2.get_op`,
-`Ai.model_op`, ...). An operation can be changed (other headers, query
-parameters, response decoding) and run with the runner's `Client.run`, as
-can any other operation of the generated API (`Cloudflare_api_kv`, ...):
+Each interface has an `Io` module: the I/O library of the
+implementation. Code that uses only `Io` works with any implementation.
+This counter is a functor over `Cloudflare_kv.S`:
 
 ```ocaml
-let kv = Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client in
-(* The value with its response headers, with no retries. *)
-let op = { (Cloudflare_services_lwt.Kv.get_op kv key) with response = Cloudflare_runtime.Raw } in
-Cloudflare_lwt.Client.run ~retry:Cloudflare_lwt.no_retry (Cloudflare_services_lwt.Kv.client kv) op
+module Visits (Kv : Cloudflare_kv.S) = struct
+  let ( let* ) = Kv.Io.bind
+
+  let count kv path =
+    let key = "visits:" ^ path in
+    let* n = Kv.get kv key in
+    let n = 1 + Option.value ~default:0 (Option.bind n int_of_string_opt) in
+    let* () = Kv.put kv key (string_of_int n) in
+    Kv.Io.return n
+end
 ```
 
-The signatures are `Cloudflare_services_rest.Kv.S` and the others, shared
-by every instance; `test/test_service_ops` pins the requests.
+Natively, apply it to the REST implementation. A namespace is made from
+its identifiers and a client, which holds the credentials and settings
+(see [The REST API](rest-api.md#clients-credentials-and-logging)):
 
-`checks/{kv,r2,d1,queue,ai}_check/check.ml` is one scenario per service, run
-through each implementation and in each environment (see [Checks](checks.md)).
+```ocaml
+module Rest_visits = Visits (Cloudflare_services_lwt.Kv)
+
+let count_visit ~account_id ~namespace_id path =
+  let client = Cloudflare_lwt.Client.from_env () in
+  Rest_visits.count (Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client) path
+```
+
+In a Worker, `Visits (Cloudflare_worker.Kv)` uses the Worker's KV binding
+instead. With Eio, `Visits (Cloudflare_services_eio.Kv)` runs in direct
+style:
+
+```ocaml
+module Eio_visits = Visits (Cloudflare_services_eio.Kv)
+
+let count_visit_eio conn ~account_id ~namespace_id path =
+  let client = Cloudflare_eio.Client.from_env conn in
+  Eio_visits.count (Cloudflare_services_eio.Kv.v ~account_id ~namespace_id client) path
+```
+
+Code that is not generic can still use any Lwt implementation, binding
+or REST: it then works with `Cloudflare_kv.S with type 'a Io.t = 'a Lwt.t`.
+
+The interfaces cover what both ways support. Each implementation has a
+few more functions of its own, listed below.
+
+## KV
+
+`get`, `put`, `delete` and `list` read and write values, which are byte
+strings. `get_with_metadata` also returns the metadata stored with a
+value. The implementations also have JSON helpers, `get_json` and
+`put_json`, and `fold_keys`, which goes over all the keys of a namespace:
+
+```ocaml
+let all_keys kv =
+  Cloudflare_services_lwt.Kv.fold_keys kv ~prefix:"visits:"
+    (fun acc (k : Cloudflare_kv.key) -> Lwt.return (k.name :: acc))
+    []
+```
+
+`Cloudflare_kv.Make` gives these helpers to any other implementation of
+`Cloudflare_kv.S`.
+
+KV is eventually consistent: a read just after a write or a delete can
+still see the old value. `list` takes a `limit` between 10 and 1000,
+because the REST API rejects smaller ones.
+
+## R2
+
+`head`, `get`, `put`, `delete` and `list` work on objects held in
+memory, as strings. For large objects, each implementation streams in
+its own terms: JavaScript streams in Workers, `Lwt_stream`s with Lwt,
+flows with Eio and pipes with Async. This copies an object to a local
+file without holding it in memory:
+
+```ocaml
+let download bucket key file =
+  let open Lwt.Syntax in
+  let* o = Cloudflare_services_lwt.R2.get_stream bucket key in
+  match o with
+  | None -> Lwt.return false
+  | Some (_info, d) ->
+      let+ () = Lwt_io.with_file ~mode:Output file (fun oc -> Lwt_stream.iter_s (Lwt_io.write oc) d.body) in
+      true
+```
+
+`examples/r2_copy` copies files both ways.
+
+Sizes are floats, since they can exceed the 31-bit integers of
+wasm_of_ocaml.
+
+The binding, `Cloudflare_worker.R2`, has more:
+
+- `put_with_metadata`, for custom metadata;
+- `head_object`, with everything R2 knows about an object: version,
+  upload time, storage class, checksums, HTTP and custom metadata;
+- `get_object` and `get_object_stream`, which read a range of bytes, or
+  only if a condition holds on the etag or upload time;
+- `put_object` and `put_object_stream`, with metadata, a checksum that R2
+  verifies, and a condition;
+- `Multipart`, for uploads in parts of at least 5 MiB, except the last.
+
+## D1
+
+D1 is a SQLite database. `all` and `first` decode rows with a jsont
+codec, `run` runs a statement, and `batch` runs several statements in
+one transaction:
+
+```ocaml
+type user = { id : float; name : string }
+
+let user_jsont =
+  Jsont.Object.map (fun id name -> { id; name })
+  |> Jsont.Object.mem "id" Jsont.number ~enc:(fun u -> u.id)
+  |> Jsont.Object.mem "name" Jsont.string ~enc:(fun u -> u.name)
+  |> Jsont.Object.finish
+
+let users_named db name =
+  Cloudflare_services_lwt.D1.all ~params:[ Text name ] db user_jsont "SELECT id, name FROM users WHERE name = ?"
+```
+
+A row is decoded from a JSON object whose members are the columns.
+Numbers such as row ids are floats, since they can exceed the integers
+of wasm_of_ocaml.
+
+## Queues
+
+Producers send text or JSON messages, one at a time with `send` or by
+batches of at most 100 with `send_batch`. `send_json` encodes a value
+with a codec:
+
+```ocaml
+let notify queue user = Cloudflare_services_lwt.Queues.send_json queue user_jsont user
+```
+
+The binding can also send raw bytes, with `send_bytes`.
+
+There are two kinds of consumers. A Worker consumes a queue with a
+`queue` handler (see [Writing Workers](workers.md#other-events)).
+Elsewhere, a program pulls messages over the REST API, then acknowledges
+them:
+
+```ocaml
+let consume queue =
+  let open Lwt.Syntax in
+  let module Q = Cloudflare_services_lwt.Queues in
+  let* messages = Q.pull ~batch_size:10 queue in
+  List.iter (fun (m, _) -> print_endline (Cloudflare_queues.json user_jsont m).name) messages;
+  Q.ack queue (List.map snd messages)
+```
+
+Both kinds of consumers get the same message type.
+`Cloudflare_queues.json` decodes its body. Its `attempts` counts
+deliveries, starting at 1.
+
+## Workers AI
+
+`run` runs a model, described by a `Cloudflare_ai.Model.t`: its name and
+the codecs of its input and output. `Text_generation` and `Embeddings`
+describe the common models; `run_json` runs any model with JSON input
+and output, and `run_bytes` those whose output is binary, such as speech:
+
+```ocaml
+let ask ai question =
+  let open Lwt.Syntax in
+  let module Tg = Cloudflare_ai.Text_generation in
+  let+ out =
+    Cloudflare_services_lwt.Ai.run ai
+      (Tg.model "@cf/ibm-granite/granite-4.0-h-micro")
+      (Tg.input ~max_tokens:100 [ { role = "user"; content = question } ])
+  in
+  out.response
+```
+
+Text generation decodes both output formats: older models answer with
+`{"response": …}`, newer ones with OpenAI's chat completions.
+
+`stream_text` gives the generated text as the model produces it, chunk
+by chunk. It is outside the interface, and each implementation returns
+it in its own terms: an `Lwt_stream` with Lwt, a callback with Eio, a
+pipe with Async.
+
+Calls to Workers AI are billed, including from `wrangler dev`, where the
+binding always reaches Cloudflare.
+
+## Below the services: the generated operations
+
+The REST implementations are built on the generated REST API, and give
+access to it. Each exposes its client, its identifiers, such as
+`account_id` and `namespace_id`, and the operations it runs:
+`Kv.get_op`, `D1.query_op`, `Queues.send_op`, and so on. An operation is
+a record, so you can change it before running it with the runner's
+`Client.run`. This reads a value with its response headers:
+
+```ocaml
+let get_with_headers kv key =
+  let op = { (Cloudflare_services_lwt.Kv.get_op kv key) with response = Cloudflare_runtime.Raw } in
+  Cloudflare_lwt.Client.run (Cloudflare_services_lwt.Kv.client kv) op
+```
+
+The client also runs any other operation, for instance from
+`Cloudflare_api_kv`. Every instance has the same signature,
+`Cloudflare_services_rest.Kv.S` for KV, whatever its I/O library.

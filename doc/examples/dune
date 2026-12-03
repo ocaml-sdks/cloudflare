@@ -1,0 +1,66 @@
+; The OCaml examples of the Worker guides, type-checked by `dune build
+; @doc/runtest`. They use js_of_ocaml libraries, which do not load in the
+; native toplevel that mdx uses (see ../dune). So `ocaml-mdx pp` extracts
+; each guide's ```ocaml blocks (all but those labelled `skip`) into a
+; module, compiled as bytecode against cloudflare-worker. A block that
+; stops compiling fails the build, with the guide's line number. env.ml
+; stands for the Env module that cloudflare-gen-env generates. Only in the
+; dev profile, like the mdx stanza.
+
+(library
+ (name doc_examples_env)
+ (wrapped false)
+ (modules env)
+ (modes byte)
+ (enabled_if (= %{profile} dev))
+ (libraries cloudflare-worker cloudflare-worker.bindings cloudflare-worker.durable-object))
+
+(rule
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to workers_md.ml (run ocaml-mdx pp %{dep:../workers.md}))))
+
+(rule
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to durable_objects_md.ml (run ocaml-mdx pp %{dep:../durable-objects.md}))))
+
+(rule
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to generated_bindings_md.ml (run ocaml-mdx pp %{dep:../generated-bindings.md}))))
+
+(library
+ (name doc_worker_examples)
+ (modules workers_md durable_objects_md generated_bindings_md)
+ (modes byte)
+ (enabled_if (= %{profile} dev))
+ (libraries doc_examples_env cloudflare-worker cloudflare-worker.bindings cloudflare-worker.html-rewriter
+  cloudflare-worker.email cloudflare-worker.email-message cloudflare-worker.tail cloudflare-worker.socket
+  cloudflare-worker.stream cloudflare-worker.rpc cloudflare-worker.durable-object cloudflare-worker.workflow
+  cloudflare-api-lwt cloudflare-api.zones cloudflare-api.runtime openapi-lwt-js lwt jsont))
+
+(rule
+ (alias runtest)
+ (enabled_if (= %{profile} dev))
+ (deps doc_worker_examples.cma)
+ (action (progn)))
+
+; Workers with Eio: only when eio_js (js_of_ocaml-eio) is installed, like
+; cloudflare-worker.eio.
+
+(rule
+ (enabled_if (= %{profile} dev))
+ (action (with-stdout-to workers_eio_md.ml (run ocaml-mdx pp %{dep:../workers-eio.md}))))
+
+(library
+ (name doc_worker_eio_examples)
+ (modules workers_eio_md)
+ (modes byte)
+ (optional)
+ (enabled_if (= %{profile} dev))
+ (libraries doc_examples_env cloudflare-worker cloudflare-worker.eio cloudflare-worker.eio.durable-object
+  cloudflare-api-lwt openapi-lwt-js eio jsont))
+
+(rule
+ (alias runtest)
+ (enabled_if (and (= %{profile} dev) %{lib-available:cloudflare-worker.eio}))
+ (deps doc_worker_eio_examples.cma)
+ (action (progn)))
