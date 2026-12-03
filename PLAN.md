@@ -135,7 +135,7 @@ redirects, pacing, Stripe's error fields.
   nothing to do in the runtime beyond reporting them, but say so in the
   docs. A private resource without access may be a 404, not a 403.
 
-### GraphQL (GitHub)
+### GraphQL (GitHub, Cloudflare)
 
 Not OpenAPI: `POST https://api.github.com/graphql` with
 `{"query", "variables"}`, answering `{"data", "errors"}`, HTTP 200 even
@@ -161,6 +161,16 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
 - [ ] Milestone 2: the generator from GitHub's schema (`Node` support
   only where the schema has it, `@oneOf` inputs as variants), then the
   executor with a provider policy (milestone 4).
+- [ ] Cloudflare's GraphQL Analytics API (`POST /client/v4/graphql`, not
+  in the OpenAPI spec) as milestone 2's second target, introspected
+  2026-12-03 (`~/tmp/openapi-scratch/cf-graphql/`: schema.json, 13.8 MB,
+  and findings.md): 2,274 types, `viewer` → `accounts`/`zones`/
+  `organizations` → 334 datasets (lists with `filter`, `limit`, `orderBy`;
+  no connections); filter inputs of up to 946 fields (about 90 dimensions
+  × `eq`/`neq`/`gt`/`geq`/`lt`/`leq`/`in`/`notin`/`like`/`ilike`/`has`,
+  plus `AND`/`OR`), which want a predicate DSL rather than a `make`;
+  lowercase scalars (`uint64`, `Date`, `Time`); `cost` and `budget` fields
+  for pacing. Usable by hand today with `graphql-select-openapi`.
 
 ### Integers on js_of_ocaml and wasm_of_ocaml
 
