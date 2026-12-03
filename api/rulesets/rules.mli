@@ -72,13 +72,15 @@ end
 module Rule_exposed_credential_check : sig
   type t = {
     password_expression : string;
-        (** An expression that selects the password used in the credentials check.
-
-Example: [url_decode(http.request.body.form[\\"password\\"][0])]. *)
+        [@ocaml.doc
+          "An expression that selects the password used in the credentials \
+           check.\n\n\
+           Example: [url_decode(http.request.body.form[\\\"password\\\"][0])]."]
     username_expression : string;
-        (** An expression that selects the user ID used in the credentials check.
-
-Example: [url_decode(http.request.body.form[\\"username\\"][0])]. *)
+        [@ocaml.doc
+          "An expression that selects the user ID used in the credentials \
+           check.\n\n\
+           Example: [url_decode(http.request.body.form[\\\"username\\\"][0])]."]
   }
 
   val jsont : t Jsont.t

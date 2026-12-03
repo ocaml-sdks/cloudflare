@@ -100,7 +100,7 @@ Example: [disabled]. *)
 {- Provide an empty array [[]] to clear all expressions on update.}
 {- Invalid expressions will result in a 10400 Bad Request with details in the [messages] array.}}
 
-Example: [["http.request.body.form[\\"username\\"][0]","lookup_json_string(http.request.body.raw, \\"username\\")"]]. *)
+Example: [["http.request.body.form[\"username\"][0]","lookup_json_string(http.request.body.raw, \"username\")"]]. *)
   }
 
   val jsont : t Jsont.t

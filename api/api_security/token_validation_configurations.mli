@@ -182,7 +182,7 @@ module Token_configuration : sig
     last_updated : Ptime.t option;
     title : string;  (** Example: [Example Token Validation Configuration]. *)
     token_sources : string list;
-        (** Example: [["http.request.headers[\\"x-auth\\"][0]","http.request.cookies[\\"Authorization\\"][0]"]]. *)
+        (** Example: [["http.request.headers[\"x-auth\"][0]","http.request.cookies[\"Authorization\"][0]"]]. *)
     token_type : string;  (** Example: [JWT]. *)
   }
 
@@ -263,7 +263,7 @@ module Create_body : sig
         (** Example: [Long description for Token Validation Configuration]. *)
     title : string;  (** Example: [Example Token Validation Configuration]. *)
     token_sources : string list;
-        (** Example: [["http.request.headers[\\"x-auth\\"][0]","http.request.cookies[\\"Authorization\\"][0]"]]. *)
+        (** Example: [["http.request.headers[\"x-auth\"][0]","http.request.cookies[\"Authorization\"][0]"]]. *)
     token_type : string;  (** Example: [JWT]. *)
   }
 
@@ -289,7 +289,7 @@ module Edit_body : sig
     title : string option;
         (** Example: [Example Token Validation Configuration]. *)
     token_sources : string list option;
-        (** Example: [["http.request.headers[\\"x-auth\\"][0]","http.request.cookies[\\"Authorization\\"][0]"]]. *)
+        (** Example: [["http.request.headers[\"x-auth\"][0]","http.request.cookies[\"Authorization\"][0]"]]. *)
   }
 
   val jsont : t Jsont.t
@@ -313,7 +313,7 @@ module Edit_result : sig
     title : string option;
         (** Example: [Example Token Validation Configuration]. *)
     token_sources : string list option;
-        (** Example: [["http.request.headers[\\"x-auth\\"][0]","http.request.cookies[\\"Authorization\\"][0]"]]. *)
+        (** Example: [["http.request.headers[\"x-auth\"][0]","http.request.cookies[\"Authorization\"][0]"]]. *)
   }
 
   val jsont : t Jsont.t

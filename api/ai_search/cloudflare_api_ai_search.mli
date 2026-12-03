@@ -1267,11 +1267,11 @@ module Create_body_source_params : sig
     exclude_items : string list option;
         (** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 
-Example: [["/admin/**","/private/**","**\\\\temp\\\\**"]]. *)
+Example: [["/admin/**","/private/**","**\\temp\\**"]]. *)
     include_items : string list option;
         (** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
 
-Example: [["/blog/**","/docs/**/*.html","**\\\\blog\\\\**.html"]]. *)
+Example: [["/blog/**","/docs/**/*.html","**\\blog\\**.html"]]. *)
     prefix : string option;
     r2_jurisdiction : string option;
     web_crawler : Create_body_source_params_web_crawler.t option;
@@ -1566,11 +1566,11 @@ module Update_body_source_params : sig
     exclude_items : string list option;
         (** List of path patterns to exclude. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /admin/** matches /admin/users and /admin/settings/advanced). Most accounts have a limit of 10 rules; contact support to raise it.
 
-Example: [["/admin/**","/private/**","**\\\\temp\\\\**"]]. *)
+Example: [["/admin/**","/private/**","**\\temp\\**"]]. *)
     include_items : string list option;
         (** List of path patterns to include. Uses micromatch glob syntax: * matches within a path segment, ** matches across path segments (e.g., /blog/** matches /blog/post and /blog/2024/post). Most accounts have a limit of 10 rules; contact support to raise it.
 
-Example: [["/blog/**","/docs/**/*.html","**\\\\blog\\\\**.html"]]. *)
+Example: [["/blog/**","/docs/**/*.html","**\\blog\\**.html"]]. *)
     prefix : string option;
     r2_jurisdiction : string option;
     web_crawler : Create_body_source_params_web_crawler.t option;

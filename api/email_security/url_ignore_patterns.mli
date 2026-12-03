@@ -28,7 +28,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     pattern : string;
         (** Regular expression identifying URLs to exempt from rewriting.
 
-Example: [https://example\\.com/.*]. *)
+Example: [https://example\.com/.*]. *)
   }
 
   val jsont : t Jsont.t
@@ -58,7 +58,7 @@ Example: [Trusted internal redirect service].
     pattern : string;
         (** Regular expression identifying URLs to exempt from rewriting.
 
-Example: [https://example\\.com/.*]. *)
+Example: [https://example\.com/.*]. *)
   }
 
   val jsont : t Jsont.t
@@ -96,7 +96,7 @@ Example: [Trusted internal redirect service].
     pattern : string option;
         (** Regular expression identifying URLs to exempt from rewriting.
 
-Example: [https://example\\.com/.*]. *)
+Example: [https://example\.com/.*]. *)
     id : string;
         (** URL ignore pattern identifier.
 
@@ -123,7 +123,7 @@ Example: [Trusted internal redirect service].
     pattern : string;
         (** Regular expression identifying URLs to exempt from rewriting.
 
-Example: [https://example\\.com/.*]. *)
+Example: [https://example\.com/.*]. *)
     id : string;
         (** URL ignore pattern identifier.
 
@@ -213,7 +213,7 @@ Example: [Trusted internal redirect service].
     pattern : string option;
         (** Regular expression identifying URLs to exempt from rewriting.
 
-Example: [https://example\\.com/.*]. *)
+Example: [https://example\.com/.*]. *)
   }
 
   val jsont : t Jsont.t
