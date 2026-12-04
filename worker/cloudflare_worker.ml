@@ -330,7 +330,7 @@ module Queue_batch = struct
     {
       Cloudflare_queues.id = Js.to_string (Js.Unsafe.get m "id");
       timestamp_ms = Js.float_of_number (Js.Unsafe.meth_call (Js.Unsafe.get m "timestamp") "getTime" [||]);
-      attempts = (if Cloudflare_js.absent attempts then 0 else int_of_float (Cloudflare_js.float attempts));
+      attempts = (if Cloudflare_js.absent attempts then 1 else int_of_float (Cloudflare_js.float attempts));
       body = Queues.body_of_js (Js.Unsafe.get m "body");
     }
 
