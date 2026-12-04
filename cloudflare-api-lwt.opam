@@ -14,8 +14,8 @@ depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
   "cloudflare-api" {= version}
-  "openapi-runtime"
-  "openapi-lwt"
+  "openapi-runtime" {>= "0.1.0"}
+  "openapi-lwt" {>= "0.1.0"}
   "lwt" {>= "5.7.0"}
   "odoc" {with-doc}
 ]

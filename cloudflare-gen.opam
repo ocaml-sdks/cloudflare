@@ -12,7 +12,7 @@ bug-reports: "https://github.com/ocaml-sdks/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
-  "openapi-gen"
+  "openapi-gen" {>= "0.1.0"}
   "cmarkit" {>= "0.3.0"}
   "yojson" {>= "2.0.0"}
   "cloudflare-api" {= version & with-test}

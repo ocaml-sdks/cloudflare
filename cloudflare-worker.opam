@@ -15,7 +15,7 @@ depends: [
   "cloudflare-api" {= version}
   "cloudflare-api-lwt" {= version}
   "cloudflare-services" {= version}
-  "openapi-lwt-js"
+  "openapi-lwt-js" {>= "0.1.0"}
   "js_of_ocaml" {>= "6.4.0"}
   "js_of_ocaml-ppx" {>= "6.4.0"}
   "js_of_ocaml-lwt" {>= "6.4.0"}

@@ -2,7 +2,7 @@
 opam-version: "2.0"
 synopsis: "Run Cloudflare API operations with Async"
 description:
-  "openapi-async (libcurl, run in Async's thread pool) with Cloudflare's base URL, credentials and settings."
+  "openapi-async (libcurl) with Cloudflare's base URL, credentials and settings."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"
@@ -13,8 +13,8 @@ depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
   "cloudflare-api" {= version}
-  "openapi-runtime"
-  "openapi-async"
+  "openapi-runtime" {>= "0.1.0"}
+  "openapi-async" {>= "0.1.0"}
   "odoc" {with-doc}
 ]
 build: [

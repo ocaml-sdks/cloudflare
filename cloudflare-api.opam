@@ -13,7 +13,7 @@ bug-reports: "https://github.com/ocaml-sdks/cloudflare/issues"
 depends: [
   "ocaml" {>= "5.1"}
   "dune" {>= "3.18"}
-  "openapi-runtime"
+  "openapi-runtime" {>= "0.1.0"}
   "jsont" {>= "0.4.0"}
   "bytesrw" {>= "0.1.0"}
   "odoc" {with-doc}

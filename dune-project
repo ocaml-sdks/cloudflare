@@ -1,7 +1,7 @@
 (lang dune 3.18)
 (using directory-targets 0.1)
 (using mdx 0.4)
-(name cloudflare-ocaml)
+(name cloudflare-api)
 (generate_opam_files true)
 (license ISC)
 (authors "Jérôme Vouillon")
@@ -14,25 +14,25 @@
  (name cloudflare-api)
  (synopsis "Bindings for the whole Cloudflare REST API, generated from its OpenAPI specification")
  (description "One library per area of the API (cloudflare-api.dns, cloudflare-api.zones, ...). Operations describe requests and decode responses with jsont codecs, without performing any I/O: run them with cloudflare-api-lwt, cloudflare-api-eio or cloudflare-api-async.")
- (depends (ocaml (>= 5.1)) dune openapi-runtime (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))))
+ (depends (ocaml (>= 5.1)) dune (openapi-runtime (>= 0.1.0)) (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))))
 
 (package
  (name cloudflare-api-lwt)
  (synopsis "Run Cloudflare API operations with Lwt, natively and in Cloudflare Workers")
  (description "openapi-lwt with Cloudflare's base URL, credentials and settings. openapi-lwt is a dune virtual library: link one of openapi-lwt-curl, openapi-lwt-cohttp (native) or openapi-lwt-js (js_of_ocaml / wasm_of_ocaml).")
- (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) openapi-runtime openapi-lwt (lwt (>= 5.7.0))))
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-lwt (>= 0.1.0)) (lwt (>= 5.7.0))))
 
 (package
  (name cloudflare-api-eio)
  (synopsis "Run Cloudflare API operations with Eio (natively)")
  (description "openapi-eio (cohttp-eio, with TLS from tls-eio and the system's CA certificates) with Cloudflare's base URL, credentials and settings.")
- (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) openapi-runtime openapi-eio))
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-eio (>= 0.1.0))))
 
 (package
  (name cloudflare-api-async)
  (synopsis "Run Cloudflare API operations with Async")
- (description "openapi-async (libcurl, run in Async's thread pool) with Cloudflare's base URL, credentials and settings.")
- (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) openapi-runtime openapi-async))
+ (description "openapi-async (libcurl) with Cloudflare's base URL, credentials and settings.")
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (openapi-runtime (>= 0.1.0)) (openapi-async (>= 0.1.0))))
 
 (package
  (name cloudflare-services)
@@ -62,11 +62,11 @@
  (name cloudflare-worker)
  (synopsis "Write Cloudflare Workers in OCaml (js_of_ocaml / wasm_of_ocaml)")
  (description "Handlers (fetch, scheduled, queue, email, tail), requests and responses, streams, the Cache API, WebSockets, Durable Objects (calling them and implementing them in OCaml), Workflows (written in OCaml), Containers, HTMLRewriter, TCP sockets, RPC and service bindings, Worker bindings for KV, R2, D1, Queues, Workers AI, Analytics Engine, rate limiting, and 19 generated runtime bindings (Vectorize, Hyperdrive, Workflows, Secrets Store, Images, Browser Rendering, AI Search, Stream, ...), optional direct-style Eio support (cloudflare-worker.eio*), and worker-bundle, which turns compiled OCaml into a Worker.")
- (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-api-lwt (= :version)) (cloudflare-services (= :version)) openapi-lwt-js (js_of_ocaml (>= 6.4.0)) (js_of_ocaml-ppx (>= 6.4.0)) (js_of_ocaml-lwt (>= 6.4.0)) (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0)) (lwt (>= 5.7.0)))
+ (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-api-lwt (= :version)) (cloudflare-services (= :version)) (openapi-lwt-js (>= 0.1.0)) (js_of_ocaml (>= 6.4.0)) (js_of_ocaml-ppx (>= 6.4.0)) (js_of_ocaml-lwt (>= 6.4.0)) (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0)) (lwt (>= 5.7.0)))
  (depopts js_of_ocaml-eio eio eio_js_backend cstruct))
 
 (package
  (name cloudflare-gen)
  (synopsis "Generator of the Cloudflare API bindings (development tool)")
  (description "Generates cloudflare-api from Cloudflare's OpenAPI specification (gen/gen-api.sh), Worker bindings from the Workers runtime's TypeScript declarations (cloudflare-gen-workers), and typed Worker environments from wrangler configurations (cloudflare-gen-env).")
- (depends (ocaml (>= 5.1)) dune openapi-gen (cmarkit (>= 0.3.0)) (yojson (>= 2.0.0)) (cloudflare-api (and (= :version) :with-test)) (jsont (and (>= 0.4.0) :with-test))))
+ (depends (ocaml (>= 5.1)) dune (openapi-gen (>= 0.1.0)) (cmarkit (>= 0.3.0)) (yojson (>= 2.0.0)) (cloudflare-api (and (= :version) :with-test)) (jsont (and (>= 0.4.0) :with-test))))
