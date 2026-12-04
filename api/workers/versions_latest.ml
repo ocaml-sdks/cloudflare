@@ -39,7 +39,10 @@ module Version_annotations = struct
         Cloudflare_runtime.Patch.value "workers/tag" Jsont.string workers_tag;
       ]
 
-  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Cloudflare_runtime.Patch.diff
+      ~omit:[ [ "workers/triggered_by" ] ]
+      jsont ?before after
 end
 
 module Version_assets_config_html_handling = struct
@@ -3214,7 +3217,23 @@ module Edit_body = struct
           usage_model;
       ]
 
-  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Cloudflare_runtime.Patch.diff
+      ~omit:
+        [
+          [ "annotations"; "workers/triggered_by" ];
+          [ "author_email" ];
+          [ "author_id" ];
+          [ "created_on" ];
+          [ "exports_reconciliation" ];
+          [ "id" ];
+          [ "migration_tag" ];
+          [ "number" ];
+          [ "source" ];
+          [ "startup_time_ms" ];
+          [ "urls" ];
+        ]
+      jsont ?before after
 end
 
 let get ~account_id ~worker_id ?include_ () =

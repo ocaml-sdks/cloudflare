@@ -101,7 +101,10 @@ module Preview_deployment_annotations = struct
         Cloudflare_runtime.Patch.value "workers/tag" Jsont.string workers_tag;
       ]
 
-  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Cloudflare_runtime.Patch.diff
+      ~omit:[ [ "workers/triggered_by" ] ]
+      jsont ?before after
 end
 
 module Assets_config_html_handling = struct
@@ -3135,7 +3138,10 @@ module Preview_deployment_request = struct
           modules;
       ]
 
-  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Cloudflare_runtime.Patch.diff
+      ~omit:[ [ "annotations"; "workers/triggered_by" ] ]
+      jsont ?before after
 end
 
 module Get_include = struct

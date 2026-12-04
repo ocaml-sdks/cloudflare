@@ -1078,7 +1078,10 @@ module Worker_subdomain = struct
           previews_enabled;
       ]
 
-  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Cloudflare_runtime.Patch.diff
+      ~omit:[ [ "preview_url_suffix" ]; [ "url" ] ]
+      jsont ?before after
 end
 
 module Worker = struct
@@ -1453,7 +1456,19 @@ module Edit_body = struct
           tail_consumers;
       ]
 
-  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Cloudflare_runtime.Patch.diff
+      ~omit:
+        [
+          [ "created_on" ];
+          [ "deployed_on" ];
+          [ "id" ];
+          [ "references" ];
+          [ "subdomain"; "preview_url_suffix" ];
+          [ "subdomain"; "url" ];
+          [ "updated_on" ];
+        ]
+      jsont ?before after
 end
 
 let list ~account_id ?page ?per_page ?order_by ?order () =

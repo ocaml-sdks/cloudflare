@@ -640,7 +640,18 @@ module Edit_body = struct
           tail_consumers;
       ]
 
-  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
+  let patch_of ?before after =
+    Cloudflare_runtime.Patch.diff
+      ~omit:
+        [
+          [ "created_on" ];
+          [ "deployed_on" ];
+          [ "id" ];
+          [ "slug" ];
+          [ "updated_on" ];
+          [ "urls" ];
+        ]
+      jsont ?before after
 end
 
 let list ~account_id ~worker_id ?page ?per_page ?order_by ?order ?slug ?name ()
