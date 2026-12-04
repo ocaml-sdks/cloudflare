@@ -52,8 +52,9 @@
         | Error e -> Format.printf "%a@." Graphql_select_openapi.pp_failure e
     ]}
     The options come from the schema: [viewer], [sum] and [dimensions] may
-    be [null], and [Viewer.account] is [None] when the token cannot see the
-    account.
+    be [null], and [Viewer.account] is an option too, though Cloudflare
+    answers an account that the token cannot see with an [authz] error,
+    not with [None].
 
     {b Credentials.} The token needs the permission Account Analytics:
     Read for accounts, and Zone Analytics: Read for zones.
@@ -137,12 +138,13 @@ module Viewer : sig
   val account : account_tag:string -> ('a, account) Graphql_select.Selection.t -> ('a option, t) Graphql_select.Selection.t
   (** [account ~account_tag sel] is the account whose id is [account_tag],
       as [accounts(filter: {accountTag: ...})] gives it, or [None] if the
-      token cannot see it. A query can ask for one account only. *)
+      response has none. An account that the token cannot see is an
+      [authz] error. A query can ask for one account only. *)
 
   val zone : zone_tag:string -> ('a, zone) Graphql_select.Selection.t -> ('a option, t) Graphql_select.Selection.t
   (** [zone ~zone_tag sel] is the zone whose id is [zone_tag], as
-      [zones(filter: {zoneTag: ...})] gives it, or [None] if the token
-      cannot see it. *)
+      [zones(filter: {zoneTag: ...})] gives it, or [None] if the response
+      has none. A zone that the token cannot see is an [authz] error. *)
 end
 
 (** [AccountWorkersInvocationsAdaptive]: a group of Worker invocations. *)

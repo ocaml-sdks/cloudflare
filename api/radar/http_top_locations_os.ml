@@ -518,14 +518,14 @@ module Get_ip_version_item = struct
 end
 
 module Get_tls_version_item = struct
-  type t = Tlsv1_0 | Tlsv1_1 | Tlsv1_2 | Tlsv1_3 | Tlsvquic | Other of string
+  type t = Tlsv1_0 | Tlsv1_1 | Tlsv1_2 | Tlsv1_3 | Tlsv_quic | Other of string
 
   let of_string = function
     | "TLSv1_0" -> Tlsv1_0
     | "TLSv1_1" -> Tlsv1_1
     | "TLSv1_2" -> Tlsv1_2
     | "TLSv1_3" -> Tlsv1_3
-    | "TLSvQUIC" -> Tlsvquic
+    | "TLSvQUIC" -> Tlsv_quic
     | s -> Other s
 
   let to_string = function
@@ -533,7 +533,7 @@ module Get_tls_version_item = struct
     | Tlsv1_1 -> "TLSv1_1"
     | Tlsv1_2 -> "TLSv1_2"
     | Tlsv1_3 -> "TLSv1_3"
-    | Tlsvquic -> "TLSvQUIC"
+    | Tlsv_quic -> "TLSvQUIC"
     | Other s -> s
 
   let jsont =

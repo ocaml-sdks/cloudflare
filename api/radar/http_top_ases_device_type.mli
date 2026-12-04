@@ -372,7 +372,7 @@ module Get_tls_version_item : sig
     | Tlsv1_1
     | Tlsv1_2
     | Tlsv1_3
-    | Tlsvquic
+    | Tlsv_quic
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

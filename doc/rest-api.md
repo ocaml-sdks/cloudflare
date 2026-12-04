@@ -421,10 +421,9 @@ let print_requests ~account_tag =
 the whole as one GraphQL document, with the account, the filter and the
 limit as variables, and decodes the response into the selection's value.
 The options follow the schema, where `viewer`, `dimensions` and `sum` may
-be `null`. The query is `None` inside when the token cannot see the
-account. An error that Cloudflare reports, such as a missing permission,
-comes back as `Error`, with its message and code: `authz` for
-permissions.
+be `null`. An error that Cloudflare reports, such as a missing
+permission or an account that the token cannot see, comes back as
+`Error`, with its message and code: `authz` for permissions.
 
 The schema has more than two thousand types. `Cloudflare_graphql` has
 only a few of them for now, written by hand: the roots, an account and
