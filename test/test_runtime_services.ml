@@ -319,18 +319,41 @@ let test_queues_and_ai_services () =
   in
   Queues.send_batch q_empty [];
   check (!calls = 0) "Queues.send_batch [] short-circuits";
-  (* pull: case-insensitive CF-Content-Type and `Bytes on "bytes" *)
+  (* pull: case-insensitive CF-Content-Type and `Bytes on "bytes", decoded
+     from base64 ("cmF3" is "raw") *)
   let q_pull =
     Queues.v ~account_id:"acc" ~queue_id:"q" (fun _ ->
         ( 200,
           [],
-          {|{"success":true,"errors":[],"messages":[],"result":{"messages":[{"id":"m1","body":"raw","lease_id":"l1","attempts":1,"timestamp_ms":1000,"metadata":{"CF-Content-Type":"bytes"}}]}}|} ))
+          {|{"success":true,"errors":[],"messages":[],"result":{"messages":[{"id":"m1","body":"cmF3","lease_id":"l1","attempts":1,"timestamp_ms":1000,"metadata":{"CF-Content-Type":"bytes"}}]}}|} ))
   in
   let lease =
     match Queues.pull q_pull with
     | [ ({ body = `Bytes "raw"; _ }, l) ] -> l
     | _ -> failwith "expected `Bytes with case-insensitive CF-Content-Type"
   in
+  (* pull: json bodies plain (as seen live) or in base64 (as documented);
+     a bytes body that is not base64 is kept as it is *)
+  let pulled items =
+    let q =
+      Queues.v ~account_id:"acc" ~queue_id:"q" (fun _ ->
+          ( 200,
+            [],
+            Printf.sprintf {|{"success":true,"errors":[],"messages":[],"result":{"messages":[%s]}}|}
+              (String.concat ","
+                 (List.map
+                    (fun (body, ct) ->
+                      Printf.sprintf {|{"id":"m","body":%S,"lease_id":"l","attempts":0,"timestamp_ms":0,"metadata":{"CF-Content-Type":%S}}|}
+                        body ct)
+                    items)) ))
+    in
+    List.map (fun ((m : Cloudflare_queues.message), _) -> m.body) (Queues.pull q)
+  in
+  let json_str j = Result.get_ok (Jsont_bytesrw.encode_string Jsont.json j) in
+  (match pulled [ ({|{"a":1}|}, "json"); ("eyJhIjoxfQ==", "json"); ("not base64!", "bytes"); ("aGk=", "text") ] with
+  | [ `Json a; `Json b; `Bytes "not base64!"; `Text "aGk=" ] ->
+      check (json_str a = {|{"a":1}|} && json_str b = {|{"a":1}|}) "Queues.pull: json bodies, plain or base64"
+  | _ -> failwith "Queues.pull: json bodies plain or base64, bytes not base64 kept, text untouched");
   (* ack warnings raise Runtime error *)
   let q_warn =
     Queues.v ~account_id:"acc" ~queue_id:"q" (fun _ ->

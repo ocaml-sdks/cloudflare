@@ -35,7 +35,8 @@ module type S = sig
       The kind of a message's body follows the content type in its
       metadata, [CF-Content-Type]: [json] gives a [`Json] body, when the
       body parses as JSON, [bytes] a [`Bytes] body, and others a [`Text]
-      body. *)
+      body. A [json] or [bytes] body that arrives in base64, as Cloudflare
+      documents, is decoded. *)
 
   val ack : ?retry:(lease * int option) list -> t -> lease list -> unit Io.t
   (** [ack queue leases] acknowledges the messages of [leases], which are

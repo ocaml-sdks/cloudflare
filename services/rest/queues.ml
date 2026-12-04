@@ -43,8 +43,11 @@ module Make (R : Rt.RUNNER) = struct
   type lease = string
 
   (* Pulled bodies are strings; the content type, when known, is in the
-     metadata ("CF-Content-Type"). JSON bodies are decoded; bytes bodies
-     become [`Bytes]. *)
+     metadata ("CF-Content-Type"). Cloudflare documents json and bytes
+     bodies as base64-encoded, but json bodies sent over REST came back as
+     plain JSON (checks/queue_check, 2026-11-28): a json body is parsed as
+     it is, or else decoded from base64 then parsed, and a bytes body is
+     decoded from base64 when it is valid base64. *)
   let content_type (m : Jsont.json option) =
     match m with
     | Some (Jsont.Object (mems, _)) -> (
@@ -53,12 +56,17 @@ module Make (R : Rt.RUNNER) = struct
         | _ -> None)
     | _ -> None
 
+  let of_base64 s = Result.to_option (Jsont.Json.decode Rt.base64 (Jsont.Json.string s))
+  let parse s = Result.to_option (Jsont_bytesrw.decode_string Jsont.json s)
+
   let body_of (item : Api.Queue_pull_batch_item.t) : Cloudflare_queues.body =
     let s = Option.value ~default:"" item.body in
     match content_type item.metadata with
     | Some "json" -> (
-        match Jsont_bytesrw.decode_string Jsont.json s with Ok j -> `Json j | Error _ -> `Text s)
-    | Some "bytes" -> `Bytes s
+        match parse s with
+        | Some j -> `Json j
+        | None -> ( match Option.bind (of_base64 s) parse with Some j -> `Json j | None -> `Text s))
+    | Some "bytes" -> `Bytes (Option.value ~default:s (of_base64 s))
     | _ -> `Text s
 
   let pull_op ?(batch_size = 5) ?(visibility_timeout_ms = 30000) t =
