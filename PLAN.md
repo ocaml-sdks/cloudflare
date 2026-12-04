@@ -6,7 +6,7 @@ runtime and the runners). Updated 2026-12-04.
 
 ## Now
 
-As of 2026-12-04, openapi-gen's main (dcbfd23) is the 0.1.0 candidate,
+As of 2026-12-04, openapi-gen's main (fe578e5) is the 0.1.0 candidate,
 not tagged, and this repository's CI is pinned to it. Since 2026-12-03:
 read-only members are left out of patches, `x-oneof` groups are variants,
 both repositories' guides and API references are rewritten for readers,
