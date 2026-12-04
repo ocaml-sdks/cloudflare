@@ -468,7 +468,7 @@ end
 
 val list :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   ?page:int ->
   ?per_page:int ->
@@ -491,7 +491,7 @@ Lists indexed items in an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores.
 
@@ -507,7 +507,7 @@ Lists indexed items in an AI Search instance.
 
 val upload :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   body:Upload_body.t ->
   unit ->
@@ -522,13 +522,13 @@ Uploads a file to a managed AI Search instance via multipart/form-data.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val upsert :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   body:Upsert_body.t ->
   unit ->
@@ -543,13 +543,13 @@ Creates or updates an indexed item in an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val get :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   item_id:string ->
   unit ->
@@ -564,13 +564,13 @@ Retrieves a specific indexed item from an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val sync :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   item_id:string ->
   body:Sync_body.t ->
@@ -586,13 +586,13 @@ Synchronizes an item to an AI Search instance index.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val delete :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   item_id:string ->
   unit ->
@@ -607,13 +607,13 @@ Deletes a file from a managed AI Search instance and removes its indexed data.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val chunks :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   item_id:string ->
   ?limit:int ->
@@ -630,13 +630,13 @@ Lists chunks for a specific item in an AI Search instance, including their text 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val download :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   item_id:string ->
   unit ->
@@ -651,13 +651,13 @@ Downloads the raw file content for a specific item from the managed AI Search in
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val logs :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   item_id:string ->
   ?limit:int ->
@@ -674,6 +674,6 @@ Lists processing logs for a specific item in an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)

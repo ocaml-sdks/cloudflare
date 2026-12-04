@@ -2954,7 +2954,7 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 
 val list_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   ?page:int ->
   ?per_page:int ->
   ?search:string ->
@@ -2973,7 +2973,7 @@ Lists all AI Search instances in the account.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param page Page number (1-indexed).
 
@@ -2989,7 +2989,7 @@ Lists all AI Search instances in the account.
 
 val create_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   body:Create_body.t ->
   unit ->
   Create_result.t Cloudflare_runtime.op
@@ -3003,11 +3003,11 @@ Create a new AI Search instance with the given configuration. If type is omitted
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name. *)
+@param namespace Namespace name. Default: [default]. *)
 
 val get_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   unit ->
   Get_result_2.t Cloudflare_runtime.op
@@ -3021,11 +3021,11 @@ Retrieve the configuration and status of an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name. *)
+@param namespace Namespace name. Default: [default]. *)
 
 val update_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   body:Update_body.t ->
   unit ->
@@ -3040,7 +3040,7 @@ Updates the configuration of an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name. *)
+@param namespace Namespace name. Default: [default]. *)
 
 val move :
   account_id:string ->
@@ -3065,7 +3065,7 @@ Moves an instance from its current namespace to the specified target namespace. 
 
 val delete_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   unit ->
   Delete_result_2.t Cloudflare_runtime.op
@@ -3079,11 +3079,11 @@ Deletes an AI Search instance and all its indexed data permanently.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name. *)
+@param namespace Namespace name. Default: [default]. *)
 
 val chat_completions_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   body:Chat_completions_body.t ->
   unit ->
@@ -3098,13 +3098,13 @@ Performs a chat completion request against an AI Search instance, using indexed 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val purge_cache :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   unit ->
   unit Cloudflare_runtime.op
@@ -3118,13 +3118,13 @@ Purges all cached search results for an AI Search instance. A new internal cache
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val search_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   body:Search_body.t ->
   unit ->
@@ -3139,13 +3139,13 @@ Executes a semantic search query against an AI Search instance to find relevant 
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val stats_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   unit ->
   Stats_result.t Cloudflare_runtime.op
@@ -3159,7 +3159,7 @@ Retrieve usage and indexing statistics for an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 

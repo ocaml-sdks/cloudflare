@@ -4667,8 +4667,8 @@ let stats_account ~account_id ~id () =
          (Cloudflare_runtime.result_jsont Stats_result.jsont))
     ()
 
-let list_account_2 ~account_id ~namespace ?page ?per_page ?search ?hostname
-    ?order_by ?order_by_direction () =
+let list_account_2 ~account_id ?(namespace = "default") ?page ?per_page ?search
+    ?hostname ?order_by ?order_by_direction () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4701,7 +4701,7 @@ let list_account_2 ~account_id ~namespace ?page ?per_page ?search ?hostname
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
 
-let create_account_2 ~account_id ~namespace ~body () =
+let create_account_2 ~account_id ?(namespace = "default") ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4718,7 +4718,7 @@ let create_account_2 ~account_id ~namespace ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get_account_2 ~account_id ~namespace ~id () =
+let get_account_2 ~account_id ?(namespace = "default") ~id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -4735,7 +4735,7 @@ let get_account_2 ~account_id ~namespace ~id () =
          (Cloudflare_runtime.result_jsont Get_result_2.jsont))
     ()
 
-let update_account_2 ~account_id ~namespace ~id ~body () =
+let update_account_2 ~account_id ?(namespace = "default") ~id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -4770,7 +4770,7 @@ let move ~account_id ~namespace ~id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let delete_account_2 ~account_id ~namespace ~id () =
+let delete_account_2 ~account_id ?(namespace = "default") ~id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -4787,7 +4787,8 @@ let delete_account_2 ~account_id ~namespace ~id () =
          (Cloudflare_runtime.result_jsont Delete_result_2.jsont))
     ()
 
-let chat_completions_account_2 ~account_id ~namespace ~id ~body () =
+let chat_completions_account_2 ~account_id ?(namespace = "default") ~id ~body ()
+    =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4803,7 +4804,7 @@ let chat_completions_account_2 ~account_id ~namespace ~id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Chat_completions_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Chat_completions_response.jsont) ()
 
-let purge_cache ~account_id ~namespace ~id () =
+let purge_cache ~account_id ?(namespace = "default") ~id () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4818,7 +4819,7 @@ let purge_cache ~account_id ~namespace ~id () =
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let search_account_2 ~account_id ~namespace ~id ~body () =
+let search_account_2 ~account_id ?(namespace = "default") ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -4837,7 +4838,7 @@ let search_account_2 ~account_id ~namespace ~id ~body () =
          (Cloudflare_runtime.result_jsont Search_result.jsont))
     ()
 
-let stats_account_2 ~account_id ~namespace ~id () =
+let stats_account_2 ~account_id ?(namespace = "default") ~id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

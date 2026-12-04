@@ -287,7 +287,7 @@ let logs_account ~account_id ~id ~job_id ?page ?per_page () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Logs_item.jsont))
     ()
 
-let list_account_2 ~account_id ~namespace ~id ?page ?per_page () =
+let list_account_2 ~account_id ?(namespace = "default") ~id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -317,7 +317,7 @@ let list_account_2 ~account_id ~namespace ~id ?page ?per_page () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
 
-let create_account_2 ~account_id ~namespace ~id ~body () =
+let create_account_2 ~account_id ?(namespace = "default") ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -336,7 +336,7 @@ let create_account_2 ~account_id ~namespace ~id ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
-let get_account_2 ~account_id ~namespace ~id ~job_id () =
+let get_account_2 ~account_id ?(namespace = "default") ~id ~job_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -355,7 +355,7 @@ let get_account_2 ~account_id ~namespace ~id ~job_id () =
          (Cloudflare_runtime.result_jsont Get_result_2.jsont))
     ()
 
-let cancel_account_2 ~account_id ~namespace ~id ~job_id ~body () =
+let cancel_account_2 ~account_id ?(namespace = "default") ~id ~job_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -375,7 +375,8 @@ let cancel_account_2 ~account_id ~namespace ~id ~job_id ~body () =
          (Cloudflare_runtime.result_jsont Cancel_result_2.jsont))
     ()
 
-let logs_account_2 ~account_id ~namespace ~id ~job_id ?page ?per_page () =
+let logs_account_2 ~account_id ?(namespace = "default") ~id ~job_id ?page
+    ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

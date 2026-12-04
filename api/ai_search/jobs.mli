@@ -257,7 +257,7 @@ Deprecated: use /accounts/\{account_id\}/ai-search/namespaces/\{namespace\}/inst
 
 val list_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   ?page:int ->
   ?per_page:int ->
@@ -273,13 +273,13 @@ Lists indexing jobs for an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val create_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   body:Create_body.t ->
   unit ->
@@ -294,13 +294,13 @@ Creates a new indexing job for an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val get_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   job_id:string ->
   unit ->
@@ -315,13 +315,13 @@ Retrieves details for a specific AI Search indexing job.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val cancel_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   job_id:string ->
   body:Cancel_body.t ->
@@ -337,13 +337,13 @@ Cancels an in-progress indexing job for an AI Search instance.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)
 
 val logs_account_2 :
   account_id:string ->
-  namespace:string ->
+  ?namespace:string ->
   id:string ->
   job_id:string ->
   ?page:int ->
@@ -360,6 +360,6 @@ Lists log entries for an AI Search indexing job.
 
 {b Plans:} business, enterprise, free, pro.
 
-@param namespace Namespace name.
+@param namespace Namespace name. Default: [default].
 
 @param id AI Search instance ID. Lowercase alphanumeric, hyphens, and underscores. *)

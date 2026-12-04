@@ -823,8 +823,8 @@ module Upload_body = struct
     { file; metadata; wait_for_completion }
 end
 
-let list ~account_id ~namespace ~id ?page ?per_page ?search ?sort_by ?status
-    ?source ?metadata_filter ?item_id ?key () =
+let list ~account_id ?(namespace = "default") ~id ?page ?per_page ?search
+    ?sort_by ?status ?source ?metadata_filter ?item_id ?key () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -862,7 +862,7 @@ let list ~account_id ~namespace ~id ?page ?per_page ?search ?sort_by ?status
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
     ()
 
-let upload ~account_id ~namespace ~id ~body () =
+let upload ~account_id ?(namespace = "default") ~id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -881,7 +881,7 @@ let upload ~account_id ~namespace ~id ~body () =
          (Cloudflare_runtime.result_jsont Upload_result.jsont))
     ()
 
-let upsert ~account_id ~namespace ~id ~body () =
+let upsert ~account_id ?(namespace = "default") ~id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -900,7 +900,7 @@ let upsert ~account_id ~namespace ~id ~body () =
          (Cloudflare_runtime.result_jsont Upsert_result.jsont))
     ()
 
-let get ~account_id ~namespace ~id ~item_id () =
+let get ~account_id ?(namespace = "default") ~id ~item_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -919,7 +919,7 @@ let get ~account_id ~namespace ~id ~item_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let sync ~account_id ~namespace ~id ~item_id ~body () =
+let sync ~account_id ?(namespace = "default") ~id ~item_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -939,7 +939,7 @@ let sync ~account_id ~namespace ~id ~item_id ~body () =
          (Cloudflare_runtime.result_jsont Sync_result.jsont))
     ()
 
-let delete ~account_id ~namespace ~id ~item_id () =
+let delete ~account_id ?(namespace = "default") ~id ~item_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -958,7 +958,7 @@ let delete ~account_id ~namespace ~id ~item_id () =
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let chunks ~account_id ~namespace ~id ~item_id ?limit ?offset () =
+let chunks ~account_id ?(namespace = "default") ~id ~item_id ?limit ?offset () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -990,7 +990,7 @@ let chunks ~account_id ~namespace ~id ~item_id ?limit ?offset () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Chunks_item.jsont))
     ()
 
-let download ~account_id ~namespace ~id ~item_id () =
+let download ~account_id ?(namespace = "default") ~id ~item_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1007,7 +1007,7 @@ let download ~account_id ~namespace ~id ~item_id () =
          ])
     ~response:Cloudflare_runtime.Text ()
 
-let logs ~account_id ~namespace ~id ~item_id ?limit ?cursor () =
+let logs ~account_id ?(namespace = "default") ~id ~item_id ?limit ?cursor () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
