@@ -105,14 +105,14 @@ let stringify v =
       if absent s then "null" else str s)
 
 let encode codec v =
-  match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.encode_string codec v) with
+  match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.encode_string' codec v) with
   | Ok s -> parse s
-  | Error e -> invalid_arg e
+  | Error e -> invalid_arg (Cloudflare_runtime.json_error e)
 
 let decode ~what codec v =
-  match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.decode_string codec (stringify v)) with
+  match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.decode_string' codec (stringify v)) with
   | Ok x -> x
-  | Error e -> raise (error (what ^ ": " ^ e))
+  | Error e -> raise (error (what ^ ": " ^ Cloudflare_runtime.json_error e))
 
 (* Standard base64 encoding/decoding for [bytes_jsont]. *)
 let b64_alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"

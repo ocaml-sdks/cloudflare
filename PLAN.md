@@ -7,8 +7,8 @@ runtime and the runners). Updated 2026-12-04.
 ## Now
 
 As of 2026-12-04, openapi-gen's main is the 0.1.0 candidate, not
-tagged, and this repository's CI is pinned to bb8f151 (credentials
-providers, path encoders, pacing by operation) and graphql-gen's 45f524e
+tagged, and this repository's CI is pinned to c6ab2ce (credentials
+providers, path encoders, pacing by operation) and graphql-gen's f524dbb
 (queries paced as reads). Since 2026-12-03:
 read-only members are left out of patches, `x-oneof` groups are variants,
 both repositories' guides and API references are rewritten for readers,

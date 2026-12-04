@@ -96,11 +96,11 @@ end
 
 module Text_stream = struct
   let input i =
-    match Jsont.Json.encode Text_generation.input_jsont i with
+    match Jsont.Json.encode' Text_generation.input_jsont i with
     | Ok (Jsont.Object (mems, meta)) ->
         Jsont.Object (mems @ [ Jsont.Json.mem (Jsont.Json.name "stream") (Jsont.Json.bool true) ], meta)
     | Ok j -> j
-    | Error e -> invalid_arg e
+    | Error e -> invalid_arg (Cloudflare_runtime.json_error e)
 
   (* Events from the runtime's parser; the text of each, until [DONE]. *)
   type parser = { sse : Cloudflare_runtime.Sse.parser; mutable done_ : bool }

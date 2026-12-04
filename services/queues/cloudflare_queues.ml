@@ -19,7 +19,8 @@ module type Producer_ext = sig
 end
 
 let runtime_error e = Cloudflare_runtime.Error (Cloudflare_runtime.Runtime e)
-let encode codec v = Cloudflare_runtime.Tagged.protect (fun () -> Jsont.Json.encode codec v)
+let encode codec v =
+  Result.map_error Cloudflare_runtime.json_error (Cloudflare_runtime.Tagged.protect (fun () -> Jsont.Json.encode' codec v))
 
 (* A value its codec cannot encode is the caller's error, as for
    Cloudflare_worker.Response.json. *)

@@ -33,7 +33,11 @@ Workers written in OCaml.
   are followed.
 - Request and response bodies can be streamed. A body that stalls is
   aborted, never cut short silently.
-- Errors decode Cloudflare's error bodies, and print as one line.
+- Errors decode Cloudflare's error bodies, and print as one line, in
+  plain text: a JSON value that does not decode or encode, in a request,
+  a KV value, a queue message or a Worker's response, gives jsont's
+  message with the path to the value, without the colours jsont adds in
+  a terminal.
 - A client holds the credentials and settings. `Client.from_env` reads
   `CLOUDFLARE_API_TOKEN`, or the legacy global key, or a user service
   key. `CLOUDFLARE_LOG=debug` logs every request, with secrets removed.

@@ -87,9 +87,9 @@ module Websocket_base = struct
     J.sync ~what:"WebSocket send" (fun () -> ignore (J.meth_call ws "send" [| data |]))
 
   let send_json ws codec v =
-    match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.encode_string codec v) with
+    match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.encode_string' codec v) with
     | Ok s -> send ws (Text s)
-    | Error e -> invalid_arg ("Cloudflare_worker.Websocket.send_json: " ^ e)
+    | Error e -> invalid_arg ("Cloudflare_worker.Websocket.send_json: " ^ Cloudflare_runtime.json_error e)
 
   let json codec = function
     | Text s | Binary s -> (
@@ -236,9 +236,9 @@ module Response = struct
   let text ?status ?(headers = []) s = make ?status ~headers:(with_type "text/plain; charset=utf-8" headers) s
 
   let json ?status ?(headers = []) codec v =
-    match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.encode_string codec v) with
+    match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.encode_string' codec v) with
     | Ok s -> make ?status ~headers:(with_type "application/json" headers) s
-    | Error e -> invalid_arg ("Cloudflare_worker.Response.json: " ^ e)
+    | Error e -> invalid_arg ("Cloudflare_worker.Response.json: " ^ Cloudflare_runtime.json_error e)
 
   let clone (r : response) = r##clone
   let status (r : response) = r##.status
