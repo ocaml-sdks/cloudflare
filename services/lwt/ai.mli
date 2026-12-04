@@ -1,15 +1,14 @@
-(** Workers AI through the Cloudflare REST API, with Lwt
-    ([POST /accounts/{account_id}/ai/run/{model}]), anywhere
-    [Cloudflare_lwt] runs. The API token needs the "Workers AI Read"
-    permission. For Eio and Async: [Cloudflare_services_eio.Ai],
-    [Cloudflare_services_async.Ai]. *)
+(** Workers AI over the REST API, with Lwt, wherever [Cloudflare_lwt] runs:
+    natively and in Workers. [Cloudflare_services_eio.Ai] and
+    [Cloudflare_services_async.Ai] are the same with Eio and Async. The API
+    token needs the Workers AI Read permission. *)
 
 include Cloudflare_services_rest.Ai.S with module Io = Cloudflare_lwt.Io and type client := Cloudflare_lwt.Client.t
-(** [v] takes e.g. [Cloudflare_lwt.Client.from_env ()]. *)
+(** [v] takes a client such as [Cloudflare_lwt.Client.from_env ()]. *)
 
 val stream_text :
   t -> string -> Cloudflare_ai.Text_generation.input -> (string Lwt_stream.t * (unit -> unit)) Lwt.t
-(** [stream_text ai model input]: the generated text, chunk by chunk, as
-    the model produces it (the response body is read as it arrives), and a
-    function to stop it early (it closes the download, see
-    [Cloudflare_lwt.download]); otherwise read it to the end. *)
+(** [stream_text ai name input] runs the text generation model [name] on
+    [input], and gives the text as the model produces it, piece by piece,
+    with a function that stops the transfer. Read the stream to the end,
+    or call that function to give up on it. *)

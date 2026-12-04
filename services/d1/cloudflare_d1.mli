@@ -1,42 +1,66 @@
-(** D1 (serverless SQLite), with one interface for both ways of reaching it:
-    [Cloudflare_worker.D1] (cloudflare-worker), over a D1 binding inside a
-    Worker, and [Cloudflare_services_lwt.D1] / [Cloudflare_services_eio.D1] /
-    [Cloudflare_services_async.D1], over the Cloudflare REST API, anywhere.
+(** D1, Cloudflare's SQLite databases: one interface, implemented through
+    a Worker's binding and through the REST API.
+
+    A Worker reaches a database through its binding, [Cloudflare_worker.D1],
+    and any program through the REST API, with
+    [Cloudflare_services_lwt.D1], [Cloudflare_services_eio.D1] or
+    [Cloudflare_services_async.D1]. Each implements {!module-type:S}, so
+    code written against {!module-type:S} runs with any of them.
+    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    shows how.
 
     Rows are decoded with jsont codecs: a row is a JSON object whose
-    members are the result columns. Failures (including SQL errors) are
-    failures of [Io] with exception {!Cloudflare_runtime.Error}. *)
+    members are the columns of the result, by name. An SQL integer is a
+    JSON number, which a codec can read as a float with [Jsont.number] when
+    it may exceed the 31-bit integers of wasm_of_ocaml, as row ids can.
+
+    A call that fails, an SQL error included, is a failure of the
+    implementation's [Io], with {!Cloudflare_runtime.Error}. *)
 
 type param = Null | Int of int | Float of float | Text of string | Bool of bool
-(** Query parameters, for [?] placeholders. [Bool] is stored as 0/1. *)
+(** A value for a [?] placeholder of a statement, in order. [Bool] is
+    stored as 1 or 0, since SQLite has no booleans. *)
 
 type meta = {
-  changes : float;  (** Rows modified. *)
-  last_row_id : float;
-  rows_read : float;
-  rows_written : float;
-  duration : float;  (** ms, inside the database *)
+  changes : float;  (** The number of rows that the statement changed. *)
+  last_row_id : float;  (** The row id of the last row that the statement inserted. *)
+  rows_read : float;  (** The number of rows that the statement read. *)
+  rows_written : float;  (** The number of rows that the statement wrote. *)
+  duration : float;  (** How long the statement ran in the database, in milliseconds. *)
 }
-(** Numbers are floats: row ids may exceed a wasm_of_ocaml [int]. *)
+(** What D1 says of a statement that ran. The numbers are floats, since
+    they can exceed the integers of wasm_of_ocaml. A number that D1 does
+    not give is 0. *)
 
 val meta_jsont : meta Jsont.t
+(** The codec of D1's [meta] object, as in its responses. *)
 
+(** {1 The interface} *)
+
+(** What every implementation gives. *)
 module type S = sig
   module Io : Cloudflare_runtime.IO
-  (** E.g. [Cloudflare_lwt.Io] for the Lwt implementations. *)
+  (** The implementation's I/O library, such as [Cloudflare_lwt.Io] for
+      the Lwt implementations. Code that uses only [Io] works with any
+      implementation. *)
 
   type t
   (** A database. *)
 
   val all : ?params:param list -> t -> 'a Jsont.t -> string -> 'a list Io.t
-  (** [all db row sql]: all the rows of a query, decoded with [row]. *)
+  (** [all db row sql] runs the query [sql], with [params] for its
+      placeholders, and decodes each row of its result with [row]. *)
 
   val first : ?params:param list -> t -> 'a Jsont.t -> string -> 'a option Io.t
-  (** The first row, if any. *)
+  (** [first db row sql] is like {!all}, for the first row of the result,
+      or [None] if there is none. *)
 
   val run : ?params:param list -> t -> string -> meta Io.t
-  (** A statement without results (or whose results are ignored). *)
+  (** [run db sql] runs the statement [sql], such as an [INSERT], and
+      ignores the rows of its result. *)
 
   val batch : t -> (string * param list) list -> meta list Io.t
-  (** Several statements, in one transaction: all or nothing. *)
+  (** [batch db statements] runs the statements, each with its parameters,
+      in one transaction: if one fails, none takes effect, and the call
+      fails. It gives what D1 says of each statement, in order. *)
 end

@@ -1,49 +1,81 @@
-(** The signature of the Queues instances ([Cloudflare_services_lwt.Queues],
-    [Cloudflare_services_eio.Queues], ...). *)
+(** What every REST implementation of Queues gives:
+    [Cloudflare_services_lwt.Queues], [Cloudflare_services_eio.Queues],
+    [Cloudflare_services_async.Queues] and
+    [Cloudflare_worker_eio.Rest.Queues]: a producer, and a pull consumer. *)
 
 module type S = sig
   include Cloudflare_queues.Producer_ext
 
   type client
-  (** The runner's client ([Cloudflare_lwt.Client.t], ...). *)
+  (** The runner's client, such as a [Cloudflare_lwt.Client.t], with the
+      credentials and settings of the requests. *)
 
   val v : account_id:string -> queue_id:string -> client -> t
+  (** [v ~account_id ~queue_id client] is the queue [queue_id] of the
+      account [account_id], reached with [client]. *)
 
-  (** {1 HTTP pull consumers}
+  (** {1 Pulling messages}
 
-      The queue must have a consumer of type [http_pull]. *)
+      A program outside Workers consumes a queue by pulling messages, then
+      acknowledging them. The queue needs a consumer of type [http_pull],
+      which Cloudflare's dashboard or [wrangler queues consumer http add]
+      creates. *)
 
   type lease
-  (** Identifies a pulled message until it is acknowledged or retried. *)
+  (** What identifies a pulled message to {!ack}, until the message is
+      acknowledged or given back. *)
 
   val pull : ?batch_size:int -> ?visibility_timeout_ms:int -> t -> (Cloudflare_queues.message * lease) list Io.t
-  (** Lease up to [batch_size] messages (default 5, at most 100) for
-      [visibility_timeout_ms] (default 30 s): they are delivered again if
-      not acknowledged in time. *)
+  (** [pull queue] leases at most [batch_size] messages, by default 5 and
+      at most 100, each with its lease. For [visibility_timeout_ms]
+      milliseconds, by default 30 s and at most 12 hours, no other
+      consumer gets them. A message that is not acknowledged by then is
+      delivered again.
+
+      A message sent as JSON has a [`Json] body, one sent as bytes a
+      [`Bytes] body, and others a [`Text] body. *)
 
   val ack : ?retry:(lease * int option) list -> t -> lease list -> unit Io.t
-  (** [ack q leases] acknowledges messages; [retry] gives messages back to
-      the queue, after an optional delay in seconds. If the API returns
-      warnings (e.g. leases that expired), it fails with
-      [Cloudflare_runtime.Error (Runtime _)] listing them, the other
-      acknowledgements having been applied. *)
+  (** [ack queue leases] acknowledges the messages of [leases], which are
+      then removed from the queue. [retry] gives messages back to the
+      queue, each after an optional delay in seconds.
 
-  (** {1 The generated layer}
+      When Cloudflare answers with warnings, for example about leases that
+      expired, the call fails with [Cloudflare_runtime.Error (Runtime msg)],
+      where [msg] lists them. The other messages are acknowledged or given
+      back all the same. *)
 
-      The operations the functions above run, and what is needed to run
-      others ([Cloudflare_api_queues]), with the runner's [Client.run]. *)
+  (** {1 The generated operations}
+
+      The functions above run operations of the generated REST API,
+      [Cloudflare_api_queues]. These functions give the operations, which
+      you can change before running them with the runner's [Client.run],
+      and what you need to run other operations of the queue. *)
 
   val client : t -> client
+  (** The client that {!v} was given. *)
+
   val account_id : t -> string
+  (** The account's identifier. *)
+
   val queue_id : t -> string
+  (** The queue's identifier. *)
+
   val send_op : ?delay_seconds:int -> t -> Cloudflare_queues.payload -> Cloudflare_api_queues.Messages.Push_result.t Cloudflare_runtime.op
+  (** [send_op queue payload] sends a message, as {!send} does. *)
 
   val send_batch_op :
     ?delay_seconds:int -> t -> Cloudflare_queues.payload list -> Cloudflare_api_queues.Messages.Push_result.t Cloudflare_runtime.op
+  (** [send_batch_op queue payloads] sends messages, as {!send_batch}
+      does. *)
 
   val pull_op :
     ?batch_size:int -> ?visibility_timeout_ms:int -> t -> Cloudflare_api_queues.Messages.Pull_result.t Cloudflare_runtime.op
+  (** [pull_op queue] pulls messages, as {!pull} does, and returns them as
+      Cloudflare sends them. *)
 
   val ack_op :
     ?retry:(lease * int option) list -> t -> lease list -> Cloudflare_api_queues.Messages.Ack_result.t Cloudflare_runtime.op
+  (** [ack_op queue leases] acknowledges messages, as {!ack} does, and
+      returns Cloudflare's answer, warnings included. *)
 end

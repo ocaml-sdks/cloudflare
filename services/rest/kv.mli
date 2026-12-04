@@ -1,8 +1,12 @@
-(** Workers KV over the REST API, for any runner (needs an API token with
-    "Workers KV Storage" permissions). *)
+(** Workers KV over the REST API, written once for every runner.
 
-(** What every instance gives ([Cloudflare_services_lwt.Kv],
-    [Cloudflare_services_eio.Kv], ...). *)
+    [Make (R)] implements {!Cloudflare_kv.module-type-Ext} over the runner [R].
+    [Cloudflare_services_lwt.Kv] is [Make (Cloudflare_lwt.Runner)], and
+    likewise with Eio and Async: use those instances, and [Make] for
+    another runner. The API token needs the Workers KV Storage Write permission. *)
+
+(** What every instance gives. *)
 module type S = Kv_intf.S
 
 module Make (R : Cloudflare_runtime.RUNNER) : S with module Io = R.Io and type client = R.client
+(** [Make (R)] is KV over the runner [R]. *)

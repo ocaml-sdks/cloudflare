@@ -1,17 +1,24 @@
-(** R2 over the Cloudflare REST API (API token with "Workers R2 Storage"
-    permissions), with Lwt. Works wherever [Cloudflare_lwt] does. For Eio
-    and Async: [Cloudflare_services_eio.R2], [Cloudflare_services_async.R2]. *)
+(** R2 over the REST API, with Lwt, wherever [Cloudflare_lwt] runs:
+    natively and in Workers. [Cloudflare_services_eio.R2] and
+    [Cloudflare_services_async.R2] are the same with Eio and Async. The API
+    token needs the Workers R2 Storage Write permission. *)
 
 include Cloudflare_services_rest.R2.S with module Io = Cloudflare_lwt.Io and type client := Cloudflare_lwt.Client.t
-(** [v] takes e.g. [Cloudflare_lwt.Client.from_env ()]. *)
+(** [v] takes a client such as [Cloudflare_lwt.Client.from_env ()]. *)
 
-(** {1 Streaming} *)
+(** {1 Streaming}
+
+    For objects too large to hold in memory. *)
 
 val get_stream : t -> string -> (Cloudflare_r2.info * Cloudflare_lwt.download) option Lwt.t
-(** The object's body, as it arrives: read [body] to the end, or give up
-    with [close] (see [Cloudflare_lwt.download]); [None] if there is no
-    such object. *)
+(** [get_stream bucket key] is what R2 says of the object [key] and its
+    content as it arrives, or [None] if there is no such object. Read the
+    download's [body] to the end, or give up on it with its [close], as
+    [Cloudflare_lwt.download] describes. The [size] of the object is 0 when
+    the response has no [Content-Length]. *)
 
 val put_stream : ?content_type:string -> ?length:int -> t -> string -> string Lwt_stream.t -> unit Lwt.t
-(** Store an object from a stream of chunks, without holding it in memory.
-    Pass [length] if known (sent as [Content-Length]). *)
+(** [put_stream bucket key chunks] stores the object [key], whose content
+    is the chunks of [chunks], in order, without holding it in memory.
+    Give its [length] in bytes when you know it, to send it as the
+    [Content-Length]. *)

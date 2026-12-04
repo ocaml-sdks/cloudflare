@@ -1,7 +1,7 @@
-(** Workers KV over the Cloudflare REST API, with Lwt (needs an API token
-    with "Workers KV Storage" permissions). Works wherever [Cloudflare_lwt]
-    does. For Eio and Async: [Cloudflare_services_eio.Kv],
-    [Cloudflare_services_async.Kv]. *)
+(** Workers KV over the REST API, with Lwt, wherever [Cloudflare_lwt] runs:
+    natively and in Workers. [Cloudflare_services_eio.Kv] and
+    [Cloudflare_services_async.Kv] are the same with Eio and Async. The
+    API token needs the Workers KV Storage Write permission. *)
 
 include Cloudflare_services_rest.Kv.S with module Io = Cloudflare_lwt.Io and type client := Cloudflare_lwt.Client.t
-(** [v] takes e.g. [Cloudflare_lwt.Client.from_env ()]. *)
+(** [v] takes a client such as [Cloudflare_lwt.Client.from_env ()]. *)

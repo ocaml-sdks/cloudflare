@@ -1,16 +1,33 @@
-(** The services over the Cloudflare REST API, with Lwt ([Cloudflare_lwt]):
-    natively and in Workers. Each [v] takes a {!Cloudflare_lwt.Client.t},
-    e.g. [Kv.v ~account_id ~namespace_id (Cloudflare_lwt.Client.from_env ())].
-    The [Io] of each is [Cloudflare_lwt.Io], so code written against the
-    service interfaces ([Cloudflare_kv.S], ...) runs with them. Failures are
-    Lwt failures with {!Cloudflare_runtime.Error}.
+(** KV, R2, D1, Queues and Workers AI over Cloudflare's REST API, with
+    Lwt, wherever [Cloudflare_lwt] runs: natively and in Workers.
 
-    The same services with Eio and Async: [Cloudflare_services_eio],
-    [Cloudflare_services_async]; over Worker bindings:
-    [Cloudflare_worker.Kv], .... *)
+    Each module implements the interface of its service, such as
+    {!Cloudflare_kv.module-type-S}, with [Io] being [Cloudflare_lwt.Io], so
+    code written against those interfaces runs with these modules. Each
+    reaches its service with a [Cloudflare_lwt.Client.t], which holds the
+    credentials and settings of the requests:
+    [Kv.v ~account_id ~namespace_id (Cloudflare_lwt.Client.from_env ())] is
+    a KV namespace.
+    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    shows how to use them.
+
+    A call that fails makes its promise fail with
+    {!Cloudflare_runtime.Error}. [Cloudflare_services_eio] and
+    [Cloudflare_services_async] have the same modules for Eio and Async.
+    Inside a Worker, the bindings of [Cloudflare_worker], such as
+    [Cloudflare_worker.Kv], implement the same interfaces. *)
 
 module Kv = Kv
+(** Workers KV. *)
+
 module R2 = R2
+(** R2 object storage. *)
+
 module D1 = D1
+(** D1 databases. *)
+
 module Queues = Queues
+(** Queues: sending messages, and pulling them. *)
+
 module Ai = Ai
+(** Workers AI. *)
