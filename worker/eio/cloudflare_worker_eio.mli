@@ -278,8 +278,8 @@ module Websocket : sig
       exception that escapes [f] is logged. *)
 
   val on_close : t -> (close_event -> unit) -> unit
-  (** [on_close ws f] calls [f] when the other end closes the connection,
-      as {!on_message} calls its function. *)
+  (** [on_close ws f] calls [f] when the connection closes, as
+      {!on_message} calls its function. *)
 
   val on_error : t -> (string -> unit) -> unit
   (** [on_error ws f] calls [f] with the message of each error of the
@@ -705,8 +705,8 @@ end
 (** {1 The REST API, from a Worker}
 
     These modules send requests to Cloudflare's REST API with
-    [Cloudflare_lwt], over [fetch], so the Worker must link
-    [openapi-lwt-js]. They take a [Cloudflare_lwt.Client.t], such as
+    [Cloudflare_lwt], over [fetch], through [openapi-lwt-js], which
+    [cloudflare-worker] links. They take a [Cloudflare_lwt.Client.t], such as
     [Cloudflare_lwt.Client.from_env ~getenv:(Cloudflare_worker.var env) ()],
     which reads the credentials from the Worker's variables and
     secrets. *)

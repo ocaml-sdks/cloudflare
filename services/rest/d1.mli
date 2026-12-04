@@ -2,8 +2,8 @@
 
     [Make (R)] implements {!Cloudflare_d1.module-type-S} over the runner [R].
     [Cloudflare_services_lwt.D1] is [Make (Cloudflare_lwt.Runner)], and
-    likewise with Eio and Async: use those instances, and [Make] for
-    another runner. The API token needs the D1 Write permission. *)
+    likewise with Eio and Async: use those instances, and [Make] for another
+    runner. The D1 Write permission of an API token covers every call. *)
 
 (** What every instance gives. *)
 module type S = D1_intf.S

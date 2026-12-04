@@ -1,7 +1,7 @@
-(** R2 over the REST API, with Lwt, wherever [Cloudflare_lwt] runs:
-    natively and in Workers. [Cloudflare_services_eio.R2] and
-    [Cloudflare_services_async.R2] are the same with Eio and Async. The API
-    token needs the Workers R2 Storage Write permission. *)
+(** R2 over the REST API, with Lwt, wherever [Cloudflare_lwt] runs: natively
+    and in Workers. [Cloudflare_services_eio.R2] and
+    [Cloudflare_services_async.R2] are the same with Eio and Async. The
+    Workers R2 Storage Write permission of an API token covers every call. *)
 
 include Cloudflare_services_rest.R2.S with module Io = Cloudflare_lwt.Io and type client := Cloudflare_lwt.Client.t
 (** [v] takes a client such as [Cloudflare_lwt.Client.from_env ()]. *)

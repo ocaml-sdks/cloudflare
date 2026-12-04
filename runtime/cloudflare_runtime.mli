@@ -14,7 +14,7 @@
     logs and its retry rules. Programs use it mostly for credentials, such
     as [Token] and {!key}, for the {!exception-Error} that failed requests
     raise, and for the types of pages ({!type-page}) and retry policies
-    ({!Retry}). *)
+    ([Retry]). *)
 
 (** {1 Operations, errors, credentials and retries}
 

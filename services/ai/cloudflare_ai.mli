@@ -90,7 +90,7 @@ end
     ["@cf/baai/bge-small-en-v1.5"]. *)
 module Embeddings : sig
   type output = {
-    shape : int list;  (** The dimensions of [data]: the number of vectors, then their size. *)
+    shape : int list;  (** The dimensions of [data]. *)
     data : float list list  (** One vector for each text, in order. *)
   }
   (** The model's answer. *)

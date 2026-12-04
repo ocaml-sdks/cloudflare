@@ -62,8 +62,7 @@ module type S = sig
       and metadata.
       - [expiration] is when the key expires, in seconds since the epoch.
         It is rounded down to a whole second.
-      - [expiration_ttl] is when the key expires, in seconds from now. It
-        wins over [expiration] when both are given.
+      - [expiration_ttl] is when the key expires, in seconds from now.
 
       Cloudflare does not support an expiration less than 60 s away.
       Without either, the key does not expire. [metadata] is any JSON

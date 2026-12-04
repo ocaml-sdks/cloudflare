@@ -32,8 +32,10 @@ module type S = sig
       consumer gets them. A message that is not acknowledged by then is
       delivered again.
 
-      A message sent as JSON has a [`Json] body, one sent as bytes a
-      [`Bytes] body, and others a [`Text] body. *)
+      The kind of a message's body follows the content type in its
+      metadata, [CF-Content-Type]: [json] gives a [`Json] body, when the
+      body parses as JSON, [bytes] a [`Bytes] body, and others a [`Text]
+      body. *)
 
   val ack : ?retry:(lease * int option) list -> t -> lease list -> unit Io.t
   (** [ack queue leases] acknowledges the messages of [leases], which are

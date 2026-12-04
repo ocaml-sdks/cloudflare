@@ -35,8 +35,8 @@ type page = {
   objects : info list;  (** The objects of the page, in key order. *)
   prefixes : string list;
       (** With a delimiter, the beginnings of the keys that contain it
-          after the prefix, up to and including the delimiter, each listed
-          once, like the subdirectories of a directory. *)
+          after the prefix, up to the delimiter, each listed once, like
+          the subdirectories of a directory. *)
   cursor : string option;
       (** The cursor to pass to {!S.list} for the next page, or [None] on
           the last page. *)
@@ -75,8 +75,7 @@ module type S = sig
   (** [list bucket] is a page of the objects of [bucket], in key order.
       [prefix] keeps the keys that start with it. With [delimiter], such
       as ["/"], a key that contains [delimiter] after the prefix is not
-      listed: its beginning, up to and including the delimiter, goes into
-      [prefixes].
+      listed: its beginning, up to the delimiter, goes into [prefixes].
       [limit] is the largest number of objects in the page, from 1 to
       1000. [cursor] asks for the page after the one that gave it. *)
 end
