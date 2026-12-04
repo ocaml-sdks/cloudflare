@@ -20,7 +20,7 @@ let options ?delay_seconds content_type =
     (Array.of_list
        (List.filter_map Fun.id
           [ Option.map (fun ct -> ("contentType", Js.Unsafe.inject (Js.string ct))) content_type;
-            Option.map (fun d -> ("delaySeconds", Js.Unsafe.inject d)) delay_seconds ]))
+            Option.map (fun d -> ("delaySeconds", Js.Unsafe.inject (Js.number_of_float (float_of_int d)))) delay_seconds ]))
 
 let send_any ?delay_seconds q p =
   Lwt.bind (Lwt.wrap (fun () -> encode p)) (fun (body, ct) ->

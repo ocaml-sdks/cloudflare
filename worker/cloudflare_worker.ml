@@ -101,7 +101,7 @@ module Websocket_base = struct
     let args =
       match (code, reason) with
       | None, None -> [||]
-      | _ -> [| Js.Unsafe.inject (Option.value code ~default:1000); J.js_str (Option.value reason ~default:"") |]
+      | _ -> [| Js.Unsafe.inject (Js.number_of_float (float_of_int (Option.value code ~default:1000))); J.js_str (Option.value reason ~default:"") |]
     in
     J.sync ~what:"WebSocket close" (fun () -> ignore (J.meth_call ws "close" args))
 

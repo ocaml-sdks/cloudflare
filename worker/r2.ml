@@ -97,7 +97,7 @@ let list ?prefix ?delimiter ?limit ?cursor b =
   let options =
     obj
       [ ("prefix", s prefix); ("delimiter", s delimiter); ("cursor", s cursor);
-        ("limit", Option.map Js.Unsafe.inject limit);
+        ("limit", Option.map (fun l -> Js.Unsafe.inject (Js.number_of_float (float_of_int l))) limit);
         ("include", Some (Js.Unsafe.inject (Js.array [| Js.string "httpMetadata" |]))) ]
   in
   call b "list" [| options |] (fun r ->

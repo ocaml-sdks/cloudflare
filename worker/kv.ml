@@ -28,7 +28,7 @@ let put ?expiration ?expiration_ttl ?metadata kv key value =
     (Lwt.wrap (fun () ->
          obj
            [ ("expiration", Option.map (fun e -> Js.Unsafe.inject (Js.number_of_float (Float.floor e))) expiration);
-             ("expirationTtl", Option.map (fun e -> Js.Unsafe.inject e) expiration_ttl);
+             ("expirationTtl", Option.map (fun e -> Js.Unsafe.inject (Js.number_of_float (float_of_int e))) expiration_ttl);
              ("metadata", Option.map json_to_js metadata) ]))
     (fun options ->
       let value = Typed_array.Bytes.to_uint8Array (Bytes.of_string value) in
@@ -41,7 +41,7 @@ let list ?prefix ?limit ?cursor kv =
   let options =
     obj
       [ ("prefix", Option.map (fun p -> Js.Unsafe.inject (Js.string p)) prefix);
-        ("limit", Option.map Js.Unsafe.inject limit);
+        ("limit", Option.map (fun l -> Js.Unsafe.inject (Js.number_of_float (float_of_int l))) limit);
         ("cursor", Option.map (fun c -> Js.Unsafe.inject (Js.string c)) cursor) ]
   in
   call kv "list" [| options |] (fun r ->

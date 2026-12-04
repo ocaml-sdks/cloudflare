@@ -70,7 +70,7 @@ module Storage = struct
       J.obj
         [ ("prefix", s prefix); ("start", s start); ("startAfter", s start_after); ("end", s end_);
           ("reverse", Option.map (fun b -> Js.Unsafe.inject (Js.bool b)) reverse);
-          ("limit", Option.map Js.Unsafe.inject limit) ]
+          ("limit", Option.map (fun n -> Js.Unsafe.inject (Js.number_of_float (float_of_int n))) limit) ]
     in
     Lwt.map
       (fun map ->

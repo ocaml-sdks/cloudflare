@@ -16,10 +16,10 @@ let await f p =
 
 let js_of_param : Cloudflare_d1.param -> Js.Unsafe.any = function
   | Null -> Js.Unsafe.inject Js.null
-  | Int i -> Js.Unsafe.inject i
+  | Int i -> Js.Unsafe.inject (Js.number_of_float (float_of_int i))
   | Float f -> Js.Unsafe.inject (Js.number_of_float f)
   | Text s -> Js.Unsafe.inject (Js.string s)
-  | Bool b -> Js.Unsafe.inject (if b then 1 else 0)
+  | Bool b -> Js.Unsafe.inject (Js.number_of_float (if b then 1. else 0.))
 
 let statement db sql params =
   let s = Cloudflare_js.meth_call db "prepare" [| Cloudflare_js.js_str sql |] in
