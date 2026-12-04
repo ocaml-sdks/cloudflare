@@ -2,30 +2,21 @@
 
 What remains to be done, for this repository and for
 [openapi-gen](https://github.com/ocaml-sdks/openapi-gen) (the generator, the
-runtime and the runners). Updated 2026-12-03.
+runtime and the runners). Updated 2026-12-04.
 
 ## Now
 
-Done on 2026-12-02 and pushed (openapi-gen 0630c70; Cloudflare after it):
-Stripe's shapes and the review fixes, shared schemas (Stripe 4.2 million
-lines → 640,000, 46 → 3 CPU minutes), rate limits and retries, redirects
-and pacing, Stripe's error fields, dates as `Ptime` (`Profile.formats`),
-integers (`int64` lenient, `Uint32.t`, Stripe's `unix-time` as `Ptime.t`,
-`Profile.integer` and `--int64`), transport hardening (truncated bodies,
-redacted log URLs), and the gcloud SDK's features (per-operation base
-URLs, reserved paths, enum docs, custom responses, `x-zero-default`,
-`Emit.generate ?header`, string codecs for 64-bit integers and bytes,
-`Openapi_gen.Shared`). This repository's CI now pins openapi-gen to a
-commit: bump it in `.github/workflows/{ci,spec-update}.yml` with the code
-that needs it (a floating pin let an openapi-gen push break a run here).
+As of 2026-12-04, openapi-gen's main (dcbfd23) is the 0.1.0 candidate,
+not tagged, and this repository's CI is pinned to it. Since 2026-12-03:
+read-only members are left out of patches, `x-oneof` groups are variants,
+both repositories' guides and API references are rewritten for readers,
+and the GraphQL packages moved to their own repository,
+[graphql-gen](https://github.com/ocaml-sdks/graphql-gen). Next: tag
+0.1.0 (see "Release" below), then the GraphQL generator, in graphql-gen.
 
-Done on 2026-12-03 and pushed (openapi-gen e185029; Cloudflare 859d9447,
-pinned to f7cace6): GitHub support (the `github` profile, conditional
-requests, per-call headers, a response hook, responses by status, GraphQL
-in `openapi-runtime.graphql`), the review's fixes (REVIEW.md, the gcloud
-SDK's review), and `Retry.forbidden_rate_limits` (GitHub's 403 rate limits
-as a wrapper; `Retry.github_classify` is gone). Live checks of GitHub's
-REST and GraphQL APIs pass.
+The CI pin: bump it in `.github/workflows/{ci,spec-update}.yml` with the
+code that needs it. A floating pin let an openapi-gen push break a run
+here.
 
 ## openapi-gen
 
@@ -151,14 +142,16 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   applies); `errors` decoded (a partial result with errors, or an error);
   rate limits recognised in a 200 (`RATE_LIMITED`, `remaining: 0`);
   `fold_connection` for cursor pages.
-- [x] Typed queries, milestone 1 of openapi-gen's
+- [x] Typed queries, milestone 1 of graphql-gen's
   `doc/graphql-select-design.md` (2026-12-03): packages `graphql-select` (selections, printer,
   decoding, errors routed by path, scalars; jsont and ptime only; nothing
   of GitHub's: error codes from `extensions.code` then `type`, a compact
   printer) and `graphql-select-openapi` (the transport, formerly
   `openapi-runtime.graphql`; rate-limit codes `RATE_LIMITED`,
   `RATELIMITED`, `THROTTLED`). Checked live against GitHub (9 requests).
-- [ ] Milestone 2: the generator from GitHub's schema (`Node` support
+  Both packages moved to graphql-gen on 2026-12-04; the rate-limit
+  classification stayed in openapi-gen, as `Retry.graphql_rate_limits`.
+- [ ] Milestone 2, in graphql-gen: the generator from GitHub's schema (`Node` support
   only where the schema has it, `@oneOf` inputs as variants), then the
   executor with a provider policy (milestone 4).
 - [ ] Cloudflare's GraphQL Analytics API (`POST /client/v4/graphql`, not
@@ -288,7 +281,8 @@ The Google Cloud SDK (`~/tmp/gcloud`) builds on openapi-gen: its port is on
 branch `gcloud-support` in `~/tmp/openapi-gen-gcloud` (its worktree; the
 old `~/tmp/cloudflare-gcloud` worktree and branch too: do not delete,
 rebase or move them). Its 8 general features were taken into openapi-gen
-main (df9a98b..7ba301f, 2026-12-02); it rebases onto 0630c70. Tell that
+main (df9a98b..7ba301f, 2026-12-02); on 2026-12-04 it builds on openapi-gen
+53389ad. Tell that
 session before changing `Profile.t`, the normalise IR, `Emit.generate`,
 `Openapi_runtime.op`/`make`, `Retry`, `API`, `IO`/`RUNNER`.
 
@@ -301,8 +295,8 @@ session before changing `Profile.t`, the normalise IR, `Emit.generate`,
 - [ ] `Markdown_odoc.code_span`: a code span ending with a backslash gives
   an odoc warning (seen in Google's docs); a fix could change Cloudflare's
   output.
-- [ ] Publish the API documentation (odoc on GitHub Pages), for both
-  repositories.
+- [x] Publish the API documentation (odoc on GitHub Pages), for both
+  repositories: CI publishes it from main.
 - [ ] `checks/robust_check`'s Worker variant (fetch in workerd) is not run
   by CI.
 - [ ] From gcloud (2026-12-03): `checks/robust` runs over plain HTTP only.
