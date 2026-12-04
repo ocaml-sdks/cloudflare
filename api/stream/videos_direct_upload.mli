@@ -64,7 +64,7 @@ Example: [2021-01-02T02:20:00Z]. *)
         (** A user modifiable key-value store used to reference other systems of record for managing videos.
 
 Example: [{"name":"video12345.mp4"}]. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 
 Example: [true]. *)
@@ -89,7 +89,7 @@ Example: [0.529241]. *)
     ?expiry:Ptime.t ->
     max_duration_seconds:int ->
     ?meta:Jsont.json ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?scheduled_deletion:Ptime.t ->
     ?thumbnail_timestamp_pct:float ->
     ?watermark:Watermark_at_upload.t ->

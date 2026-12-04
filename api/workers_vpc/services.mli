@@ -8,7 +8,7 @@
 
 (** {1 Types} *)
 
-(** Type of the [network] member of {!I_pv4_host.t}. *)
+(** Type of the [network] member of {!Ipv4_host.t}. *)
 module Network : sig
   type t = {
     tunnel_id : string;  (** Example: [0191dce4-9ab4-7fce-b660-8e5dec5172da]. *)
@@ -22,7 +22,7 @@ module Network : sig
 end
 
 (** An alternative of {!Service_host.t}. *)
-module I_pv4_host : sig
+module Ipv4_host : sig
   type t = { ipv4 : string;  (** Example: [10.0.0.1]. *) network : Network.t }
 
   val jsont : t Jsont.t
@@ -33,7 +33,7 @@ module I_pv4_host : sig
 end
 
 (** An alternative of {!Service_host.t}. *)
-module I_pv6_host : sig
+module Ipv6_host : sig
   type t = { ipv6 : string;  (** Example: [fe80::1]. *) network : Network.t }
 
   val jsont : t Jsont.t
@@ -90,8 +90,8 @@ end
 (** Type of the [host] member of {!Http_service_config.t}. *)
 module Service_host : sig
   type t =
-    | I_pv4_host of I_pv4_host.t
-    | I_pv6_host of I_pv6_host.t
+    | Ipv4_host of Ipv4_host.t
+    | Ipv6_host of Ipv6_host.t
     | Dual_stack_host of Dual_stack_host.t
     | Hostname_host of Hostname_host.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)

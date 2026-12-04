@@ -2239,7 +2239,7 @@ end
 (** Type of the [stats] member of {!Get_response.t}. *)
 module Get_response_stats : sig
   type t = {
-    i_pv6_percentage : float;
+    ipv6_percentage : float;
     domain_stats : Get_response_stats_domain_stats_item.t list;
     ip_stats : Get_response_stats_ip_stats_item.t list;
     malicious : float;
@@ -2250,7 +2250,7 @@ module Get_response_stats : sig
     server_stats : Get_response_stats_server_stats_item.t list;
     tls_stats : Get_response_stats_tls_stats_item.t list;
     total_links : float;
-    uniq_as_ns : float;
+    uniq_asns : float;
     uniq_countries : float;
   }
 
@@ -2258,7 +2258,7 @@ module Get_response_stats : sig
   (** JSON codec. *)
 
   val make :
-    i_pv6_percentage:float ->
+    ipv6_percentage:float ->
     domain_stats:Get_response_stats_domain_stats_item.t list ->
     ip_stats:Get_response_stats_ip_stats_item.t list ->
     malicious:float ->
@@ -2269,7 +2269,7 @@ module Get_response_stats : sig
     server_stats:Get_response_stats_server_stats_item.t list ->
     tls_stats:Get_response_stats_tls_stats_item.t list ->
     total_links:float ->
-    uniq_as_ns:float ->
+    uniq_asns:float ->
     uniq_countries:float ->
     unit ->
     t
@@ -2649,7 +2649,7 @@ module List_response_results_item_stats : sig
     data_length : float;  (** Example: [2512]. *)
     requests : float;  (** Example: [2]. *)
     uniq_countries : float;  (** Example: [1]. *)
-    uniq_i_ps : float;  (** Example: [1]. *)
+    uniq_ips : float;  (** Example: [1]. *)
   }
 
   val jsont : t Jsont.t
@@ -2659,7 +2659,7 @@ module List_response_results_item_stats : sig
     data_length:float ->
     requests:float ->
     uniq_countries:float ->
-    uniq_i_ps:float ->
+    uniq_ips:float ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

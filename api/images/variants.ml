@@ -73,25 +73,25 @@ end
 module Image_variant_public_request_hero = struct
   type t = {
     id : string;
-    never_require_signed_ur_ls : bool option;
+    never_require_signed_urls : bool option;
     options : Image_variant_options.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Image_variant_public_request_hero"
-      (fun id never_require_signed_ur_ls options ->
-        { id; never_require_signed_ur_ls; options })
+      (fun id never_require_signed_urls options ->
+        { id; never_require_signed_urls; options })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "neverRequireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.never_require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.never_require_signed_urls)
     |> Jsont.Object.mem "options" Image_variant_options.jsont
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ?never_require_signed_ur_ls ~options () =
-    { id; never_require_signed_ur_ls; options }
+  let make ~id ?never_require_signed_urls ~options () =
+    { id; never_require_signed_urls; options }
 end
 
 module Image_variant_public_request = struct
@@ -126,25 +126,25 @@ end
 module Image_variant_definition = struct
   type t = {
     id : string;
-    never_require_signed_ur_ls : bool option;
+    never_require_signed_urls : bool option;
     options : Image_variant_options.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Image_variant_definition"
-      (fun id never_require_signed_ur_ls options ->
-        { id; never_require_signed_ur_ls; options })
+      (fun id never_require_signed_urls options ->
+        { id; never_require_signed_urls; options })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "neverRequireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.never_require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.never_require_signed_urls)
     |> Jsont.Object.mem "options" Image_variant_options.jsont
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ?never_require_signed_ur_ls ~options () =
-    { id; never_require_signed_ur_ls; options }
+  let make ~id ?never_require_signed_urls ~options () =
+    { id; never_require_signed_urls; options }
 end
 
 module Image_variant_response = struct
@@ -162,23 +162,23 @@ end
 
 module Image_variant_patch_request = struct
   type t = {
-    never_require_signed_ur_ls : bool option;
+    never_require_signed_urls : bool option;
     options : Image_variant_options.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Image_variant_patch_request"
-      (fun never_require_signed_ur_ls options ->
-        { never_require_signed_ur_ls; options })
+      (fun never_require_signed_urls options ->
+        { never_require_signed_urls; options })
     |> Jsont.Object.mem "neverRequireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.never_require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.never_require_signed_urls)
     |> Jsont.Object.mem "options" Image_variant_options.jsont
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?never_require_signed_ur_ls ~options () =
-    { never_require_signed_ur_ls; options }
+  let make ?never_require_signed_urls ~options () =
+    { never_require_signed_urls; options }
 end
 
 let list ~account_id () =

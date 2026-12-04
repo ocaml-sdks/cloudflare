@@ -384,10 +384,10 @@ module Arc_dkim_item = struct
 end
 
 module Arc_ip_version_item = struct
-  type t = I_pv4 | I_pv6 | Other of string
+  type t = Ipv4 | Ipv6 | Other of string
 
-  let of_string = function "IPv4" -> I_pv4 | "IPv6" -> I_pv6 | s -> Other s
-  let to_string = function I_pv4 -> "IPv4" | I_pv6 -> "IPv6" | Other s -> s
+  let of_string = function "IPv4" -> Ipv4 | "IPv6" -> Ipv6 | s -> Other s
+  let to_string = function Ipv4 -> "IPv4" | Ipv6 -> "IPv6" | Other s -> s
 
   let jsont =
     Jsont.map ~kind:"Arc_ip_version_item" ~dec:of_string ~enc:to_string
@@ -460,18 +460,18 @@ module Encrypted_result = struct
 end
 
 module Ip_version_result_summary_0 = struct
-  type t = { i_pv4 : string; i_pv6 : string }
+  type t = { ipv4 : string; ipv6 : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ip_version_result_summary_0" (fun i_pv4 i_pv6 ->
-        { i_pv4; i_pv6 })
+    Jsont.Object.map ~kind:"Ip_version_result_summary_0" (fun ipv4 ipv6 ->
+        { ipv4; ipv6 })
     |> Jsont.Object.mem "IPv4" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.i_pv4)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
     |> Jsont.Object.mem "IPv6" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.i_pv6)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~i_pv4 ~i_pv6 () = { i_pv4; i_pv6 }
+  let make ~ipv4 ~ipv6 () = { ipv4; ipv6 }
 end
 
 module Ip_version_result = struct

@@ -384,20 +384,20 @@ module Arc_dkim_item = struct
 end
 
 module Arc_tls_version_item = struct
-  type t = Tl_sv1_0 | Tl_sv1_1 | Tl_sv1_2 | Tl_sv1_3 | Other of string
+  type t = Tlsv1_0 | Tlsv1_1 | Tlsv1_2 | Tlsv1_3 | Other of string
 
   let of_string = function
-    | "TLSv1_0" -> Tl_sv1_0
-    | "TLSv1_1" -> Tl_sv1_1
-    | "TLSv1_2" -> Tl_sv1_2
-    | "TLSv1_3" -> Tl_sv1_3
+    | "TLSv1_0" -> Tlsv1_0
+    | "TLSv1_1" -> Tlsv1_1
+    | "TLSv1_2" -> Tlsv1_2
+    | "TLSv1_3" -> Tlsv1_3
     | s -> Other s
 
   let to_string = function
-    | Tl_sv1_0 -> "TLSv1_0"
-    | Tl_sv1_1 -> "TLSv1_1"
-    | Tl_sv1_2 -> "TLSv1_2"
-    | Tl_sv1_3 -> "TLSv1_3"
+    | Tlsv1_0 -> "TLSv1_0"
+    | Tlsv1_1 -> "TLSv1_1"
+    | Tlsv1_2 -> "TLSv1_2"
+    | Tlsv1_3 -> "TLSv1_3"
     | Other s -> s
 
   let jsont =

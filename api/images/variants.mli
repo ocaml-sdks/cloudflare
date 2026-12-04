@@ -82,7 +82,7 @@ end
 module Image_variant_public_request_hero : sig
   type t = {
     id : string;  (** Example: [hero]. *)
-    never_require_signed_ur_ls : bool option;
+    never_require_signed_urls : bool option;
         (** Indicates whether the variant can access an image without a signature, regardless of image access control.
 
 Example: [true]. *)
@@ -95,7 +95,7 @@ Example: [true]. *)
 
   val make :
     id:string ->
-    ?never_require_signed_ur_ls:bool ->
+    ?never_require_signed_urls:bool ->
     options:Image_variant_options.t ->
     unit ->
     t
@@ -128,7 +128,7 @@ end
 module Image_variant_definition : sig
   type t = {
     id : string;  (** Example: [hero]. *)
-    never_require_signed_ur_ls : bool option;
+    never_require_signed_urls : bool option;
         (** Indicates whether the variant can access an image without a signature, regardless of image access control.
 
 Example: [true]. *)
@@ -141,7 +141,7 @@ Example: [true]. *)
 
   val make :
     id:string ->
-    ?never_require_signed_ur_ls:bool ->
+    ?never_require_signed_urls:bool ->
     options:Image_variant_options.t ->
     unit ->
     t
@@ -162,7 +162,7 @@ end
 (** Request body of {!val-edit}. *)
 module Image_variant_patch_request : sig
   type t = {
-    never_require_signed_ur_ls : bool option;
+    never_require_signed_urls : bool option;
         (** Indicates whether the variant can access an image without a signature, regardless of image access control.
 
 Example: [true]. *)
@@ -174,7 +174,7 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?never_require_signed_ur_ls:bool ->
+    ?never_require_signed_urls:bool ->
     options:Image_variant_options.t ->
     unit ->
     t

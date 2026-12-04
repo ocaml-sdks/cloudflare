@@ -11,7 +11,7 @@ module Metadata : sig
     id : string;
     filename : string option;
     uploaded : string option;
-    require_signed_ur_ls : bool;
+    require_signed_urls : bool;
     meta : Jsont.json Cloudflare_runtime.String_map.t option;
     variants : string list;
     draft : bool option;
@@ -25,7 +25,7 @@ module Metadata : sig
     id:string ->
     ?filename:string ->
     ?uploaded:string ->
-    require_signed_ur_ls:bool ->
+    require_signed_urls:bool ->
     ?meta:Jsont.json Cloudflare_runtime.String_map.t ->
     variants:string list ->
     ?draft:bool ->
@@ -52,7 +52,7 @@ end
 
 module Update_options : sig
   type t = {
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     metadata : Jsont.json Cloudflare_runtime.String_map.t option;
     creator : string option;
   }
@@ -61,7 +61,7 @@ module Update_options : sig
   (** JSON codec. *)
 
   val make :
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
     ?creator:string ->
     unit ->
@@ -73,7 +73,7 @@ module Upload_options : sig
   type t = {
     id : string option;
     filename : string option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     metadata : Jsont.json Cloudflare_runtime.String_map.t option;
     creator : string option;
     encoding : string option;
@@ -87,7 +87,7 @@ module Upload_options : sig
   val make :
     ?id:string ->
     ?filename:string ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
     ?creator:string ->
     ?encoding:string ->
@@ -226,7 +226,7 @@ end
 module Direct_upload_options : sig
   type t = {
     id : string option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     metadata : Jsont.json Cloudflare_runtime.String_map.t option;
     creator : string option;
     expires_in : float option;
@@ -237,7 +237,7 @@ module Direct_upload_options : sig
 
   val make :
     ?id:string ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?metadata:Jsont.json Cloudflare_runtime.String_map.t ->
     ?creator:string ->
     ?expires_in:float ->

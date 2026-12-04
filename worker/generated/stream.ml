@@ -263,7 +263,7 @@ module Video = struct
     size : float;
     preview : string option;
     allowed_origins : string list;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     uploaded : string option;
     upload_expiry : string option;
     max_size_bytes : float option;
@@ -296,7 +296,7 @@ module Video = struct
         size
         preview
         allowed_origins
-        require_signed_ur_ls
+        require_signed_urls
         uploaded
         upload_expiry
         max_size_bytes
@@ -326,7 +326,7 @@ module Video = struct
           size;
           preview;
           allowed_origins;
-          require_signed_ur_ls;
+          require_signed_urls;
           uploaded;
           upload_expiry;
           max_size_bytes;
@@ -381,7 +381,7 @@ module Video = struct
          ~enc:(fun (r : t) -> r.allowed_origins)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
-           r.require_signed_ur_ls)
+           r.require_signed_urls)
     |> Jsont.Object.mem "uploaded" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.mem "uploadExpiry" (Jsont.option Jsont.string)
@@ -416,7 +416,7 @@ module Video = struct
 
   let make ~id ?creator ~thumbnail ~thumbnail_timestamp_pct ~ready_to_stream
       ?ready_to_stream_at ~status ~meta ~created ~modified ?scheduled_deletion
-      ~size ?preview ~allowed_origins ?require_signed_ur_ls ?uploaded
+      ~size ?preview ~allowed_origins ?require_signed_urls ?uploaded
       ?upload_expiry ?max_size_bytes ?max_duration_seconds ~duration ~input
       ~hls_playback_url ~dash_playback_url ?watermark ?live_input_id
       ?clipped_from_id ?public_details ~customer_code () =
@@ -435,7 +435,7 @@ module Video = struct
       size;
       preview;
       allowed_origins;
-      require_signed_ur_ls;
+      require_signed_urls;
       uploaded;
       upload_expiry;
       max_size_bytes;
@@ -580,7 +580,7 @@ module Update_video_params = struct
     creator : string option;
     max_duration_seconds : float option;
     meta : string Cloudflare_runtime.String_map.t option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     scheduled_deletion : string option;
     thumbnail_timestamp_pct : float option;
   }
@@ -592,7 +592,7 @@ module Update_video_params = struct
         creator
         max_duration_seconds
         meta
-        require_signed_ur_ls
+        require_signed_urls
         scheduled_deletion
         thumbnail_timestamp_pct
       ->
@@ -601,7 +601,7 @@ module Update_video_params = struct
           creator;
           max_duration_seconds;
           meta;
-          require_signed_ur_ls;
+          require_signed_urls;
           scheduled_deletion;
           thumbnail_timestamp_pct;
         })
@@ -621,7 +621,7 @@ module Update_video_params = struct
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
@@ -631,13 +631,13 @@ module Update_video_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_origins ?creator ?max_duration_seconds ?meta
-      ?require_signed_ur_ls ?scheduled_deletion ?thumbnail_timestamp_pct () =
+      ?require_signed_urls ?scheduled_deletion ?thumbnail_timestamp_pct () =
     {
       allowed_origins;
       creator;
       max_duration_seconds;
       meta;
-      require_signed_ur_ls;
+      require_signed_urls;
       scheduled_deletion;
       thumbnail_timestamp_pct;
     }
@@ -857,7 +857,7 @@ module Url_upload_params = struct
     allowed_origins : string list option;
     creator : string option;
     meta : string Cloudflare_runtime.String_map.t option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     scheduled_deletion : string option;
     thumbnail_timestamp_pct : float option;
     watermark_id : string option;
@@ -869,7 +869,7 @@ module Url_upload_params = struct
         allowed_origins
         creator
         meta
-        require_signed_ur_ls
+        require_signed_urls
         scheduled_deletion
         thumbnail_timestamp_pct
         watermark_id
@@ -878,7 +878,7 @@ module Url_upload_params = struct
           allowed_origins;
           creator;
           meta;
-          require_signed_ur_ls;
+          require_signed_urls;
           scheduled_deletion;
           thumbnail_timestamp_pct;
           watermark_id;
@@ -896,7 +896,7 @@ module Url_upload_params = struct
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "scheduledDeletion" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
@@ -908,13 +908,13 @@ module Url_upload_params = struct
          ~enc:(fun (r : t) -> r.watermark_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_origins ?creator ?meta ?require_signed_ur_ls
+  let make ?allowed_origins ?creator ?meta ?require_signed_urls
       ?scheduled_deletion ?thumbnail_timestamp_pct ?watermark_id () =
     {
       allowed_origins;
       creator;
       meta;
-      require_signed_ur_ls;
+      require_signed_urls;
       scheduled_deletion;
       thumbnail_timestamp_pct;
       watermark_id;
@@ -940,7 +940,7 @@ module Direct_upload_create_params = struct
     creator : string option;
     meta : string Cloudflare_runtime.String_map.t option;
     allowed_origins : string list option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     thumbnail_timestamp_pct : float option;
     scheduled_deletion : string option;
     watermark : Direct_upload_watermark.t option;
@@ -954,7 +954,7 @@ module Direct_upload_create_params = struct
         creator
         meta
         allowed_origins
-        require_signed_ur_ls
+        require_signed_urls
         thumbnail_timestamp_pct
         scheduled_deletion
         watermark
@@ -965,7 +965,7 @@ module Direct_upload_create_params = struct
           creator;
           meta;
           allowed_origins;
-          require_signed_ur_ls;
+          require_signed_urls;
           thumbnail_timestamp_pct;
           scheduled_deletion;
           watermark;
@@ -989,7 +989,7 @@ module Direct_upload_create_params = struct
          ~enc:(fun (r : t) -> r.allowed_origins)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "thumbnailTimestampPct" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.thumbnail_timestamp_pct)
@@ -1002,7 +1002,7 @@ module Direct_upload_create_params = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~max_duration_seconds ?expiry ?creator ?meta ?allowed_origins
-      ?require_signed_ur_ls ?thumbnail_timestamp_pct ?scheduled_deletion
+      ?require_signed_urls ?thumbnail_timestamp_pct ?scheduled_deletion
       ?watermark () =
     {
       max_duration_seconds;
@@ -1010,7 +1010,7 @@ module Direct_upload_create_params = struct
       creator;
       meta;
       allowed_origins;
-      require_signed_ur_ls;
+      require_signed_urls;
       thumbnail_timestamp_pct;
       scheduled_deletion;
       watermark;

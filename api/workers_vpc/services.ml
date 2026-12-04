@@ -14,11 +14,11 @@ module Network = struct
   let make ~tunnel_id () = { tunnel_id }
 end
 
-module I_pv4_host = struct
+module Ipv4_host = struct
   type t = { ipv4 : string; network : Network.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"I_pv4_host" (fun ipv4 network -> { ipv4; network })
+    Jsont.Object.map ~kind:"Ipv4_host" (fun ipv4 network -> { ipv4; network })
     |> Jsont.Object.mem "ipv4" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
     |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) -> r.network)
@@ -27,11 +27,11 @@ module I_pv4_host = struct
   let make ~ipv4 ~network () = { ipv4; network }
 end
 
-module I_pv6_host = struct
+module Ipv6_host = struct
   type t = { ipv6 : string; network : Network.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"I_pv6_host" (fun ipv6 network -> { ipv6; network })
+    Jsont.Object.map ~kind:"Ipv6_host" (fun ipv6 network -> { ipv6; network })
     |> Jsont.Object.mem "ipv6" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.mem "network" Network.jsont ~enc:(fun (r : t) -> r.network)
@@ -90,8 +90,8 @@ end
 
 module Service_host = struct
   type t =
-    | I_pv4_host of I_pv4_host.t
-    | I_pv6_host of I_pv6_host.t
+    | Ipv4_host of Ipv4_host.t
+    | Ipv6_host of Ipv6_host.t
     | Dual_stack_host of Dual_stack_host.t
     | Hostname_host of Hostname_host.t
     | Other of Jsont.json
@@ -104,13 +104,13 @@ module Service_host = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "ipv4"; "network" ], [ "ipv4"; "network" ]))
-            I_pv4_host.jsont
-            (fun x -> I_pv4_host x);
+            Ipv4_host.jsont
+            (fun x -> Ipv4_host x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "ipv6"; "network" ], [ "ipv6"; "network" ]))
-            I_pv6_host.jsont
-            (fun x -> I_pv6_host x);
+            Ipv6_host.jsont
+            (fun x -> Ipv6_host x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "ipv4"; "ipv6"; "network" ], [ "ipv4"; "ipv6"; "network" ]))
@@ -125,8 +125,8 @@ module Service_host = struct
         ]
     in
     let enc = function
-      | I_pv4_host x -> Cloudflare_runtime.Untagged.encode I_pv4_host.jsont x
-      | I_pv6_host x -> Cloudflare_runtime.Untagged.encode I_pv6_host.jsont x
+      | Ipv4_host x -> Cloudflare_runtime.Untagged.encode Ipv4_host.jsont x
+      | Ipv6_host x -> Cloudflare_runtime.Untagged.encode Ipv6_host.jsont x
       | Dual_stack_host x ->
           Cloudflare_runtime.Untagged.encode Dual_stack_host.jsont x
       | Hostname_host x ->

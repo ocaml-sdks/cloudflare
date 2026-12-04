@@ -283,8 +283,8 @@ end
 (** Type of the [ipVersion] parameter of {!val-http_method}. *)
 module Http_method_ip_version_item : sig
   type t =
-    | I_pv4
-    | I_pv6
+    | Ipv4
+    | Ipv6
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -300,9 +300,9 @@ end
 (** Type of the [httpVersion] parameter of {!val-http_method}. *)
 module Http_method_http_version_item : sig
   type t =
-    | Htt_pv1
-    | Htt_pv2
-    | Htt_pv3
+    | Httpv1
+    | Httpv2
+    | Httpv3
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -505,21 +505,13 @@ end
 
 (** Type of the [serie_0] member of {!Ip_version_result.t}. *)
 module Ip_version_result_serie_0 : sig
-  type t = {
-    i_pv4 : string list;
-    i_pv6 : string list;
-    timestamps : Ptime.t list;
-  }
+  type t = { ipv4 : string list; ipv6 : string list; timestamps : Ptime.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    i_pv4:string list ->
-    i_pv6:string list ->
-    timestamps:Ptime.t list ->
-    unit ->
-    t
+    ipv4:string list -> ipv6:string list -> timestamps:Ptime.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

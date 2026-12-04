@@ -67,10 +67,10 @@ module Timeseries_result = struct
 end
 
 module Timeseries_ip_version = struct
-  type t = I_pv4 | I_pv6 | Other of string
+  type t = Ipv4 | Ipv6 | Other of string
 
-  let of_string = function "IPv4" -> I_pv4 | "IPv6" -> I_pv6 | s -> Other s
-  let to_string = function I_pv4 -> "IPv4" | I_pv6 -> "IPv6" | Other s -> s
+  let of_string = function "IPv4" -> Ipv4 | "IPv6" -> Ipv6 | s -> Other s
+  let to_string = function Ipv4 -> "IPv4" | Ipv6 -> "IPv6" | Other s -> s
 
   let jsont =
     Jsont.map ~kind:"Timeseries_ip_version" ~dec:of_string ~enc:to_string

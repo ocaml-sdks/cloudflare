@@ -26,7 +26,7 @@ Example: [107b9558-dd06-4bbd-5fef-9c2c16bb7900]. *)
         (** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes.
 
 Example: [{"key":"value"}]. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image.
 
 Example: [true]. *)
@@ -46,7 +46,7 @@ Example: [2014-01-02T02:20:00.123Z]. *)
     ?filename:string ->
     ?id:string ->
     ?meta:Jsont.json ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?uploaded:Ptime.t ->
     ?variants:string list ->
     unit ->

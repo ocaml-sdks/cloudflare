@@ -40,7 +40,7 @@ module Direct_upload_request = struct
     expiry : Ptime.t option;
     max_duration_seconds : int;
     meta : Jsont.json option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     scheduled_deletion : Ptime.t option;
     thumbnail_timestamp_pct : float option;
     watermark : Watermark_at_upload.t option;
@@ -55,7 +55,7 @@ module Direct_upload_request = struct
         expiry
         max_duration_seconds
         meta
-        require_signed_ur_ls
+        require_signed_urls
         scheduled_deletion
         thumbnail_timestamp_pct
         watermark
@@ -67,7 +67,7 @@ module Direct_upload_request = struct
           expiry;
           max_duration_seconds;
           meta;
-          require_signed_ur_ls;
+          require_signed_urls;
           scheduled_deletion;
           thumbnail_timestamp_pct;
           watermark;
@@ -94,7 +94,7 @@ module Direct_upload_request = struct
          ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "scheduledDeletion"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -108,7 +108,7 @@ module Direct_upload_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_origins ?creator ?encoding_mode ?expiry
-      ~max_duration_seconds ?meta ?require_signed_ur_ls ?scheduled_deletion
+      ~max_duration_seconds ?meta ?require_signed_urls ?scheduled_deletion
       ?thumbnail_timestamp_pct ?watermark () =
     {
       allowed_origins;
@@ -117,7 +117,7 @@ module Direct_upload_request = struct
       expiry;
       max_duration_seconds;
       meta;
-      require_signed_ur_ls;
+      require_signed_urls;
       scheduled_deletion;
       thumbnail_timestamp_pct;
       watermark;

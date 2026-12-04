@@ -91,7 +91,7 @@ let () =
           file = Some (Mp.file ~filename:"logo \"v2\".png" ~content_type:"image/png" "\137PNG\r\n\026\n\000\000");
           id = Some "logos/v2";
           metadata = Some (Jsont.Json.object' [ Jsont.Json.mem (Jsont.Json.name "team") (Jsont.Json.string "web") ]);
-          require_signed_ur_ls = Some true;
+          require_signed_urls = Some true;
           creator = None;
           url = None;
         }

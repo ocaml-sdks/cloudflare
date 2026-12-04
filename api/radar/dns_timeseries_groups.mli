@@ -548,12 +548,12 @@ end
 
 (** Type of the [serie_0] member of {!Ip_version_result.t}. *)
 module Ip_version_result_serie_0 : sig
-  type t = { i_pv4 : string list; i_pv6 : string list }
+  type t = { ipv4 : string list; ipv6 : string list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : i_pv4:string list -> i_pv6:string list -> unit -> t
+  val make : ipv4:string list -> ipv6:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -3749,7 +3749,7 @@ end
 
 module Get_response_stats = struct
   type t = {
-    i_pv6_percentage : float;
+    ipv6_percentage : float;
     domain_stats : Get_response_stats_domain_stats_item.t list;
     ip_stats : Get_response_stats_ip_stats_item.t list;
     malicious : float;
@@ -3760,14 +3760,14 @@ module Get_response_stats = struct
     server_stats : Get_response_stats_server_stats_item.t list;
     tls_stats : Get_response_stats_tls_stats_item.t list;
     total_links : float;
-    uniq_as_ns : float;
+    uniq_asns : float;
     uniq_countries : float;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_response_stats"
       (fun
-        i_pv6_percentage
+        ipv6_percentage
         domain_stats
         ip_stats
         malicious
@@ -3778,11 +3778,11 @@ module Get_response_stats = struct
         server_stats
         tls_stats
         total_links
-        uniq_as_ns
+        uniq_asns
         uniq_countries
       ->
         {
-          i_pv6_percentage;
+          ipv6_percentage;
           domain_stats;
           ip_stats;
           malicious;
@@ -3793,12 +3793,12 @@ module Get_response_stats = struct
           server_stats;
           tls_stats;
           total_links;
-          uniq_as_ns;
+          uniq_asns;
           uniq_countries;
         })
     |> Jsont.Object.mem "IPv6Percentage"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
-         ~enc:(fun (r : t) -> r.i_pv6_percentage)
+         ~enc:(fun (r : t) -> r.ipv6_percentage)
     |> Jsont.Object.mem "domainStats"
          (Cloudflare_runtime.lenient []
             (Jsont.list Get_response_stats_domain_stats_item.jsont))
@@ -3841,17 +3841,17 @@ module Get_response_stats = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.total_links)
     |> Jsont.Object.mem "uniqASNs" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.uniq_as_ns)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.uniq_asns)
     |> Jsont.Object.mem "uniqCountries"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.uniq_countries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~i_pv6_percentage ~domain_stats ~ip_stats ~malicious ~protocol_stats
+  let make ~ipv6_percentage ~domain_stats ~ip_stats ~malicious ~protocol_stats
       ~resource_stats ~secure_percentage ~secure_requests ~server_stats
-      ~tls_stats ~total_links ~uniq_as_ns ~uniq_countries () =
+      ~tls_stats ~total_links ~uniq_asns ~uniq_countries () =
     {
-      i_pv6_percentage;
+      ipv6_percentage;
       domain_stats;
       ip_stats;
       malicious;
@@ -3862,7 +3862,7 @@ module Get_response_stats = struct
       server_stats;
       tls_stats;
       total_links;
-      uniq_as_ns;
+      uniq_asns;
       uniq_countries;
     }
 end
@@ -4632,13 +4632,13 @@ module List_response_results_item_stats = struct
     data_length : float;
     requests : float;
     uniq_countries : float;
-    uniq_i_ps : float;
+    uniq_ips : float;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"List_response_results_item_stats"
-      (fun data_length requests uniq_countries uniq_i_ps ->
-        { data_length; requests; uniq_countries; uniq_i_ps })
+      (fun data_length requests uniq_countries uniq_ips ->
+        { data_length; requests; uniq_countries; uniq_ips })
     |> Jsont.Object.mem "dataLength"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.data_length)
@@ -4648,11 +4648,11 @@ module List_response_results_item_stats = struct
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.uniq_countries)
     |> Jsont.Object.mem "uniqIPs" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.uniq_i_ps)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.uniq_ips)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~data_length ~requests ~uniq_countries ~uniq_i_ps () =
-    { data_length; requests; uniq_countries; uniq_i_ps }
+  let make ~data_length ~requests ~uniq_countries ~uniq_ips () =
+    { data_length; requests; uniq_countries; uniq_ips }
 end
 
 module List_response_results_item_task = struct

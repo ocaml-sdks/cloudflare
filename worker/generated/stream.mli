@@ -202,7 +202,7 @@ module Video : sig
     size : float;  (** The size of the video in bytes. *)
     preview : string option;  (** The preview URL for the video. *)
     allowed_origins : string list;  (** Origins allowed to display the video. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether signed URLs are required. *)
     uploaded : string option;  (** The date and time the video was uploaded. *)
     upload_expiry : string option;
@@ -251,7 +251,7 @@ module Video : sig
     size:float ->
     ?preview:string ->
     allowed_origins:string list ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?uploaded:string ->
     ?upload_expiry:string ->
     ?max_size_bytes:float ->
@@ -398,7 +398,7 @@ module Update_video_params : sig
     meta : string Cloudflare_runtime.String_map.t option;
         (** A user modifiable key-value store used to reference other systems of
             record for managing videos. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the video can be a accessed using the id. When set
             to [true], a signed token must be generated with a signing key to
             view the video. *)
@@ -423,7 +423,7 @@ module Update_video_params : sig
     ?creator:string ->
     ?max_duration_seconds:float ->
     ?meta:string Cloudflare_runtime.String_map.t ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?scheduled_deletion:string ->
     ?thumbnail_timestamp_pct:float ->
     unit ->
@@ -603,7 +603,7 @@ module Url_upload_params : sig
     meta : string Cloudflare_runtime.String_map.t option;
         (** A user modifiable key-value store used to reference other systems of
             record for managing videos. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the video can be a accessed using the id. When set
             to [true], a signed token must be generated with a signing key to
             view the video. *)
@@ -629,7 +629,7 @@ module Url_upload_params : sig
     ?allowed_origins:string list ->
     ?creator:string ->
     ?meta:string Cloudflare_runtime.String_map.t ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?scheduled_deletion:string ->
     ?thumbnail_timestamp_pct:float ->
     ?watermark_id:string ->
@@ -663,7 +663,7 @@ module Direct_upload_create_params : sig
             record for managing videos. *)
     allowed_origins : string list option;
         (** Lists the origins allowed to display the video. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the video can be accessed using the id. When set
             to [true], a signed token must be generated with a signing key to
             view the video. *)
@@ -685,7 +685,7 @@ module Direct_upload_create_params : sig
     ?creator:string ->
     ?meta:string Cloudflare_runtime.String_map.t ->
     ?allowed_origins:string list ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?thumbnail_timestamp_pct:float ->
     ?scheduled_deletion:string ->
     ?watermark:Direct_upload_watermark.t ->

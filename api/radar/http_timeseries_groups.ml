@@ -489,18 +489,18 @@ module Bot_class_http_protocol_item = struct
 end
 
 module Bot_class_http_version_item = struct
-  type t = Htt_pv1 | Htt_pv2 | Htt_pv3 | Other of string
+  type t = Httpv1 | Httpv2 | Httpv3 | Other of string
 
   let of_string = function
-    | "HTTPv1" -> Htt_pv1
-    | "HTTPv2" -> Htt_pv2
-    | "HTTPv3" -> Htt_pv3
+    | "HTTPv1" -> Httpv1
+    | "HTTPv2" -> Httpv2
+    | "HTTPv3" -> Httpv3
     | s -> Other s
 
   let to_string = function
-    | Htt_pv1 -> "HTTPv1"
-    | Htt_pv2 -> "HTTPv2"
-    | Htt_pv3 -> "HTTPv3"
+    | Httpv1 -> "HTTPv1"
+    | Httpv2 -> "HTTPv2"
+    | Httpv3 -> "HTTPv3"
     | Other s -> s
 
   let jsont =
@@ -509,10 +509,10 @@ module Bot_class_http_version_item = struct
 end
 
 module Bot_class_ip_version_item = struct
-  type t = I_pv4 | I_pv6 | Other of string
+  type t = Ipv4 | Ipv6 | Other of string
 
-  let of_string = function "IPv4" -> I_pv4 | "IPv6" -> I_pv6 | s -> Other s
-  let to_string = function I_pv4 -> "IPv4" | I_pv6 -> "IPv6" | Other s -> s
+  let of_string = function "IPv4" -> Ipv4 | "IPv6" -> Ipv6 | s -> Other s
+  let to_string = function Ipv4 -> "IPv4" | Ipv6 -> "IPv6" | Other s -> s
 
   let jsont =
     Jsont.map ~kind:"Bot_class_ip_version_item" ~dec:of_string ~enc:to_string
@@ -556,28 +556,22 @@ module Bot_class_os_item = struct
 end
 
 module Bot_class_tls_version_item = struct
-  type t =
-    | Tl_sv1_0
-    | Tl_sv1_1
-    | Tl_sv1_2
-    | Tl_sv1_3
-    | Tl_sv_quic
-    | Other of string
+  type t = Tlsv1_0 | Tlsv1_1 | Tlsv1_2 | Tlsv1_3 | Tlsvquic | Other of string
 
   let of_string = function
-    | "TLSv1_0" -> Tl_sv1_0
-    | "TLSv1_1" -> Tl_sv1_1
-    | "TLSv1_2" -> Tl_sv1_2
-    | "TLSv1_3" -> Tl_sv1_3
-    | "TLSvQUIC" -> Tl_sv_quic
+    | "TLSv1_0" -> Tlsv1_0
+    | "TLSv1_1" -> Tlsv1_1
+    | "TLSv1_2" -> Tlsv1_2
+    | "TLSv1_3" -> Tlsv1_3
+    | "TLSvQUIC" -> Tlsvquic
     | s -> Other s
 
   let to_string = function
-    | Tl_sv1_0 -> "TLSv1_0"
-    | Tl_sv1_1 -> "TLSv1_1"
-    | Tl_sv1_2 -> "TLSv1_2"
-    | Tl_sv1_3 -> "TLSv1_3"
-    | Tl_sv_quic -> "TLSvQUIC"
+    | Tlsv1_0 -> "TLSv1_0"
+    | Tlsv1_1 -> "TLSv1_1"
+    | Tlsv1_2 -> "TLSv1_2"
+    | Tlsv1_3 -> "TLSv1_3"
+    | Tlsvquic -> "TLSvQUIC"
     | Other s -> s
 
   let jsont =
@@ -821,30 +815,26 @@ module Http_version_result = struct
 end
 
 module Ip_version_result_serie_0 = struct
-  type t = {
-    i_pv4 : string list;
-    i_pv6 : string list;
-    timestamps : Ptime.t list;
-  }
+  type t = { ipv4 : string list; ipv6 : string list; timestamps : Ptime.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Ip_version_result_serie_0"
-      (fun i_pv4 i_pv6 timestamps -> { i_pv4; i_pv6; timestamps })
+      (fun ipv4 ipv6 timestamps -> { ipv4; ipv6; timestamps })
     |> Jsont.Object.mem "IPv4"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.i_pv4)
+         ~enc:(fun (r : t) -> r.ipv4)
     |> Jsont.Object.mem "IPv6"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.i_pv6)
+         ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.mem "timestamps"
          (Cloudflare_runtime.lenient [] (Jsont.list Openapi_runtime.date_time))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.timestamps)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~i_pv4 ~i_pv6 ~timestamps () = { i_pv4; i_pv6; timestamps }
+  let make ~ipv4 ~ipv6 ~timestamps () = { ipv4; ipv6; timestamps }
 end
 
 module Ip_version_result = struct

@@ -291,7 +291,7 @@ Example: [true]. *)
         (** Indicates the time at which the video became playable. The field is empty if the video is not ready for viewing or the live stream is still in progress.
 
 Example: [2014-01-02T02:20:00Z]. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 
 Example: [true]. *)
@@ -351,7 +351,7 @@ Example: [2014-01-02T02:20:00Z]. *)
     ?public_details:Videos_public_details.t ->
     ?ready_to_stream:bool ->
     ?ready_to_stream_at:Ptime.t ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?scheduled_deletion:Ptime.t ->
     ?size:float ->
     ?status:Media_status.t ->
@@ -410,7 +410,7 @@ Example: [{"name":"video12345.mp4"}]. *)
     name : string option;  (** A name for the video.
 
 Example: [myvideo.mp4]. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 
 Example: [true]. *)
@@ -442,7 +442,7 @@ Example: [https://example.com/myvideo.mp4]. *)
     ?input:string ->
     ?meta:Jsont.json ->
     ?name:string ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?scheduled_deletion:Ptime.t ->
     start_time_seconds:int ->
     ?thumbnail_timestamp_pct:float ->
@@ -507,7 +507,7 @@ Example: [creator-id_abcde12345]. *)
 Example: [{"name":"video12345.mp4"}]. *)
     public_details : Video_update_public_details.t option;
         (** Public details for the video including title, share link, channel link, and logo. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 
 Example: [true]. *)
@@ -538,7 +538,7 @@ Example: [2014-01-02T02:20:00Z]. *)
     ?max_duration_seconds:int ->
     ?meta:Jsont.json ->
     ?public_details:Video_update_public_details.t ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?scheduled_deletion:Ptime.t ->
     ?thumbnail_timestamp_pct:float ->
     ?uid:string ->

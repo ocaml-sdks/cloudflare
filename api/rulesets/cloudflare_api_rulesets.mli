@@ -362,7 +362,7 @@ module Compress_response_rule : sig
 end
 
 (** Members specific to [action = "ddos_dynamic"] in {!Request_rule.t}. *)
-module D_do_s_dynamic_rule : sig
+module Ddos_dynamic_rule : sig
   type t = {
     action_parameters : Jsont.json option;
         (** The parameters configuring the rule's action. *)
@@ -2743,7 +2743,7 @@ module Request_rule : sig
     | Block of Block_rule.t
     | Challenge of Challenge_rule.t
     | Compress_response of Compress_response_rule.t
-    | Ddos_dynamic of D_do_s_dynamic_rule.t
+    | Ddos_dynamic of Ddos_dynamic_rule.t
     | Execute of Execute_rule.t
     | Force_connection_close of Force_connection_close_rule.t
     | Js_challenge of Js_challenge_rule.t
@@ -2866,7 +2866,7 @@ module Response_rule : sig
     | Block of Block_rule.t
     | Challenge of Challenge_rule.t
     | Compress_response of Compress_response_rule.t
-    | Ddos_dynamic of D_do_s_dynamic_rule.t
+    | Ddos_dynamic of Ddos_dynamic_rule.t
     | Execute of Execute_rule.t
     | Force_connection_close of Force_connection_close_rule.t
     | Js_challenge of Js_challenge_rule.t

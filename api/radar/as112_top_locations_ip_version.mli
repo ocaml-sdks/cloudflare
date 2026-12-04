@@ -244,8 +244,8 @@ end
 (** IP version. *)
 module Get_ip_version : sig
   type t =
-    | I_pv4
-    | I_pv6
+    | Ipv4
+    | Ipv6
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

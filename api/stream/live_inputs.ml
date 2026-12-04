@@ -91,7 +91,7 @@ module Live_input_recording_settings = struct
     allowed_origins : string list option;
     hide_live_viewer_count : bool option;
     mode : Live_input_recording_mode.t option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     timeout_seconds : int option;
   }
 
@@ -101,14 +101,14 @@ module Live_input_recording_settings = struct
         allowed_origins
         hide_live_viewer_count
         mode
-        require_signed_ur_ls
+        require_signed_urls
         timeout_seconds
       ->
         {
           allowed_origins;
           hide_live_viewer_count;
           mode;
-          require_signed_ur_ls;
+          require_signed_urls;
           timeout_seconds;
         })
     |> Jsont.Object.mem "allowedOrigins"
@@ -123,19 +123,19 @@ module Live_input_recording_settings = struct
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "timeoutSeconds" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.timeout_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_origins ?hide_live_viewer_count ?mode ?require_signed_ur_ls
+  let make ?allowed_origins ?hide_live_viewer_count ?mode ?require_signed_urls
       ?timeout_seconds () =
     {
       allowed_origins;
       hide_live_viewer_count;
       mode;
-      require_signed_ur_ls;
+      require_signed_urls;
       timeout_seconds;
     }
 end

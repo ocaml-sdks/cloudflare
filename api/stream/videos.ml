@@ -314,7 +314,7 @@ module Videos = struct
     public_details : Videos_public_details.t option;
     ready_to_stream : bool option;
     ready_to_stream_at : Ptime.t option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     scheduled_deletion : Ptime.t option;
     size : float option;
     status : Media_status.t option;
@@ -348,7 +348,7 @@ module Videos = struct
         public_details
         ready_to_stream
         ready_to_stream_at
-        require_signed_ur_ls
+        require_signed_urls
         scheduled_deletion
         size
         status
@@ -379,7 +379,7 @@ module Videos = struct
           public_details;
           ready_to_stream;
           ready_to_stream_at;
-          require_signed_ur_ls;
+          require_signed_urls;
           scheduled_deletion;
           size;
           status;
@@ -454,7 +454,7 @@ module Videos = struct
          ~enc:(fun (r : t) -> r.ready_to_stream_at)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "scheduledDeletion"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -490,7 +490,7 @@ module Videos = struct
   let make ?allowed_origins ?clipped_from ?created ?creator ?customer_code
       ?duration ?encoding_mode ?input ?live_input ?max_duration_seconds
       ?max_size_bytes ?meta ?modified ?playback ?preview ?preview_status
-      ?public_details ?ready_to_stream ?ready_to_stream_at ?require_signed_ur_ls
+      ?public_details ?ready_to_stream ?ready_to_stream_at ?require_signed_urls
       ?scheduled_deletion ?size ?status ?thumbnail ?thumbnail_timestamp_pct ?uid
       ?upload_expiry ?uploaded ?watermark () =
     {
@@ -513,7 +513,7 @@ module Videos = struct
       public_details;
       ready_to_stream;
       ready_to_stream_at;
-      require_signed_ur_ls;
+      require_signed_urls;
       scheduled_deletion;
       size;
       status;
@@ -548,7 +548,7 @@ module Video_clip_standard = struct
     input : string option;
     meta : Jsont.json option;
     name : string option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     scheduled_deletion : Ptime.t option;
     start_time_seconds : int;
     thumbnail_timestamp_pct : float option;
@@ -566,7 +566,7 @@ module Video_clip_standard = struct
         input
         meta
         name
-        require_signed_ur_ls
+        require_signed_urls
         scheduled_deletion
         start_time_seconds
         thumbnail_timestamp_pct
@@ -581,7 +581,7 @@ module Video_clip_standard = struct
           input;
           meta;
           name;
-          require_signed_ur_ls;
+          require_signed_urls;
           scheduled_deletion;
           start_time_seconds;
           thumbnail_timestamp_pct;
@@ -612,7 +612,7 @@ module Video_clip_standard = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "scheduledDeletion"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -632,7 +632,7 @@ module Video_clip_standard = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_origins ~clipped_from_video_uid ?creator ~end_time_seconds
-      ?input ?meta ?name ?require_signed_ur_ls ?scheduled_deletion
+      ?input ?meta ?name ?require_signed_urls ?scheduled_deletion
       ~start_time_seconds ?thumbnail_timestamp_pct ?url ?watermark () =
     {
       allowed_origins;
@@ -642,7 +642,7 @@ module Video_clip_standard = struct
       input;
       meta;
       name;
-      require_signed_ur_ls;
+      require_signed_urls;
       scheduled_deletion;
       start_time_seconds;
       thumbnail_timestamp_pct;
@@ -695,7 +695,7 @@ module Video_update = struct
     max_duration_seconds : int option;
     meta : Jsont.json option;
     public_details : Video_update_public_details.t option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     scheduled_deletion : Ptime.t option;
     thumbnail_timestamp_pct : float option;
     uid : string option;
@@ -710,7 +710,7 @@ module Video_update = struct
         max_duration_seconds
         meta
         public_details
-        require_signed_ur_ls
+        require_signed_urls
         scheduled_deletion
         thumbnail_timestamp_pct
         uid
@@ -722,7 +722,7 @@ module Video_update = struct
           max_duration_seconds;
           meta;
           public_details;
-          require_signed_ur_ls;
+          require_signed_urls;
           scheduled_deletion;
           thumbnail_timestamp_pct;
           uid;
@@ -747,7 +747,7 @@ module Video_update = struct
          ~enc:(fun (r : t) -> r.public_details)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "scheduledDeletion"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -765,7 +765,7 @@ module Video_update = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allowed_origins ?creator ?max_duration_seconds ?meta ?public_details
-      ?require_signed_ur_ls ?scheduled_deletion ?thumbnail_timestamp_pct ?uid
+      ?require_signed_urls ?scheduled_deletion ?thumbnail_timestamp_pct ?uid
       ?upload_expiry () =
     {
       allowed_origins;
@@ -773,7 +773,7 @@ module Video_update = struct
       max_duration_seconds;
       meta;
       public_details;
-      require_signed_ur_ls;
+      require_signed_urls;
       scheduled_deletion;
       thumbnail_timestamp_pct;
       uid;

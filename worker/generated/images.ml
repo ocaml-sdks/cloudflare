@@ -7,7 +7,7 @@ module Metadata = struct
     id : string;
     filename : string option;
     uploaded : string option;
-    require_signed_ur_ls : bool;
+    require_signed_urls : bool;
     meta : Jsont.json Cloudflare_runtime.String_map.t option;
     variants : string list;
     draft : bool option;
@@ -17,12 +17,12 @@ module Metadata = struct
   let jsont =
     Jsont.Object.map ~kind:"Metadata"
       (fun
-        id filename uploaded require_signed_ur_ls meta variants draft creator ->
+        id filename uploaded require_signed_urls meta variants draft creator ->
         {
           id;
           filename;
           uploaded;
-          require_signed_ur_ls;
+          require_signed_urls;
           meta;
           variants;
           draft;
@@ -38,7 +38,7 @@ module Metadata = struct
          ~enc:(fun (r : t) -> r.uploaded)
     |> Jsont.Object.mem "requireSignedURLs"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "meta"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -55,13 +55,13 @@ module Metadata = struct
          ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ?filename ?uploaded ~require_signed_ur_ls ?meta ~variants ?draft
+  let make ~id ?filename ?uploaded ~require_signed_urls ?meta ~variants ?draft
       ?creator () =
     {
       id;
       filename;
       uploaded;
-      require_signed_ur_ls;
+      require_signed_urls;
       meta;
       variants;
       draft;
@@ -94,18 +94,18 @@ end
 
 module Update_options = struct
   type t = {
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     metadata : Jsont.json Cloudflare_runtime.String_map.t option;
     creator : string option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_options"
-      (fun require_signed_ur_ls metadata creator ->
-        { require_signed_ur_ls; metadata; creator })
+      (fun require_signed_urls metadata creator ->
+        { require_signed_urls; metadata; creator })
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "metadata"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -115,15 +115,15 @@ module Update_options = struct
          ~enc:(fun (r : t) -> r.creator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?require_signed_ur_ls ?metadata ?creator () =
-    { require_signed_ur_ls; metadata; creator }
+  let make ?require_signed_urls ?metadata ?creator () =
+    { require_signed_urls; metadata; creator }
 end
 
 module Upload_options = struct
   type t = {
     id : string option;
     filename : string option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     metadata : Jsont.json Cloudflare_runtime.String_map.t option;
     creator : string option;
     encoding : string option;
@@ -131,8 +131,8 @@ module Upload_options = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Upload_options"
-      (fun id filename require_signed_ur_ls metadata creator encoding ->
-        { id; filename; require_signed_ur_ls; metadata; creator; encoding })
+      (fun id filename require_signed_urls metadata creator encoding ->
+        { id; filename; require_signed_urls; metadata; creator; encoding })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
@@ -141,7 +141,7 @@ module Upload_options = struct
          ~enc:(fun (r : t) -> r.filename)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "metadata"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -154,8 +154,8 @@ module Upload_options = struct
          ~enc:(fun (r : t) -> r.encoding)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?id ?filename ?require_signed_ur_ls ?metadata ?creator ?encoding () =
-    { id; filename; require_signed_ur_ls; metadata; creator; encoding }
+  let make ?id ?filename ?require_signed_urls ?metadata ?creator ?encoding () =
+    { id; filename; require_signed_urls; metadata; creator; encoding }
 end
 
 module List_options_sort_order = struct
@@ -372,7 +372,7 @@ end
 module Direct_upload_options = struct
   type t = {
     id : string option;
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
     metadata : Jsont.json Cloudflare_runtime.String_map.t option;
     creator : string option;
     expires_in : float option;
@@ -380,14 +380,14 @@ module Direct_upload_options = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Direct_upload_options"
-      (fun id require_signed_ur_ls metadata creator expires_in ->
-        { id; require_signed_ur_ls; metadata; creator; expires_in })
+      (fun id require_signed_urls metadata creator expires_in ->
+        { id; require_signed_urls; metadata; creator; expires_in })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "requireSignedURLs" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.require_signed_ur_ls)
+         ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "metadata"
          (Jsont.option (Jsont.Object.as_string_map Jsont.json))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -400,8 +400,8 @@ module Direct_upload_options = struct
          ~enc:(fun (r : t) -> r.expires_in)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?id ?require_signed_ur_ls ?metadata ?creator ?expires_in () =
-    { id; require_signed_ur_ls; metadata; creator; expires_in }
+  let make ?id ?require_signed_urls ?metadata ?creator ?expires_in () =
+    { id; require_signed_urls; metadata; creator; expires_in }
 end
 
 module Direct_upload_result = struct

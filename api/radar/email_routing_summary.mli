@@ -261,8 +261,8 @@ end
 (** Type of the [ipVersion] parameter of {!val-arc}. *)
 module Arc_ip_version_item : sig
   type t =
-    | I_pv4
-    | I_pv6
+    | Ipv4
+    | Ipv6
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -354,10 +354,10 @@ end
 (** Type of the [summary_0] member of {!Ip_version_result.t}. *)
 module Ip_version_result_summary_0 : sig
   type t = {
-    i_pv4 : string;  (** A numeric string.
+    ipv4 : string;  (** A numeric string.
 
 Example: [10]. *)
-    i_pv6 : string;  (** A numeric string.
+    ipv6 : string;  (** A numeric string.
 
 Example: [10]. *)
   }
@@ -365,7 +365,7 @@ Example: [10]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : i_pv4:string -> i_pv6:string -> unit -> t
+  val make : ipv4:string -> ipv6:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

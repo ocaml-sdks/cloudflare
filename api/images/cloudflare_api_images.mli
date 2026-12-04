@@ -26,7 +26,7 @@ Example: [107b9558-dd06-4bbd-5fef-9c2c16bb7900]. *)
         (** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. Metadata must not exceed 1024 bytes.
 
 Example: [{"key":"value"}]. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the image can be a accessed only using it's UID. If set to true, a signed token needs to be generated with a signing key to view the image.
 
 Example: [true]. *)
@@ -46,7 +46,7 @@ Example: [2014-01-02T02:20:00.123Z]. *)
     ?filename:string ->
     ?id:string ->
     ?meta:Jsont.json ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?uploaded:Ptime.t ->
     ?variants:string list ->
     unit ->
@@ -92,7 +92,7 @@ module Image_patch_request : sig
         (** Can set the creator field with an internal user ID. *)
     metadata : Jsont.json option;
         (** User modifiable key-value store. Can be used for keeping references to another system of record for managing images. No change if not specified. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates whether the image can be accessed using only its UID. If set to [true], a signed token needs to be generated with a signing key to view the image. Returns a new UID on a change. No change if not specified.
 
 Example: [true]. *)
@@ -104,7 +104,7 @@ Example: [true]. *)
   val make :
     ?creator:string ->
     ?metadata:Jsont.json ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -185,7 +185,7 @@ An optional custom unique identifier for your image. *)
         (** JSON part [metadata] ([application/json]).
 
 User modifiable key-value store. Can use used for keeping references to another system of record for managing images. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Text part [requireSignedURLs].
 
 Indicates whether the image requires a signature token for the access.
@@ -207,7 +207,7 @@ Example: [https://example.com/path/to/logo.png]. *)
     ?file:Cloudflare_runtime.Multipart.file ->
     ?id:string ->
     ?metadata:Jsont.json ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?url:string ->
     unit ->
     t
@@ -239,7 +239,7 @@ Example: [this/is/my-customid]. *)
         (** JSON part [metadata] ([application/json]).
 
 User modifiable key-value store. Can be used for keeping references to another system of record, for managing images. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Text part [requireSignedURLs].
 
 Indicates whether the image requires a signature token to be accessed.
@@ -255,7 +255,7 @@ Example: [true]. *)
     ?expiry:Ptime.t ->
     ?id:string ->
     ?metadata:Jsont.json ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -21,36 +21,36 @@ end
 
 module Bandwidth_ssl_protocols = struct
   type t = {
-    tl_sv1 : int option;
-    tl_sv1_1 : int option;
-    tl_sv1_2 : int option;
-    tl_sv1_3 : int option;
+    tlsv1 : int option;
+    tlsv1_1 : int option;
+    tlsv1_2 : int option;
+    tlsv1_3 : int option;
     none : int option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Bandwidth_ssl_protocols"
-      (fun tl_sv1 tl_sv1_1 tl_sv1_2 tl_sv1_3 none ->
-        { tl_sv1; tl_sv1_1; tl_sv1_2; tl_sv1_3; none })
+      (fun tlsv1 tlsv1_1 tlsv1_2 tlsv1_3 none ->
+        { tlsv1; tlsv1_1; tlsv1_2; tlsv1_3; none })
     |> Jsont.Object.mem "TLSv1" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tl_sv1)
+         ~enc:(fun (r : t) -> r.tlsv1)
     |> Jsont.Object.mem "TLSv1.1" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tl_sv1_1)
+         ~enc:(fun (r : t) -> r.tlsv1_1)
     |> Jsont.Object.mem "TLSv1.2" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tl_sv1_2)
+         ~enc:(fun (r : t) -> r.tlsv1_2)
     |> Jsont.Object.mem "TLSv1.3" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tl_sv1_3)
+         ~enc:(fun (r : t) -> r.tlsv1_3)
     |> Jsont.Object.mem "none" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.none)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?tl_sv1 ?tl_sv1_1 ?tl_sv1_2 ?tl_sv1_3 ?none () =
-    { tl_sv1; tl_sv1_1; tl_sv1_2; tl_sv1_3; none }
+  let make ?tlsv1 ?tlsv1_1 ?tlsv1_2 ?tlsv1_3 ?none () =
+    { tlsv1; tlsv1_1; tlsv1_2; tlsv1_3; none }
 end
 
 module Bandwidth = struct

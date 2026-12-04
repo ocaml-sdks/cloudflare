@@ -82,7 +82,7 @@ end
 module Image_variant_definition : sig
   type t = {
     id : string;  (** Example: [hero]. *)
-    never_require_signed_ur_ls : bool option;
+    never_require_signed_urls : bool option;
         (** Indicates whether the variant can access an image without a signature, regardless of image access control.
 
 Example: [true]. *)
@@ -95,7 +95,7 @@ Example: [true]. *)
 
   val make :
     id:string ->
-    ?never_require_signed_ur_ls:bool ->
+    ?never_require_signed_urls:bool ->
     options:Image_variant_options.t ->
     unit ->
     t

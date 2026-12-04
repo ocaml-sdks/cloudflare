@@ -244,11 +244,11 @@ end
 (** TLS version. *)
 module Get_tls_version : sig
   type t =
-    | Tl_sv1_0
-    | Tl_sv1_1
-    | Tl_sv1_2
-    | Tl_sv1_3
-    | Tl_sv_quic
+    | Tlsv1_0
+    | Tlsv1_1
+    | Tlsv1_2
+    | Tlsv1_3
+    | Tlsvquic
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -335,9 +335,9 @@ end
 (** Type of the [httpVersion] parameter of {!val-get}. *)
 module Get_http_version_item : sig
   type t =
-    | Htt_pv1
-    | Htt_pv2
-    | Htt_pv3
+    | Httpv1
+    | Httpv2
+    | Httpv3
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -353,8 +353,8 @@ end
 (** Type of the [ipVersion] parameter of {!val-get}. *)
 module Get_ip_version_item : sig
   type t =
-    | I_pv4
-    | I_pv6
+    | Ipv4
+    | Ipv6
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

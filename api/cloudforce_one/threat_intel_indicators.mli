@@ -12,14 +12,14 @@
 module Bulk_delete_response : sig
   type t = {
     deleted_count : int;  (** Number of indicators deleted. *)
-    missing_uui_ds : string list option;
+    missing_uuids : string list option;
         (** Requested UUIDs that were not found in the dataset. Omitted when every UUID was deleted. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : deleted_count:int -> ?missing_uui_ds:string list -> unit -> t
+  val make : deleted_count:int -> ?missing_uuids:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

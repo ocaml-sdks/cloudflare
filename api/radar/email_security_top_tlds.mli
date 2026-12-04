@@ -256,10 +256,10 @@ end
 (** Type of the [tlsVersion] parameter of {!val-get}. *)
 module Get_tls_version_item : sig
   type t =
-    | Tl_sv1_0
-    | Tl_sv1_1
-    | Tl_sv1_2
-    | Tl_sv1_3
+    | Tlsv1_0
+    | Tlsv1_1
+    | Tlsv1_2
+    | Tlsv1_3
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

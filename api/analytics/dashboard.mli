@@ -25,10 +25,10 @@ end
 (** A breakdown of requests by their SSL protocol. *)
 module Bandwidth_ssl_protocols : sig
   type t = {
-    tl_sv1 : int option;  (** The number of requests served over TLS v1.0. *)
-    tl_sv1_1 : int option;  (** The number of requests served over TLS v1.1. *)
-    tl_sv1_2 : int option;  (** The number of requests served over TLS v1.2. *)
-    tl_sv1_3 : int option;  (** The number of requests served over TLS v1.3. *)
+    tlsv1 : int option;  (** The number of requests served over TLS v1.0. *)
+    tlsv1_1 : int option;  (** The number of requests served over TLS v1.1. *)
+    tlsv1_2 : int option;  (** The number of requests served over TLS v1.2. *)
+    tlsv1_3 : int option;  (** The number of requests served over TLS v1.3. *)
     none : int option;  (** The number of requests served over HTTP. *)
   }
 
@@ -36,10 +36,10 @@ module Bandwidth_ssl_protocols : sig
   (** JSON codec. *)
 
   val make :
-    ?tl_sv1:int ->
-    ?tl_sv1_1:int ->
-    ?tl_sv1_2:int ->
-    ?tl_sv1_3:int ->
+    ?tlsv1:int ->
+    ?tlsv1_1:int ->
+    ?tlsv1_2:int ->
+    ?tlsv1_3:int ->
     ?none:int ->
     unit ->
     t

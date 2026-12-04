@@ -3,20 +3,20 @@
 [@@@warning "-30"]
 
 module Bulk_delete_response = struct
-  type t = { deleted_count : int; missing_uui_ds : string list option }
+  type t = { deleted_count : int; missing_uuids : string list option }
 
   let jsont =
     Jsont.Object.map ~kind:"Bulk_delete_response"
-      (fun deleted_count missing_uui_ds -> { deleted_count; missing_uui_ds })
+      (fun deleted_count missing_uuids -> { deleted_count; missing_uuids })
     |> Jsont.Object.mem "deletedCount" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.deleted_count)
     |> Jsont.Object.mem "missingUUIDs"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.missing_uui_ds)
+         ~enc:(fun (r : t) -> r.missing_uuids)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~deleted_count ?missing_uui_ds () = { deleted_count; missing_uui_ds }
+  let make ~deleted_count ?missing_uuids () = { deleted_count; missing_uuids }
 end
 
 module Bulk_create_body_indicators_item_related_events_item = struct

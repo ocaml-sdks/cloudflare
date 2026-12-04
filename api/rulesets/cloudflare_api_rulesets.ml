@@ -440,14 +440,14 @@ module Compress_response_rule = struct
     { action_parameters; description }
 end
 
-module D_do_s_dynamic_rule = struct
+module Ddos_dynamic_rule = struct
   type t = {
     action_parameters : Jsont.json option;
     description : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"D_do_s_dynamic_rule"
+    Jsont.Object.map ~kind:"Ddos_dynamic_rule"
       (fun action_parameters description -> { action_parameters; description })
     |> Jsont.Object.mem "action_parameters" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3471,7 +3471,7 @@ module Request_rule = struct
     | Block of Block_rule.t
     | Challenge of Challenge_rule.t
     | Compress_response of Compress_response_rule.t
-    | Ddos_dynamic of D_do_s_dynamic_rule.t
+    | Ddos_dynamic of Ddos_dynamic_rule.t
     | Execute of Execute_rule.t
     | Force_connection_close of Force_connection_close_rule.t
     | Js_challenge of Js_challenge_rule.t
@@ -3547,7 +3547,7 @@ module Request_rule = struct
     in
     let case_Ddos_dynamic =
       Jsont.Object.Case.map (Stdlib.Option.Some "ddos_dynamic")
-        D_do_s_dynamic_rule.jsont ~dec:(fun x -> Ddos_dynamic x)
+        Ddos_dynamic_rule.jsont ~dec:(fun x -> Ddos_dynamic x)
     in
     let case_Execute =
       Jsont.Object.Case.map (Stdlib.Option.Some "execute") Execute_rule.jsont
@@ -3819,7 +3819,7 @@ module Response_rule = struct
     | Block of Block_rule.t
     | Challenge of Challenge_rule.t
     | Compress_response of Compress_response_rule.t
-    | Ddos_dynamic of D_do_s_dynamic_rule.t
+    | Ddos_dynamic of Ddos_dynamic_rule.t
     | Execute of Execute_rule.t
     | Force_connection_close of Force_connection_close_rule.t
     | Js_challenge of Js_challenge_rule.t
@@ -3895,7 +3895,7 @@ module Response_rule = struct
     in
     let case_Ddos_dynamic =
       Jsont.Object.Case.map (Stdlib.Option.Some "ddos_dynamic")
-        D_do_s_dynamic_rule.jsont ~dec:(fun x -> Ddos_dynamic x)
+        Ddos_dynamic_rule.jsont ~dec:(fun x -> Ddos_dynamic x)
     in
     let case_Execute =
       Jsont.Object.Case.map (Stdlib.Option.Some "execute") Execute_rule.jsont

@@ -755,18 +755,18 @@ end
 module Edns_result = Dnssec_result
 
 module Ip_version_result_summary_0 = struct
-  type t = { i_pv4 : string; i_pv6 : string }
+  type t = { ipv4 : string; ipv6 : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ip_version_result_summary_0" (fun i_pv4 i_pv6 ->
-        { i_pv4; i_pv6 })
+    Jsont.Object.map ~kind:"Ip_version_result_summary_0" (fun ipv4 ipv6 ->
+        { ipv4; ipv6 })
     |> Jsont.Object.mem "IPv4" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.i_pv4)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv4)
     |> Jsont.Object.mem "IPv6" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.i_pv6)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipv6)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~i_pv4 ~i_pv6 () = { i_pv4; i_pv6 }
+  let make ~ipv4 ~ipv6 () = { ipv4; ipv6 }
 end
 
 module Ip_version_result = struct

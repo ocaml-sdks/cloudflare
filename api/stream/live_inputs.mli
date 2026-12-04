@@ -110,7 +110,7 @@ Example: [true]. *)
         (** Specifies the recording behavior for the live input. Set this value to [off] to prevent a recording. Set the value to [automatic] to begin a recording and transition to on-demand after Stream Live stops receiving input.
 
 Example: [automatic]. *)
-    require_signed_ur_ls : bool option;
+    require_signed_urls : bool option;
         (** Indicates if a video using the live input has the [requireSignedURLs] property set. Also enforces access controls on any video recording of the livestream with the live input.
 
 Example: [true]. *)
@@ -125,7 +125,7 @@ Example: [true]. *)
     ?allowed_origins:string list ->
     ?hide_live_viewer_count:bool ->
     ?mode:Live_input_recording_mode.t ->
-    ?require_signed_ur_ls:bool ->
+    ?require_signed_urls:bool ->
     ?timeout_seconds:int ->
     unit ->
     t
