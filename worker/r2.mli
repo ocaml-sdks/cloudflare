@@ -1,45 +1,75 @@
-(** R2 through an R2 bucket binding, inside a Worker.
+(** R2 through an R2 bucket binding, in a Worker.
 
-    Beyond {!Cloudflare_r2.S}: streaming, full object details
-    ({!object_info}), ranged and conditional reads ({!get_object}), writes
-    with HTTP metadata, checksums and preconditions ({!put_object}), and
-    multipart uploads ({!Multipart}). *)
+    {b R2} is Cloudflare's object store: a {b bucket} holds {b objects},
+    byte strings of any size, each under a key. This module implements
+    {!Cloudflare_r2.S}, which [Cloudflare_services_lwt.R2] also implements
+    over the REST API, so code written against that interface runs in a
+    Worker and natively. The binding can do more, and this module adds:
+    - streaming, to serve or store an object without holding it in memory;
+    - full object details, {!object_info};
+    - reads of part of an object, and reads that depend on the stored
+      object, with {!get_object};
+    - writes with HTTP metadata, checksums and conditions, with
+      {!put_object};
+    - uploads of large objects in parts, with {!Multipart}.
+
+    This handler serves an object without reading it into memory:
+    {[
+      let serve_file req env _ctx =
+        let open Lwt.Syntax in
+        let module W = Cloudflare_worker in
+        let bucket = W.R2.of_env env "FILES" in
+        let+ o = W.R2.get_stream bucket (W.Request.path req) in
+        match o with
+        | Some (_info, body) -> W.Response.stream body
+        | None -> W.Response.text ~status:404 "not found"
+    ]} *)
 
 include Cloudflare_r2.S with module Io = Cloudflare_lwt.Io
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
+(** [of_env env "FILES"] is the bucket bound as [FILES] in the Worker's
+    environment. Nothing is checked until the first call. *)
 
 (** {1 Streaming} *)
 
 val get_stream : t -> string -> (Cloudflare_r2.info * Cloudflare_stream.t) option Lwt.t
-(** The object's body as a stream (e.g. for {!Cloudflare_worker.Response.stream}). *)
+(** [get_stream bucket key] is the object's details and its body, as a
+    stream to pass to {!Cloudflare_worker.Response.stream}, for instance,
+    or [None] if there is no such object. *)
 
 val put_stream : ?content_type:string -> ?length:float -> t -> string -> Cloudflare_stream.t -> unit Lwt.t
-(** R2 needs the length of a streamed body. Pass [length] for streams of
-    unknown length (e.g. from {!Cloudflare_stream.of_chunks}); request bodies
-    with a [Content-Length] already have one. *)
+(** [put_stream bucket key s] stores the bytes of [s] under [key]. R2 needs
+    to know the length of a streamed body in advance. A request body with
+    a [Content-Length] header has one. For a stream made in OCaml, such as
+    by {!Cloudflare_stream.of_chunks}, give its [length] in bytes. *)
 
 val put_with_metadata :
   ?content_type:string -> custom_metadata:(string * string) list -> t -> string -> string -> unit Lwt.t
+(** [put_with_metadata bucket key value ~custom_metadata] stores [value]
+    under [key], with {b custom metadata}: pairs of strings that R2 keeps
+    with the object. Only the binding can set them, not the REST API. *)
 
 val custom_metadata : t -> string -> (string * string) list option Lwt.t
-(** The custom metadata of an object, if it exists. *)
+(** [custom_metadata bucket key] is the custom metadata of the object, or
+    [None] if there is no such object. *)
 
 (** {1 Object details}
 
-    What the binding knows about an object, beyond {!Cloudflare_r2.info}.
-    Sizes, offsets and times are floats: they can exceed wasm_of_ocaml's
-    31-bit ints. *)
+    What R2 knows about an object, beyond {!Cloudflare_r2.info}. Sizes,
+    offsets and times are floats, since they can exceed an OCaml [int]
+    under wasm_of_ocaml. *)
 
 type checksums = {
-  md5 : string option;  (** Lowercase hex, like the others. *)
+  md5 : string option;
   sha1 : string option;
   sha256 : string option;
   sha384 : string option;
   sha512 : string option;
 }
-(** R2 computes the MD5 of objects uploaded in one piece (not of multipart
-    ones); the others are there only if they were given at upload. *)
+(** The digests of an object, in lowercase hexadecimal. R2 computes the MD5
+    of an object uploaded in one piece, but not of one uploaded in parts.
+    The others are there only if the upload gave them. *)
 
 type http_metadata = {
   content_type : string option;
@@ -47,9 +77,10 @@ type http_metadata = {
   content_disposition : string option;
   content_encoding : string option;
   cache_control : string option;
-  cache_expiry : float option;  (** Milliseconds since the Unix epoch. *)
+  cache_expiry : float option;  (** In milliseconds since the Unix epoch. *)
 }
-(** Stored with the object, for the headers of responses that serve it. *)
+(** The {b HTTP metadata} of an object: values stored with it for the
+    headers of the responses that serve it. *)
 
 val http_metadata :
   ?content_type:string ->
@@ -60,42 +91,48 @@ val http_metadata :
   ?cache_expiry:float ->
   unit ->
   http_metadata
+(** The HTTP metadata with these values, for {!put_object} and
+    {!Multipart.create}. *)
 
 type range =
   | Bytes of { offset : float; length : float option }
-      (** [length] bytes from [offset], or up to the end if [None]. *)
+      (** [length] bytes from [offset], or up to the end when [length] is
+          [None]. *)
   | Suffix of float  (** The last [n] bytes. *)
+(** A part of an object, in bytes. *)
 
 type object_info = {
   key : string;
-  version : string;  (** Changes with each upload of the key. *)
-  size : float;  (** Bytes, of the whole object (also for ranged reads). *)
-  etag : string;  (** Without quotes. *)
-  http_etag : string;  (** With quotes, for an [ETag] header. *)
-  uploaded : float;  (** Milliseconds since the Unix epoch. *)
+  version : string;  (** An identifier that changes with each upload under the key. *)
+  size : float;  (** The size of the whole object in bytes, also for a read of part of it. *)
+  etag : string;  (** The object's etag, without quotes. *)
+  http_etag : string;  (** The etag with quotes, for an [ETag] header. *)
+  uploaded : float;  (** When the object was uploaded, in milliseconds since the Unix epoch. *)
   storage_class : string;
-      (** ["Standard"] or ["InfrequentAccess"]; empty in wrangler's local
-          simulation. *)
+      (** ["Standard"] or ["InfrequentAccess"]. [wrangler dev] gives the
+          empty string. *)
   checksums : checksums;
   http_metadata : http_metadata;
   custom_metadata : (string * string) list;
   range : range option;
-      (** The bytes a read returns, as offset and length: the whole object
-          without [~range], and for {!head_object} (locally at least).
-          [None] for a put. *)
+      (** For a read, the part of the object that it returned. [None] in
+          what {!put_object} returns. *)
 }
+(** The details of an object. *)
 
 val to_info : object_info -> Cloudflare_r2.info
+(** The details that {!Cloudflare_r2.S} knows about. *)
 
 val head_object : t -> string -> object_info option Lwt.t
-(** [None] if the object does not exist. *)
+(** [head_object bucket key] is the details of the object, or [None] if
+    there is no such object. *)
 
 (** {1 Ranged and conditional reads} *)
 
 type conditional
-(** A precondition on the stored object, as with the HTTP headers
-    [If-Match], [If-None-Match], [If-Unmodified-Since] and
-    [If-Modified-Since]. *)
+(** A {b condition} on the stored object, which a read or a write
+    requires. It works as the HTTP headers [If-Match], [If-None-Match],
+    [If-Unmodified-Since] and [If-Modified-Since] do. *)
 
 val conditional :
   ?etag_matches:string ->
@@ -105,36 +142,39 @@ val conditional :
   ?seconds_granularity:bool ->
   unit ->
   conditional
-(** Etags are without quotes ({!object_info.etag}); ["*"] matches any
-    object, so a put with [~etag_does_not_match:"*"] only creates. Times are
-    milliseconds since the Unix epoch; with [seconds_granularity], they are
-    compared to the second, like HTTP dates. *)
+(** The condition that all the given tests hold. Etags are without quotes,
+    as {!object_info.etag} gives them, and ["*"] matches any object: a put
+    with [~etag_does_not_match:"*"] only creates an object that does not
+    exist yet. Times are in milliseconds since the Unix epoch. With
+    [~seconds_granularity:true], they are compared to the second, as HTTP
+    dates are. *)
 
 type 'body read =
-  | Body of object_info * 'body
-  | Precondition_failed of object_info
-      (** The object exists, but [only_if] does not hold. *)
-  | Missing
+  | Body of object_info * 'body  (** The object exists and the condition holds. *)
+  | Precondition_failed of object_info  (** The object exists, but the condition does not hold. *)
+  | Missing  (** There is no such object. *)
+(** The result of a read. *)
 
 val get_object : ?range:range -> ?only_if:conditional -> t -> string -> string read Lwt.t
-(** The object, or its [range], if it exists and [only_if] holds. A range
-    starting past the end fails, with [Cloudflare_lwt.Error]. *)
+(** [get_object bucket key] reads the object, or the part of it that
+    [range] gives, if the condition [only_if] holds. The promise fails with
+    [Cloudflare_lwt.Error] when [range] starts past the end of the
+    object. *)
 
 val get_object_stream :
   ?range:range -> ?only_if:conditional -> t -> string -> Cloudflare_stream.t read Lwt.t
-(** {!get_object}, with the body as a stream. *)
+(** As {!get_object}, with the body as a stream. *)
 
 (** {1 Writes with options} *)
 
 type checksum =
-  | Md5 of string  (** In hex. *)
+  | Md5 of string  (** In hexadecimal, like the others. *)
   | Sha1 of string
   | Sha256 of string
   | Sha384 of string
   | Sha512 of string
-(** The expected digest of the uploaded bytes (one algorithm per put): a
-    put whose body does not match fails, with [Cloudflare_lwt.Error], and
-    stores nothing. *)
+(** The expected digest of the bytes uploaded. A put whose bytes do not
+    match it fails, with [Cloudflare_lwt.Error], and stores nothing. *)
 
 val put_object :
   ?http_metadata:http_metadata ->
@@ -146,9 +186,11 @@ val put_object :
   string ->
   string ->
   object_info option Lwt.t
-(** Store an object, and return what R2 stored. [None] if [only_if] does
-    not hold (for instance [~only_if:(conditional ~etag_matches:e ())] to
-    replace only the version with etag [e]); nothing is stored then. *)
+(** [put_object bucket key value] stores [value] under [key], and returns
+    the details of the object that R2 stored. With [only_if], it stores
+    nothing and returns [None] when the condition does not hold. For
+    instance, [~only_if:(conditional ~etag_matches:e ())] replaces the
+    object only if it is still the version whose etag is [e]. *)
 
 val put_object_stream :
   ?http_metadata:http_metadata ->
@@ -161,21 +203,25 @@ val put_object_stream :
   string ->
   Cloudflare_stream.t ->
   object_info option Lwt.t
-(** {!put_object}, from a stream; [length] as for {!put_stream}. *)
+(** As {!put_object}, with the bytes read from a stream. [length] is as for
+    {!put_stream}. *)
 
 (** {1 Multipart uploads}
 
-    For large objects, uploaded in parts (possibly in parallel, possibly
-    from several requests: an upload is resumed by its key and id). On R2,
-    all parts except the last must have the same size, of at least 5 MiB,
-    and there are at most 10,000 of them. *)
+    A {b multipart upload} stores a large object in parts, which can be
+    uploaded in parallel, and from several requests: an upload is resumed
+    from its key and its id. All parts but the last must have the same
+    size, of at least 5 MiB, and there are at most 10,000 of them. R2
+    aborts an upload that is not completed within 7 days. *)
 
 module Multipart : sig
   type upload
+  (** A multipart upload in progress. *)
 
   type part = { part_number : int; etag : string }
-  (** An uploaded part, for {!complete}. It is plain data: keep it to
-      complete the upload from another request. *)
+  (** A part that has been uploaded, as {!complete} needs it. It is plain
+      data, which can be kept to complete the upload from another
+      request. *)
 
   val create :
     ?http_metadata:http_metadata ->
@@ -184,26 +230,34 @@ module Multipart : sig
     t ->
     string ->
     upload Lwt.t
-  (** Start uploading an object with this key. *)
+  (** [create bucket key] starts uploading an object under [key]. *)
 
   val resume : t -> string -> string -> upload
-  (** [resume bucket key upload_id]: an upload started by {!create}.
-      Nothing is checked until the next call on it. *)
+  (** [resume bucket key upload_id] is the upload of [key] that {!create}
+      started with the id [upload_id]. Nothing is checked until the next
+      call on it. *)
 
   val key : upload -> string
+  (** The key of the object being uploaded. *)
+
   val upload_id : upload -> string
+  (** The upload's id, for {!resume}. *)
 
   val upload_part : upload -> int -> string -> part Lwt.t
-  (** [upload_part u n bytes] uploads part [n] (from 1 to 10,000). It
-      fails if the upload was completed or aborted, or does not exist. *)
+  (** [upload_part u n bytes] uploads [bytes] as part number [n], from 1 to
+      10,000. The promise fails with [Cloudflare_lwt.Error] if the upload
+      was completed, aborted, or does not exist. *)
 
   val upload_part_stream : ?length:float -> upload -> int -> Cloudflare_stream.t -> part Lwt.t
-  (** {!upload_part} from a stream; [length] as for {!put_stream}. *)
+  (** As {!upload_part}, with the bytes read from a stream. [length] is as
+      for {!put_stream}. *)
 
   val complete : upload -> part list -> object_info Lwt.t
-  (** Assemble the parts, in the order of their numbers, into the object.
-      Parts that are too small make it fail. *)
+  (** [complete u parts] assembles [parts], in the order of their numbers,
+      into the object, and returns its details. The promise fails with
+      [Cloudflare_lwt.Error] if a part other than the last is too
+      small. *)
 
   val abort : upload -> unit Lwt.t
-  (** Discard the upload and its parts. *)
+  (** Discards the upload and its parts. *)
 end

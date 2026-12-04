@@ -1,8 +1,16 @@
-(** Workers KV through a KV binding, inside a Worker (js_of_ocaml or
-    wasm_of_ocaml). *)
+(** Workers KV through a KV binding, in a Worker.
+
+    {b Workers KV} is a key-value store, replicated across Cloudflare's
+    data centres and meant for data that is read often and written rarely:
+    a write can take up to a minute to reach every data centre. Values are
+    byte strings. This module implements [Cloudflare_kv.Ext], which
+    [Cloudflare_services_lwt.Kv] also implements over the REST API, so
+    code written against that interface runs in a Worker and natively.
+    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    has examples. *)
 
 include Cloudflare_kv.Ext with module Io = Cloudflare_lwt.Io
 
 val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
-(** [of_env env "MY_KV"] is the binding named [MY_KV] in the Worker's
-    environment. *)
+(** [of_env env "MY_KV"] is the KV namespace bound as [MY_KV] in the
+    Worker's environment. Nothing is checked until the first call. *)
