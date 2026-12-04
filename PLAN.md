@@ -6,12 +6,13 @@ runtime and the runners). Updated 2026-12-04.
 
 ## Now
 
-As of 2026-12-04, openapi-gen's main (fe578e5) is the 0.1.0 candidate,
-not tagged, and this repository's CI is pinned to it. Since 2026-12-03:
+As of 2026-12-04, openapi-gen's main is the 0.1.0 candidate, not
+tagged, and this repository's CI is pinned to 78bc31d. Since 2026-12-03:
 read-only members are left out of patches, `x-oneof` groups are variants,
 both repositories' guides and API references are rewritten for readers,
-and the GraphQL packages moved to their own repository,
-[graphql-gen](https://github.com/ocaml-sdks/graphql-gen). Next: tag
+the GraphQL packages moved to their own repository,
+[graphql-gen](https://github.com/ocaml-sdks/graphql-gen), and a second
+review's findings are fixed (see "Runtime and runners"). Next: prepare
 0.1.0 (see "Release" below), then the GraphQL generator, in graphql-gen.
 
 The CI pin: bump it in `.github/workflows/{ci,spec-update}.yml` with the
@@ -276,13 +277,38 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   operations: `application/scim+json`).
 - [x] `path_reserved`'s docs (fd38a15): RFC 3986's pchar and `/`, not
   RFC 6570's `{+name}`.
+- [x] A second review (2026-12-04, openapi-gen fe578e5..9b151e3). The
+  generator: `x-oneof` groups in tagged unions, responses by status (one
+  union per operation, `Success_2` for a 2XX next to a 200), `Stdlib.Lazy`,
+  3.1 `$ref` siblings, undeclared path parameters (the operation is
+  skipped). The runners: `Cache-Control` headers, a 429 without
+  `x-ratelimit-remaining`, page-number loops, userinfo redacted in logs,
+  `#` in request targets, bounded error bodies in downloads, Eio's
+  downloads (early answers, pacing), `Client.with_auth` and `?headers`,
+  libcurl's compression, GitHub's secondary limits in a GraphQL 200.
+- [x] From gcloud (2026-12-04, openapi-gen 78bc31d): libcurl asks for
+  compressed responses only for `run`, `fold_pages` and `all`, since
+  `download` and `exchange` must hand over the bytes as sent (Cloud
+  Storage's checksums and ranges); malformed base64 is refused; a path
+  parameter with a string or integer `default` is optional (Gmail's
+  `userId`; here, AI Search's `?namespace` in 23 operations).
+- [ ] After 0.1.0, for gcloud: a per-attempt credentials callback
+  (`unit -> (string * string) list io`) with a signal on a 401, for tokens
+  that expire. `Client.with_auth` covers the simpler cases.
+- [ ] Maybe: a per-profile hook for escaping path parameters. Firestore
+  reads `+` as a space and a final `:verb` as a custom method, so gcloud
+  escapes document ids itself; other Google APIs need `:` kept, so the
+  default stays.
 
 ### Release
 
 - [ ] Prepare 0.1.0 (it does not wait for wasm_of_ocaml): version
   constraints between the packages of both repositories, `dune-release`
   metadata, a dry run of opam-repository's checks (lint, lower bounds,
-  each package alone). Stop before tagging or submitting.
+  each package alone). Stop before tagging or submitting. graphql-gen's two
+  packages could go with openapi-gen's eight.
+- [ ] CI: `actions/checkout@v4` and `actions/setup-node@v4` run on
+  Node.js 20, which GitHub deprecates, in all three repositories.
 
 ## Coordination with the gcloud branch
 
@@ -291,7 +317,7 @@ branch `gcloud-support` in `~/tmp/openapi-gen-gcloud` (its worktree; the
 old `~/tmp/cloudflare-gcloud` worktree and branch too: do not delete,
 rebase or move them). Its 8 general features were taken into openapi-gen
 main (df9a98b..7ba301f, 2026-12-02); on 2026-12-04 it builds on openapi-gen
-53389ad. Tell that
+53389ad, and is moving to 78bc31d. Tell that
 session before changing `Profile.t`, the normalise IR, `Emit.generate`,
 `Openapi_runtime.op`/`make`, `Retry`, `API`, `IO`/`RUNNER`.
 
