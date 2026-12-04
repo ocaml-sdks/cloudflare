@@ -1,47 +1,84 @@
-(** Workers RPC: typed methods, for Durable Objects
-    ([Cloudflare_durable_object]) and service bindings
-    ([Cloudflare_worker.Service], and [Cloudflare_worker.run ~methods]).
+(** Typed RPC methods, for calls between Workers and to Durable Objects.
 
-    A method is described once ({!Method.v}) and shared by its callers
-    ({!call}) and its implementation ({!implement}). Arguments and results
-    travel as JS values (their JSON encoding), so JavaScript code can call
-    OCaml methods, and the other way round, as [stub.name(arg)]. *)
+    An {b RPC method} is a function of a Worker or a Durable Object that
+    other Workers can call. You describe a method once, with {!Method.v},
+    by its name and the jsont codecs of its argument and result. The same
+    value then serves the callers, with {!call}, and the implementation,
+    with {!implement}, so both sides agree on the types:
+    {[
+      let greet = Cloudflare_rpc.Method.v "greet" Jsont.string Jsont.string
+
+      let () =
+        Cloudflare_worker.run
+          ~methods:[ Cloudflare_rpc.implement greet (fun (_env, _ctx) name -> Lwt.return ("Hello, " ^ name)) ]
+          ()
+    ]}
+
+    Arguments and results travel as the JavaScript values of their JSON
+    encoding. A JavaScript Worker can therefore call an OCaml method as
+    [stub.greet("Ada")], and OCaml can call JavaScript methods.
+
+    Workers usually reach these functions through
+    [Cloudflare_worker.Service] and [Cloudflare_worker.run ~methods] for
+    calls between Workers, and through [Cloudflare_durable_object] for
+    Durable Objects.
+    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/durable-objects.md}RPC,
+    Durable Objects, Workflows and Containers} has examples. *)
 
 type any = Js_of_ocaml.Js.Unsafe.any
+(** A JavaScript value. *)
 
 module Method : sig
   type ('a, 'b) t
+  (** A method taking an ['a] and returning a ['b]. *)
 
   val v : string -> 'a Jsont.t -> 'b Jsont.t -> ('a, 'b) t
-  (** [v name arg result]: a method taking one argument. Raises
-      [Invalid_argument] for a name the runtime reserves ([fetch], [alarm],
-      [queue], …). *)
+  (** [v name arg result] is the method [name], whose argument is encoded
+      with [arg] and its result with [result]. Raises [Invalid_argument]
+      for the empty name, and for a name that the runtime or JavaScript
+      gives a meaning of its own, such as [fetch], [alarm], [queue],
+      [constructor] or [then]. *)
 
   val name : ('a, 'b) t -> string
+  (** The method's name. *)
 end
 
 (** {1 Calling} *)
 
 val call : any -> ('a, 'b) Method.t -> 'a -> 'b Lwt.t
-(** [call stub m arg]. A failure of the method (e.g. an OCaml exception
-    raised by its implementation, with its message) is
-    [Cloudflare_lwt.Error (Runtime _)]. *)
+(** [call stub m arg] calls the method [m] of [stub], a service binding or
+    a Durable Object stub, with [arg]. If the method fails, for instance
+    because its OCaml implementation raised an exception, the promise
+    fails with [Cloudflare_lwt.Error (Runtime msg)], where [msg] is the
+    method's error message, which names the exception. *)
 
 val call_js : any -> string -> any array -> any Lwt.t
-(** Any method, with JS arguments and result. *)
+(** [call_js stub name args] calls the method [name] with the JavaScript
+    values [args], and returns its JavaScript result. It is for methods
+    whose types jsont cannot describe. *)
 
 (** {1 Implementing} *)
 
 type 'ctx handler
-(** The implementation of a method, given a context ['ctx] (e.g. the
-    Worker's environment). *)
+(** The implementation of a method, which receives a context of type
+    ['ctx] besides its argument: the Worker's environment and execution
+    context for a Worker's method, nothing for a Durable Object's. *)
 
 val implement : ('a, 'b) Method.t -> ('ctx -> 'a -> 'b Lwt.t) -> 'ctx handler
+(** [implement m f] implements the method [m] with [f], which gets the
+    context, then the argument. *)
+
 val implement_js : string -> ('ctx -> any array -> any Lwt.t) -> 'ctx handler
+(** [implement_js name f] implements the method [name] with JavaScript
+    arguments and result. Raises [Invalid_argument] for a name that
+    {!Method.v} refuses. *)
 
 val name : _ handler -> string
+(** The name of the method that a handler implements. *)
 
 val dispatch : 'ctx handler -> 'ctx -> any array -> any
-(** [dispatch h ctx args]: run the method for a JS call, returning a
-    promise (rejected with a readable JS error if the method fails). For
-    libraries that export methods to JavaScript. *)
+(** [dispatch h ctx args] runs the method for a call from JavaScript with
+    the arguments [args], and returns a JavaScript promise of its result.
+    If the method fails, the promise is rejected with a JavaScript error
+    whose message names the exception. It is for libraries that export
+    methods to JavaScript, such as [Cloudflare_durable_object]. *)
