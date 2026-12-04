@@ -27,6 +27,9 @@ let headers m =
 
 let raw_string m = Cloudflare_stream.to_string (Cloudflare_worker_bindings.Incoming_email.raw m)
 
+(* Cloudflare's edge gives no message id for a forward (checked on
+   2026-11-29), contrary to the runtime's type declarations, so the result
+   is None there; local workerd gives one. *)
 let forward ?headers m rcpt =
   Lwt.bind
     (Lwt.wrap (fun () ->

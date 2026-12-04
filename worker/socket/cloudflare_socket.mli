@@ -1,131 +1,144 @@
-(** Outgoing TCP connections from a Worker ([connect] from
-    [cloudflare:sockets]), with Lwt: e.g. to a database, or to Hyperdrive
-    ([Cloudflare_worker_bindings.Hyperdrive.connect]).
+(** Outgoing TCP connections from a Worker, with Lwt.
 
+    A Worker can open TCP connections, for instance to a database, with
+    the runtime's [connect], from [cloudflare:sockets]. Bytes are OCaml
+    strings. This function sends a request and reads the answer until the
+    server closes the connection:
     {[
-      let s = Cloudflare_socket.connect "db.example.com:5432" in
-      let* () = Cloudflare_socket.write s request in
-      let* reply = Cloudflare_socket.read s in
-      ...
-      Cloudflare_socket.close s
+      let ask ~host request =
+        let open Lwt.Syntax in
+        let s = Cloudflare_socket.connect (host ^ ":7") in
+        let* () = Cloudflare_socket.write s request in
+        let* () = Cloudflare_socket.close_write s in
+        let* answer = Cloudflare_socket.read_all s in
+        let+ () = Cloudflare_socket.close s in
+        answer
     ]}
 
-    Bytes are OCaml strings. Failures are [Cloudflare_lwt.Error (Runtime
-    message)], with the runtime's message. Connecting returns at once: a
-    connection failure (refused, unreachable) is the failure of {!opened}
-    and {!closed}, with the reason (e.g. locally ["proxy request failed,
-    cannot connect to the specified address"]); reads then fail with
-    ["Stream was cancelled."], and writes with the reason.
+    {!connect} returns at once, before the connection is established. If
+    the connection then fails, refused or unreachable, {!opened} and
+    {!closed} fail with the reason, such as ["proxy request failed, cannot
+    connect to the specified address"]. Reads then fail with ["Stream was
+    cancelled."], and writes with the reason. All failures are
+    [Cloudflare_lwt.Error (Runtime msg)], with the runtime's message.
 
-    Like other I/O objects, a socket belongs to the request (or other
-    event) that opened it, and none can be opened during initialisation.
-    On Cloudflare, connections to port 25 and to Cloudflare's own IP
-    addresses are not allowed. *)
+    A socket belongs to the request, or other event, that opened it, and
+    none can be opened during initialisation. Cloudflare does not allow
+    connections to port 25, nor to Cloudflare's own IP addresses.
+    [Cloudflare_worker_bindings.Hyperdrive.connect] gives a socket
+    connected to a database through Hyperdrive. *)
 
 type t
+(** A connection. *)
 
 type secure_transport =
   [ `Off  (** Plain TCP. *)
   | `On  (** TLS from the start. *)
-  | `Starttls  (** Plain TCP, upgraded later with {!start_tls}. *) ]
+  | `Starttls  (** Plain TCP, upgraded to TLS later with {!start_tls}. *) ]
+(** Whether a connection uses TLS. *)
 
 val connect : ?secure_transport:secure_transport -> ?allow_half_open:bool -> string -> t
-(** [connect "host:port"] opens a connection ([host] is a name or an IP
-    address; an IPv6 address is in brackets, e.g. ["[::1]:5432"]).
+(** [connect "host:port"] opens a connection to [port] on [host], a host
+    name or an IP address. An IPv6 address goes in brackets, as in
+    ["[::1]:5432"].
 
-    - [secure_transport]: [`Off] by default.
-    - [allow_half_open]: [false] by default: when the remote end closes
-      its side, the runtime closes this one too. With [true], this side
-      stays open until {!close_write} or {!close}.
+    - [secure_transport] is [`Off] by default.
+    - With [allow_half_open] [false], the default, the runtime closes this
+      side of the connection when the server closes its side. With [true],
+      this side stays open until {!close_write} or {!close}.
 
-    Raises [Cloudflare_lwt.Error (Runtime _)] if the address is invalid
-    (e.g. ["Specified address is missing port."]). *)
+    Raises [Cloudflare_lwt.Error (Runtime msg)] if the address is invalid,
+    such as ["Specified address is missing port."]. Raises
+    [Invalid_argument] in a program that [worker-bundle] did not bundle,
+    since the bundle's entry point provides [connect]. *)
 
 val connect_to :
   ?secure_transport:secure_transport -> ?allow_half_open:bool -> hostname:string -> port:int -> unit -> t
-(** {!connect}, with the host and port apart. *)
+(** As {!connect}, with the host and the port apart. *)
 
 (** {1 State} *)
 
 type info = {
-  remote_address : string option;  (** E.g. ["192.0.2.1:5432"]. *)
-  local_address : string option;  (** Not given by local workerd. *)
+  remote_address : string option;  (** The server's address, such as ["192.0.2.1:5432"]. *)
+  local_address : string option;  (** This side's address. [wrangler dev] does not give it. *)
 }
+(** The addresses of an established connection. *)
 
 val opened : t -> info Lwt.t
-(** Resolved once the connection is established (and, with [`On], the TLS
-    handshake done). Fails if the connection cannot be established. *)
+(** Resolves once the connection is established, and with [`On] once the
+    TLS handshake is done. Fails if the connection cannot be
+    established. *)
 
 val closed : t -> unit Lwt.t
-(** Resolved when the socket is closed (by {!close}, or once both sides
-    are closed); fails if the connection fails. *)
+(** Resolves when the socket is closed, by {!close} or once both sides are
+    closed. Fails if the connection fails. *)
 
 val secure_transport : t -> secure_transport
+(** The [secure_transport] that the socket was opened with. *)
 
 val upgraded : t -> bool
-(** Whether this socket was upgraded by {!start_tls} (and is unusable: use
-    the socket it returned). It becomes [true] once the upgrade has
-    happened, not right after the call. *)
+(** Whether {!start_tls} has upgraded this socket, which can then no
+    longer be used: the socket that {!start_tls} returned replaces it.
+    This becomes [true] once the upgrade has happened, which is some time
+    after the call to {!start_tls}. *)
 
 (** {1 Reading} *)
 
 val read : t -> string option Lwt.t
-(** The next chunk of bytes, as they arrive (of any size), or [None] at
-    the end of the stream, once the remote end has closed its side (and
-    afterwards). One read at a time. *)
+(** The next chunk of bytes, of any size, as it arrives, or [None] once the
+    server has closed its side, at every read from then on. Only one read
+    may be in progress at a time. *)
 
 val read_all : t -> string Lwt.t
-(** The rest of the stream, until the remote end closes its side. *)
+(** Reads everything until the server closes its side. *)
 
 val readable : t -> Cloudflare_stream.t
-(** The incoming bytes as a JS stream, e.g. to pass along as a response
-    body: the socket's own stream, or, after {!read}, a stream of the rest
-    (what {!read} has returned is not in it). Once [readable] is read
-    from, {!read} can't be used. *)
+(** The incoming bytes, as a stream, to pass on as a response body, for
+    instance. After {!read}, the stream holds the bytes that {!read} has
+    not returned yet. Once the stream is read from, {!read} can no longer
+    be used. *)
 
 (** {1 Writing} *)
 
 val write : t -> string -> unit Lwt.t
-(** Resolved once the bytes are handed to the network. Writes are sent in
-    order, so they need not be awaited one by one; a failure fails the
-    next ones too. *)
+(** [write s bytes] sends [bytes], and resolves once they are handed to the
+    network. Writes are sent in order, so one need not wait for a write
+    before starting the next. When a write fails, the later ones fail
+    too. *)
 
 val close_write : t -> unit Lwt.t
-(** Close the writing side, once the pending writes are sent (a half
-    close: the remote end reads the end of its stream, and may still send
-    data). *)
+(** Closes the writing side of the connection, once the pending writes are
+    sent. The server sees the end of its input, and can still answer. *)
 
 val close : t -> unit Lwt.t
-(** Close both sides at once. A pending read fails (["This socket has
-    been closed."]), and so do later reads and writes. {!closed} is then
-    resolved. *)
+(** Closes both sides at once. A read in progress fails, with ["This socket
+    has been closed."], and so do later reads and writes. {!closed} then
+    resolves. *)
 
 (** {1 TLS} *)
 
 val start_tls : ?expected_server_hostname:string -> t -> t
-(** Upgrade a connection opened with [`Starttls] to TLS (e.g. once a
-    protocol's plain-text negotiation is done) and return the new socket;
-    the old one becomes unusable. The server's certificate is checked
-    against [expected_server_hostname] (the connection's host name by
-    default). Raises [Cloudflare_lwt.Error (Runtime _)] if the socket was
-    not opened with [`Starttls], or [start_tls] was already called on it.
+(** [start_tls s] upgrades [s], opened with [`Starttls], to TLS, once a
+    protocol's plain-text negotiation is done, for instance. It returns
+    the new socket, to use from then on in place of [s]. The server's
+    certificate is checked against [expected_server_hostname], by default
+    the host name that [s] connected to. Raises
+    [Cloudflare_lwt.Error (Runtime msg)] if [s] was not opened with
+    [`Starttls], or if [start_tls] was already called on it.
 
-    A failed TLS handshake fails the reads and
-    writes with ["internal error; reference = …"]; the reason (e.g. an
-    invalid certificate) is only in the Worker's logs.
-
-    Local workerd logs that [expected_server_hostname] is unsupported, but
-    uses it for the certificate check. The runtime also has an error for
-    it (["The expectedServerHostname option is not currently supported in
-    startTls."]), so it may be refused elsewhere, raising
+    When the TLS handshake fails, reads and writes fail with ["internal
+    error; reference = ..."], and the reason, such as an invalid
+    certificate, is only in the Worker's logs. Cloudflare may refuse
+    [expected_server_hostname], which [wrangler dev] accepts, and raise
     [Cloudflare_lwt.Error]. *)
 
-(** {1 JS values} *)
+(** {1 JavaScript values} *)
 
 val to_any : t -> Js_of_ocaml.Js.Unsafe.any
 (** The runtime's [Socket] object. *)
 
 val of_any : Js_of_ocaml.Js.Unsafe.any -> t
-(** A [Socket] object, e.g. from a JS library. [of_any (to_any s)] is
-    another wrapper, which does not share [s]'s reader and writer: don't
-    read or write through both. *)
+(** [of_any v] is the [Socket] object [v], such as one that a JavaScript
+    library opened. [of_any (to_any s)] is a new value, which does not
+    share the reading and writing state of [s]: use only one of the
+    two. *)

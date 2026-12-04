@@ -117,6 +117,10 @@ let close_write t =
 
 let close t = Lwt.map ignore (J.call ~what:"Socket.close" t.socket "close" [||])
 
+(* Local workerd logs that expectedServerHostname is unsupported, but uses
+   it for the certificate check. The runtime also has an error for it
+   ("The expectedServerHostname option is not currently supported in
+   startTls."), so Cloudflare may refuse it. *)
 let start_tls ?expected_server_hostname t =
   (* The old socket's streams are done with: the new socket has its own. *)
   release t.reader;

@@ -52,6 +52,8 @@ let call ~what o m args =
 let sync ~what f =
   try f () with Js.Js_error.Exn e -> raise (error (message ~what (Js.Unsafe.inject (Js.Js_error.to_error e))))
 
+(* JS values that stand for JSON go through JSON.parse and JSON.stringify,
+   not Js_of_ocaml.Json, which (de)serialises OCaml values. *)
 let json_global = Js.Unsafe.get Js.Unsafe.global "JSON"
 
 (* For JSON.parse: revive marked base64 byte wrappers emitted by [bytes_jsont]

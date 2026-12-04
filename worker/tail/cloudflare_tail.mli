@@ -1,20 +1,25 @@
-(** Tail Workers: a Worker named in another Worker's [tail_consumers]
-    receives, after each invocation of that Worker, what happened: the
-    event, logs ([console.log], …), uncaught exceptions and outcome, as
-    {!Cloudflare_worker_bindings.Trace_item.t}s (generated).
+(** Tail Workers.
 
+    A {b tail Worker} receives, after each invocation of other Workers,
+    what happened during it: the event, the logs, the uncaught exceptions
+    and the outcome. The Workers to watch name it in their
+    [tail_consumers]. {!handle} registers its handler, which gets a list of
+    [Cloudflare_worker_bindings.Trace_item.t]s, a generated binding. This
+    one prints the exceptions:
     {[
       let () =
         Cloudflare_tail.handle (fun items _env _ctx ->
+            let module T = Cloudflare_worker_bindings.Trace_item in
             List.iter
               (fun item ->
-                List.iter
-                  (fun (e : Cloudflare_worker_bindings.Trace_item.Trace_exception.t) -> prerr_endline e.message)
-                  (Cloudflare_worker_bindings.Trace_item.exceptions item))
+                List.iter (fun (e : T.Trace_exception.t) -> prerr_endline e.message) (T.exceptions item))
               items;
-            Lwt.return_unit)
+            Lwt.return ())
     ]} *)
 
 val handle : (Cloudflare_worker_bindings.Trace_item.t list -> Cloudflare_worker.env -> Cloudflare_worker.ctx -> unit Lwt.t) -> unit
-(** Register the [tail] handler: call during initialisation, before
-    [Cloudflare_worker.run]. *)
+(** [handle f] registers [f] as the Worker's [tail] handler, which gets the
+    trace items of one or more invocations, the environment and the
+    context. Call it during initialisation, before
+    [Cloudflare_worker.run]; it raises [Failure] after. When an exception
+    escapes [f], it is logged. *)

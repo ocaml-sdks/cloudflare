@@ -1,7 +1,7 @@
 (** R2 through an R2 bucket binding, in a Worker.
 
     {b R2} is Cloudflare's object store: a {b bucket} holds {b objects},
-    byte strings of any size, each under a key. This module implements
+    which are byte strings stored under keys. This module implements
     {!Cloudflare_r2.S}, which [Cloudflare_services_lwt.R2] also implements
     over the REST API, so code written against that interface runs in a
     Worker and natively. The binding can do more, and this module adds:
