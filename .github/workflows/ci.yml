@@ -13,7 +13,7 @@ jobs:
     # Packages with released dependencies only.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
@@ -75,7 +75,7 @@ jobs:
       # worker/generated/ must be what gen/gen-workers.sh produces from
       # gen/workers/types/runtime.d.ts (extracted with the TypeScript
       # compiler).
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - run: npm ci --prefix gen/workers/extract
@@ -87,7 +87,7 @@ jobs:
     # which catches a dependency missing from its opam file.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
@@ -113,7 +113,7 @@ jobs:
       OPAMFIXUPCRITERIA: "+removed,+count[version-lag,solution]"
       OPAMUPGRADECRITERIA: "+removed,+count[version-lag,solution]"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
@@ -141,7 +141,7 @@ jobs:
     # Workers with --effects=cps.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.4"
@@ -206,14 +206,14 @@ jobs:
       - run: >
           opam exec -- dune build --profile release
           ./examples/notes_eio/dist ./examples/notes_eio/dist-js
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - run: npm ci
       - run: LOGS=wrangler-logs checks/examples_run.sh > examples_run.out 2>&1 || { cat examples_run.out; exit 1; }
       - run: diff -u checks/examples_run.expected examples_run.out
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: wrangler-logs
           path: wrangler-logs
