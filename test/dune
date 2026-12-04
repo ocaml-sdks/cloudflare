@@ -71,3 +71,11 @@
  (modules test_usage)
  (libraries cloudflare_api_dns cloudflare_api_zones cloudflare_api_workers cloudflare_api_r2 cloudflare_api_snippets cloudflare_runtime
   jsont jsont.bytesrw str))
+
+; Cloudflare_graphql: a typed query's document, a response's decoding, and
+; the retry rules on GraphQL errors.
+(test
+ (name test_graphql)
+ (package cloudflare-api)
+ (modules test_graphql)
+ (libraries cloudflare_graphql cloudflare_runtime graphql-select graphql-select-openapi jsont jsont.bytesrw))

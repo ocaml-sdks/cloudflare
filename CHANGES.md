@@ -37,6 +37,15 @@ Workers written in OCaml.
 - A client holds the credentials and settings. `Client.from_env` reads
   `CLOUDFLARE_API_TOKEN`, or the legacy global key, or a user service
   key. `CLOUDFLARE_LOG=debug` logs every request, with secrets removed.
+### Analytics through GraphQL
+
+- `cloudflare-api.graphql` sends queries to the GraphQL Analytics API
+  with the same runners, written as documents or as typed queries of
+  [graphql-select](https://github.com/ocaml-sdks/graphql-gen). It has a
+  few of the schema's types, written by hand: the roots, an account and
+  the invocations of its Workers.
+- Cloudflare's retry rules treat the GraphQL API's `budget` errors as
+  rate limits.
 
 ### Services
 

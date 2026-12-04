@@ -1,0 +1,29 @@
+query($filter: AccountFilter_InputObject, $filter_2: AccountWorkersInvocationsAdaptiveFilter_InputObject!, $limit: uint64!, $orderBy: [AccountWorkersInvocationsAdaptiveOrderBy!]) {
+  viewer {
+    accounts(filter: $filter) {
+      workersInvocationsAdaptive(filter: $filter_2, limit: $limit, orderBy: $orderBy) {
+        dimensions {
+          date
+          scriptName
+        }
+        sum {
+          requests
+        }
+      }
+    }
+  }
+  cost
+}
+
+{"query":"query($filter: AccountFilter_InputObject, $filter_2: AccountWorkersInvocationsAdaptiveFilter_InputObject!, $limit: uint64!, $orderBy: [AccountWorkersInvocationsAdaptiveOrderBy!]) {\n  viewer {\n    accounts(filter: $filter) {\n      workersInvocationsAdaptive(filter: $filter_2, limit: $limit, orderBy: $orderBy) {\n        dimensions {\n          date\n          scriptName\n        }\n        sum {\n          requests\n        }\n      }\n    }\n  }\n  cost\n}\n","variables":{"filter":{"accountTag":"ACCOUNT"},"filter_2":{"date_geq":"2026-12-01"},"limit":100,"orderBy":["date_ASC"]}}
+decoded: 2026-12-02 worker 1; 2026-12-03 worker 170; cost 1066666
+no account: no such account
+budget, 200: rate limit
+budget, 429: rate limit
+budget depleted, 429: rate limit
+authz, 200: fail
+authz, 403: fail
+REST error, 200: fail
+REST error, 400: fail
+REST error, 429: rate limit
+authz in a 200: authz: authorization denied

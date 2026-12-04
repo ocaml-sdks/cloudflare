@@ -22,7 +22,7 @@ let () =
 
 [W.Kv.get] waits for the value and returns it. [W.Kv.t] is the same type as [Cloudflare_worker.Kv.t], so the [Env] module that [cloudflare-gen-env] generates works unchanged.
 
-Build such Workers with [--effects=cps] (js_of_ocaml) or [--effects=double-translation] (wasm_of_ocaml). [--effects=jspi] cannot work, since eio_js resumes fibers from JavaScript callbacks.
+Build such Workers with [--effects=cps], with both compilers. [--effects=jspi] cannot work, since eio_js resumes fibers from JavaScript callbacks. Once a wasm_of_ocaml release accepts it, [--effects=double-translation] will be faster: only the code that runs under an effect handler pays for it.
 
 {1 Doing several things at once}
 

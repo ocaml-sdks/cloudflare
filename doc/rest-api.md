@@ -365,3 +365,73 @@ The same interfaces exist in a Worker, where they use the Worker's
 bindings rather than the REST API. Code written against them, such as
 `Cloudflare_kv.S`, runs unchanged in both places: see
 [Writing Workers](workers.md).
+
+## Analytics, through GraphQL
+
+Cloudflare's analytics, such as how many requests each Worker served,
+are not in the REST API. They come from a GraphQL API, at
+`https://api.cloudflare.com/client/v4/graphql`. `cloudflare-api.graphql`
+turns its queries into operations, so the same runners send them, with
+the same credentials, retries and logs. The token needs the permission
+Account Analytics: Read.
+
+A query is built from typed selections, with
+[graphql-select](https://github.com/ocaml-sdks/graphql-gen). This one
+asks, for each day since 1 December 2026 and each Worker of an account,
+how many requests it served:
+
+```ocaml
+module G = Cloudflare_graphql
+module W = G.Workers_invocations
+module Graphql = Graphql_select_openapi.Make (Cloudflare_lwt.Runner)
+
+let per_day =
+  let open Graphql_select.Selection in
+  let+ day = W.dimensions W.Dimensions.date
+  and+ script = W.dimensions W.Dimensions.script_name
+  and+ requests = W.sum W.Sum.requests in
+  (day, script, requests)
+
+let requests_per_day ~account_tag =
+  G.Query.viewer
+    (G.Viewer.account ~account_tag
+       (G.Account.workers_invocations ~limit:100
+          ~filter:(W.filter ~date_geq:(2026, 12, 1) ())
+          ~order_by:[ `Date_asc ] per_day))
+
+let print_requests ~account_tag =
+  let client = Cloudflare_lwt.Client.from_env () in
+  let open Lwt.Syntax in
+  let+ r = Graphql.run client (G.query (requests_per_day ~account_tag)) in
+  match r with
+  | Ok (Some (Some rows)) ->
+      List.iter
+        (function
+          | Some (y, m, d), Some script, Some n ->
+              Printf.printf "%04d-%02d-%02d %s %Ld\n" y m d script n
+          | _ -> ())
+        rows
+  | Ok _ -> print_endline "no such account"
+  | Error e -> Format.printf "%a@." Graphql_select_openapi.pp_failure e
+```
+
+`per_day` combines three fields of a group of invocations, and
+`requests_per_day` places it inside the account. graphql-select prints
+the whole as one GraphQL document, with the account, the filter and the
+limit as variables, and decodes the response into the selection's value.
+The options follow the schema, where `viewer`, `dimensions` and `sum` may
+be `null`. The query is `None` inside when the token cannot see the
+account. An error that Cloudflare reports, such as a missing permission,
+comes back as `Error`, with its message and code: `authz` for
+permissions.
+
+The schema has more than two thousand types. `Cloudflare_graphql` has
+only a few of them for now, written by hand: the roots, an account and
+the invocations of its Workers. A generator is to write the rest. Until
+then, a query written as a GraphQL document goes through `G.op`, with a
+codec for its data.
+
+Cloudflare allows 300 GraphQL queries over five minutes for each token.
+A query beyond that gets a 429, which the runners retry with backoff, as
+any other rate limit. A query that asks for too much, such as too long a
+time range, fails with a message that says which limit it hit.

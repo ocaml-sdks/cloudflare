@@ -115,8 +115,17 @@ module Api = struct
   let log = Log.resolve
   let config_from_env = Config.from_env
 
-  (* As Cloudflare's official SDKs: 409 retried, and every method. *)
-  let retry_rules = { Retry.default_rules with classify = Retry.classify ~conflict:true; retry_all_methods = true }
+  (* As Cloudflare's official SDKs: 409 retried, and every method. The
+     GraphQL Analytics API reports some rate limits as an error whose
+     code is "budget" (Cloudflare_graphql); a REST envelope's errors have
+     numeric codes, which never match. *)
+  let retry_rules =
+    {
+      Retry.default_rules with
+      classify =
+        Retry.graphql_rate_limits ~codes:("budget" :: Retry.graphql_rate_limit_codes) (Retry.classify ~conflict:true);
+      retry_all_methods = true;
+    }
 
   (* Cloudflare documents no pacing beyond its rate limits. *)
   let pacing = Pacing.none

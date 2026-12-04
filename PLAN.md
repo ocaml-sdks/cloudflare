@@ -166,14 +166,17 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   executor with a provider policy (milestone 4).
 - [ ] Cloudflare's GraphQL Analytics API (`POST /client/v4/graphql`, not
   in the OpenAPI spec) as milestone 2's second target, introspected
-  2026-12-03 (`~/tmp/openapi-scratch/cf-graphql/`: schema.json, 13.8 MB,
-  and findings.md): 2,274 types, `viewer` → `accounts`/`zones`/
+  2026-12-03 (the scratch copy of schema.json, 13.8 MB, is gone: introspect
+  again): 2,274 types, `viewer` → `accounts`/`zones`/
   `organizations` → 334 datasets (lists with `filter`, `limit`, `orderBy`;
   no connections); filter inputs of up to 946 fields (about 90 dimensions
   × `eq`/`neq`/`gt`/`geq`/`lt`/`leq`/`in`/`notin`/`like`/`ilike`/`has`,
   plus `AND`/`OR`), which want a predicate DSL rather than a `make`;
   lowercase scalars (`uint64`, `Date`, `Time`); `cost` and `budget` fields
-  for pacing. Usable by hand today with `graphql-select-openapi`.
+  for pacing. Since 2026-12-04, `cloudflare-api.graphql` has the roots,
+  an account and `workersInvocationsAdaptive`, written by hand, which the
+  generator is to replace; its rate limits: 300 queries over 5 minutes
+  per token (a 429), or `budget` errors with account-based limits.
 
 ### Integers on js_of_ocaml and wasm_of_ocaml
 
@@ -327,8 +330,8 @@ session before changing `Profile.t`, the normalise IR, `Emit.generate`,
   waits for wasm_of_ocaml: Lwt Workers build with `--effects=disabled`
   and Eio Workers with `--effects=cps`, with the released compilers.
   Once a release accepts `--effects=double-translation`, move the Eio
-  Workers to it (faster). Before the release: a module for the GraphQL
-  Analytics API, with graphql-select-openapi.
+  Workers to it (faster). `cloudflare-api.graphql` (2026-12-04) uses
+  graphql-gen's packages, which are then released with it.
 - [ ] R2's `object_key` has `allowReserved` in Cloudflare's spec, but `/` is
   sent as `%2F`: check against R2 before honouring it (it changes `api/`).
 - [ ] `Markdown_odoc.code_span`: a code span ending with a backslash gives

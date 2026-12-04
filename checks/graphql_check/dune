@@ -1,0 +1,7 @@
+; Live: Cloudflare_graphql's typed query against the GraphQL Analytics API,
+; with a token that has Account Analytics: Read (CLOUDFLARE_API_TOKEN) and
+; the account's id (CLOUDFLARE_ACCOUNT_ID). Prints counts only.
+(executable
+ (name main)
+ (libraries cloudflare_graphql cloudflare_lwt cloudflare_runtime openapi-lwt-curl graphql-select
+  graphql-select-openapi ptime unix lwt lwt.unix))

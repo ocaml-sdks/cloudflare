@@ -18,4 +18,4 @@
   cloudflare-api-lwt openapi-lwt-curl cloudflare-api-eio cloudflare-api-async
   cloudflare-services-lwt cloudflare-services-eio cloudflare-services.kv cloudflare-services.r2
   cloudflare-services.d1 cloudflare-services.queues cloudflare-services.ai cloudflare-services.rest
-  cloudflare-api.kv cloudflare-api.rulesets jsont lwt lwt.unix eio eio.unix eio_main async async_kernel logs unix))
+  cloudflare-api.kv cloudflare-api.rulesets cloudflare-api.graphql graphql-select graphql-select-openapi ptime jsont lwt lwt.unix eio eio.unix eio_main async async_kernel logs unix))

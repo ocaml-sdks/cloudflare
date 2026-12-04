@@ -22,11 +22,12 @@ which works with any OpenAPI specification.
 
 ## Getting started
 
-The packages are not released yet. Pin them from this repository and
-from openapi-gen:
+The packages are not released yet. Pin them from this repository, from
+openapi-gen and from graphql-gen:
 
 ```sh
 opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git
+opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git
 opam pin add -n git+https://github.com/ocaml-sdks/cloudflare.git
 opam install cloudflare-api-lwt openapi-lwt-curl
 ```
@@ -167,17 +168,23 @@ guides:
 
 ## Development
 
-To work on this repository and openapi-gen together, put a checkout of
-openapi-gen in this directory, for example as a symbolic link. Git
-ignores it, and dune builds it with the rest:
+To work on this repository and openapi-gen or graphql-gen together, put
+a checkout of each in this directory, for example as a symbolic link.
+Git ignores them, and dune builds them with the rest:
 
 ```sh
 git clone https://github.com/ocaml-sdks/openapi-gen.git ../openapi-gen
 ln -s ../openapi-gen openapi-gen
+git clone https://github.com/ocaml-sdks/graphql-gen.git ../graphql-gen
+ln -s ../graphql-gen graphql-gen
 ```
 
-CI pins openapi-gen to a commit, in `.github/workflows/ci.yml` and
-`spec-update.yml`. Bump it together with the code that needs it.
+A graphql-gen checkout must not hold its own link to openapi-gen, or
+dune sees each of openapi-gen's libraries twice.
+
+CI pins openapi-gen and graphql-gen to commits, in
+`.github/workflows/ci.yml` and `spec-update.yml`. Bump them together with
+the code that needs them.
 
 The repository's directories:
 

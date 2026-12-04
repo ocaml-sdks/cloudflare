@@ -13,8 +13,8 @@
 (package
  (name cloudflare-api)
  (synopsis "Bindings for the whole Cloudflare REST API, generated from its OpenAPI specification")
- (description "One library per area of the API (cloudflare-api.dns, cloudflare-api.zones, ...). Operations describe requests and decode responses with jsont codecs, without performing any I/O: run them with cloudflare-api-lwt, cloudflare-api-eio or cloudflare-api-async.")
- (depends (ocaml (>= 5.1)) dune (openapi-runtime (>= 0.1.0)) (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0))))
+ (description "One library per area of the API (cloudflare-api.dns, cloudflare-api.zones, ...). Operations describe requests and decode responses with jsont codecs, without performing any I/O: run them with cloudflare-api-lwt, cloudflare-api-eio or cloudflare-api-async. cloudflare-api.graphql does the same for the GraphQL Analytics API.")
+ (depends (ocaml (>= 5.1)) dune (openapi-runtime (>= 0.1.0)) (graphql-select (>= 0.1.0)) (graphql-select-openapi (>= 0.1.0)) (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0)) (ptime (>= 1.2.0))))
 
 (package
  (name cloudflare-api-lwt)
