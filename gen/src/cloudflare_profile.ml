@@ -4,11 +4,13 @@
 
 open Openapi_gen
 
+(* Fields left out are Profile.default's, so that a field added to
+   Profile.t does not break this profile. *)
 let t : Profile.t =
   Profile.{
+    default with
     runtime = "Cloudflare_runtime";
     runtime_library = "cloudflare-api.runtime";
-    libraries = [];
     generator = "cloudflare-gen";
     api = "the Cloudflare API";
     spec = "Cloudflare's OpenAPI specification";
@@ -25,8 +27,6 @@ let t : Profile.t =
         };
     pages = [];
     link_pages = [];
-    extra_schemas = (fun _ -> []);
-    client_headers = [];
     (* cloudflare-gen generates no Api: Cloudflare_runtime.Api is written
        by hand. *)
     env = None;
