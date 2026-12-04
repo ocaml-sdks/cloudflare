@@ -174,7 +174,8 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   plus `AND`/`OR`), which want a predicate DSL rather than a `make`;
   lowercase scalars (`uint64`, `Date`, `Time`); `cost` and `budget` fields
   for pacing. Since 2026-12-04, `cloudflare-api.graphql` has the roots,
-  an account and `workersInvocationsAdaptive`, written by hand, which the
+  an account and `workersInvocationsAdaptive`, a zone and
+  `httpRequests1dGroups`, written by hand, which the
   generator is to replace; its rate limits: 300 queries over 5 minutes
   per token (a 429), or `budget` errors with account-based limits.
 

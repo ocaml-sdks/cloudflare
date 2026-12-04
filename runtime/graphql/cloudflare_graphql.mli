@@ -12,8 +12,8 @@
     one OCaml module for each GraphQL type they use. The schema has over
     two thousand types, and a generator is to write these modules. Until
     it exists, this module has a few of them, written by hand: the roots,
-    an account, and the invocations of an account's Workers. They may
-    change once they are generated.
+    an account and the invocations of its Workers, a zone and its daily
+    HTTP traffic. They may change once they are generated.
 
     This function prints how many requests each Worker of an account
     served each day since 1 December 2026, with Lwt:
@@ -56,7 +56,7 @@
     account.
 
     {b Credentials.} The token needs the permission Account Analytics:
-    Read.
+    Read for accounts, and Zone Analytics: Read for zones.
 
     {b Limits.} Cloudflare allows 300 GraphQL queries over five minutes for
     each user or token, on top of the REST API's limits. A query beyond
@@ -111,6 +111,11 @@ type account
 type workers_invocations
 type workers_invocations_sum
 type workers_invocations_dimensions
+type zone
+type http_requests_1d
+type http_requests_1d_sum
+type http_requests_1d_uniq
+type http_requests_1d_dimensions
 
 (** The root of queries, [Query]. *)
 module Query : sig
@@ -133,6 +138,11 @@ module Viewer : sig
   (** [account ~account_tag sel] is the account whose id is [account_tag],
       as [accounts(filter: {accountTag: ...})] gives it, or [None] if the
       token cannot see it. A query can ask for one account only. *)
+
+  val zone : zone_tag:string -> ('a, zone) Graphql_select.Selection.t -> ('a option, t) Graphql_select.Selection.t
+  (** [zone ~zone_tag sel] is the zone whose id is [zone_tag], as
+      [zones(filter: {zoneTag: ...})] gives it, or [None] if the token
+      cannot see it. *)
 end
 
 (** [AccountWorkersInvocationsAdaptive]: a group of Worker invocations. *)
@@ -208,6 +218,80 @@ module Workers_invocations : sig
   end
 end
 
+(** [ZoneHttpRequests1dGroups]: a zone's HTTP traffic over one day, as the
+    dashboard's Analytics page shows it. *)
+module Http_requests_1d : sig
+  type t = http_requests_1d
+
+  type filter
+  (** [ZoneHttpRequests1dGroupsFilter_InputObject]. *)
+
+  val filter : ?date:Ptime.date -> ?date_geq:Ptime.date -> ?date_leq:Ptime.date -> unit -> filter
+  (** [filter ()] keeps the days [date], from [date_geq], or until
+      [date_leq], those given. *)
+
+  type order_by =
+    [ `Date_asc
+    | `Date_desc
+    | `Sum_requests_asc
+    | `Sum_requests_desc
+    | `Sum_bytes_asc
+    | `Sum_bytes_desc
+    | `Uniq_uniques_asc
+    | `Uniq_uniques_desc ]
+  (** Some of the values of [ZoneHttpRequests1dGroupsOrderBy], such as
+      [date_ASC]. *)
+
+  val sum : ('a, http_requests_1d_sum) Graphql_select.Selection.t -> ('a option, t) Graphql_select.Selection.t
+  (** [sum]: the day's totals. *)
+
+  val uniq : ('a, http_requests_1d_uniq) Graphql_select.Selection.t -> ('a option, t) Graphql_select.Selection.t
+  (** [uniq]: the day's distinct visitors. *)
+
+  val dimensions :
+    ('a, http_requests_1d_dimensions) Graphql_select.Selection.t -> ('a option, t) Graphql_select.Selection.t
+  (** [dimensions]: the day. *)
+
+  (** [ZoneHttpRequests1dGroupsSum]. *)
+  module Sum : sig
+    type t = http_requests_1d_sum
+
+    val requests : (int64, t) Graphql_select.Selection.t
+
+    val bytes : (int64, t) Graphql_select.Selection.t
+    (** [bytes]: the bytes sent to visitors. *)
+
+    val cached_requests : (int64, t) Graphql_select.Selection.t
+    (** [cachedRequests]: the requests served from Cloudflare's cache. *)
+
+    val cached_bytes : (int64, t) Graphql_select.Selection.t
+
+    val encrypted_requests : (int64, t) Graphql_select.Selection.t
+    (** [encryptedRequests]: the requests over HTTPS. *)
+
+    val page_views : (int64, t) Graphql_select.Selection.t
+    (** [pageViews]: the requests for HTML pages. *)
+
+    val threats : (int64, t) Graphql_select.Selection.t
+    (** [threats]: the requests that Cloudflare took for attacks. *)
+  end
+
+  (** [ZoneHttpRequests1dGroupsUniq]. *)
+  module Uniq : sig
+    type t = http_requests_1d_uniq
+
+    val uniques : (int64, t) Graphql_select.Selection.t
+    (** [uniques]: the distinct IP addresses that the requests came from. *)
+  end
+
+  (** [ZoneHttpRequests1dGroupsDimensions]. *)
+  module Dimensions : sig
+    type t = http_requests_1d_dimensions
+
+    val date : (Ptime.date, t) Graphql_select.Selection.t
+  end
+end
+
 (** [account]. *)
 module Account : sig
   type t = account
@@ -224,4 +308,21 @@ module Account : sig
   (** [workersInvocationsAdaptive]: the invocations of the account's
       Workers, grouped by the dimensions that the selection asks for, at
       most [limit] groups. *)
+end
+
+(** [zone]. *)
+module Zone : sig
+  type t = zone
+
+  val zone_tag : (string, t) Graphql_select.Selection.t
+  (** [zoneTag]: the zone's id. *)
+
+  val http_requests_1d :
+    ?order_by:Http_requests_1d.order_by list ->
+    limit:int ->
+    filter:Http_requests_1d.filter ->
+    ('a, http_requests_1d) Graphql_select.Selection.t ->
+    ('a list, t) Graphql_select.Selection.t
+  (** [httpRequests1dGroups]: the zone's traffic, one group per day, at
+      most [limit] days. *)
 end

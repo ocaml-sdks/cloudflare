@@ -373,7 +373,8 @@ are not in the REST API. They come from a GraphQL API, at
 `https://api.cloudflare.com/client/v4/graphql`. `cloudflare-api.graphql`
 turns its queries into operations, so the same runners send them, with
 the same credentials, retries and logs. The token needs the permission
-Account Analytics: Read.
+Account Analytics: Read for an account's data, and Zone Analytics: Read
+for a zone's.
 
 A query is built from typed selections, with
 [graphql-select](https://github.com/ocaml-sdks/graphql-gen). This one
@@ -427,7 +428,8 @@ permissions.
 
 The schema has more than two thousand types. `Cloudflare_graphql` has
 only a few of them for now, written by hand: the roots, an account and
-the invocations of its Workers. A generator is to write the rest. Until
+the invocations of its Workers, a zone and its traffic of each day
+(`G.Zone.http_requests_1d`). A generator is to write the rest. Until
 then, a query written as a GraphQL document goes through `G.op`, with a
 codec for its data.
 

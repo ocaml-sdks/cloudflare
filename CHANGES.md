@@ -43,7 +43,7 @@ Workers written in OCaml.
   with the same runners, written as documents or as typed queries of
   [graphql-select](https://github.com/ocaml-sdks/graphql-gen). It has a
   few of the schema's types, written by hand: the roots, an account and
-  the invocations of its Workers.
+  the invocations of its Workers, a zone and its daily HTTP traffic.
 - Cloudflare's retry rules treat the GraphQL API's `budget` errors as
   rate limits.
 

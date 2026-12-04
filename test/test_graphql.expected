@@ -16,6 +16,27 @@ query($filter: AccountFilter_InputObject, $filter_2: AccountWorkersInvocationsAd
 }
 
 {"query":"query($filter: AccountFilter_InputObject, $filter_2: AccountWorkersInvocationsAdaptiveFilter_InputObject!, $limit: uint64!, $orderBy: [AccountWorkersInvocationsAdaptiveOrderBy!]) {\n  viewer {\n    accounts(filter: $filter) {\n      workersInvocationsAdaptive(filter: $filter_2, limit: $limit, orderBy: $orderBy) {\n        dimensions {\n          date\n          scriptName\n        }\n        sum {\n          requests\n        }\n      }\n    }\n  }\n  cost\n}\n","variables":{"filter":{"accountTag":"ACCOUNT"},"filter_2":{"date_geq":"2026-12-01"},"limit":100,"orderBy":["date_ASC"]}}
+query($filter: ZoneFilter_InputObject, $filter_2: ZoneHttpRequests1dGroupsFilter_InputObject!, $limit: uint64!, $orderBy: [ZoneHttpRequests1dGroupsOrderBy!]) {
+  viewer {
+    zones(filter: $filter) {
+      httpRequests1dGroups(filter: $filter_2, limit: $limit, orderBy: $orderBy) {
+        dimensions {
+          date
+        }
+        sum {
+          requests
+          cachedRequests
+        }
+        uniq {
+          uniques
+        }
+      }
+    }
+  }
+}
+
+{"query":"query($filter: ZoneFilter_InputObject, $filter_2: ZoneHttpRequests1dGroupsFilter_InputObject!, $limit: uint64!, $orderBy: [ZoneHttpRequests1dGroupsOrderBy!]) {\n  viewer {\n    zones(filter: $filter) {\n      httpRequests1dGroups(filter: $filter_2, limit: $limit, orderBy: $orderBy) {\n        dimensions {\n          date\n        }\n        sum {\n          requests\n          cachedRequests\n        }\n        uniq {\n          uniques\n        }\n      }\n    }\n  }\n}\n","variables":{"filter":{"zoneTag":"ZONE"},"filter_2":{"date_geq":"2026-11-27","date_leq":"2026-12-03"},"limit":7,"orderBy":["sum_requests_DESC"]}}
+zone: 2026-12-02 requests 170, cached 12, uniques 9
 decoded: 2026-12-02 worker 1; 2026-12-03 worker 170; cost 1066666
 no account: no such account
 budget, 200: rate limit
