@@ -1,14 +1,23 @@
-(** Run generated Cloudflare API operations with Lwt: [Openapi_lwt], with
-    Cloudflare's base URL, credentials from [CLOUDFLARE_API_TOKEN] (or
-    [CLOUDFLARE_API_KEY] and [CLOUDFLARE_EMAIL], or
-    [CLOUDFLARE_API_USER_SERVICE_KEY]) and [CLOUDFLARE_BASE_URL]
-    ({!Client.from_env}), logs from [CLOUDFLARE_LOG], and its
-    [User-Agent] ({!Cloudflare_runtime.module-Api}).
+(** Send Cloudflare API operations with Lwt.
 
-    The same API works natively (link with [openapi-lwt-curl] or
-    [openapi-lwt-cohttp]) and in a Worker or browser compiled with
-    js_of_ocaml or wasm_of_ocaml (link with [openapi-lwt-js]). Failures are
-    Lwt failures with exception {!Error}, also raised by Worker binding
-    calls that fail. *)
+    This is the runner of [Openapi_lwt], made for Cloudflare's API
+    ({!Cloudflare_runtime.module-Api}): its functions return Lwt promises,
+    and [Openapi_lwt.S] documents them. What Cloudflare adds is its base
+    URL, its retry rules, which retry every method, its [User-Agent], and
+    its environment variables. {!Client.from_env} reads the credentials in
+    [CLOUDFLARE_API_TOKEN], or another of the variables that
+    {!Cloudflare_runtime.Auth.from_env} lists, and the base URL in
+    [CLOUDFLARE_BASE_URL]. [CLOUDFLARE_LOG] turns on logs.
+    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/rest-api.md}The
+    REST API} shows how to use it.
+
+    The same code runs natively and in a Worker or a browser. The program
+    links one backend: [openapi-lwt-curl] or [openapi-lwt-cohttp]
+    natively, [openapi-lwt-js], which uses [fetch], when compiled with
+    js_of_ocaml or wasm_of_ocaml.
+
+    A request that fails makes its promise fail with {!Error}, which is
+    {!Cloudflare_runtime.exception-Error}. The Worker bindings of
+    [cloudflare-worker] fail with it too. *)
 
 include Openapi_lwt.S

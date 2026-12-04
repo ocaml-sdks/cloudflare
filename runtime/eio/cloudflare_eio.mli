@@ -1,8 +1,17 @@
-(** Run generated Cloudflare API operations with Eio (natively):
-    [Openapi_eio], with Cloudflare's base URL, credentials from
-    [CLOUDFLARE_API_TOKEN] (or [CLOUDFLARE_API_KEY] and [CLOUDFLARE_EMAIL],
-    or [CLOUDFLARE_API_USER_SERVICE_KEY]) and [CLOUDFLARE_BASE_URL]
-    ({!Client.from_env}), logs from [CLOUDFLARE_LOG], and its
-    [User-Agent] ({!Cloudflare_runtime.module-Api}). *)
+(** Send Cloudflare API operations with Eio.
+
+    This is the runner of [Openapi_eio], made for Cloudflare's API
+    ({!Cloudflare_runtime.module-Api}): it runs natively, in direct style,
+    and [Openapi_eio.S] documents its functions. What Cloudflare adds is
+    its base URL, its retry rules, which retry every method, its
+    [User-Agent], and its environment variables. {!Client.from_env} reads
+    the credentials in [CLOUDFLARE_API_TOKEN], or another of the variables
+    that {!Cloudflare_runtime.Auth.from_env} lists, and the base URL in
+    [CLOUDFLARE_BASE_URL]. [CLOUDFLARE_LOG] turns on logs.
+    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/rest-api.md#eio}The
+    REST API} shows how to use it.
+
+    A request that fails raises {!Error}, which is
+    {!Cloudflare_runtime.exception-Error}. *)
 
 include Openapi_eio.S
