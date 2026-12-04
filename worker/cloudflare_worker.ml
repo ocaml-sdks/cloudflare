@@ -89,7 +89,7 @@ module Websocket_base = struct
   let send_json ws codec v =
     match Cloudflare_runtime.Tagged.protect (fun () -> Jsont_bytesrw.encode_string codec v) with
     | Ok s -> send ws (Text s)
-    | Error e -> raise (Cloudflare_runtime.Error (Cloudflare_runtime.Runtime ("Websocket.send_json: " ^ e)))
+    | Error e -> invalid_arg ("Cloudflare_worker.Websocket.send_json: " ^ e)
 
   let json codec = function
     | Text s | Binary s -> (

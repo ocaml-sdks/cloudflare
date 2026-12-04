@@ -99,7 +99,8 @@ module type Ext = sig
   val put_json :
     ?expiration:float -> ?expiration_ttl:int -> ?metadata:Jsont.json -> t -> 'a Jsont.t -> string -> 'a -> unit Io.t
   (** [put_json kv codec key v] stores [v] under [key], encoded as JSON
-      with [codec]. The optional arguments are those of {!put}. *)
+      with [codec]. The optional arguments are those of {!put}. Fails with
+      [Invalid_argument] if [v] cannot be encoded. *)
 
   val fold_keys : ?prefix:string -> t -> ('acc -> key -> 'acc Io.t) -> 'acc -> 'acc Io.t
   (** [fold_keys kv f init] calls [f] on each key of [kv], or each that

@@ -21,18 +21,22 @@ end
 let runtime_error e = Cloudflare_runtime.Error (Cloudflare_runtime.Runtime e)
 let encode codec v = Cloudflare_runtime.Tagged.protect (fun () -> Jsont.Json.encode codec v)
 
+(* A value its codec cannot encode is the caller's error, as for
+   Cloudflare_worker.Response.json. *)
+let unencodable e = Invalid_argument ("Cloudflare_queues.send_json: " ^ e)
+
 module Make_producer (P : Producer) = struct
   include P
 
   let send_json ?delay_seconds q codec v =
-    match encode codec v with Ok j -> P.send ?delay_seconds q (`Json j) | Error e -> P.Io.fail (runtime_error e)
+    match encode codec v with Ok j -> P.send ?delay_seconds q (`Json j) | Error e -> P.Io.fail (unencodable e)
 
   let send_batch_json ?delay_seconds q codec vs =
     let rec encode_all acc = function
       | [] -> Ok (List.rev acc)
       | v :: vs -> ( match encode codec v with Ok j -> encode_all (`Json j :: acc) vs | Error e -> Error e)
     in
-    match encode_all [] vs with Ok ps -> P.send_batch ?delay_seconds q ps | Error e -> P.Io.fail (runtime_error e)
+    match encode_all [] vs with Ok ps -> P.send_batch ?delay_seconds q ps | Error e -> P.Io.fail (unencodable e)
 end
 
 let json codec (m : message) =

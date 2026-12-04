@@ -161,8 +161,8 @@ module Websocket : sig
 
   val send_json : t -> 'a Jsont.t -> 'a -> unit
   (** [send_json ws codec v] sends [v], encoded as JSON with [codec], in a
-      text message. Raises [Cloudflare_lwt.Error] if [v] cannot be encoded
-      or the socket is not open. *)
+      text message. Raises [Invalid_argument] if [v] cannot be encoded,
+      and [Cloudflare_lwt.Error] if the socket is not open. *)
 
   val json : 'a Jsont.t -> message -> 'a
   (** [json codec msg] decodes the text or binary message [msg] as JSON

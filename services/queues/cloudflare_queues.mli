@@ -69,11 +69,13 @@ module type Producer_ext = sig
   include Producer
 
   val send_json : ?delay_seconds:int -> t -> 'a Jsont.t -> 'a -> unit Io.t
-  (** [send_json queue codec v] sends [v], encoded as JSON with [codec]. *)
+  (** [send_json queue codec v] sends [v], encoded as JSON with [codec].
+      Fails with [Invalid_argument] if [v] cannot be encoded. *)
 
   val send_batch_json : ?delay_seconds:int -> t -> 'a Jsont.t -> 'a list -> unit Io.t
   (** [send_batch_json queue codec vs] sends each of [vs], encoded as JSON
-      with [codec], as {!send_batch} does. *)
+      with [codec], as {!send_batch} does. Fails with [Invalid_argument],
+      sending nothing, if one of them cannot be encoded. *)
 end
 
 (** [Make_producer (P)] adds the functions of {!module-type:Producer_ext}
