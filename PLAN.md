@@ -7,7 +7,8 @@ runtime and the runners). Updated 2026-12-04.
 ## Now
 
 As of 2026-12-04, openapi-gen's main is the 0.1.0 candidate, not
-tagged, and this repository's CI is pinned to 78bc31d. Since 2026-12-03:
+tagged, and this repository's CI is pinned to 1f712be (its branch
+`credentials`, on main). Since 2026-12-03:
 read-only members are left out of patches, `x-oneof` groups are variants,
 both repositories' guides and API references are rewritten for readers,
 the GraphQL packages moved to their own repository,
@@ -296,9 +297,12 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   Storage's checksums and ranges); malformed base64 is refused; a path
   parameter with a string or integer `default` is optional (Gmail's
   `userId`; here, AI Search's `?namespace` in 23 operations).
-- [ ] After 0.1.0, for gcloud: a per-attempt credentials callback
-  (`unit -> (string * string) list io`) with a signal on a 401, for tokens
-  that expire. `Client.with_auth` covers the simpler cases.
+- [x] For gcloud (2026-12-04, openapi-gen 1f712be, branch `credentials`):
+  a credentials provider, `Client.make ~credentials`, asked for headers
+  before each attempt and, after a 401, again with the rejected headers,
+  the request then sent again at once; `~credentials:false` for signed
+  URLs. gcloud ports its runners onto it to validate the API before it is
+  merged; api/ regenerates unchanged.
 - [ ] Maybe: a per-profile hook for escaping path parameters. Firestore
   reads `+` as a space and a final `:verb` as a custom method, so gcloud
   escapes document ids itself; other Google APIs need `:` kept, so the
