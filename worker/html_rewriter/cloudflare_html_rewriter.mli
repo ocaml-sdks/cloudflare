@@ -76,8 +76,8 @@ module Element : sig
   (** Renames the tag. *)
 
   val namespace_uri : t -> string
-  (** The element's namespace URI, which tells HTML elements from SVG and
-      MathML ones. *)
+  (** The element's namespace URI, which differs between HTML, SVG and
+      MathML elements. *)
 
   val attributes : t -> (string * string) list
   (** The element's attributes, as pairs of a name and a value. *)
@@ -166,7 +166,7 @@ module Comment : sig
   (** A comment. *)
 
   val text : t -> string
-  (** The comment's text, without [<!--] and [-->]. *)
+  (** The comment's text. *)
 
   val set_text : t -> string -> unit
   (** Replaces the comment's text. *)
@@ -193,7 +193,7 @@ module Doctype : sig
   (** A doctype. *)
 
   val name : t -> string option
-  (** The doctype's name, ["html"] for an HTML page. *)
+  (** The doctype's name, such as ["html"]. *)
 
   val public_id : t -> string option
   (** The doctype's public identifier, if any. *)

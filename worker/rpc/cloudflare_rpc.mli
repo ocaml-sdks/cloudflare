@@ -28,6 +28,7 @@
 type any = Js_of_ocaml.Js.Unsafe.any
 (** A JavaScript value. *)
 
+(** Method descriptions. *)
 module Method : sig
   type ('a, 'b) t
   (** A method taking an ['a] and returning a ['b]. *)

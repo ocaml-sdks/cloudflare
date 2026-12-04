@@ -2,7 +2,8 @@
 
     {b Workers KV} is a key-value store, replicated across Cloudflare's
     data centres and meant for data that is read often and written rarely:
-    a write can take up to a minute to reach every data centre. Values are
+    a write can take a minute or more to be visible in other data
+    centres. Values are
     byte strings. This module implements [Cloudflare_kv.Ext], which
     [Cloudflare_services_lwt.Kv] also implements over the REST API, so
     code written against that interface runs in a Worker and natively.

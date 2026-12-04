@@ -36,8 +36,8 @@
 type 'a event = {
   payload : 'a;  (** The instance's parameter. *)
   timestamp : float;  (** When the instance was created, in milliseconds since the Unix epoch. *)
-  instance_id : string;
-  workflow_name : string;
+  instance_id : string;  (** The instance's id. *)
+  workflow_name : string;  (** The name of the Workflow, as given to {!define}. *)
 }
 (** The event that starts an instance. *)
 
@@ -51,7 +51,7 @@ module Step : sig
   type t
   (** The means to run the steps of an instance. *)
 
-  type context = { name : string; count : int;  (** How many times a step of this name has run in the instance, this one included. *) attempt : int  (** The number of this attempt, counted from 1. *) }
+  type context = { name : string;  (** The step's name. *) count : int;  (** How many times a step of this name has run in the instance, this one included. *) attempt : int  (** The number of this attempt, counted from 1. *) }
   (** What a step's function is told about the step. *)
 
   type backoff = Constant | Linear | Exponential
@@ -60,7 +60,7 @@ module Step : sig
   type retries = {
     limit : int;  (** How many times the step is retried after its first attempt. *)
     delay : string;  (** The delay between attempts, such as ["10 seconds"], which [backoff] makes grow. *)
-    backoff : backoff option;
+    backoff : backoff option;  (** How the delay grows. [None] leaves Cloudflare's default. *)
   }
   (** How a failing step is retried. *)
 
@@ -85,9 +85,12 @@ module Step : sig
   (** [sleep_until step name time] pauses the instance until [time], in
       milliseconds since the Unix epoch. *)
 
-  type 'a event = { payload : 'a; timestamp : float; type_ : string }
-  (** An event sent to an instance: its payload, the time it was sent, in
-      milliseconds since the Unix epoch, and its type. *)
+  type 'a event = {
+    payload : 'a;  (** The event's payload. *)
+    timestamp : float;  (** The event's timestamp, in milliseconds since the Unix epoch. *)
+    type_ : string  (** The event's type. *)
+  }
+  (** An event sent to an instance. *)
 
   val wait_for_event : ?timeout:string -> t -> string -> type_:string -> 'a Jsont.t -> 'a event Lwt.t
   (** [wait_for_event step name ~type_ codec] pauses the instance until it

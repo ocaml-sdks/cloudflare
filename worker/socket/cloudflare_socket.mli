@@ -18,7 +18,7 @@
     {!connect} returns at once, before the connection is established. If
     the connection then fails, refused or unreachable, {!opened} and
     {!closed} fail with the reason, such as ["proxy request failed, cannot
-    connect to the specified address"]. Reads then fail with ["Stream was
+    connect to the specified address"] in [wrangler dev]. Reads then fail with ["Stream was
     cancelled."], and writes with the reason. All failures are
     [Cloudflare_lwt.Error (Runtime msg)], with the runtime's message.
 

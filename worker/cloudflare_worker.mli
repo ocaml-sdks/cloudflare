@@ -62,6 +62,7 @@ val wait_until : ctx -> unit Lwt.t -> unit
 
 (** {1 Requests} *)
 
+(** Reading requests, and making them. *)
 module Request : sig
   type t = request
   (** A request. *)
@@ -189,10 +190,12 @@ module Websocket : sig
       that escapes a handler is logged, and the next event is handled as
       usual. *)
 
-  type close_event = { code : int; reason : string; was_clean : bool }
-  (** How a connection closed: the close [code], 1005 when the other end
-      sent none, the [reason], which may be empty, and whether the closing
-      handshake completed. *)
+  type close_event = {
+    code : int;  (** The close code, 1005 when the other end sent none. *)
+    reason : string;  (** The reason, which may be empty. *)
+    was_clean : bool  (** Whether the closing handshake completed. *)
+  }
+  (** How a connection closed. *)
 
   val on_message : t -> (message -> unit Lwt.t) -> unit
   (** [on_message ws f] calls [f] on each message that arrives. *)
@@ -261,6 +264,7 @@ end
 
 (** {1 Responses} *)
 
+(** Making responses, and reading them. *)
 module Response : sig
   type t = response
   (** A response. *)
@@ -338,9 +342,11 @@ val var : env -> string -> string option
 
 (** {1 Cron triggers and queues} *)
 
-type scheduled_event = { cron : string; scheduled_time : float  (** In milliseconds since the Unix epoch. *) }
-(** The event of a cron trigger: the [cron] pattern of the trigger, such as
-    ["*/5 * * * *"], and the time for which it was scheduled. *)
+type scheduled_event = {
+  cron : string;  (** The pattern of the trigger, such as ["*/5 * * * *"]. *)
+  scheduled_time : float  (** The time for which it was scheduled, in milliseconds since the Unix epoch. *)
+}
+(** The event of a cron trigger. *)
 
 (** A batch of messages, which a [queue] handler receives from a queue that
     the Worker consumes.

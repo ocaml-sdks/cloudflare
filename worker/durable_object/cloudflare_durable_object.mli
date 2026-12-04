@@ -165,7 +165,8 @@ module Storage : sig
   (** [delete storage key] deletes [key], and is [true] if it existed. *)
 
   val delete_all : t -> unit Lwt.t
-  (** Deletes everything the object stores. *)
+  (** Deletes everything the object stores. It deletes the alarm too only
+      when the Worker's compatibility date is 2026-02-24 or later. *)
 
   val list :
     ?prefix:string ->
@@ -211,9 +212,13 @@ module Storage : sig
       take parameters as D1's do, for the [?] placeholders of the
       statement. *)
 
+  (** The object's SQL database. *)
   module Sql : sig
-    type meta = { rows_read : float; rows_written : float }
-    (** How many rows a statement read and wrote. *)
+    type meta = {
+      rows_read : float;  (** How many rows the statement read. *)
+      rows_written : float  (** How many rows the statement wrote. *)
+    }
+    (** What a statement did. *)
 
     val exec : ?params:Cloudflare_d1.param list -> t -> 'a Jsont.t -> string -> 'a list
     (** [exec storage row sql] runs the SQL [sql] and returns its rows,
@@ -294,9 +299,11 @@ module State : sig
       automatic response. *)
 end
 
-type alarm_info = { retry_count : int; is_retry : bool }
-(** What the [alarm] handler is told: whether this call is a retry, and how
-    many times the alarm has been retried. *)
+type alarm_info = {
+  retry_count : int;  (** How many times the alarm has been retried. *)
+  is_retry : bool  (** Whether this call is a retry. *)
+}
+(** What the [alarm] handler is told. *)
 
 type websocket_handlers = {
   message : Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.message -> unit Lwt.t;

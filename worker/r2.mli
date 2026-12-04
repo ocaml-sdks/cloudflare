@@ -61,23 +61,23 @@ val custom_metadata : t -> string -> (string * string) list option Lwt.t
     under wasm_of_ocaml. *)
 
 type checksums = {
-  md5 : string option;
-  sha1 : string option;
-  sha256 : string option;
-  sha384 : string option;
-  sha512 : string option;
+  md5 : string option;  (** The MD5 digest. *)
+  sha1 : string option;  (** The SHA-1 digest. *)
+  sha256 : string option;  (** The SHA-256 digest. *)
+  sha384 : string option;  (** The SHA-384 digest. *)
+  sha512 : string option;  (** The SHA-512 digest. *)
 }
 (** The digests of an object, in lowercase hexadecimal. R2 computes the MD5
     of an object uploaded in one piece, but not of one uploaded in parts.
     The others are there only if the upload gave them. *)
 
 type http_metadata = {
-  content_type : string option;
-  content_language : string option;
-  content_disposition : string option;
-  content_encoding : string option;
-  cache_control : string option;
-  cache_expiry : float option;  (** In milliseconds since the Unix epoch. *)
+  content_type : string option;  (** For the [Content-Type] header. *)
+  content_language : string option;  (** For the [Content-Language] header. *)
+  content_disposition : string option;  (** For the [Content-Disposition] header. *)
+  content_encoding : string option;  (** For the [Content-Encoding] header. *)
+  cache_control : string option;  (** For the [Cache-Control] header. *)
+  cache_expiry : float option;  (** For the [Expires] header, in milliseconds since the Unix epoch. *)
 }
 (** The {b HTTP metadata} of an object: values stored with it for the
     headers of the responses that serve it. *)
@@ -102,7 +102,7 @@ type range =
 (** A part of an object, in bytes. *)
 
 type object_info = {
-  key : string;
+  key : string;  (** The object's key. *)
   version : string;  (** An identifier that changes with each upload under the key. *)
   size : float;  (** The size of the whole object in bytes, also for a read of part of it. *)
   etag : string;  (** The object's etag, without quotes. *)
@@ -111,12 +111,13 @@ type object_info = {
   storage_class : string;
       (** ["Standard"] or ["InfrequentAccess"]. [wrangler dev] gives the
           empty string. *)
-  checksums : checksums;
-  http_metadata : http_metadata;
-  custom_metadata : (string * string) list;
+  checksums : checksums;  (** The object's digests. *)
+  http_metadata : http_metadata;  (** The object's HTTP metadata. *)
+  custom_metadata : (string * string) list;  (** The object's custom metadata. *)
   range : range option;
-      (** For a read, the part of the object that it returned. [None] in
-          what {!put_object} returns. *)
+      (** For a read, the part of the object that it returned: the whole
+          object without [range]. [wrangler dev] gives the whole object for
+          {!head_object} too. [None] in what {!put_object} returns. *)
 }
 (** The details of an object. *)
 
@@ -214,11 +215,15 @@ val put_object_stream :
     size, of at least 5 MiB, and there are at most 10,000 of them. R2
     aborts an upload that is not completed within 7 days. *)
 
+(** Multipart uploads. *)
 module Multipart : sig
   type upload
   (** A multipart upload in progress. *)
 
-  type part = { part_number : int; etag : string }
+  type part = {
+    part_number : int;  (** The part's number. *)
+    etag : string  (** The part's etag, which R2 gave when it was uploaded. *)
+  }
   (** A part that has been uploaded, as {!complete} needs it. It is plain
       data, which can be kept to complete the upload from another
       request. *)

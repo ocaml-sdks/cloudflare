@@ -31,8 +31,8 @@ val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 val fetch : t -> Js_of_ocaml.Fetch.request Js_of_ocaml.Js.t -> Js_of_ocaml.Fetch.response Js_of_ocaml.Js.t Lwt.t
 (** [fetch s req] sends [req], a {!Cloudflare_worker.request}, to the other
     Worker's [fetch] handler, and returns its
-    {!Cloudflare_worker.response}. The request goes to the bound Worker
-    whatever the host of its URL. *)
+    {!Cloudflare_worker.response}. The URL of [req] must be a full URL,
+    with a host name. *)
 
 val call : t -> ('a, 'b) Cloudflare_rpc.Method.t -> 'a -> 'b Lwt.t
 (** [call s m arg] calls the method [m] of the other Worker with [arg]. If
