@@ -114,7 +114,7 @@ module rec Spf_component_rec : sig
     value : string;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     lookup_count : int;
@@ -154,7 +154,7 @@ and Spf_tree_rec : sig
     total_lookups : int;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     components : Spf_component_rec.t list;
@@ -191,7 +191,7 @@ end
 module Spf_component = struct
   include Spf_component_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ~lookup_count ?nested ~result ~type_ ~value () =
     { lookup_count; nested; result; type_; value }
@@ -200,7 +200,7 @@ end
 module Spf_tree = struct
   include Spf_tree_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ~components ~domain ?errors ~record ~total_lookups () =
     { components; domain; errors; record; total_lookups }

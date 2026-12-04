@@ -481,7 +481,7 @@ module rec Filter_node_Group_rec : sig
     filters : Filter_node_rec.t list;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     filter_combination : Filter_node_Group_filter_combination.t;
@@ -511,7 +511,7 @@ and Filter_node_rec : sig
 
   type t = { kind : case }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type case =
     | Group of Filter_node_Group_rec.t
@@ -527,7 +527,8 @@ end = struct
        let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
        let case_Group =
          Jsont.Object.Case.map (Stdlib.Option.Some "group")
-           (Lazy.force Filter_node_Group_rec.self) ~dec:(fun x -> Group x)
+           (Stdlib.Lazy.force Filter_node_Group_rec.self) ~dec:(fun x ->
+             Group x)
        in
        let case_Filter =
          Jsont.Object.Case.map (Stdlib.Option.Some "filter") Filter_leaf.jsont
@@ -559,14 +560,14 @@ end
 module Filter_node_Group = struct
   include Filter_node_Group_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ~filter_combination ~filters () = { filter_combination; filters }
 end
 
 module Filter_node = struct
   include Filter_node_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ~kind () = { kind }
 end
 

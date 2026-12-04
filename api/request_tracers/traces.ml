@@ -274,7 +274,7 @@ module Trace_item = struct
            ~enc:(fun (r : t) -> r.type_)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?action ?action_parameters ?description ?expression ?kind ?matched
       ?name ?step_name ?trace ?type_ () =

@@ -240,7 +240,7 @@ module rec Email_rule_condition_group_2_rec : sig
     operator : Email_rule_condition_group_2_operator.t;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     conditions : Email_rule_condition_rec.t list;
@@ -271,7 +271,7 @@ and Email_rule_condition_rec : sig
 
   type t = { type_ : case }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type case =
     | Scalar of Email_rule_scalar_condition.t
@@ -301,8 +301,8 @@ end = struct
        in
        let case_Group =
          Jsont.Object.Case.map (Stdlib.Option.Some "group")
-           (Lazy.force Email_rule_condition_group_2_rec.self) ~dec:(fun x ->
-             Group x)
+           (Stdlib.Lazy.force Email_rule_condition_group_2_rec.self)
+           ~dec:(fun x -> Group x)
        in
        let case_other =
          Jsont.Object.Case.map Stdlib.Option.None
@@ -338,14 +338,14 @@ end
 module Email_rule_condition_group_2 = struct
   include Email_rule_condition_group_2_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ~conditions ~operator () = { conditions; operator }
 end
 
 module Email_rule_condition = struct
   include Email_rule_condition_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ~type_ () = { type_ }
 end
 

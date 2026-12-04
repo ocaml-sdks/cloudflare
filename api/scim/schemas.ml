@@ -185,7 +185,7 @@ module Scim_schema_attr = struct
            ~enc:(fun (r : t) -> r.uniqueness)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?canonical_values ~case_exact ~description ~multi_valued ~mutability
       ~name ?reference_types ~required ~returned ?sub_attributes ~type_

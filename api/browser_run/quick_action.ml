@@ -284,7 +284,7 @@ module Serialized_ax_node = struct
            ~enc:(fun (r : t) -> r.valuetext)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?autocomplete ?checked ?children ?description ?disabled ?expanded
       ?focused ?haspopup ?invalid ?keyshortcuts ?level ?modal ?multiline

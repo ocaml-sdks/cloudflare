@@ -209,7 +209,7 @@ module Field_definition = struct
            ~enc:(fun (r : t) -> r.required)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?allowed_values ?annotations ?deprecated ?deprecated_values ?element
       ?enforcement ?format ~key ~kind ?label ?max_length ?number_constraint

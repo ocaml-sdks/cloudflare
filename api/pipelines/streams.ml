@@ -230,7 +230,7 @@ end
 module rec Source_field_Struct_rec : sig
   type t = { fields : Source_field_rec.t list }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { fields : Source_field_rec.t list }
 
@@ -248,7 +248,7 @@ end
 and Source_field_List_rec : sig
   type t = { items : Source_field_rec.t }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = { items : Source_field_rec.t }
 
@@ -283,7 +283,7 @@ and Source_field_rec : sig
     type_ : case;
   }
 
-  val self : t Jsont.t Lazy.t
+  val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type case =
     | Int32
@@ -380,11 +380,12 @@ end = struct
        in
        let case_Struct =
          Jsont.Object.Case.map (Stdlib.Option.Some "struct")
-           (Lazy.force Source_field_Struct_rec.self) ~dec:(fun x -> Struct x)
+           (Stdlib.Lazy.force Source_field_Struct_rec.self) ~dec:(fun x ->
+             Struct x)
        in
        let case_List =
          Jsont.Object.Case.map (Stdlib.Option.Some "list")
-           (Lazy.force Source_field_List_rec.self) ~dec:(fun x -> List x)
+           (Stdlib.Lazy.force Source_field_List_rec.self) ~dec:(fun x -> List x)
        in
        let case_other =
          Jsont.Object.Case.map Stdlib.Option.None
@@ -448,21 +449,21 @@ end
 module Source_field_Struct = struct
   include Source_field_Struct_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ~fields () = { fields }
 end
 
 module Source_field_List = struct
   include Source_field_List_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ~items () = { items }
 end
 
 module Source_field = struct
   include Source_field_rec
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?metadata_key ~name ?required ?sql_name ~type_ () =
     { metadata_key; name; required; sql_name; type_ }

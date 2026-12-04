@@ -245,7 +245,7 @@ module Bundle_category = struct
            ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
 
   let make ?children ~definitions ?description ?(id = "") ~key ~kind ?legacy_id
       ?metadata ~name () =

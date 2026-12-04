@@ -21,7 +21,7 @@ module Tree_node = struct
            ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ~children ~count ~name ~path () = { children; count; name; path }
 end
 

@@ -29,7 +29,7 @@ module Member_policy_scope = struct
            ~enc:(fun (r : t) -> r.subset_of)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 
-  let jsont = Lazy.force self
+  let jsont = Stdlib.Lazy.force self
   let make ~key ?subset_of () = { key; subset_of }
 end
 
