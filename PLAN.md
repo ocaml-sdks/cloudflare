@@ -151,6 +151,15 @@ with errors (including a primary rate limit, with `x-ratelimit-remaining:
   `RATELIMITED`, `THROTTLED`). Checked live against GitHub (9 requests).
   Both packages moved to graphql-gen on 2026-12-04; the rate-limit
   classification stayed in openapi-gen, as `Retry.graphql_rate_limits`.
+- [ ] Pacing of GraphQL queries: the `github` profile spaces every
+  `POST` a second apart, as writes, so GraphQL queries go one at a time
+  and a second apart. octokit's throttling plugin does the same, but
+  GitHub only asks for a second between mutative requests, and a query
+  is not one (1 secondary point, 5 for a mutation). To relax it, pacing
+  would tell writes from reads by the operation rather than the method,
+  and `graphql-select-openapi` would mark queries as reads. See
+  graphql-gen's `doc/graphql-select-design.md`, "Retries and pacing are
+  the runtime's".
 - [ ] Milestone 2, in graphql-gen: the generator from GitHub's schema (`Node` support
   only where the schema has it, `@oneOf` inputs as variants), then the
   executor with a provider policy (milestone 4).
