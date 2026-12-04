@@ -14,7 +14,7 @@ module R2 = struct
     with
     | v -> Some v
     | exception Rt.Error (Rt.Api { status = 404; errors; _ })
-      when (not !in_f) && not (List.exists (fun (m : Rt.message) -> m.code = 10006) errors) ->
+      when (not !in_f) && not (Cloudflare_services_rest.Common.is_missing_container errors) ->
         None
 
   let put_stream ?content_type ?length t key source =

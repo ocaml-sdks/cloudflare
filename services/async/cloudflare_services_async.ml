@@ -12,7 +12,7 @@ module R2 = struct
       ~f:(function
         | Ok (d : Cloudflare_async.download) -> Some (info_of_headers key d.headers, d)
         | Error (Rt.Error (Rt.Api { status = 404; errors; _ }))
-          when not (List.exists (fun (m : Rt.message) -> m.code = 10006) errors) ->
+          when not (Cloudflare_services_rest.Common.is_missing_container errors) ->
             None
         | Error e -> raise e)
 

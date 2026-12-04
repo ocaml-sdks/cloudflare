@@ -9,7 +9,7 @@ let get_stream t key =
         (Cloudflare_lwt.Client.download (client t) (get_op t key)))
     (function
       | Cloudflare_lwt.Error (Cloudflare_runtime.Api { status = 404; errors; _ })
-        when not (List.exists (fun (m : Cloudflare_runtime.message) -> m.code = 10006) errors) ->
+        when not (Cloudflare_services_rest.Common.is_missing_container errors) ->
           Lwt.return None
       | e -> Lwt.fail e)
 

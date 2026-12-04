@@ -376,7 +376,9 @@ module Rest = struct
                  Some (info_of_headers key d.headers, Cloudflare_stream.of_lwt_stream ~on_cancel:d.close d.body))
                (Cloudflare_lwt.Client.download (client t) (get_op t key)))
            (function
-             | Cloudflare_runtime.Error (Cloudflare_runtime.Api { status = 404; _ }) -> Lwt.return None
+             | Cloudflare_runtime.Error (Cloudflare_runtime.Api { status = 404; errors; _ })
+               when not (Cloudflare_services_rest.Common.is_missing_container errors) ->
+                 Lwt.return None
              | e -> Lwt.fail e))
 
     let put_stream ?content_type ?length t key s =
