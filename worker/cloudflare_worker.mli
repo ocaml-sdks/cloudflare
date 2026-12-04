@@ -451,7 +451,7 @@ module Exports : sig
       finds it as [handlers[kind][name]] once {!run} is called. With the
       kind ["extraHandlers"], [v] is the Worker's [email] or [tail]
       handler, called with the event, the environment and the context.
-      Raises [Failure] after {!run}. *)
+      Raises [Invalid_argument] after {!run}. *)
 
   val ctx_of_any : Js_of_ocaml.Js.Unsafe.any -> ctx
   (** [ctx_of_any v] is the JavaScript execution context [v]. *)

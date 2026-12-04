@@ -24,9 +24,9 @@
 val handle : (Cloudflare_worker_bindings.Incoming_email.t -> Cloudflare_worker.env -> Cloudflare_worker.ctx -> unit Lwt.t) -> unit
 (** [handle f] registers [f] as the Worker's [email] handler, which gets
     each message, the environment and the context. Call it during
-    initialisation, before [Cloudflare_worker.run]; it raises [Failure]
-    after. When an exception escapes [f], it is logged, and the delivery
-    fails. *)
+    initialisation, before [Cloudflare_worker.run]; it raises
+    [Invalid_argument] after. When an exception escapes [f], it is logged,
+    and the delivery fails. *)
 
 val header : Cloudflare_worker_bindings.Incoming_email.t -> string -> string option
 (** [header msg name] is the value of the header [name], whose case does

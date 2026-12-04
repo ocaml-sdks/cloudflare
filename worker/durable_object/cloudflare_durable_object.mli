@@ -363,7 +363,7 @@ val define : string -> (State.t -> Cloudflare_worker.env -> instance) -> unit
     global variables: keep an object's state in [create]'s closure.
 
     Call [define] during initialisation, before [Cloudflare_worker.run]; it
-    raises [Failure] after. When an exception escapes a handler, the call
-    fails: the runtime logs the exception, the caller gets an error with
-    its message, which an OCaml caller sees as [Cloudflare_lwt.Error], and
-    a failed alarm is retried. *)
+    raises [Invalid_argument] after. When an exception escapes a handler,
+    the call fails: the runtime logs the exception, the caller gets an
+    error with its message, which an OCaml caller sees as
+    [Cloudflare_lwt.Error], and a failed alarm is retried. *)

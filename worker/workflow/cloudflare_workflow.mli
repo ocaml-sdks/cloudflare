@@ -112,4 +112,4 @@ val define :
     started it, whose payload is decoded with [params], and the means to
     run steps. The instance's result is [run]'s result, encoded with
     [output]. Call [define] during initialisation, before
-    [Cloudflare_worker.run]; it raises [Failure] after. *)
+    [Cloudflare_worker.run]; it raises [Invalid_argument] after. *)

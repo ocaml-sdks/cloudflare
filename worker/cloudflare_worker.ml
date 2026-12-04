@@ -301,7 +301,7 @@ module Exports = struct
   let table : (string * (string * Js.Unsafe.any) list ref) list ref = ref []
 
   let add kind name v =
-    if !registered then failwith "Cloudflare_worker.Exports.add: called after Cloudflare_worker.run";
+    if !registered then invalid_arg "Cloudflare_worker.Exports.add: called after Cloudflare_worker.run";
     match List.assoc_opt kind !table with
     | Some l -> l := (name, v) :: !l
     | None -> table := (kind, ref [ (name, v) ]) :: !table
