@@ -24,9 +24,10 @@
           ()
     ]}
 
-    Compile such Workers with [--effects=cps] or
-    [--effects=double-translation]. [--effects=jspi] cannot work, since
-    eio_js resumes fibers from JavaScript callbacks.
+    Compile such Workers with [--effects=cps], or with
+    [--effects=double-translation] where the compiler accepts it.
+    [--effects=jspi] cannot work, since eio_js resumes fibers from
+    JavaScript callbacks.
 
     {b Fibers and requests.} Each event, such as a request, runs in a
     group of fibers of its own, and Eio's functions, such as

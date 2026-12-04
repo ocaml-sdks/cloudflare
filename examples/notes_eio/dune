@@ -9,7 +9,7 @@
    (cloudflare-worker.eio js_of_ocaml-eio eio -> worker.real.ml)
    (-> worker.missing.ml)))
  (js_of_ocaml (flags (:standard --effects=cps)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=cps))))
 
 (rule
  (targets (dir dist))

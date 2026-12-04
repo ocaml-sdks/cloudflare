@@ -323,8 +323,12 @@ session before changing `Profile.t`, the normalise IR, `Emit.generate`,
 
 ## This repository
 
-- [ ] **Release 0.1.0**: waits for a wasm_of_ocaml release with
-  `--effects=double-translation` (CI pins js_of_ocaml master until then).
+- [ ] **Release 0.1.0**, with openapi-gen and graphql-gen. It no longer
+  waits for wasm_of_ocaml: Lwt Workers build with `--effects=disabled`
+  and Eio Workers with `--effects=cps`, with the released compilers.
+  Once a release accepts `--effects=double-translation`, move the Eio
+  Workers to it (faster). Before the release: a module for the GraphQL
+  Analytics API, with graphql-select-openapi.
 - [ ] R2's `object_key` has `allowReserved` in Cloudflare's spec, but `/` is
   sent as `%2F`: check against R2 before honouring it (it changes `api/`).
 - [ ] `Markdown_odoc.code_span`: a code span ending with a backslash gives

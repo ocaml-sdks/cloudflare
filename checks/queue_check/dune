@@ -5,7 +5,7 @@
  (modes js wasm)
  (libraries cloudflare_worker cloudflare_queues cloudflare_kv lwt jsont jsont.bytesrw)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir dist))

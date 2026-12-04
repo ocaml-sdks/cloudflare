@@ -34,7 +34,7 @@
  (modes js wasm)
  (libraries r2_check cloudflare_services_lwt cloudflare_worker openapi-lwt-js js_of_ocaml)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir dist))

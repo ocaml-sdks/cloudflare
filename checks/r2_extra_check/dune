@@ -7,7 +7,7 @@
  (modes js wasm)
  (libraries cloudflare_stream cloudflare_worker cloudflare_lwt cloudflare_runtime js_of_ocaml lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir dist))

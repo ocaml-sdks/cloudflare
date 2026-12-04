@@ -7,7 +7,7 @@
  (libraries cloudflare_worker_bindings cloudflare_stream cloudflare_worker cloudflare_runtime cloudflare_lwt cloudflare_js js_of_ocaml
   js_of_ocaml-lwt lwt jsont jsont.bytesrw)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir dist))

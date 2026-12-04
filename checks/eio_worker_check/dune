@@ -14,7 +14,7 @@
    (-> worker.missing.ml)))
  (preprocess (pps js_of_ocaml-ppx))
  (js_of_ocaml (flags (:standard --effects=cps)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=cps))))
 
 (rule
  (targets (dir dist))

@@ -6,7 +6,7 @@
  (modes js wasm)
  (libraries cloudflare-worker cloudflare-services.queues openapi-lwt-js jsont lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir dist))

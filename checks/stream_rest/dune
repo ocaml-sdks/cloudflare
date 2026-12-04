@@ -24,7 +24,7 @@
  (modes js wasm)
  (libraries stream_rest_check cloudflare_services_lwt cloudflare_worker)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir dist))

@@ -8,7 +8,7 @@
  (modes js wasm)
  (libraries cloudflare_worker lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir raises-wasm))
@@ -36,7 +36,7 @@
  (modules missing_primitive)
  (modes wasm)
  (libraries cloudflare_worker lwt cstruct)
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir missing_primitive-wasm))

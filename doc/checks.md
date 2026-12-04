@@ -273,5 +273,5 @@ expected type`.
   jsont is not faster inside Workers. It was chosen for its single
   description of each codec, and its error locations.
 - **Effects:** with `--effects=jspi`, effect handlers fail inside request
-  handlers. The KV Worker passes its checks with `--effects=disabled` and
-  released wasm_of_ocaml.
+  handlers. The Workers are built with `--effects=disabled`, and the Eio
+  ones with `--effects=cps`; CI builds them with the released compilers.

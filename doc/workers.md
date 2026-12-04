@@ -43,7 +43,7 @@ into a directory that wrangler can run, with `worker-bundle`. These
  (modes js wasm)
  (libraries cloudflare-worker openapi-lwt-js lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir dist))
@@ -63,14 +63,15 @@ JavaScript one. Point wrangler's `main` at `dist/index.js`, the
 **entry point**: it loads the OCaml program, waits for its
 initialisation, and passes each event to its handlers.
 
-**The effects mode.** Build wasm_of_ocaml Workers with
-`--effects=double-translation`. With `--effects=jspi`, effect handlers
-fail inside request handlers. Double translation needs js_of_ocaml from
-its master branch for now: released wasm_of_ocaml (6.5.0) refuses it.
-The libraries themselves use no effect handlers. A program that uses
-none either, such as a Lwt Worker, can build with `--effects=disabled`
-and the released compiler. js_of_ocaml Workers build with
-`--effects=disabled`, or `--effects=cps` with Eio.
+**The effects mode.** The libraries use no effect handlers. A Worker
+that uses none either, such as a Lwt Worker, builds with
+`--effects=disabled`, with both compilers. A Worker that uses them, such
+as one written with Eio, builds with `--effects=cps`. With
+`--effects=jspi`, effect handlers fail inside request handlers.
+`--effects=double-translation` would make an Eio Worker faster under
+wasm_of_ocaml, since only the code that runs under an effect handler
+pays for it, but no released wasm_of_ocaml accepts it yet (6.5.0 refuses
+it).
 
 `examples/kv_counter` and `examples/do_counter` are complete Workers,
 with their `dune` and `wrangler.toml` files.

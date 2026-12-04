@@ -6,7 +6,7 @@
  (modes js wasm)
  (libraries cloudflare-worker.durable-object cloudflare-worker openapi-lwt-js jsont lwt unix)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 ; --durable-object Room: the Worker exports the class.
 (rule

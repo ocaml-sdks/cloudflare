@@ -24,7 +24,7 @@
  (modes js wasm)
  (libraries dns_records cloudflare-worker openapi-lwt-js)
  (js_of_ocaml (flags (:standard --effects=disabled)))
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir dist))

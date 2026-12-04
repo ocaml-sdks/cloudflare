@@ -62,15 +62,10 @@ library: `cloudflare-api.dns`, `cloudflare-api.workers`, and so on.
 ### Writing a Worker
 
 This Worker answers each request with the value stored under its path in
-a KV namespace. It is compiled with wasm_of_ocaml in the
-`--effects=double-translation` mode, which needs js_of_ocaml and
-wasm_of_ocaml from their master branch for now. Install them, and the
+a KV namespace. It is compiled with wasm_of_ocaml. Install it, and the
 Worker packages:
 
 ```sh
-for p in js_of_ocaml-compiler js_of_ocaml js_of_ocaml-ppx js_of_ocaml-lwt wasm_of_ocaml-compiler; do
-  opam pin add -n "$p" "git+https://github.com/ocsigen/js_of_ocaml.git#master"
-done
 opam install cloudflare-worker openapi-lwt-js cloudflare-gen wasm_of_ocaml-compiler
 ```
 
@@ -110,7 +105,7 @@ that wrangler can run:
  (name worker)
  (modes wasm)
  (libraries cloudflare-worker openapi-lwt-js lwt)
- (wasm_of_ocaml (flags (:standard --effects=double-translation))))
+ (wasm_of_ocaml (flags (:standard --effects=disabled))))
 
 (rule
  (targets (dir dist))
@@ -118,6 +113,8 @@ that wrangler can run:
  (action (run %{bin:worker-bundle} worker.bc.wasm.js dist)))
 ```
 
+The Worker uses no effect handlers, so it is compiled with
+`--effects=disabled`. A Worker written with Eio needs `--effects=cps`.
 `dune-project` needs `(using directory-targets 0.1)`, since `dist` is a
 directory. Then generate `Env`, build, and run the Worker locally:
 
@@ -209,5 +206,7 @@ The repository's directories:
 - **Workers compiled with wasm_of_ocaml need a loader shim**
   (`worker/shim/`). A prototype on a js_of_ocaml branch, `loader-hooks`,
   removes the need for it.
-- **No released js_of_ocaml builds wasm Workers with
-  `--effects=double-translation`**: this needs js_of_ocaml from master.
+- **Eio Workers compiled with wasm_of_ocaml use `--effects=cps`**, which
+  makes all of the program's code slower. `--effects=double-translation`
+  only slows down the code that runs under an effect handler, but no
+  released wasm_of_ocaml accepts it yet.
