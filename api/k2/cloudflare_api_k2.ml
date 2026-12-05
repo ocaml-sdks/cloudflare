@@ -3,6 +3,7 @@
 (** The operations of the Cloudflare API under [k2], one submodule per
     group. *)
 
+(** The groups under [k2.data]. *)
 module Data = struct
   module Consume = Data_consume
   module Produce = Data_produce

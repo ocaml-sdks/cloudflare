@@ -3,16 +3,20 @@
 (** The operations of the Cloudflare API under [spectrum], one submodule per
     group. *)
 
+(** The groups under [spectrum.analytics]. *)
 module Analytics = struct
+  (** The groups under [spectrum.analytics.aggregates]. *)
   module Aggregates = struct
     module Currents = Analytics_aggregates_currents
   end
 
+  (** The groups under [spectrum.analytics.events]. *)
   module Events = struct
     module Bytimes = Analytics_events_bytimes
     module Summaries = Analytics_events_summaries
   end
 
+  (** The groups under [spectrum.analytics.zones]. *)
   module Zones = struct
     module Report = Analytics_zones_report
   end

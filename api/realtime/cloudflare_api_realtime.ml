@@ -3,7 +3,9 @@
 (** The operations of the Cloudflare API under [realtime], one submodule per
     group. *)
 
+(** The groups under [realtime.kit]. *)
 module Kit = struct
+  (** The groups under [realtime.kit.analytics]. *)
   module Analytics = struct
     module Livestreams = Kit_analytics_livestreams
     module Usage = Kit_analytics_usage
@@ -18,14 +20,17 @@ module Kit = struct
   module Webhooks = Kit_webhooks
 end
 
+(** The groups under [realtime.moq]. *)
 module Moq = struct
   module Relays = Moq_relays
 end
 
+(** The groups under [realtime.sfu]. *)
 module Sfu = struct
   module Apps = Sfu_apps
 end
 
+(** The groups under [realtime.turn]. *)
 module Turn = struct
   module Keys = Turn_keys
 end

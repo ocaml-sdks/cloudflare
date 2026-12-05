@@ -3,11 +3,14 @@
 (** The operations of the Cloudflare API under [api-security], one submodule per
     group. *)
 
+(** The groups under [api-security.expression-template]. *)
 module Expression_template = struct
   module Fallthrough = Expression_template_fallthrough
 end
 
+(** The groups under [api-security.schema-validation]. *)
 module Schema_validation = struct
+  (** The groups under [api-security.schema-validation.legacy]. *)
   module Legacy = struct
     module Schemas = Schema_validation_legacy_schemas
     module Settings = Schema_validation_legacy_settings
@@ -19,11 +22,13 @@ end
 
 module Session_identifiers = Session_identifiers
 
+(** The groups under [api-security.token-validation]. *)
 module Token_validation = struct
   module Configurations = Token_validation_configurations
   module Rules = Token_validation_rules
 end
 
+(** The groups under [api-security.vulnerability-scanner]. *)
 module Vulnerability_scanner = struct
   module Credential_sets = Vulnerability_scanner_credential_sets
   module Scans = Vulnerability_scanner_scans

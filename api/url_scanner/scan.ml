@@ -541,6 +541,7 @@ let create ~account_id ~body () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [url-scanner.scan.get]. *)
 module Get = struct
   module Urlscanner = Scan_get_urlscanner
 end

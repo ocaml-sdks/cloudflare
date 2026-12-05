@@ -5,6 +5,7 @@
 
 module Asn = Asn
 
+(** The groups under [intel.attack-surface-report]. *)
 module Attack_surface_report = struct
   module Issue_types = Attack_surface_report_issue_types
   module Issues = Attack_surface_report_issues

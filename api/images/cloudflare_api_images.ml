@@ -362,6 +362,7 @@ module Flows = Flows
 module Import = Import
 module Keys = Keys
 
+(** The groups under [images.metadata]. *)
 module Metadata = struct
   module Keys = Metadata_keys
 end

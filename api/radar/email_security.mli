@@ -507,6 +507,7 @@ Retrieves the distribution of email security metrics grouped by dimension over t
 module Summary = Email_security_summary
 module Timeseries_groups = Email_security_timeseries_groups
 
+(** The groups under [radar.email.security.top]. *)
 module Top : sig
   module Tlds = Email_security_top_tlds
 end

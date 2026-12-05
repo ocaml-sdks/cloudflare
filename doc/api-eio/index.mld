@@ -1,0 +1,22 @@
+{0 cloudflare-api-eio}
+
+Sends the operations of
+{{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/index.html}cloudflare-api} with Eio, natively, in
+direct style. This prints the names of the zones:
+
+{[
+let auth = Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN")
+
+let print_zone_names () =
+  Eio_main.run @@ fun env ->
+  let conn = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  let zones = Cloudflare_eio.all ~auth conn (Cloudflare_api_zones.list ()) in
+  List.iter (fun (z : Cloudflare_api_zones.Zone.t) -> print_endline z.name) zones
+]}
+
+{1 Where to start}
+
+{!Cloudflare_eio}, and the guide {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/rest_api.html}The
+REST API}, whose section "Eio" covers what differs from Lwt.
+
+{!modules: Cloudflare_eio}

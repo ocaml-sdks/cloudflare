@@ -420,18 +420,21 @@ let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?prefix
 
 (** {1 Subgroups} *)
 
+(** The groups under [radar.bgp.hijacks]. *)
 module Hijacks = struct
   module Events = Bgp_hijacks_events
 end
 
 module Ips = Bgp_ips
 
+(** The groups under [radar.bgp.leaks]. *)
 module Leaks = struct
   module Events = Bgp_leaks_events
 end
 
 module Routes = Bgp_routes
 
+(** The groups under [radar.bgp.rpki]. *)
 module Rpki = struct
   module Aspa = Bgp_rpki_aspa
   module Roas = Bgp_rpki_roas

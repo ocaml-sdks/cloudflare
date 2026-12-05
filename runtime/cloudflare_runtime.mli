@@ -5,7 +5,7 @@
     ({!op}), a value that describes the HTTP request and how to decode its
     response. A {b runner} sends it: [Cloudflare_lwt], [Cloudflare_eio] or
     [Cloudflare_async], one for each I/O library.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/rest-api.md}The
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/rest_api.html}The
     REST API} shows how to use them.
 
     This module is openapi-gen's [Openapi_runtime], what generated code

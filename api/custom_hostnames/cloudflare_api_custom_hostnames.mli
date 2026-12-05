@@ -950,6 +950,7 @@ Permanently deletes a custom hostname and revokes any SSL certificates that were
 
 (** {1 Subgroups} *)
 
+(** The groups under [custom-hostnames.certificate-pack]. *)
 module Certificate_pack : sig
   module Certificates = Certificate_pack_certificates
 end

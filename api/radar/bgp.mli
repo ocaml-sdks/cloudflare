@@ -310,18 +310,21 @@ Retrieves BGP updates over time. When requesting updates for an autonomous syste
 
 (** {1 Subgroups} *)
 
+(** The groups under [radar.bgp.hijacks]. *)
 module Hijacks : sig
   module Events = Bgp_hijacks_events
 end
 
 module Ips = Bgp_ips
 
+(** The groups under [radar.bgp.leaks]. *)
 module Leaks : sig
   module Events = Bgp_leaks_events
 end
 
 module Routes = Bgp_routes
 
+(** The groups under [radar.bgp.rpki]. *)
 module Rpki : sig
   module Aspa = Bgp_rpki_aspa
   module Roas = Bgp_rpki_roas

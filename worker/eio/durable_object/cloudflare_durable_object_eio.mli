@@ -5,7 +5,7 @@
     its functions wait for their results instead of returning Lwt
     promises, and its handlers are direct-style functions.
     {!Cloudflare_durable_object} and
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/durable-objects.md}Durable
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/durable_objects.html}Durable
     Objects} explain what Durable Objects are and how they behave.
 
     This Worker counts, in an object of the class [Counter], the requests

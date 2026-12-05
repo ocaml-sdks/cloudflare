@@ -464,12 +464,14 @@ let delete ~organization_id () =
 
 module Accounts = Accounts
 
+(** The groups under [organizations.billing]. *)
 module Billing = struct
   module Usage = Billing_usage
 end
 
 module Invites = Invites
 
+(** The groups under [organizations.logs]. *)
 module Logs = struct
   module Audit = Logs_audit
 end

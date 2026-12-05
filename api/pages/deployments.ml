@@ -869,6 +869,7 @@ let rollback ~account_id ~project_name ~deployment_id () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [pages.deployments.history]. *)
 module History = struct
   module Logs = Deployments_history_logs
 end

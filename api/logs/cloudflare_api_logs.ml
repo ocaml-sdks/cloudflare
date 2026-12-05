@@ -71,7 +71,9 @@ let query ~account_or_zone ~account_or_zone_id ~body () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [logs.control]. *)
 module Control = struct
+  (** The groups under [logs.control.cmb]. *)
   module Cmb = struct
     module Config = Control_cmb_config
   end

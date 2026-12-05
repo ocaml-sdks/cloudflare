@@ -274,6 +274,7 @@ Returns the top N results for a dataset by a specified stat. Includes an array o
 
 (** {1 Subgroups} *)
 
+(** The groups under [analytics.query.data-security]. *)
 module Data_security : sig
   module Content_findings = Query_data_security_content_findings
   module Findings = Query_data_security_findings

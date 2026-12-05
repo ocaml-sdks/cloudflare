@@ -22,7 +22,7 @@
     [Cloudflare_worker.Service] and [Cloudflare_worker.run ~methods] for
     calls between Workers, and through [Cloudflare_durable_object] for
     Durable Objects.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/durable-objects.md}RPC,
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/durable_objects.html}RPC,
     Durable Objects, Workflows and Containers} has examples. *)
 
 type any = Js_of_ocaml.Js.Unsafe.any

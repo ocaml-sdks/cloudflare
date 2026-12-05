@@ -589,6 +589,7 @@ let populate ~account_id () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [cloudforce-one.threat-intel.datasets.access]. *)
 module Access = struct
   module Groups = Threat_intel_datasets_access_groups
   module Permissions = Threat_intel_datasets_access_permissions

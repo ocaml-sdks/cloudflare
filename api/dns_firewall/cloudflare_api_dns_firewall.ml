@@ -427,6 +427,7 @@ let delete ~account_id ~dns_firewall_id () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [dns-firewall.analytics]. *)
 module Analytics = struct
   module Reports = Analytics_reports
 end

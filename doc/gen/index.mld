@@ -1,0 +1,17 @@
+{0 cloudflare-gen}
+
+The tools that generate this SDK's code. They are for working on the
+SDK, and on Workers' environments; a program does not link them.
+
+{ul
+{- [gen/gen-api.sh] generates
+   {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/index.html}cloudflare-api} from Cloudflare's
+   OpenAPI specification, with openapi-gen.}
+{- [cloudflare-gen-workers] generates Worker bindings from the Workers
+   runtime's TypeScript declarations.}
+{- [cloudflare-gen-env] generates a Worker's typed environment from its
+   wrangler configuration.}}
+
+The guides {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/generator.html}The generator} and
+{{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/generated_bindings.html}Generated Worker bindings}
+describe them.

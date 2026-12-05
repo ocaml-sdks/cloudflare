@@ -118,6 +118,7 @@ Deletes the browser extension configuration for an account. The shard mapping is
 
 (** {1 Subgroups} *)
 
+(** The groups under [browser-extension.config.logs]. *)
 module Logs : sig
   module Extension_events = Config_logs_extension_events
 end

@@ -204,23 +204,27 @@ Edit part of your user details.
 
 (** {1 Subgroups} *)
 
+(** The groups under [user.analytics]. *)
 module Analytics : sig
   module Dashboard = Analytics_dashboard
 end
 
 module Audit_logs = Audit_logs
 
+(** The groups under [user.billing]. *)
 module Billing : sig
   module History = Billing_history
   module Profile = Billing_profile
 end
 
+(** The groups under [user.firewall]. *)
 module Firewall : sig
   module Access_rules = Firewall_access_rules
 end
 
 module Invites = Invites
 
+(** The groups under [user.load-balancers]. *)
 module Load_balancers : sig
   module Monitors = Load_balancers_monitors
   module Pools = Load_balancers_pools
@@ -228,6 +232,7 @@ module Load_balancers : sig
   module Regions = Load_balancers_regions
 end
 
+(** The groups under [user.load-balancing-analytics]. *)
 module Load_balancing_analytics : sig
   module Events = Load_balancing_analytics_events
 end

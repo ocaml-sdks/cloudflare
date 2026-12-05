@@ -271,6 +271,7 @@ let top_n ~account_id ~dataset ~body () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [analytics.query.data-security]. *)
 module Data_security = struct
   module Content_findings = Query_data_security_content_findings
   module Findings = Query_data_security_findings

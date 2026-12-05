@@ -377,6 +377,7 @@ Delete a DNS Firewall cluster
 
 (** {1 Subgroups} *)
 
+(** The groups under [dns-firewall.analytics]. *)
 module Analytics : sig
   module Reports = Analytics_reports
 end

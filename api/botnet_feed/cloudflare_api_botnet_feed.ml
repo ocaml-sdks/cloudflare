@@ -5,6 +5,7 @@
 
 module Asn = Asn
 
+(** The groups under [botnet-feed.configs]. *)
 module Configs = struct
   module Asn = Configs_asn
 end

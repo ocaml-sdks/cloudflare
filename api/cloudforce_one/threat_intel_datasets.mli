@@ -533,6 +533,7 @@ Rebuilds the lists of attackers, categories, indicator types, and target industr
 
 (** {1 Subgroups} *)
 
+(** The groups under [cloudforce-one.threat-intel.datasets.access]. *)
 module Access : sig
   module Groups = Threat_intel_datasets_access_groups
   module Permissions = Threat_intel_datasets_access_permissions

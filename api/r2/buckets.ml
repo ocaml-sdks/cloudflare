@@ -316,6 +316,7 @@ let delete ~account_id ~bucket_name ?cf_r2_jurisdiction () =
 
 module Cors = Buckets_cors
 
+(** The groups under [r2.buckets.domains]. *)
 module Domains = struct
   module Custom = Buckets_domains_custom
   module Managed = Buckets_domains_managed

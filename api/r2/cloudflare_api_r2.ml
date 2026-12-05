@@ -6,6 +6,7 @@
 module Buckets = Buckets
 module Objects = Objects
 
+(** The groups under [r2.super-slurper]. *)
 module Super_slurper = struct
   module Connectivity_precheck = Super_slurper_connectivity_precheck
   module Jobs = Super_slurper_jobs

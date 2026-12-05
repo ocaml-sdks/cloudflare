@@ -2886,6 +2886,7 @@ Delete a script from a Workers for Platforms dispatch namespace. This call has n
 
 (** {1 Subgroups} *)
 
+(** The groups under [workers-for-platforms.dispatch-namespaces.scripts.assets]. *)
 module Assets : sig
   module Upload = Dispatch_namespaces_scripts_assets_upload
 end

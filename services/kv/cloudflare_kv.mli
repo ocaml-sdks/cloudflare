@@ -8,7 +8,7 @@
     [Cloudflare_services_eio.Kv] or [Cloudflare_services_async.Kv]. Each
     implements {!module-type:S}, so code written against {!module-type:S}
     runs with any of them.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     shows how.
 
     KV is eventually consistent. A write is visible at once in the

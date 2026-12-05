@@ -734,6 +734,7 @@ Roll back production to a previous successful Cloudflare Pages deployment.
 
 (** {1 Subgroups} *)
 
+(** The groups under [pages.deployments.history]. *)
 module History : sig
   module Logs = Deployments_history_logs
 end

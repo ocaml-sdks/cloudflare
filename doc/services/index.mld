@@ -4,8 +4,9 @@ KV, R2, D1, Queues and Workers AI, each with one interface, implemented
 over the REST API for any I/O library. Instances: [cloudflare-services-lwt]
 ([Cloudflare_services_lwt]), [cloudflare-services-eio],
 [cloudflare-services-async]; over Worker bindings: [cloudflare-worker].
-The guide ("Services: one interface, two ways in") is with the other
-guides, in the documentation of [cloudflare-api].
+The guide
+{{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services:
+one interface, two ways in} shows how to use them.
 
 {1 Interfaces}
 
@@ -13,4 +14,10 @@ guides, in the documentation of [cloudflare-api].
 
 {1 Over the REST API, for any runner}
 
-{!modules: Cloudflare_services_rest}
+[Cloudflare_services_rest] has the REST implementations, written once as
+functors over a runner. The instances, cloudflare-services-lwt, -eio and
+-async, apply them to the runners of Lwt, Eio and Async: use those, and
+these functors only for another runner.
+
+{!modules: Cloudflare_services_rest.Kv Cloudflare_services_rest.R2 Cloudflare_services_rest.D1
+Cloudflare_services_rest.Queues Cloudflare_services_rest.Ai}

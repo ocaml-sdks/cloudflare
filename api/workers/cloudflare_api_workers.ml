@@ -1577,6 +1577,7 @@ let delete ~account_id ~worker_id ?force () =
 
 module Account_settings = Account_settings
 
+(** The groups under [workers.assets]. *)
 module Assets = struct
   module Upload = Assets_upload
 end
@@ -1584,10 +1585,12 @@ end
 module Deployments = Deployments
 module Domains = Domains
 
+(** The groups under [workers.legacy]. *)
 module Legacy = struct
   module Scripts = Legacy_scripts
 end
 
+(** The groups under [workers.placement]. *)
 module Placement = struct
   module Regions = Placement_regions
 end
@@ -1597,7 +1600,9 @@ module Routes = Routes
 module Scripts = Scripts
 module Secrets = Secrets
 
+(** The groups under [workers.services]. *)
 module Services = struct
+  (** The groups under [workers.services.environments]. *)
   module Environments = struct
     module Content = Services_environments_content
     module Settings = Services_environments_settings

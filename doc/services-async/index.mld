@@ -1,0 +1,16 @@
+{0 cloudflare-services-async}
+
+Workers KV, R2, D1, Queues and Workers AI over the REST API, with Async:
+the interfaces of
+{{:https://ocaml-sdks.github.io/cloudflare/cloudflare-services/index.html}cloudflare-services}, implemented
+with {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api-async/index.html}cloudflare-api-async}. Code
+written against an interface, such as {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-services/Cloudflare_kv/module-type-S/index.html}[Cloudflare_kv.S]},
+runs on these modules natively, and on Worker bindings in a Worker.
+
+{1 Where to start}
+
+The guide {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services} shows how to
+write code once for both, and how to make a KV namespace, an R2 bucket
+or a D1 database from a client.
+
+{!modules: Cloudflare_services_async}

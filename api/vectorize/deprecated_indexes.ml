@@ -281,10 +281,12 @@ let delete ~account_id ~index_name () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [vectorize.deprecated-indexes.delete-by]. *)
 module Delete_by = struct
   module Ids = Deprecated_indexes_delete_by_ids
 end
 
+(** The groups under [vectorize.deprecated-indexes.get-by]. *)
 module Get_by = struct
   module Ids = Deprecated_indexes_get_by_ids
 end

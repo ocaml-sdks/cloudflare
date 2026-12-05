@@ -1242,6 +1242,7 @@ Delete a Worker and all its associated resources (versions, deployments, etc.).
 
 module Account_settings = Account_settings
 
+(** The groups under [workers.assets]. *)
 module Assets : sig
   module Upload = Assets_upload
 end
@@ -1249,10 +1250,12 @@ end
 module Deployments = Deployments
 module Domains = Domains
 
+(** The groups under [workers.legacy]. *)
 module Legacy : sig
   module Scripts = Legacy_scripts
 end
 
+(** The groups under [workers.placement]. *)
 module Placement : sig
   module Regions = Placement_regions
 end
@@ -1262,7 +1265,9 @@ module Routes = Routes
 module Scripts = Scripts
 module Secrets = Secrets
 
+(** The groups under [workers.services]. *)
 module Services : sig
+  (** The groups under [workers.services.environments]. *)
   module Environments : sig
     module Content = Services_environments_content
     module Settings = Services_environments_settings

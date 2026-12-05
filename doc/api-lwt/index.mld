@@ -1,0 +1,27 @@
+{0 cloudflare-api-lwt}
+
+Sends the operations of
+{{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/index.html}cloudflare-api} with Lwt, natively or in
+a Cloudflare Worker. This counts the DNS records of a zone, page by page:
+
+{[
+let auth = Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN")
+
+let count_records ~zone_id =
+  Cloudflare_lwt.fold_pages ~auth
+    (fun n (page : _ Cloudflare_runtime.page) -> Lwt.return (n + List.length page.items))
+    0
+    (Cloudflare_api_dns.Records.list ~zone_id ())
+]}
+
+A program links one of openapi-lwt's backends too:
+{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-curl/index.html}openapi-lwt-curl} or
+{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-cohttp/index.html}openapi-lwt-cohttp} natively, and
+{{:https://ocaml-sdks.github.io/openapi-gen/openapi-lwt-js/index.html}openapi-lwt-js} in a Worker.
+
+{1 Where to start}
+
+{!Cloudflare_lwt}, and the guide {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/rest_api.html}The
+REST API}: credentials, clients, pages, retries, errors and streaming.
+
+{!modules: Cloudflare_lwt}

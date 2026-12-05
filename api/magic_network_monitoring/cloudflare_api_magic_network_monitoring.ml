@@ -6,6 +6,7 @@
 module Configs = Configs
 module Rules = Rules
 
+(** The groups under [magic-network-monitoring.vpc-flows]. *)
 module Vpc_flows = struct
   module Tokens = Vpc_flows_tokens
 end

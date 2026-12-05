@@ -3,6 +3,7 @@
 (** The operations of the Cloudflare API under [dns], one submodule per
     group. *)
 
+(** The groups under [dns.analytics]. *)
 module Analytics = struct
   module Reports = Analytics_reports
 end
@@ -11,10 +12,12 @@ module Dnssec = Dnssec
 module Domainconnect = Domainconnect
 module Records = Records
 
+(** The groups under [dns.settings]. *)
 module Settings = struct
   module Account = Settings_account
 end
 
+(** The groups under [dns.usage]. *)
 module Usage = struct
   module Account = Usage_account
 end

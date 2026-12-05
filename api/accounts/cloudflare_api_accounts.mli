@@ -404,6 +404,7 @@ module Billing = Billing
 module Categories = Categories
 module Entitlements = Entitlements
 
+(** The groups under [accounts.logs]. *)
 module Logs : sig
   module Audit = Logs_audit
 end

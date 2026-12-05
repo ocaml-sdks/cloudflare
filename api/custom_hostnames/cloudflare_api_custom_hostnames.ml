@@ -1268,6 +1268,7 @@ let delete ~zone_id ~custom_hostname_id () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [custom-hostnames.certificate-pack]. *)
 module Certificate_pack = struct
   module Certificates = Certificate_pack_certificates
 end

@@ -3,6 +3,7 @@
 (** The operations of the Cloudflare API under [managed-defense], one submodule per
     group. *)
 
+(** The groups under [managed-defense.vulnerability-discovery]. *)
 module Vulnerability_discovery = struct
   module Reports = Vulnerability_discovery_reports
   module Repositories = Vulnerability_discovery_repositories

@@ -17,7 +17,7 @@
         Cloudflare_worker.Response.text greeting
     ]}
 
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/durable-objects.md}RPC,
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/durable_objects.html}RPC,
     Durable Objects, Workflows and Containers} shows both sides, and typed
     calls to Workers written in TypeScript. *)
 

@@ -8,7 +8,7 @@
     the credentials in [CLOUDFLARE_API_TOKEN], or another of the variables
     that {!Cloudflare_runtime.Auth.from_env} lists, and the base URL in
     [CLOUDFLARE_BASE_URL]. [CLOUDFLARE_LOG] turns on logs.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/rest-api.md#eio}The
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/rest_api.html#eio}The
     REST API} shows how to use it.
 
     A request that fails raises {!Error}, which is

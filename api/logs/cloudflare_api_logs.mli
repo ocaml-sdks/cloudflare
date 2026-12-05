@@ -69,7 +69,9 @@ For more information about the datasets, and the meaning of each field, check ou
 
 (** {1 Subgroups} *)
 
+(** The groups under [logs.control]. *)
 module Control : sig
+  (** The groups under [logs.control.cmb]. *)
   module Cmb : sig
     module Config = Control_cmb_config
   end

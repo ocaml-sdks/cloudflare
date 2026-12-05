@@ -133,6 +133,7 @@ let delete ~account_id () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [browser-extension.config.logs]. *)
 module Logs = struct
   module Extension_events = Config_logs_extension_events
 end

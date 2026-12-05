@@ -305,6 +305,7 @@ Deletes an empty R2 bucket and its configuration. The bucket must have no object
 
 module Cors = Buckets_cors
 
+(** The groups under [r2.buckets.domains]. *)
 module Domains : sig
   module Custom = Buckets_domains_custom
   module Managed = Buckets_domains_managed

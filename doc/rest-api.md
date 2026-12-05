@@ -52,9 +52,11 @@ library, and each subgroup is a submodule:
 
 Within a module, the functions are named after what they do: `list`,
 `get`, `create`, `edit`, `update`, `delete`, and a few others. Their
-documentation gives the HTTP method and path, so the
-[API documentation](https://ocaml-sdks.github.io/cloudflare/) can be
-searched by path too.
+documentation gives the HTTP method and path. To find an operation by
+its path, search a group's page in the
+[API documentation](https://ocaml-sdks.github.io/cloudflare/cloudflare-api/areas.html),
+or the installed interfaces, with
+`grep -rl dns_records $(opam var lib)/cloudflare-api`.
 
 ## Lists that span several pages
 

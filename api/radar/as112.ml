@@ -1053,6 +1053,7 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 module Summary = As112_summary
 module Timeseries_groups = As112_timeseries_groups
 
+(** The groups under [radar.as112.top]. *)
 module Top = struct
   module Locations = As112_top_locations
 end

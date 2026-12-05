@@ -152,13 +152,12 @@ let tree spec outdir =
                       first paragraph of its module's preamble. *)
                    Printf.sprintf "%smodule %s = %s\n\n" indent name (String.capitalize_ascii m)
                | None ->
-                   Printf.sprintf "%smodule %s %s
-%s%send
-
-" indent name
+                   (* A path with subgroups but no operations of its own. *)
+                   Printf.sprintf "%smodule %s %s\n%s%send\n%s(** The groups under [%s]. *)\n\n" indent name
                      (if sig_ then ": sig" else "= struct")
                      (aliases ~sig_ (indent ^ "  ") path)
-                     indent)
+                     indent indent
+                     (String.concat "." (area :: path)))
              children)
       in
       let append f s =

@@ -260,6 +260,7 @@ let purge ~zone_id ~body () =
 
 module Origin_cloud_regions = Origin_cloud_regions
 
+(** The groups under [cache.settings]. *)
 module Settings = struct
   module Regional_tiered_cache = Settings_regional_tiered_cache
   module Reserve = Settings_reserve

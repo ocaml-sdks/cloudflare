@@ -7,6 +7,7 @@ module Analyze = Analyze
 module Auto_origin_tls_kex = Auto_origin_tls_kex
 module Automatic_upgrader = Automatic_upgrader
 
+(** The groups under [ssl.certificate-authorities]. *)
 module Certificate_authorities = struct
   module Hostname_associations = Certificate_authorities_hostname_associations
 end
@@ -20,6 +21,7 @@ module Keyless_certificates = Keyless_certificates
 module Mtls_certificates = Mtls_certificates
 module Origin_ca_certificates = Origin_ca_certificates
 
+(** The groups under [ssl.origin-tls-client-auth]. *)
 module Origin_tls_client_auth = struct
   module Hostname_associations = Origin_tls_client_auth_hostname_associations
   module Hostname_certificates = Origin_tls_client_auth_hostname_certificates
@@ -30,6 +32,7 @@ end
 
 module Recommendations = Recommendations
 
+(** The groups under [ssl.universal]. *)
 module Universal = struct
   module Settings = Universal_settings
 end

@@ -2892,6 +2892,7 @@ let delete ~account_or_zone ~account_or_zone_id ~identity_provider_id () =
 module Federation_grants = Identity_providers_federation_grants
 module Saml_certificate_api = Identity_providers_saml_certificate
 
+(** The groups under [zero-trust.identity-providers.scim]. *)
 module Scim = struct
   module Groups = Identity_providers_scim_groups
   module Users = Identity_providers_scim_users

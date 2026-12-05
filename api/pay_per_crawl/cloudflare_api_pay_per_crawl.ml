@@ -5,12 +5,14 @@
 
 module Config = Config
 
+(** The groups under [pay-per-crawl.crawler]. *)
 module Crawler = struct
   module Stripe = Crawler_stripe
 end
 
 module Crawlers = Crawlers
 
+(** The groups under [pay-per-crawl.publisher]. *)
 module Publisher = struct
   module Stripe = Publisher_stripe
 end

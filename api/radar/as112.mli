@@ -680,6 +680,7 @@ Retrieves the distribution of AS112 queries grouped by dimension over time.
 module Summary = As112_summary
 module Timeseries_groups = As112_timeseries_groups
 
+(** The groups under [radar.as112.top]. *)
 module Top : sig
   module Locations = As112_top_locations
 end

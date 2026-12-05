@@ -279,6 +279,7 @@ Submit a URL to scan. You can also set some options, like the visibility level a
 
 (** {1 Subgroups} *)
 
+(** The groups under [url-scanner.scan.get]. *)
 module Get : sig
   module Urlscanner = Scan_get_urlscanner
 end

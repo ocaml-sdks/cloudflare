@@ -20,7 +20,7 @@
     Compile the program with js_of_ocaml or wasm_of_ocaml, then turn the
     output into a Worker with [worker-bundle], which adds the JavaScript
     entry point that loads the program and passes it the events.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/workers.md}Writing
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/workers.html}Writing
     Workers} shows how to build and bundle a Worker, with an example for
     each part of this module.
 
@@ -489,7 +489,7 @@ val run :
     such as [Cloudflare_kv.S], which [Cloudflare_services_lwt] also
     implements over the REST API, so that code written against the
     interface runs both in a Worker and natively.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     describes them. A binding comes from the environment by name, as in
     [Cloudflare_worker.Kv.of_env env "MY_KV"]. *)
 

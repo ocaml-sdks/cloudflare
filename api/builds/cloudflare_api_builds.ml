@@ -892,6 +892,7 @@ module Latest = Latest
 module Limits = Limits
 module Previews = Previews
 
+(** The groups under [builds.repos]. *)
 module Repos = struct
   module Config_autofill = Repos_config_autofill
   module Connections = Repos_connections

@@ -400,6 +400,7 @@ module Billing = Billing
 module Categories = Categories
 module Entitlements = Entitlements
 
+(** The groups under [accounts.logs]. *)
 module Logs = struct
   module Audit = Logs_audit
 end

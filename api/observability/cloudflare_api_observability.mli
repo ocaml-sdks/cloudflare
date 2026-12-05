@@ -76,6 +76,7 @@ Event counts and sizes broken down by dataset and service, bucketed by day, for 
 
 (** {1 Subgroups} *)
 
+(** The groups under [observability.agents]. *)
 module Agents : sig
   module Traces = Agents_traces
 end
@@ -87,6 +88,7 @@ module Queries = Queries
 module Shared_queries = Shared_queries
 module Telemetry = Telemetry
 
+(** The groups under [observability.tracing]. *)
 module Tracing : sig
   module Rules = Tracing_rules
   module Settings = Tracing_settings

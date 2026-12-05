@@ -8,7 +8,7 @@
     credentials and settings of the requests:
     [Kv.v ~account_id ~namespace_id (Cloudflare_lwt.Client.from_env ())] is
     a KV namespace.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     shows how to use them.
 
     A call that fails makes its promise fail with

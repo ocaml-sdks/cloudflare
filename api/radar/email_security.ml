@@ -685,6 +685,7 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 module Summary = Email_security_summary
 module Timeseries_groups = Email_security_timeseries_groups
 
+(** The groups under [radar.email.security.top]. *)
 module Top = struct
   module Tlds = Email_security_top_tlds
 end

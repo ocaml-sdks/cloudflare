@@ -14,7 +14,7 @@ What has been checked, how, and when. The programs are in [checks/], [test/] and
 
 {1 The REST API, live}
 
-The checks used read-only or test resources: the zone [vouillon.org], the KV namespace [ocaml-cloudflare-kv-check], the R2 bucket [ocaml-cloudflare-r2-check], the D1 database [ocaml-cloudflare-d1-check] and the queue [ocaml-cloudflare-queue-check]. On 2026-11-27, their names started with [cfgen-].
+The checks used read-only or test resources: a test zone, the KV namespace [ocaml-cloudflare-kv-check], the R2 bucket [ocaml-cloudflare-r2-check], the D1 database [ocaml-cloudflare-d1-check] and the queue [ocaml-cloudflare-queue-check]. On 2026-11-27, their names started with [cfgen-].
 
 {ul
 {- {b Natively, with Lwt} (2026-11-27): DNS records with offset and cursor pagination; error decoding (404, 9106); TLS rejection of bad certificates, on badssl.com, with both the curl and cohttp backends ([checks/client_check]); the KV, R2 and D1 scenarios.}
@@ -61,7 +61,7 @@ These ran in local workerd, through [wrangler dev], under both js_of_ocaml and w
 {- {b The KV Worker} (re-checked on 2026-11-28, with the current entry point: top-level [await], and a [WorkerEntrypoint] default export): its routes, [waitUntil], and a cron trigger; the KV scenario through the binding and through REST. Release builds: wasm 130 KiB gzipped and 22 ms startup, js 83 KiB and 14 ms. Right after a deploy, some routes answer with error 1042 for a few seconds, and cron triggers take a few minutes to start.}
 {- {b Streaming with R2} (10 MB), last checked on 2026-11-27, with the earlier entry point.}
 {- {b Worker features} (2026-11-28, wasm builds, temporary Workers deleted after): Durable Objects ([do_check]), with the same results as locally, except that [fetch] to [localhost:1] gets a response there; WebSockets with real hibernation ([ws_check]); Workflows ([wf_check]): a retried step, a sleep, an event, a non-retryable failure and termination; HTMLRewriter ([html_check]), where a handler that raises cuts the body short after a 200; service bindings and the Cache API ([svc_check]), the cache working on [workers.dev]; typed RPC to a TypeScript Worker ([rpc_check]).}
-{- {b Email} (2026-11-29, with Email Routing on [vouillon.org] sending to a temporary [email_check] Worker): receiving, rejecting, replying, forwarding and sending. There, [forward] gives no result, although the runtime's declarations promise one, so [Cloudflare_email.forward] returns an option.}
+{- {b Email} (2026-11-29, with Email Routing on a test zone sending to a temporary [email_check] Worker): receiving, rejecting, replying, forwarding and sending. There, [forward] gives no result, although the runtime's declarations promise one, so [Cloudflare_email.forward] returns an option.}
 {- {b The examples} (2026-12-01, release wasm builds, temporary resources deleted after): [notes], [notes_eio] (all routes, the KV cache, the queue consumer) and [chat_room] (two users; messages still delivered after 30 s idle, long enough for the object to hibernate).}
 {- {b Not on the edge:} tail Workers and Containers need the Workers Paid plan.}}
 

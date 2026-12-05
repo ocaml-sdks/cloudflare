@@ -4,7 +4,7 @@
     with jsont codecs. This module implements [Cloudflare_d1.S], which
     [Cloudflare_services_lwt.D1] also implements over the REST API, so
     code written against that interface runs in a Worker and natively.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     has examples. *)
 
 include Cloudflare_d1.S with module Io = Cloudflare_lwt.Io

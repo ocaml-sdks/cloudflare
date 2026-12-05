@@ -8,22 +8,43 @@ requests and how to decode their responses, without any I/O: run them
 with [cloudflare-api-lwt] ([Cloudflare_lwt]), [cloudflare-api-eio] or
 [cloudflare-api-async].
 
+{1 Packages}
+
+{ul
+{- [cloudflare-api]: this package, the operations of the REST API.}
+{- {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api-lwt/index.html}cloudflare-api-lwt},
+   {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api-eio/index.html}cloudflare-api-eio} and
+   {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api-async/index.html}cloudflare-api-async}: send the
+   operations with Lwt, Eio or Async.}
+{- {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-services/index.html}cloudflare-services}, with
+   {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-services-lwt/index.html}cloudflare-services-lwt},
+   {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-services-eio/index.html}cloudflare-services-eio} and
+   {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-services-async/index.html}cloudflare-services-async}:
+   KV, R2, D1, Queues and Workers AI.}
+{- {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-worker/index.html}cloudflare-worker}: Cloudflare
+   Workers in OCaml.}
+{- {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-gen/index.html}cloudflare-gen}: the generators.}}
+
 {1 Guides}
 
 {ul
-{- {!page-rest_api}: running operations, retries, streaming, Eio and Async,
-   and the GraphQL Analytics API.}
-{- {!page-services}: KV, R2, D1, Queues and Workers AI, over Worker
-   bindings or the REST API.}
-{- {!page-workers}: Cloudflare Workers in OCaml (package
+{- {{!page-rest_api}The REST API}: running operations, retries,
+   streaming, Eio and Async, and the GraphQL Analytics API.}
+{- {{!page-services}Services}: KV, R2, D1, Queues and Workers AI, over
+   Worker bindings or the REST API.}
+{- {{!page-workers}Writing Workers}: Cloudflare Workers in OCaml (package
    [cloudflare-worker]).}
-{- {!page-workers_eio}: Workers in direct style, with Eio.}
-{- {!page-durable_objects}: RPC, service bindings, Durable Objects,
-   Workflows and Containers.}
-{- {!page-generated_bindings}: Worker bindings generated from the
-   runtime's TypeScript declarations.}
-{- {!page-generator}: how these bindings are generated.}
-{- {!page-checks}: what has been tested.}}
+{- {{!page-workers_eio}Workers with Eio}: Workers in direct style.}
+{- {{!page-durable_objects}RPC, Durable Objects, Workflows and
+   Containers}.}
+{- {{!page-generated_bindings}Generated Worker bindings}: bindings
+   generated from the runtime's TypeScript declarations.}}
+
+{2 For contributors}
+
+{ul
+{- {{!page-generator}The generator}: how these bindings are generated.}
+{- {{!page-checks}Checks}: what has been tested, and how.}}
 
 {1 Modules}
 

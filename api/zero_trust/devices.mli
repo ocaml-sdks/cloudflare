@@ -391,11 +391,13 @@ module Ip_profiles = Devices_ip_profiles
 module Networks = Devices_networks
 module Override_codes = Devices_override_codes
 
+(** The groups under [zero-trust.devices.posture]. *)
 module Posture : sig
   module Integrations = Devices_posture_integrations
   module Rules = Devices_posture_rules
 end
 
+(** The groups under [zero-trust.devices.profiles]. *)
 module Profiles : sig
   module Custom = Devices_profiles_custom
   module Default = Devices_profiles_default

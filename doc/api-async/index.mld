@@ -1,0 +1,21 @@
+{0 cloudflare-api-async}
+
+Sends the operations of
+{{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/index.html}cloudflare-api} with Async, natively,
+with libcurl. This lists the names of the zones:
+
+{[
+let auth = Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN")
+
+let zone_names () =
+  Async.Deferred.map
+    (Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()))
+    ~f:(List.map (fun (z : Cloudflare_api_zones.Zone.t) -> z.name))
+]}
+
+{1 Where to start}
+
+{!Cloudflare_async}, and the guide {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/rest_api.html}The
+REST API}, whose section "Async" covers what differs from Lwt.
+
+{!modules: Cloudflare_async}

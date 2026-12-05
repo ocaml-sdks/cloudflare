@@ -3,9 +3,13 @@
 (** The operations of the Cloudflare API under [magic-transit], one submodule per
     group. *)
 
+(** The groups under [magic-transit.advanced-dns-protection]. *)
 module Advanced_dns_protection = struct
+  (** The groups under [magic-transit.advanced-dns-protection.configs]. *)
   module Configs = struct
+    (** The groups under [magic-transit.advanced-dns-protection.configs.dns]. *)
     module Dns = struct
+      (** The groups under [magic-transit.advanced-dns-protection.configs.dns.protection]. *)
       module Protection = struct
         module Rules = Advanced_dns_protection_configs_dns_protection_rules
       end
@@ -13,20 +17,27 @@ module Advanced_dns_protection = struct
   end
 end
 
+(** The groups under [magic-transit.advanced-tcp-protection]. *)
 module Advanced_tcp_protection = struct
+  (** The groups under [magic-transit.advanced-tcp-protection.configs]. *)
   module Configs = struct
     module Allowlist = Advanced_tcp_protection_configs_allowlist
     module Prefixes = Advanced_tcp_protection_configs_prefixes
 
+    (** The groups under [magic-transit.advanced-tcp-protection.configs.syn]. *)
     module Syn = struct
+      (** The groups under [magic-transit.advanced-tcp-protection.configs.syn.protection]. *)
       module Protection = struct
         module Filters = Advanced_tcp_protection_configs_syn_protection_filters
         module Rules = Advanced_tcp_protection_configs_syn_protection_rules
       end
     end
 
+    (** The groups under [magic-transit.advanced-tcp-protection.configs.tcp]. *)
     module Tcp = struct
+      (** The groups under [magic-transit.advanced-tcp-protection.configs.tcp.flow]. *)
       module Flow = struct
+        (** The groups under [magic-transit.advanced-tcp-protection.configs.tcp.flow.protection]. *)
         module Protection = struct
           module Filters =
             Advanced_tcp_protection_configs_tcp_flow_protection_filters
@@ -36,6 +47,7 @@ module Advanced_tcp_protection = struct
         end
       end
 
+      (** The groups under [magic-transit.advanced-tcp-protection.configs.tcp.protection]. *)
       module Protection = struct
         module Status = Advanced_tcp_protection_configs_tcp_protection_status
       end

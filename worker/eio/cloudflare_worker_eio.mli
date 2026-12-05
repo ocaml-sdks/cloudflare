@@ -6,9 +6,9 @@
     schedules on JavaScript's event loop. The modules here are those of
     [Cloudflare_worker], with the same types, but their functions wait for
     their results instead of returning promises.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/workers-eio.md}Workers
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/workers_eio.html}Workers
     with Eio} shows how to use them, and
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/workers.md}Writing
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/workers.html}Writing
     Workers} explains the concepts.
 
     This Worker serves the values of the KV namespace bound as [KV]:

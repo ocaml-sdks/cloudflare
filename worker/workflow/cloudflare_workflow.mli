@@ -30,7 +30,7 @@
     bundle exports it: [worker-bundle --workflow Order]. Instances are
     created and driven through the Workflow binding,
     [Cloudflare_worker_bindings.Workflow].
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/durable-objects.md}RPC,
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/durable_objects.html}RPC,
     Durable Objects, Workflows and Containers} shows both sides. *)
 
 type 'a event = {

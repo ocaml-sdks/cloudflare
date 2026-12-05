@@ -1,4 +1,6 @@
-(* Shared by the functors. *)
+(** Shared by the functors, and by [Cloudflare_services_eio]: not for use
+    elsewhere. *)
+
 module Rt = Cloudflare_runtime
 
 (* A 404 is [None], unless Cloudflare reports a missing container resource

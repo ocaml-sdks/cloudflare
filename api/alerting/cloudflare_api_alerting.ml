@@ -5,6 +5,7 @@
 
 module Available_alerts = Available_alerts
 
+(** The groups under [alerting.destinations]. *)
 module Destinations = struct
   module Eligible = Destinations_eligible
   module Pagerduty = Destinations_pagerduty

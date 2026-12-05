@@ -9,7 +9,7 @@
     of the requests:
     [Kv.v ~account_id ~namespace_id (Cloudflare_eio.Client.from_env conn)]
     is a KV namespace, where [conn] comes from [Cloudflare_eio.make].
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     shows how to use them.
 
     A call that fails raises {!Cloudflare_runtime.Error}.

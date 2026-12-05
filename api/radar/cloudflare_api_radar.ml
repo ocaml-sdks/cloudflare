@@ -5,6 +5,7 @@
 
 module Agent_readiness = Agent_readiness
 
+(** The groups under [radar.ai]. *)
 module Ai = struct
   module Bots = Ai_bots
   module Inference = Ai_inference
@@ -15,6 +16,7 @@ end
 module Annotations = Annotations
 module As112 = As112
 
+(** The groups under [radar.attacks]. *)
 module Attacks = struct
   module Layer3 = Attacks_layer3
   module Layer7 = Attacks_layer7
@@ -26,11 +28,13 @@ module Ct = Ct
 module Datasets = Datasets
 module Dns = Dns
 
+(** The groups under [radar.email]. *)
 module Email = struct
   module Routing = Email_routing
   module Security = Email_security
 end
 
+(** The groups under [radar.entities]. *)
 module Entities = struct
   module Asns = Entities_asns
   module Ips = Entities_ips
@@ -43,11 +47,13 @@ module Leaked_credentials = Leaked_credentials
 module Netflows = Netflows
 module Origins = Origins
 
+(** The groups under [radar.post-quantum]. *)
 module Post_quantum = struct
   module Origin = Post_quantum_origin
   module Tls = Post_quantum_tls
 end
 
+(** The groups under [radar.quality]. *)
 module Quality = struct
   module Iqi = Quality_iqi
   module Speed = Quality_speed
@@ -55,6 +61,7 @@ end
 
 module Ranking = Ranking
 
+(** The groups under [radar.robots-txt]. *)
 module Robots_txt = struct
   module Top = Robots_txt_top
 end
@@ -64,6 +71,7 @@ module Tcp_resets_timeouts = Tcp_resets_timeouts
 module Tlds = Tlds
 module Traffic_anomalies = Traffic_anomalies
 
+(** The groups under [radar.verified-bots]. *)
 module Verified_bots = struct
   module Top = Verified_bots_top
 end

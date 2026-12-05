@@ -3,6 +3,7 @@
 (** The operations of the Cloudflare API under [logpush], one submodule per
     group. *)
 
+(** The groups under [logpush.account-datasets]. *)
 module Account_datasets = struct
   module Fields = Account_datasets_fields
   module Jobs = Account_datasets_jobs

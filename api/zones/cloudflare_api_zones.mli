@@ -684,7 +684,9 @@ module Fonts = Fonts
 module H2_prioritization = H2_prioritization
 module Holds = Holds
 
+(** The groups under [zones.hostnames]. *)
 module Hostnames : sig
+  (** The groups under [zones.hostnames.settings]. *)
   module Settings : sig
     module Tls = Hostnames_settings_tls
     module Tls_single = Hostnames_settings_tls_single

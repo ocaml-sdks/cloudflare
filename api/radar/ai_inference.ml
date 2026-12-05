@@ -618,6 +618,7 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 
 module Summary = Ai_inference_summary
 
+(** The groups under [radar.ai.inference.timeseries-groups]. *)
 module Timeseries_groups = struct
   module Summary = Ai_inference_timeseries_groups_summary
 end

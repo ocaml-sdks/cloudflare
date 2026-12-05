@@ -8,7 +8,7 @@
     [CLOUDFLARE_API_TOKEN], or another of the variables that
     {!Cloudflare_runtime.Auth.from_env} lists, and the base URL in
     [CLOUDFLARE_BASE_URL]. [CLOUDFLARE_LOG] turns on logs.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/rest-api.md}The
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/rest_api.html}The
     REST API} shows how to use it.
 
     The same code runs natively and in a Worker or a browser. The program

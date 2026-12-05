@@ -42,7 +42,7 @@
     that creates it, and the bundle must export it:
     [worker-bundle --durable-object Counter]. A class can be called from
     the Worker that defines it, or from other Workers.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/durable-objects.md}RPC,
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/durable_objects.html}RPC,
     Durable Objects, Workflows and Containers} has the configuration and
     more examples.
 

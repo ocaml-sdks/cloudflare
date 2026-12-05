@@ -238,23 +238,27 @@ let edit ~body () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [user.analytics]. *)
 module Analytics = struct
   module Dashboard = Analytics_dashboard
 end
 
 module Audit_logs = Audit_logs
 
+(** The groups under [user.billing]. *)
 module Billing = struct
   module History = Billing_history
   module Profile = Billing_profile
 end
 
+(** The groups under [user.firewall]. *)
 module Firewall = struct
   module Access_rules = Firewall_access_rules
 end
 
 module Invites = Invites
 
+(** The groups under [user.load-balancers]. *)
 module Load_balancers = struct
   module Monitors = Load_balancers_monitors
   module Pools = Load_balancers_pools
@@ -262,6 +266,7 @@ module Load_balancers = struct
   module Regions = Load_balancers_regions
 end
 
+(** The groups under [user.load-balancing-analytics]. *)
 module Load_balancing_analytics = struct
   module Events = Load_balancing_analytics_events
 end

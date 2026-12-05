@@ -3,25 +3,30 @@
 (** The operations of the Cloudflare API under [zero-trust], one submodule per
     group. *)
 
+(** The groups under [zero-trust.access]. *)
 module Access = struct
   module Applications = Access_applications
   module Bookmarks = Access_bookmarks
   module Custom_pages = Access_custom_pages
 
+  (** The groups under [zero-trust.access.infrastructure]. *)
   module Infrastructure = struct
     module Audit_ssh_settings = Access_infrastructure_audit_ssh_settings
     module Ssh_ca = Access_infrastructure_ssh_ca
   end
 
+  (** The groups under [zero-trust.access.logs]. *)
   module Logs = struct
     module Access_requests = Access_logs_access_requests
     module Jit_requests = Access_logs_jit_requests
 
+    (** The groups under [zero-trust.access.logs.scim]. *)
     module Scim = struct
       module Updates = Access_logs_scim_updates
     end
   end
 
+  (** The groups under [zero-trust.access.mfa]. *)
   module Mfa = struct
     module Authenticator_catalog = Access_mfa_authenticator_catalog
   end
@@ -38,12 +43,15 @@ module Access = struct
   module Users = Access_users
 end
 
+(** The groups under [zero-trust.apps]. *)
 module Apps = struct
+  (** The groups under [zero-trust.apps.review]. *)
   module Review = struct
     module Status = Apps_review_status
   end
 end
 
+(** The groups under [zero-trust.casb]. *)
 module Casb = struct
   module Applications = Casb_applications
   module Asset_schemas = Casb_asset_schemas
@@ -54,6 +62,7 @@ module Casb = struct
   module Integrations = Casb_integrations
   module Policies = Casb_policies
 
+  (** The groups under [zero-trust.casb.remediations]. *)
   module Remediations = struct
     module Jobs = Casb_remediations_jobs
   end
@@ -63,6 +72,7 @@ end
 
 module Connectivity_settings = Connectivity_settings
 
+(** The groups under [zero-trust.cws]. *)
 module Cws = struct
   module Basic_auth_credentials = Cws_basic_auth_credentials
   module Categories = Cws_categories
@@ -79,6 +89,7 @@ end
 
 module Devices = Devices
 
+(** The groups under [zero-trust.dex]. *)
 module Dex = struct
   module Colos = Dex_colos
   module Commands = Dex_commands
@@ -86,12 +97,14 @@ module Dex = struct
   module Isps = Dex_isps
   module Notifications = Dex_notifications
 
+  (** The groups under [zero-trust.dex.overview]. *)
   module Overview = struct
     module Tests = Dex_overview_tests
   end
 
   module Rules = Dex_rules
 
+  (** The groups under [zero-trust.dex.test-results]. *)
   module Test_results = struct
     module Http = Dex_test_results_http
     module Traceroute = Dex_test_results_traceroute
@@ -101,6 +114,7 @@ module Dex = struct
   module Warp_change_events = Dex_warp_change_events
 end
 
+(** The groups under [zero-trust.dlp]. *)
 module Dlp = struct
   module Custom_prompt_topics = Dlp_custom_prompt_topics
   module Data_classes = Dlp_data_classes
@@ -110,6 +124,7 @@ module Dlp = struct
   module Datasets = Dlp_datasets
   module Document_fingerprints = Dlp_document_fingerprints
 
+  (** The groups under [zero-trust.dlp.email]. *)
   module Email = struct
     module Account_mapping = Dlp_email_account_mapping
     module Rules = Dlp_email_rules
@@ -135,7 +150,9 @@ module Regions = Regions
 module Risk_scoring = Risk_scoring
 module Seats = Seats
 
+(** The groups under [zero-trust.users]. *)
 module Users = struct
+  (** The groups under [zero-trust.users.mfa]. *)
   module Mfa = struct
     module Authenticators = Users_mfa_authenticators
   end

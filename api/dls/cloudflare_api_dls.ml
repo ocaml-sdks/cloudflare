@@ -3,6 +3,7 @@
 (** The operations of the Cloudflare API under [dls], one submodule per
     group. *)
 
+(** The groups under [dls.regional-services]. *)
 module Regional_services = struct
   module Prefix_bindings = Regional_services_prefix_bindings
 end

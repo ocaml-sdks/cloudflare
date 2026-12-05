@@ -669,6 +669,7 @@ let list ~account_id ~to_ ~from ~page ~per_page ?sort_by ?colo ?device_id ?mode
 
 (** {1 Subgroups} *)
 
+(** The groups under [zero-trust.dex.devices.aggregates]. *)
 module Aggregates = struct
   module Live = Dex_devices_aggregates_live
   module Over_time = Dex_devices_aggregates_over_time

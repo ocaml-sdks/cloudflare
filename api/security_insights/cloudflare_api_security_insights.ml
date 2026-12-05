@@ -439,6 +439,7 @@ module Audit_logs = Audit_logs
 module Context = Context
 module Count = Count
 
+(** The groups under [security-insights.partners]. *)
 module Partners = struct
   module Settings = Partners_settings
   module Shadow_hosts = Partners_shadow_hosts

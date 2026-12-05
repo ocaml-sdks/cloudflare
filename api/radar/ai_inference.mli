@@ -469,6 +469,7 @@ Retrieves the distribution of the number of inferences run on Workers AI, groupe
 
 module Summary = Ai_inference_summary
 
+(** The groups under [radar.ai.inference.timeseries-groups]. *)
 module Timeseries_groups : sig
   module Summary = Ai_inference_timeseries_groups_summary
 end

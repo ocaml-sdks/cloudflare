@@ -343,12 +343,14 @@ Delete an organization. It must not contain active sub-organizations or accounts
 
 module Accounts = Accounts
 
+(** The groups under [organizations.billing]. *)
 module Billing : sig
   module Usage = Billing_usage
 end
 
 module Invites = Invites
 
+(** The groups under [organizations.logs]. *)
 module Logs : sig
   module Audit = Logs_audit
 end

@@ -44,7 +44,7 @@ What has been checked, how, and when. The programs are in `checks/`,
 
 ## The REST API, live
 
-The checks used read-only or test resources: the zone `vouillon.org`,
+The checks used read-only or test resources: a test zone,
 the KV namespace `ocaml-cloudflare-kv-check`, the R2 bucket
 `ocaml-cloudflare-r2-check`, the D1 database `ocaml-cloudflare-d1-check`
 and the queue `ocaml-cloudflare-queue-check`. On 2026-11-27, their names
@@ -227,7 +227,7 @@ js_of_ocaml and wasm_of_ocaml.
   short after a 200; service bindings and the Cache API (`svc_check`), the
   cache working on `workers.dev`; typed RPC to a TypeScript Worker
   (`rpc_check`).
-- **Email** (2026-11-29, with Email Routing on `vouillon.org` sending to
+- **Email** (2026-11-29, with Email Routing on a test zone sending to
   a temporary `email_check` Worker): receiving, rejecting, replying,
   forwarding and sending. There, `forward` gives no result, although the
   runtime's declarations promise one, so `Cloudflare_email.forward`

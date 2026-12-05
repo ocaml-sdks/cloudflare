@@ -8,7 +8,7 @@
     [Cloudflare_services_eio.Queues] or [Cloudflare_services_async.Queues].
     Each implements {!module-type:Producer}, so code written against
     {!module-type:Producer} runs with any of them.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     shows how.
 
     A {b consumer} receives the messages. A Worker consumes a queue with

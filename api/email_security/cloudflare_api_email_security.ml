@@ -5,6 +5,7 @@
 
 module Allow_policies = Allow_policies
 
+(** The groups under [email-security.analytics]. *)
 module Analytics = struct
   module Monthly_report = Analytics_monthly_report
 end
@@ -16,6 +17,7 @@ module Domains = Domains
 module Impersonation_registry = Impersonation_registry
 module Investigate = Investigate
 
+(** The groups under [email-security.phishguard]. *)
 module Phishguard = struct
   module Reports = Phishguard_reports
 end

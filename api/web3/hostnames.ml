@@ -241,6 +241,7 @@ let delete ~zone_id ~identifier () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [web3.hostnames.ipfs-universal-paths]. *)
 module Ipfs_universal_paths = struct
   module Content_lists = Hostnames_ipfs_universal_paths_content_lists
 end

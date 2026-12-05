@@ -5,6 +5,7 @@
 
 module Crawl = Crawl
 
+(** The groups under [browser-run.devtools]. *)
 module Devtools = struct
   module Browser = Devtools_browser
   module Json = Devtools_json

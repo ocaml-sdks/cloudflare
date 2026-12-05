@@ -8,7 +8,7 @@
     [Cloudflare_services_eio.R2] or [Cloudflare_services_async.R2]. Each
     implements {!module-type:S}, so code written against {!module-type:S}
     runs with any of them.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     shows how.
 
     {!module-type:S} holds whole objects in memory. Every implementation

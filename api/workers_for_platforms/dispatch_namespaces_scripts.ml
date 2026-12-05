@@ -3781,6 +3781,7 @@ let delete ~account_id ~dispatch_namespace ~script_name ?force () =
 
 (** {1 Subgroups} *)
 
+(** The groups under [workers-for-platforms.dispatch-namespaces.scripts.assets]. *)
 module Assets = struct
   module Upload = Dispatch_namespaces_scripts_assets_upload
 end

@@ -7,7 +7,7 @@
     byte strings. This module implements [Cloudflare_kv.Ext], which
     [Cloudflare_services_lwt.Kv] also implements over the REST API, so
     code written against that interface runs in a Worker and natively.
-    {{:https://github.com/ocaml-sdks/cloudflare/blob/main/doc/services.md}Services}
+    {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     has examples. *)
 
 include Cloudflare_kv.Ext with module Io = Cloudflare_lwt.Io

@@ -5,6 +5,7 @@
 
 module Binary_storage = Binary_storage
 
+(** The groups under [cloudforce-one.credential-monitor]. *)
 module Credential_monitor = struct
   module Domains = Credential_monitor_domains
   module Matches = Credential_monitor_matches
@@ -14,11 +15,13 @@ module Priority_intelligence = Priority_intelligence
 module Requests = Requests
 module Rules = Rules
 
+(** The groups under [cloudforce-one.scans]. *)
 module Scans = struct
   module Config = Scans_config
   module Results = Scans_results
 end
 
+(** The groups under [cloudforce-one.stakeout]. *)
 module Stakeout = struct
   module Collections = Stakeout_collections
   module Columns = Stakeout_columns

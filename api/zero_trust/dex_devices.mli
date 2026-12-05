@@ -405,6 +405,7 @@ List details of devices using WARP.
 
 (** {1 Subgroups} *)
 
+(** The groups under [zero-trust.dex.devices.aggregates]. *)
 module Aggregates : sig
   module Live = Dex_devices_aggregates_live
   module Over_time = Dex_devices_aggregates_over_time

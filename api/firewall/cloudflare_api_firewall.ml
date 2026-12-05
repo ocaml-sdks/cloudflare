@@ -10,6 +10,7 @@ module Payload_logging = Payload_logging
 module Rules = Rules
 module Ua_rules = Ua_rules
 
+(** The groups under [firewall.waf]. *)
 module Waf = struct
   module Overrides = Waf_overrides
   module Packages = Waf_packages
