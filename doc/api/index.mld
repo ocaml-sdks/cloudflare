@@ -27,8 +27,8 @@ with [cloudflare-api-lwt] ([Cloudflare_lwt]), [cloudflare-api-eio] or
 
 {1 Modules}
 
-Selected entry points (all 144 [cloudflare-api.<area>] libraries are
-available in the package library index):
+{{!page-areas}The areas of the API} lists all 144 libraries, one per
+area. The main entry points:
 
 {!modules: Cloudflare_runtime Cloudflare_api_dns Cloudflare_api_zones Cloudflare_api_workers
 Cloudflare_graphql}
