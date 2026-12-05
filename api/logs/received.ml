@@ -115,4 +115,3 @@ let get ~zone_id ?start ~end_ ?fields ?sample ?count ?timestamps () =
 (** {1 Subgroups} *)
 
 module Fields = Received_fields
-(** Group [logs.received.fields]. *)

@@ -1166,22 +1166,9 @@ let get ~account_id ~investigate_id ?submission () =
 (** {1 Subgroups} *)
 
 module Action_log = Investigate_action_log
-(** Group [email-security.investigate.action-log]. *)
-
 module Detections = Investigate_detections
-(** Group [email-security.investigate.detections]. *)
-
 module Move = Investigate_move
-(** Group [email-security.investigate.move]. *)
-
 module Preview = Investigate_preview
-(** Group [email-security.investigate.preview]. *)
-
 module Raw = Investigate_raw
-(** Group [email-security.investigate.raw]. *)
-
 module Reclassify = Investigate_reclassify
-(** Group [email-security.investigate.reclassify]. *)
-
 module Trace = Investigate_trace
-(** Group [email-security.investigate.trace]. *)

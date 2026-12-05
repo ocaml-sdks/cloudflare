@@ -153,7 +153,4 @@ let resolve ~account_id ~ip ?virtual_network_id
 (** {1 Subgroups} *)
 
 module Cidr = Routes_cidr
-(** Group [network.routes.cidr]. *)
-
 module Hostname = Routes_hostname
-(** Group [network.routes.hostname]. *)

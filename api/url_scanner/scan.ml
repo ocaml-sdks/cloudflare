@@ -543,11 +543,7 @@ let create ~account_id ~body () =
 
 module Get = struct
   module Urlscanner = Scan_get_urlscanner
-  (** Group [url-scanner.scan.get.urlscanner]. *)
 end
 
 module Har = Scan_har
-(** Group [url-scanner.scan.har]. *)
-
 module Screenshot = Scan_screenshot
-(** Group [url-scanner.scan.screenshot]. *)

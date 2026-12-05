@@ -234,4 +234,3 @@ let delete ~account_id ~validator_id () =
 (** {1 Subgroups} *)
 
 module Status = Dlp_validators_worker_status
-(** Group [zero-trust.dlp.validators.worker.status]. *)

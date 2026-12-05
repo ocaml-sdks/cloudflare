@@ -362,4 +362,3 @@ let post ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module Introspection = Sql_accounts_introspection
-(** Group [analytics.sql.accounts.introspection]. *)

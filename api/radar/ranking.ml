@@ -674,7 +674,4 @@ let top ?limit ?name ?location ?domain_category ?date ?ranking_type ?format () =
 (** {1 Subgroups} *)
 
 module Domain = Ranking_domain
-(** Group [radar.ranking.domain]. *)
-
 module Internet_services = Ranking_internet_services
-(** Group [radar.ranking.internet-services]. *)

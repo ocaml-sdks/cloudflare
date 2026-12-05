@@ -1007,10 +1007,5 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 (** {1 Subgroups} *)
 
 module Summary = Attacks_layer7_summary
-(** Group [radar.attacks.layer7.summary]. *)
-
 module Timeseries_groups = Attacks_layer7_timeseries_groups
-(** Group [radar.attacks.layer7.timeseries-groups]. *)
-
 module Top = Attacks_layer7_top
-(** Group [radar.attacks.layer7.top]. *)

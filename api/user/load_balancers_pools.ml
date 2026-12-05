@@ -1020,10 +1020,5 @@ let delete ~pool_id () =
 (** {1 Subgroups} *)
 
 module Health = Load_balancers_pools_health
-(** Group [user.load-balancers.pools.health]. *)
-
 module Preview = Load_balancers_pools_preview
-(** Group [user.load-balancers.pools.preview]. *)
-
 module References = Load_balancers_pools_references
-(** Group [user.load-balancers.pools.references]. *)

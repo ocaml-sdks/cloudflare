@@ -1279,10 +1279,5 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 (** {1 Subgroups} *)
 
 module Summary = Dns_summary
-(** Group [radar.dns.summary]. *)
-
 module Timeseries_groups = Dns_timeseries_groups
-(** Group [radar.dns.timeseries-groups]. *)
-
 module Top = Dns_top
-(** Group [radar.dns.top]. *)

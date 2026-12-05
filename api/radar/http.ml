@@ -1055,10 +1055,5 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 (** {1 Subgroups} *)
 
 module Summary = Http_summary
-(** Group [radar.http.summary]. *)
-
 module Timeseries_groups = Http_timeseries_groups
-(** Group [radar.http.timeseries-groups]. *)
-
 module Top = Http_top
-(** Group [radar.http.top]. *)

@@ -124,4 +124,3 @@ let get ~zone_id ?metrics ?dimensions ?since ?until ?limit ?sort ?filters () =
 (** {1 Subgroups} *)
 
 module Bytimes = Analytics_reports_bytimes
-(** Group [dns.analytics.reports.bytimes]. *)

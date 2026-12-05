@@ -385,4 +385,3 @@ let delete ~account_id ~skill_id () =
 (** {1 Subgroups} *)
 
 module Tag_categories = Threat_signals_skills_tag_categories
-(** Group [cloudforce-one.threat-signals.skills.tag-categories]. *)

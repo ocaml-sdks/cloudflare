@@ -408,7 +408,4 @@ let delete ~account_id ~rule_id () =
 (** {1 Subgroups} *)
 
 module Advertisements = Rules_advertisements
-(** Group [magic-network-monitoring.rules.advertisements]. *)
-
 module Bulk = Rules_bulk
-(** Group [magic-network-monitoring.rules.bulk]. *)

@@ -80,4 +80,3 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Validate = Account_ownership_validate
-(** Group [logpush.account-ownership.validate]. *)

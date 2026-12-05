@@ -193,4 +193,3 @@ let edit ~zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Operations = Schema_validation_settings_operations
-(** Group [api-security.schema-validation.settings.operations]. *)

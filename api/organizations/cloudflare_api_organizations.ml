@@ -463,26 +463,17 @@ let delete ~organization_id () =
 (** {1 Subgroups} *)
 
 module Accounts = Accounts
-(** Group [organizations.accounts]. *)
 
 module Billing = struct
   module Usage = Billing_usage
-  (** Group [organizations.billing.usage]. *)
 end
 
 module Invites = Invites
-(** Group [organizations.invites]. *)
 
 module Logs = struct
   module Audit = Logs_audit
-  (** Group [organizations.logs.audit]. *)
 end
 
 module Members = Members
-(** Group [organizations.members]. *)
-
 module Profile_api = Profile
-(** Group [organizations.profile]. *)
-
 module Shares = Shares
-(** Group [organizations.shares]. *)

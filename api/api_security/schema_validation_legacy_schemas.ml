@@ -249,7 +249,4 @@ let delete ~zone_id ~schema_id () =
 (** {1 Subgroups} *)
 
 module Hosts = Schema_validation_legacy_schemas_hosts
-(** Group [api-security.schema-validation.legacy.schemas.hosts]. *)
-
 module Operations = Schema_validation_legacy_schemas_operations
-(** Group [api-security.schema-validation.legacy.schemas.operations]. *)

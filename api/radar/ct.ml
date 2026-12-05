@@ -1550,7 +1550,4 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 (** {1 Subgroups} *)
 
 module Authorities = Ct_authorities
-(** Group [radar.ct.authorities]. *)
-
 module Logs = Ct_logs
-(** Group [radar.ct.logs]. *)

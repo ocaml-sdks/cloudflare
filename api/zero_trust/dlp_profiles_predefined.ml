@@ -1112,4 +1112,3 @@ let delete ~account_id ~profile_id () =
 (** {1 Subgroups} *)
 
 module Config = Dlp_profiles_predefined_config
-(** Group [zero-trust.dlp.profiles.predefined.config]. *)

@@ -613,4 +613,3 @@ let timeseries ?name ?date_range ?date_start ?date_end ?asn ?location
 (** {1 Subgroups} *)
 
 module Top = Bgp_ips_top
-(** Group [radar.bgp.ips.top]. *)

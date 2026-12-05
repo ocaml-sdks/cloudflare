@@ -888,33 +888,16 @@ let retry ~account_id ~script_tag ~build_uuid () =
 (** {1 Subgroups} *)
 
 module Deploy_hooks = Deploy_hooks
-(** Group [builds.deploy-hooks]. *)
-
 module Latest = Latest
-(** Group [builds.latest]. *)
-
 module Limits = Limits
-(** Group [builds.limits]. *)
-
 module Previews = Previews
-(** Group [builds.previews]. *)
 
 module Repos = struct
   module Config_autofill = Repos_config_autofill
-  (** Group [builds.repos.config-autofill]. *)
-
   module Connections = Repos_connections
-  (** Group [builds.repos.connections]. *)
 end
 
 module Tokens = Tokens
-(** Group [builds.tokens]. *)
-
 module Triggers = Triggers
-(** Group [builds.triggers]. *)
-
 module Versions = Versions
-(** Group [builds.versions]. *)
-
 module Workers = Workers
-(** Group [builds.workers]. *)

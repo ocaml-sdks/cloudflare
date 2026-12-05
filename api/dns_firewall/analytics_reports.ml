@@ -127,4 +127,3 @@ let get ~account_id ~dns_firewall_id ?metrics ?dimensions ?since ?until ?limit
 (** {1 Subgroups} *)
 
 module Bytimes = Analytics_reports_bytimes
-(** Group [dns-firewall.analytics.reports.bytimes]. *)

@@ -151,4 +151,3 @@ let delete ~account_id ~sinkhole_id () =
 (** {1 Subgroups} *)
 
 module Ingresses = Sinkholes_ingresses
-(** Group [intel.sinkholes.ingresses]. *)

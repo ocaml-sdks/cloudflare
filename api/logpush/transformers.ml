@@ -267,7 +267,4 @@ let delete ~account_id ~transformer_id () =
 (** {1 Subgroups} *)
 
 module Content = Transformers_content
-(** Group [logpush.transformers.content]. *)
-
 module Versions = Transformers_versions
-(** Group [logpush.transformers.versions]. *)

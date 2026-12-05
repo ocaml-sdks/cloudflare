@@ -429,8 +429,6 @@ let delete ~account_id ~dns_firewall_id () =
 
 module Analytics = struct
   module Reports = Analytics_reports
-  (** Group [dns-firewall.analytics.reports]. *)
 end
 
 module Reverse_dns = Reverse_dns
-(** Group [dns-firewall.reverse-dns]. *)

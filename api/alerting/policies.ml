@@ -1252,4 +1252,3 @@ let test ~account_id ~policy_id ~body () =
 (** {1 Subgroups} *)
 
 module Email = Policies_email
-(** Group [alerting.policies.email]. *)

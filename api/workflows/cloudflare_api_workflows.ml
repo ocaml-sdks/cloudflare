@@ -604,16 +604,7 @@ let delete ~account_id ~workflow_name () =
 (** {1 Subgroups} *)
 
 module Concurrency = Concurrency
-(** Group [workflows.concurrency]. *)
-
 module Instances = Instances
-(** Group [workflows.instances]. *)
-
 module Settings = Settings
-(** Group [workflows.settings]. *)
-
 module Triggers = Triggers
-(** Group [workflows.triggers]. *)
-
 module Versions = Versions
-(** Group [workflows.versions]. *)

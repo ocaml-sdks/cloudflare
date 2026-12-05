@@ -531,16 +531,7 @@ let delete ~account_id ~queue_id () =
 (** {1 Subgroups} *)
 
 module Consumers = Consumers
-(** Group [queues.consumers]. *)
-
 module Messages = Messages
-(** Group [queues.messages]. *)
-
 module Metrics = Metrics
-(** Group [queues.metrics]. *)
-
 module Purge = Purge
-(** Group [queues.purge]. *)
-
 module Subscriptions = Subscriptions
-(** Group [queues.subscriptions]. *)

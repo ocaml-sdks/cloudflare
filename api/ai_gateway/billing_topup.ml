@@ -949,4 +949,3 @@ let status ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module Config = Billing_topup_config
-(** Group [ai-gateway.billing.topup.config]. *)

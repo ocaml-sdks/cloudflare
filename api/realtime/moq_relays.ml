@@ -375,4 +375,3 @@ let delete ~account_id ~relay_id () =
 (** {1 Subgroups} *)
 
 module Tokens = Moq_relays_tokens
-(** Group [realtime.moq.relays.tokens]. *)

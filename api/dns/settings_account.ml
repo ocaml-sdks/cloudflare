@@ -431,4 +431,3 @@ let edit ~account_or_zone ~account_or_zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Nameserver_sets = Settings_account_nameserver_sets
-(** Group [dns.settings.account.nameserver-sets]. *)

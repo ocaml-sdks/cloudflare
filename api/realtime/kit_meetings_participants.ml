@@ -217,4 +217,3 @@ let delete ~account_id ~app_id ~meeting_id ~participant_id () =
 (** {1 Subgroups} *)
 
 module Tokens = Kit_meetings_participants_tokens
-(** Group [realtime.kit.meetings.participants.tokens]. *)

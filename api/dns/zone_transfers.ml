@@ -19,16 +19,7 @@ let force_axfr ~zone_id () =
 (** {1 Subgroups} *)
 
 module Acls = Zone_transfers_acls
-(** Group [dns.zone-transfers.acls]. *)
-
 module Incoming = Zone_transfers_incoming
-(** Group [dns.zone-transfers.incoming]. *)
-
 module Outgoing = Zone_transfers_outgoing
-(** Group [dns.zone-transfers.outgoing]. *)
-
 module Peers = Zone_transfers_peers
-(** Group [dns.zone-transfers.peers]. *)
-
 module Tsigs = Zone_transfers_tsigs
-(** Group [dns.zone-transfers.tsigs]. *)

@@ -273,8 +273,5 @@ let top_n ~account_id ~dataset ~body () =
 
 module Data_security = struct
   module Content_findings = Query_data_security_content_findings
-  (** Group [analytics.query.data-security.content-findings]. *)
-
   module Findings = Query_data_security_findings
-  (** Group [analytics.query.data-security.findings]. *)
 end

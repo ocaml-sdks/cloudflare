@@ -146,13 +146,6 @@ let delete ~account_id ~app_id () =
 (** {1 Subgroups} *)
 
 module Definitions = Apps_definitions
-(** Group [flagship.apps.definitions]. *)
-
 module Evaluate = Apps_evaluate
-(** Group [flagship.apps.evaluate]. *)
-
 module Flags = Apps_flags
-(** Group [flagship.apps.flags]. *)
-
 module Ofrep = Apps_ofrep
-(** Group [flagship.apps.ofrep]. *)

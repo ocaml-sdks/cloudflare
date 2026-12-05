@@ -447,4 +447,3 @@ let get ~uuid ?format () =
 (** {1 Subgroups} *)
 
 module Locations = Traffic_anomalies_locations
-(** Group [radar.traffic-anomalies.locations]. *)

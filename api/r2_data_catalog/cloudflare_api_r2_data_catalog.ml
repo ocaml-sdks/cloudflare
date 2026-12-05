@@ -357,10 +357,5 @@ let enable ~account_id ~bucket_name ~body () =
 (** {1 Subgroups} *)
 
 module Credentials = Credentials
-(** Group [r2-data-catalog.credentials]. *)
-
 module Maintenance_configs = Maintenance_configs
-(** Group [r2-data-catalog.maintenance-configs]. *)
-
 module Namespaces = Namespaces
-(** Group [r2-data-catalog.namespaces]. *)

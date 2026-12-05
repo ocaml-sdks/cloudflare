@@ -48,7 +48,4 @@ let list ~account_id ?dataset_ids () =
 (** {1 Subgroups} *)
 
 module Catalog = Threat_intel_events_target_industries_catalog
-(** Group [cloudforce-one.threat-intel.events.target-industries.catalog]. *)
-
 module Legacy = Threat_intel_events_target_industries_legacy
-(** Group [cloudforce-one.threat-intel.events.target-industries.legacy]. *)

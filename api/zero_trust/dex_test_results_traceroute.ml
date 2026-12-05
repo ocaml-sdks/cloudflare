@@ -329,7 +329,4 @@ let get ~account_id ~test_id ?device_id ~from ~to_ ~interval ?colo () =
 (** {1 Subgroups} *)
 
 module Network_path = Dex_test_results_traceroute_network_path
-(** Group [zero-trust.dex.test-results.traceroute.network-path]. *)
-
 module Percentiles = Dex_test_results_traceroute_percentiles
-(** Group [zero-trust.dex.test-results.traceroute.percentiles]. *)

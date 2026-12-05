@@ -403,7 +403,4 @@ let delete ~monitor_id () =
 (** {1 Subgroups} *)
 
 module Preview = Load_balancers_monitors_preview
-(** Group [user.load-balancers.monitors.preview]. *)
-
 module References = Load_balancers_monitors_references
-(** Group [user.load-balancers.monitors.references]. *)

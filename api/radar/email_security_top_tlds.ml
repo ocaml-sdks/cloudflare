@@ -468,10 +468,5 @@ let get ?limit ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc ?spf
 (** {1 Subgroups} *)
 
 module Malicious = Email_security_top_tlds_malicious
-(** Group [radar.email.security.top.tlds.malicious]. *)
-
 module Spam = Email_security_top_tlds_spam
-(** Group [radar.email.security.top.tlds.spam]. *)
-
 module Spoof = Email_security_top_tlds_spoof
-(** Group [radar.email.security.top.tlds.spoof]. *)

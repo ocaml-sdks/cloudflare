@@ -235,4 +235,3 @@ let update ~account_or_zone ~account_or_zone_id ~identifier ~body () =
 (** {1 Subgroups} *)
 
 module Preview_tokens = Account_custom_pages_preview_tokens
-(** Group [custom-pages.account-custom-pages.preview-tokens]. *)

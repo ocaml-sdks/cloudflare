@@ -171,4 +171,3 @@ let delete ~account_id ~credential_id () =
 (** {1 Subgroups} *)
 
 module Secrets = Cws_basic_auth_credentials_secrets
-(** Group [zero-trust.cws.basic-auth-credentials.secrets]. *)

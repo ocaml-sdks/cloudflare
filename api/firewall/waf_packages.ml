@@ -448,7 +448,4 @@ let edit ~zone_id ~package_id ~body () =
 (** {1 Subgroups} *)
 
 module Groups = Waf_packages_groups
-(** Group [firewall.waf.packages.groups]. *)
-
 module Rules = Waf_packages_rules
-(** Group [firewall.waf.packages.rules]. *)

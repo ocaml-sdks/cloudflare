@@ -1101,4 +1101,3 @@ let get ~bot_slug ?format () =
 (** {1 Subgroups} *)
 
 module Crawlers = Bots_crawlers
-(** Group [radar.bots.crawlers]. *)

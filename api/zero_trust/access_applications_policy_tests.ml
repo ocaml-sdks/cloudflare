@@ -1469,4 +1469,3 @@ let get ~account_id ~policy_test_id () =
 (** {1 Subgroups} *)
 
 module Users = Access_applications_policy_tests_users
-(** Group [zero-trust.access.applications.policy-tests.users]. *)

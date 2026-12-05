@@ -2496,22 +2496,9 @@ let delete ~account_id ~priority_id () =
 (** {1 Subgroups} *)
 
 module Constants = Priority_intelligence_constants
-(** Group [cloudforce-one.priority-intelligence.constants]. *)
-
 module Filters = Priority_intelligence_filters
-(** Group [cloudforce-one.priority-intelligence.filters]. *)
-
 module Interests = Priority_intelligence_interests
-(** Group [cloudforce-one.priority-intelligence.interests]. *)
-
 module Matches = Priority_intelligence_matches
-(** Group [cloudforce-one.priority-intelligence.matches]. *)
-
 module Profile = Priority_intelligence_profile
-(** Group [cloudforce-one.priority-intelligence.profile]. *)
-
 module Quota = Priority_intelligence_quota
-(** Group [cloudforce-one.priority-intelligence.quota]. *)
-
 module Topics = Priority_intelligence_topics
-(** Group [cloudforce-one.priority-intelligence.topics]. *)

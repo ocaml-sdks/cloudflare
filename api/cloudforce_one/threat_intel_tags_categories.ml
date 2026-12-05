@@ -452,4 +452,3 @@ let create ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module Legacy = Threat_intel_tags_categories_legacy
-(** Group [cloudforce-one.threat-intel.tags.categories.legacy]. *)

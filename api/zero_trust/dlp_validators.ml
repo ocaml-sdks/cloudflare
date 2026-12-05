@@ -285,7 +285,4 @@ let get ~account_id ~validator_id () =
 (** {1 Subgroups} *)
 
 module Proximity_words = Dlp_validators_proximity_words
-(** Group [zero-trust.dlp.validators.proximity-words]. *)
-
 module Worker = Dlp_validators_worker
-(** Group [zero-trust.dlp.validators.worker]. *)

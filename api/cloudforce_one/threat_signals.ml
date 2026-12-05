@@ -77,16 +77,7 @@ let search ~account_id ~query ?max_results ?feed_id () =
 (** {1 Subgroups} *)
 
 module Articles = Threat_signals_articles
-(** Group [cloudforce-one.threat-signals.articles]. *)
-
 module Categories = Threat_signals_categories
-(** Group [cloudforce-one.threat-signals.categories]. *)
-
 module Feeds = Threat_signals_feeds
-(** Group [cloudforce-one.threat-signals.feeds]. *)
-
 module Indicators = Threat_signals_indicators
-(** Group [cloudforce-one.threat-signals.indicators]. *)
-
 module Skills = Threat_signals_skills
-(** Group [cloudforce-one.threat-signals.skills]. *)

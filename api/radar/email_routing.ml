@@ -679,7 +679,4 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 (** {1 Subgroups} *)
 
 module Summary = Email_routing_summary
-(** Group [radar.email.routing.summary]. *)
-
 module Timeseries_groups = Email_routing_timeseries_groups
-(** Group [radar.email.routing.timeseries-groups]. *)

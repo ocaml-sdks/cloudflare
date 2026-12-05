@@ -3027,4 +3027,3 @@ let profile ~account_id ~worker_id ~version_id ~body () =
 (** {1 Subgroups} *)
 
 module Latest = Versions_latest
-(** Group [workers.versions.latest]. *)

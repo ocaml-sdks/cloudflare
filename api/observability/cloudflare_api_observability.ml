@@ -74,34 +74,18 @@ let usage ~account_id ~from ~to_ ?tz () =
 
 module Agents = struct
   module Traces = Agents_traces
-  (** Group [observability.agents.traces]. *)
 end
 
 module Destinations = Destinations
-(** Group [observability.destinations]. *)
-
 module Issues = Issues
-(** Group [observability.issues]. *)
-
 module Metrics_export = Metrics_export
-(** Group [observability.metrics-export]. *)
-
 module Queries = Queries
-(** Group [observability.queries]. *)
-
 module Shared_queries = Shared_queries
-(** Group [observability.shared-queries]. *)
-
 module Telemetry = Telemetry
-(** Group [observability.telemetry]. *)
 
 module Tracing = struct
   module Rules = Tracing_rules
-  (** Group [observability.tracing.rules]. *)
-
   module Settings = Tracing_settings
-  (** Group [observability.tracing.settings]. *)
 end
 
 module Usage_limit = Usage_limit
-(** Group [observability.usage-limit]. *)

@@ -757,19 +757,8 @@ let delete ~zone_id ~waiting_room_id () =
 (** {1 Subgroups} *)
 
 module Account_waiting_rooms = Account_waiting_rooms
-(** Group [waiting-rooms.account-waiting-rooms]. *)
-
 module Events = Events
-(** Group [waiting-rooms.events]. *)
-
 module Page = Page
-(** Group [waiting-rooms.page]. *)
-
 module Rules = Rules
-(** Group [waiting-rooms.rules]. *)
-
 module Settings = Settings
-(** Group [waiting-rooms.settings]. *)
-
 module Statuses = Statuses
-(** Group [waiting-rooms.statuses]. *)

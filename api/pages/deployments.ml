@@ -871,8 +871,6 @@ let rollback ~account_id ~project_name ~deployment_id () =
 
 module History = struct
   module Logs = Deployments_history_logs
-  (** Group [pages.deployments.history.logs]. *)
 end
 
 module Tails = Deployments_tails
-(** Group [pages.deployments.tails]. *)

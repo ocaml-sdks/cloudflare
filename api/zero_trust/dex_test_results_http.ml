@@ -391,4 +391,3 @@ let get ~account_id ~test_id ?device_id ~from ~to_ ~interval ?colo () =
 (** {1 Subgroups} *)
 
 module Percentiles = Dex_test_results_http_percentiles
-(** Group [zero-trust.dex.test-results.http.percentiles]. *)

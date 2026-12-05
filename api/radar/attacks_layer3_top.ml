@@ -644,4 +644,3 @@ let vertical ?limit ?name ?date_range ?date_start ?date_end ?location ?continent
 (** {1 Subgroups} *)
 
 module Locations = Attacks_layer3_top_locations
-(** Group [radar.attacks.layer3.top.locations]. *)

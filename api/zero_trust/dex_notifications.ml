@@ -264,4 +264,3 @@ let create ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module Outcomes = Dex_notifications_outcomes
-(** Group [zero-trust.dex.notifications.outcomes]. *)

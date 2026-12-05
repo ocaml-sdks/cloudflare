@@ -151,7 +151,4 @@ let delete ~account_id ~interest_id () =
 (** {1 Subgroups} *)
 
 module Backtests = Priority_intelligence_interests_backtests
-(** Group [cloudforce-one.priority-intelligence.interests.backtests]. *)
-
 module Evaluations = Priority_intelligence_interests_evaluations
-(** Group [cloudforce-one.priority-intelligence.interests.evaluations]. *)

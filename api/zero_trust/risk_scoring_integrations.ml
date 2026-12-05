@@ -204,4 +204,3 @@ let delete ~account_id ~integration_id () =
 (** {1 Subgroups} *)
 
 module References = Risk_scoring_integrations_references
-(** Group [zero-trust.risk-scoring.integrations.references]. *)

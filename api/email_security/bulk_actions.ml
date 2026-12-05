@@ -696,4 +696,3 @@ let cancel ~account_id ~job_id () =
 (** {1 Subgroups} *)
 
 module Messages = Bulk_actions_messages
-(** Group [email-security.bulk-actions.messages]. *)

@@ -148,4 +148,3 @@ let delete ~account_id ~user_population_id () =
 (** {1 Subgroups} *)
 
 module Users = Access_user_populations_users
-(** Group [zero-trust.access.user-populations.users]. *)

@@ -673,7 +673,4 @@ let control ~account_id ~app_id ~recording_id ~body () =
 (** {1 Subgroups} *)
 
 module Active = Kit_recordings_active
-(** Group [realtime.kit.recordings.active]. *)
-
 module Tracks = Kit_recordings_tracks
-(** Group [realtime.kit.recordings.tracks]. *)

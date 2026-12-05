@@ -571,4 +571,3 @@ let sync ~account_id ~id () =
 (** {1 Subgroups} *)
 
 module Jobs = Jobs
-(** Group [autorag.jobs]. *)

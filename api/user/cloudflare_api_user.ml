@@ -240,58 +240,34 @@ let edit ~body () =
 
 module Analytics = struct
   module Dashboard = Analytics_dashboard
-  (** Group [user.analytics.dashboard]. *)
 end
 
 module Audit_logs = Audit_logs
-(** Group [user.audit-logs]. *)
 
 module Billing = struct
   module History = Billing_history
-  (** Group [user.billing.history]. *)
-
   module Profile = Billing_profile
-  (** Group [user.billing.profile]. *)
 end
 
 module Firewall = struct
   module Access_rules = Firewall_access_rules
-  (** Group [user.firewall.access-rules]. *)
 end
 
 module Invites = Invites
-(** Group [user.invites]. *)
 
 module Load_balancers = struct
   module Monitors = Load_balancers_monitors
-  (** Group [user.load-balancers.monitors]. *)
-
   module Pools = Load_balancers_pools
-  (** Group [user.load-balancers.pools]. *)
-
   module Preview = Load_balancers_preview
-  (** Group [user.load-balancers.preview]. *)
-
   module Regions = Load_balancers_regions
-  (** Group [user.load-balancers.regions]. *)
 end
 
 module Load_balancing_analytics = struct
   module Events = Load_balancing_analytics_events
-  (** Group [user.load-balancing-analytics.events]. *)
 end
 
 module Memberships = Memberships
-(** Group [user.memberships]. *)
-
 module Organizations = Organizations
-(** Group [user.organizations]. *)
-
 module Subscriptions = Subscriptions
-(** Group [user.subscriptions]. *)
-
 module Tenants = Tenants
-(** Group [user.tenants]. *)
-
 module Tokens = Tokens
-(** Group [user.tokens]. *)

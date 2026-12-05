@@ -700,7 +700,4 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 (** {1 Subgroups} *)
 
 module Summary = Leaked_credentials_summary
-(** Group [radar.leaked-credentials.summary]. *)
-
 module Timeseries_groups = Leaked_credentials_timeseries_groups
-(** Group [radar.leaked-credentials.timeseries-groups]. *)

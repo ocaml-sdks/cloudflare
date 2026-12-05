@@ -69,4 +69,3 @@ let list ~account_id ~identifier () =
 (** {1 Subgroups} *)
 
 module Language = Videos_captions_language
-(** Group [stream.videos.captions.language]. *)

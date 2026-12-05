@@ -45,4 +45,3 @@ let update ~zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Detections = Detections
-(** Group [leaked-credential-checks.detections]. *)

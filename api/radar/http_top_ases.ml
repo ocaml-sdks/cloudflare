@@ -615,25 +615,10 @@ let get ?limit ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
 (** {1 Subgroups} *)
 
 module Bot_class = Http_top_ases_bot_class
-(** Group [radar.http.top.ases.bot-class]. *)
-
 module Browser_family = Http_top_ases_browser_family
-(** Group [radar.http.top.ases.browser-family]. *)
-
 module Device_type = Http_top_ases_device_type
-(** Group [radar.http.top.ases.device-type]. *)
-
 module Http_protocol = Http_top_ases_http_protocol
-(** Group [radar.http.top.ases.http-protocol]. *)
-
 module Http_version = Http_top_ases_http_version
-(** Group [radar.http.top.ases.http-version]. *)
-
 module Ip_version = Http_top_ases_ip_version
-(** Group [radar.http.top.ases.ip-version]. *)
-
 module Os = Http_top_ases_os
-(** Group [radar.http.top.ases.os]. *)
-
 module Tls_version = Http_top_ases_tls_version
-(** Group [radar.http.top.ases.tls-version]. *)

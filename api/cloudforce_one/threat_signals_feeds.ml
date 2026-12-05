@@ -701,4 +701,3 @@ let get_raw ~account_id ~feed_id ?format () =
 (** {1 Subgroups} *)
 
 module Skills = Threat_signals_feeds_skills
-(** Group [cloudforce-one.threat-signals.feeds.skills]. *)

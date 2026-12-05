@@ -177,4 +177,3 @@ let delete ~account_id ~domain () =
 (** {1 Subgroups} *)
 
 module Credentials = Registries_credentials
-(** Group [containers.registries.credentials]. *)

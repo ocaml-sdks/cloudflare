@@ -241,4 +241,3 @@ let delete ~zone_id () =
 (** {1 Subgroups} *)
 
 module Zsks = Dnssec_zsks
-(** Group [dns.dnssec.zsks]. *)

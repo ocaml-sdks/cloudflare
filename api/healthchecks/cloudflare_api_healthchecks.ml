@@ -566,4 +566,3 @@ let delete ~zone_id ~healthcheck_id () =
 (** {1 Subgroups} *)
 
 module Previews = Previews
-(** Group [healthchecks.previews]. *)

@@ -1035,4 +1035,3 @@ let get ~id ?format () =
 (** {1 Subgroups} *)
 
 module Outages = Annotations_outages
-(** Group [radar.annotations.outages]. *)

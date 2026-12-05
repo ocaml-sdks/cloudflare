@@ -533,4 +533,3 @@ let delete ~account_id ~list_id () =
 (** {1 Subgroups} *)
 
 module Items = Gateway_lists_items
-(** Group [zero-trust.gateway.lists.items]. *)

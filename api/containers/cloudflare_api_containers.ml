@@ -102,10 +102,5 @@ let usage ~account_id () =
 (** {1 Subgroups} *)
 
 module Applications = Applications
-(** Group [containers.applications]. *)
-
 module Images = Images
-(** Group [containers.images]. *)
-
 module Registries = Registries
-(** Group [containers.registries]. *)

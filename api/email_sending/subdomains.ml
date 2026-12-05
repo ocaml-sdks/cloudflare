@@ -413,7 +413,4 @@ let delete ~zone_id ~subdomain_id () =
 (** {1 Subgroups} *)
 
 module Dns = Subdomains_dns
-(** Group [email-sending.subdomains.dns]. *)
-
 module Reputation = Subdomains_reputation
-(** Group [email-sending.subdomains.reputation]. *)

@@ -74,24 +74,13 @@ let query ~account_or_zone ~account_or_zone_id ~body () =
 module Control = struct
   module Cmb = struct
     module Config = Control_cmb_config
-    (** Group [logs.control.cmb.config]. *)
   end
 
   module Retention = Control_retention
-  (** Group [logs.control.retention]. *)
 end
 
 module Datasets = Datasets
-(** Group [logs.datasets]. *)
-
 module List = List
-(** Group [logs.list]. *)
-
 module Rayid = Rayid
-(** Group [logs.rayid]. *)
-
 module Received = Received
-(** Group [logs.received]. *)
-
 module Retrieve = Retrieve
-(** Group [logs.retrieve]. *)

@@ -129,4 +129,3 @@ let prefixes ?limit ?name ?date_range ?date_start ?date_end ?asn ?update_type
 (** {1 Subgroups} *)
 
 module Ases = Bgp_top_ases
-(** Group [radar.bgp.top.ases]. *)

@@ -122,4 +122,3 @@ let search ~account_id ?name ?id ?order_by ?page ?per_page () =
 (** {1 Subgroups} *)
 
 module Schedules = Scripts_schedules
-(** Group [workers.scripts.schedules]. *)

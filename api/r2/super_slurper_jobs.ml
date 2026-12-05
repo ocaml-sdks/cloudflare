@@ -647,4 +647,3 @@ let resume ~account_id ~job_id () =
 (** {1 Subgroups} *)
 
 module Logs = Super_slurper_jobs_logs
-(** Group [r2.super-slurper.jobs.logs]. *)

@@ -576,19 +576,8 @@ let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at
 (** {1 Subgroups} *)
 
 module Config = Config
-(** Group [tunnels.config]. *)
-
 module Connections = Connections
-(** Group [tunnels.connections]. *)
-
 module Connectors = Connectors
-(** Group [tunnels.connectors]. *)
-
 module Hostnames = Hostnames
-(** Group [tunnels.hostnames]. *)
-
 module Management_token = Management_token
-(** Group [tunnels.management-token]. *)
-
 module Token = Token
-(** Group [tunnels.token]. *)

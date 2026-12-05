@@ -265,4 +265,3 @@ let delete ~account_id ~stream_id () =
 (** {1 Subgroups} *)
 
 module Subscriptions = Streams_subscriptions
-(** Group [k2.streams.subscriptions]. *)

@@ -59,19 +59,8 @@ let storage_usage ~account_id ?creator () =
 (** {1 Subgroups} *)
 
 module Keys = Keys
-(** Group [stream.keys]. *)
-
 module Live_inputs = Live_inputs
-(** Group [stream.live-inputs]. *)
-
 module Usage = Usage
-(** Group [stream.usage]. *)
-
 module Videos = Videos
-(** Group [stream.videos]. *)
-
 module Watermarks = Watermarks
-(** Group [stream.watermarks]. *)
-
 module Webhooks = Webhooks
-(** Group [stream.webhooks]. *)

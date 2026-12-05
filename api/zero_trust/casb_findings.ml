@@ -1400,4 +1400,3 @@ let tune_severity ~account_id ~finding_id ~body () =
 (** {1 Subgroups} *)
 
 module Instances = Casb_findings_instances
-(** Group [zero-trust.casb.findings.instances]. *)

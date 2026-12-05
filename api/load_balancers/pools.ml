@@ -1046,7 +1046,4 @@ let delete ~account_id ~pool_id () =
 (** {1 Subgroups} *)
 
 module Health = Pools_health
-(** Group [load-balancers.pools.health]. *)
-
 module References = Pools_references
-(** Group [load-balancers.pools.references]. *)

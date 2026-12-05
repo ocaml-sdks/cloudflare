@@ -492,4 +492,3 @@ let trend ~zone_id ~url ~region ~device_type ~start ?end_ ~tz ~metrics () =
 (** {1 Subgroups} *)
 
 module Tests = Pages_tests
-(** Group [speed.pages.tests]. *)

@@ -315,10 +315,5 @@ let info ~account_id ~index_name () =
 (** {1 Subgroups} *)
 
 module Deprecated_indexes = Deprecated_indexes
-(** Group [vectorize.deprecated-indexes]. *)
-
 module Metadata_indexes = Metadata_indexes
-(** Group [vectorize.metadata-indexes]. *)
-
 module Vectors = Vectors
-(** Group [vectorize.vectors]. *)

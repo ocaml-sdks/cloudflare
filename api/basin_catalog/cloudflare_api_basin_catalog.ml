@@ -357,10 +357,5 @@ let enable ~account_id ~bucket_name ~body () =
 (** {1 Subgroups} *)
 
 module Credentials = Credentials
-(** Group [basin-catalog.credentials]. *)
-
 module Maintenance_configs = Maintenance_configs
-(** Group [basin-catalog.maintenance-configs]. *)
-
 module Namespaces = Namespaces
-(** Group [basin-catalog.namespaces]. *)

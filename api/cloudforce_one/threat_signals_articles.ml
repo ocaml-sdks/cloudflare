@@ -1441,7 +1441,4 @@ let reprocess ~account_id ~article_id ~body () =
 (** {1 Subgroups} *)
 
 module Skills = Threat_signals_articles_skills
-(** Group [cloudforce-one.threat-signals.articles.skills]. *)
-
 module Tags = Threat_signals_articles_tags
-(** Group [cloudforce-one.threat-signals.articles.tags]. *)

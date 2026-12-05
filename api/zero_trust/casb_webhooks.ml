@@ -499,4 +499,3 @@ let evaluate_existing ~account_id ~webhook_id () =
 (** {1 Subgroups} *)
 
 module Jobs = Casb_webhooks_jobs
-(** Group [zero-trust.casb.webhooks.jobs]. *)

@@ -254,4 +254,3 @@ let delete ~account_or_zone ~account_or_zone_id ~certificate_id () =
 (** {1 Subgroups} *)
 
 module Settings = Access_mtls_certificates_settings
-(** Group [zero-trust.access.mtls-certificates.settings]. *)

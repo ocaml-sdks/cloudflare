@@ -1653,4 +1653,3 @@ let occurrences ~account_id ~issue_id ?cursor ?per_page () =
 (** {1 Subgroups} *)
 
 module Automations = Issues_automations
-(** Group [observability.issues.automations]. *)

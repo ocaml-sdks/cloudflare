@@ -417,4 +417,3 @@ let domain_categories ?limit ?name ?user_agent_category ?date ?format () =
 (** {1 Subgroups} *)
 
 module User_agents = Robots_txt_top_user_agents
-(** Group [radar.robots-txt.top.user-agents]. *)

@@ -120,13 +120,6 @@ let send_raw ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module Limits = Limits
-(** Group [email-sending.limits]. *)
-
 module Reputation = Reputation
-(** Group [email-sending.reputation]. *)
-
 module Subdomains = Subdomains
-(** Group [email-sending.subdomains]. *)
-
 module Suppressions = Suppressions
-(** Group [email-sending.suppressions]. *)

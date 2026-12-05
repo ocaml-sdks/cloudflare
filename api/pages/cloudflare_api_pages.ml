@@ -2272,22 +2272,9 @@ let delete ~account_id ~project_name () =
 (** {1 Subgroups} *)
 
 module Assets = Assets
-(** Group [pages.assets]. *)
-
 module Build_cache = Build_cache
-(** Group [pages.build-cache]. *)
-
 module Deploy_hooks = Deploy_hooks
-(** Group [pages.deploy-hooks]. *)
-
 module Deployments = Deployments
-(** Group [pages.deployments]. *)
-
 module Domains = Domains
-(** Group [pages.domains]. *)
-
 module Source_api = Source
-(** Group [pages.source]. *)
-
 module Upload_token = Upload_token
-(** Group [pages.upload-token]. *)

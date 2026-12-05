@@ -221,4 +221,3 @@ let delete ~account_id ~dispatch_namespace () =
 (** {1 Subgroups} *)
 
 module Scripts = Dispatch_namespaces_scripts
-(** Group [workers-for-platforms.dispatch-namespaces.scripts]. *)

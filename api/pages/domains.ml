@@ -332,4 +332,3 @@ let delete ~account_id ~project_name ~domain_name () =
 (** {1 Subgroups} *)
 
 module Validation = Domains_validation
-(** Group [pages.domains.validation]. *)

@@ -259,18 +259,10 @@ let purge ~zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Origin_cloud_regions = Origin_cloud_regions
-(** Group [cache.origin-cloud-regions]. *)
 
 module Settings = struct
   module Regional_tiered_cache = Settings_regional_tiered_cache
-  (** Group [cache.settings.regional-tiered-cache]. *)
-
   module Reserve = Settings_reserve
-  (** Group [cache.settings.reserve]. *)
-
   module Smart_tiered_cache = Settings_smart_tiered_cache
-  (** Group [cache.settings.smart-tiered-cache]. *)
-
   module Variants = Settings_variants
-  (** Group [cache.settings.variants]. *)
 end

@@ -48,4 +48,3 @@ let get ~account_id ~session_id () =
 (** {1 Subgroups} *)
 
 module Network = Recording_network
-(** Group [browser-run.recording.network]. *)

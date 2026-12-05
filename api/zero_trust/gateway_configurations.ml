@@ -738,4 +738,3 @@ let edit ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module Custom_certificate = Gateway_configurations_custom_certificate
-(** Group [zero-trust.gateway.configurations.custom-certificate]. *)

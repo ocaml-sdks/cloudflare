@@ -27,4 +27,3 @@ let get ~account_id ~app_id ?start_time ?end_time ?filters () =
 (** {1 Subgroups} *)
 
 module Daily = Kit_analytics_livestreams_daily
-(** Group [realtime.kit.analytics.livestreams.daily]. *)

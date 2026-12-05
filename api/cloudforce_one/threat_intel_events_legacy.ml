@@ -284,13 +284,6 @@ let graphql ~account_id () =
 (** {1 Subgroups} *)
 
 module Raw = Threat_intel_events_legacy_raw
-(** Group [cloudforce-one.threat-intel.events.legacy.raw]. *)
-
 module References = Threat_intel_events_legacy_references
-(** Group [cloudforce-one.threat-intel.events.legacy.references]. *)
-
 module Relationships = Threat_intel_events_legacy_relationships
-(** Group [cloudforce-one.threat-intel.events.legacy.relationships]. *)
-
 module Tags = Threat_intel_events_legacy_tags
-(** Group [cloudforce-one.threat-intel.events.legacy.tags]. *)

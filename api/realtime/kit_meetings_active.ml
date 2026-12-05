@@ -127,4 +127,3 @@ let mute_all ~account_id ~app_id ~meeting_id ~body () =
 (** {1 Subgroups} *)
 
 module Polls = Kit_meetings_active_polls
-(** Group [realtime.kit.meetings.active.polls]. *)

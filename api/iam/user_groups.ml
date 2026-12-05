@@ -491,4 +491,3 @@ let delete ~account_id ~user_group_id () =
 (** {1 Subgroups} *)
 
 module Members = User_groups_members
-(** Group [iam.user-groups.members]. *)

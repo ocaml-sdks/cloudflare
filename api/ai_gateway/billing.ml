@@ -656,7 +656,4 @@ let usage_history ~account_id ~value_grouping_window ?start_time ?end_time () =
 (** {1 Subgroups} *)
 
 module Spending_limit = Billing_spending_limit
-(** Group [ai-gateway.billing.spending-limit]. *)
-
 module Topup = Billing_topup
-(** Group [ai-gateway.billing.topup]. *)

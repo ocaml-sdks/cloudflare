@@ -1743,4 +1743,3 @@ let delete ~account_id ~id () =
 (** {1 Subgroups} *)
 
 module Providers = Gateways_providers
-(** Group [ai-gateway.gateways.providers]. *)

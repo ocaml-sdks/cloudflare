@@ -612,4 +612,3 @@ let logs ~account_id ~migration_id ?offset ?limit () =
 (** {1 Subgroups} *)
 
 module Sources = Import_sources
-(** Group [images.import.sources]. *)

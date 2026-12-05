@@ -292,16 +292,7 @@ let delete ~account_id ~site_id () =
 (** {1 Subgroups} *)
 
 module Acls = Sites_acls
-(** Group [magic-transit.sites.acls]. *)
-
 module App_configuration = Sites_app_configuration
-(** Group [magic-transit.sites.app-configuration]. *)
-
 module Lans = Sites_lans
-(** Group [magic-transit.sites.lans]. *)
-
 module Netflow_config = Sites_netflow_config
-(** Group [magic-transit.sites.netflow-config]. *)
-
 module Wans = Sites_wans
-(** Group [magic-transit.sites.wans]. *)

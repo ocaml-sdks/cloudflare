@@ -436,7 +436,4 @@ let delete ~account_id ~policy_id ~if_match () =
 (** {1 Subgroups} *)
 
 module Activity = Spend_policies_activity
-(** Group [billing.spend-policies.activity]. *)
-
 module Audit = Spend_policies_audit
-(** Group [billing.spend-policies.audit]. *)

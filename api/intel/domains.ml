@@ -224,4 +224,3 @@ let get ~account_id ?domain ?skip_dns ?skip_ranking () =
 (** {1 Subgroups} *)
 
 module Bulks = Domains_bulks
-(** Group [intel.domains.bulks]. *)

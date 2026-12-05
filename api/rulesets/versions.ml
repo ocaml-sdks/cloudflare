@@ -3876,4 +3876,3 @@ let delete ~account_or_zone ~account_or_zone_id ~ruleset_id ~ruleset_version
 (** {1 Subgroups} *)
 
 module By_tag = Versions_by_tag
-(** Group [rulesets.versions.by-tag]. *)

@@ -45,4 +45,3 @@ let update ~zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Custom_topics = Custom_topics
-(** Group [ai-security.custom-topics]. *)

@@ -436,30 +436,15 @@ let dismiss ~account_or_zone ~account_or_zone_id ~issue_id ~body () =
 (** {1 Subgroups} *)
 
 module Audit_logs = Audit_logs
-(** Group [security-insights.audit-logs]. *)
-
 module Context = Context
-(** Group [security-insights.context]. *)
-
 module Count = Count
-(** Group [security-insights.count]. *)
 
 module Partners = struct
   module Settings = Partners_settings
-  (** Group [security-insights.partners.settings]. *)
-
   module Shadow_hosts = Partners_shadow_hosts
-  (** Group [security-insights.partners.shadow-hosts]. *)
-
   module Shadow_zone_hosts = Partners_shadow_zone_hosts
-  (** Group [security-insights.partners.shadow-zone-hosts]. *)
-
   module Shadow_zones = Partners_shadow_zones
-  (** Group [security-insights.partners.shadow-zones]. *)
 end
 
 module Scans = Scans
-(** Group [security-insights.scans]. *)
-
 module State = State
-(** Group [security-insights.state]. *)

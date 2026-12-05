@@ -142,7 +142,4 @@ let delete ~account_id ~list_id () =
 (** {1 Subgroups} *)
 
 module Bulk_operations = Lists_bulk_operations
-(** Group [rules.lists.bulk-operations]. *)
-
 module Items = Lists_items
-(** Group [rules.lists.items]. *)

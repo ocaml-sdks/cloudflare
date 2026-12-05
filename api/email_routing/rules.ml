@@ -696,4 +696,3 @@ let list_account ~account_or_zone ~account_or_zone_id ?page ?per_page ?enabled
 (** {1 Subgroups} *)
 
 module Catch_all = Rules_catch_all
-(** Group [email-routing.rules.catch-all]. *)

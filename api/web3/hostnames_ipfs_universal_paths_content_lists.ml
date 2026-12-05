@@ -127,4 +127,3 @@ let update ~zone_id ~identifier ~body () =
 (** {1 Subgroups} *)
 
 module Entries = Hostnames_ipfs_universal_paths_content_lists_entries
-(** Group [web3.hostnames.ipfs-universal-paths.content-lists.entries]. *)

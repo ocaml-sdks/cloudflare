@@ -1565,10 +1565,5 @@ let create ~account_id ~report_param ~body () =
 (** {1 Subgroups} *)
 
 module Appeals = Appeals
-(** Group [abuse-reports.appeals]. *)
-
 module Emails = Emails
-(** Group [abuse-reports.emails]. *)
-
 module Mitigations = Mitigations
-(** Group [abuse-reports.mitigations]. *)

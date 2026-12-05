@@ -155,4 +155,3 @@ let list_operations ?cursor ?per_page ?application ?api ?name ?variants () =
 (** {1 Subgroups} *)
 
 module Versions = Cws_categories_versions
-(** Group [zero-trust.cws.categories.versions]. *)

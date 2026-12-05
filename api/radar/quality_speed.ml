@@ -622,4 +622,3 @@ let summary ?name ?date_end ?asn ?location ?continent ?format () =
 (** {1 Subgroups} *)
 
 module Top = Quality_speed_top
-(** Group [radar.quality.speed.top]. *)

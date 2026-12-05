@@ -819,4 +819,3 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
 (** {1 Subgroups} *)
 
 module Summary = Ai_bots_summary
-(** Group [radar.ai.bots.summary]. *)

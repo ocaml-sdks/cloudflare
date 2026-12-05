@@ -207,7 +207,4 @@ let delete ~account_id ~namespace () =
 (** {1 Subgroups} *)
 
 module Repos = Namespaces_repos
-(** Group [artifacts.namespaces.repos]. *)
-
 module Tokens = Namespaces_tokens
-(** Group [artifacts.namespaces.tokens]. *)

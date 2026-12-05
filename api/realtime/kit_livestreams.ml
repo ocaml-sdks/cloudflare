@@ -154,4 +154,3 @@ let start ~account_id ~app_id ~meeting_id ~body () =
 (** {1 Subgroups} *)
 
 module Sessions = Kit_livestreams_sessions
-(** Group [realtime.kit.livestreams.sessions]. *)

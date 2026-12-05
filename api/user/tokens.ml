@@ -816,4 +816,3 @@ let roll ~token_id () =
 (** {1 Subgroups} *)
 
 module Permission_groups = Tokens_permission_groups
-(** Group [user.tokens.permission-groups]. *)

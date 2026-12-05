@@ -227,4 +227,3 @@ let delete ~account_id ~group_id () =
 (** {1 Subgroups} *)
 
 module Members = Threat_intel_datasets_access_groups_members
-(** Group [cloudforce-one.threat-intel.datasets.access.groups.members]. *)

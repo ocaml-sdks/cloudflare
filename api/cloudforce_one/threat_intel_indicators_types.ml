@@ -104,4 +104,3 @@ let list ~account_id ?dataset_ids () =
 (** {1 Subgroups} *)
 
 module Legacy = Threat_intel_indicators_types_legacy
-(** Group [cloudforce-one.threat-intel.indicators.types.legacy]. *)

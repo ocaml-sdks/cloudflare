@@ -4371,10 +4371,5 @@ let delete ~account_or_zone ~account_or_zone_id ~ruleset_id ?dry_run () =
 (** {1 Subgroups} *)
 
 module Entrypoint = Entrypoint
-(** Group [rulesets.entrypoint]. *)
-
 module Rules = Rules
-(** Group [rulesets.rules]. *)
-
 module Versions = Versions
-(** Group [rulesets.versions]. *)

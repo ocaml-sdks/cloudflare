@@ -4203,4 +4203,3 @@ let update ~account_or_zone ~account_or_zone_id ~ruleset_phase ?dry_run ~body ()
 (** {1 Subgroups} *)
 
 module Versions = Entrypoint_versions
-(** Group [rulesets.entrypoint.versions]. *)

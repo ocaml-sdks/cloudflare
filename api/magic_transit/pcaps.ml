@@ -561,7 +561,4 @@ let stop ~account_id ~pcap_id () =
 (** {1 Subgroups} *)
 
 module Download = Pcaps_download
-(** Group [magic-transit.pcaps.download]. *)
-
 module Ownership = Pcaps_ownership
-(** Group [magic-transit.pcaps.ownership]. *)

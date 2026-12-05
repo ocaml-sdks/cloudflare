@@ -764,4 +764,3 @@ let delete ~zone_id ~certificate_pack_id () =
 (** {1 Subgroups} *)
 
 module Quota = Certificate_packs_quota
-(** Group [ssl.certificate-packs.quota]. *)

@@ -160,7 +160,4 @@ let list ~zone_id ?page ?per_page ?order ?direction ?source ?filter
 (** {1 Subgroups} *)
 
 module Managed = Labels_managed
-(** Group [web-assets.labels.managed]. *)
-
 module User = Labels_user
-(** Group [web-assets.labels.user]. *)

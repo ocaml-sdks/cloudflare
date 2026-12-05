@@ -2324,13 +2324,6 @@ let websearch ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module Authors = Authors
-(** Group [ai.authors]. *)
-
 module Finetunes = Finetunes
-(** Group [ai.finetunes]. *)
-
 module Models = Models
-(** Group [ai.models]. *)
-
 module Tasks = Tasks
-(** Group [ai.tasks]. *)

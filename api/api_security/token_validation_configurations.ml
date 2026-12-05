@@ -588,4 +588,3 @@ let delete ~zone_id ~config_id () =
 (** {1 Subgroups} *)
 
 module Credentials_api = Token_validation_configurations_credentials
-(** Group [api-security.token-validation.configurations.credentials]. *)

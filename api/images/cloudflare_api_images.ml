@@ -358,24 +358,13 @@ let direct_upload ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module Config = Config
-(** Group [images.config]. *)
-
 module Flows = Flows
-(** Group [images.flows]. *)
-
 module Import = Import
-(** Group [images.import]. *)
-
 module Keys = Keys
-(** Group [images.keys]. *)
 
 module Metadata = struct
   module Keys = Metadata_keys
-  (** Group [images.metadata.keys]. *)
 end
 
 module V1 = V1
-(** Group [images.v1]. *)
-
 module Variants = Variants
-(** Group [images.variants]. *)

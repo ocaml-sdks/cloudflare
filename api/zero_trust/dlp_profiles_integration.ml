@@ -23,4 +23,3 @@ let delete ~account_id ~profile_id ?recursive () =
 (** {1 Subgroups} *)
 
 module References = Dlp_profiles_integration_references
-(** Group [zero-trust.dlp.profiles.integration.references]. *)

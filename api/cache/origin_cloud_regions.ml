@@ -627,4 +627,3 @@ let delete ~zone_id ~origin_ip () =
 (** {1 Subgroups} *)
 
 module Regions = Origin_cloud_regions_regions
-(** Group [cache.origin-cloud-regions.regions]. *)

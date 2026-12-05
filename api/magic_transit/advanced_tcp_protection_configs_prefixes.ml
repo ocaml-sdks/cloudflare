@@ -170,4 +170,3 @@ let delete ~account_id ~prefix_id () =
 (** {1 Subgroups} *)
 
 module Bulk = Advanced_tcp_protection_configs_prefixes_bulk
-(** Group [magic-transit.advanced-tcp-protection.configs.prefixes.bulk]. *)

@@ -700,4 +700,3 @@ let rotate_keys ~account_id ~live_input_identifier () =
 (** {1 Subgroups} *)
 
 module Outputs = Live_inputs_outputs
-(** Group [stream.live-inputs.outputs]. *)

@@ -1576,56 +1576,34 @@ let delete ~account_id ~worker_id ?force () =
 (** {1 Subgroups} *)
 
 module Account_settings = Account_settings
-(** Group [workers.account-settings]. *)
 
 module Assets = struct
   module Upload = Assets_upload
-  (** Group [workers.assets.upload]. *)
 end
 
 module Deployments = Deployments
-(** Group [workers.deployments]. *)
-
 module Domains = Domains
-(** Group [workers.domains]. *)
 
 module Legacy = struct
   module Scripts = Legacy_scripts
-  (** Group [workers.legacy.scripts]. *)
 end
 
 module Placement = struct
   module Regions = Placement_regions
-  (** Group [workers.placement.regions]. *)
 end
 
 module Previews = Previews
-(** Group [workers.previews]. *)
-
 module Routes = Routes
-(** Group [workers.routes]. *)
-
 module Scripts = Scripts
-(** Group [workers.scripts]. *)
-
 module Secrets = Secrets
-(** Group [workers.secrets]. *)
 
 module Services = struct
   module Environments = struct
     module Content = Services_environments_content
-    (** Group [workers.services.environments.content]. *)
-
     module Settings = Services_environments_settings
-    (** Group [workers.services.environments.settings]. *)
   end
 end
 
 module Subdomains = Subdomains
-(** Group [workers.subdomains]. *)
-
 module Tail = Tail
-(** Group [workers.tail]. *)
-
 module Versions = Versions
-(** Group [workers.versions]. *)

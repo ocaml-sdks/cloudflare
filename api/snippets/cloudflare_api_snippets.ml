@@ -132,7 +132,4 @@ let delete ~zone_id ~snippet_name () =
 (** {1 Subgroups} *)
 
 module Content = Content
-(** Group [snippets.content]. *)
-
 module Rules = Rules
-(** Group [snippets.rules]. *)

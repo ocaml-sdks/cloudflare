@@ -336,4 +336,3 @@ let delete ~account_id ~mtls_certificate_id () =
 (** {1 Subgroups} *)
 
 module Associations = Mtls_certificates_associations
-(** Group [ssl.mtls-certificates.associations]. *)

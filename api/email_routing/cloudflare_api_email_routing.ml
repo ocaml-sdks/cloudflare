@@ -200,13 +200,6 @@ let unlock ~zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Addresses = Addresses
-(** Group [email-routing.addresses]. *)
-
 module Dns = Dns
-(** Group [email-routing.dns]. *)
-
 module Rules = Rules
-(** Group [email-routing.rules]. *)
-
 module Settings_api = Settings
-(** Group [email-routing.settings]. *)

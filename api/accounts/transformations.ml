@@ -55,4 +55,3 @@ let list ~account_id () =
 (** {1 Subgroups} *)
 
 module Workers = Transformations_workers
-(** Group [accounts.transformations.workers]. *)

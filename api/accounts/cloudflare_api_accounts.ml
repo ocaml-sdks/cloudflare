@@ -396,42 +396,19 @@ let move ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module Applications = Applications
-(** Group [accounts.applications]. *)
-
 module Billing = Billing
-(** Group [accounts.billing]. *)
-
 module Categories = Categories
-(** Group [accounts.categories]. *)
-
 module Entitlements = Entitlements
-(** Group [accounts.entitlements]. *)
 
 module Logs = struct
   module Audit = Logs_audit
-  (** Group [accounts.logs.audit]. *)
 end
 
 module Members = Members
-(** Group [accounts.members]. *)
-
 module Organizations = Organizations
-(** Group [accounts.organizations]. *)
-
 module Profile = Profile
-(** Group [accounts.profile]. *)
-
 module Roles = Roles
-(** Group [accounts.roles]. *)
-
 module Subscriptions = Subscriptions
-(** Group [accounts.subscriptions]. *)
-
 module Tokens = Tokens
-(** Group [accounts.tokens]. *)
-
 module Transformations = Transformations
-(** Group [accounts.transformations]. *)
-
 module Ut_billing = Ut_billing
-(** Group [accounts.ut-billing]. *)

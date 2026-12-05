@@ -481,4 +481,3 @@ let recommendations ~account_id ?database_id ?limit ?cursor () =
 (** {1 Subgroups} *)
 
 module Settings = Insights_settings
-(** Group [d1.insights.settings]. *)

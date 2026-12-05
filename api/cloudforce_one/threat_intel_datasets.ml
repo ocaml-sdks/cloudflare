@@ -591,11 +591,7 @@ let populate ~account_id () =
 
 module Access = struct
   module Groups = Threat_intel_datasets_access_groups
-  (** Group [cloudforce-one.threat-intel.datasets.access.groups]. *)
-
   module Permissions = Threat_intel_datasets_access_permissions
-  (** Group [cloudforce-one.threat-intel.datasets.access.permissions]. *)
 end
 
 module Preferences = Threat_intel_datasets_preferences
-(** Group [cloudforce-one.threat-intel.datasets.preferences]. *)

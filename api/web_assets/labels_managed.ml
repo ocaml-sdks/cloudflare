@@ -91,4 +91,3 @@ let get ~zone_id ~name ?with_mapped_resource_counts () =
 (** {1 Subgroups} *)
 
 module Operations = Labels_managed_operations
-(** Group [web-assets.labels.managed.operations]. *)

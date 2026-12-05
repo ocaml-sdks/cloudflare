@@ -145,4 +145,3 @@ let delete ~zone_id ~hostname () =
 (** {1 Subgroups} *)
 
 module Regions = Regional_hostnames_regions
-(** Group [addressing.regional-hostnames.regions]. *)

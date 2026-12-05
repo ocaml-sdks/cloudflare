@@ -332,4 +332,3 @@ let query ~account_id ~id ~body () =
 (** {1 Subgroups} *)
 
 module Objects = Namespaces_objects
-(** Group [durable-objects.namespaces.objects]. *)

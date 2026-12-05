@@ -38,4 +38,3 @@ let get ~zone_id () =
 (** {1 Subgroups} *)
 
 module Operations = Discovery_operations
-(** Group [web-assets.discovery.operations]. *)

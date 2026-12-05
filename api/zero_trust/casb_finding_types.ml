@@ -985,4 +985,3 @@ let delete ~account_id ~finding_type_id () =
 (** {1 Subgroups} *)
 
 module Remediation_types = Casb_finding_types_remediation_types
-(** Group [zero-trust.casb.finding-types.remediation-types]. *)

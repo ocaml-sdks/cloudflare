@@ -921,4 +921,3 @@ let delete ~account_id ~app_id ~flag_key () =
 (** {1 Subgroups} *)
 
 module Changelog = Apps_flags_changelog
-(** Group [flagship.apps.flags.changelog]. *)

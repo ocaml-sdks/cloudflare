@@ -1363,4 +1363,3 @@ let update ~zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Feedback = Feedback
-(** Group [bot-management.feedback]. *)

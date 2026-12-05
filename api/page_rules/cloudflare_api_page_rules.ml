@@ -1642,4 +1642,3 @@ let delete ~zone_id ~pagerule_id () =
 (** {1 Subgroups} *)
 
 module Settings = Settings
-(** Group [page-rules.settings]. *)

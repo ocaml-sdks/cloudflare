@@ -940,19 +940,8 @@ let embed ~account_id ~identifier () =
 (** {1 Subgroups} *)
 
 module Audio_tracks = Videos_audio_tracks
-(** Group [stream.videos.audio-tracks]. *)
-
 module Captions = Videos_captions
-(** Group [stream.videos.captions]. *)
-
 module Direct_upload = Videos_direct_upload
-(** Group [stream.videos.direct-upload]. *)
-
 module Downloads = Videos_downloads
-(** Group [stream.videos.downloads]. *)
-
 module Downloads_default = Videos_downloads_default
-(** Group [stream.videos.downloads-default]. *)
-
 module Token = Videos_token
-(** Group [stream.videos.token]. *)

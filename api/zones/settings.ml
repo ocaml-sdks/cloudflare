@@ -4838,4 +4838,3 @@ let edit ~zone_id ~setting_id ~body () =
 (** {1 Subgroups} *)
 
 module Nel_api = Settings_nel
-(** Group [zones.settings.nel]. *)

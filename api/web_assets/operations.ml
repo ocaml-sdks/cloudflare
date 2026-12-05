@@ -842,4 +842,3 @@ let delete ~zone_id ~operation_id () =
 (** {1 Subgroups} *)
 
 module Labels = Operations_labels
-(** Group [web-assets.operations.labels]. *)

@@ -192,4 +192,3 @@ let delete ~account_id () =
 (** {1 Subgroups} *)
 
 module Full = Configs_full
-(** Group [magic-network-monitoring.configs.full]. *)

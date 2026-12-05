@@ -139,4 +139,3 @@ let get ~tld ?format () =
 (** {1 Subgroups} *)
 
 module Performance = Tlds_performance
-(** Group [radar.tlds.performance]. *)

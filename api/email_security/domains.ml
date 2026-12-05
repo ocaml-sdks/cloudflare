@@ -1197,4 +1197,3 @@ let delete ~account_id ~domain_id () =
 (** {1 Subgroups} *)
 
 module Verification = Domains_verification
-(** Group [email-security.domains.verification]. *)

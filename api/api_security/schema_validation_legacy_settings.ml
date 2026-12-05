@@ -232,4 +232,3 @@ let edit ~zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Operations = Schema_validation_legacy_settings_operations
-(** Group [api-security.schema-validation.legacy.settings.operations]. *)

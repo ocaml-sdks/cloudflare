@@ -976,10 +976,5 @@ let edit ~account_id ~app_id ~meeting_id ~body () =
 (** {1 Subgroups} *)
 
 module Active = Kit_meetings_active
-(** Group [realtime.kit.meetings.active]. *)
-
 module Livestream = Kit_meetings_livestream
-(** Group [realtime.kit.meetings.livestream]. *)
-
 module Participants = Kit_meetings_participants
-(** Group [realtime.kit.meetings.participants]. *)

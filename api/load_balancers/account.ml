@@ -1351,4 +1351,3 @@ let delete ~account_or_zone ~account_or_zone_id ~load_balancer_id () =
 (** {1 Subgroups} *)
 
 module Usage = Account_usage
-(** Group [load-balancers.account.usage]. *)

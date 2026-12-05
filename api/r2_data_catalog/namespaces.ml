@@ -100,4 +100,3 @@ let list ~account_id ~bucket_name ?page_token ?page_size ?parent ?return_uuids
 (** {1 Subgroups} *)
 
 module Tables = Namespaces_tables
-(** Group [r2-data-catalog.namespaces.tables]. *)

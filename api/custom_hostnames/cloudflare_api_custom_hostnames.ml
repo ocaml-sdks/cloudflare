@@ -1270,11 +1270,7 @@ let delete ~zone_id ~custom_hostname_id () =
 
 module Certificate_pack = struct
   module Certificates = Certificate_pack_certificates
-  (** Group [custom-hostnames.certificate-pack.certificates]. *)
 end
 
 module Fallback_origin = Fallback_origin
-(** Group [custom-hostnames.fallback-origin]. *)
-
 module Quota = Quota
-(** Group [custom-hostnames.quota]. *)

@@ -270,4 +270,3 @@ let delete ~account_id ~dex_test_id () =
 (** {1 Subgroups} *)
 
 module Network_path = Dex_tests_network_path
-(** Group [zero-trust.dex.tests.network-path]. *)

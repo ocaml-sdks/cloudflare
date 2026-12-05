@@ -182,4 +182,3 @@ let get ~query () =
 (** {1 Subgroups} *)
 
 module Accounts = Sql_accounts
-(** Group [analytics.sql.accounts]. *)

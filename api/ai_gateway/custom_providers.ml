@@ -533,4 +533,3 @@ let delete ~account_id ~id () =
 (** {1 Subgroups} *)
 
 module Costs = Custom_providers_costs
-(** Group [ai-gateway.custom-providers.costs]. *)

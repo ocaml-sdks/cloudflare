@@ -1116,4 +1116,3 @@ let create_database_signature ~account_id () =
 (** {1 Subgroups} *)
 
 module Mtls = Mtls
-(** Group [hyperdrive.mtls]. *)

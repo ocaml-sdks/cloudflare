@@ -849,7 +849,4 @@ let vertical ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
 (** {1 Subgroups} *)
 
 module Ases = Attacks_layer7_top_ases
-(** Group [radar.attacks.layer7.top.ases]. *)
-
 module Locations = Attacks_layer7_top_locations
-(** Group [radar.attacks.layer7.top.locations]. *)

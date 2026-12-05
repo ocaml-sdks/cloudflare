@@ -84,7 +84,4 @@ let records ~subscription_id ~body () =
 (** {1 Subgroups} *)
 
 module Batches = Data_consume_batches
-(** Group [k2.data.consume.batches]. *)
-
 module Subscriptions = Data_consume_subscriptions
-(** Group [k2.data.consume.subscriptions]. *)

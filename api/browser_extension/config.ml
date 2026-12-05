@@ -135,5 +135,4 @@ let delete ~account_id () =
 
 module Logs = struct
   module Extension_events = Config_logs_extension_events
-  (** Group [browser-extension.config.logs.extension-events]. *)
 end

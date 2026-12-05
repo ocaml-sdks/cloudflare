@@ -203,4 +203,3 @@ let delete ~account_id ~monitor_group_id () =
 (** {1 Subgroups} *)
 
 module References = Monitor_groups_references
-(** Group [load-balancers.monitor-groups.references]. *)

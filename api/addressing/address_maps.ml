@@ -393,10 +393,5 @@ let delete ~account_id ~address_map_id () =
 (** {1 Subgroups} *)
 
 module Accounts = Address_maps_accounts
-(** Group [addressing.address-maps.accounts]. *)
-
 module Ips = Address_maps_ips
-(** Group [addressing.address-maps.ips]. *)
-
 module Zones = Address_maps_zones
-(** Group [addressing.address-maps.zones]. *)

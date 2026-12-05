@@ -20,4 +20,3 @@ let get ~account_id ~asn () =
 (** {1 Subgroups} *)
 
 module Subnets = Asn_subnets
-(** Group [intel.asn.subnets]. *)

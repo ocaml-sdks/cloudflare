@@ -127,4 +127,3 @@ let generate ~account_id ~identifier ~language () =
 (** {1 Subgroups} *)
 
 module Vtt = Videos_captions_language_vtt
-(** Group [stream.videos.captions.language.vtt]. *)

@@ -1371,4 +1371,3 @@ let update ~zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Configs = History_configs
-(** Group [zaraz.history.configs]. *)

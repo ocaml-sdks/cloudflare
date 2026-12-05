@@ -4891,13 +4891,6 @@ let multi_search ~account_id ~name ~body () =
 (** {1 Subgroups} *)
 
 module Items = Items
-(** Group [ai-search.items]. *)
-
 module Jobs = Jobs
-(** Group [ai-search.jobs]. *)
-
 module Namespace = Namespace
-(** Group [ai-search.namespace]. *)
-
 module Tokens = Tokens
-(** Group [ai-search.tokens]. *)

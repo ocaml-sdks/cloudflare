@@ -940,7 +940,4 @@ let legacy_delete ~account_id ~pipeline_name () =
 (** {1 Subgroups} *)
 
 module Sinks = Sinks
-(** Group [pipelines.sinks]. *)
-
 module Streams = Streams
-(** Group [pipelines.streams]. *)

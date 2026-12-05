@@ -333,16 +333,7 @@ let delete ~account_id ~prefix_id () =
 (** {1 Subgroups} *)
 
 module Advertisement_status = Prefixes_advertisement_status
-(** Group [addressing.prefixes.advertisement-status]. *)
-
 module Bgp_prefixes = Prefixes_bgp_prefixes
-(** Group [addressing.prefixes.bgp-prefixes]. *)
-
 module Delegations = Prefixes_delegations
-(** Group [addressing.prefixes.delegations]. *)
-
 module Service_bindings = Prefixes_service_bindings
-(** Group [addressing.prefixes.service-bindings]. *)
-
 module Validate = Prefixes_validate
-(** Group [addressing.prefixes.validate]. *)

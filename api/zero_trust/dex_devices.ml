@@ -671,11 +671,7 @@ let list ~account_id ~to_ ~from ~page ~per_page ?sort_by ?colo ?device_id ?mode
 
 module Aggregates = struct
   module Live = Dex_devices_aggregates_live
-  (** Group [zero-trust.dex.devices.aggregates.live]. *)
-
   module Over_time = Dex_devices_aggregates_over_time
-  (** Group [zero-trust.dex.devices.aggregates.over-time]. *)
 end
 
 module Over_time = Dex_devices_over_time
-(** Group [zero-trust.dex.devices.over-time]. *)

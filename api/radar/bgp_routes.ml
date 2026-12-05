@@ -793,7 +793,4 @@ let stats ?asn ?location ?format () =
 (** {1 Subgroups} *)
 
 module Paths = Bgp_routes_paths
-(** Group [radar.bgp.routes.paths]. *)
-
 module Upstreams = Bgp_routes_upstreams
-(** Group [radar.bgp.routes.upstreams]. *)

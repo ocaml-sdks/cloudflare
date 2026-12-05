@@ -456,4 +456,3 @@ let delete ~account_id ~policy_id () =
 (** {1 Subgroups} *)
 
 module Logs = Casb_policies_logs
-(** Group [zero-trust.casb.policies.logs]. *)

@@ -21,4 +21,3 @@ let get ~zone_id ?bins () =
 (** {1 Subgroups} *)
 
 module Colos = Latency_colos
-(** Group [analytics.latency.colos]. *)

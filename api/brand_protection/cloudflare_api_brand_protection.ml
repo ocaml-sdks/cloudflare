@@ -194,64 +194,23 @@ let url_info ~account_id () =
 (** {1 Subgroups} *)
 
 module Alerts = Alerts
-(** Group [brand-protection.alerts]. *)
-
 module Brands = Brands
-(** Group [brand-protection.brands]. *)
-
 module Clear = Clear
-(** Group [brand-protection.clear]. *)
-
 module Domain_info = Domain_info
-(** Group [brand-protection.domain-info]. *)
-
 module Logo_matches = Logo_matches
-(** Group [brand-protection.logo-matches]. *)
-
 module Logos = Logos
-(** Group [brand-protection.logos]. *)
-
 module Matches = Matches
-(** Group [brand-protection.matches]. *)
-
 module Queries = Queries
-(** Group [brand-protection.queries]. *)
-
 module Recent_submissions = Recent_submissions
-(** Group [brand-protection.recent-submissions]. *)
-
 module Refute = Refute
-(** Group [brand-protection.refute]. *)
-
 module Scan_logo = Scan_logo
-(** Group [brand-protection.scan-logo]. *)
-
 module Scan_page = Scan_page
-(** Group [brand-protection.scan-page]. *)
-
 module Search = Search
-(** Group [brand-protection.search]. *)
-
 module Submission_info = Submission_info
-(** Group [brand-protection.submission-info]. *)
-
 module Submit = Submit
-(** Group [brand-protection.submit]. *)
-
 module Total_queries = Total_queries
-(** Group [brand-protection.total-queries]. *)
-
 module Tracked_domains = Tracked_domains
-(** Group [brand-protection.tracked-domains]. *)
-
 module Trial = Trial
-(** Group [brand-protection.trial]. *)
-
 module Url_info = Url_info
-(** Group [brand-protection.url-info]. *)
-
 module Urls = Urls
-(** Group [brand-protection.urls]. *)
-
 module Verify = Verify
-(** Group [brand-protection.verify]. *)

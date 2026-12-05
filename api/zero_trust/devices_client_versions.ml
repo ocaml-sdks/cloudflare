@@ -78,4 +78,3 @@ let list ~account_id ~target_environment ~release_track ?page ?per_page () =
 (** {1 Subgroups} *)
 
 module Target_environments = Devices_client_versions_target_environments
-(** Group [zero-trust.devices.client-versions.target-environments]. *)

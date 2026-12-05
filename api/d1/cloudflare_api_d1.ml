@@ -1298,7 +1298,4 @@ let undelete ~account_id ~database_id ~body () =
 (** {1 Subgroups} *)
 
 module Insights = Insights
-(** Group [d1.insights]. *)
-
 module Time_travel = Time_travel
-(** Group [d1.time-travel]. *)

@@ -648,4 +648,3 @@ let delete ~zone_id ~custom_certificate_id () =
 (** {1 Subgroups} *)
 
 module Prioritize = Custom_certificates_prioritize
-(** Group [ssl.custom-certificates.prioritize]. *)

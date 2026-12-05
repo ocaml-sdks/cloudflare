@@ -231,4 +231,3 @@ let delete ~account_id ~app_id ~webhook_id () =
 (** {1 Subgroups} *)
 
 module Events = Kit_webhooks_events
-(** Group [realtime.kit.webhooks.events]. *)

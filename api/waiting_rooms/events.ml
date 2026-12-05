@@ -468,4 +468,3 @@ let delete ~zone_id ~waiting_room_id ~event_id () =
 (** {1 Subgroups} *)
 
 module Details = Events_details
-(** Group [waiting-rooms.events.details]. *)

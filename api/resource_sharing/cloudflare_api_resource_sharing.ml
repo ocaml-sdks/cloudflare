@@ -604,10 +604,5 @@ let delete ~account_id ~share_id () =
 (** {1 Subgroups} *)
 
 module Excluded_recipients = Excluded_recipients
-(** Group [resource-sharing.excluded-recipients]. *)
-
 module Recipients = Recipients
-(** Group [resource-sharing.recipients]. *)
-
 module Resources = Resources
-(** Group [resource-sharing.resources]. *)

@@ -481,4 +481,3 @@ let get ~account_id ~device_id () =
 (** {1 Subgroups} *)
 
 module Settings = Devices_v1_settings
-(** Group [zero-trust.devices.v1.settings]. *)

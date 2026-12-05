@@ -284,4 +284,3 @@ let delete ~account_id ~structure_id () =
 (** {1 Subgroups} *)
 
 module Nodes = Cws_tenant_structures_nodes
-(** Group [zero-trust.cws.tenant-structures.nodes]. *)

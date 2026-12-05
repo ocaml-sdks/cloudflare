@@ -52,4 +52,3 @@ let upload ~body () =
 (** {1 Subgroups} *)
 
 module Hashes = Assets_hashes
-(** Group [pages.assets.hashes]. *)

@@ -222,7 +222,4 @@ let get ~account_id ~bucket_name ~namespace ~table_name () =
 (** {1 Subgroups} *)
 
 module Maintenance_configs = Namespaces_tables_maintenance_configs
-(** Group [r2-data-catalog.namespaces.tables.maintenance-configs]. *)
-
 module Maintenance_runs = Namespaces_tables_maintenance_runs
-(** Group [r2-data-catalog.namespaces.tables.maintenance-runs]. *)

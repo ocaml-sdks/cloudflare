@@ -87,7 +87,4 @@ let list ~account_id ?page ?per_page ?creator () =
 (** {1 Subgroups} *)
 
 module Direct_uploads = V1_direct_uploads
-(** Group [images.v1.direct-uploads]. *)
-
 module Variants_flat = V1_variants_flat
-(** Group [images.v1.variants-flat]. *)

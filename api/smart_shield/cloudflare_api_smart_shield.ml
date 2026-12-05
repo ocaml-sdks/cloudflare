@@ -481,7 +481,4 @@ let update ~zone_id ~body () =
 (** {1 Subgroups} *)
 
 module Cache_reserve_clear = Cache_reserve_clear
-(** Group [smart-shield.cache-reserve-clear]. *)
-
 module Health_checks = Health_checks
-(** Group [smart-shield.health-checks]. *)

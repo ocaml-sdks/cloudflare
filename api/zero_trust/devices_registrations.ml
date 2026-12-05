@@ -392,4 +392,3 @@ let delete ~account_id ~registration_id () =
 (** {1 Subgroups} *)
 
 module Override_codes = Devices_registrations_override_codes
-(** Group [zero-trust.devices.registrations.override-codes]. *)

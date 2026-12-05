@@ -1133,13 +1133,6 @@ let subscribe_token ~account_id ~workflow_name ~instance_id () =
 (** {1 Subgroups} *)
 
 module Batch = Instances_batch
-(** Group [workflows.instances.batch]. *)
-
 module Events = Instances_events
-(** Group [workflows.instances.events]. *)
-
 module Status = Instances_status
-(** Group [workflows.instances.status]. *)
-
 module Step = Instances_step
-(** Group [workflows.instances.step]. *)

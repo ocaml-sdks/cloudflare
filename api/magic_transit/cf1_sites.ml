@@ -160,4 +160,3 @@ let delete ~account_id ~cf1_site_id () =
 (** {1 Subgroups} *)
 
 module Ramps = Cf1_sites_ramps
-(** Group [magic-transit.cf1-sites.ramps]. *)

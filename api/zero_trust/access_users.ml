@@ -286,10 +286,5 @@ let revoke ~account_or_zone ~account_or_zone_id ?devices ~body () =
 (** {1 Subgroups} *)
 
 module Active_sessions = Access_users_active_sessions
-(** Group [zero-trust.access.users.active-sessions]. *)
-
 module Failed_logins = Access_users_failed_logins
-(** Group [zero-trust.access.users.failed-logins]. *)
-
 module Last_seen_identity = Access_users_last_seen_identity
-(** Group [zero-trust.access.users.last-seen-identity]. *)

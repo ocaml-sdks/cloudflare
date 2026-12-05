@@ -136,7 +136,4 @@ let update ~account_id ~body () =
 (** {1 Subgroups} *)
 
 module High_dlp = Risk_scoring_behaviours_high_dlp
-(** Group [zero-trust.risk-scoring.behaviours.high-dlp]. *)
-
 module Single = Risk_scoring_behaviours_single
-(** Group [zero-trust.risk-scoring.behaviours.single]. *)

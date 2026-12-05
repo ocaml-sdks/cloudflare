@@ -207,10 +207,5 @@ let list ~account_id ?name ?comment ?network ?existed_at ?address_family
 (** {1 Subgroups} *)
 
 module Cloudflare_source = Subnets_cloudflare_source
-(** Group [network.subnets.cloudflare-source]. *)
-
 module Initial_resolved_ip = Subnets_initial_resolved_ip
-(** Group [network.subnets.initial-resolved-ip]. *)
-
 module Warp = Subnets_warp
-(** Group [network.subnets.warp]. *)
