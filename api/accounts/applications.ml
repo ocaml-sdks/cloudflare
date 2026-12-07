@@ -627,3 +627,7 @@ let references ~account_id ~id () =
          (Cloudflare_runtime.result_jsont ~zero:[]
             (Jsont.list Application_reference.jsont)))
     ()
+
+(** {1 Subgroups} *)
+
+module Tags = Applications_tags

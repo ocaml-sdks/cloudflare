@@ -90,6 +90,8 @@ Get all exemption rule patterns for the account, grouped by type.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/exemptions]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
 @param account_id Cloudflare account ID. *)
 
 val create :
@@ -102,6 +104,8 @@ val create :
 Add regex patterns to per-account exemption rules (union semantics). Missing keys leave that type untouched; duplicates are silently deduped.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/rules/exemptions]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Cloudflare account ID. *)
 
@@ -128,5 +132,7 @@ val delete :
 Remove regex patterns from per-account exemption rules. Missing keys leave that type untouched; non-existent patterns are silently skipped.
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/rules/exemptions]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Cloudflare account ID. *)

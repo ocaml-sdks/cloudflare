@@ -32,4 +32,6 @@ Lists the regions that the account can select for Cloudflare One. Returns an emp
 
 {b Request:} [GET /accounts/{account_id}/zerotrust/regions]
 
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
+
 @param account_id Cloudflare account ID *)

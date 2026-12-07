@@ -75,7 +75,7 @@ let list ~account_id ~tunnel_id ?hostname ?canonical ?is_deleted ?per_page ?page
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/tunnels/";
+           "/warp_connector/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id tunnel_id);
            "/hostnames";
          ])
@@ -111,7 +111,7 @@ let create ~account_id ~tunnel_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/tunnels/";
+           "/warp_connector/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id tunnel_id);
            "/hostnames";
          ])
@@ -128,7 +128,7 @@ let get ~account_id ~tunnel_id ~hostname_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/tunnels/";
+           "/warp_connector/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id tunnel_id);
            "/hostnames/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id hostname_id);
@@ -145,7 +145,7 @@ let edit ~account_id ~tunnel_id ~hostname_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/tunnels/";
+           "/warp_connector/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id tunnel_id);
            "/hostnames/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id hostname_id);
@@ -164,7 +164,7 @@ let delete ~account_id ~tunnel_id ~hostname_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/tunnels/";
+           "/warp_connector/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id tunnel_id);
            "/hostnames/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id hostname_id);

@@ -384,6 +384,8 @@ For most workloads, we recommend using R2's {{:https://developers.cloudflare.com
 
 {b Request:} [GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects]
 
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Bucket Item Read, Workers R2 Storage Write, Workers R2 Storage Read.
+
 @param account_id Cloudflare account ID that owns the R2 resource.
 
 @param bucket_name Name of the bucket.
@@ -421,7 +423,7 @@ For most workloads, we recommend using R2's {{:https://developers.cloudflare.com
 
 {b Request:} [DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects]
 
-{b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Write.
+{b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Write.
 
 @param account_id Cloudflare account ID that owns the R2 resource.
 
@@ -452,6 +454,8 @@ For most workloads, we recommend using R2's {{:https://developers.cloudflare.com
 
 {b Request:} [GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}]
 
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Bucket Item Read, Workers R2 Storage Write, Workers R2 Storage Read.
+
 @param account_id Cloudflare account ID that owns the R2 resource.
 
 @param bucket_name Name of the bucket.
@@ -481,6 +485,8 @@ Uploads an object to an R2 bucket. The object body is provided as the request bo
 The maximum upload size for this endpoint is 300 MB. For most workloads, we recommend using R2's {{:https://developers.cloudflare.com/r2/api/s3/api/} S3-compatible API} or a {{:https://developers.cloudflare.com/r2/api/workers/workers-api-reference/} Worker with an R2 binding} instead.
 
 {b Request:} [PUT /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}]
+
+{b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Write.
 
 @param account_id Cloudflare account ID that owns the R2 resource.
 

@@ -209,6 +209,8 @@ Returns a paginated list of domain access control lists in the account.
 
 {b Request:} [GET /accounts/{account_id}/cws/domain-acls]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param cursor Pagination cursor from previous response
@@ -234,6 +236,8 @@ Creates a domain access control list with its default action and entries.
 
 {b Request:} [POST /accounts/{account_id}/cws/domain-acls]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string) *)
 
 val get :
@@ -246,6 +250,8 @@ val get :
 Returns the domain access control list with the specified ID.
 
 {b Request:} [GET /accounts/{account_id}/cws/domain-acls/{domain_acl_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
 
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 

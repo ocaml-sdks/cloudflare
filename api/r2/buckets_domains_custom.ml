@@ -625,7 +625,7 @@ let get ~account_id ~bucket_name ~domain ?cf_r2_jurisdiction () =
          (Cloudflare_runtime.result_jsont Get_custom_domain_response.jsont))
     ()
 
-let update ~account_id ~bucket_name ~domain ?cf_r2_jurisdiction ~body () =
+let edit ~account_id ~bucket_name ~domain ?cf_r2_jurisdiction ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""

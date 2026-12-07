@@ -27,6 +27,31 @@ module Fallback_domain = struct
     { description; dns_server; suffix }
 end
 
+module Fallback_domains_request_item = struct
+  type t = {
+    description : string option option;
+    dns_server : string list option option;
+    suffix : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Fallback_domains_request_item"
+      (fun description dns_server suffix -> { description; dns_server; suffix })
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "dns_server"
+         (Cloudflare_runtime.nullable (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dns_server)
+    |> Jsont.Object.mem "suffix" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.suffix)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?description ?dns_server ~suffix () =
+    { description; dns_server; suffix }
+end
+
 let get ~account_id ~policy_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -62,7 +87,8 @@ let update ~account_id ~policy_id ~body () =
            "/fallback_domains";
          ])
     ~body:
-      (Cloudflare_runtime.Json_body (Jsont.list Fallback_domain.jsont, body))
+      (Cloudflare_runtime.Json_body
+         (Jsont.list Fallback_domains_request_item.jsont, body))
     ~paging:
       {
         Cloudflare_runtime.default_paging with

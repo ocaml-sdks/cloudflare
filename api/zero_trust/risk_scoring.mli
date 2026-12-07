@@ -61,7 +61,7 @@ Example: [2026-04-08T13:48:01Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Risk level, last reset time, and risk events of one user. *)
+(** Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level. *)
 module Risk_events : sig
   type t = {
     email : string;
@@ -143,7 +143,7 @@ val get :
   Risk_events.t Cloudflare_runtime.op
 (** Get risk event/score information for a specific user.
 
-Gets the risk level, the last reset time, and the risk events of one user. The server reads risk events from at most 180 days before the current time, and after the last reset of the user. Returns 404 when the request reaches a server outside of the configured region of the account.
+Gets the highest recorded risk level after the user's last reset, the reset time, and the user's event history. History can include events before the reset, up to 180 days ago. Returns 404 when the request reaches a server outside of the configured region of the account.
 
 {b Request:} [GET /accounts/{account_id}/zt_risk_scoring/{user_id}]
 

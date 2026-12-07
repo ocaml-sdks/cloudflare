@@ -2970,6 +2970,7 @@ module Set_config_rule_action_parameters = struct
     bic : bool option;
     content_converter : bool option;
     disable_apps : bool option;
+    disable_google_tag_gateway : bool option;
     disable_pay_per_crawl : bool option;
     disable_rum : bool option;
     disable_zaraz : bool option;
@@ -3001,6 +3002,7 @@ module Set_config_rule_action_parameters = struct
         bic
         content_converter
         disable_apps
+        disable_google_tag_gateway
         disable_pay_per_crawl
         disable_rum
         disable_zaraz
@@ -3027,6 +3029,7 @@ module Set_config_rule_action_parameters = struct
           bic;
           content_converter;
           disable_apps;
+          disable_google_tag_gateway;
           disable_pay_per_crawl;
           disable_rum;
           disable_zaraz;
@@ -3062,6 +3065,9 @@ module Set_config_rule_action_parameters = struct
     |> Jsont.Object.mem "disable_apps" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable_apps)
+    |> Jsont.Object.mem "disable_google_tag_gateway" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disable_google_tag_gateway)
     |> Jsont.Object.mem "disable_pay_per_crawl" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable_pay_per_crawl)
@@ -3130,9 +3136,9 @@ module Set_config_rule_action_parameters = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?automatic_https_rewrites ?autominify ?bic ?content_converter
-      ?disable_apps ?disable_pay_per_crawl ?disable_rum ?disable_zaraz
-      ?email_obfuscation ?fonts ?hotlink_protection ?mirage
-      ?opportunistic_encryption ?polish ?redirects_for_ai_training
+      ?disable_apps ?disable_google_tag_gateway ?disable_pay_per_crawl
+      ?disable_rum ?disable_zaraz ?email_obfuscation ?fonts ?hotlink_protection
+      ?mirage ?opportunistic_encryption ?polish ?redirects_for_ai_training
       ?request_body_buffering ?response_body_buffering ?rocket_loader
       ?security_level ?server_side_excludes ?ssl ?sxg ?webmcp_enabled
       ?webmcp_packs () =
@@ -3142,6 +3148,7 @@ module Set_config_rule_action_parameters = struct
       bic;
       content_converter;
       disable_apps;
+      disable_google_tag_gateway;
       disable_pay_per_crawl;
       disable_rum;
       disable_zaraz;

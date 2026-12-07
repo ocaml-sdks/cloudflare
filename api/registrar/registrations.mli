@@ -1076,6 +1076,8 @@ The [reason] field is only present when [registrable] is [false].
 
 {b Request:} [POST /accounts/{account_id}/registrar/domain-check]
 
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
+
 @param account_id Cloudflare account ID. Required for all Registrar API operations.
 
 @param body List of fully qualified domain names (FQDNs) to check. Each domain must include the extension (e.g., "example.com", not "example"). *)
@@ -1113,6 +1115,8 @@ Suggestions are scoped to extensions supported for programmatic registration via
 {b Note:} Searching with just a domain extension (e.g., "com" or ".app") is not supported. Provide a keyword or domain name.
 
 {b Request:} [GET /accounts/{account_id}/registrar/domain-search]
+
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
 
 @param account_id Cloudflare account ID. Required for all Registrar API operations.
 
@@ -1160,6 +1164,8 @@ This means that a [.uk] domain depends on public data to obtain domain informati
 
 {b Request:} [POST /accounts/{account_id}/registrar/domain-transfer-check]
 
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
+
 @param account_id Cloudflare account ID. Required for all Registrar API operations.
 
 @param body List of transferable domain objects to check. *)
@@ -1179,6 +1185,8 @@ Returns a paginated list of domain registrations owned by the account.
 This endpoint uses cursor-based pagination. Results are ordered by registration date by default. To fetch the next page, pass the [cursor] value from the [result_info] object in the response as the [cursor] query parameter in your next request. An empty [cursor] string indicates there are no more pages.
 
 {b Request:} [GET /accounts/{account_id}/registrar/registrations]
+
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
 
 @param account_id Cloudflare account ID.
 
@@ -1210,11 +1218,7 @@ Starts a domain registration workflow. This is a billable operation — successf
 
 {b Supported extensions}
 
-This API supports programmatic registration for all extensions supported by the dashboard experience, with the following exceptions:
-
-[giving], [mom], [inc], [lol], [sh], [link], [cc], [new]
-
-Cloudflare Registrar supports 400+ extensions in the dashboard. Extensions listed above can be registered at [https://dash.cloudflare.com/{account_id}/domains/registrations].
+This API supports programmatic registration for all extensions supported by the dashboard experience.
 
 {b Express mode}
 
@@ -1241,6 +1245,8 @@ To skip the wait and receive an immediate [202], send [Prefer: respond-async].
 
 {b Request:} [POST /accounts/{account_id}/registrar/registrations]
 
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin.
+
 @param account_id Cloudflare account ID. Required for all Registrar API operations.
 
 @param prefer Set to [respond-async] to receive an immediate [202 Accepted] without waiting for the operation to complete (RFC 7240).
@@ -1259,6 +1265,8 @@ Returns the current state of a domain registration.
 This is the canonical read endpoint for a domain you own. It returns the full registration resource including current settings and expiration. When the registration resource is ready, both [created_at] and [expires_at] are present in the response.
 
 {b Request:} [GET /accounts/{account_id}/registrar/registrations/{domain_name}]
+
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
 
 @param account_id Cloudflare account ID.
 
@@ -1284,6 +1292,8 @@ To skip the wait and receive an immediate [202], send [Prefer: respond-async].
 This endpoint currently supports updating [auto_renew] only.
 
 {b Request:} [PATCH /accounts/{account_id}/registrar/registrations/{domain_name}]
+
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin.
 
 @param account_id Cloudflare account ID.
 
@@ -1336,6 +1346,8 @@ if (status.result.state === 'action_required') {
 ]}
 
 {b Request:} [GET /accounts/{account_id}/registrar/registrations/{domain_name}/registration-status]
+
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
 
 @param account_id Cloudflare account ID. Required for all Registrar API operations.
 
@@ -1430,6 +1442,8 @@ Adjust your polling interval based on the current workflow state:
 
 {b Request:} [GET /accounts/{account_id}/registrar/registrations/{domain_name}/transfer-in-status]
 
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
+
 @param account_id Cloudflare account ID. Required for all Registrar API operations.
 
 @param domain_name Provides a fully qualified domain name (FQDN), including the extension (e.g., [example.com], [mybrand.app]). The domain name uniquely identifies a registration. Cloudflare permits only one registration per domain, making the domain name a natural idempotency key for registration requests. *)
@@ -1450,6 +1464,8 @@ Poll this endpoint until the workflow reaches a terminal state or a state that r
 Use increasing backoff between polls. When the workflow remains blocked on a third party, use a longer polling interval and do not poll indefinitely.
 
 {b Request:} [GET /accounts/{account_id}/registrar/registrations/{domain_name}/update-status]
+
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
 
 @param account_id Cloudflare account ID.
 

@@ -350,6 +350,8 @@ Returns all available setup flows for the application, one per auth method.
 
 {b Request:} [GET /accounts/{account_id}/one/applications/{application_id}/setup-flows]
 
+{b Accepted API token permissions} (at least one required){b :} CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+
 @param account_id Cloudflare account identifier.
 
 @param application_id Application/vendor identifier.

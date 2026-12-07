@@ -167,11 +167,11 @@ module Rule = struct
     { actions; description; prefix; suffix }
 end
 
-module Update_body = struct
+module Create_body = struct
   type t = { rules : Rule.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun rules -> { rules })
+    Jsont.Object.map ~kind:"Create_body" (fun rules -> { rules })
     |> Jsont.Object.mem "rules"
          (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
          ~dec_absent:[]
@@ -240,7 +240,7 @@ let get ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction () =
          (Cloudflare_runtime.result_jsont Queues_config.jsont))
     ()
 
-let update ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction ~body () =
+let create ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -258,7 +258,7 @@ let update ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction ~body () =
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
              List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()

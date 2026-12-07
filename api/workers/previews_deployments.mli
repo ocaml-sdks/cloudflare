@@ -2531,7 +2531,7 @@ List all deployments for a Preview.
 
 {b Request:} [GET /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, IAM Test - Granular Workers Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 @param account_id Identifier.
 
@@ -2556,6 +2556,8 @@ Create a new deployment for a Preview.
 
 {b Request:} [POST /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+
 @param account_id Identifier.
 
 @param worker_id Identifier for the Worker, which can be ID or name.
@@ -2578,6 +2580,8 @@ Sends the request body as [multipart/form-data].
 Create a new deployment for a Preview.
 
 {b Request:} [POST /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
 
 @param account_id Identifier.
 
@@ -2624,7 +2628,7 @@ Get details about a specific preview deployment.
 
 {b Request:} [GET /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, IAM Test - Granular Workers Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 @param account_id Identifier.
 
@@ -2649,7 +2653,7 @@ Delete a preview deployment.
 
 {b Request:} [DELETE /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}/deployments/{deployment_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Admin, Individual Workers Admin, Workers Scripts Write.
+{b Accepted API token permissions} (at least one required){b :} Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
 
 @param account_id Identifier.
 

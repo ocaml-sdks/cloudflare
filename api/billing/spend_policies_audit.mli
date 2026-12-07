@@ -136,6 +136,8 @@ Returns the policy's evaluation history, newest first. At most one threshold-cro
 
 {b Request:} [GET /accounts/{account_id}/billing/spend-policies/{policy_id}/audit]
 
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
+
 @param account_id Identifies the Cloudflare account (account tag).
 
 @param policy_id Identifies the spend policy.

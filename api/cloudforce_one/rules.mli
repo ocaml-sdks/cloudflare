@@ -756,6 +756,8 @@ Returns all rules for an account with optional filtering.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
 @param account_id Cloudflare account ID.
 
 @param namespace Selects namespaces. Repeat the parameter to select multiple namespaces (for example, namespace=foo&namespace=bar).
@@ -777,6 +779,8 @@ Create a new detection rule.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/rules]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+
 @param account_id Cloudflare account ID. *)
 
 val delete_all :
@@ -786,6 +790,8 @@ val delete_all :
 Delete all rules in an account.
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/rules]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Cloudflare account ID. *)
 
@@ -808,6 +814,8 @@ val search :
 Search rules using hybrid, vector, keyword, or exact retrieval, backed by AI Search with a SQL fallback.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/search]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
 
 @param account_id Cloudflare account ID.
 
@@ -836,6 +844,8 @@ Validates rule syntax, name uniqueness, namespace, and metadata.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/rules/validate]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
 @param account_id Cloudflare account ID. *)
 
 val get :
@@ -845,6 +855,8 @@ val get :
 Get a single rule by ID.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/{id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
 
 @param account_id Cloudflare account ID.
 
@@ -862,6 +874,8 @@ Updates an existing rule.
 
 {b Request:} [PUT /accounts/{account_id}/cloudforce-one/rules/{id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+
 @param account_id Cloudflare account ID.
 
 @param id The unique identifier for the rule. *)
@@ -877,6 +891,8 @@ val delete :
 Delete an existing rule.
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/rules/{id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Cloudflare account ID.
 

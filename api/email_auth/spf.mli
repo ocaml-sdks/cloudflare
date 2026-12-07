@@ -198,6 +198,8 @@ Returns a recursive tree showing:
 
 {b Request:} [GET /zones/{zone_id}/email/auth/spf/inspect]
 
+{b Accepted API token permissions} (at least one required){b :} Email Security DMARC Reports Write, Email Security DMARC Reports Read, Zone Settings Write, Zone Settings Read.
+
 @param zone_id Zone identifier.
 
 @param id DNS record ID (rec_tag) to inspect *)

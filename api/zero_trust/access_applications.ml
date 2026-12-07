@@ -148,6 +148,20 @@ module End_user_destinations_item = struct
   let make ?overrides ~type_ () = { overrides; type_ }
 end
 
+module End_user_oauth_configuration_device_authorization = struct
+  type t = { enabled : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"End_user_oauth_configuration_device_authorization"
+      (fun enabled -> { enabled })
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
+end
+
 module End_user_oauth_configuration_dynamic_client_registration = struct
   type t = {
     allow_any_on_localhost : bool option;
@@ -205,6 +219,8 @@ end
 
 module End_user_oauth_configuration = struct
   type t = {
+    device_authorization :
+      End_user_oauth_configuration_device_authorization.t option;
     dynamic_client_registration :
       End_user_oauth_configuration_dynamic_client_registration.t option;
     enabled : bool option;
@@ -213,8 +229,12 @@ module End_user_oauth_configuration = struct
 
   let jsont =
     Jsont.Object.map ~kind:"End_user_oauth_configuration"
-      (fun dynamic_client_registration enabled grant ->
-        { dynamic_client_registration; enabled; grant })
+      (fun device_authorization dynamic_client_registration enabled grant ->
+        { device_authorization; dynamic_client_registration; enabled; grant })
+    |> Jsont.Object.mem "device_authorization"
+         (Jsont.option End_user_oauth_configuration_device_authorization.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_authorization)
     |> Jsont.Object.mem "dynamic_client_registration"
          (Jsont.option
             End_user_oauth_configuration_dynamic_client_registration.jsont)
@@ -229,8 +249,9 @@ module End_user_oauth_configuration = struct
          ~enc:(fun (r : t) -> r.grant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?dynamic_client_registration ?enabled ?grant () =
-    { dynamic_client_registration; enabled; grant }
+  let make ?device_authorization ?dynamic_client_registration ?enabled ?grant ()
+      =
+    { device_authorization; dynamic_client_registration; enabled; grant }
 end
 
 module App_response_end_user_application_type = struct
@@ -820,6 +841,8 @@ end
 
 module Oauth_configuration = struct
   type t = {
+    device_authorization :
+      End_user_oauth_configuration_device_authorization.t option;
     dynamic_client_registration :
       End_user_oauth_configuration_dynamic_client_registration.t option;
     enabled : bool option;
@@ -828,8 +851,12 @@ module Oauth_configuration = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Oauth_configuration"
-      (fun dynamic_client_registration enabled grant ->
-        { dynamic_client_registration; enabled; grant })
+      (fun device_authorization dynamic_client_registration enabled grant ->
+        { device_authorization; dynamic_client_registration; enabled; grant })
+    |> Jsont.Object.mem "device_authorization"
+         (Jsont.option End_user_oauth_configuration_device_authorization.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_authorization)
     |> Jsont.Object.mem "dynamic_client_registration"
          (Jsont.option
             End_user_oauth_configuration_dynamic_client_registration.jsont)
@@ -844,8 +871,9 @@ module Oauth_configuration = struct
          ~enc:(fun (r : t) -> r.grant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?dynamic_client_registration ?enabled ?grant () =
-    { dynamic_client_registration; enabled; grant }
+  let make ?device_authorization ?dynamic_client_registration ?enabled ?grant ()
+      =
+    { device_authorization; dynamic_client_registration; enabled; grant }
 end
 
 module Scim_config_authentication_http_basic = struct

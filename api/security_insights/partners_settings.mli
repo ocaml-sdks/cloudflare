@@ -78,6 +78,8 @@ Returns whether the account has enabled the selected partner integration and, if
 
 {b Request:} [GET /accounts/{account_id}/security-center/partners/{partner}/settings]
 
+{b Accepted API token permissions} (at least one required){b :} Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read.
+
 @param account_id Identifier.
 
 @param partner The partner integration identifier. *)
@@ -93,6 +95,8 @@ val update :
 Enables or disables the selected partner integration for the account. Enabling the integration for the first time also schedules an account scan for that partner. Disabling the integration will purge all partner integration-related data, including partner insights, shadow zones, and shadow hosts.
 
 {b Request:} [POST /accounts/{account_id}/security-center/partners/{partner}/settings]
+
+{b Accepted API token permissions} (at least one required){b :} Account Security Insights Partner Integrations Write.
 
 @param account_id Identifier.
 

@@ -25,6 +25,7 @@ end
 module Bgp = Bgp
 module Bots = Bots
 module Ct = Ct
+module Cves = Cves
 module Datasets = Datasets
 module Dns = Dns
 
@@ -74,4 +75,9 @@ module Traffic_anomalies = Traffic_anomalies
 (** The groups under [radar.verified-bots]. *)
 module Verified_bots = struct
   module Top = Verified_bots_top
+end
+
+(** The groups under [radar.zero-wire]. *)
+module Zero_wire = struct
+  module Briefings = Zero_wire_briefings
 end

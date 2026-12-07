@@ -92,6 +92,8 @@ Origin TLS Compliance Modes constrains the set of TLS key-exchange algorithms Cl
 
 {b Request:} [GET /zones/{zone_id}/settings/origin_tls_compliance_modes]
 
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param zone_id Identifier. *)
@@ -106,6 +108,8 @@ val update :
 Replace the entire set of TLS compliance modes for the zone with the list provided in the request body. PUT performs a full replace, not a merge — any modes not present in the request body are removed. The request body must be of the form [{"value": ["fips", "pqh"]}]. Currently supported modes are [fips] and [pqh]; an empty list clears the constraint. Future modes (e.g. [cnsa2]) may be added; clients should treat unknown values as opaque strings. Invalid mode values are rejected with a 4xx response.
 
 {b Request:} [PUT /zones/{zone_id}/settings/origin_tls_compliance_modes]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -122,6 +126,8 @@ Update the set of TLS compliance modes for the zone. PATCH performs a full repla
 
 {b Request:} [PATCH /zones/{zone_id}/settings/origin_tls_compliance_modes]
 
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Write.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param zone_id Identifier. *)
@@ -132,6 +138,8 @@ val delete : zone_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
 Delete the Origin TLS Compliance Modes setting for the zone, removing any configured compliance constraint. After deletion, Cloudflare's default behavior applies (no compliance filtering of the key-exchange algorithm list sent to the origin).
 
 {b Request:} [DELETE /zones/{zone_id}/settings/origin_tls_compliance_modes]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Write.
 
 {b Plans:} business, enterprise, free, pro.
 

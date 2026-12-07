@@ -668,7 +668,7 @@ Lists all instances of a workflow with their execution status.
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/instances]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -712,7 +712,7 @@ Retrieves logs and execution status for a specific workflow instance.
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -752,7 +752,7 @@ Creates a short-lived token for connecting to the workflow instance event WebSoc
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/subscribe/token]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro.
 

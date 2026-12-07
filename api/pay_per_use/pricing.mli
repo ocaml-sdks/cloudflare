@@ -31,7 +31,7 @@ module Ppu_price : sig
     expires_at : Ptime.t option;
         (** The exclusive per-agreement expiration timestamp. Publisher opt-out schedules it for the start of the next UTC month. When an active price is replaced, the previous price expires at the start of the next UTC day as the replacement becomes effective. Zone-wide grace is represented by the zone configuration expires_at instead. *)
     price_usd_microcents : int;
-        (** Price in microcents. 1 USD = 100,000,000 microcents. *)
+        (** Price of one use in microcents. 1 USD = 100,000,000 microcents. *)
     status : Ppu_price_status.t;
   }
 
@@ -55,6 +55,7 @@ module Ppu_operator_price : sig
     current_price : Ppu_price.t option;
         (** Accepted price active at the current time. *)
     default_price_usd_microcents : int;
+        (** The operator's default price of one use in microcents. *)
     name : string;
     operator_id : string;  (** Stable pay-per-use operator identifier. *)
     proposed_price : Ppu_price.t option;
@@ -93,7 +94,7 @@ end
 module Ppu_publisher_price_propose_request : sig
   type t = {
     price_usd_microcents : int64;
-        (** Price in microcents. Must be a multiple of 100,000 ($0.001) between $0.001 and $9,999.999. *)
+        (** Price of one use in microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. *)
   }
 
   val jsont : t Jsont.t
@@ -135,9 +136,11 @@ val list_operators :
   Ppu_operator_prices.t Cloudflare_runtime.op
 (** List pay-per-use operators.
 
-Lists a paginated set of enabled pay-per-use operators with verified names, matching billing classification, and their prices for a zone.
+Lists a paginated set of enabled pay-per-use operators with verified names and their prices for a zone.
 
 {b Request:} [GET /zones/{zone_id}/pay-per-use/operators]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
 
 @param zone_id zone id
 
@@ -153,9 +156,11 @@ val set_operator_price :
   Ppu_price.t option Cloudflare_runtime.op
 (** Set a pay-per-use operator price.
 
-Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications.
+Proposes a required price, withdraws a pending proposal, accepts an operator's default pay-per-use price, or resumes an accepted price before its scheduled expiry. Propose, accept_default, and resume require an enabled operator with a verified name, and an enabled publisher zone.
 
 {b Request:} [POST /zones/{zone_id}/pay-per-use/operators/{operator_id}/price]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Workers Routes Write.
 
 @param zone_id zone id
 
@@ -170,6 +175,8 @@ val opt_out_operator_price :
 Opts a zone out by scheduling the current accepted pay-per-use operator price to expire at the start of the next UTC month. Use the withdraw action for a pending proposal.
 
 {b Request:} [DELETE /zones/{zone_id}/pay-per-use/operators/{operator_id}/price]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Workers Routes Write.
 
 @param zone_id zone id
 

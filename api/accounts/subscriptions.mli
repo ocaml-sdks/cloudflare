@@ -605,6 +605,8 @@ Records a cancellation reason for an account subscription.
 val get :
   account_or_zone:Get_account_or_zone.t ->
   account_or_zone_id:string ->
+  ?page:int ->
+  ?per_page:int ->
   unit ->
   Subscription.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Subscriptions.
@@ -617,7 +619,11 @@ Lists all of an account or zone's subscriptions.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
+
+@param page Page number of paginated results.
+
+@param per_page Number of items per page. *)
 
 val create :
   account_or_zone:Get_account_or_zone.t ->

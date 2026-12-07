@@ -146,8 +146,6 @@ Generates time-limited URLs to view a remote browser session. Set [guardrails: {
 
 {b Request:} [POST /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/live_view]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
-
 {b Plans:} business, enterprise, free, pro.
 
 @param account_id Account ID.

@@ -18,8 +18,8 @@ module Local_uploads_configuration : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-replace}. *)
+module Replace_body : sig
   type t = {
     enabled : bool;  (** Whether to enable local uploads for this bucket. *)
   }
@@ -50,10 +50,10 @@ Gets the Local Uploads configuration for an R2 bucket. When enabled, object data
 
 @param bucket_name Name of the bucket. *)
 
-val update :
+val replace :
   account_id:string ->
   bucket_name:string ->
-  body:Update_body.t ->
+  body:Replace_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Set Local Uploads Configuration.

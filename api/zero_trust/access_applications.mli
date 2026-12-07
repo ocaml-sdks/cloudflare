@@ -88,6 +88,20 @@ module End_user_destinations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Settings for the OAuth 2.0 Device Authorization Grant ({{:https://datatracker.ietf.org/doc/html/rfc8628} RFC 8628}), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. *)
+module End_user_oauth_configuration_device_authorization : sig
+  type t = {
+    enabled : bool option;
+        (** Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to [false] if omitted. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Settings for OAuth dynamic client registration. *)
 module End_user_oauth_configuration_dynamic_client_registration : sig
   type t = {
@@ -140,6 +154,9 @@ end
 (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
 module End_user_oauth_configuration : sig
   type t = {
+    device_authorization :
+      End_user_oauth_configuration_device_authorization.t option;
+        (** Settings for the OAuth 2.0 Device Authorization Grant ({{:https://datatracker.ietf.org/doc/html/rfc8628} RFC 8628}), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. *)
     dynamic_client_registration :
       End_user_oauth_configuration_dynamic_client_registration.t option;
         (** Settings for OAuth dynamic client registration. *)
@@ -153,6 +170,7 @@ module End_user_oauth_configuration : sig
   (** JSON codec. *)
 
   val make :
+    ?device_authorization:End_user_oauth_configuration_device_authorization.t ->
     ?dynamic_client_registration:
       End_user_oauth_configuration_dynamic_client_registration.t ->
     ?enabled:bool ->
@@ -536,6 +554,9 @@ end
 (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
 module Oauth_configuration : sig
   type t = {
+    device_authorization :
+      End_user_oauth_configuration_device_authorization.t option;
+        (** Settings for the OAuth 2.0 Device Authorization Grant ({{:https://datatracker.ietf.org/doc/html/rfc8628} RFC 8628}), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. *)
     dynamic_client_registration :
       End_user_oauth_configuration_dynamic_client_registration.t option;
         (** Settings for OAuth dynamic client registration. *)
@@ -549,6 +570,7 @@ module Oauth_configuration : sig
   (** JSON codec. *)
 
   val make :
+    ?device_authorization:End_user_oauth_configuration_device_authorization.t ->
     ?dynamic_client_registration:
       End_user_oauth_configuration_dynamic_client_registration.t ->
     ?enabled:bool ->

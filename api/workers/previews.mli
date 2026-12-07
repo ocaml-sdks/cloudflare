@@ -476,7 +476,7 @@ List all Previews for a Worker.
 
 {b Request:} [GET /accounts/{account_id}/workers/workers/{worker_id}/previews]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, IAM Test - Granular Workers Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 @param account_id Identifier.
 
@@ -507,6 +507,8 @@ Create a new Preview for a Worker.
 
 {b Request:} [POST /accounts/{account_id}/workers/workers/{worker_id}/previews]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+
 @param account_id Identifier.
 
 @param worker_id Identifier for the Worker, which can be ID or name.
@@ -527,7 +529,7 @@ Get details about a specific Preview.
 
 {b Request:} [GET /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, IAM Test - Granular Workers Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 @param account_id Identifier.
 
@@ -573,6 +575,8 @@ val edit :
 Perform a partial update on a Preview, where omitted properties are left unchanged.
 
 {b Request:} [PATCH /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
 
 {b Merge patch:} [body] says what changes ([Edit_body.patch], or [Edit_body.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 

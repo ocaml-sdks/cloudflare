@@ -269,7 +269,7 @@ module Get_response = struct
     { created_at; description; name; schema; updated_at; uuid }
 end
 
-module Update_body = struct
+module Edit_body = struct
   type t = {
     description : string option;
     name : string option;
@@ -277,7 +277,7 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun description name schema ->
+    Jsont.Object.map ~kind:"Edit_body" (fun description name schema ->
         { description; name; schema })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -294,7 +294,7 @@ module Update_body = struct
   let make ?description ?name ?schema () = { description; name; schema }
 end
 
-module Update_response = Get_response
+module Edit_response = Get_response
 
 module Delete_response = struct
   type t = { uuid : string }
@@ -398,7 +398,7 @@ let get ~account_id ~category_uuid () =
          ])
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
-let update ~account_id ~category_uuid ~body () =
+let edit ~account_id ~category_uuid ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -408,8 +408,8 @@ let update ~account_id ~category_uuid ~body () =
            "/cloudforce-one/events/tag-categories/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id category_uuid);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Edit_response.jsont) ()
 
 let delete ~account_id ~category_uuid () =
   Cloudflare_runtime.make ~meth:`DELETE

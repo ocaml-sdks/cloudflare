@@ -55,10 +55,10 @@ module Split_tunnel_include : sig
   (** JSON codec. *)
 end
 
-(** An alternative of {!Split_tunnel_include_request.t}. *)
-module Include_split_tunnel_with_address_request : sig
+(** A Split Tunnel include entry. Only one of [address] or [host] can be provided. *)
+module Split_tunnel_include_request : sig
   type t = {
-    address : string;
+    address : string option;
         (** The address in CIDR format to include in the tunnel. If [address] is present, [host] must not be present.
 
 Example: [192.0.2.0/24]. *)
@@ -68,25 +68,7 @@ Example: [192.0.2.0/24]. *)
 Example: [Include testing domains in the tunnel].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : address:string -> ?description:string option -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** An alternative of {!Split_tunnel_include_request.t}. *)
-module Include_split_tunnel_with_host_request : sig
-  type t = {
-    description : string option option;
-        (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
-
-Example: [Include testing domains in the tunnel].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    host : string;
+    host : string option;
         (** The domain name to include in the tunnel. If [host] is present, [address] must not be present.
 
 Example: [*.example.com]. *)
@@ -95,21 +77,9 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string option -> host:string -> unit -> t
+  val make :
+    ?address:string -> ?description:string option -> ?host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Request body of {!val-update}. *)
-module Split_tunnel_include_request : sig
-  type t =
-    | Include_split_tunnel_with_address_request of
-        Include_split_tunnel_with_address_request.t
-    | Include_split_tunnel_with_host_request of
-        Include_split_tunnel_with_host_request.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end
 
 (** {1 Operations}

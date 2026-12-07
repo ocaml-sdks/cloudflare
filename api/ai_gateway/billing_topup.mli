@@ -727,7 +727,7 @@ val get_eligibility :
   Get_topup_eligibility_v2_result.t Cloudflare_runtime.op
 (** Get top-up eligibility.
 
-Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again. Answers 409 while this endpoint isn't available for the account yet.
+Reports whether the account can top up: its payment methods and whether each can pay for a top-up, whether a manual top-up is available and its limits, and the auto top-up state. Advisory only: every top-up checks again.
 
 {b Request:} [GET /accounts/{account_id}/ai-gateway/billing/topup/eligibility]
 
@@ -744,7 +744,7 @@ val eligibility :
   Get_topup_eligibility_result.t Cloudflare_runtime.op
 (** Check top-up eligibility (deprecated).
 
-Deprecated: use GET /topup/eligibility, which reads the account's payment methods itself. This endpoint keeps working while that one answers 409 for the account. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
+Deprecated: use GET /topup/eligibility, which reads the account's payment methods itself. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
 
 {b Request:} [POST /accounts/{account_id}/ai-gateway/billing/topup/eligibility]
 

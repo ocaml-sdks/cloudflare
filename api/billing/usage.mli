@@ -743,6 +743,8 @@ Returns billable usage data for the account. When no query parameters are provid
 
 {b Request:} [GET /accounts/{account_id}/billable-usage]
 
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
+
 {b Plans:} business, free, pro.
 
 @param account_id Identifies the Cloudflare account.
@@ -758,6 +760,8 @@ val get_info_v1 :
 Returns high-level usage information for the account, including coverage, and subscription metadata.
 
 {b Request:} [GET /accounts/{account_id}/billable-usage/info]
+
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
 
 {b Plans:} business, free, pro.
 
@@ -780,6 +784,8 @@ Each record represents one billable metric for one account on one day. This incl
 When [from] and [to] are omitted, defaults to the start of the current month through today. The maximum date range is 31 days.
 
 {b Request:} [GET /accounts/{account_id}/billable/usage]
+
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -822,6 +828,8 @@ Requests for [usage] that use [PERIOD] granularity return HTTP 400 when the unde
 
 {b Request:} [POST /accounts/{account_id}/billable/usage]
 
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param account_id Identifies the Cloudflare account. *)
@@ -839,6 +847,8 @@ Lists billable metrics available to the account through contracts and subscripti
 When [from] and [to] are omitted, the period defaults to the start of the current month through today. The maximum date range is 31 days.
 
 {b Request:} [GET /accounts/{account_id}/billable/usage/billable-metrics]
+
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
 
 {b Plans:} business, enterprise, free, pro.
 

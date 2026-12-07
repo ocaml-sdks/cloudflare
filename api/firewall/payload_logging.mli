@@ -58,7 +58,7 @@ Fetches the public key that payload logging uses to encrypt matched payloads for
 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
-val update :
+val replace :
   account_or_zone:Get_account_or_zone.t ->
   account_or_zone_id:string ->
   body:Payload_logging_key.t ->

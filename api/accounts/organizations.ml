@@ -9,6 +9,7 @@ module Organization_flags = struct
     account_deletion : string;
     account_migration : string;
     account_mobility : string;
+    enterprise_account_creation : string;
     enterprise_capability : string;
     member_management : string;
     sub_org_creation : string;
@@ -22,6 +23,7 @@ module Organization_flags = struct
         account_deletion
         account_migration
         account_mobility
+        enterprise_account_creation
         enterprise_capability
         member_management
         sub_org_creation
@@ -32,6 +34,7 @@ module Organization_flags = struct
           account_deletion;
           account_migration;
           account_mobility;
+          enterprise_account_creation;
           enterprise_capability;
           member_management;
           sub_org_creation;
@@ -51,6 +54,9 @@ module Organization_flags = struct
     |> Jsont.Object.mem "account_mobility"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.account_mobility)
+    |> Jsont.Object.mem "enterprise_account_creation"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.enterprise_account_creation)
     |> Jsont.Object.mem "enterprise_capability"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.enterprise_capability)
@@ -64,13 +70,15 @@ module Organization_flags = struct
 
   let make ~account_creation ~account_creation_applies_tenant_defaults
       ~account_deletion ~account_migration ~account_mobility
-      ~enterprise_capability ~member_management ~sub_org_creation () =
+      ~enterprise_account_creation ~enterprise_capability ~member_management
+      ~sub_org_creation () =
     {
       account_creation;
       account_creation_applies_tenant_defaults;
       account_deletion;
       account_migration;
       account_mobility;
+      enterprise_account_creation;
       enterprise_capability;
       member_management;
       sub_org_creation;

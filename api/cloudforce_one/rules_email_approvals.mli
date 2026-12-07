@@ -847,6 +847,8 @@ Validates and compiles a complete structured email rule, then creates an immutab
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/rules/structured/approvals/{id}/resubmit]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+
 @param account_id Cloudflare account ID.
 
 @param id The unique identifier for the approval.

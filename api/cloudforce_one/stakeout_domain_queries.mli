@@ -62,7 +62,7 @@ Creates a saved domain query that matches domain names against your brand patter
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val update :
   account_id:string ->
@@ -76,7 +76,7 @@ Replaces a saved domain query's tag and patterns. [tag] and [string_matches] are
 
 {b Request:} [PATCH /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries/{query_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write.
 
 @param query_id ID of the domain query. *)
 
@@ -88,6 +88,6 @@ Deletes a saved domain query. The query stops matching new domains and generatin
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries/{query_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write.
 
 @param query_id ID of the domain query. *)

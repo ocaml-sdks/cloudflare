@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** Type of the [scopes] parameter of {!val-list}. *)
+(** Type of the [scopes] member of {!Secret_object.t}. *)
 module Inheritable_scopes_item : sig
   type t =
     | Workers
@@ -13,6 +13,7 @@ module Inheritable_scopes_item : sig
     | Access
     | Containers
     | Websearch
+    | Agents
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -118,6 +119,28 @@ module List_order : sig
     | Created
     | Modified
     | Status
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [scopes] parameter of {!val-list}. *)
+module List_scopes_item : sig
+  type t =
+    | Workers
+    | Ai_gateway
+    | Dex
+    | Access
+    | Containers
+    | Websearch
+    | Agents
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -250,7 +273,7 @@ val list :
   ?per_page:int ->
   ?search:string ->
   ?order:List_order.t ->
-  ?scopes:Inheritable_scopes_item.t list ->
+  ?scopes:List_scopes_item.t list ->
   unit ->
   Secret_object.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List store secrets.

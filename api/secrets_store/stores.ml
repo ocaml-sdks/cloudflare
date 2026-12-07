@@ -77,7 +77,7 @@ module Create_store_object = struct
   let make ~name () = { name }
 end
 
-let list ~account_id ?direction ?page ?per_page ?order () =
+let list ~account_id ?direction ?page ?per_page ?order ?search () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -94,6 +94,7 @@ let list ~account_id ?direction ?page ?per_page ?order () =
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
+           Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
          ])
     ~paging:
       {

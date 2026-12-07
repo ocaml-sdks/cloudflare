@@ -97,6 +97,6 @@ Gets the billing history for an account.
 
 @param page Page number of paginated results.
 
-@param per_page Number of items per page.
+@param per_page Number of items per page. Values above 50 are capped at 50.
 
 @param status Filter billing history by status. *)

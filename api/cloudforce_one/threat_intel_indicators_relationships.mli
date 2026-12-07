@@ -202,8 +202,8 @@ Example: [related-to]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
     confidence : int option option;
         (** Updated confidence. null clears it.
@@ -296,12 +296,12 @@ Creates a relationship from an indicator to an event or tag ([targetType]). Rela
 
 @param indicator_id Indicator UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   dataset_id:string ->
   indicator_id:string ->
   rel_uuid:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Update an indicator relationship.

@@ -102,6 +102,7 @@ val list :
   ?page:int ->
   ?per_page:int ->
   ?order:List_order.t ->
+  ?search:string ->
   unit ->
   Store_object.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List account stores.
@@ -122,7 +123,9 @@ Lists account stores from an eventually consistent projection. Returns retryable
 
 @param per_page Number of objects to return per page.
 
-@param order Order stores by values in the given field. *)
+@param order Order stores by values in the given field.
+
+@param search Search stores using a filter string, filtering across name. *)
 
 val create :
   account_id:string ->

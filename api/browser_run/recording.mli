@@ -44,7 +44,7 @@ Returns the recording data for a given session as a dictionary of events per tar
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/recording/{session_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
 
 {b Plans:} business, enterprise, free, pro.
 

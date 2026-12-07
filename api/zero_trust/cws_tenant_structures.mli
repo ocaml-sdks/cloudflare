@@ -193,6 +193,8 @@ Returns a paginated list of tenant structures in the account.
 
 {b Request:} [GET /accounts/{account_id}/cws/tenant-structures]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param cursor Pagination cursor from previous response
@@ -218,6 +220,8 @@ Creates an empty tenant hierarchy for the selected cloud application.
 
 {b Request:} [POST /accounts/{account_id}/cws/tenant-structures]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string) *)
 
 val get :
@@ -230,6 +234,8 @@ val get :
 Returns the tenant structure with the specified ID.
 
 {b Request:} [GET /accounts/{account_id}/cws/tenant-structures/{structure_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
 
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 

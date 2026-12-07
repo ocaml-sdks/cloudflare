@@ -4,9 +4,59 @@
 
 (** {1 Types} *)
 
+(** Beta. Article stats of the feed, counted when the feed is read. *)
+module List_result_feeds_item_articles : sig
+  type t = {
+    last_fetched_at : Ptime.t option;
+        (** When the feed's newest stored article was fetched. Null when it has none. *)
+    total : int;  (** Number of the feed's stored articles. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?last_fetched_at:Ptime.t -> total:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [issues] member of {!List_result_feeds_item.t}. *)
+module List_result_feeds_item_issues_item : sig
+  type t = {
+    code : string;
+        (** Issue code. Known values: [feed_forbidden]: the feed's site denied access to the feed. [feed_not_found]: the feed URL returns not found or gone. [feed_unreadable]: the response is not a readable RSS or Atom feed, or is too large. [feed_unreachable]: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. [content_blocked]: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.
+
+Example: [feed_forbidden]. *)
+    message : string;  (** A general, human-readable description of the issue. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : code:string -> message:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Beta. Polling health of the feed. *)
+module List_result_feeds_item_poll : sig
+  type t = {
+    consecutive_failures : int;
+        (** Failed polls since the last success. 0 after a successful poll. *)
+    last_success_at : Ptime.t option;
+        (** When a poll of the feed last succeeded. Null when none has. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : consecutive_failures:int -> ?last_success_at:Ptime.t -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [feeds] member of {!List_result.t}. *)
 module List_result_feeds_item : sig
   type t = {
+    articles : List_result_feeds_item_articles.t;
+        (** Beta. Article stats of the feed, counted when the feed is read. *)
     category_id : string option;
         (** Feed category identifier. Null when unset. *)
     category_name : string option;
@@ -17,7 +67,11 @@ module List_result_feeds_item : sig
     display_name : string option;
     enabled : bool;
     id : string;
+    issues : List_result_feeds_item_issues_item.t list;
+        (** Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled. *)
     last_polled_at : string option;
+    poll : List_result_feeds_item_poll.t;
+        (** Beta. Polling health of the feed. *)
     poll_interval_s : int;
     source_type : string;
         (** [custom] for a feed added by URL, [curated] for a curated catalog feed.
@@ -39,6 +93,7 @@ Example: [active]. *)
   (** JSON codec. *)
 
   val make :
+    articles:List_result_feeds_item_articles.t ->
     ?category_id:string ->
     ?category_name:string ->
     created_at:string ->
@@ -46,7 +101,9 @@ Example: [active]. *)
     ?display_name:string ->
     enabled:bool ->
     id:string ->
+    issues:List_result_feeds_item_issues_item.t list ->
     ?last_polled_at:string ->
+    poll:List_result_feeds_item_poll.t ->
     poll_interval_s:int ->
     source_type:string ->
     status:string ->
@@ -177,6 +234,8 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
+    articles : List_result_feeds_item_articles.t;
+        (** Beta. Article stats of the feed, counted when the feed is read. *)
     category_id : string option;
         (** Feed category identifier. Null when unset. *)
     category_name : string option;
@@ -187,7 +246,11 @@ module Create_result : sig
     display_name : string option;
     enabled : bool;
     id : string;
+    issues : List_result_feeds_item_issues_item.t list;
+        (** Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled. *)
     last_polled_at : string option;
+    poll : List_result_feeds_item_poll.t;
+        (** Beta. Polling health of the feed. *)
     poll_interval_s : int;
     source_type : string;
         (** [custom] for a feed added by URL, [curated] for a curated catalog feed.
@@ -209,6 +272,7 @@ Example: [active]. *)
   (** JSON codec. *)
 
   val make :
+    articles:List_result_feeds_item_articles.t ->
     ?category_id:string ->
     ?category_name:string ->
     created_at:string ->
@@ -216,7 +280,9 @@ Example: [active]. *)
     ?display_name:string ->
     enabled:bool ->
     id:string ->
+    issues:List_result_feeds_item_issues_item.t list ->
     ?last_polled_at:string ->
+    poll:List_result_feeds_item_poll.t ->
     poll_interval_s:int ->
     source_type:string ->
     status:string ->
@@ -289,8 +355,8 @@ module Poll_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
     category_id : Create_body_category_id.t option option;
         (** One of the predefined Threat Signals feed categories; see GET /:account_id/v2/threat-signals/categories.
@@ -327,11 +393,64 @@ module Update_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-module Update_result = Create_result
-(** Response of {!val-update}. *)
+module Edit_result = Create_result
+(** Response of {!val-edit}. *)
 
-module Delete_result = Create_result
 (** Response of {!val-delete}. *)
+module Delete_result : sig
+  type t = {
+    category_id : string option;
+        (** Feed category identifier. Null when unset. *)
+    category_name : string option;
+        (** Display name of the feed category. Null when unset or unresolvable. *)
+    created_at : string;
+    curated_feed_id : string option;
+        (** Curated catalog feed this subscription was created from. Null for custom feeds. *)
+    display_name : string option;
+    enabled : bool;
+    id : string;
+    last_polled_at : string option;
+    poll_interval_s : int;
+    source_type : string;
+        (** [custom] for a feed added by URL, [curated] for a curated catalog feed.
+
+Example: [custom]. *)
+    status : string;
+        (** Polling health: [active], or [error] after a failed poll.
+
+Example: [active]. *)
+    subscribed_at : string option;
+    tagging_enabled : bool;
+        (** When enabled, new articles from this feed are tagged automatically by AI. Changes apply to articles processed afterwards. *)
+    title : string option;
+    updated_at : string;
+    url : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?category_id:string ->
+    ?category_name:string ->
+    created_at:string ->
+    ?curated_feed_id:string ->
+    ?display_name:string ->
+    enabled:bool ->
+    id:string ->
+    ?last_polled_at:string ->
+    poll_interval_s:int ->
+    source_type:string ->
+    status:string ->
+    ?subscribed_at:string ->
+    tagging_enabled:bool ->
+    ?title:string ->
+    updated_at:string ->
+    url:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
 
 (** {1 Operations}
 
@@ -363,9 +482,9 @@ Lists the account's Threat Signals feed subscriptions.
 
 @param limit Optional 1–100 alias for per_page. When provided, limit takes precedence.
 
-@param sort Sort by created_at, title, category, or url. Prefix the field with - for descending order; defaults to -created_at.
+@param sort Sort by created_at, title, category (the category's display name), or url. Prefix the field with - for descending order; defaults to -created_at.
 
-@param category Exact feed-category filter, up to 100 characters. Omit to include all categories.
+@param category Exact feed-category filter, up to 100 characters: a feed's [category_id] from the feed categories list, or the legacy free-form category of an older feed. Omit to include all categories.
 
 @param source_type Filter by curated or custom feed source. Omit to include both source types.
 
@@ -401,12 +520,12 @@ Starts an immediate poll of one or all Threat Signals feeds.
 
 @param feed_id UUID of a specific feed to poll, or "all" to poll all feeds. Omit or pass "all" for all feeds. *)
 
-val update :
+val edit :
   account_id:string ->
   feed_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Update Threat Signals feed.
 
 Updates a Threat Signals feed subscription.

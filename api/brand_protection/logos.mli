@@ -146,7 +146,7 @@ Lists the account's saved logo queries. Set [id] to return a single query object
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
 
 @param id ID of a logo query. When set, [result] is that single query object instead of an array.
 
@@ -160,7 +160,7 @@ Uploads a logo and creates a saved logo query that finds visually similar images
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val delete_account_2 :
   account_id:string -> query_id:string -> unit -> unit Cloudflare_runtime.op
@@ -170,6 +170,6 @@ Permanently deletes a saved logo query and all of its matches. If the query does
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/queries/{query_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write.
 
 @param query_id ID of the logo query. *)

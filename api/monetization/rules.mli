@@ -228,6 +228,8 @@ Returns the currently deployed Payment Required rules for a zone. A zone with no
 
 {b Request:} [GET /zones/{zone_id}/monetization/rules]
 
+{b Accepted API token permissions} (at least one required){b :} Payments Gateway Write, Payments Gateway Read.
+
 @param zone_id The unique ID of the zone. *)
 
 val update :
@@ -241,6 +243,8 @@ Replaces the zone's Payment Required ruleset with the submitted desired state. S
 
 {b Request:} [PUT /zones/{zone_id}/monetization/rules]
 
+{b Accepted API token permissions} (at least one required){b :} Payments Gateway Write.
+
 @param zone_id The unique ID of the zone. *)
 
 val delete_all :
@@ -250,6 +254,8 @@ val delete_all :
 Removes every Payment Required rule from the zone. Any rules the service does not own are preserved. Deleting a zone with no payment rules is a no-op. Returns the resulting (empty) rule collection.
 
 {b Request:} [DELETE /zones/{zone_id}/monetization/rules]
+
+{b Accepted API token permissions} (at least one required){b :} Payments Gateway Write.
 
 @param zone_id The unique ID of the zone. *)
 
@@ -263,6 +269,8 @@ val get :
 Returns a single Payment Required rule identified by its ID.
 
 {b Request:} [GET /zones/{zone_id}/monetization/rules/{rule_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Payments Gateway Write, Payments Gateway Read.
 
 @param zone_id The unique ID of the zone.
 
@@ -280,6 +288,8 @@ Applies a partial update to a single Payment Required rule. Only the fields pres
 
 {b Request:} [PATCH /zones/{zone_id}/monetization/rules/{rule_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Payments Gateway Write.
+
 @param zone_id The unique ID of the zone.
 
 @param rule_id The unique ID of the payment rule. *)
@@ -294,6 +304,8 @@ val delete :
 Removes a single Payment Required rule identified by its ID. Every other rule is preserved. Returns the resulting rule collection.
 
 {b Request:} [DELETE /zones/{zone_id}/monetization/rules/{rule_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Payments Gateway Write.
 
 @param zone_id The unique ID of the zone.
 

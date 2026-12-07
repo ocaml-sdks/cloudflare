@@ -105,7 +105,7 @@ Submit an image and find the n closest matches from the scanned images index wit
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/search]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write.
 
 @param show_historic Include scanned images without domain metadata (historic data). Default: false (only show images with domain)
 
@@ -121,7 +121,7 @@ Returns the number of saved domain and logo queries in the account. This is the 
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/total-queries]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read. *)
 
 (** {1 Subgroups} *)
 

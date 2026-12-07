@@ -718,7 +718,7 @@ module Get_response = Create_response
 (** Response of {!val-get}. *)
 
 (** Tag-level TLP marking. Omit to preserve existing. Cannot be cleared to null. *)
-module Update_body_tlp : sig
+module Edit_body_tlp : sig
   type t =
     | Red
     | Amber
@@ -739,8 +739,8 @@ module Update_body_tlp : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
     active_duration : Create_body_active_duration.t option;
     actor_category : Create_body_active_duration.t option;
@@ -777,7 +777,7 @@ Example: [2024-01-15T00:00:00Z]. *)
     properties : Jsont.json option;
         (** Custom field values blob. When omitted, the existing value is preserved. When provided, performs a shallow per-key merge over the stored value (unmentioned keys are retained). Setting an individual key to null deletes that key. Validation runs against the merged result, so a partial update may omit a schema-required key if the stored value supplies it. *)
     sophistication_level : Create_body_active_duration.t option;
-    tlp : Update_body_tlp.t option;
+    tlp : Edit_body_tlp.t option;
         (** Tag-level TLP marking. Omit to preserve existing. Cannot be cleared to null.
 
 Example: [amber]. *)
@@ -809,15 +809,15 @@ Example: [amber]. *)
     ?priority:Create_body_priority.t ->
     ?properties:Jsont.json ->
     ?sophistication_level:Create_body_active_duration.t ->
-    ?tlp:Update_body_tlp.t ->
+    ?tlp:Edit_body_tlp.t ->
     ?value:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -894,12 +894,12 @@ Returns a tag by its UUID, including its custom fields ([properties]). Tags mark
 
 @param tag_uuid Tag UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   tag_uuid:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update a tag.
 
 Updates the given fields of a tag and returns the complete tag.

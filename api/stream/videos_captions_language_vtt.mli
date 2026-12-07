@@ -20,7 +20,7 @@ Return WebVTT captions for a provided language.
 
 {b Request:} [GET /accounts/{account_id}/stream/{identifier}/captions/{language}/vtt]
 
-{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Stream Write, Stream Read.
 
 @param account_id Identifier.
 

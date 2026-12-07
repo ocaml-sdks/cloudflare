@@ -41,7 +41,7 @@ module Direct_upload_request = struct
     max_duration_seconds : int;
     meta : Jsont.json option;
     require_signed_urls : bool option;
-    scheduled_deletion : Ptime.t option;
+    scheduled_deletion : Ptime.t option option;
     thumbnail_timestamp_pct : float option;
     watermark : Watermark_at_upload.t option;
   }
@@ -96,7 +96,7 @@ module Direct_upload_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "scheduledDeletion"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "thumbnailTimestampPct" (Jsont.option Jsont.number)

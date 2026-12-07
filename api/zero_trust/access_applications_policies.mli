@@ -1411,7 +1411,7 @@ Converts an application-scoped policy to a reusable policy. The policy will no l
 
 {b Request:} [PUT /accounts/{account_id}/access/apps/{app_id}/policies/{policy_id}/make_reusable]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Policy Admin, Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
+{b Accepted API token permissions} (at least one required){b :} Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
 
 @param account_id Identifier.
 

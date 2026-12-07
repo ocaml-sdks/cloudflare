@@ -2398,6 +2398,8 @@ Example: [true]. *)
         (** Whether to disable Cloudflare Apps.
 
 {b Deprecated.} *)
+    disable_google_tag_gateway : bool option;
+        (** Whether to disable Google tag gateway for advertisers. *)
     disable_pay_per_crawl : bool option;
         (** Whether to disable Pay Per Crawl. *)
     disable_rum : bool option;
@@ -2484,6 +2486,7 @@ Example: [["c2pa","mcp-server-client"]]. *)
     ?bic:bool ->
     ?content_converter:bool ->
     ?disable_apps:bool ->
+    ?disable_google_tag_gateway:bool ->
     ?disable_pay_per_crawl:bool ->
     ?disable_rum:bool ->
     ?disable_zaraz:bool ->

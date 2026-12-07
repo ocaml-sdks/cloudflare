@@ -711,6 +711,8 @@ Returns structured email rules.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/structured]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
 @param account_id Cloudflare account ID. *)
 
 val create :
@@ -723,6 +725,8 @@ val create :
 Create a structured email rule.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/rules/structured]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Cloudflare account ID. *)
 
@@ -737,6 +741,8 @@ Validates structured email rule syntax and metadata.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/rules/structured/validate]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+
 @param account_id Cloudflare account ID. *)
 
 val get :
@@ -746,6 +752,8 @@ val get :
 Get a structured email rule by ID.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/structured/{id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
 
 @param account_id Cloudflare account ID.
 
@@ -775,6 +783,8 @@ Delete an existing structured email rule.
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/rules/structured/{id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+
 @param account_id Cloudflare account ID.
 
 @param id The unique identifier for the rule. *)
@@ -790,6 +800,8 @@ val test :
 Test a structured email rule against sample email JSON.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/rules/structured/{id}/test]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Cloudflare account ID.
 

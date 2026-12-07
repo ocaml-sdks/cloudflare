@@ -295,8 +295,8 @@ val list :
   account_id:string ->
   project_type:string ->
   request_id:string ->
-  ?page:string ->
-  ?per_page:string ->
+  ?page:int ->
+  ?per_page:int ->
   unit ->
   List_response.t Cloudflare_runtime.op
 (** List messages for an RFI request.

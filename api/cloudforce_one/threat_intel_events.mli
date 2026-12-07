@@ -969,8 +969,8 @@ module Graphql_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [raw] member of {!Bulk_update_body_updates.t}. *)
-module Bulk_update_body_updates_raw : sig
+(** Type of the [raw] member of {!Bulk_edit_body_updates.t}. *)
+module Bulk_edit_body_updates_raw : sig
   type t = {
     data : Jsont.json option option;
         (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
@@ -987,7 +987,7 @@ module Bulk_update_body_updates_raw : sig
 end
 
 (** Fields to update on all specified events. All fields including 'insight' are supported, except 'date' which requires shard migration. *)
-module Bulk_update_body_updates : sig
+module Bulk_edit_body_updates : sig
   type t = {
     attacker : string option option;
         (** Example: [Flying Yeti].
@@ -1002,7 +1002,7 @@ module Bulk_update_body_updates : sig
     indicator_type : string option;  (** Example: [domain]. *)
     insight : string option;
         (** Example: [This event indicates a potential phishing campaign]. *)
-    raw : Bulk_update_body_updates_raw.t option;
+    raw : Bulk_edit_body_updates_raw.t option;
     target_country : string option;  (** Example: [US]. *)
     target_industry : string option;  (** Example: [Insurance]. *)
     tlp : string option;  (** Example: [amber]. *)
@@ -1020,7 +1020,7 @@ module Bulk_update_body_updates : sig
     ?indicator:string ->
     ?indicator_type:string ->
     ?insight:string ->
-    ?raw:Bulk_update_body_updates_raw.t ->
+    ?raw:Bulk_edit_body_updates_raw.t ->
     ?target_country:string ->
     ?target_industry:string ->
     ?tlp:string ->
@@ -1029,8 +1029,8 @@ module Bulk_update_body_updates : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-bulk_update}. *)
-module Bulk_update_body : sig
+(** Request body of {!val-bulk_edit}. *)
+module Bulk_edit_body : sig
   type t = {
     dataset_id : string;
         (** Dataset ID containing the events to update. Required to prevent cross-account modifications.
@@ -1040,7 +1040,7 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
         (** List of event UUIDs to update (1-100)
 
 Example: [["uuid-1","uuid-2","uuid-3"]]. *)
-    updates : Bulk_update_body_updates.t;
+    updates : Bulk_edit_body_updates.t;
         (** Fields to update on all specified events. All fields including 'insight' are supported, except 'date' which requires shard migration. *)
   }
 
@@ -1050,14 +1050,14 @@ Example: [["uuid-1","uuid-2","uuid-3"]]. *)
   val make :
     dataset_id:string ->
     event_ids:string list ->
-    updates:Bulk_update_body_updates.t ->
+    updates:Bulk_edit_body_updates.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [failures] member of {!Bulk_update_response.t}. *)
-module Bulk_update_response_failures_item : sig
+(** Type of the [failures] member of {!Bulk_edit_response.t}. *)
+module Bulk_edit_response_failures_item : sig
   type t = {
     error : string;  (** Example: [Event not found]. *)
     event_id : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
@@ -1070,11 +1070,11 @@ module Bulk_update_response_failures_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-bulk_update}. *)
-module Bulk_update_response : sig
+(** Response of {!val-bulk_edit}. *)
+module Bulk_edit_response : sig
   type t = {
     failed_count : float;  (** Example: [1]. *)
-    failures : Bulk_update_response_failures_item.t list option;
+    failures : Bulk_edit_response_failures_item.t list option;
         (** List of events that failed to update with error messages *)
     updated_count : float;  (** Example: [5]. *)
   }
@@ -1084,7 +1084,7 @@ module Bulk_update_response : sig
 
   val make :
     failed_count:float ->
-    ?failures:Bulk_update_response_failures_item.t list ->
+    ?failures:Bulk_edit_response_failures_item.t list ->
     updated_count:float ->
     unit ->
     t
@@ -1111,7 +1111,7 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
     indicator : string option;  (** Example: [domain2.com]. *)
     indicator_type : string option;  (** Example: [domain]. *)
     insight : string option;  (** Example: [new insight]. *)
-    raw : Bulk_update_body_updates_raw.t option;
+    raw : Bulk_edit_body_updates_raw.t option;
     target_country : string option;  (** Example: [US]. *)
     target_industry : string option;  (** Example: [Insurance]. *)
     tlp : string option;  (** Example: [amber]. *)
@@ -1131,7 +1131,7 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
     ?indicator:string ->
     ?indicator_type:string ->
     ?insight:string ->
-    ?raw:Bulk_update_body_updates_raw.t ->
+    ?raw:Bulk_edit_body_updates_raw.t ->
     ?target_country:string ->
     ?target_industry:string ->
     ?tlp:string ->
@@ -1143,11 +1143,11 @@ end
 module Replace_response = Create_response
 (** Response of {!val-replace}. *)
 
-module Update_body = Replace_body
-(** Request body of {!val-update}. *)
+module Edit_body = Replace_body
+(** Request body of {!val-edit}. *)
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -1338,7 +1338,7 @@ Moves events to the dataset given by [destDatasetId] and removes them from the s
 
 @param keep_raw_data If true, copies raw data to the destination dataset. Default is false (raw data is stripped/not copied). Raw data is always deleted from the source. *)
 
-val delete :
+val bulk_delete :
   account_id:string ->
   dataset_id:string ->
   event_ids:string list ->
@@ -1370,11 +1370,11 @@ Runs a GraphQL aggregation query over events. Supports grouping by multiple fiel
 
 @param account_id Account ID. *)
 
-val bulk_update :
+val bulk_edit :
   account_id:string ->
-  body:Bulk_update_body.t ->
+  body:Bulk_edit_body.t ->
   unit ->
-  Bulk_update_response.t Cloudflare_runtime.op
+  Bulk_edit_response.t Cloudflare_runtime.op
 (** Update events in bulk.
 
 Applies the same field values to up to 100 events in one dataset. The [date] field can't be changed in bulk.
@@ -1403,12 +1403,12 @@ Updates the given fields of an event and leaves the other fields unchanged. [dat
 
 @param event_id Event UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   event_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update an event.
 
 Updates the given fields of an event and leaves the other fields unchanged. [datasetId] is required.

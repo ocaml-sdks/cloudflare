@@ -3621,9 +3621,7 @@ module Update_multipart_body = struct
           Cloudflare_runtime.Multipart.json "metadata"
             Update_multipart_body_metadata.jsont r.metadata;
         ];
-        Stdlib.List.map
-          (Cloudflare_runtime.Multipart.by_filename "files")
-          r.files;
+        Stdlib.List.map (fun v -> ("files", v)) r.files;
       ]
 
   let make ?(files = []) ~metadata () = { files; metadata }

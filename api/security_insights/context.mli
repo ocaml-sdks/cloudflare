@@ -19,4 +19,6 @@ Returns the full context payload for an insight. This endpoint is used for insig
 
 {b Request:} [GET /accounts/{account_id}/security-center/insights/{issue_id}/context]
 
+{b Accepted API token permissions} (at least one required){b :} Account Security Center Insights Write, Account Security Center Insights Read.
+
 @param account_id Identifier. *)

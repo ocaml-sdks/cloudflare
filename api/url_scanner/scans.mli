@@ -1234,6 +1234,10 @@ module Get_response_meta_processors_agent_readiness_checks_content_accessibility
     markdown_negotiation :
       Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
       .t;
+    search_for_agents :
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t
+      option;
   }
 
   val jsont : t Jsont.t
@@ -1241,6 +1245,9 @@ module Get_response_meta_processors_agent_readiness_checks_content_accessibility
 
   val make :
     markdown_negotiation:
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t ->
+    ?search_for_agents:
       Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
       .t ->
     unit ->

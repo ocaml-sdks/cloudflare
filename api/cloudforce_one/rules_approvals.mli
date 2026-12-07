@@ -746,6 +746,8 @@ Returns rule approvals with optional status, revision, reviewer-scope, and mutat
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/approvals]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
 @param account_id Cloudflare account ID.
 
 @param status Selects approval statuses. Repeat the parameter to OR-match statuses (for example, status=pending&status=rejected). Use status=all alone to disable status filtering.
@@ -769,6 +771,8 @@ Get a single rule approval with current rule data.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/approvals/{id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
 @param account_id Cloudflare account ID.
 
 @param id The unique identifier for the approval. *)
@@ -780,6 +784,8 @@ val cancel :
 Cancel a pending rule approval. Only its original requester may cancel it.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/rules/approvals/{id}/cancel]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Cloudflare account ID.
 
@@ -796,6 +802,8 @@ val resubmit :
 Create a new pending revision from a rejected rule approval. Only the original requester may resubmit the latest revision.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/rules/approvals/{id}/resubmit]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Cloudflare account ID.
 

@@ -706,7 +706,7 @@ let create_cancel_reason ~account_id ~subscription_identifier ~body () =
          (Cloudflare_runtime.result_jsont Cancel_reason.jsont))
     ()
 
-let get ~account_or_zone ~account_or_zone_id () =
+let get ~account_or_zone ~account_or_zone_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -718,11 +718,17 @@ let get ~account_or_zone ~account_or_zone_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/subscriptions";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
     ~paging:
       {
         Cloudflare_runtime.default_paging with
         cursor_param = Stdlib.Option.None;
-        page_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }
     ~response:

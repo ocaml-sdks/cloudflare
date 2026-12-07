@@ -417,7 +417,7 @@ Lists domains that matched one or more saved domain queries, most recently match
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
 
 @param offset Number of matches to skip, for pagination. Defaults to 0.
 
@@ -448,4 +448,4 @@ Dismisses or undismisses up to 100 domain matches in one request and returns a r
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches/bulk-dismiss]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)

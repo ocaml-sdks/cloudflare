@@ -55,4 +55,6 @@ Get DFP managed rule metadata (name and description) from YARA rules.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/managed]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
 @param account_id Cloudflare account ID. *)

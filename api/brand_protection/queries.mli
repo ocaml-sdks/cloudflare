@@ -280,7 +280,7 @@ Lists the account's saved domain queries, most recently updated first. Set [id] 
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/queries]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
 
 @param id ID of a domain query. When set, [result] is that single query object instead of an array, and [page] and [per_page] are ignored.
 
@@ -300,7 +300,7 @@ Marks a matched domain as dismissed for one domain query. Dismissals are per que
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/queries/{query_id}/matches/{domain_id}/dismiss]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write.
 
 @param query_id ID of the domain query that the match belongs to.
 
@@ -318,7 +318,7 @@ Removes the dismissed status from a matched domain for one domain query. Undismi
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/queries/{query_id}/matches/{domain_id}/undismiss]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write.
 
 @param query_id ID of the domain query that the match belongs to.
 

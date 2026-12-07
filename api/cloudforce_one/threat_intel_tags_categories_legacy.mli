@@ -226,7 +226,7 @@ val update :
   Update_response.t Cloudflare_runtime.op
 (** Update a tag category (legacy).
 
-Legacy. Use [threat-intel tags categories update] ([PATCH /events/tag-categories/{category_uuid}]) instead. Available through 2026-11-28.
+Legacy. Use [threat-intel tags categories edit] ([PATCH /events/tag-categories/{category_uuid}]) instead. Available through 2026-11-28.
 
 {b Request:} [PATCH /accounts/{account_id}/cloudforce-one/events/tags/categories/{category_uuid}]
 

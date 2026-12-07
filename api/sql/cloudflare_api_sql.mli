@@ -116,7 +116,7 @@ module Sql_query_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [statistics] member of {!Sql_query_response.t}. *)
+(** Execution statistics. All counters are zero for queries authorized through Worker script grants. *)
 module Sql_query_statistics : sig
   type t = {
     bytes_read : int64;
@@ -141,6 +141,7 @@ module Sql_query_response : sig
         (** Query result rows keyed by the selected column names. *)
     rows : int64;  (** Number of rows in [data]. *)
     statistics : Sql_query_statistics.t;
+        (** Execution statistics. All counters are zero for queries authorized through Worker script grants. *)
   }
 
   val jsont : t Jsont.t
@@ -175,6 +176,7 @@ module Click_house_json_query_response : sig
     rows_before_limit_at_least : int64;
         (** ClickHouse pre-limit count, or rows when unavailable. *)
     statistics : Sql_query_statistics.t;
+        (** Execution statistics. All counters are zero for queries authorized through Worker script grants. *)
   }
 
   val jsont : t Jsont.t

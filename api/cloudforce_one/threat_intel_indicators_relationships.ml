@@ -312,7 +312,7 @@ module Create_body = struct
     { confidence; metadata; target_id; target_type; type_ }
 end
 
-module Update_body = struct
+module Edit_body = struct
   type t = {
     confidence : int option option;
     metadata : Jsont.json option option;
@@ -320,7 +320,7 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun confidence metadata type_ ->
+    Jsont.Object.map ~kind:"Edit_body" (fun confidence metadata type_ ->
         { confidence; metadata; type_ })
     |> Jsont.Object.mem "confidence" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -397,7 +397,7 @@ let create ~account_id ~dataset_id ~indicator_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()
 
-let update ~account_id ~dataset_id ~indicator_id ~rel_uuid ~body () =
+let edit ~account_id ~dataset_id ~indicator_id ~rel_uuid ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -411,7 +411,7 @@ let update ~account_id ~dataset_id ~indicator_id ~rel_uuid ~body () =
            "/relationships/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id rel_uuid);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()

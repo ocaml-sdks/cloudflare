@@ -116,6 +116,8 @@ Returns available auth methods for the specified vendor, including credential sc
 
 {b Request:} [GET /accounts/{account_id}/one/applications/{application_id}/auth-methods]
 
+{b Accepted API token permissions} (at least one required){b :} CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+
 @param account_id Cloudflare account identifier.
 
 @param application_id Application/vendor identifier.

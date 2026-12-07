@@ -258,11 +258,11 @@ module Route_delete_many_request = struct
   let make ~routes () = { routes }
 end
 
-module Empty_result = struct
+module Bulk_delete_result = struct
   type t = { deleted : bool option; deleted_routes : Route.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Empty_result" (fun deleted deleted_routes ->
+    Jsont.Object.map ~kind:"Bulk_delete_result" (fun deleted deleted_routes ->
         { deleted; deleted_routes })
     |> Jsont.Object.mem "deleted" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -401,7 +401,7 @@ let bulk_update ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Bulk_update_result.jsont))
     ()
 
-let empty ~account_id ~body () =
+let bulk_delete ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -413,7 +413,7 @@ let empty ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Route_delete_many_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Empty_result.jsont))
+         (Cloudflare_runtime.result_jsont Bulk_delete_result.jsont))
     ()
 
 let get ~account_id ~route_id () =

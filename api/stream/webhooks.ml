@@ -39,7 +39,7 @@ module Webhook_request = struct
   let jsont = Jsont.json
 end
 
-module Update_result = Get_result
+module Replace_result = Get_result
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -55,7 +55,7 @@ let get ~account_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~account_id ~body () =
+let replace ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -67,7 +67,7 @@ let update ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Webhook_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Update_result.jsont))
+         (Cloudflare_runtime.result_jsont Replace_result.jsont))
     ()
 
 let delete ~account_id () =

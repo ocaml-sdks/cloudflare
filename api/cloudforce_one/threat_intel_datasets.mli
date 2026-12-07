@@ -98,11 +98,11 @@ module Replace_body = Create_body
 module Replace_response = Create_response
 (** Response of {!val-replace}. *)
 
-module Update_body = Create_body
-(** Request body of {!val-update}. *)
+module Edit_body = Create_body
+(** Request body of {!val-edit}. *)
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -484,12 +484,12 @@ Updates a dataset's [name] and [isPublic] setting. Both fields are required.
 
 @param dataset_id Dataset ID. *)
 
-val update :
+val edit :
   account_id:string ->
   dataset_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update a dataset.
 
 Updates a dataset's [name] and [isPublic] setting. Both fields are required.

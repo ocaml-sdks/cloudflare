@@ -83,6 +83,8 @@ Lists all distinct values for a given tag key, optionally filtered by resource t
 
 {b Request:} [GET /accounts/{account_id}/tags/values/{tag_key}]
 
+{b Accepted API token permissions} (at least one required){b :} Tag Write, Tag Read.
+
 {b Plans:} enterprise.
 
 @param account_id Identifier.

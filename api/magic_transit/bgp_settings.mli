@@ -6,7 +6,10 @@
 
 (** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. *)
 module Bgp_redistribute_sources : sig
-  type t = { static_wan : bool  (** Redistribute static WAN routes into BGP *) }
+  type t = {
+    static_wan : bool;
+        (** Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
@@ -19,10 +22,11 @@ end
 module Bgp_settings : sig
   type t = {
     cloudflare_asn : Openapi_runtime.Uint32.t;
-        (** Route advertisements from Cloudflare to ramps in this account will use this ASN.
+        (** The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set.
 
 Example: [13335]. *)
     modified_on : Ptime.t option;
+        (** When the BGP settings were last modified. Absent if the account's BGP settings have never been updated. *)
     redistribute : Bgp_redistribute_sources.t;
         (** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. *)
   }
@@ -39,10 +43,11 @@ Example: [13335]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. *)
+(** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values. *)
 module Update_bgp_settings_redistribute_sources : sig
   type t = {
-    static_wan : bool option;  (** Redistribute static WAN routes into BGP *)
+    static_wan : bool option;
+        (** Whether the account's static WAN routes are redistributed into BGP and advertised to BGP peers. Defaults to true if never set. *)
   }
 
   val jsont : t Jsont.t
@@ -52,15 +57,15 @@ module Update_bgp_settings_redistribute_sources : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
+(** Fields that are omitted or null keep their current values. *)
 module Update_bgp_settings_request : sig
   type t = {
     cloudflare_asn : Openapi_runtime.Uint32.t option;
-        (** Route advertisements from Cloudflare to ramps in this account will use this ASN.
+        (** The ASN Cloudflare uses for BGP sessions with all of the account's BGP-enabled GRE tunnels, IPsec tunnels, and interconnects. Route advertisements from Cloudflare to these on-ramps use this ASN. Defaults to 13335 if never set. It must not equal the customer ASN of any BGP-enabled tunnel or interconnect in the account, and cannot be 23456 (AS_TRANS), 65535, or 4294967295.
 
 Example: [13335]. *)
     redistribute : Update_bgp_settings_redistribute_sources.t option;
-        (** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. *)
+        (** Per-source toggles controlling which route sources are redistributed into BGP. Each property enables redistribution for one route source. Sources that are omitted or null keep their current values. *)
   }
 
   val jsont : t Jsont.t
@@ -85,6 +90,8 @@ Gets the BGP settings for an account, including the default ASN and redistributi
 
 {b Request:} [GET /accounts/{account_id}/magic/bgp/settings]
 
+{b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+
 {b Plans:} enterprise.
 
 @param account_id Identifier *)
@@ -99,6 +106,8 @@ val update :
 Modifies the BGP settings for an account, including the default ASN and redistribution configuration.
 
 {b Request:} [PUT /accounts/{account_id}/magic/bgp/settings]
+
+{b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic Transit Write.
 
 {b Plans:} enterprise.
 

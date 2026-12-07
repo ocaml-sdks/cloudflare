@@ -923,6 +923,8 @@ Export the SQL contents of a D1 database and return a URL where they can be down
 
 {b Request:} [POST /accounts/{account_id}/d1/database/{database_id}/export]
 
+{b Accepted API token permissions} (at least one required){b :} D1 Write.
+
 @param account_id Account identifier tag.
 
 @param database_id D1 database identifier (UUID). *)
@@ -938,6 +940,8 @@ val import :
 Generate a temporary URL for uploading an SQL file to, then instruct the D1 to import it and poll it for status updates. Imports block the D1 for their duration.
 
 {b Request:} [POST /accounts/{account_id}/d1/database/{database_id}/import]
+
+{b Accepted API token permissions} (at least one required){b :} D1 Write.
 
 @param account_id Account identifier tag.
 
@@ -955,7 +959,7 @@ Execute a SQL query against a D1 database and return results as objects.
 
 {b Request:} [POST /accounts/{account_id}/d1/database/{database_id}/query]
 
-{b Accepted API token permissions} (at least one required){b :} D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, D1 Read, D1 Write.
 
 @param account_id Account identifier tag.
 
@@ -973,7 +977,7 @@ Execute a SQL query against a D1 database and return result rows as arrays rathe
 
 {b Request:} [POST /accounts/{account_id}/d1/database/{database_id}/raw]
 
-{b Accepted API token permissions} (at least one required){b :} D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, D1 Read, D1 Write.
 
 @param account_id Account identifier tag.
 
@@ -992,6 +996,8 @@ Restore a deleted D1 database. The database is restored with the name it had whe
 Once a database is undeleted, Time Travel (point-in-time recovery) cannot restore it to a bookmark or timestamp at or before the undeletion. Only states after the undeletion can be restored.
 
 {b Request:} [POST /accounts/{account_id}/d1/database/{database_id}/undelete]
+
+{b Accepted API token permissions} (at least one required){b :} D1 Write.
 
 @param account_id Account identifier tag.
 

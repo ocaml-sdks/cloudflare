@@ -2294,7 +2294,7 @@ List all the keys in your telemetry events.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/keys]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 
@@ -2311,7 +2311,7 @@ Prepare websocket server for live tail.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/live-tail]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 
@@ -2328,7 +2328,7 @@ Notify live tail that user is still eligible to receive live events.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/live-tail/heartbeat]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 
@@ -2345,7 +2345,7 @@ Run a temporary or saved query.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/query]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 
@@ -2362,7 +2362,7 @@ List unique values found in your events.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/values]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 

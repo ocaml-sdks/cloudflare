@@ -2,8 +2,61 @@
 
 [@@@warning "-30"]
 
+module List_result_feeds_item_articles = struct
+  type t = { last_fetched_at : Ptime.t option; total : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_result_feeds_item_articles"
+      (fun last_fetched_at total -> { last_fetched_at; total })
+    |> Jsont.Object.mem "last_fetched_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_fetched_at)
+    |> Jsont.Object.mem "total" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?last_fetched_at ~total () = { last_fetched_at; total }
+end
+
+module List_result_feeds_item_issues_item = struct
+  type t = { code : string; message : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_result_feeds_item_issues_item"
+      (fun code message -> { code; message })
+    |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
+    |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~code ~message () = { code; message }
+end
+
+module List_result_feeds_item_poll = struct
+  type t = { consecutive_failures : int; last_success_at : Ptime.t option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_result_feeds_item_poll"
+      (fun consecutive_failures last_success_at ->
+        { consecutive_failures; last_success_at })
+    |> Jsont.Object.mem "consecutive_failures"
+         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.consecutive_failures)
+    |> Jsont.Object.mem "last_success_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_success_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~consecutive_failures ?last_success_at () =
+    { consecutive_failures; last_success_at }
+end
+
 module List_result_feeds_item = struct
   type t = {
+    articles : List_result_feeds_item_articles.t;
     category_id : string option;
     category_name : string option;
     created_at : string;
@@ -11,7 +64,9 @@ module List_result_feeds_item = struct
     display_name : string option;
     enabled : bool;
     id : string;
+    issues : List_result_feeds_item_issues_item.t list;
     last_polled_at : string option;
+    poll : List_result_feeds_item_poll.t;
     poll_interval_s : int;
     source_type : string;
     status : string;
@@ -25,6 +80,7 @@ module List_result_feeds_item = struct
   let jsont =
     Jsont.Object.map ~kind:"List_result_feeds_item"
       (fun
+        articles
         category_id
         category_name
         created_at
@@ -32,7 +88,9 @@ module List_result_feeds_item = struct
         display_name
         enabled
         id
+        issues
         last_polled_at
+        poll
         poll_interval_s
         source_type
         status
@@ -43,6 +101,7 @@ module List_result_feeds_item = struct
         url
       ->
         {
+          articles;
           category_id;
           category_name;
           created_at;
@@ -50,7 +109,9 @@ module List_result_feeds_item = struct
           display_name;
           enabled;
           id;
+          issues;
           last_polled_at;
+          poll;
           poll_interval_s;
           source_type;
           status;
@@ -60,6 +121,8 @@ module List_result_feeds_item = struct
           updated_at;
           url;
         })
+    |> Jsont.Object.mem "articles" List_result_feeds_item_articles.jsont
+         ~enc:(fun (r : t) -> r.articles)
     |> Jsont.Object.mem "category_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
     |> Jsont.Object.mem "category_name" (Jsont.option Jsont.string)
@@ -75,8 +138,15 @@ module List_result_feeds_item = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "issues"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list List_result_feeds_item_issues_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.issues)
     |> Jsont.Object.mem "last_polled_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_polled_at)
+    |> Jsont.Object.mem "poll" List_result_feeds_item_poll.jsont
+         ~enc:(fun (r : t) -> r.poll)
     |> Jsont.Object.mem "poll_interval_s"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
          ~enc:(fun (r : t) -> r.poll_interval_s)
@@ -99,10 +169,12 @@ module List_result_feeds_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?category_id ?category_name ~created_at ?curated_feed_id
-      ?display_name ~enabled ~id ?last_polled_at ~poll_interval_s ~source_type
-      ~status ?subscribed_at ~tagging_enabled ?title ~updated_at ~url () =
+  let make ~articles ?category_id ?category_name ~created_at ?curated_feed_id
+      ?display_name ~enabled ~id ~issues ?last_polled_at ~poll ~poll_interval_s
+      ~source_type ~status ?subscribed_at ~tagging_enabled ?title ~updated_at
+      ~url () =
     {
+      articles;
       category_id;
       category_name;
       created_at;
@@ -110,7 +182,9 @@ module List_result_feeds_item = struct
       display_name;
       enabled;
       id;
+      issues;
       last_polled_at;
+      poll;
       poll_interval_s;
       source_type;
       status;
@@ -338,6 +412,282 @@ end
 
 module Create_result = struct
   type t = {
+    articles : List_result_feeds_item_articles.t;
+    category_id : string option;
+    category_name : string option;
+    created_at : string;
+    curated_feed_id : string option;
+    display_name : string option;
+    enabled : bool;
+    id : string;
+    issues : List_result_feeds_item_issues_item.t list;
+    last_polled_at : string option;
+    poll : List_result_feeds_item_poll.t;
+    poll_interval_s : int;
+    source_type : string;
+    status : string;
+    subscribed_at : string option;
+    tagging_enabled : bool;
+    title : string option;
+    updated_at : string;
+    url : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_result"
+      (fun
+        articles
+        category_id
+        category_name
+        created_at
+        curated_feed_id
+        display_name
+        enabled
+        id
+        issues
+        last_polled_at
+        poll
+        poll_interval_s
+        source_type
+        status
+        subscribed_at
+        tagging_enabled
+        title
+        updated_at
+        url
+      ->
+        {
+          articles;
+          category_id;
+          category_name;
+          created_at;
+          curated_feed_id;
+          display_name;
+          enabled;
+          id;
+          issues;
+          last_polled_at;
+          poll;
+          poll_interval_s;
+          source_type;
+          status;
+          subscribed_at;
+          tagging_enabled;
+          title;
+          updated_at;
+          url;
+        })
+    |> Jsont.Object.mem "articles" List_result_feeds_item_articles.jsont
+         ~enc:(fun (r : t) -> r.articles)
+    |> Jsont.Object.mem "category_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
+    |> Jsont.Object.mem "category_name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_name)
+    |> Jsont.Object.mem "created_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "curated_feed_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.curated_feed_id)
+    |> Jsont.Object.mem "display_name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.display_name)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "issues"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list List_result_feeds_item_issues_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.issues)
+    |> Jsont.Object.mem "last_polled_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_polled_at)
+    |> Jsont.Object.mem "poll" List_result_feeds_item_poll.jsont
+         ~enc:(fun (r : t) -> r.poll)
+    |> Jsont.Object.mem "poll_interval_s"
+         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.poll_interval_s)
+    |> Jsont.Object.mem "source_type"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.source_type)
+    |> Jsont.Object.mem "status" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "subscribed_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.subscribed_at)
+    |> Jsont.Object.mem "tagging_enabled"
+         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.tagging_enabled)
+    |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
+    |> Jsont.Object.mem "updated_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~articles ?category_id ?category_name ~created_at ?curated_feed_id
+      ?display_name ~enabled ~id ~issues ?last_polled_at ~poll ~poll_interval_s
+      ~source_type ~status ?subscribed_at ~tagging_enabled ?title ~updated_at
+      ~url () =
+    {
+      articles;
+      category_id;
+      category_name;
+      created_at;
+      curated_feed_id;
+      display_name;
+      enabled;
+      id;
+      issues;
+      last_polled_at;
+      poll;
+      poll_interval_s;
+      source_type;
+      status;
+      subscribed_at;
+      tagging_enabled;
+      title;
+      updated_at;
+      url;
+    }
+end
+
+module Poll_result_feeds_item_status = struct
+  type t = Workflow_created | Error | Other of string
+
+  let of_string = function
+    | "workflow_created" -> Workflow_created
+    | "error" -> Error
+    | s -> Other s
+
+  let to_string = function
+    | Workflow_created -> "workflow_created"
+    | Error -> "error"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Poll_result_feeds_item_status" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
+module Poll_result_feeds_item = struct
+  type t = {
+    feed_enabled : bool option;
+    feed_id : string;
+    status : Poll_result_feeds_item_status.t;
+    workflow_id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Poll_result_feeds_item"
+      (fun feed_enabled feed_id status workflow_id ->
+        { feed_enabled; feed_id; status; workflow_id })
+    |> Jsont.Object.mem "feed_enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.feed_enabled)
+    |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
+    |> Jsont.Object.mem "status" Poll_result_feeds_item_status.jsont
+         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "workflow_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.workflow_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?feed_enabled ~feed_id ~status ~workflow_id () =
+    { feed_enabled; feed_id; status; workflow_id }
+end
+
+module Poll_result = struct
+  type t = {
+    errors : float;
+    feeds : Poll_result_feeds_item.t list;
+    triggered : float;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Poll_result" (fun errors feeds triggered ->
+        { errors; feeds; triggered })
+    |> Jsont.Object.mem "errors" (Cloudflare_runtime.lenient 0. Jsont.number)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "feeds"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Poll_result_feeds_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.feeds)
+    |> Jsont.Object.mem "triggered" (Cloudflare_runtime.lenient 0. Jsont.number)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.triggered)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~errors ~feeds ~triggered () = { errors; feeds; triggered }
+end
+
+module Edit_body = struct
+  type t = {
+    category_id : Create_body_category_id.t option option;
+    display_name : string option option;
+    enabled : bool option;
+    poll_interval_s : int option;
+    tagging_enabled : bool option;
+    title : string option option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Edit_body"
+      (fun
+        category_id
+        display_name
+        enabled
+        poll_interval_s
+        tagging_enabled
+        title
+      ->
+        {
+          category_id;
+          display_name;
+          enabled;
+          poll_interval_s;
+          tagging_enabled;
+          title;
+        })
+    |> Jsont.Object.mem "category_id"
+         (Cloudflare_runtime.nullable Create_body_category_id.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.category_id)
+    |> Jsont.Object.mem "display_name"
+         (Cloudflare_runtime.nullable Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.display_name)
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "poll_interval_s" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.poll_interval_s)
+    |> Jsont.Object.mem "tagging_enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tagging_enabled)
+    |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.title)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?category_id ?display_name ?enabled ?poll_interval_s ?tagging_enabled
+      ?title () =
+    {
+      category_id;
+      display_name;
+      enabled;
+      poll_interval_s;
+      tagging_enabled;
+      title;
+    }
+end
+
+module Edit_result = Create_result
+
+module Delete_result = struct
+  type t = {
     category_id : string option;
     category_name : string option;
     created_at : string;
@@ -357,7 +707,7 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
+    Jsont.Object.map ~kind:"Delete_result"
       (fun
         category_id
         category_name
@@ -456,141 +806,6 @@ module Create_result = struct
     }
 end
 
-module Poll_result_feeds_item_status = struct
-  type t = Workflow_created | Error | Other of string
-
-  let of_string = function
-    | "workflow_created" -> Workflow_created
-    | "error" -> Error
-    | s -> Other s
-
-  let to_string = function
-    | Workflow_created -> "workflow_created"
-    | Error -> "error"
-    | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"Poll_result_feeds_item_status" ~dec:of_string
-      ~enc:to_string Jsont.string
-end
-
-module Poll_result_feeds_item = struct
-  type t = {
-    feed_enabled : bool option;
-    feed_id : string;
-    status : Poll_result_feeds_item_status.t;
-    workflow_id : string;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Poll_result_feeds_item"
-      (fun feed_enabled feed_id status workflow_id ->
-        { feed_enabled; feed_id; status; workflow_id })
-    |> Jsont.Object.mem "feed_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.feed_enabled)
-    |> Jsont.Object.mem "feed_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
-    |> Jsont.Object.mem "status" Poll_result_feeds_item_status.jsont
-         ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "workflow_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.workflow_id)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?feed_enabled ~feed_id ~status ~workflow_id () =
-    { feed_enabled; feed_id; status; workflow_id }
-end
-
-module Poll_result = struct
-  type t = {
-    errors : float;
-    feeds : Poll_result_feeds_item.t list;
-    triggered : float;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Poll_result" (fun errors feeds triggered ->
-        { errors; feeds; triggered })
-    |> Jsont.Object.mem "errors" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "feeds"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Poll_result_feeds_item.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.feeds)
-    |> Jsont.Object.mem "triggered" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.triggered)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~errors ~feeds ~triggered () = { errors; feeds; triggered }
-end
-
-module Update_body = struct
-  type t = {
-    category_id : Create_body_category_id.t option option;
-    display_name : string option option;
-    enabled : bool option;
-    poll_interval_s : int option;
-    tagging_enabled : bool option;
-    title : string option option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Update_body"
-      (fun
-        category_id
-        display_name
-        enabled
-        poll_interval_s
-        tagging_enabled
-        title
-      ->
-        {
-          category_id;
-          display_name;
-          enabled;
-          poll_interval_s;
-          tagging_enabled;
-          title;
-        })
-    |> Jsont.Object.mem "category_id"
-         (Cloudflare_runtime.nullable Create_body_category_id.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.category_id)
-    |> Jsont.Object.mem "display_name"
-         (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.display_name)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "poll_interval_s" (Jsont.option Jsont.int)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.poll_interval_s)
-    |> Jsont.Object.mem "tagging_enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tagging_enabled)
-    |> Jsont.Object.mem "title" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.title)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?category_id ?display_name ?enabled ?poll_interval_s ?tagging_enabled
-      ?title () =
-    {
-      category_id;
-      display_name;
-      enabled;
-      poll_interval_s;
-      tagging_enabled;
-      title;
-    }
-end
-
-module Update_result = Create_result
-module Delete_result = Create_result
-
 let list ~account_id ?page ?per_page ?limit ?sort ?category ?source_type
     ?enabled ?status () =
   Cloudflare_runtime.make ~meth:`GET
@@ -651,7 +866,7 @@ let poll ~account_id ?feed_id () =
          (Cloudflare_runtime.result_jsont Poll_result.jsont))
     ()
 
-let update ~account_id ~feed_id ~body () =
+let edit ~account_id ~feed_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -661,10 +876,10 @@ let update ~account_id ~feed_id ~body () =
            "/cloudforce-one/v2/threat-signals/feeds/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id feed_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Update_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 let delete ~account_id ~feed_id () =

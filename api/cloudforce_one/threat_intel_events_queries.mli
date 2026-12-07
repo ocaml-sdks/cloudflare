@@ -195,11 +195,11 @@ end
 module Replace_response = Create_response
 (** Response of {!val-replace}. *)
 
-module Update_body = Replace_body
-(** Request body of {!val-update}. *)
+module Edit_body = Replace_body
+(** Request body of {!val-edit}. *)
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -267,12 +267,12 @@ Updates the given fields of a saved event query.
 
 @param query_id Event query ID *)
 
-val update :
+val edit :
   account_id:string ->
   query_id:int ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update a saved event query.
 
 Updates the given fields of a saved event query.

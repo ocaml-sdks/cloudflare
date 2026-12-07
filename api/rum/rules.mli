@@ -202,6 +202,8 @@ Creates a new rule in a Web Analytics ruleset.
 
 {b Request:} [POST /accounts/{account_id}/rum/v2/{ruleset_id}/rule]
 
+{b Accepted API token permissions} (at least one required){b :} Account Settings Write.
+
 {b Plans:} business, enterprise, pro.
 
 @param account_id Identifier.
@@ -220,6 +222,8 @@ val update :
 Updates a rule in a Web Analytics ruleset.
 
 {b Request:} [PUT /accounts/{account_id}/rum/v2/{ruleset_id}/rule/{rule_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Account Settings Write.
 
 {b Plans:} business, enterprise, pro.
 
@@ -241,6 +245,8 @@ Deletes an existing rule from a Web Analytics ruleset.
 
 {b Request:} [DELETE /accounts/{account_id}/rum/v2/{ruleset_id}/rule/{rule_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Account Settings Write.
+
 {b Plans:} business, enterprise, pro.
 
 @param account_id Identifier.
@@ -259,6 +265,8 @@ val list :
 Lists all the rules in a Web Analytics ruleset.
 
 {b Request:} [GET /accounts/{account_id}/rum/v2/{ruleset_id}/rules]
+
+{b Accepted API token permissions} (at least one required){b :} Account Settings Read.
 
 {b Plans:} business, enterprise, free, pro.
 

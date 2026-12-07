@@ -4,6 +4,72 @@
 
 (** {1 Types} *)
 
+(** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. *)
+module List_result_articles_item_processing_content : sig
+  type t =
+    | Pending
+    | Running
+    | Succeeded
+    | Failed
+    | Skipped
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. *)
+module List_result_articles_item_processing_enrichment : sig
+  type t =
+    | Pending
+    | Running
+    | Succeeded
+    | Failed
+    | Skipped
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read. *)
+module List_result_articles_item_processing : sig
+  type t = {
+    content : List_result_articles_item_processing_content.t;
+        (** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. *)
+    done_ : bool;
+        (** True when every stage succeeded, failed or was skipped. Clients can stop polling then. *)
+    enrichment : List_result_articles_item_processing_enrichment.t;
+        (** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. *)
+    indicators : List_result_articles_item_processing_enrichment.t;
+        (** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    content:List_result_articles_item_processing_content.t ->
+    done_:bool ->
+    enrichment:List_result_articles_item_processing_enrichment.t ->
+    indicators:List_result_articles_item_processing_enrichment.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Beta. How relevant the article is to a Priority Intelligence Requirement: high, medium, or low. Cloudflare may change the scores behind each band as relevance scoring is calibrated. *)
 module List_result_articles_item_relevance_band : sig
   type t =
@@ -177,6 +243,8 @@ module List_result_articles_item : sig
     fetched_at : string;
     id : string;
     link : string option;
+    processing : List_result_articles_item_processing.t option;
+        (** Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read. *)
     published_at : string option;
     read : bool;
     read_at : string option;
@@ -203,6 +271,7 @@ module List_result_articles_item : sig
     fetched_at:string ->
     id:string ->
     ?link:string ->
+    ?processing:List_result_articles_item_processing.t ->
     ?published_at:string ->
     read:bool ->
     ?read_at:string ->
@@ -337,8 +406,8 @@ module List_severity_item : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-bulk_mark_read}. *)
-module Bulk_mark_read_body : sig
+(** Request body of {!val-bulk_edit}. *)
+module Bulk_edit_body : sig
   type t = {
     article_ids : string list;  (** Array of article UUIDs to mark (1-50). *)
     read : bool;  (** True to mark read, false to mark unread. *)
@@ -351,8 +420,8 @@ module Bulk_mark_read_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-bulk_mark_read}. *)
-module Bulk_mark_read_result : sig
+(** Response of {!val-bulk_edit}. *)
+module Bulk_edit_result : sig
   type t = { updated_count : float }
 
   val jsont : t Jsont.t
@@ -581,6 +650,128 @@ module Get_result_indicator_extraction_status : sig
   (** JSON codec. *)
 end
 
+(** Step counts by status. Custom skills count once they start; the other steps always count. *)
+module Get_result_processing_counts : sig
+  type t = {
+    failed : int;
+    not_recorded : int;
+    pending : int;
+    running : int;
+    skipped : int;
+    succeeded : int;
+    total : int;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    failed:int ->
+    not_recorded:int ->
+    pending:int ->
+    running:int ->
+    skipped:int ->
+    succeeded:int ->
+    total:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [content] member of {!Get_result_processing_stages.t}. *)
+module Get_result_processing_stages_content : sig
+  type t = {
+    counts : Get_result_processing_counts.t;
+        (** Step counts by status. Custom skills count once they start; the other steps always count. *)
+    finished_at : string option;
+        (** When the stage's last step finished. Null until the stage is done. *)
+    started_at : string option;  (** When the stage's first step started. *)
+    status : List_result_articles_item_processing_enrichment.t;
+        (** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    counts:Get_result_processing_counts.t ->
+    ?finished_at:string ->
+    ?started_at:string ->
+    status:List_result_articles_item_processing_enrichment.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [enrichment] member of {!Get_result_processing_stages.t}. *)
+module Get_result_processing_stages_enrichment : sig
+  type t = {
+    counts : Get_result_processing_counts.t;
+        (** Step counts by status. Custom skills count once they start; the other steps always count. *)
+    finished_at : string option;
+        (** When the stage's last step finished. Null until the stage is done. *)
+    started_at : string option;  (** When the stage's first step started. *)
+    status : List_result_articles_item_processing_enrichment.t;
+        (** pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    counts:Get_result_processing_counts.t ->
+    ?finished_at:string ->
+    ?started_at:string ->
+    status:List_result_articles_item_processing_enrichment.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [stages] member of {!Get_result_processing.t}. *)
+module Get_result_processing_stages : sig
+  type t = {
+    content : Get_result_processing_stages_content.t;
+    enrichment : Get_result_processing_stages_enrichment.t;
+    indicators : Get_result_processing_stages_enrichment.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    content:Get_result_processing_stages_content.t ->
+    enrichment:Get_result_processing_stages_enrichment.t ->
+    indicators:Get_result_processing_stages_enrichment.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Processing status of each stage, with times and step counts. Every step is at /articles/\{article_id\}/processing. Null when it could not be read. *)
+module Get_result_processing : sig
+  type t = {
+    counts : Get_result_processing_counts.t;
+        (** Step counts by status. Custom skills count once they start; the other steps always count. *)
+    done_ : bool;
+        (** True when every stage succeeded, failed or was skipped. Clients can stop polling then. *)
+    stages : Get_result_processing_stages.t;
+    updated_at : string;  (** When the article's processing last changed. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    counts:Get_result_processing_counts.t ->
+    done_:bool ->
+    stages:Get_result_processing_stages.t ->
+    updated_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
@@ -594,6 +785,8 @@ module Get_result : sig
         (** Progress of the article's indicator extraction and IOC contextualization run. complete and failed are terminal; unknown means no run has been recorded. *)
     link : string option;
     metadata : Jsont.json option;
+    processing : Get_result_processing.t option;
+        (** Processing status of each stage, with times and step counts. Every step is at /articles/\{article_id\}/processing. Null when it could not be read. *)
     published_at : string option;
     read : bool;
     read_at : string option;
@@ -626,6 +819,7 @@ module Get_result : sig
     indicator_extraction_status:Get_result_indicator_extraction_status.t ->
     ?link:string ->
     ?metadata:Jsont.json ->
+    ?processing:Get_result_processing.t ->
     ?published_at:string ->
     read:bool ->
     ?read_at:string ->
@@ -644,8 +838,8 @@ module Get_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-mark_read}. *)
-module Mark_read_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
     read : bool;  (** True to mark the article read, false to mark unread. *)
   }
@@ -657,8 +851,8 @@ module Mark_read_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-mark_read}. *)
-module Mark_read_result : sig
+(** Response of {!val-edit}. *)
+module Edit_result : sig
   type t = {
     bullet_points : Get_result_bullet_points.t option;
     content_r2_key : string option;
@@ -907,7 +1101,7 @@ Lists articles from the account's Threat Signals feeds.
 
 @param fetched_before Include articles fetched at or before this ISO 8601 date-time with Z or a numeric UTC offset; normalized to UTC.
 
-@param feed_category Exact match on a feed's legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed_category_id.
+@param feed_category Exact match, after trimming, on a feed's [category_id] or the legacy free-form category of an older feed. Omit to include every category. To filter by several categories, use feed_category_id.
 
 @param feed_category_id Repeatable feed category UUID filter, using the ids from the feed categories list. An article matches when its feed has any selected category; feeds without a category never match.
 
@@ -923,11 +1117,11 @@ Lists articles from the account's Threat Signals feeds.
 
 @param sort Sort by fetched_at, published_at, title, or relevance (beta). Prefix the field with - for descending order; defaults to -fetched_at. -relevance lists the most relevant articles first, by pir_id or by each article's most relevant active PIR, with unscored articles last. *)
 
-val bulk_mark_read :
+val bulk_edit :
   account_id:string ->
-  body:Bulk_mark_read_body.t ->
+  body:Bulk_edit_body.t ->
   unit ->
-  Bulk_mark_read_result.t Cloudflare_runtime.op
+  Bulk_edit_result.t Cloudflare_runtime.op
 (** Bulk update Threat Signals article read status.
 
 Marks up to 50 Threat Signals articles as read or unread.
@@ -991,7 +1185,7 @@ val get :
   Get_result.t Cloudflare_runtime.op
 (** Get Threat Signals article.
 
-Retrieves a Threat Signals article with its summary, tags, indicator status and relevance to the account's Priority Intelligence Requirements.
+Retrieves a Threat Signals article with its summary, tags, indicator status, processing status and relevance to the account's Priority Intelligence Requirements.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/threat-signals/articles/{article_id}]
 
@@ -999,12 +1193,12 @@ Retrieves a Threat Signals article with its summary, tags, indicator status and 
 
 @param article_id Threat Signals article UUID *)
 
-val mark_read :
+val edit :
   account_id:string ->
   article_id:string ->
-  body:Mark_read_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Mark_read_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Update Threat Signals article read status.
 
 Marks a Threat Signals article as read or unread.
@@ -1051,5 +1245,6 @@ Synchronously re-runs every processing step for a Threat Signals article: pull c
 
 (** {1 Subgroups} *)
 
+module Processing = Threat_signals_articles_processing
 module Skills = Threat_signals_articles_skills
 module Tags = Threat_signals_articles_tags

@@ -292,7 +292,7 @@ List all takedown notices for the account.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read. *)
 
 val create :
   account_id:string ->
@@ -305,7 +305,7 @@ Create a new takedown notice for a domain suspected of trademark infringement.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val lookup :
   account_id:string ->
@@ -318,7 +318,7 @@ Bulk lookup of takedown notices by domain names. Returns an array of \{ domain, 
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/lookup]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val get :
   account_id:string ->
@@ -331,7 +331,7 @@ Get a specific takedown notice by ID.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read. *)
 
 val update :
   account_id:string ->
@@ -345,7 +345,7 @@ Update a takedown notice (e.g. change status to sent, resolved, etc.).
 
 {b Request:} [PUT /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val delete :
   account_id:string -> notice_id:int -> unit -> unit Cloudflare_runtime.op
@@ -355,4 +355,4 @@ Delete a takedown notice and all associated letters. PDFs are also removed from 
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)

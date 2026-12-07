@@ -171,6 +171,8 @@ Updates the CIDR for the account's default Initial Resolved IP Subnet of the giv
 
 {b Request:} [PUT /accounts/{account_id}/zerotrust/subnets/initial_resolved_ip/{address_family}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudflare One Networks Write.
+
 @param account_id Cloudflare account ID
 
 @param address_family IP address family, either [v4] (IPv4) or [v6] (IPv6) *)

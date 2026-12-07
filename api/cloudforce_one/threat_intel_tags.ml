@@ -1410,7 +1410,7 @@ end
 
 module Get_response = Create_response
 
-module Update_body_tlp = struct
+module Edit_body_tlp = struct
   type t =
     | Red
     | Amber
@@ -1442,10 +1442,10 @@ module Update_body_tlp = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_tlp" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Edit_body_tlp" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Update_body = struct
+module Edit_body = struct
   type t = {
     active_duration : Create_body_active_duration.t option;
     actor_category : Create_body_active_duration.t option;
@@ -1469,12 +1469,12 @@ module Update_body = struct
     priority : Create_body_priority.t option;
     properties : Jsont.json option;
     sophistication_level : Create_body_active_duration.t option;
-    tlp : Update_body_tlp.t option;
+    tlp : Edit_body_tlp.t option;
     value : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
+    Jsont.Object.map ~kind:"Edit_body"
       (fun
         active_duration
         actor_category
@@ -1602,7 +1602,7 @@ module Update_body = struct
          (Jsont.option Create_body_active_duration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sophistication_level)
-    |> Jsont.Object.mem "tlp" (Jsont.option Update_body_tlp.jsont)
+    |> Jsont.Object.mem "tlp" (Jsont.option Edit_body_tlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
@@ -1643,7 +1643,7 @@ module Update_body = struct
     }
 end
 
-module Update_response = Create_response
+module Edit_response = Create_response
 
 module Delete_response = struct
   type t = { uuid : string }
@@ -1708,7 +1708,7 @@ let get ~account_id ~tag_uuid () =
          ])
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
-let update ~account_id ~tag_uuid ~body () =
+let edit ~account_id ~tag_uuid ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -1718,8 +1718,8 @@ let update ~account_id ~tag_uuid ~body () =
            "/cloudforce-one/events/tags/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id tag_uuid);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Edit_response.jsont) ()
 
 let delete ~account_id ~tag_uuid () =
   Cloudflare_runtime.make ~meth:`DELETE

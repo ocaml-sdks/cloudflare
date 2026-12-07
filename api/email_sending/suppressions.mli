@@ -564,6 +564,8 @@ Updates expiry or advisory note fields. Scope cannot be changed.
 
 {b Request:} [PATCH /accounts/{account_id}/email/sending/suppressions/{suppression_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Email Sending Write.
+
 @param account_id Cloudflare account ID.
 
 @param suppression_id The suppression's identifier. *)
@@ -578,6 +580,8 @@ val delete :
 Deletes the suppression and its note, allowing future delivery attempts to the address.
 
 {b Request:} [DELETE /accounts/{account_id}/email/sending/suppressions/{suppression_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Email Sending Write.
 
 @param account_id Cloudflare account ID.
 

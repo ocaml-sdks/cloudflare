@@ -213,6 +213,8 @@ Lists the provider keys stored for an AI Gateway. Responses show a masked previe
 
 {b Request:} [GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs]
 
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write, AI Gateway Read.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param gateway_id Unique identifier of the AI Gateway within the account. *)
@@ -229,7 +231,7 @@ Stores an upstream AI provider API key for an AI Gateway in the Secrets Store co
 
 {b Request:} [POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs]
 
-{b Accepted API token permissions} (at least one required){b :} Secrets Store Write, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -246,6 +248,8 @@ val get :
 Retrieves a provider key configuration for an AI Gateway. The response shows a masked preview of the key, never the key itself.
 
 {b Request:} [GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write, AI Gateway Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -264,7 +268,7 @@ Replaces the stored API key of a provider key configuration. Only the key can ch
 
 {b Request:} [PUT /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}]
 
-{b Accepted API token permissions} (at least one required){b :} Secrets Store Write, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -282,7 +286,7 @@ Deletes a provider key configuration from an AI Gateway and deletes its secret f
 
 {b Request:} [DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}]
 
-{b Accepted API token permissions} (at least one required){b :} Secrets Store Write, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -301,7 +305,7 @@ Checks whether stored credentials can list models through the provider implement
 
 {b Request:} [POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}/test]
 
-{b Accepted API token permissions} (at least one required){b :} Secrets Store Write, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro.
 

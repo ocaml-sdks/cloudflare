@@ -6,6 +6,7 @@ module Google_tag_gateway_config_response = struct
   type t = {
     enabled : bool;
     endpoint : string;
+    forward_client_ip_headers : bool option;
     hide_original_ip : bool;
     measurement_id : string;
     set_up_tag : bool option;
@@ -13,12 +14,29 @@ module Google_tag_gateway_config_response = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Google_tag_gateway_config_response"
-      (fun enabled endpoint hide_original_ip measurement_id set_up_tag ->
-        { enabled; endpoint; hide_original_ip; measurement_id; set_up_tag })
+      (fun
+        enabled
+        endpoint
+        forward_client_ip_headers
+        hide_original_ip
+        measurement_id
+        set_up_tag
+      ->
+        {
+          enabled;
+          endpoint;
+          forward_client_ip_headers;
+          hide_original_ip;
+          measurement_id;
+          set_up_tag;
+        })
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
+    |> Jsont.Object.mem "forwardClientIpHeaders" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.forward_client_ip_headers)
     |> Jsont.Object.mem "hideOriginalIp"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.hide_original_ip)
@@ -30,14 +48,23 @@ module Google_tag_gateway_config_response = struct
          ~enc:(fun (r : t) -> r.set_up_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~enabled ~endpoint ~hide_original_ip ~measurement_id ?set_up_tag () =
-    { enabled; endpoint; hide_original_ip; measurement_id; set_up_tag }
+  let make ~enabled ~endpoint ?forward_client_ip_headers ~hide_original_ip
+      ~measurement_id ?set_up_tag () =
+    {
+      enabled;
+      endpoint;
+      forward_client_ip_headers;
+      hide_original_ip;
+      measurement_id;
+      set_up_tag;
+    }
 end
 
 module Google_tag_gateway_config = struct
   type t = {
     enabled : bool;
     endpoint : string;
+    forward_client_ip_headers : bool option;
     hide_original_ip : bool option;
     measurement_id : string;
     set_up_tag : bool option option;
@@ -45,12 +72,29 @@ module Google_tag_gateway_config = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Google_tag_gateway_config"
-      (fun enabled endpoint hide_original_ip measurement_id set_up_tag ->
-        { enabled; endpoint; hide_original_ip; measurement_id; set_up_tag })
+      (fun
+        enabled
+        endpoint
+        forward_client_ip_headers
+        hide_original_ip
+        measurement_id
+        set_up_tag
+      ->
+        {
+          enabled;
+          endpoint;
+          forward_client_ip_headers;
+          hide_original_ip;
+          measurement_id;
+          set_up_tag;
+        })
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "endpoint" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.endpoint)
+    |> Jsont.Object.mem "forwardClientIpHeaders" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.forward_client_ip_headers)
     |> Jsont.Object.mem "hideOriginalIp" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hide_original_ip)
@@ -62,8 +106,16 @@ module Google_tag_gateway_config = struct
          ~enc:(fun (r : t) -> r.set_up_tag)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~enabled ~endpoint ?hide_original_ip ~measurement_id ?set_up_tag () =
-    { enabled; endpoint; hide_original_ip; measurement_id; set_up_tag }
+  let make ~enabled ~endpoint ?forward_client_ip_headers ?hide_original_ip
+      ~measurement_id ?set_up_tag () =
+    {
+      enabled;
+      endpoint;
+      forward_client_ip_headers;
+      hide_original_ip;
+      measurement_id;
+      set_up_tag;
+    }
 end
 
 let get ~zone_id () =

@@ -341,7 +341,7 @@ Download an image from CF Images. For most images this will be the originally up
 
 {b Request:} [GET /accounts/{account_id}/images/v1/{image_id}/blob]
 
-{b Accepted API token permissions} (at least one required){b :} Images Metadata Read, Images Read, Images Write.
+{b Accepted API token permissions} (at least one required){b :} Images Read.
 
 @param account_id Account identifier tag.
 

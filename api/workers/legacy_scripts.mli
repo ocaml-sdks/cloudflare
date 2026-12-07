@@ -2698,7 +2698,7 @@ Sent as [multipart/form-data]: one part per field, named after it (unless stated
 module Update_multipart_body : sig
   type t = {
     files : Cloudflare_runtime.Multipart.file list;
-        (** File parts, one per file, each named by its filename (or [files] if it has none). Give each file the filename that references it.
+        (** File parts, one per file, all named [files].
 
 An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as [main_module] or [body_part] by filename.<br/>Possible Content-Type(s) are: [application/javascript+module], [text/javascript+module], [application/javascript], [text/javascript], [text/x-python], [text/x-python-requirement], [application/wasm], [text/plain], [application/octet-stream], [application/source-map]. *)
     metadata : Update_multipart_body_metadata.t;

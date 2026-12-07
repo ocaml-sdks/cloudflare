@@ -69,73 +69,28 @@ module Split_tunnel = struct
     Jsont.map ~kind:"Split_tunnel" ~dec ~enc Jsont.json
 end
 
-module Exclude_split_tunnel_with_address_request = struct
-  type t = { address : string; description : string option option }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Exclude_split_tunnel_with_address_request"
-      (fun address description -> { address; description })
-    |> Jsont.Object.mem "address" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.address)
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~address ?description () = { address; description }
-end
-
-module Exclude_split_tunnel_with_host_request = struct
-  type t = { description : string option option; host : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Exclude_split_tunnel_with_host_request"
-      (fun description host -> { description; host })
-    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "host" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?description ~host () = { description; host }
-end
-
 module Split_tunnel_request = struct
-  type t =
-    | Exclude_split_tunnel_with_address_request of
-        Exclude_split_tunnel_with_address_request.t
-    | Exclude_split_tunnel_with_host_request of
-        Exclude_split_tunnel_with_host_request.t
-    | Other of Jsont.json
+  type t = {
+    address : string option;
+    description : string option option;
+    host : string option;
+  }
 
   let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "address"; "description" ], [ "address" ]))
-            Exclude_split_tunnel_with_address_request.jsont
-            (fun x -> Exclude_split_tunnel_with_address_request x);
-          Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object
-               ([ "description"; "host" ], [ "host" ]))
-            Exclude_split_tunnel_with_host_request.jsont
-            (fun x -> Exclude_split_tunnel_with_host_request x);
-        ]
-    in
-    let enc = function
-      | Exclude_split_tunnel_with_address_request x ->
-          Cloudflare_runtime.Untagged.encode
-            Exclude_split_tunnel_with_address_request.jsont x
-      | Exclude_split_tunnel_with_host_request x ->
-          Cloudflare_runtime.Untagged.encode
-            Exclude_split_tunnel_with_host_request.jsont x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Split_tunnel_request" ~dec ~enc Jsont.json
+    Jsont.Object.map ~kind:"Split_tunnel_request"
+      (fun address description host -> { address; description; host })
+    |> Jsont.Object.mem "address" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.address)
+    |> Jsont.Object.mem "description" (Cloudflare_runtime.nullable Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "host" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.host)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?address ?description ?host () = { address; description; host }
 end
 
 let get ~account_id ~policy_id () =

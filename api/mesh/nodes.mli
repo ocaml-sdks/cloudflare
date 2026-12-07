@@ -356,4 +356,5 @@ Triggers a manual failover for a specific Mesh node, setting the specified clien
 module Configurations = Nodes_configurations
 module Connections = Nodes_connections
 module Connectors = Nodes_connectors
+module Hostnames = Nodes_hostnames
 module Token = Nodes_token

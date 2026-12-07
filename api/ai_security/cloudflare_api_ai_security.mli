@@ -31,6 +31,8 @@ Get the current AI Security for Apps status for the zone. While enabled, Cloudfl
 
 {b Request:} [GET /zones/{zone_id}/ai-security/settings]
 
+{b Accepted API token permissions} (at least one required){b :} Firewall for AI Write, Firewall for AI Read.
+
 @param zone_id Defines the zone. *)
 
 val update :
@@ -40,6 +42,8 @@ val update :
 Update the AI Security for Apps status for the zone, enabling or disabling the detection. The detection results are exposed as [cf.llm.prompt.*] fields for use in custom rules and rate limiting rules; changes can take up to a minute to propagate.
 
 {b Request:} [PUT /zones/{zone_id}/ai-security/settings]
+
+{b Accepted API token permissions} (at least one required){b :} Firewall for AI Write.
 
 @param zone_id Defines the zone. *)
 

@@ -18,4 +18,8 @@ module Publisher = struct
 end
 
 module Terms = Terms
-module Zones = Zones
+
+(** The groups under [pay-per-crawl.zones]. *)
+module Zones = struct
+  module Eligibility = Zones_eligibility
+end

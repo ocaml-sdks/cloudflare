@@ -261,6 +261,8 @@ Results are cursor-paginated (keyset on the [created] timestamp). Use [created_b
 
 {b Request:} [GET /accounts/{account_id}/moq/relays]
 
+{b Accepted API token permissions} (at least one required){b :} MoQ Write, MoQ Read.
+
 @param account_id Cloudflare account identifier.
 
 @param created_before Cursor for pagination. Returns relays created strictly before this RFC 3339 timestamp (typically the [created] value of the first item on the current page, to fetch the previous page).
@@ -282,6 +284,8 @@ Provisions a new MoQ relay instance. Auto-creates a publish+subscribe token and 
 
 {b Request:} [POST /accounts/{account_id}/moq/relays]
 
+{b Accepted API token permissions} (at least one required){b :} MoQ Write.
+
 @param account_id Cloudflare account identifier. *)
 
 val get :
@@ -291,6 +295,8 @@ val get :
 Retrieves a single MoQ relay including config and status. Tokens are NOT included.
 
 {b Request:} [GET /accounts/{account_id}/moq/relays/{relay_id}]
+
+{b Accepted API token permissions} (at least one required){b :} MoQ Write, MoQ Read.
 
 @param account_id Cloudflare account identifier.
 
@@ -308,6 +314,8 @@ Updates a relay's name and/or configuration. The relay ID goes in the URL path �
 
 {b Request:} [PUT /accounts/{account_id}/moq/relays/{relay_id}]
 
+{b Accepted API token permissions} (at least one required){b :} MoQ Write.
+
 @param account_id Cloudflare account identifier.
 
 @param relay_id Relay unique identifier (32 hex characters). *)
@@ -319,6 +327,8 @@ val delete :
 Soft-deletes a MoQ relay. The relay ID goes in the URL path — [DELETE /accounts/{account_id}/moq/relays/{relay_id}] — not the request body; there is no collection-level delete endpoint.
 
 {b Request:} [DELETE /accounts/{account_id}/moq/relays/{relay_id}]
+
+{b Accepted API token permissions} (at least one required){b :} MoQ Write.
 
 @param account_id Cloudflare account identifier.
 

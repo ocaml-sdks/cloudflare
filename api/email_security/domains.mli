@@ -787,6 +787,8 @@ Replaces all mutable fields of a protected email domain in a single atomic opera
 
 {b Request:} [PUT /accounts/{account_id}/email-security/settings/domains/{domain_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Email Security: Write.
+
 @param account_id Account identifier tag.
 
 @param domain_id Domain identifier. *)

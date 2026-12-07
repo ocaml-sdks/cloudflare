@@ -334,14 +334,22 @@ end
 
     Each function returns an operation, which a runner sends. *)
 
-val list : unit -> Subscription.t Cloudflare_runtime.page Cloudflare_runtime.op
+val list :
+  ?page:int ->
+  ?per_page:int ->
+  unit ->
+  Subscription.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get User Subscriptions.
 
 Lists all of a user's subscriptions.
 
 {b Request:} [GET /user/subscriptions]
 
-{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read. *)
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
+
+@param page Page number of paginated results.
+
+@param per_page Number of items per page. *)
 
 val create : body:Subscription_v2.t -> unit -> Jsont.json Cloudflare_runtime.op
 (** Create User Subscription.

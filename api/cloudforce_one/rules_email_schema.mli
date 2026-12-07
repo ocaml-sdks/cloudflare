@@ -185,4 +185,6 @@ Get the field catalog for structured email rules.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/structured/schema]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
 @param account_id Cloudflare account ID. *)

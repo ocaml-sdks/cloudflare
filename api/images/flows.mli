@@ -181,6 +181,8 @@ Get the current transformation flows configuration for a zone.
 
 {b Request:} [GET /zones/{zone_id}/images/v1/flows]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+
 @param zone_id Zone identifier. *)
 
 val update :
@@ -193,5 +195,7 @@ val update :
 Replace the entire transformation flows configuration for a zone.
 
 {b Request:} [PUT /zones/{zone_id}/images/v1/flows]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Workers Routes Write.
 
 @param zone_id Zone identifier. *)

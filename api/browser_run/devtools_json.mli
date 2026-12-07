@@ -49,7 +49,7 @@ Returns a list of all debuggable targets including tabs, pages, service workers,
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
 
 {b Plans:} business, enterprise, free, pro.
 

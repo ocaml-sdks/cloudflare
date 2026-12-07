@@ -155,7 +155,7 @@ Lists images that matched a saved logo query, most recently matched first by def
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/logo/matches]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
 
 @param offset Number of matches to skip, for pagination. Defaults to 0.
 

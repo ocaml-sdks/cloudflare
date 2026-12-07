@@ -357,6 +357,8 @@ For more complex filtering, or other metrics, groupings or time windows, run you
 
 {b Request:} [GET /accounts/{account_id}/d1/insights/databases]
 
+{b Accepted API token permissions} (at least one required){b :} D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+
 @param account_id Account identifier tag.
 
 @param order_by The usage metric to sort by, from highest to lowest.
@@ -394,6 +396,8 @@ For more complex filtering, or other metrics, groupings or time windows, run you
 
 {b Request:} [GET /accounts/{account_id}/d1/insights/queries]
 
+{b Accepted API token permissions} (at least one required){b :} D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+
 @param account_id Account identifier tag.
 
 @param order_by The usage metric to sort by, from highest to lowest. [duration] sorts by [total_duration_ms].
@@ -422,6 +426,8 @@ D1 generates recommendations in the background from recent query usage. Each run
 Recommendations are only generated and returned while [ai_enabled] is true in the account's D1 Insights settings. When it is false, the response is an empty list. To check or change the setting, use [GET] or [PUT /accounts/{account_id}/d1/insights/settings].
 
 {b Request:} [GET /accounts/{account_id}/d1/insights/recommendations]
+
+{b Accepted API token permissions} (at least one required){b :} D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
 
 @param account_id Account identifier tag.
 

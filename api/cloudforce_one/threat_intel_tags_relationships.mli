@@ -209,8 +209,8 @@ Example: [attributed-to]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
     confidence : int option option;
         (** Updated confidence. null clears it.
@@ -300,12 +300,12 @@ Creates a relationship from a tag to an event or indicator ([targetType]) in the
 
 @param tag_uuid Tag UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   tag_uuid:string ->
   rel_uuid:string ->
   dataset_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Update a tag relationship.

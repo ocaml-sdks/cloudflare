@@ -158,8 +158,8 @@ module Get_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
     description : string option;
     name : string option;
@@ -179,8 +179,8 @@ module Update_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-module Update_response = Get_response
-(** Response of {!val-update}. *)
+module Edit_response = Get_response
+(** Response of {!val-edit}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -278,12 +278,12 @@ Returns a tag category by its UUID, including the custom fields defined in its [
 
 @param category_uuid Tag Category UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   category_uuid:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update a tag category.
 
 Updates the given fields of a tag category and leaves the other fields unchanged.

@@ -58,6 +58,8 @@ Returns the cloud vendors and regions that are valid values for origin cloud reg
 
 {b Request:} [GET /zones/{zone_id}/origin/cloud_regions/supported_regions]
 
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param zone_id Identifier. *)

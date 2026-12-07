@@ -335,11 +335,11 @@ module Aggregate_all_include_backfill = struct
       ~enc:to_string Jsont.string
 end
 
-module Update_body_matches_item = struct
+module Triage_body_matches_item = struct
   type t = { dataset_id : string; event_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_matches_item"
+    Jsont.Object.map ~kind:"Triage_body_matches_item"
       (fun dataset_id event_id -> { dataset_id; event_id })
     |> Jsont.Object.mem "dataset_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -351,7 +351,7 @@ module Update_body_matches_item = struct
   let make ~dataset_id ~event_id () = { dataset_id; event_id }
 end
 
-module Update_body_triage_state = struct
+module Triage_body_triage_state = struct
   type t = New | Relevant | Not_relevant | Other of string
 
   let of_string = function
@@ -367,25 +367,25 @@ module Update_body_triage_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Update_body_triage_state" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Triage_body_triage_state" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Update_body = struct
+module Triage_body = struct
   type t = {
-    matches : Update_body_matches_item.t list;
-    triage_state : Update_body_triage_state.t;
+    matches : Triage_body_matches_item.t list;
+    triage_state : Triage_body_triage_state.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun matches triage_state ->
+    Jsont.Object.map ~kind:"Triage_body" (fun matches triage_state ->
         { matches; triage_state })
     |> Jsont.Object.mem "matches"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Update_body_matches_item.jsont))
+            (Jsont.list Triage_body_matches_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.matches)
-    |> Jsont.Object.mem "triage_state" Update_body_triage_state.jsont
+    |> Jsont.Object.mem "triage_state" Triage_body_triage_state.jsont
          ~enc:(fun (r : t) -> r.triage_state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -586,7 +586,7 @@ let list ~account_id ~priority_id ?cursor ?per_page ?triage_state () =
          ])
     ~response:Cloudflare_runtime.Empty ()
 
-let update ~account_id ~priority_id ~body () =
+let triage ~account_id ~priority_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -597,7 +597,7 @@ let update ~account_id ~priority_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id priority_id);
            "/matches";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Triage_body.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
 
 let aggregate ~account_id ~priority_id ~aggregate_by ?limit ?since ?triage_state

@@ -163,7 +163,7 @@ List the branch-specific deploy hooks configured for a Worker.
 
 {b Request:} [GET /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+{b Accepted API token permissions} (at least one required){b :} Workers CI Write.
 
 @param account_id Account identifier.
 
@@ -181,8 +181,6 @@ Create an HTTP hook that starts a build for a selected Worker branch.
 
 {b Request:} [POST /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks]
 
-{b Accepted API token permissions} (at least one required){b :} Workers CI Write.
-
 @param account_id Account identifier.
 
 @param script_name Name or script tag of the Worker. *)
@@ -199,7 +197,7 @@ Retrieve the name, branch, Worker identifier, and timestamps for a deploy hook.
 
 {b Request:} [GET /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers CI Write, Workers CI Read.
+{b Accepted API token permissions} (at least one required){b :} Workers CI Write.
 
 @param account_id Account identifier.
 
@@ -220,8 +218,6 @@ Replace the name and target branch for a deploy hook.
 
 {b Request:} [PUT /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers CI Write.
-
 @param account_id Account identifier.
 
 @param script_name Name or script tag of the Worker.
@@ -239,8 +235,6 @@ val delete :
 Delete a deploy hook so its UUID can no longer start builds.
 
 {b Request:} [DELETE /accounts/{account_id}/builds/workers/{script_name}/deploy_hooks/{deploy_hook_uuid}]
-
-{b Accepted API token permissions} (at least one required){b :} Workers CI Write.
 
 @param account_id Account identifier.
 

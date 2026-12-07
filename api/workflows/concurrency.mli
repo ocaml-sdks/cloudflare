@@ -8,9 +8,11 @@
 module List_item : sig
   type t = {
     created_on : Ptime.t option;
+    grouped : bool;
+        (** Whether the limit applies to each group value separately. A step names a grouped key as [{ key, group }]. Set on creation and never changes. *)
     id : string;  (** Stable identifier of the concurrency key. *)
     limit : int64;
-        (** Maximum number of steps that may concurrently hold this key. *)
+        (** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. *)
     name : string;
         (** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. *)
   }
@@ -19,15 +21,23 @@ module List_item : sig
   (** JSON codec. *)
 
   val make :
-    ?created_on:Ptime.t -> id:string -> limit:int64 -> name:string -> unit -> t
+    ?created_on:Ptime.t ->
+    grouped:bool ->
+    id:string ->
+    limit:int64 ->
+    name:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
+    grouped : bool option;
+        (** Whether the limit applies to each group value separately. A step names a grouped key as [{ key, group }]. Set on creation and never changes. *)
     limit : int64;
-        (** Maximum number of steps that may concurrently hold this key. *)
+        (** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. *)
     name : string;
         (** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. *)
   }
@@ -35,7 +45,7 @@ module Create_body : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : limit:int64 -> name:string -> unit -> t
+  val make : ?grouped:bool -> limit:int64 -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -43,9 +53,11 @@ end
 module Create_result : sig
   type t = {
     created_on : Ptime.t option;
+    grouped : bool;
+        (** Whether the limit applies to each group value separately. A step names a grouped key as [{ key, group }]. Set on creation and never changes. *)
     id : string;  (** Stable identifier of the concurrency key. *)
     limit : int64;
-        (** Maximum number of steps that may concurrently hold this key. *)
+        (** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. *)
     name : string;
         (** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. *)
   }
@@ -54,7 +66,13 @@ module Create_result : sig
   (** JSON codec. *)
 
   val make :
-    ?created_on:Ptime.t -> id:string -> limit:int64 -> name:string -> unit -> t
+    ?created_on:Ptime.t ->
+    grouped:bool ->
+    id:string ->
+    limit:int64 ->
+    name:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -73,9 +91,11 @@ end
 module Get_result : sig
   type t = {
     created_on : Ptime.t option;
+    grouped : bool;
+        (** Whether the limit applies to each group value separately. A step names a grouped key as [{ key, group }]. Set on creation and never changes. *)
     id : string;  (** Stable identifier of the concurrency key. *)
     limit : int64;
-        (** Maximum number of steps that may concurrently hold this key. *)
+        (** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. *)
     name : string;
         (** Unique (per account) name of the concurrency key. Referenced by workflow steps via step config. *)
     referencing_workflows : Get_result_referencing_workflows_item.t list;
@@ -87,6 +107,7 @@ module Get_result : sig
 
   val make :
     ?created_on:Ptime.t ->
+    grouped:bool ->
     id:string ->
     limit:int64 ->
     name:string ->
@@ -100,7 +121,7 @@ end
 module Edit_body : sig
   type t = {
     limit : int64;
-        (** Maximum number of steps that may concurrently hold this key. *)
+        (** Maximum number of steps that may concurrently hold this key. On a grouped key this applies to each group value separately. *)
   }
 
   val jsont : t Jsont.t
@@ -140,7 +161,7 @@ Lists the account-scoped concurrency keys.
 
 {b Request:} [GET /accounts/{account_id}/workflows/concurrency]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro. *)
 
@@ -170,7 +191,7 @@ Retrieves a concurrency key and the workflows whose latest version references it
 
 {b Request:} [GET /accounts/{account_id}/workflows/concurrency/{key_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro.
 

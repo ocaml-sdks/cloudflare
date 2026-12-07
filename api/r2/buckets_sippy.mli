@@ -146,9 +146,11 @@ module Enable_sippy_aws_source : sig
   type t = {
     access_key_id : string option;
         (** Access Key ID of an IAM credential (ideally scoped to a single S3 bucket). *)
-    bucket : string option;  (** Name of the AWS S3 bucket. *)
+    bucket : string option;
+        (** Name of the AWS S3 bucket. 3-255 characters of letters, digits, [.], [_] and [-], starting and ending with a letter or digit, with no adjacent periods. *)
     provider : string option;
-    region : string option;  (** AWS region containing the source S3 bucket. *)
+    region : string option;
+        (** AWS region containing the source S3 bucket, in AWS region format (for example [us-east-1]). *)
     secret_access_key : string option;
         (** Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket). *)
   }
@@ -216,7 +218,8 @@ end
 (** GCS bucket to copy objects from. *)
 module Enable_sippy_gcs_source : sig
   type t = {
-    bucket : string option;  (** Name of the GCS bucket. *)
+    bucket : string option;
+        (** Name of the GCS bucket. Lowercase letters, digits, [.], [_] and [-], starting and ending with a letter or digit, with no adjacent periods; at least 3 and at most 63 characters, or 222 characters for dot-separated names with labels of at most 63 characters. *)
     client_email : string option;
         (** Client email of an IAM credential (ideally scoped to a single GCS bucket). *)
     private_key : string option;
@@ -263,7 +266,7 @@ module Enable_sippy_s3_source : sig
     access_key_id : string option;
         (** Access Key ID of an IAM credential (ideally scoped to a single S3 bucket). *)
     bucket_url : string option;
-        (** URL to the S3-compatible API of the bucket. *)
+        (** URL to the S3-compatible API of the bucket. Must be an [https://] URL. It must not contain credentials, a query string or a fragment, and its hostname must not be an R2 or Cloudflare-internal host, [localhost], a [.local]/[.localdomain]/[.internal]/[.arpa] name, a single-label name, or a private, loopback, link-local or reserved IP address literal. A URL containing [cloudflarestorage.com] anywhere is also rejected. Hostnames are not resolved during validation. Redirects from the source are only followed to URLs that meet the same rules. *)
     provider : string option;
     secret_access_key : string option;
         (** Secret Access Key of an IAM credential (ideally scoped to a single S3 bucket). *)
@@ -307,8 +310,10 @@ module Enable_sippy_azure_source : sig
   type t = {
     account_key : string option;
         (** Access key for the Azure Storage account. Mutually exclusive with sasToken. *)
-    account_name : string option;  (** Name of the Azure Storage account. *)
-    container : string option;  (** Name of the Azure Blob Storage container. *)
+    account_name : string option;
+        (** Name of the Azure Storage account. 3-24 lowercase letters and digits. *)
+    container : string option;
+        (** Name of the Azure Blob Storage container. 3-63 lowercase letters, digits and single hyphens, starting and ending with a letter or digit, or one of [$root], [$web], [$logs]. *)
     provider : string option;
     sas_token : string option;
         (** Shared Access Signature token for the Azure Storage account. Mutually exclusive with accountKey. *)

@@ -451,6 +451,8 @@ Deletes the job, removing it from all list and detail endpoints. Only jobs in a 
 
 {b Request:} [DELETE /accounts/{account_id}/email-security/investigate/bulk/{job_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Email Security: Write.
+
 @param account_id Account identifier tag.
 
 @param job_id Identifier of the bulk action job. *)

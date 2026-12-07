@@ -59,7 +59,7 @@ Retrieve the current bookmark, or the nearest bookmark at or before a provided t
 
 {b Request:} [GET /accounts/{account_id}/d1/database/{database_id}/time_travel/bookmark]
 
-{b Accepted API token permissions} (at least one required){b :} D1 Metadata Read, AI Search Index Engine, D1 Read, D1 Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, D1 Read, D1 Write.
 
 @param account_id Account identifier tag.
 
@@ -79,6 +79,8 @@ val restore :
 Restore a D1 database to a previous point in time either via a bookmark or a timestamp.
 
 {b Request:} [POST /accounts/{account_id}/d1/database/{database_id}/time_travel/restore]
+
+{b Accepted API token permissions} (at least one required){b :} D1 Write.
 
 @param account_id Account identifier tag.
 

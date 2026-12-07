@@ -76,12 +76,11 @@ module Create_body = struct
   let make ~dimension ?enabled ~value () = { dimension; enabled; value }
 end
 
-module Update_body = struct
+module Edit_body = struct
   type t = { enabled : bool option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun enabled value ->
-        { enabled; value })
+    Jsont.Object.map ~kind:"Edit_body" (fun enabled value -> { enabled; value })
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
@@ -123,7 +122,7 @@ let create ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
 
-let update ~account_id ~interest_id ~body () =
+let edit ~account_id ~interest_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -133,7 +132,7 @@ let update ~account_id ~interest_id ~body () =
            "/cloudforce-one/v2/priority-intelligence/interests/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id interest_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
 
 let delete ~account_id ~interest_id () =

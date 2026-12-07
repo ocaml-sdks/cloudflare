@@ -175,6 +175,8 @@ Lists account-wide Access JIT request logs reconstructed from request lifecycle 
 
 {b Request:} [GET /accounts/{account_id}/access/logs/jit_requests]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Audit Logs Read, Zero Trust Read, Zero Trust Write.
+
 @param account_id Identifier.
 
 @param page Page number of results.
@@ -199,5 +201,7 @@ val get :
 Gets an account-scoped Access JIT request summary and its lifecycle events in chronological order.
 
 {b Request:} [GET /accounts/{account_id}/access/logs/jit_requests/{knock_request_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Access: Audit Logs Read, Zero Trust Read, Zero Trust Write.
 
 @param account_id Identifier. *)

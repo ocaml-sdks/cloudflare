@@ -102,8 +102,8 @@ module Get_cf_r2_jurisdiction : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-replace}. *)
+module Replace_body : sig
   type t = { rules : Bucket_lock_rule.t list option }
 
   val jsont : t Jsont.t
@@ -135,11 +135,11 @@ Get lock rules for a bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
-val update :
+val replace :
   account_id:string ->
   bucket_name:string ->
   ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
-  body:Update_body.t ->
+  body:Replace_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Set Bucket Lock Rules.

@@ -224,8 +224,8 @@ module Aggregate_all_include_backfill : sig
   (** JSON codec. *)
 end
 
-(** Type of the [matches] member of {!Update_body.t}. *)
-module Update_body_matches_item : sig
+(** Type of the [matches] member of {!Triage_body.t}. *)
+module Triage_body_matches_item : sig
   type t = {
     dataset_id : string;  (** The match's [datasetId]. *)
     event_id : string;  (** The match's event [uuid]. *)
@@ -238,8 +238,8 @@ module Update_body_matches_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [triage_state] member of {!Update_body.t}. *)
-module Update_body_triage_state : sig
+(** Type of the [triage_state] member of {!Triage_body.t}. *)
+module Triage_body_triage_state : sig
   type t =
     | New
     | Relevant
@@ -256,20 +256,20 @@ module Update_body_triage_state : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-triage}. *)
+module Triage_body : sig
   type t = {
-    matches : Update_body_matches_item.t list;
+    matches : Triage_body_matches_item.t list;
         (** Up to 100 matches to set the triage state on. *)
-    triage_state : Update_body_triage_state.t;
+    triage_state : Triage_body_triage_state.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    matches:Update_body_matches_item.t list ->
-    triage_state:Update_body_triage_state.t ->
+    matches:Triage_body_matches_item.t list ->
+    triage_state:Triage_body_triage_state.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -418,10 +418,10 @@ Returns the events matched by the PIR's query, newest match first. Each item has
 
 @param triage_state Only matches in this triage state. *)
 
-val update :
+val triage :
   account_id:string ->
   priority_id:string ->
-  body:Update_body.t ->
+  body:Triage_body.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Triage a priority intelligence requirement's matched events.

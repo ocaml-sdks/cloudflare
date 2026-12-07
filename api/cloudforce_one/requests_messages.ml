@@ -491,8 +491,8 @@ let list ~account_id ~project_type ~request_id ?page ?per_page () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "page" Stdlib.Fun.id page;
-           Cloudflare_runtime.Query.opt "per_page" Stdlib.Fun.id per_page;
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
          ])
     ~response:(Cloudflare_runtime.Json List_response.jsont) ()
 

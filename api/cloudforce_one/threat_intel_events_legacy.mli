@@ -100,7 +100,7 @@ val delete :
   float Cloudflare_runtime.op
 (** Delete events (legacy).
 
-Legacy. Use [threat-intel events delete] ([DELETE /events/datasets/{dataset_id}/events]) instead. Available through 2026-11-28.
+Legacy. Use [threat-intel events bulk-delete] ([DELETE /events/datasets/{dataset_id}/events]) instead. Available through 2026-11-28.
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/events/{dataset_id}/delete]
 
@@ -141,7 +141,7 @@ Legacy. Use [threat-intel events graphql] ([POST /events/graphql]) instead. Both
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/events/graphql]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
 
 @param account_id Account ID. *)
 

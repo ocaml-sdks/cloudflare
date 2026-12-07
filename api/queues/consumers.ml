@@ -313,7 +313,7 @@ let get ~account_id ~queue_id ~consumer_id () =
          (Cloudflare_runtime.result_jsont Consumer_response.jsont))
     ()
 
-let update ~account_id ~queue_id ~consumer_id ~body () =
+let replace ~account_id ~queue_id ~consumer_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""

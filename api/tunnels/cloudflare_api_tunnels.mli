@@ -447,6 +447,5 @@ Lists and filters all types of Tunnels in an account.
 module Config = Config
 module Connections = Connections
 module Connectors = Connectors
-module Hostnames = Hostnames
 module Management_token = Management_token
 module Token = Token

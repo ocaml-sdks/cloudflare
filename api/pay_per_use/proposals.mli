@@ -10,7 +10,7 @@ module Ppu_proposal : sig
     created_at : Ptime.t option;
     price_id : int64;
         (** Use this value to accept or reject this specific pending proposal. *)
-    price_usd_microcents : int;
+    price_usd_microcents : int;  (** Proposed price of one use in microcents. *)
     zone_name : string option;
   }
 
@@ -101,7 +101,7 @@ module Ppu_price : sig
     expires_at : Ptime.t option;
         (** The exclusive per-agreement expiration timestamp. Publisher opt-out schedules it for the start of the next UTC month. When an active price is replaced, the previous price expires at the start of the next UTC day as the replacement becomes effective. Zone-wide grace is represented by the zone configuration expires_at instead. *)
     price_usd_microcents : int;
-        (** Price in microcents. 1 USD = 100,000,000 microcents. *)
+        (** Price of one use in microcents. 1 USD = 100,000,000 microcents. *)
     status : Ppu_price_status.t;
   }
 
@@ -135,6 +135,8 @@ Lists a paginated set of outstanding pay-per-use publisher price proposals for a
 
 {b Request:} [GET /accounts/{account_id}/pay-per-use/proposals]
 
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read, Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Account Abuse Protection PII Read, Workers R2 Storage Metadata Read, AI Search Index Engine, Account Security Center Insights Write, Account Security Center Insights Read, Auto Rag Write Run Engine, Trust and Safety Write, Trust and Safety Read, DNS View Write, DNS View Read, SCIM Provisioning, Load Balancers Account Write, Load Balancers Account Read, Zero Trust: PII Read, DDoS Botnet Feed Write, DDoS Botnet Feed Read, Workers R2 Storage Write, Workers R2 Storage Read, DDoS Protection Write, DDoS Protection Read, Workers Tail Read, Workers KV Storage Write, Workers KV Storage Read, Workers Scripts Write, Workers Scripts Read, Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read, Account Firewall Access Rules Write, Account Firewall Access Rules Read, DNS Firewall Write, DNS Firewall Read, Billing Write, Billing Read, Account Settings Write, Account Settings Read.
+
 @param account_id account id
 
 @param page Page number.
@@ -148,9 +150,11 @@ val decide :
   Ppu_price.t option Cloudflare_runtime.op
 (** Decide a pay-per-use price proposal.
 
-Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, an enabled publisher zone, and matching billing classifications; rejection remains available for cleanup.
+Accepts or rejects the pending pay-per-use price proposal identified by price_id in the request body. Acceptance requires an enabled operator with a verified name, and an enabled publisher zone; rejection remains available for cleanup.
 
 {b Request:} [POST /accounts/{account_id}/pay-per-use/proposals]
+
+{b Accepted API token permissions} (at least one required){b :} Account Settings Write.
 
 @param account_id account id
 

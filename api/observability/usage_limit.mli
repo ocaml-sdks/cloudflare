@@ -125,4 +125,6 @@ Whether Workers Observability is keeping fewer of the account's events, because 
 
 {b Request:} [GET /accounts/{account_id}/observability/usage/limit]
 
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
+
 @param account_id Your Cloudflare account ID. *)

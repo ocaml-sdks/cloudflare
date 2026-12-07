@@ -193,7 +193,7 @@ List user-defined takedown letter templates. System example templates are availa
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read. *)
 
 val create :
   account_id:string ->
@@ -206,7 +206,7 @@ Create a new user-defined takedown letter template
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val examples :
   account_id:string -> unit -> Examples_response.t Cloudflare_runtime.op
@@ -216,7 +216,7 @@ List system-provided example templates that can be used as starting points when 
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/examples]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read. *)
 
 val get :
   account_id:string ->
@@ -229,7 +229,7 @@ Get a specific user-defined takedown letter template by ID. System example templ
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read. *)
 
 val update :
   account_id:string ->
@@ -243,7 +243,7 @@ Update a user-defined takedown letter template. System templates cannot be modif
 
 {b Request:} [PUT /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val delete :
   account_id:string -> template_id:string -> unit -> unit Cloudflare_runtime.op
@@ -253,4 +253,4 @@ Delete a user-defined takedown letter template. System templates cannot be delet
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/templates/{template_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)

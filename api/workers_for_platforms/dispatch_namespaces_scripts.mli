@@ -2199,8 +2199,8 @@ module Binding_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Update_multipart_body_metadata_code_update_strategy.t}. *)
-module Update_multipart_body_metadata_code_update_strategy_with_mode : sig
+(** An alternative of {!Multipart_script_metadata_code_update_strategy.t}. *)
+module Multipart_script_metadata_code_update_strategy_with_mode : sig
   type t = {
     mode : string;  (** Apply Durable Object code updates immediately. *)
   }
@@ -2212,8 +2212,8 @@ module Update_multipart_body_metadata_code_update_strategy_with_mode : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Update_multipart_body_metadata_code_update_strategy.t}. *)
-module Update_multipart_body_metadata_code_update_strategy_with_max_delay : sig
+(** An alternative of {!Multipart_script_metadata_code_update_strategy.t}. *)
+module Multipart_script_metadata_code_update_strategy_with_max_delay : sig
   type t = {
     max_delay : float option option;
         (** Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies.
@@ -2231,12 +2231,11 @@ module Update_multipart_body_metadata_code_update_strategy_with_max_delay : sig
 end
 
 (** Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies. *)
-module Update_multipart_body_metadata_code_update_strategy : sig
+module Multipart_script_metadata_code_update_strategy : sig
   type t =
-    | With_mode of
-        Update_multipart_body_metadata_code_update_strategy_with_mode.t
+    | With_mode of Multipart_script_metadata_code_update_strategy_with_mode.t
     | With_max_delay of
-        Update_multipart_body_metadata_code_update_strategy_with_max_delay.t
+        Multipart_script_metadata_code_update_strategy_with_max_delay.t
     | Json of Jsont.json
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -2547,7 +2546,7 @@ module Migration_step : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Update_multipart_body_metadata_migrations.t}. *)
+(** An alternative of {!Multipart_script_metadata_migrations.t}. *)
 module Multiple_step_migrations : sig
   type t = {
     new_tag : string option;
@@ -2574,7 +2573,7 @@ Example: [v1]. *)
 end
 
 (** Migrations to apply for Durable Objects associated with this Worker. *)
-module Update_multipart_body_metadata_migrations : sig
+module Multipart_script_metadata_migrations : sig
   type t =
     | Single_step_migrations of Single_step_migrations.t
         (** A single set of migrations to apply. *)
@@ -2585,8 +2584,8 @@ module Update_multipart_body_metadata_migrations : sig
   (** JSON codec. *)
 end
 
-(** Type of the [package_dependencies] member of {!Update_multipart_body_metadata.t}. *)
-module Update_multipart_body_metadata_package_dependencies_item : sig
+(** Type of the [package_dependencies] member of {!Multipart_script_metadata.t}. *)
+module Multipart_script_metadata_package_dependencies_item : sig
   type t = {
     installed_version : string;
         (** The exact version that was resolved and installed by the package manager.
@@ -2614,7 +2613,7 @@ Example: [^4.17.21]. *)
 end
 
 (** JSON-encoded metadata about the uploaded parts and Worker configuration. *)
-module Update_multipart_body_metadata : sig
+module Multipart_script_metadata : sig
   type t = {
     assets : Assets_2.t option;
         (** Configuration for assets within a Worker. *)
@@ -2629,7 +2628,7 @@ Example: [worker.js]. *)
     cache_options : Cache_options.t option;
         (** Global CacheW configuration for the Worker. When caching is on, the platform provisions a [cloudflare.app] zone for the Worker. A [type: worker] entry in the [exports] map can override this value for a single entrypoint. *)
     code_update_strategy :
-      Update_multipart_body_metadata_code_update_strategy.t option;
+      Multipart_script_metadata_code_update_strategy.t option;
         (** Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies. *)
     compatibility_date : string option;
         (** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
@@ -2658,12 +2657,12 @@ Example: [false]. *)
         (** Name of the uploaded file that contains the main module (e.g. the file exporting a [fetch] handler). Indicates a [module syntax] Worker.
 
 Example: [worker.js]. *)
-    migrations : Update_multipart_body_metadata_migrations.t option;
+    migrations : Multipart_script_metadata_migrations.t option;
         (** Migrations to apply for Durable Objects associated with this Worker. *)
     observability : Observability_2.t option;
         (** Observability settings for the Worker. *)
     package_dependencies :
-      Update_multipart_body_metadata_package_dependencies_item.t list option;
+      Multipart_script_metadata_package_dependencies_item.t list option;
         (** The list of npm packages that were installed and used when this Worker version was built. *)
     placement : Placement_info.t option;
         (** Configuration for {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. Specify mode='smart' for Smart Placement, or one of region/hostname/host. *)
@@ -2687,7 +2686,7 @@ Example: [standard]. *)
     ?bindings:Binding_item.t list ->
     ?body_part:string ->
     ?cache_options:Cache_options.t ->
-    ?code_update_strategy:Update_multipart_body_metadata_code_update_strategy.t ->
+    ?code_update_strategy:Multipart_script_metadata_code_update_strategy.t ->
     ?compatibility_date:string ->
     ?compatibility_flags:string list ->
     ?exports:Export_config.t Cloudflare_runtime.String_map.t ->
@@ -2697,10 +2696,10 @@ Example: [standard]. *)
     ?limits:Limits.t ->
     ?logpush:bool ->
     ?main_module:string ->
-    ?migrations:Update_multipart_body_metadata_migrations.t ->
+    ?migrations:Multipart_script_metadata_migrations.t ->
     ?observability:Observability_2.t ->
     ?package_dependencies:
-      Update_multipart_body_metadata_package_dependencies_item.t list ->
+      Multipart_script_metadata_package_dependencies_item.t list ->
     ?placement:Placement_info.t ->
     ?tags:string list ->
     ?tail_consumers:Tail_consumers_script.t list option ->
@@ -2719,7 +2718,7 @@ module Update_multipart_body : sig
         (** File parts, one per file, each named by its filename (or [files] if it has none). Give each file the filename that references it.
 
 An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as [main_module] or [body_part] by filename.<br/>Possible Content-Type(s) are: [application/javascript+module], [text/javascript+module], [application/javascript], [text/javascript], [text/x-python], [text/x-python-requirement], [application/wasm], [text/plain], [application/octet-stream], [application/source-map]. *)
-    metadata : Update_multipart_body_metadata.t;
+    metadata : Multipart_script_metadata.t;
         (** JSON part [metadata] ([application/json]).
 
 JSON-encoded metadata about the uploaded parts and Worker configuration. *)
@@ -2730,7 +2729,7 @@ JSON-encoded metadata about the uploaded parts and Worker configuration. *)
 
   val make :
     ?files:Cloudflare_runtime.Multipart.file list ->
-    metadata:Update_multipart_body_metadata.t ->
+    metadata:Multipart_script_metadata.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -79,6 +79,8 @@ Lists the user populations in an account.
 
 {b Request:} [GET /accounts/{account_id}/access/user_populations]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+
 @param account_id Identifier.
 
 @param page Page number of results.
@@ -96,6 +98,8 @@ Creates a user population in an account. Requires permission to update the accou
 
 {b Request:} [POST /accounts/{account_id}/access/user_populations]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+
 @param account_id Identifier. *)
 
 val get :
@@ -108,6 +112,8 @@ val get :
 Fetches a user population.
 
 {b Request:} [GET /accounts/{account_id}/access/user_populations/{user_population_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
 
 @param account_id Identifier.
 
@@ -125,6 +131,8 @@ Updates a user population's name.
 
 {b Request:} [PUT /accounts/{account_id}/access/user_populations/{user_population_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+
 @param account_id Identifier.
 
 @param user_population_id UUID. *)
@@ -139,6 +147,8 @@ val delete :
 Deletes a user population that is not attached to an application.
 
 {b Request:} [DELETE /accounts/{account_id}/access/user_populations/{user_population_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
 @param account_id Identifier.
 

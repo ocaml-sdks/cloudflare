@@ -195,7 +195,7 @@ Rate limits and the number of items you can send in one request depend on your p
 
 {b Request:} [POST /zones/{zone_id}/environments/{environment_id}/invalidate_cache]
 
-{b Accepted API token permissions} (at least one required){b :} Zone Versioning Write.
+{b Accepted API token permissions} (at least one required){b :} Cache Purge.
 
 @param zone_id The zone ID.
 
@@ -272,6 +272,8 @@ A [200] response with [success: true] means Cloudflare accepted the request. To 
 Rate limits and the number of items you can send in one request depend on your plan. See {{:https://developers.cloudflare.com/cache/how-to/purge-cache/#availability-and-limits} Purge cache: availability and limits}.
 
 {b Request:} [POST /zones/{zone_id}/invalidate_cache]
+
+{b Accepted API token permissions} (at least one required){b :} Cache Purge.
 
 @param zone_id The zone ID. *)
 

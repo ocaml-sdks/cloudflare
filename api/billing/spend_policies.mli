@@ -277,6 +277,8 @@ Returns every spend policy on the account that has not been deleted, including d
 
 {b Request:} [GET /accounts/{account_id}/billing/spend-policies]
 
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
+
 @param account_id Identifies the Cloudflare account (account tag). *)
 
 val create :
@@ -290,6 +292,8 @@ Creates a spend policy. Each account can have only one enabled [usage_block] pol
 
 {b Request:} [POST /accounts/{account_id}/billing/spend-policies]
 
+{b Accepted API token permissions} (at least one required){b :} Billing Write.
+
 @param account_id Identifies the Cloudflare account (account tag). *)
 
 val get :
@@ -302,6 +306,8 @@ val get :
 Returns one spend policy. The [ETag] response header holds the current [version]; send it as [If-Match] on a later update or delete.
 
 {b Request:} [GET /accounts/{account_id}/billing/spend-policies/{policy_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
 
 @param account_id Identifies the Cloudflare account (account tag).
 
@@ -320,6 +326,8 @@ Replaces the whole spend policy. Every field is required, as on create; there ar
 
 {b Request:} [PUT /accounts/{account_id}/billing/spend-policies/{policy_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Billing Write.
+
 @param account_id Identifies the Cloudflare account (account tag).
 
 @param policy_id Identifies the spend policy.
@@ -337,6 +345,8 @@ val delete :
 Soft-deletes the spend policy. The policy is disabled and no longer appears in list, get or audit responses. The [If-Match] header must equal the policy's current [version].
 
 {b Request:} [DELETE /accounts/{account_id}/billing/spend-policies/{policy_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Billing Write.
 
 @param account_id Identifies the Cloudflare account (account tag).
 

@@ -122,7 +122,7 @@ module Get_cf_r2_jurisdiction = struct
       Jsont.string
 end
 
-module Update_body = Get_result
+module Replace_body = Get_result
 
 let get ~account_id ~bucket_name ?cf_r2_jurisdiction () =
   Cloudflare_runtime.make ~meth:`GET
@@ -146,7 +146,7 @@ let get ~account_id ~bucket_name ?cf_r2_jurisdiction () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
+let replace ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -163,7 +163,7 @@ let update ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
              Get_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()

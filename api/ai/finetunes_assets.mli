@@ -72,4 +72,6 @@ Returns a pre-signed R2 URL for downloading a finetune asset file.
 
 {b Request:} [GET /accounts/{account_id}/ai/finetunes/{finetune_id}/finetune-assets/{file_name}]
 
+{b Accepted API token permissions} (at least one required){b :} Workers AI Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+
 {b Plans:} business, enterprise, free, pro. *)

@@ -319,7 +319,7 @@ module Edit_custom_domain_request_min_tls : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-update}. *)
+(** Request body of {!val-edit}. *)
 module Edit_custom_domain_request : sig
   type t = {
     ciphers : string list option;
@@ -342,7 +342,7 @@ module Edit_custom_domain_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-update}. *)
+(** Response of {!val-edit}. *)
 module Edit_custom_domain_response : sig
   type t = {
     ciphers : string list option;
@@ -413,7 +413,7 @@ val create_legacy :
   Custom_domain_legacy_response.t Cloudflare_runtime.op
 (** Attach Custom Domain To Bucket (Deprecated).
 
-Registers a new custom domain for an existing R2 bucket. This endpoint does not change whether the domain is enabled; enable it with {{:https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/} Configure Custom Domain Settings}. A domain that was enabled on this bucket and then removed with the deprecated remove endpoint is enabled again as soon as it is attached.
+Registers a new custom domain for an existing R2 bucket. This endpoint does not enable the domain; enable it with {{:https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/update/} Configure Custom Domain Settings}.
 
 Deprecated: use {{:https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/create/} Attach Custom Domain To Bucket} ([POST /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom]) instead. This endpoint will be removed.
 
@@ -436,7 +436,7 @@ val delete_legacy :
   Custom_domain_legacy_response.t Cloudflare_runtime.op
 (** Remove Custom Domain From Bucket (Deprecated).
 
-Disconnects a custom domain from an R2 bucket and removes its configuration. Unlike the replacement endpoint, it does not reset whether the domain is enabled, so attaching the same domain to this bucket again restores its previous state: a domain that was enabled before removal is enabled again immediately. It succeeds when the account has no such domain, and fails with 409 when the domain is attached to a different bucket.
+Disconnects a custom domain from an R2 bucket, removes its configuration and disables it. It succeeds when the account has no such domain, fails with 404 when the bucket does not exist, and fails with 409 when the domain is attached to a different bucket.
 
 Deprecated: use {{:https://developers.cloudflare.com/api/resources/r2/subresources/buckets/subresources/domains/subresources/custom/methods/delete/} Remove Custom Domain From Bucket} ([DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/domains/custom/{domain}]) instead. This endpoint will be removed.
 
@@ -514,7 +514,7 @@ Get the configuration for a custom domain on an existing R2 bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
-val update :
+val edit :
   account_id:string ->
   bucket_name:string ->
   domain:string ->

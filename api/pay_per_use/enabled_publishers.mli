@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** Whether the selected accepted offer is currently active or retained after expiration *)
+(** Whether the selected accepted deal is currently active or retained after expiration *)
 module Enabled_publisher_license_status : sig
   type t =
     | Active
@@ -21,19 +21,70 @@ module Enabled_publisher_license_status : sig
   (** JSON codec. *)
 end
 
+(** A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted. *)
+module Ppu_enabled_agreement_status : sig
+  type t =
+    | Proposed
+    | Accepted
+    | Rejected
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An accepted price agreement of the selected deal. Its labels say what it prices; a unit the buyer suggested is shown on the deal only. *)
+module Ppu_enabled_agreement : sig
+  type t = {
+    agreement_id : string;
+        (** Stable identifier of the price agreement, which usage reports name. *)
+    effective_at : Ptime.t option;
+        (** Start of the window usage is charged against the price agreement in, the later of the day it and its deal took effect, at the start of a UTC day. Null while it charges nothing, such as before it and its deal are both accepted or while the publisher cannot be paid. *)
+    expires_at : Ptime.t option;
+        (** Exclusive end of that window, at the start of a UTC day, the earliest of the price agreement's own expiry, its deal's and the end of a disabled publisher's grace period. It is set when the price agreement or its deal is cancelled, and usage is charged until then. Null when the window has no end or the price agreement charges nothing. *)
+    labels : string list;
+        (** Labels that say what the price agreement prices, such as its content type and its unit, in the order they were proposed. Empty when only a unit the buyer suggested says it, which the deal shows. *)
+    price_usd_microcents : int64 option;
+        (** Price of one unit in USD microcents. A usage report line is charged it for each unit it reports. Null while the price agreement is not accepted and has no price yet. *)
+    status : Ppu_enabled_agreement_status.t;
+        (** A price agreement is proposed, accepted or rejected on its own. Usage is charged against it only while it and its deal are both accepted. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    agreement_id:string ->
+    ?effective_at:Ptime.t ->
+    ?expires_at:Ptime.t ->
+    labels:string list ->
+    ?price_usd_microcents:int64 ->
+    status:Ppu_enabled_agreement_status.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [publishers] member of {!Enabled_publishers_result.t}. *)
 module Enabled_publisher : sig
   type t = {
+    deal_id : string;  (** Identifier of the selected accepted deal. *)
     domains : string list;
         (** Domains the publisher covers, sorted. Empty when the publisher covers no domains. *)
     license_expires_at : Ptime.t option;
-        (** Earlier non-null exclusive expiration from the accepted offer and the publisher lifecycle, or null when neither expires *)
+        (** Earlier non-null exclusive expiration from the accepted deal and the publisher lifecycle, or null when neither expires *)
     license_status : Enabled_publisher_license_status.t;
-        (** Whether the selected accepted offer is currently active or retained after expiration *)
-    price_usd_microcents : int64;
-        (** Price of the selected accepted offer in microcents. For an active license this is the price currently in effect; for an expired license it is the last accepted price. *)
+        (** Whether the selected accepted deal is currently active or retained after expiration *)
+    prices : Ppu_enabled_agreement.t list;
+        (** The deal's accepted price agreements, in the order they were proposed, each with the window usage is charged against it in. A price agreement that is not accepted yet is not listed. *)
     publisher_id : string;
-        (** Identifier of the publisher whose accepted offer this is. Report usage for this publisher with this publisher_id. *)
+        (** Identifier of the publisher whose accepted deal this is. Report usage for this publisher with this publisher_id. *)
     publisher_name : string;  (** Display name of the publisher. *)
   }
 
@@ -41,10 +92,11 @@ module Enabled_publisher : sig
   (** JSON codec. *)
 
   val make :
+    deal_id:string ->
     domains:string list ->
     ?license_expires_at:Ptime.t ->
     license_status:Enabled_publisher_license_status.t ->
-    price_usd_microcents:int64 ->
+    prices:Ppu_enabled_agreement.t list ->
     publisher_id:string ->
     publisher_name:string ->
     unit ->
@@ -79,9 +131,11 @@ val list :
   Enabled_publishers_result.t Cloudflare_runtime.op
 (** List enabled Pay Per Use publishers.
 
-Returns the publishers whose offers the requesting Pay Per Use operator has accepted, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Report usage with the item's publisher_id. Each item shows one accepted offer; an active offer takes precedence over an expired one. License expiration is the earlier non-null boundary from the offer and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Zone agreements are listed by the enabled domains endpoint instead. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator.
+Returns the publishers the requesting Pay Per Use operator has an accepted deal with, one item per publisher with the domains it covers. Licensing is per publisher, and the domains are informational and do not restrict usage. Each item shows one accepted deal and its accepted price agreements; report usage with the item's publisher_id and, as agreement_id, the id of the price agreement the use is charged against, within the window its effective_at and expires_at report. An active deal takes precedence over an expired one. License expiration is the earlier non-null boundary from the deal and the publisher lifecycle. A future expiration remains active and is exposed to the operator. After expiration, the license remains listed as expired for one calendar month before it is omitted. Zone agreements are listed by the enabled domains endpoint instead. Items are ordered alphabetically by publisher_name, ignoring case and accents, then by publisher_id; a publisher renamed while you paginate can be skipped or listed twice. The requesting account must be an active Pay Per Use operator.
 
 {b Request:} [GET /accounts/{account_id}/pay-per-use/enabled-publishers]
+
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read, Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Account Abuse Protection PII Read, Workers R2 Storage Metadata Read, AI Search Index Engine, Account Security Center Insights Write, Account Security Center Insights Read, Auto Rag Write Run Engine, Trust and Safety Write, Trust and Safety Read, DNS View Write, DNS View Read, SCIM Provisioning, Load Balancers Account Write, Load Balancers Account Read, Zero Trust: PII Read, DDoS Botnet Feed Write, DDoS Botnet Feed Read, Workers R2 Storage Write, Workers R2 Storage Read, DDoS Protection Write, DDoS Protection Read, Workers Tail Read, Workers KV Storage Write, Workers KV Storage Read, Workers Scripts Write, Workers Scripts Read, Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read, Account Firewall Access Rules Write, Account Firewall Access Rules Read, DNS Firewall Write, DNS Firewall Read, Billing Write, Billing Read, Account Settings Write, Account Settings Read.
 
 @param account_id Account identifier for the participant
 

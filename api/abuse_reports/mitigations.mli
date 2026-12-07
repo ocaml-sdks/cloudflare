@@ -11,6 +11,7 @@ module Mitigated_entity_type : sig
     | Account
     | Zone
     | Domain
+    | Workers_script
     | Custom_expression
     | Other of string
         (** A value that was not known when these bindings were generated. *)

@@ -399,7 +399,8 @@ The authenticated principal must have access to the account identified by [accou
 {- [category_id]: category ID (for example, [category_id:12]).}
 {- [category_name]: category name (for example, [category_name:HR]).}
 {- [supported]: supported Cloudflare product. Values: [GATEWAY], [ACCESS], [CASB].}
-{- [review_status]: account-specific Gateway review status. Values: [approved], [unapproved], [in_review], [unreviewed].}}
+{- [review_status]: account-specific Gateway review status. Values: [approved], [unapproved], [in_review], [unreviewed].}
+{- [tag]: a tag the account set on the application. [tag:vc] matches the key-only tag [vc], and [tag:env=prod] matches the key [env] with exactly the value [prod]. The key ends at the first [=], and matching is case-sensitive. Repeat [tag] to require several tags: an application must carry all of them. At most 25 [tag] filters. Available only to accounts with application tags enabled; for other accounts [tag] is an unknown key.}}
 
 @param limit Number of results to return. Defaults to 25; values are clamped to 1–250.
 
@@ -529,3 +530,7 @@ List the resources in the account that reference a custom application, such as G
 @param account_id Account ID.
 
 @param id Application ID of a custom application in the account. *)
+
+(** {1 Subgroups} *)
+
+module Tags = Applications_tags

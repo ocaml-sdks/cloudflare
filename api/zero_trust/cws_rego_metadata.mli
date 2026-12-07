@@ -134,6 +134,8 @@ Returns a paginated list of Rego metadata documents in the account.
 
 {b Request:} [GET /accounts/{account_id}/cws/rego-metadata]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param cursor Pagination cursor from previous response
@@ -159,6 +161,8 @@ Creates a JSON document that Rego can access through its import path.
 
 {b Request:} [POST /accounts/{account_id}/cws/rego-metadata]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string) *)
 
 val get :
@@ -171,6 +175,8 @@ val get :
 Returns the Rego metadata document with the specified ID.
 
 {b Request:} [GET /accounts/{account_id}/cws/rego-metadata/{rego_metadata_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
 
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 

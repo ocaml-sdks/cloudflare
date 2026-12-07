@@ -7,13 +7,26 @@ module Ppu_usage_stats_buyer = struct
     operator_id : string;
     operator_name : string;
     total_price_usd_microcents : int64;
+    unit_count : int64;
     usage_count : int64;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Ppu_usage_stats_buyer"
-      (fun operator_id operator_name total_price_usd_microcents usage_count ->
-        { operator_id; operator_name; total_price_usd_microcents; usage_count })
+      (fun
+        operator_id
+        operator_name
+        total_price_usd_microcents
+        unit_count
+        usage_count
+      ->
+        {
+          operator_id;
+          operator_name;
+          total_price_usd_microcents;
+          unit_count;
+          usage_count;
+        })
     |> Jsont.Object.mem "operator_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.operator_id)
@@ -23,14 +36,23 @@ module Ppu_usage_stats_buyer = struct
     |> Jsont.Object.mem "total_price_usd_microcents"
          (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_price_usd_microcents)
+    |> Jsont.Object.mem "unit_count"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.unit_count)
     |> Jsont.Object.mem "usage_count"
          (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~operator_id ~operator_name ~total_price_usd_microcents ~usage_count
-      () =
-    { operator_id; operator_name; total_price_usd_microcents; usage_count }
+  let make ~operator_id ~operator_name ~total_price_usd_microcents ~unit_count
+      ~usage_count () =
+    {
+      operator_id;
+      operator_name;
+      total_price_usd_microcents;
+      unit_count;
+      usage_count;
+    }
 end
 
 module Ppu_usage_stats_data_point = struct
@@ -39,6 +61,7 @@ module Ppu_usage_stats_data_point = struct
     operator_name : string;
     period_start : Ptime.t option;
     total_price_usd_microcents : int64;
+    unit_count : int64;
     usage_count : int64;
   }
 
@@ -49,6 +72,7 @@ module Ppu_usage_stats_data_point = struct
         operator_name
         period_start
         total_price_usd_microcents
+        unit_count
         usage_count
       ->
         {
@@ -56,6 +80,7 @@ module Ppu_usage_stats_data_point = struct
           operator_name;
           period_start;
           total_price_usd_microcents;
+          unit_count;
           usage_count;
         })
     |> Jsont.Object.mem "operator_id"
@@ -71,18 +96,22 @@ module Ppu_usage_stats_data_point = struct
     |> Jsont.Object.mem "total_price_usd_microcents"
          (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_price_usd_microcents)
+    |> Jsont.Object.mem "unit_count"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.unit_count)
     |> Jsont.Object.mem "usage_count"
          (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~operator_id ~operator_name ?period_start ~total_price_usd_microcents
-      ~usage_count () =
+      ~unit_count ~usage_count () =
     {
       operator_id;
       operator_name;
       period_start;
       total_price_usd_microcents;
+      unit_count;
       usage_count;
     }
 end
@@ -99,22 +128,29 @@ module Ppu_usage_stats_interval = struct
 end
 
 module Ppu_usage_stats_totals = struct
-  type t = { total_price_usd_microcents : int64; usage_count : int64 }
+  type t = {
+    total_price_usd_microcents : int64;
+    unit_count : int64;
+    usage_count : int64;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Ppu_usage_stats_totals"
-      (fun total_price_usd_microcents usage_count ->
-        { total_price_usd_microcents; usage_count })
+      (fun total_price_usd_microcents unit_count usage_count ->
+        { total_price_usd_microcents; unit_count; usage_count })
     |> Jsont.Object.mem "total_price_usd_microcents"
          (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.total_price_usd_microcents)
+    |> Jsont.Object.mem "unit_count"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.unit_count)
     |> Jsont.Object.mem "usage_count"
          (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.usage_count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~total_price_usd_microcents ~usage_count () =
-    { total_price_usd_microcents; usage_count }
+  let make ~total_price_usd_microcents ~unit_count ~usage_count () =
+    { total_price_usd_microcents; unit_count; usage_count }
 end
 
 module Ppu_usage_stats = struct

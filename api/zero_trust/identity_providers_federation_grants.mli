@@ -71,6 +71,8 @@ Lists the IdP federation grants owned by the account.
 
 {b Request:} [GET /accounts/{account_id}/access/idp_federation_grants]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+
 @param account_id Identifier. *)
 
 val create :
@@ -86,6 +88,8 @@ The account must belong to a Cloudflare organization. One-time pin and Cloudflar
 
 {b Request:} [POST /accounts/{account_id}/access/idp_federation_grants]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+
 @param account_id Identifier. *)
 
 val get :
@@ -98,6 +102,8 @@ val get :
 Retrieves a single IdP federation grant by its UID.
 
 {b Request:} [GET /accounts/{account_id}/access/idp_federation_grants/{grant_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
 
 @param account_id Identifier.
 
@@ -113,6 +119,8 @@ val delete :
 Deletes an IdP federation grant. The identity provider remains in the account, but it is no longer available for federation to other accounts.
 
 {b Request:} [DELETE /accounts/{account_id}/access/idp_federation_grants/{grant_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
 @param account_id Identifier.
 

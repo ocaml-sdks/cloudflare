@@ -700,7 +700,7 @@ Returns the result of a crawl job.
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/crawl/{job_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -726,6 +726,8 @@ val delete :
 Cancels an ongoing crawl job by setting its status to cancelled and stopping all queued URLs.
 
 {b Request:} [DELETE /accounts/{account_id}/browser-rendering/crawl/{job_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
 
 {b Plans:} business, enterprise, free, pro.
 

@@ -212,6 +212,8 @@ Closes an existing browser session.
 
 {b Request:} [DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}]
 
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param account_id Account ID.
@@ -229,7 +231,7 @@ Returns the complete Chrome DevTools Protocol schema including all domains, comm
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -248,7 +250,7 @@ Get browser version metadata.
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
 
 {b Plans:} business, enterprise, free, pro.
 

@@ -431,6 +431,24 @@ module App_config = struct
     }
 end
 
+module Paygo_app_config_traffic_type = struct
+  type t = Direct | Worker | Other of string
+
+  let of_string = function
+    | "direct" -> Direct
+    | "worker" -> Worker
+    | s -> Other s
+
+  let to_string = function
+    | Direct -> "direct"
+    | Worker -> "worker"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Paygo_app_config_traffic_type" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Paygo_app_config = struct
   type t = {
     created_on : Ptime.t option;
@@ -442,7 +460,7 @@ module Paygo_app_config = struct
     origin_worker_name : string option;
     origin_worker_status : Origin_worker_status.t option;
     protocol : string;
-    traffic_type : string option;
+    traffic_type : Paygo_app_config_traffic_type.t option;
   }
 
   let jsont =
@@ -498,7 +516,8 @@ module Paygo_app_config = struct
          ~enc:(fun (r : t) -> r.origin_worker_status)
     |> Jsont.Object.mem "protocol" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.protocol)
-    |> Jsont.Object.mem "traffic_type" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "traffic_type"
+         (Jsont.option Paygo_app_config_traffic_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traffic_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

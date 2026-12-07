@@ -48,6 +48,8 @@ Gets the region that the account is using for Cloudflare One. [region_key] is [n
 
 {b Request:} [GET /accounts/{account_id}/zerotrust/region]
 
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
+
 @param account_id Cloudflare account ID *)
 
 val update :
@@ -61,6 +63,8 @@ Selects the region that the account uses for Cloudflare One. The region must be 
 
 {b Request:} [PUT /accounts/{account_id}/zerotrust/region]
 
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
+
 @param account_id Cloudflare account ID *)
 
 val delete :
@@ -70,5 +74,7 @@ val delete :
 Clears the account's active region. This operation is idempotent. Clearing an account without an active region returns success with a [null] [region_key].
 
 {b Request:} [DELETE /accounts/{account_id}/zerotrust/region]
+
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
 
 @param account_id Cloudflare account ID *)

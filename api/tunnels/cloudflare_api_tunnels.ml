@@ -578,6 +578,5 @@ let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at
 module Config = Config
 module Connections = Connections
 module Connectors = Connectors
-module Hostnames = Hostnames
 module Management_token = Management_token
 module Token = Token

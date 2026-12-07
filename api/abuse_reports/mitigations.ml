@@ -8,6 +8,7 @@ module Mitigated_entity_type = struct
     | Account
     | Zone
     | Domain
+    | Workers_script
     | Custom_expression
     | Other of string
 
@@ -16,6 +17,7 @@ module Mitigated_entity_type = struct
     | "account" -> Account
     | "zone" -> Zone
     | "domain" -> Domain
+    | "workers_script" -> Workers_script
     | "custom_expression" -> Custom_expression
     | s -> Other s
 
@@ -24,6 +26,7 @@ module Mitigated_entity_type = struct
     | Account -> "account"
     | Zone -> "zone"
     | Domain -> "domain"
+    | Workers_script -> "workers_script"
     | Custom_expression -> "custom_expression"
     | Other s -> s
 

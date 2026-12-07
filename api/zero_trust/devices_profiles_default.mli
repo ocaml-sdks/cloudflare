@@ -193,7 +193,7 @@ module Split_tunnel_include : sig
   (** JSON codec. *)
 end
 
-(** The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed. *)
+(** The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates. *)
 module Profile_type : sig
   type t =
     | Warp
@@ -277,6 +277,10 @@ Example: [180]. *)
         (** Whether the policy will be applied to matching devices.
 
 Example: [true]. *)
+    description : string option;
+        (** A description of the profile.
+
+Example: [Policy for test teams.]. *)
     disable_auto_fallback : bool option;
         (** If the [dns_server] field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to [true].
 
@@ -319,7 +323,7 @@ Example: [24]. *)
     policy_id : string option;
         (** Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     profile_type : Profile_type.t option;
-        (** The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+        (** The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 Example: [warp]. *)
     register_interface_ip_with_dns : bool option;
@@ -361,6 +365,7 @@ Example: [false]. *)
     ?auto_connect:float ->
     ?captive_portal:float ->
     ?default:bool ->
+    ?description:string ->
     ?disable_auto_fallback:bool ->
     ?dns_search_suffixes:Dns_search_suffix.t list ->
     ?enable_device_credential_authentication:bool ->
@@ -389,10 +394,10 @@ Example: [false]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Split_tunnel_request.t}. *)
-module Exclude_split_tunnel_with_address_request : sig
+(** A Split Tunnel exclude entry. Only one of [address] or [host] can be provided. *)
+module Split_tunnel_request : sig
   type t = {
-    address : string;
+    address : string option;
         (** The address in CIDR format to exclude from the tunnel. If [address] is present, [host] must not be present.
 
 Example: [192.0.2.0/24]. *)
@@ -402,25 +407,7 @@ Example: [192.0.2.0/24]. *)
 Example: [Exclude testing domains from the tunnel].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : address:string -> ?description:string option -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** An alternative of {!Split_tunnel_request.t}. *)
-module Exclude_split_tunnel_with_host_request : sig
-  type t = {
-    description : string option option;
-        (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
-
-Example: [Exclude testing domains from the tunnel].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    host : string;
+    host : string option;
         (** The domain name to exclude from the tunnel. If [host] is present, [address] must not be present.
 
 Example: [*.example.com]. *)
@@ -429,27 +416,15 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string option -> host:string -> unit -> t
+  val make :
+    ?address:string -> ?description:string option -> ?host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [exclude] member of {!Update_body.t}. *)
-module Split_tunnel_request : sig
-  type t =
-    | Exclude_split_tunnel_with_address_request of
-        Exclude_split_tunnel_with_address_request.t
-    | Exclude_split_tunnel_with_host_request of
-        Exclude_split_tunnel_with_host_request.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-(** An alternative of {!Split_tunnel_include_request.t}. *)
-module Include_split_tunnel_with_address_request : sig
+(** A Split Tunnel include entry. Only one of [address] or [host] can be provided. *)
+module Split_tunnel_include_request : sig
   type t = {
-    address : string;
+    address : string option;
         (** The address in CIDR format to include in the tunnel. If [address] is present, [host] must not be present.
 
 Example: [192.0.2.0/24]. *)
@@ -459,25 +434,7 @@ Example: [192.0.2.0/24]. *)
 Example: [Include testing domains in the tunnel].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : address:string -> ?description:string option -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** An alternative of {!Split_tunnel_include_request.t}. *)
-module Include_split_tunnel_with_host_request : sig
-  type t = {
-    description : string option option;
-        (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
-
-Example: [Include testing domains in the tunnel].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    host : string;
+    host : string option;
         (** The domain name to include in the tunnel. If [host] is present, [address] must not be present.
 
 Example: [*.example.com]. *)
@@ -486,21 +443,29 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string option -> host:string -> unit -> t
+  val make :
+    ?address:string -> ?description:string option -> ?host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [include] member of {!Update_body.t}. *)
-module Split_tunnel_include_request : sig
-  type t =
-    | Include_split_tunnel_with_address_request of
-        Include_split_tunnel_with_address_request.t
-    | Include_split_tunnel_with_host_request of
-        Include_split_tunnel_with_host_request.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+(** Virtual network access settings for the device. Both [allowed] and [default] are required when configuring [virtual_networks] for the first time; either may be omitted when updating an existing configuration. *)
+module Virtual_networks_update_request : sig
+  type t = {
+    allowed : string list option;
+        (** List of virtual network IDs the device is allowed to access. When virtual_networks is set, at least one entry is required.
+
+Example: [["f174e90a-fafe-4643-bbbc-4a0ed4fc8415"]]. *)
+    default : string option;
+        (** The default virtual network ID. Must be included in the [allowed] list.
+
+Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+
+  val make : ?allowed:string list -> ?default:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
@@ -518,6 +483,18 @@ Example: [true]. *)
         (** Whether to allow devices to leave the organization.
 
 Example: [true]. *)
+    always_exclude : Jsont.json list option option;
+        (** Deprecated and unused. This field is ignored by the server.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+
+{b Deprecated.} *)
+    always_include : Jsont.json list option option;
+        (** Deprecated and unused. This field is ignored by the server.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+
+{b Deprecated.} *)
     auto_connect : float option;
         (** The amount of time in seconds to reconnect after having been disabled.
 
@@ -526,6 +503,12 @@ Example: [0]. *)
         (** Turn on the captive portal after the specified amount of time.
 
 Example: [180]. *)
+    description : string option option;
+        (** A description of the profile. Set to null to unset.
+
+Example: [Policy for test teams.].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     disable_auto_fallback : bool option;
         (** If the [dns_server] field of a fallback domain is not present, the client will fall back to a best guess of the default/system DNS resolvers unless this policy option is set to [true].
 
@@ -573,6 +556,12 @@ Example: [true]. *)
 
 Example: [false]. *)
     service_mode_v2 : Service_mode_v2.t option;
+    speed_test_settings : Jsont.json option option;
+        (** Deprecated and unused. This field is ignored by the server.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+
+{b Deprecated.} *)
     support_url : string option;
         (** The URL to launch when the Send Feedback button is clicked.
 
@@ -589,8 +578,8 @@ Example: [wireguard]. *)
         (** Determines whether uninstalling the WARP client requires an override code. (Windows only).
 
 Example: [false]. *)
-    virtual_networks : Virtual_networks.t option option;
-        (** Virtual network access settings for the device.
+    virtual_networks : Virtual_networks_update_request.t option option;
+        (** Virtual network access settings for the device. Both [allowed] and [default] are required when configuring [virtual_networks] for the first time; either may be omitted when updating an existing configuration.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
   }
@@ -602,8 +591,11 @@ Example: [false]. *)
     ?allow_mode_switch:bool ->
     ?allow_updates:bool ->
     ?allowed_to_leave:bool ->
+    ?always_exclude:Jsont.json list option ->
+    ?always_include:Jsont.json list option ->
     ?auto_connect:float ->
     ?captive_portal:float ->
+    ?description:string option ->
     ?disable_auto_fallback:bool ->
     ?dns_search_suffixes:Dns_search_suffix.t list ->
     ?enable_device_credential_authentication:bool ->
@@ -617,11 +609,12 @@ Example: [false]. *)
     ?register_interface_ip_with_dns:bool ->
     ?sccm_vpn_boundary_support:bool ->
     ?service_mode_v2:Service_mode_v2.t ->
+    ?speed_test_settings:Jsont.json option ->
     ?support_url:string ->
     ?switch_locked:bool ->
     ?tunnel_protocol:string ->
     ?uninstall_protection:bool ->
-    ?virtual_networks:Virtual_networks.t option ->
+    ?virtual_networks:Virtual_networks_update_request.t option ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

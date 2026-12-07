@@ -304,7 +304,7 @@ Generate a takedown letter from a template. Returns V4 JSON for text format or a
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/generate]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val list :
   account_id:string ->
@@ -317,7 +317,7 @@ List all letters for a specific takedown notice.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read. *)
 
 val create :
   account_id:string ->
@@ -331,7 +331,7 @@ Generate a takedown letter for a notice and persist the rendered text. The PDF i
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val get :
   account_id:string ->
@@ -345,7 +345,7 @@ Get a specific takedown letter by ID, including the rendered text.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters/{letter_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read. *)
 
 val delete :
   account_id:string ->
@@ -359,7 +359,7 @@ Delete a specific takedown letter and its associated PDF from storage.
 
 {b Request:} [DELETE /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters/{letter_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)
 
 val get_pdf :
   account_id:string ->
@@ -373,4 +373,4 @@ Download the PDF for a stored takedown letter. If no PDF exists yet, it is gener
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/takedown-notices/{notice_id}/letters/{letter_id}/pdf]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read. *)

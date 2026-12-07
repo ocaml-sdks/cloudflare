@@ -8,7 +8,7 @@
 
     Each function returns an operation, which a runner sends. *)
 
-val get : account_id:string -> unit -> string list Cloudflare_runtime.op
+val list : account_id:string -> unit -> string list Cloudflare_runtime.op
 (** Retrieves Security Center Issues Types.
 
 Lists all available issue types in Security Center, describing categories of security issues.

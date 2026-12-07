@@ -223,8 +223,8 @@ end
 module Get_response = Create_response
 (** Response of {!val-get}. *)
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
     indicator_type : string option;  (** Example: [domain]. *)
     related_events :
@@ -251,8 +251,8 @@ Example: [RED]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** Type of the [complete] member of {!List_response_properties_completeness_properties.t}. *)
 module List_response_properties_completeness_properties_complete : sig
@@ -946,13 +946,13 @@ Returns an indicator by its UUID.
 
 @param indicator_id Indicator UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   dataset_id:string ->
   indicator_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update an indicator.
 
 Updates the given fields of an indicator and leaves the other fields unchanged.

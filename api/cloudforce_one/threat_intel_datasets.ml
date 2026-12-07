@@ -110,8 +110,8 @@ end
 module Get_response = Create_response
 module Replace_body = Create_body
 module Replace_response = Create_response
-module Update_body = Create_body
-module Update_response = Create_response
+module Edit_body = Create_body
+module Edit_response = Create_response
 
 module Delete_response = struct
   type t = { name : string; uuid : string }
@@ -551,7 +551,7 @@ let replace ~account_id ~dataset_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
 
-let update ~account_id ~dataset_id ~body () =
+let edit ~account_id ~dataset_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -561,8 +561,8 @@ let update ~account_id ~dataset_id ~body () =
            "/cloudforce-one/events/dataset/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id dataset_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Edit_response.jsont) ()
 
 let delete ~account_id ~dataset_id () =
   Cloudflare_runtime.make ~meth:`DELETE

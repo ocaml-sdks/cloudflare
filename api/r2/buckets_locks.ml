@@ -151,11 +151,11 @@ module Get_cf_r2_jurisdiction = struct
       Jsont.string
 end
 
-module Update_body = struct
+module Replace_body = struct
   type t = { rules : Bucket_lock_rule.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun rules -> { rules })
+    Jsont.Object.map ~kind:"Replace_body" (fun rules -> { rules })
     |> Jsont.Object.mem "rules"
          (Jsont.option (Jsont.list Bucket_lock_rule.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -187,7 +187,7 @@ let get ~account_id ~bucket_name ?cf_r2_jurisdiction () =
          (Cloudflare_runtime.result_jsont Bucket_lock_rule_config.jsont))
     ()
 
-let update ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
+let replace ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -204,7 +204,7 @@ let update ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
              Get_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()

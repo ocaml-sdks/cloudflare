@@ -103,7 +103,7 @@ Activates (brings to front) a specific browser target by its ID.
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/activate/{target_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -125,7 +125,7 @@ Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/close/{target_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -147,7 +147,7 @@ Returns a list of all debuggable targets including tabs, pages, service workers,
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -169,7 +169,7 @@ Returns the debuggable target with the given ID.
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/list/{target_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
 
 {b Plans:} business, enterprise, free, pro.
 

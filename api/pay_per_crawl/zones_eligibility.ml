@@ -88,7 +88,7 @@ module Zones_can_be_enabled_payload = struct
   let make ?zones () = { zones }
 end
 
-let set_can_be_enabled ~account_id ~body () =
+let bulk_edit ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -102,7 +102,7 @@ let set_can_be_enabled ~account_id ~body () =
          (Zones_can_be_enabled_update_payload.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let query_can_be_enabled ~account_id ~body () =
+let bulk_get ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -119,7 +119,7 @@ let query_can_be_enabled ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Zones_can_be_enabled_payload.jsont))
     ()
 
-let get_can_be_enabled ~zone_id () =
+let get ~zone_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""

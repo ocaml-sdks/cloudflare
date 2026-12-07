@@ -53,6 +53,8 @@ When enabled, Cloudflare automatically selects the preferred TLS key-exchange al
 
 {b Request:} [GET /zones/{zone_id}/settings/auto_origin_tls_kex]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read, SSL and Certificates Write, SSL and Certificates Read.
+
 {b Plans:} business, enterprise, free, pro. *)
 
 val edit :
@@ -65,5 +67,7 @@ val edit :
 Enable or disable Auto-Origin TLS KEX selection for the zone by sending [{"enabled": true}] or [{"enabled": false}]. When enabled, Cloudflare runs a periodic scan of the zone's origins to determine the preferred key-exchange algorithm and writes that preference to the edge so it is sent first in the TLS ClientHello to the origin.
 
 {b Request:} [PATCH /zones/{zone_id}/settings/auto_origin_tls_kex]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Workers Routes Write, SSL and Certificates Write.
 
 {b Plans:} business, enterprise, free, pro. *)

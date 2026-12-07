@@ -120,7 +120,9 @@ val create :
 
 Generates an account-wide or device-specific uninstall protection override code.
 
-{b Request:} [POST /accounts/{account_id}/devices/override_codes] *)
+{b Request:} [POST /accounts/{account_id}/devices/override_codes]
+
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write. *)
 
 val list :
   account_id:string ->

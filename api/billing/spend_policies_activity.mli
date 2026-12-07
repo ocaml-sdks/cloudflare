@@ -310,6 +310,8 @@ Returns configuration history from immutable policy revisions for the account, i
 
 {b Request:} [GET /accounts/{account_id}/billing/spend-policies/activity]
 
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
+
 @param account_id Identifies the Cloudflare account (account tag).
 
 @param limit Maximum number of audit entries to return. Defaults to 50. Values above 100 are capped at 100 rather than rejected.

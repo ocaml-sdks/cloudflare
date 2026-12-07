@@ -377,6 +377,8 @@ Get a private network route in an account.
 
 {b Request:} [GET /accounts/{account_id}/teamnet/routes/{route_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudflare One Networks Write, Cloudflare One Networks Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+
 @param account_id Cloudflare account ID
 
 @param route_id UUID of the route. *)

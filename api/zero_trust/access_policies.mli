@@ -1201,7 +1201,7 @@ Lists Access reusable policies.
 
 {b Request:} [GET /accounts/{account_id}/access/policies]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Policy Read, Individual Access Policy Admin, Access: Policies Write, Access: Policies Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+{b Accepted API token permissions} (at least one required){b :} Access: Policies Write, Access: Policies Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
 
 @param account_id Identifier.
 
@@ -1220,7 +1220,7 @@ Creates a new Access reusable policy.
 
 {b Request:} [POST /accounts/{account_id}/access/policies]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Policy Admin, Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
+{b Accepted API token permissions} (at least one required){b :} Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
 
 @param account_id Identifier. *)
 
@@ -1235,7 +1235,7 @@ Fetches a single Access reusable policy.
 
 {b Request:} [GET /accounts/{account_id}/access/policies/{policy_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Policy Read, Individual Access Policy Admin, Access: Policies Write, Access: Policies Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+{b Accepted API token permissions} (at least one required){b :} Access: Policies Write, Access: Policies Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
 
 @param account_id Identifier.
 
@@ -1253,7 +1253,7 @@ Updates a Access reusable policy.
 
 {b Request:} [PUT /accounts/{account_id}/access/policies/{policy_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Policy Admin, Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
+{b Accepted API token permissions} (at least one required){b :} Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
 
 @param account_id Identifier.
 
@@ -1270,7 +1270,7 @@ Deletes an Access reusable policy.
 
 {b Request:} [DELETE /accounts/{account_id}/access/policies/{policy_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Policy Admin, Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
+{b Accepted API token permissions} (at least one required){b :} Access: Policies Write, Zero Trust Write, Access: Apps and Policies Write.
 
 @param account_id Identifier.
 

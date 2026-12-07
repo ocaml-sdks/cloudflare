@@ -339,7 +339,7 @@ end
 
 module Get_response = Create_response
 
-module Update_body = struct
+module Edit_body = struct
   type t = {
     indicator_type : string option;
     related_events :
@@ -350,7 +350,7 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
+    Jsont.Object.map ~kind:"Edit_body"
       (fun indicator_type related_events tags tlp value ->
         { indicator_type; related_events; tags; tlp; value })
     |> Jsont.Object.mem "indicatorType" (Jsont.option Jsont.string)
@@ -379,7 +379,7 @@ module Update_body = struct
     { indicator_type; related_events; tags; tlp; value }
 end
 
-module Update_response = Create_response
+module Edit_response = Create_response
 
 module List_response_properties_completeness_properties_complete = struct
   type t = { type_ : string }
@@ -1301,7 +1301,7 @@ let get ~account_id ~dataset_id ~indicator_id () =
          ])
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
-let update ~account_id ~dataset_id ~indicator_id ~body () =
+let edit ~account_id ~dataset_id ~indicator_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -1313,8 +1313,8 @@ let update ~account_id ~dataset_id ~indicator_id ~body () =
            "/indicators/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id indicator_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Edit_response.jsont) ()
 
 let delete ~account_id ~dataset_id ~indicator_id () =
   Cloudflare_runtime.make ~meth:`DELETE

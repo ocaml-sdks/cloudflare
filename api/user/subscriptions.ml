@@ -406,14 +406,20 @@ module Delete_response = struct
   let make ?subscription_id () = { subscription_id }
 end
 
-let list () =
+let list ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/user/subscriptions" ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
     ~paging:
       {
         Cloudflare_runtime.default_paging with
         cursor_param = Stdlib.Option.None;
-        page_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }
     ~response:

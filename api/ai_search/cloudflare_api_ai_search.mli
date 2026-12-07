@@ -778,7 +778,7 @@ module Create_body_index_method : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter. *)
+(** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. *)
 module Create_body_indexing_options_keyword_tokenizer : sig
   type t =
     | Porter
@@ -801,7 +801,7 @@ module Create_body_indexing_options : sig
     file_summary : bool option;
         (** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. *)
     keyword_tokenizer : Create_body_indexing_options_keyword_tokenizer.t option;
-        (** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter. *)
+        (** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. *)
     use_ocr : bool option;
         (** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. *)
   }
@@ -1122,7 +1122,7 @@ Example: [all]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Page load event Browser Rendering waits for before capturing content. Defaults to [networkidle2] when omitted. Use [load] or [domcontentloaded] for pages that keep network connections open and never reach network idle. Ignored when [use_browser_rendering] is false. *)
+(** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with [parse_options] default to [networkidle0] when this is omitted. When unset, per-page rendering uses [networkidle2] and discover-mode [/crawl] uses Browser Rendering's default. An update that omits [source_params] keeps the stored value, while one that replaces [source_params] without it clears it. Use [load] or [domcontentloaded] for pages that keep network connections open and never reach network idle. Ignored when [use_browser_rendering] is false. *)
 module
   Create_body_source_params_web_crawler_parse_options_browser_rendering_wait_until : sig
   type t =
@@ -1169,7 +1169,7 @@ module Create_body_source_params_web_crawler_parse_options : sig
       Create_body_source_params_web_crawler_parse_options_browser_rendering_wait_until
       .t
       option;
-        (** Page load event Browser Rendering waits for before capturing content. Defaults to [networkidle2] when omitted. Use [load] or [domcontentloaded] for pages that keep network connections open and never reach network idle. Ignored when [use_browser_rendering] is false.
+        (** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with [parse_options] default to [networkidle0] when this is omitted. When unset, per-page rendering uses [networkidle2] and discover-mode [/crawl] uses Browser Rendering's default. An update that omits [source_params] keeps the stored value, while one that replaces [source_params] without it clears it. Use [load] or [domcontentloaded] for pages that keep network connections open and never reach network idle. Ignored when [use_browser_rendering] is false.
 
 Example: [load]. *)
     content_selector :
@@ -3090,7 +3090,7 @@ Performs a chat completion request against an AI Search instance, using indexed 
 
 {b Request:} [POST /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/chat/completions]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Run.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -3131,7 +3131,7 @@ Executes a semantic search query against an AI Search instance to find relevant 
 
 {b Request:} [POST /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/search]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Run.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -3189,7 +3189,7 @@ Performs a semantic search query against multiple AI Search instances in paralle
 
 {b Request:} [POST /accounts/{account_id}/ai-search/namespaces/{name}/search]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Run.
 
 {b Plans:} business, enterprise, free, pro.
 

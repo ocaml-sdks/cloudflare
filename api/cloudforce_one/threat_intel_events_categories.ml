@@ -149,8 +149,8 @@ module Replace_body = struct
 end
 
 module Replace_response = Create_response
-module Update_body = Replace_body
-module Update_response = Create_response
+module Edit_body = Replace_body
+module Edit_response = Create_response
 
 module Delete_response = struct
   type t = { uuid : string }
@@ -219,7 +219,7 @@ let replace ~account_id ~category_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
 
-let update ~account_id ~category_id ~body () =
+let edit ~account_id ~category_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -229,8 +229,8 @@ let update ~account_id ~category_id ~body () =
            "/cloudforce-one/events/event-categories/by-id/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id category_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Edit_response.jsont) ()
 
 let delete ~account_id ~category_id () =
   Cloudflare_runtime.make ~meth:`DELETE

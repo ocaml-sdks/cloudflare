@@ -2151,19 +2151,31 @@ struct
     markdown_negotiation :
       Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
       .t;
+    search_for_agents :
+      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+      .t
+      option;
   }
 
   let jsont =
     Jsont.Object.map
       ~kind:
         "Get_response_meta_processors_agent_readiness_checks_content_accessibility"
-      (fun markdown_negotiation -> { markdown_negotiation })
+      (fun markdown_negotiation search_for_agents ->
+        { markdown_negotiation; search_for_agents })
     |> Jsont.Object.mem "markdownNegotiation"
          Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
          .jsont ~enc:(fun (r : t) -> r.markdown_negotiation)
+    |> Jsont.Object.mem "searchForAgents"
+         (Jsont.option
+            Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search_for_agents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~markdown_negotiation () = { markdown_negotiation }
+  let make ~markdown_negotiation ?search_for_agents () =
+    { markdown_negotiation; search_for_agents }
 end
 
 module Get_response_meta_processors_agent_readiness_checks_discoverability =

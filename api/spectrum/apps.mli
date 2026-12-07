@@ -327,6 +327,23 @@ Example: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. *)
+module Paygo_app_config_traffic_type : sig
+  type t =
+    | Direct
+    | Worker
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** An alternative of {!List_item.t}. *)
 module Paygo_app_config : sig
   type t = {
@@ -352,8 +369,8 @@ Example: [277b7815c871434b960b60729659000a]. *)
         (** The port configuration at Cloudflare's edge. May specify a single port, for example ["tcp/1000"], or a range of ports, for example ["tcp/1000-2000"].
 
 Example: [tcp/22]. *)
-    traffic_type : string option;
-        (** Determines how traffic is sent to the origin. If absent or empty, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. *)
+    traffic_type : Paygo_app_config_traffic_type.t option;
+        (** Determines how traffic is sent to the origin. If absent, defaults to "direct". Direct mode uses origin_direct. Worker mode requires origin_worker_id, TCP or UDP with a single port, and CNAME DNS; origin_worker_id and origin_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400. *)
   }
 
   val jsont : t Jsont.t
@@ -369,7 +386,7 @@ Example: [tcp/22]. *)
     ?origin_worker_name:string ->
     ?origin_worker_status:Origin_worker_status.t ->
     protocol:string ->
-    ?traffic_type:string ->
+    ?traffic_type:Paygo_app_config_traffic_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

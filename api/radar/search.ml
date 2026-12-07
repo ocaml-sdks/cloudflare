@@ -176,6 +176,7 @@ module Global_include_item = struct
     | BOT_OPERATORS
     | CERTIFICATE_AUTHORITIES
     | CERTIFICATE_LOGS
+    | CVES
     | ORIGINS
     | ORIGIN_REGIONS
     | INDUSTRIES
@@ -183,6 +184,7 @@ module Global_include_item = struct
     | NOTEBOOKS
     | TLDS
     | VERTICALS
+    | ZERO_WIRE_BRIEFINGS
     | Other of string
 
   let of_string = function
@@ -192,6 +194,7 @@ module Global_include_item = struct
     | "BOT_OPERATORS" -> BOT_OPERATORS
     | "CERTIFICATE_AUTHORITIES" -> CERTIFICATE_AUTHORITIES
     | "CERTIFICATE_LOGS" -> CERTIFICATE_LOGS
+    | "CVES" -> CVES
     | "ORIGINS" -> ORIGINS
     | "ORIGIN_REGIONS" -> ORIGIN_REGIONS
     | "INDUSTRIES" -> INDUSTRIES
@@ -199,6 +202,7 @@ module Global_include_item = struct
     | "NOTEBOOKS" -> NOTEBOOKS
     | "TLDS" -> TLDS
     | "VERTICALS" -> VERTICALS
+    | "ZERO_WIRE_BRIEFINGS" -> ZERO_WIRE_BRIEFINGS
     | s -> Other s
 
   let to_string = function
@@ -208,6 +212,7 @@ module Global_include_item = struct
     | BOT_OPERATORS -> "BOT_OPERATORS"
     | CERTIFICATE_AUTHORITIES -> "CERTIFICATE_AUTHORITIES"
     | CERTIFICATE_LOGS -> "CERTIFICATE_LOGS"
+    | CVES -> "CVES"
     | ORIGINS -> "ORIGINS"
     | ORIGIN_REGIONS -> "ORIGIN_REGIONS"
     | INDUSTRIES -> "INDUSTRIES"
@@ -215,6 +220,7 @@ module Global_include_item = struct
     | NOTEBOOKS -> "NOTEBOOKS"
     | TLDS -> "TLDS"
     | VERTICALS -> "VERTICALS"
+    | ZERO_WIRE_BRIEFINGS -> "ZERO_WIRE_BRIEFINGS"
     | Other s -> s
 
   let jsont =

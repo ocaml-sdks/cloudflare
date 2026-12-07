@@ -49,6 +49,8 @@ Get the custom topic categories defined for the zone. While AI Security for Apps
 
 {b Request:} [GET /zones/{zone_id}/ai-security/custom-topics]
 
+{b Accepted API token permissions} (at least one required){b :} Firewall for AI Write, Firewall for AI Read.
+
 @param zone_id Defines the zone. *)
 
 val update :
@@ -69,5 +71,7 @@ Each entry has a [label], used to reference the topic in rule expressions and an
 {- Labels must be unique within the zone, and so must topic descriptions.}}
 
 {b Request:} [PUT /zones/{zone_id}/ai-security/custom-topics]
+
+{b Accepted API token permissions} (at least one required){b :} Firewall for AI Write.
 
 @param zone_id Defines the zone. *)

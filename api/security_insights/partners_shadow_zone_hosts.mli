@@ -137,6 +137,8 @@ Lists hosts discovered beneath a shadow-zone domain. This endpoint is available 
 
 {b Request:} [GET /accounts/{account_id}/security-center/partners/{partner}/shadow-zones/{domain}/hosts]
 
+{b Accepted API token permissions} (at least one required){b :} Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read.
+
 @param account_id Identifier.
 
 @param partner The partner integration identifier.

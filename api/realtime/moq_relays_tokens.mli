@@ -142,6 +142,8 @@ Returns metadata for every token the relay accepts. Secrets are never returned, 
 
 {b Request:} [GET /accounts/{account_id}/moq/relays/{relay_id}/tokens]
 
+{b Accepted API token permissions} (at least one required){b :} MoQ Write, MoQ Read.
+
 @param account_id Cloudflare account identifier.
 
 @param relay_id Relay unique identifier (32 hex characters). *)
@@ -158,6 +160,8 @@ Mints a new relay-scoped token and adds it to the relay's accepted-auth registry
 
 {b Request:} [POST /accounts/{account_id}/moq/relays/{relay_id}/tokens]
 
+{b Accepted API token permissions} (at least one required){b :} MoQ Write.
+
 @param account_id Cloudflare account identifier.
 
 @param relay_id Relay unique identifier (32 hex characters). *)
@@ -173,6 +177,8 @@ val delete :
 Revokes a token by removing it from the set the relay accepts. Relays cache that set, so revocation takes effect within seconds rather than instantly, and connections already established with the token are not closed. Revoking an unknown token succeeds, so the call is idempotent.
 
 {b Request:} [DELETE /accounts/{account_id}/moq/relays/{relay_id}/tokens/{jti}]
+
+{b Accepted API token permissions} (at least one required){b :} MoQ Write.
 
 @param account_id Cloudflare account identifier.
 

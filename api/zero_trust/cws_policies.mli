@@ -170,6 +170,8 @@ Returns a paginated list of policies in the account.
 
 {b Request:} [GET /accounts/{account_id}/cws/policies]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param cursor Pagination cursor from previous response
@@ -197,6 +199,8 @@ Creates a policy from inline Rego source, an entrypoint, and a filter expression
 
 {b Request:} [POST /accounts/{account_id}/cws/policies]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string) *)
 
 val get :
@@ -209,6 +213,8 @@ val get :
 Returns the policy with the specified ID.
 
 {b Request:} [GET /accounts/{account_id}/cws/policies/{policy_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
 
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 

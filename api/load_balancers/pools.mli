@@ -52,7 +52,7 @@ module Health_sources_item : sig
   (** JSON codec. *)
 end
 
-(** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. *)
+(** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. *)
 module Load_shedding_default_policy : sig
   type t =
     | Random
@@ -69,17 +69,23 @@ module Load_shedding_default_policy : sig
   (** JSON codec. *)
 end
 
-(** Configures load shedding policies and percentages for the pool. *)
+(** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. *)
 module Load_shedding : sig
   type t = {
     default_percent : float option;
-        (** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. *)
+        (** The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic. *)
     default_policy : Load_shedding_default_policy.t option;
-        (** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. *)
+        (** The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported. *)
+    mode : string option;
+        (** How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default_percent and session_percent. Set to dynamic to shed traffic automatically when the load reported by the pool's origins exceeds target_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability. *)
+    scaling_factor : float option;
+        (** Controls how aggressively traffic is shed once the pool load exceeds target_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise. *)
     session_percent : float option;
-        (** The percent of existing sessions to shed from the pool, according to the session policy. *)
+        (** The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic. *)
     session_policy : string option;
-        (** Only the hash policy is supported for existing sessions (to avoid exponential decay). *)
+        (** Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session_percent is greater than 0. Cannot be set when mode is dynamic. *)
+    target_load : float option;
+        (** The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target_load. Use the same units your origins report in the header. *)
   }
 
   val jsont : t Jsont.t
@@ -88,8 +94,11 @@ module Load_shedding : sig
   val make :
     ?default_percent:float ->
     ?default_policy:Load_shedding_default_policy.t ->
+    ?mode:string ->
+    ?scaling_factor:float ->
     ?session_percent:float ->
     ?session_policy:string ->
+    ?target_load:float ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -279,7 +288,7 @@ Example: [["regional","global"]]. *)
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option;
-        (** Configures load shedding policies and percentages for the pool. *)
+        (** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted. *)
     longitude : float option;
         (** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. *)
     minimum_origins : int option;
@@ -366,7 +375,7 @@ Example: [["regional","global"]].
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option option;
-        (** Configures load shedding policies and percentages for the pool.
+        (** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     longitude : float option;
@@ -472,7 +481,7 @@ Example: [["regional","global"]].
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option option;
-        (** Configures load shedding policies and percentages for the pool.
+        (** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     longitude : float option;
@@ -563,7 +572,7 @@ Example: [["regional","global"]].
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option option;
-        (** Configures load shedding policies and percentages for the pool.
+        (** Configures load shedding policies and percentages for the pool. When mode is omitted, default_percent and session_percent set a fixed percentage of traffic to shed, and target_load and scaling_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool's origins, using target_load and scaling_factor. In that case default_percent and session_percent must be 0 or omitted, session_policy cannot be set, and default_policy must be random or omitted.
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
     longitude : float option;

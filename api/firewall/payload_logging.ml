@@ -51,7 +51,7 @@ let get ~account_or_zone ~account_or_zone_id () =
          (Cloudflare_runtime.result_jsont Payload_logging_key.jsont))
     ()
 
-let update ~account_or_zone ~account_or_zone_id ~body () =
+let replace ~account_or_zone ~account_or_zone_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
