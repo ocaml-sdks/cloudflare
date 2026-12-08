@@ -119,8 +119,8 @@ module List_direction : sig
   (** JSON codec. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}. *)
-module List_cf_r2_jurisdiction : sig
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-create_by_name}, {!val-edit} and {!val-delete}. *)
+module Cf_r2_jurisdiction : sig
   type t =
     | Default
     | Eu
@@ -174,7 +174,7 @@ val list :
   ?order:string ->
   ?direction:List_direction.t ->
   ?cursor:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List Buckets.
@@ -203,7 +203,7 @@ Lists a page of R2 buckets in the account and selected jurisdiction. Use the ret
 
 val create :
   account_id:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   body:Create_body.t ->
   unit ->
   Bucket.t Cloudflare_runtime.op
@@ -222,7 +222,7 @@ Creates an R2 bucket in the account and selected jurisdiction, with an optional 
 val get :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Bucket.t Cloudflare_runtime.op
 (** Get Bucket.
@@ -240,7 +240,7 @@ Gets properties of an existing R2 bucket.
 val create_by_name :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   ?cf_r2_storage_class:Storage_class.t ->
   unit ->
   Bucket.t Cloudflare_runtime.op
@@ -263,7 +263,7 @@ Creates a new R2 bucket using the name from the URL path. Similar to [r2-create-
 val edit :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   cf_r2_storage_class:Storage_class.t ->
   unit ->
   Bucket.t Cloudflare_runtime.op
@@ -284,7 +284,7 @@ Changes the default storage class for newly uploaded objects in an existing R2 b
 val delete :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete Bucket.

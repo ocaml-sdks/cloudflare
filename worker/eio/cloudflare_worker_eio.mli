@@ -721,8 +721,8 @@ val run_op : Cloudflare_lwt.Client.t -> 'a Cloudflare_runtime.op -> 'a
     API, such as one of [Cloudflare_api_zones], and waits for its result.
     Raises {!Cloudflare_runtime.Error} if it fails. *)
 
-(** The services over the REST API, as [Cloudflare_services_lwt] has
-    them, in direct style. *)
+(** The services over the REST API, as [Cloudflare_kv_lwt] and the
+    others have them, in direct style. *)
 module Rest : sig
   (** Workers KV. *)
   module Kv : sig

@@ -381,7 +381,7 @@ module List_resource_scope_item : sig
 end
 
 (** Sets sorting order. *)
-module List_direction : sig
+module Direction : sig
   type t =
     | Desc
     | Asc
@@ -497,7 +497,7 @@ val list :
   ?zone_name_not:string list ->
   since:Ptime.date ->
   before:Ptime.date ->
-  ?direction:List_direction.t ->
+  ?direction:Direction.t ->
   ?limit:float ->
   ?cursor:string ->
   unit ->
@@ -652,7 +652,7 @@ val history :
   action_time:Ptime.t ->
   since:Ptime.date ->
   before:Ptime.date ->
-  ?direction:List_direction.t ->
+  ?direction:Direction.t ->
   ?limit:float ->
   ?cursor:string ->
   unit ->

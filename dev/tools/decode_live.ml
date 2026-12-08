@@ -16,7 +16,7 @@ let () =
     match op.response with
     | Cloudflare_runtime.Json t ->
         Result.map (fun _ -> ()) (Jsont_bytesrw.decode_string ~file t s)
-    | Cloudflare_runtime.Text | Cloudflare_runtime.Empty | Cloudflare_runtime.Raw | Cloudflare_runtime.Link_page _ -> Ok ()
+    | Cloudflare_runtime.Text | Cloudflare_runtime.Empty | Cloudflare_runtime.Exists | Cloudflare_runtime.Raw | Cloudflare_runtime.Link_page _ -> Ok ()
   in
   match result with
   | Ok () -> Printf.printf "%-10s %-18s ok\n" name (Filename.basename file)

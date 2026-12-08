@@ -257,7 +257,7 @@ module Bot_class_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Bot_class_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -293,7 +293,7 @@ module Bot_class_compromised_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Bot_class_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -369,13 +369,13 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val bot_class :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
   ?compromised:Bot_class_compromised_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Bot_class_result.t Cloudflare_runtime.op
 (** Get HTTP authentication requests by bot class time series.
@@ -405,13 +405,13 @@ Retrieves the distribution of HTTP authentication requests by bot class over tim
 @param format Format in which results will be returned. *)
 
 val compromised :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
   ?bot_class:Compromised_bot_class_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Compromised_result.t Cloudflare_runtime.op
 (** Get HTTP authentication requests by compromised credential status time series.

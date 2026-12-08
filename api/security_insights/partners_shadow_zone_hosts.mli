@@ -146,3 +146,29 @@ Lists hosts discovered beneath a shadow-zone domain. This endpoint is available 
 @param cursor Opaque cursor from the previous response's [result_info.cursor]. Omit for the first page.
 
 @param per_page Number of premium partner asset results per page. Values other than 1 must be a multiple of 5. *)
+
+val list_csv :
+  account_id:string ->
+  partner:string ->
+  domain:string ->
+  ?cursor:string ->
+  ?per_page:int ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Lists Hosts in a Partner-Discovered Shadow Zone.
+
+Asks for the response as [text/csv] (the request's [Accept]).
+
+Lists hosts discovered beneath a shadow-zone domain. This endpoint is available only to premium accounts and supports JSON and CSV output.
+
+{b Request:} [GET /accounts/{account_id}/security-center/partners/{partner}/shadow-zones/{domain}/hosts]
+
+@param account_id Identifier.
+
+@param partner The partner integration identifier.
+
+@param domain The shadow-zone domain.
+
+@param cursor Opaque cursor from the previous response's [result_info.cursor]. Omit for the first page.
+
+@param per_page Number of premium partner asset results per page. Values other than 1 must be a multiple of 5. *)

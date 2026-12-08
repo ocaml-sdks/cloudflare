@@ -1,0 +1,5 @@
+; Workers KV over the REST API, with Eio.
+(library
+ (name cloudflare_kv_eio)
+ (public_name cloudflare-services-eio.kv)
+ (libraries cloudflare_services_rest cloudflare_kv cloudflare_eio cloudflare_runtime eio))

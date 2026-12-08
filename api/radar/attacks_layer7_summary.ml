@@ -430,15 +430,14 @@ module Http_method_mitigation_product_item = struct
       ~enc:to_string Jsont.string
 end
 
-module Http_method_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Http_method_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Http_version_result_summary_0 = struct
@@ -773,8 +772,7 @@ let http_method ?name ?date_range ?date_start ?date_end ?asn ?location
              Http_method_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -805,8 +803,7 @@ let http_version ?name ?date_range ?date_start ?date_end ?asn ?location
              Http_version_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Http_method_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -841,8 +838,7 @@ let industry ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Http_method_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -873,8 +869,7 @@ let ip_version ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Http_version_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Http_method_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -911,8 +906,7 @@ let managed_rules ?name ?date_range ?date_start ?date_end ?asn ?location
              Http_method_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -947,8 +941,7 @@ let mitigation_product ?name ?date_range ?date_start ?date_end ?asn ?location
              Http_version_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -983,8 +976,7 @@ let vertical ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Http_method_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

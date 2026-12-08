@@ -94,7 +94,7 @@ Example: [0000aaaa-11bb-22cc-33dd-444444eeeeee]. *)
 end
 
 (** Behavior for ndjson parse failures. *)
-module Insert_unparsable_behavior : sig
+module Unparsable_behavior : sig
   type t =
     | Error
     | Discard
@@ -323,7 +323,7 @@ Get a set of vectors from an index by their vector identifiers.
 val insert :
   account_id:string ->
   index_name:string ->
-  ?unparsable_behavior:Insert_unparsable_behavior.t ->
+  ?unparsable_behavior:Unparsable_behavior.t ->
   body:string ->
   unit ->
   Index_insert_v2_response.t Cloudflare_runtime.op
@@ -379,7 +379,7 @@ Finds vectors closest to a given vector in an index.
 val upsert :
   account_id:string ->
   index_name:string ->
-  ?unparsable_behavior:Insert_unparsable_behavior.t ->
+  ?unparsable_behavior:Unparsable_behavior.t ->
   body:string ->
   unit ->
   Index_upsert_v2_response.t Cloudflare_runtime.op

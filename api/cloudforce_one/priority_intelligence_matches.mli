@@ -190,7 +190,7 @@ module Aggregate_all_response : sig
 end
 
 (** Only matches in this triage state. *)
-module Aggregate_all_triage_state : sig
+module Triage_state : sig
   type t =
     | New
     | Relevant
@@ -208,7 +208,7 @@ module Aggregate_all_triage_state : sig
 end
 
 (** Include matches from the 30 days before activation. Defaults to true. *)
-module Aggregate_all_include_backfill : sig
+module Include_backfill : sig
   type t =
     | True
     | False
@@ -374,8 +374,8 @@ val aggregate_all :
   aggregate_by:string ->
   ?limit:int ->
   ?since:Ptime.t ->
-  ?triage_state:Aggregate_all_triage_state.t ->
-  ?include_backfill:Aggregate_all_include_backfill.t ->
+  ?triage_state:Triage_state.t ->
+  ?include_backfill:Include_backfill.t ->
   unit ->
   Aggregate_all_response.t Cloudflare_runtime.op
 (** Count matched events across the account's priority intelligence requirements.
@@ -401,7 +401,7 @@ val list :
   priority_id:string ->
   ?cursor:string ->
   ?per_page:int ->
-  ?triage_state:Aggregate_all_triage_state.t ->
+  ?triage_state:Triage_state.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** List a priority intelligence requirement's matched events.
@@ -438,8 +438,8 @@ val aggregate :
   aggregate_by:string ->
   ?limit:int ->
   ?since:Ptime.t ->
-  ?triage_state:Aggregate_all_triage_state.t ->
-  ?include_backfill:Aggregate_all_include_backfill.t ->
+  ?triage_state:Triage_state.t ->
+  ?include_backfill:Include_backfill.t ->
   unit ->
   Aggregate_response.t Cloudflare_runtime.op
 (** Count a priority intelligence requirement's matched events.
@@ -465,8 +465,8 @@ val series :
   priority_id:string ->
   ?since:Ptime.t ->
   ?until:Ptime.t ->
-  ?triage_state:Aggregate_all_triage_state.t ->
-  ?include_backfill:Aggregate_all_include_backfill.t ->
+  ?triage_state:Triage_state.t ->
+  ?include_backfill:Include_backfill.t ->
   unit ->
   Series_response.t Cloudflare_runtime.op
 (** Count a priority intelligence requirement's matched events per day.

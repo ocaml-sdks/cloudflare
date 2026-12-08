@@ -433,7 +433,7 @@ module List_direction : sig
   (** JSON codec. *)
 end
 
-(** Type of the [feature] parameter of {!val-list}. *)
+(** Type of the [feature] parameter of {!val-list} and {!val-get}. *)
 module List_feature_item : sig
   type t =
     | Thresholds

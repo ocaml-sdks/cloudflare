@@ -26,4 +26,4 @@ let stream_text t model input =
                       next ())
           in
           (Lwt_stream.from next, d.close))
-        (Cloudflare_lwt.Client.download (client t) op))
+        (Cloudflare_lwt.download (client t) op))

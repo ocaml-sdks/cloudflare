@@ -264,7 +264,7 @@ module Timeseries_groups_result : sig
 end
 
 (** The ranking type. *)
-module Timeseries_groups_ranking_type : sig
+module Ranking_type : sig
   type t =
     | POPULAR
     | TRENDING_RISE
@@ -282,7 +282,7 @@ module Timeseries_groups_ranking_type : sig
 end
 
 (** Format in which results will be returned. *)
-module Timeseries_groups_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -416,7 +416,7 @@ end
 
 val timeseries_groups :
   ?limit:int ->
-  ?ranking_type:Timeseries_groups_ranking_type.t ->
+  ?ranking_type:Ranking_type.t ->
   ?name:string list ->
   ?location:string list ->
   ?domains:string list ->
@@ -424,7 +424,7 @@ val timeseries_groups :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?format:Timeseries_groups_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get domains rank time series.
@@ -463,8 +463,8 @@ val top :
   ?location:string list ->
   ?domain_category:string list ->
   ?date:Ptime.date list ->
-  ?ranking_type:Timeseries_groups_ranking_type.t ->
-  ?format:Timeseries_groups_format.t ->
+  ?ranking_type:Ranking_type.t ->
+  ?format:Format.t ->
   unit ->
   Top_result.t Cloudflare_runtime.op
 (** Get top or trending domains.

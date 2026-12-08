@@ -102,8 +102,8 @@ Example: [http_request_firewall_custom]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-get} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -2849,7 +2849,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   unit ->
@@ -2869,7 +2869,7 @@ Fetches the versions of an account or zone ruleset.
 @param ruleset_id The unique ID of the ruleset. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   ruleset_version:string ->
@@ -2892,7 +2892,7 @@ Fetches a specific version of an account or zone ruleset.
 @param ruleset_version The version of the ruleset. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   ruleset_version:string ->

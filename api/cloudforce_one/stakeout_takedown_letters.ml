@@ -462,6 +462,19 @@ let generate ~account_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Generate_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Generate_response.jsont) ()
 
+let generate_pdf ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/cloudforce-one/v2/brand-protection/letter/generate";
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/pdf") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Generate_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
 let list ~account_id ~notice_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

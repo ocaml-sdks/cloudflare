@@ -233,7 +233,7 @@ module Ases_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [asCategory] parameter of {!val-ases}. *)
+(** Type of the [asCategory] parameter of {!val-ases} and {!val-locations}. *)
 module Ases_as_category_item : sig
   type t =
     | ACCESS_ISP
@@ -253,7 +253,7 @@ module Ases_as_category_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Ases_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -324,7 +324,7 @@ val ases :
   ?continent:string list ->
   ?geo_id:string list ->
   ?as_category:Ases_as_category_item.t list ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Ases_result.t Cloudflare_runtime.op
 (** Get top ASes by network traffic.
@@ -370,7 +370,7 @@ val locations :
   ?continent:string list ->
   ?geo_id:string list ->
   ?as_category:Ases_as_category_item.t list ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Locations_result.t Cloudflare_runtime.op
 (** Get top locations by network traffic.

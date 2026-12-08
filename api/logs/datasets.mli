@@ -57,8 +57,8 @@ module Dataset_summary : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-available}, {!val-get}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -256,7 +256,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?include_zones:bool ->
   unit ->
@@ -276,7 +276,7 @@ Pass [include_zones=true] to also include zone-level datasets that belong to thi
 @param include_zones Set to true to include zone-scoped datasets belonging to this account. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Create_dataset_request.t ->
   unit ->
@@ -298,7 +298,7 @@ For dataset field definitions, see: https://developers.cloudflare.com/logs/logpu
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val available :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Available_destination.t list option Cloudflare_runtime.op
@@ -315,7 +315,7 @@ The schema shows all possible fields for a dataset. However, not all fields may 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   dataset_id:string ->
   unit ->
@@ -333,7 +333,7 @@ Retrieve a single Log Explorer dataset by ID for the account or zone.
 @param dataset_id Log Explorer dataset ID. *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   dataset_id:string ->
   body:Update_dataset_request.t ->
@@ -352,7 +352,7 @@ Updates the enabled state and/or field configuration of an account or zone datas
 @param dataset_id Log Explorer dataset ID. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   dataset_id:string ->
   unit ->

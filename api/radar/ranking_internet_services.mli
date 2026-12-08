@@ -28,7 +28,7 @@ module Categories_result : sig
 end
 
 (** Format in which results will be returned. *)
-module Categories_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -400,7 +400,7 @@ val categories :
   ?limit:int ->
   ?name:string list ->
   ?date:Ptime.date list ->
-  ?format:Categories_format.t ->
+  ?format:Format.t ->
   unit ->
   Categories_result.t Cloudflare_runtime.op
 (** List Internet services categories.
@@ -428,7 +428,7 @@ val timeseries_groups :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?format:Categories_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get Internet services rank time series.
@@ -460,7 +460,7 @@ val top :
   ?limit:int ->
   ?name:string list ->
   ?date:Ptime.date list ->
-  ?format:Categories_format.t ->
+  ?format:Format.t ->
   unit ->
   Top_result.t Cloudflare_runtime.op
 (** Get top Internet services.

@@ -1,5 +1,5 @@
-(** Shared by the functors, and by [Cloudflare_services_eio]: not for use
-    elsewhere. *)
+(** Shared by the functors, and by the services with Eio, such as
+    [Cloudflare_r2_eio]: not for use elsewhere. *)
 
 module Rt = Cloudflare_runtime
 

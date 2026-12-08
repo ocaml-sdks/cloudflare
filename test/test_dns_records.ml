@@ -6,6 +6,7 @@ let decode : type a. a Cloudflare_runtime.op -> string -> (a, string) result =
   | Cloudflare_runtime.Json t -> Jsont_bytesrw.decode_string t s
   | Cloudflare_runtime.Text -> Ok s
   | Cloudflare_runtime.Empty -> Ok ()
+  | Cloudflare_runtime.Exists -> Ok true
   | Cloudflare_runtime.Raw -> Ok { Cloudflare_runtime.status = 200; headers = []; body = s }
   | Cloudflare_runtime.Link_page _ -> Error "a Link page needs the headers"
 

@@ -65,8 +65,8 @@ Example: [019b0000-0000-7000-8000-000000000001]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list} and {!val-get}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -82,8 +82,8 @@ module List_account_or_zone : sig
   (** JSON codec. *)
 end
 
-(** Type of the [field_changed] parameter of {!val-list}. *)
-module List_field_changed : sig
+(** Type of the [field_changed] parameter of {!val-list} and {!val-get}. *)
+module Field_changed : sig
   type t =
     | Status
     | User_classification
@@ -99,8 +99,8 @@ module List_field_changed : sig
   (** JSON codec. *)
 end
 
-(** Type of the [order] parameter of {!val-list}. *)
-module List_order : sig
+(** Type of the [order] parameter of {!val-list} and {!val-get}. *)
+module Order : sig
   type t =
     | Asc
     | Desc
@@ -121,15 +121,15 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?per_page:int ->
   ?cursor:string ->
-  ?field_changed:List_field_changed.t ->
+  ?field_changed:Field_changed.t ->
   ?changed_by:string ->
   ?since:Ptime.t ->
   ?before:Ptime.t ->
-  ?order:List_order.t ->
+  ?order:Order.t ->
   unit ->
   Audit_log.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Retrieves account or zone Audit Log.
@@ -157,16 +157,16 @@ Lists audit log entries for all Security Center insights in the account or zone,
 @param order Sort order for results. Use 'asc' for oldest first or 'desc' for newest first. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   issue_id:string ->
   ?per_page:int ->
   ?cursor:string ->
-  ?field_changed:List_field_changed.t ->
+  ?field_changed:Field_changed.t ->
   ?changed_by:string ->
   ?since:Ptime.t ->
   ?before:Ptime.t ->
-  ?order:List_order.t ->
+  ?order:Order.t ->
   unit ->
   Audit_log.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Retrieves Issue Audit Log.

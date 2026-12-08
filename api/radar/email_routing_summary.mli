@@ -254,7 +254,7 @@ module Arc_dkim_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-arc}. *)
+(** Type of the [ipVersion] parameter of {!val-arc}, {!val-dkim}, {!val-dmarc}, {!val-encrypted} and {!val-spf}. *)
 module Arc_ip_version_item : sig
   type t =
     | Ipv4
@@ -271,7 +271,7 @@ module Arc_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [encrypted] parameter of {!val-arc}. *)
+(** Type of the [encrypted] parameter of {!val-arc}, {!val-dkim}, {!val-dmarc}, {!val-ip_version} and {!val-spf}. *)
 module Arc_encrypted_item : sig
   type t =
     | ENCRYPTED
@@ -289,7 +289,7 @@ module Arc_encrypted_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Arc_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -400,7 +400,7 @@ val arc :
   ?spf:Arc_dkim_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Arc_result.t Cloudflare_runtime.op
 (** Get email ARC validation summary.
@@ -445,7 +445,7 @@ val dkim :
   ?spf:Arc_dkim_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Dkim_result.t Cloudflare_runtime.op
 (** Get email DKIM validation summary.
@@ -490,7 +490,7 @@ val dmarc :
   ?spf:Arc_dkim_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Dmarc_result.t Cloudflare_runtime.op
 (** Get email DMARC validation summary.
@@ -535,7 +535,7 @@ val encrypted :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Encrypted_result.t Cloudflare_runtime.op
 (** Get email encryption status summary.
@@ -580,7 +580,7 @@ val ip_version :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
 (** Get email IP version summary.
@@ -625,7 +625,7 @@ val spf :
   ?dmarc:Arc_dkim_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Spf_result.t Cloudflare_runtime.op
 (** Get email SPF validation summary.

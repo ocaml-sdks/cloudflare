@@ -103,7 +103,7 @@ module Audit_log = struct
     }
 end
 
-module List_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -117,11 +117,10 @@ module List_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_field_changed = struct
+module Field_changed = struct
   type t = Status | User_classification | Other of string
 
   let of_string = function
@@ -135,18 +134,15 @@ module List_field_changed = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_field_changed" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Field_changed" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_order = struct
+module Order = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
-
-  let jsont =
-    Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"Order" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 let list ~account_or_zone ~account_or_zone_id ?per_page ?cursor ?field_changed
@@ -157,7 +153,7 @@ let list ~account_or_zone ~account_or_zone_id ?per_page ?cursor ?field_changed
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/security-center/insights/audit-log";
@@ -167,14 +163,14 @@ let list ~account_or_zone ~account_or_zone_id ?per_page ?cursor ?field_changed
          [
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "field_changed"
-             List_field_changed.to_string field_changed;
+           Cloudflare_runtime.Query.opt "field_changed" Field_changed.to_string
+             field_changed;
            Cloudflare_runtime.Query.opt "changed_by" Stdlib.Fun.id changed_by;
            Cloudflare_runtime.Query.opt "since"
              Openapi_runtime.date_time_to_string since;
            Cloudflare_runtime.Query.opt "before"
              Openapi_runtime.date_time_to_string before;
-           Cloudflare_runtime.Query.opt "order" List_order.to_string order;
+           Cloudflare_runtime.Query.opt "order" Order.to_string order;
          ])
     ~paging:
       {
@@ -195,7 +191,7 @@ let get ~account_or_zone ~account_or_zone_id ~issue_id ?per_page ?cursor
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/security-center/insights/";
@@ -207,14 +203,14 @@ let get ~account_or_zone ~account_or_zone_id ~issue_id ?per_page ?cursor
          [
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
-           Cloudflare_runtime.Query.opt "field_changed"
-             List_field_changed.to_string field_changed;
+           Cloudflare_runtime.Query.opt "field_changed" Field_changed.to_string
+             field_changed;
            Cloudflare_runtime.Query.opt "changed_by" Stdlib.Fun.id changed_by;
            Cloudflare_runtime.Query.opt "since"
              Openapi_runtime.date_time_to_string since;
            Cloudflare_runtime.Query.opt "before"
              Openapi_runtime.date_time_to_string before;
-           Cloudflare_runtime.Query.opt "order" List_order.to_string order;
+           Cloudflare_runtime.Query.opt "order" Order.to_string order;
          ])
     ~paging:
       {

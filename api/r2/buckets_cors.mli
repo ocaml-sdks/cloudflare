@@ -88,8 +88,8 @@ module Get_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-get}. *)
-module Get_cf_r2_jurisdiction : sig
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-get}, {!val-update} and {!val-delete}. *)
+module Cf_r2_jurisdiction : sig
   type t =
     | Default
     | Eu
@@ -118,7 +118,7 @@ module Update_body = Get_result
 val get :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get Bucket CORS Policy.
@@ -136,7 +136,7 @@ Get the CORS policy for a bucket.
 val update :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   body:Update_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
@@ -155,7 +155,7 @@ Replaces the Cross-Origin Resource Sharing (CORS) rules for an R2 bucket. Rules 
 val delete :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete Bucket CORS Policy.

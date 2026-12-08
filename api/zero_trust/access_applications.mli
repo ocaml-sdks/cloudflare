@@ -4252,8 +4252,8 @@ module App_response : sig
   (** JSON codec. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-update}, {!val-delete} and {!val-revoke_tokens}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -5616,7 +5616,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?name:string ->
   ?domain:string ->
@@ -5655,7 +5655,7 @@ Lists all Access applications in an account or zone.
 @param per_page Number of results per page. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:App_request.t ->
   unit ->
@@ -5671,7 +5671,7 @@ Adds a new application to Access.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   unit ->
@@ -5687,7 +5687,7 @@ Fetches information about an Access application.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   body:App_request.t ->
@@ -5704,7 +5704,7 @@ Updates an Access application.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   unit ->
@@ -5720,7 +5720,7 @@ Deletes an application from Access.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val revoke_tokens :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   unit ->

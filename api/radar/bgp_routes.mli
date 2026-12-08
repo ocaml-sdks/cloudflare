@@ -121,7 +121,7 @@ module Ases_sort_order : sig
 end
 
 (** Format in which results will be returned. *)
-module Ases_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -473,7 +473,7 @@ val ases :
   ?limit:int ->
   ?sort_by:Ases_sort_by.t ->
   ?sort_order:Ases_sort_order.t ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Ases_result.t Cloudflare_runtime.op
 (** List ASes from global routing tables.
@@ -500,7 +500,7 @@ val moas :
   ?origin:int ->
   ?prefix:string ->
   ?invalid_only:bool ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Moas_result.t Cloudflare_runtime.op
 (** Get Multi-Origin AS (MOAS) prefixes.
@@ -524,7 +524,7 @@ val pfx2as :
   ?origin:int ->
   ?rpki_status:Pfx2as_rpki_status.t ->
   ?longest_prefix_match:bool ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Pfx2as_result.t Cloudflare_runtime.op
 (** Get prefix-to-ASN mapping.
@@ -547,7 +547,7 @@ Retrieves the prefix-to-ASN mapping from global routing tables.
 
 val realtime :
   ?prefix:string ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Realtime_result.t Cloudflare_runtime.op
 (** Get real-time BGP routes for a prefix.
@@ -565,7 +565,7 @@ Retrieves real-time BGP routes for a prefix, using public real-time data collect
 val stats :
   ?asn:int ->
   ?location:string ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Stats_result.t Cloudflare_runtime.op
 (** Get BGP routing table stats.

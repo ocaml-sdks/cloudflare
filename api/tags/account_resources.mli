@@ -329,8 +329,8 @@ Example: [2024-01-15T10:30:00Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-get}. *)
-module Get_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-get}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -530,7 +530,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val get :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   resource_id:string ->
   resource_type:Account_resource_type.t ->
@@ -556,7 +556,7 @@ Retrieves tags for a specific account or zone-level resource.
 @param worker_id Worker identifier. Required for worker_version resources. *)
 
 val update :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?if_match:string ->
   body:Set_tags_request_account_level.t ->
@@ -577,7 +577,7 @@ Creates or updates tags for a specific account or zone-level resource. Replaces 
 @param if_match ETag value for optimistic concurrency control. When provided, the server will verify the current resource ETag matches before applying the write. Returns 412 Precondition Failed if the resource has been modified since the ETag was obtained. Omit this header for unconditional writes. *)
 
 val delete :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   resource_id:string ->
   resource_type:Account_resource_type.t ->

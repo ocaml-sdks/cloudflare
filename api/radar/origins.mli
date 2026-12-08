@@ -49,7 +49,7 @@ module List_result : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -283,7 +283,7 @@ module Summary_result : sig
 end
 
 (** Specifies the origin attribute by which to group the results. [ORIGIN] groups across all providers and does not accept an [origin] or [region]. [REGION] requires an [origin]. [SUCCESS_RATE] and [PERCENTILE] require both an [origin] and a [region] and constrain the [metric] ([SUCCESS_RATE] supports only [REQUESTS]; [PERCENTILE] supports any metric except [REQUESTS]). [limitPerGroup] is only supported on the [REGION] dimension. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | ORIGIN
     | REGION
@@ -402,7 +402,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -545,7 +545,7 @@ end
 val list :
   ?limit:int ->
   ?offset:int ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List Origins.
@@ -565,7 +565,7 @@ Retrieves a list of origins with their regions.
 @param format Format in which results will be returned. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -574,7 +574,7 @@ val summary :
   ?origin:Summary_origin_item.t list ->
   metric:Summary_metric.t ->
   ?region:string list ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get origin metrics distribution by dimension.
@@ -608,7 +608,7 @@ Retrieves an aggregated summary of origin metrics grouped by the specified dimen
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -616,7 +616,7 @@ val timeseries :
   origin:Summary_origin_item.t list ->
   metric:Timeseries_metric.t ->
   ?region:string list ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get origin metrics time series.
@@ -648,8 +648,8 @@ Retrieves the time series of origin metrics for the specified origin.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -659,7 +659,7 @@ val timeseries_groups :
   metric:Summary_metric.t ->
   ?region:string list ->
   ?normalization:Timeseries_groups_normalization.t ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get origin metrics time series grouped by dimension.
@@ -698,7 +698,7 @@ Retrieves the distribution of origin metrics grouped by the specified dimension 
 
 val get :
   slug:Get_slug.t ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get Origin details.

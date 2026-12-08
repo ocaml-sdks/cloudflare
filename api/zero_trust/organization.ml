@@ -483,7 +483,7 @@ module Get_result = struct
     }
 end
 
-module Get_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -497,8 +497,7 @@ module Get_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_body = struct
@@ -1026,7 +1025,7 @@ let get ~account_or_zone ~account_or_zone_id () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Get_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/organizations";
@@ -1043,7 +1042,7 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Get_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/organizations";
@@ -1061,7 +1060,7 @@ let update ~account_or_zone ~account_or_zone_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Get_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/organizations";
@@ -1079,7 +1078,7 @@ let edit ~account_or_zone ~account_or_zone_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Get_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/organizations";

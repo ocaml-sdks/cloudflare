@@ -60,7 +60,7 @@ module List_dataset_type : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -129,7 +129,7 @@ val list :
   ?offset:int ->
   ?dataset_type:List_dataset_type.t ->
   ?date:Ptime.date ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List datasets.
@@ -153,7 +153,7 @@ Retrieves a list of datasets.
 @param format Format in which results will be returned. *)
 
 val download :
-  ?format:List_format.t ->
+  ?format:Format.t ->
   body:Download_body.t ->
   unit ->
   Download_response.t Cloudflare_runtime.op

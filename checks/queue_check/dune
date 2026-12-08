@@ -20,7 +20,7 @@
 (executable
  (name native)
  (modules native)
- (libraries queue_check cloudflare_services_lwt openapi-lwt-curl cloudflare_runtime lwt.unix))
+ (libraries queue_check cloudflare_queues_lwt openapi-lwt-curl cloudflare_runtime lwt.unix))
 
 (library
  (name queue_check)
@@ -28,13 +28,13 @@
  (wrapped false)
  (libraries cloudflare_queues cloudflare_runtime jsont jsont.bytesrw))
 
-; The same through Cloudflare_services_eio and Cloudflare_services_async.
+; The same through Cloudflare_queues_eio and Cloudflare_queues_async.
 (executable
  (name native_eio)
  (modules native_eio)
  (libraries queue_check cloudflare_runtime
   (select native_eio.ml from
-   (cloudflare_services_eio cloudflare_eio eio_main -> native_eio.real.ml)
+   (cloudflare_queues_eio cloudflare_eio eio_main -> native_eio.real.ml)
    (-> native_eio.missing.ml))))
 
 (executable
@@ -42,5 +42,5 @@
  (modules native_async)
  (libraries queue_check cloudflare_runtime
   (select native_async.ml from
-   (cloudflare_services_async async_kernel async_unix core -> native_async.real.ml)
+   (cloudflare_queues_async async_kernel async_unix core -> native_async.real.ml)
    (-> native_async.missing.ml))))

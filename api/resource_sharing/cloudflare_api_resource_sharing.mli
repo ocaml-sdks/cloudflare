@@ -258,8 +258,8 @@ module List_direction : sig
   (** JSON codec. *)
 end
 
-(** Type of the [include_tags_from] parameter of {!val-list}. *)
-module List_include_tags_from : sig
+(** Type of the [include_tags_from] parameter of {!val-list} and {!val-get}. *)
+module Include_tags_from : sig
   type t =
     | Api
     | Mirror
@@ -414,7 +414,7 @@ val list :
   ?per_page:int ->
   ?include_resources:bool ->
   ?include_recipient_counts:bool ->
-  ?include_tags_from:List_include_tags_from.t ->
+  ?include_tags_from:Include_tags_from.t ->
   ?tag:string list ->
   unit ->
   Share_object.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -474,7 +474,7 @@ val get :
   share_id:string ->
   ?include_resources:bool ->
   ?include_recipient_counts:bool ->
-  ?include_tags_from:List_include_tags_from.t ->
+  ?include_tags_from:Include_tags_from.t ->
   unit ->
   Share_object.t Cloudflare_runtime.op
 (** Get account share by ID.

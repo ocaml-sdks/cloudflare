@@ -1,6 +1,6 @@
 (** What every REST implementation of Queues gives:
-    [Cloudflare_services_lwt.Queues], [Cloudflare_services_eio.Queues],
-    [Cloudflare_services_async.Queues] and
+    [Cloudflare_queues_lwt], [Cloudflare_queues_eio],
+    [Cloudflare_queues_async] and
     [Cloudflare_worker_eio.Rest.Queues]: a producer, and a pull consumer. *)
 
 module type S = sig
@@ -52,7 +52,7 @@ module type S = sig
 
       The functions above run operations of the generated REST API,
       [Cloudflare_api_queues]. These functions give the operations, which
-      you can change before running them with the runner's [Client.run],
+      you can change before running them with the runner's [run],
       and what you need to run other operations of the queue. *)
 
   val client : t -> client

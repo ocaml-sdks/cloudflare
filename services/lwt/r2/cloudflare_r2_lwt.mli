@@ -1,7 +1,10 @@
-(** R2 over the REST API, with Lwt, wherever [Cloudflare_lwt] runs: natively
-    and in Workers. [Cloudflare_services_eio.R2] and
-    [Cloudflare_services_async.R2] are the same with Eio and Async. The
-    Workers R2 Storage Write permission of an API token covers every call. *)
+(** R2 over the REST API, with Lwt, wherever [Cloudflare_lwt] runs:
+    natively and in Workers. [Cloudflare_r2_eio] and [Cloudflare_r2_async]
+    are the same with Eio and Async. It implements
+    {!Cloudflare_r2.module-type-S}, so code written against that interface
+    runs with it. A call that fails makes its promise fail with
+    {!Cloudflare_runtime.Error}. The Workers R2 Storage Write permission
+    of an API token covers every call. *)
 
 include Cloudflare_services_rest.R2.S with module Io = Cloudflare_lwt.Io and type client := Cloudflare_lwt.Client.t
 (** [v] takes a client such as [Cloudflare_lwt.Client.from_env ()]. *)

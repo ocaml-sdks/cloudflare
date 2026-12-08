@@ -1,0 +1,5 @@
+; R2 object storage over the REST API, with Eio.
+(library
+ (name cloudflare_r2_eio)
+ (public_name cloudflare-services-eio.r2)
+ (libraries cloudflare_services_rest cloudflare_r2 cloudflare_eio cloudflare_runtime eio))

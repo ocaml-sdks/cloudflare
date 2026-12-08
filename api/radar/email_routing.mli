@@ -222,7 +222,7 @@ module Summary_result : sig
 end
 
 (** Specifies the attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | IP_VERSION
     | ENCRYPTED
@@ -260,7 +260,7 @@ module Summary_arc_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-summary}. *)
+(** Type of the [ipVersion] parameter of {!val-summary} and {!val-timeseries_groups}. *)
 module Summary_ip_version_item : sig
   type t =
     | Ipv4
@@ -277,7 +277,7 @@ module Summary_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [encrypted] parameter of {!val-summary}. *)
+(** Type of the [encrypted] parameter of {!val-summary} and {!val-timeseries_groups}. *)
 module Summary_encrypted_item : sig
   type t =
     | ENCRYPTED
@@ -295,7 +295,7 @@ module Summary_encrypted_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -414,7 +414,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -426,7 +426,7 @@ val summary :
   ?ip_version:Summary_ip_version_item.t list ->
   ?encrypted:Summary_encrypted_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get email routing summary by dimension.
@@ -466,7 +466,7 @@ Retrieves the distribution of email routing metrics by the specified dimension.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?agg_interval:Timeseries_groups_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
@@ -479,7 +479,7 @@ val timeseries_groups :
   ?ip_version:Summary_ip_version_item.t list ->
   ?encrypted:Summary_encrypted_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get email routing time series grouped by dimension.

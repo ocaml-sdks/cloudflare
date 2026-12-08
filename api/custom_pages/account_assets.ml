@@ -37,7 +37,7 @@ module Custom_asset = struct
     { description; last_updated; name; size_bytes; url }
 end
 
-module List_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -51,8 +51,7 @@ module List_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_body = struct
@@ -96,7 +95,7 @@ let list ~account_or_zone ~account_or_zone_id ?page ?per_page () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/custom_pages/assets";
@@ -126,7 +125,7 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/custom_pages/assets";
@@ -144,7 +143,7 @@ let get ~account_or_zone ~account_or_zone_id ~asset_name () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/custom_pages/assets/";
@@ -162,7 +161,7 @@ let update ~account_or_zone ~account_or_zone_id ~asset_name ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/custom_pages/assets/";
@@ -181,7 +180,7 @@ let delete ~account_or_zone ~account_or_zone_id ~asset_name () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/custom_pages/assets/";

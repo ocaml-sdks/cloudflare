@@ -371,7 +371,7 @@ module Summary_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Summary_metric = struct
+module Metric = struct
   type t = BANDWIDTH | DNS | LATENCY | Other of string
 
   let of_string = function
@@ -387,17 +387,17 @@ module Summary_metric = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_metric" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Metric" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Summary_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Timeseries_groups_result_meta_agg_interval = struct
@@ -566,8 +566,8 @@ let summary ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           [ ("metric", Summary_metric.to_string metric) ];
-           Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
+           [ ("metric", Metric.to_string metric) ];
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -595,8 +595,8 @@ let timeseries_groups ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt "interpolation" Stdlib.string_of_bool
              interpolation;
-           [ ("metric", Summary_metric.to_string metric) ];
-           Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
+           [ ("metric", Metric.to_string metric) ];
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

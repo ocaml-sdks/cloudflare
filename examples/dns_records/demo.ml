@@ -34,14 +34,14 @@ let report ~client ~zone_name ~per_page =
   Lwt.catch
     (fun () ->
       let* zones =
-        Cloudflare_lwt.Client.all client (Zones.list ~name:zone_name ())
+        Cloudflare_lwt.all client (Zones.list ~name:zone_name ())
       in
       match zones with
       | [] -> Lwt.return (line "no zone %s" zone_name)
       | zone :: _ ->
           line "zone %s (%s)" zone.name zone.id;
           let* pages =
-            Cloudflare_lwt.Client.fold_pages client
+            Cloudflare_lwt.fold_pages client
               (fun n (p : _ R.page) ->
                 List.iter (fun r -> line "  %s" (describe r)) p.items;
                 Lwt.return (n + 1))
@@ -52,7 +52,7 @@ let report ~client ~zone_name ~per_page =
           Lwt.catch
             (fun () ->
               let* _ =
-                Cloudflare_lwt.Client.run client
+                Cloudflare_lwt.run client
                   (Dns.get ~zone_id:zone.id
                      ~dns_record_id:"00000000000000000000000000000000" ())
               in

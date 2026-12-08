@@ -135,7 +135,7 @@ module Changes_result : sig
 end
 
 (** Format in which results will be returned. *)
-module Changes_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -259,7 +259,7 @@ val changes :
   ?date_end:Ptime.t ->
   ?asn:int ->
   ?include_asn_info:bool ->
-  ?format:Changes_format.t ->
+  ?format:Format.t ->
   unit ->
   Changes_result.t Cloudflare_runtime.op
 (** Get ASPA changes over time.
@@ -287,7 +287,7 @@ val snapshot :
   ?provider_asn:int ->
   ?date:Ptime.t ->
   ?include_asn_info:bool ->
-  ?format:Changes_format.t ->
+  ?format:Format.t ->
   unit ->
   Snapshot_result.t Cloudflare_runtime.op
 (** Get ASPA objects snapshot.
@@ -316,7 +316,7 @@ val timeseries :
   ?name:string list ->
   ?rir:Timeseries_rir_item.t list ->
   ?location:string list ->
-  ?format:Changes_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get ASPA count time series.

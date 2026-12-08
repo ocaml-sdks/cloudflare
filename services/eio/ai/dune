@@ -1,0 +1,5 @@
+; Workers AI over the REST API, with Eio.
+(library
+ (name cloudflare_ai_eio)
+ (public_name cloudflare-services-eio.ai)
+ (libraries cloudflare_services_rest cloudflare_ai cloudflare_eio cloudflare_runtime eio cstruct))

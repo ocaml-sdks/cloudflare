@@ -222,7 +222,7 @@ module Summary_result : sig
 end
 
 (** Specifies the attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | USER_AGENT
     | CRAWL_PURPOSE
@@ -243,7 +243,7 @@ module Summary_dimension : sig
   (** JSON codec. *)
 end
 
-(** Type of the [contentType] parameter of {!val-summary}. *)
+(** Type of the [contentType] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_content_type_item : sig
   type t =
     | HTML
@@ -274,7 +274,7 @@ module Summary_content_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [responseStatusCategory] parameter of {!val-summary}. *)
+(** Type of the [responseStatusCategory] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_response_status_category_item : sig
   type t =
     | INFORMATIONAL
@@ -295,7 +295,7 @@ module Summary_response_status_category_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -372,7 +372,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -443,7 +443,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -459,7 +459,7 @@ val summary :
   ?response_status:string list ->
   ?response_status_category:Summary_response_status_category_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get AI bots HTTP requests distribution by dimension.
@@ -507,7 +507,7 @@ Retrieves an aggregated summary of AI bots HTTP requests grouped by the specifie
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -523,7 +523,7 @@ val timeseries :
   ?response_status:string list ->
   ?response_status_category:Summary_response_status_category_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get AI bots HTTP requests time series.
@@ -571,8 +571,8 @@ Retrieves AI bots HTTP request volume over time.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -589,7 +589,7 @@ val timeseries_groups :
   ?response_status_category:Summary_response_status_category_item.t list ->
   ?limit_per_group:int ->
   ?normalization:Timeseries_groups_normalization.t ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get time series distribution of AI bots HTTP requests by dimension.

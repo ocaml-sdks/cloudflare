@@ -370,7 +370,7 @@ module List_tags_item : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -442,7 +442,7 @@ val list :
   ?ca:string ->
   ?log:string ->
   ?bot:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** Get latest Internet outages and anomalies.
@@ -498,7 +498,7 @@ val locations :
   ?date_range:string ->
   ?date_start:Ptime.t ->
   ?date_end:Ptime.t ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Locations_result.t Cloudflare_runtime.op
 (** Get the number of outages by location.

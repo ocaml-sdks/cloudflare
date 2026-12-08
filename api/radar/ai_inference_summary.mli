@@ -220,7 +220,7 @@ module Model_result : sig
 end
 
 (** Format in which results will be returned. *)
-module Model_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -265,7 +265,7 @@ val model :
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
   ?limit_per_group:int ->
-  ?format:Model_format.t ->
+  ?format:Format.t ->
   unit ->
   Model_result.t Cloudflare_runtime.op
 (** Get Workers AI models summary.
@@ -298,7 +298,7 @@ val task :
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
   ?limit_per_group:int ->
-  ?format:Model_format.t ->
+  ?format:Format.t ->
   unit ->
   Task_result.t Cloudflare_runtime.op
 (** Get Workers AI tasks summary.

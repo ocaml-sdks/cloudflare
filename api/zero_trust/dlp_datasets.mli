@@ -342,6 +342,7 @@ val upload :
   account_id:string ->
   dataset_id:string ->
   version:int64 ->
+  ?content_type:string ->
   body:string ->
   unit ->
   Dataset.t Cloudflare_runtime.op
@@ -352,6 +353,8 @@ This is used for single-column EDMv1 and Custom Word Lists. The EDM format can o
 {b Request:} [POST /accounts/{account_id}/dlp/datasets/{dataset_id}/upload/{version}]
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
+
+@param content_type The body's media type. Default: [application/octet-stream].
 
 @param body Dataset. For custom wordlists this contains UTF-8 patterns separated by newline characters. *)
 
@@ -377,6 +380,7 @@ val upload_column :
   dataset_id:string ->
   version:int64 ->
   entry_id:string ->
+  ?content_type:string ->
   body:string ->
   unit ->
   Dataset_column.t Cloudflare_runtime.op
@@ -387,5 +391,7 @@ This is used for multi-column EDMv2 datasets. The EDMv2 format can only be creat
 {b Request:} [POST /accounts/{account_id}/dlp/datasets/{dataset_id}/versions/{version}/entries/{entry_id}]
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Write.
+
+@param content_type The body's media type. Default: [application/octet-stream].
 
 @param body Dataset content. *)

@@ -430,7 +430,7 @@ module Http_method_result = struct
   let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
-module Http_method_agg_interval = struct
+module Agg_interval = struct
   type t = M15m | M1h | M1d | M1w | Other of string
 
   let of_string = function
@@ -448,8 +448,7 @@ module Http_method_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Http_method_agg_interval" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Agg_interval" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Http_method_ip_version_item = struct
@@ -519,7 +518,7 @@ module Http_method_mitigation_product_item = struct
       ~enc:to_string Jsont.string
 end
 
-module Http_method_normalization = struct
+module Normalization = struct
   type t = PERCENTAGE | MIN0_MAX | Other of string
 
   let of_string = function
@@ -533,19 +532,17 @@ module Http_method_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Http_method_normalization" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Normalization" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Http_method_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Http_method_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Http_version_result_serie_0 = struct
@@ -936,8 +933,8 @@ let http_method ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Http_method_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -954,12 +951,11 @@ let http_method ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_method_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Http_method_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "normalization"
-             Http_method_normalization.to_string normalization;
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -976,8 +972,8 @@ let http_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Http_method_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -994,10 +990,9 @@ let http_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_version_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Http_method_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "normalization"
-             Http_method_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1014,8 +1009,8 @@ let industry ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Http_method_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1034,12 +1029,11 @@ let industry ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_version_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Http_method_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "normalization"
-             Http_method_normalization.to_string normalization;
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1056,8 +1050,8 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Http_method_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1074,10 +1068,9 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_version_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Http_method_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "normalization"
-             Http_method_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1094,8 +1087,8 @@ let managed_rules ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Http_method_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1114,12 +1107,11 @@ let managed_rules ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_version_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Http_method_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "normalization"
-             Http_method_normalization.to_string normalization;
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1136,8 +1128,8 @@ let mitigation_product ?agg_interval ?name ?date_range ?date_start ?date_end
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Http_method_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1154,12 +1146,11 @@ let mitigation_product ?agg_interval ?name ?date_range ?date_start ?date_end
              Http_method_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "httpMethod"
              Http_version_http_method_item.to_string http_method;
-           Cloudflare_runtime.Query.opt "normalization"
-             Http_method_normalization.to_string normalization;
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1176,8 +1167,8 @@ let vertical ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Http_method_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1196,12 +1187,11 @@ let vertical ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Http_version_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Http_method_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "normalization"
-             Http_method_normalization.to_string normalization;
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Http_method_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

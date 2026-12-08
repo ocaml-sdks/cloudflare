@@ -1,5 +1,5 @@
-(** What every REST implementation of KV gives: [Cloudflare_services_lwt.Kv],
-    [Cloudflare_services_eio.Kv], [Cloudflare_services_async.Kv] and
+(** What every REST implementation of KV gives: [Cloudflare_kv_lwt],
+    [Cloudflare_kv_eio], [Cloudflare_kv_async] and
     [Cloudflare_worker_eio.Rest.Kv]. *)
 
 module type S = sig
@@ -19,7 +19,7 @@ module type S = sig
 
       The functions above run operations of the generated REST API,
       [Cloudflare_api_kv]. These functions give the operations, which you
-      can change before running them with the runner's [Client.run], and
+      can change before running them with the runner's [run], and
       what you need to run other operations of the namespace. *)
 
   val client : t -> client

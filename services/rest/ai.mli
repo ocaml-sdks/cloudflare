@@ -1,7 +1,7 @@
 (** Workers AI over the REST API, written once for every runner.
 
     [Make (R)] implements {!Cloudflare_ai.module-type-S} over the runner [R].
-    [Cloudflare_services_lwt.Ai] is [Make (Cloudflare_lwt.Runner)], and
+    [Cloudflare_ai_lwt] is [Make (Cloudflare_lwt.Runner)], and
     likewise with Eio and Async: use those instances, and [Make] for
     another runner. The API token needs the Workers AI Read permission. *)
 

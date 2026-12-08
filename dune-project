@@ -43,19 +43,19 @@
 (package
  (name cloudflare-services-lwt)
  (synopsis "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Lwt")
- (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-lwt: natively, or in Workers.")
+ (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-lwt: natively, or in Workers. One library per service: cloudflare-services-lwt.kv (Cloudflare_kv_lwt), .r2, .d1, .queues and .ai.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-services (= :version)) (cloudflare-api-lwt (= :version)) (lwt (>= 5.7.0)) (jsont (>= 0.4.0)) (bytesrw (>= 0.1.0)) (openapi-lwt-curl :with-test)))
 
 (package
  (name cloudflare-services-eio)
  (synopsis "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Eio")
- (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-eio.")
+ (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-eio. One library per service: cloudflare-services-eio.kv (Cloudflare_kv_eio), .r2, .d1, .queues and .ai.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-services (= :version)) (cloudflare-api-eio (= :version)) (eio (>= 1.0)) cstruct))
 
 (package
  (name cloudflare-services-async)
  (synopsis "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Async")
- (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-async.")
+ (description "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-async. One library per service: cloudflare-services-async.kv (Cloudflare_kv_async), .r2, .d1, .queues and .ai.")
  (depends (ocaml (>= 5.1)) dune (cloudflare-api (= :version)) (cloudflare-services (= :version)) (cloudflare-api-async (= :version)) (async_kernel (>= v0.16))))
 
 (package

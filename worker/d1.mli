@@ -2,7 +2,7 @@
 
     {b D1} is Cloudflare's SQL database, built on SQLite. Rows are decoded
     with jsont codecs. This module implements [Cloudflare_d1.S], which
-    [Cloudflare_services_lwt.D1] also implements over the REST API, so
+    [Cloudflare_d1_lwt] also implements over the REST API, so
     code written against that interface runs in a Worker and natively.
     {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     has examples. *)

@@ -238,7 +238,7 @@ module Dnssec_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [queryType] parameter of {!val-dnssec}. *)
+(** Type of the [queryType] parameter of {!val-dnssec}, {!val-edns}, {!val-ip_version}, {!val-protocol} and {!val-response_codes}. *)
 module Dnssec_query_type_item : sig
   type t =
     | A
@@ -341,7 +341,7 @@ module Dnssec_query_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [protocol] parameter of {!val-dnssec}. *)
+(** Type of the [protocol] parameter of {!val-dnssec}, {!val-edns}, {!val-ip_version}, {!val-query_type} and {!val-response_codes}. *)
 module Dnssec_protocol_item : sig
   type t =
     | UDP
@@ -360,7 +360,7 @@ module Dnssec_protocol_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [responseCode] parameter of {!val-dnssec}. *)
+(** Type of the [responseCode] parameter of {!val-dnssec}, {!val-edns}, {!val-ip_version}, {!val-protocol} and {!val-query_type}. *)
 module Dnssec_response_code_item : sig
   type t =
     | NOERROR
@@ -395,7 +395,7 @@ module Dnssec_response_code_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Dnssec_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -544,7 +544,7 @@ val dnssec :
   ?query_type:Dnssec_query_type_item.t option list ->
   ?protocol:Dnssec_protocol_item.t list ->
   ?response_code:Dnssec_response_code_item.t list ->
-  ?format:Dnssec_format.t ->
+  ?format:Format.t ->
   unit ->
   Dnssec_result.t Cloudflare_runtime.op
 (** Get AS112 DNS queries by DNSSEC summary.
@@ -589,7 +589,7 @@ val edns :
   ?query_type:Dnssec_query_type_item.t option list ->
   ?protocol:Dnssec_protocol_item.t list ->
   ?response_code:Dnssec_response_code_item.t list ->
-  ?format:Dnssec_format.t ->
+  ?format:Format.t ->
   unit ->
   Edns_result.t Cloudflare_runtime.op
 (** Get AS112 DNS queries by EDNS summary.
@@ -634,7 +634,7 @@ val ip_version :
   ?query_type:Dnssec_query_type_item.t option list ->
   ?protocol:Dnssec_protocol_item.t list ->
   ?response_code:Dnssec_response_code_item.t list ->
-  ?format:Dnssec_format.t ->
+  ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
 (** Get AS112 DNS queries by IP version summary.
@@ -678,7 +678,7 @@ val protocol :
   ?continent:string list ->
   ?query_type:Dnssec_query_type_item.t option list ->
   ?response_code:Dnssec_response_code_item.t list ->
-  ?format:Dnssec_format.t ->
+  ?format:Format.t ->
   unit ->
   Protocol_result.t Cloudflare_runtime.op
 (** Get AS112 DNS queries by DNS protocol summary.
@@ -721,7 +721,7 @@ val query_type :
   ?protocol:Dnssec_protocol_item.t list ->
   ?response_code:Dnssec_response_code_item.t list ->
   ?limit_per_group:int ->
-  ?format:Dnssec_format.t ->
+  ?format:Format.t ->
   unit ->
   Query_type_result.t Cloudflare_runtime.op
 (** Get AS112 DNS queries by type summary.
@@ -766,7 +766,7 @@ val response_codes :
   ?query_type:Dnssec_query_type_item.t option list ->
   ?protocol:Dnssec_protocol_item.t list ->
   ?limit_per_group:int ->
-  ?format:Dnssec_format.t ->
+  ?format:Format.t ->
   unit ->
   Response_codes_result.t Cloudflare_runtime.op
 (** Get AS112 DNS queries by response code summary.

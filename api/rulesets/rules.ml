@@ -4188,7 +4188,7 @@ module Create_result = struct
     Jsont.map ~kind:"Create_result" ~dec ~enc Jsont.json
 end
 
-module Create_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -4202,8 +4202,7 @@ module Create_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Update_body = Create_body
@@ -4217,7 +4216,7 @@ let create ~account_or_zone ~account_or_zone_id ~ruleset_id ?dry_run ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Create_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/rulesets/";
@@ -4243,7 +4242,7 @@ let update ~account_or_zone ~account_or_zone_id ~ruleset_id ~rule_id ?dry_run
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Create_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/rulesets/";
@@ -4270,7 +4269,7 @@ let delete ~account_or_zone ~account_or_zone_id ~ruleset_id ~rule_id ?dry_run ()
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Create_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/rulesets/";

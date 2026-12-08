@@ -95,8 +95,8 @@ module Sippy : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-get}. *)
-module Get_cf_r2_jurisdiction : sig
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-get}, {!val-enable} and {!val-disable}. *)
+module Cf_r2_jurisdiction : sig
   type t =
     | Default
     | Eu
@@ -379,7 +379,7 @@ end
 val get :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Sippy.t Cloudflare_runtime.op
 (** Get Sippy Configuration.
@@ -397,7 +397,7 @@ Gets configuration for Sippy for an existing R2 bucket.
 val enable :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   body:Enable_body.t ->
   unit ->
   Sippy.t Cloudflare_runtime.op
@@ -416,7 +416,7 @@ Configures and enables Sippy on-demand migration for an R2 bucket. When a reques
 val disable :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Disable_result.t Cloudflare_runtime.op
 (** Disable Sippy.

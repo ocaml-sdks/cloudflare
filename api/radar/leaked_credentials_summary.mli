@@ -257,7 +257,7 @@ module Bot_class_compromised_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Bot_class_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -336,7 +336,7 @@ val bot_class :
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
   ?compromised:Bot_class_compromised_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Bot_class_result.t Cloudflare_runtime.op
 (** Get HTTP authentication requests by bot class summary.
@@ -369,7 +369,7 @@ val compromised :
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
   ?bot_class:Compromised_bot_class_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Compromised_result.t Cloudflare_runtime.op
 (** Get HTTP authentication requests by compromised credential status summary.

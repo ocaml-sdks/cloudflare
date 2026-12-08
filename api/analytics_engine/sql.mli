@@ -61,12 +61,42 @@ Executes a SQL query against Workers Analytics Engine data. Pass the SQL query a
 
 @param query Supply a SQL query to run against your Analytics Engine datasets. Use only SELECT statements. The service validates the query against a restricted SQL grammar before execution. *)
 
+val get_ndjson :
+  account_id:string -> query:string -> unit -> string Cloudflare_runtime.op
+(** Execute an Analytics Engine SQL query via query parameter.
+
+Asks for the response as [application/x-ndjson] (the request's [Accept]).
+
+Executes a SQL query against Workers Analytics Engine data. Pass the SQL query as a query parameter. The response uses newline-delimited JSON (NDJSON) by default, or a single JSON object when the query includes a FORMAT JSON clause. Use the POST method for longer queries that may exceed URL length limits.
+
+{b Request:} [GET /accounts/{account_id}/analytics_engine/sql]
+
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@param account_id Cloudflare account identifier.
+
+@param query Supply a SQL query to run against your Analytics Engine datasets. Use only SELECT statements. The service validates the query against a restricted SQL grammar before execution. *)
+
 val query :
   account_id:string ->
   body:string ->
   unit ->
   Json_format_response.t Cloudflare_runtime.op
 (** Execute an Analytics Engine SQL query via request body.
+
+Executes a SQL query against Workers Analytics Engine data. Pass the SQL query in the request body as plain text. The response uses newline-delimited JSON (NDJSON) by default, or a single JSON object when the query includes a FORMAT JSON clause. Prefer this method for longer queries that may exceed URL length limits.
+
+{b Request:} [POST /accounts/{account_id}/analytics_engine/sql]
+
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@param account_id Cloudflare account identifier. *)
+
+val query_ndjson :
+  account_id:string -> body:string -> unit -> string Cloudflare_runtime.op
+(** Execute an Analytics Engine SQL query via request body.
+
+Asks for the response as [application/x-ndjson] (the request's [Accept]).
 
 Executes a SQL query against Workers Analytics Engine data. Pass the SQL query in the request body as plain text. The response uses newline-delimited JSON (NDJSON) by default, or a single JSON object when the query includes a FORMAT JSON clause. Prefer this method for longer queries that may exceed URL length limits.
 

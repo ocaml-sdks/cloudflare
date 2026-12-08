@@ -694,7 +694,7 @@ module List_item : sig
 end
 
 (** Order direction. *)
-module List_order_by_direction : sig
+module Order_by_direction : sig
   type t =
     | Asc
     | Desc
@@ -2781,7 +2781,7 @@ val list_account :
   ?hostname:string ->
   ?namespace:string ->
   ?order_by:string ->
-  ?order_by_direction:List_order_by_direction.t ->
+  ?order_by_direction:Order_by_direction.t ->
   unit ->
   List_item.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List AI Search instances.
@@ -2956,7 +2956,7 @@ val list_account_2 :
   ?search:string ->
   ?hostname:string ->
   ?order_by:string ->
-  ?order_by_direction:List_order_by_direction.t ->
+  ?order_by_direction:Order_by_direction.t ->
   unit ->
   List_item.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List AI Search instances.

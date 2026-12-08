@@ -267,7 +267,7 @@ module Bitrate_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Bitrate_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -285,7 +285,7 @@ module Bitrate_agg_interval : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-bitrate}. *)
+(** Type of the [ipVersion] parameter of {!val-bitrate}, {!val-duration}, {!val-industry}, {!val-protocol}, {!val-vector} and {!val-vertical}. *)
 module Bitrate_ip_version_item : sig
   type t =
     | Ipv4
@@ -302,7 +302,7 @@ module Bitrate_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [protocol] parameter of {!val-bitrate}. *)
+(** Type of the [protocol] parameter of {!val-bitrate}, {!val-duration}, {!val-industry}, {!val-ip_version}, {!val-vector} and {!val-vertical}. *)
 module Bitrate_protocol_item : sig
   type t =
     | UDP
@@ -322,7 +322,7 @@ module Bitrate_protocol_item : sig
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-module Bitrate_normalization : sig
+module Normalization : sig
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -339,7 +339,7 @@ module Bitrate_normalization : sig
 end
 
 (** Specifies whether the [location] filter applies to the source or target location. *)
-module Bitrate_direction : sig
+module Direction : sig
   type t =
     | ORIGIN
     | TARGET
@@ -356,7 +356,7 @@ module Bitrate_direction : sig
 end
 
 (** Format in which results will be returned. *)
-module Bitrate_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -570,7 +570,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val bitrate :
-  ?agg_interval:Bitrate_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -579,9 +579,9 @@ val bitrate :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?normalization:Bitrate_normalization.t ->
-  ?direction:Bitrate_direction.t ->
-  ?format:Bitrate_format.t ->
+  ?normalization:Normalization.t ->
+  ?direction:Direction.t ->
+  ?format:Format.t ->
   unit ->
   Bitrate_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by bitrate time series.
@@ -621,7 +621,7 @@ Retrieves the distribution of layer 3 attacks by bitrate over time.
 @param format Format in which results will be returned. *)
 
 val duration :
-  ?agg_interval:Bitrate_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -630,9 +630,9 @@ val duration :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?normalization:Bitrate_normalization.t ->
-  ?direction:Bitrate_direction.t ->
-  ?format:Bitrate_format.t ->
+  ?normalization:Normalization.t ->
+  ?direction:Direction.t ->
+  ?format:Format.t ->
   unit ->
   Duration_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by duration time series.
@@ -672,7 +672,7 @@ Retrieves the distribution of layer 3 attacks by duration over time.
 @param format Format in which results will be returned. *)
 
 val industry :
-  ?agg_interval:Bitrate_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -681,10 +681,10 @@ val industry :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?normalization:Bitrate_normalization.t ->
-  ?direction:Bitrate_direction.t ->
+  ?normalization:Normalization.t ->
+  ?direction:Direction.t ->
   ?limit_per_group:int ->
-  ?format:Bitrate_format.t ->
+  ?format:Format.t ->
   unit ->
   Industry_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by target industries time series.
@@ -726,7 +726,7 @@ Retrieves the distribution of layer 3 attacks by targeted industry over time.
 @param format Format in which results will be returned. *)
 
 val ip_version :
-  ?agg_interval:Bitrate_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -734,9 +734,9 @@ val ip_version :
   ?location:string list ->
   ?continent:string list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?normalization:Bitrate_normalization.t ->
-  ?direction:Bitrate_direction.t ->
-  ?format:Bitrate_format.t ->
+  ?normalization:Normalization.t ->
+  ?direction:Direction.t ->
+  ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by IP version time series.
@@ -774,7 +774,7 @@ Retrieves the distribution of layer 3 attacks by IP version over time.
 @param format Format in which results will be returned. *)
 
 val protocol :
-  ?agg_interval:Bitrate_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -782,9 +782,9 @@ val protocol :
   ?location:string list ->
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
-  ?normalization:Bitrate_normalization.t ->
-  ?direction:Bitrate_direction.t ->
-  ?format:Bitrate_format.t ->
+  ?normalization:Normalization.t ->
+  ?direction:Direction.t ->
+  ?format:Format.t ->
   unit ->
   Protocol_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by protocol time series.
@@ -822,7 +822,7 @@ Retrieves the distribution of layer 3 attacks by protocol over time.
 @param format Format in which results will be returned. *)
 
 val vector :
-  ?agg_interval:Bitrate_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -831,10 +831,10 @@ val vector :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?normalization:Bitrate_normalization.t ->
-  ?direction:Bitrate_direction.t ->
+  ?normalization:Normalization.t ->
+  ?direction:Direction.t ->
   ?limit_per_group:int ->
-  ?format:Bitrate_format.t ->
+  ?format:Format.t ->
   unit ->
   Vector_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by vector time series.
@@ -876,7 +876,7 @@ Retrieves the distribution of layer 3 attacks by vector over time.
 @param format Format in which results will be returned. *)
 
 val vertical :
-  ?agg_interval:Bitrate_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -885,10 +885,10 @@ val vertical :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?normalization:Bitrate_normalization.t ->
-  ?direction:Bitrate_direction.t ->
+  ?normalization:Normalization.t ->
+  ?direction:Direction.t ->
   ?limit_per_group:int ->
-  ?format:Bitrate_format.t ->
+  ?format:Format.t ->
   unit ->
   Vertical_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by vertical time series.

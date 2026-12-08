@@ -82,8 +82,8 @@ module Bucket_lock_rule_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-get}. *)
-module Get_cf_r2_jurisdiction : sig
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-get}, {!val-update} and {!val-delete}. *)
+module Cf_r2_jurisdiction : sig
   type t =
     | Default
     | Eu
@@ -120,7 +120,7 @@ end
 val get :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Bucket_lock_rule_config.t Cloudflare_runtime.op
 (** Get Bucket Lock Rules.
@@ -138,7 +138,7 @@ Get lock rules for a bucket.
 val update :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   body:Update_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
@@ -157,7 +157,7 @@ Replaces the lock rules for an R2 bucket. Enabled rules prevent matching objects
 val delete :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:Get_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Delete Bucket Lock Rules.

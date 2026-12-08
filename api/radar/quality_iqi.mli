@@ -242,7 +242,7 @@ module Summary_result : sig
 end
 
 (** Defines which metric to return (bandwidth, latency, or DNS response time). *)
-module Summary_metric : sig
+module Metric : sig
   type t =
     | BANDWIDTH
     | DNS
@@ -260,7 +260,7 @@ module Summary_metric : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -386,8 +386,8 @@ val summary :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  metric:Summary_metric.t ->
-  ?format:Summary_format.t ->
+  metric:Metric.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get Internet Quality Index (IQI) summary.
@@ -428,8 +428,8 @@ val timeseries_groups :
   ?location:string list ->
   ?continent:string list ->
   ?interpolation:bool ->
-  metric:Summary_metric.t ->
-  ?format:Summary_format.t ->
+  metric:Metric.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get Internet Quality Index (IQI) time series.

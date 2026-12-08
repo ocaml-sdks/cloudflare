@@ -4,8 +4,8 @@
     A KV {b namespace} maps keys to values, which are byte strings, each
     with optional JSON metadata and an optional expiration time. A Worker
     reaches a namespace through its binding, [Cloudflare_worker.Kv], and
-    any program through the REST API, with [Cloudflare_services_lwt.Kv],
-    [Cloudflare_services_eio.Kv] or [Cloudflare_services_async.Kv]. Each
+    any program through the REST API, with [Cloudflare_kv_lwt],
+    [Cloudflare_kv_eio] or [Cloudflare_kv_async]. Each
     implements {!module-type:S}, so code written against {!module-type:S}
     runs with any of them.
     {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}

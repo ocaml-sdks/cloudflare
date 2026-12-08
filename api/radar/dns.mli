@@ -222,7 +222,7 @@ module Summary_result : sig
 end
 
 (** Specifies the attribute by which to group the results. Grouping by [TLD_DNS_MAGNITUDE] does not support sub-daily aggregation intervals; [15m] and [1h] are raised to [1d]. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | AS
     | AS_CATEGORY
@@ -251,7 +251,7 @@ module Summary_dimension : sig
   (** JSON codec. *)
 end
 
-(** Type of the [protocol] parameter of {!val-summary}. *)
+(** Type of the [protocol] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_protocol_item : sig
   type t =
     | UDP
@@ -270,7 +270,7 @@ module Summary_protocol_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [queryType] parameter of {!val-summary}. *)
+(** Type of the [queryType] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_query_type_item : sig
   type t =
     | A
@@ -373,7 +373,7 @@ module Summary_query_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [responseCode] parameter of {!val-summary}. *)
+(** Type of the [responseCode] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_response_code_item : sig
   type t =
     | NOERROR
@@ -407,7 +407,7 @@ module Summary_response_code_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [responseTtl] parameter of {!val-summary}. *)
+(** Type of the [responseTtl] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_response_ttl_item : sig
   type t =
     | LTE_1M
@@ -429,7 +429,7 @@ module Summary_response_ttl_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [dnssec] parameter of {!val-summary}. *)
+(** Type of the [dnssec] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_dnssec_item : sig
   type t =
     | INVALID
@@ -448,7 +448,7 @@ module Summary_dnssec_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [dnssecAware] parameter of {!val-summary}. *)
+(** Type of the [dnssecAware] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_dnssec_aware_item : sig
   type t =
     | SUPPORTED
@@ -465,7 +465,7 @@ module Summary_dnssec_aware_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [asCategory] parameter of {!val-summary}. *)
+(** Type of the [asCategory] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_as_category_item : sig
   type t =
     | ACCESS_ISP
@@ -484,7 +484,7 @@ module Summary_as_category_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-summary}. *)
+(** Type of the [ipVersion] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_ip_version_item : sig
   type t =
     | Ipv4
@@ -502,7 +502,7 @@ module Summary_ip_version_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -579,7 +579,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -650,7 +650,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -672,7 +672,7 @@ val summary :
   ?limit_per_group:int ->
   ?matching_answer:bool list ->
   ?tld:string list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get DNS summary by dimension.
@@ -732,7 +732,7 @@ Retrieves the distribution of DNS queries by the specified dimension.
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -753,7 +753,7 @@ val timeseries :
   ?ip_version:Summary_ip_version_item.t list ->
   ?matching_answer:bool list ->
   ?tld:string list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get DNS queries time series.
@@ -811,8 +811,8 @@ Retrieves normalized query volume to the 1.1.1.1 DNS resolver over time.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -835,7 +835,7 @@ val timeseries_groups :
   ?matching_answer:bool list ->
   ?tld:string list ->
   ?normalization:Timeseries_groups_normalization.t ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get DNS time series grouped by dimension.

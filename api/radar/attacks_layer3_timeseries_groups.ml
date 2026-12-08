@@ -472,7 +472,7 @@ module Bitrate_result = struct
   let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
-module Bitrate_agg_interval = struct
+module Agg_interval = struct
   type t = M15m | M1h | M1d | M1w | Other of string
 
   let of_string = function
@@ -490,8 +490,7 @@ module Bitrate_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bitrate_agg_interval" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Agg_interval" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Bitrate_ip_version_item = struct
@@ -527,7 +526,7 @@ module Bitrate_protocol_item = struct
       Jsont.string
 end
 
-module Bitrate_normalization = struct
+module Normalization = struct
   type t = PERCENTAGE | MIN0_MAX | Other of string
 
   let of_string = function
@@ -541,11 +540,10 @@ module Bitrate_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bitrate_normalization" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Normalization" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Bitrate_direction = struct
+module Direction = struct
   type t = ORIGIN | TARGET | Other of string
 
   let of_string = function
@@ -559,18 +557,17 @@ module Bitrate_direction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bitrate_direction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Bitrate_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bitrate_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Duration_result_serie_0 = struct
@@ -855,8 +852,8 @@ let bitrate ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bitrate_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -870,11 +867,11 @@ let bitrate ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Bitrate_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
              Bitrate_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt "normalization"
-             Bitrate_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -890,8 +887,8 @@ let duration ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bitrate_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -905,11 +902,11 @@ let duration ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Bitrate_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
              Bitrate_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt "normalization"
-             Bitrate_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -926,8 +923,8 @@ let industry ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bitrate_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -941,13 +938,13 @@ let industry ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Bitrate_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
              Bitrate_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt "normalization"
-             Bitrate_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -963,8 +960,8 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bitrate_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -976,11 +973,11 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "protocol"
              Bitrate_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt "normalization"
-             Bitrate_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -996,8 +993,8 @@ let protocol ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bitrate_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1009,11 +1006,11 @@ let protocol ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Bitrate_ip_version_item.to_string ip_version;
-           Cloudflare_runtime.Query.opt "normalization"
-             Bitrate_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1030,8 +1027,8 @@ let vector ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bitrate_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1045,13 +1042,13 @@ let vector ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Bitrate_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
              Bitrate_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt "normalization"
-             Bitrate_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1068,8 +1065,8 @@ let vertical ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bitrate_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1083,13 +1080,13 @@ let vertical ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Bitrate_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
              Bitrate_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt "normalization"
-             Bitrate_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "direction" Bitrate_direction.to_string
+           Cloudflare_runtime.Query.opt "normalization" Normalization.to_string
+             normalization;
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Bitrate_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

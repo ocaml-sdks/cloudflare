@@ -424,7 +424,7 @@ module Arc_result = struct
   let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
-module Arc_agg_interval = struct
+module Agg_interval = struct
   type t = M15m | M1h | M1d | M1w | Other of string
 
   let of_string = function
@@ -442,8 +442,7 @@ module Arc_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Arc_agg_interval" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Agg_interval" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Arc_dkim_item = struct
@@ -494,14 +493,14 @@ module Arc_encrypted_item = struct
       Jsont.string
 end
 
-module Arc_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Arc_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Dkim_result = Arc_result
@@ -585,7 +584,7 @@ let arc ?agg_interval ?name ?date_range ?date_start ?date_end ?dkim ?dmarc ?spf
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval" Arc_agg_interval.to_string
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
              agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
@@ -602,7 +601,7 @@ let arc ?agg_interval ?name ?date_range ?date_start ?date_end ?dkim ?dmarc ?spf
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -618,7 +617,7 @@ let dkim ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dmarc ?spf
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval" Arc_agg_interval.to_string
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
              agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
@@ -635,7 +634,7 @@ let dkim ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dmarc ?spf
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -651,7 +650,7 @@ let dmarc ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dkim ?spf
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval" Arc_agg_interval.to_string
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
              agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
@@ -667,7 +666,7 @@ let dmarc ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dkim ?spf
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -683,7 +682,7 @@ let encrypted ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dkim
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval" Arc_agg_interval.to_string
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
              agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
@@ -699,7 +698,7 @@ let encrypted ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dkim
            Cloudflare_runtime.Query.opt_list "spf" Arc_dkim_item.to_string spf;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Arc_ip_version_item.to_string ip_version;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -715,7 +714,7 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dkim
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval" Arc_agg_interval.to_string
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
              agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
@@ -731,7 +730,7 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dkim
            Cloudflare_runtime.Query.opt_list "spf" Arc_dkim_item.to_string spf;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -746,7 +745,7 @@ let spf ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval" Arc_agg_interval.to_string
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
              agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
@@ -763,7 +762,7 @@ let spf ?agg_interval ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

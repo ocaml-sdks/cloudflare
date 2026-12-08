@@ -15,16 +15,19 @@ and Async.
 
 ## A first request
 
-This prints the names of a zone's DNS records:
+A **client** holds the credentials and the settings that every request
+needs. Every function of a runner takes a client first, then the
+operation. This prints the names of a zone's DNS records:
 
 ```ocaml
 let auth = Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN")
+let client = Cloudflare_lwt.Client.make auth
 
 let print_records ~zone_name =
   let open Lwt.Syntax in
-  let* zones = Cloudflare_lwt.all ~auth (Cloudflare_api_zones.list ~name:zone_name ()) in
+  let* zones = Cloudflare_lwt.all client (Cloudflare_api_zones.list ~name:zone_name ()) in
   let zone = List.hd zones in
-  let* records = Cloudflare_lwt.all ~auth (Cloudflare_api_dns.Records.list ~zone_id:zone.id ()) in
+  let* records = Cloudflare_lwt.all client (Cloudflare_api_dns.Records.list ~zone_id:zone.id ()) in
   List.iter (fun (r : Cloudflare_api_dns.Records.Dns_record_response.t) -> print_endline r.name) records;
   Lwt.return ()
 ```
@@ -66,11 +69,15 @@ not hold the whole list in memory:
 
 ```ocaml
 let count_records ~zone_id =
-  Cloudflare_lwt.fold_pages ~auth
+  Cloudflare_lwt.fold_pages client
     (fun n (page : _ Cloudflare_runtime.page) -> Lwt.return (n + List.length page.items))
     0
     (Cloudflare_api_dns.Records.list ~zone_id ())
 ```
+
+`items` gives the items one at a time, as an `Lwt_seq.t`, and requests a
+page only when the items of the one before have been used. With Eio, it
+gives a `Seq.t`, and with Async, a pipe of results.
 
 Cloudflare paginates in several ways: cursors, page numbers or offsets.
 The runner knows which one each operation uses.
@@ -90,7 +97,7 @@ write what you set. This creates an `A` record:
 module Dns = Cloudflare_api_dns.Records
 
 let create_a ~zone_id ~name ip =
-  Cloudflare_lwt.run ~auth
+  Cloudflare_lwt.run client
     (Dns.create ~zone_id
        ~body:(Dns.Dns_record_post.make ~name ~ttl:300.
                 ~type_:(A (Dns.A_record.make ~content:ip ())) ())
@@ -107,7 +114,7 @@ leaves the value as it is. This removes a comment:
 
 ```ocaml
 let clear_comment ~zone_id ~dns_record_id =
-  Cloudflare_lwt.run ~auth
+  Cloudflare_lwt.run client
     (Dns.edit ~zone_id ~dns_record_id
        ~body:(Dns.Dns_record_patch.make ~comment:None ~type_:(A (Dns.A_record.make ())) ())
        ())
@@ -119,7 +126,7 @@ a Worker written as an ES module:
 
 ```ocaml
 let upload_worker ~account_id ~script_name ~metadata code =
-  Cloudflare_lwt.run ~auth
+  Cloudflare_lwt.run client
     (Cloudflare_api_workers.Legacy.Scripts.update_multipart ~account_id ~script_name
        ~body:
          {
@@ -174,7 +181,7 @@ let delete_record ~zone_id ~dns_record_id =
   Lwt.catch
     (fun () ->
       let open Lwt.Syntax in
-      let+ _ = Cloudflare_lwt.run ~auth (Dns.delete ~zone_id ~dns_record_id ()) in
+      let+ _ = Cloudflare_lwt.run client (Dns.delete ~zone_id ~dns_record_id ()) in
       ())
     (function
       | Cloudflare_runtime.Error (Api { status = 404; _ }) -> Lwt.return ()
@@ -202,7 +209,7 @@ not performed, so it is retried anyway.
 
 ```ocaml
 let insert ~account_id ~database_id sql =
-  Cloudflare_lwt.run ~auth ~idempotent:false
+  Cloudflare_lwt.run ~idempotent:false client
     (Cloudflare_api_d1.query ~account_id ~database_id
        ~body:(Single_query (Cloudflare_api_d1.Single_query.make ~sql ()))
        ())
@@ -215,7 +222,7 @@ Every runner function takes `?timeout` (in seconds) and `?retry`.
 ```ocaml
 let patient = Cloudflare_runtime.Retry.make ~max_retries:5 ~max_delay:30. ()
 
-let list_zones () = Cloudflare_lwt.all ~auth ~timeout:120. ~retry:patient (Cloudflare_api_zones.list ())
+let list_zones () = Cloudflare_lwt.all ~timeout:120. ~retry:patient client (Cloudflare_api_zones.list ())
 ```
 
 Redirects are followed, up to 5 of them. Credentials are only sent along
@@ -231,7 +238,7 @@ request body:
 let save_object ~account_id ~bucket_name ~object_key file =
   let open Lwt.Syntax in
   let* d =
-    Cloudflare_lwt.download ~auth
+    Cloudflare_lwt.download client
       (Cloudflare_api_r2.Objects.get ~account_id ~bucket_name ~object_key ())
   in
   Lwt_io.with_file ~mode:Output file (fun oc -> Lwt_stream.iter_s (Lwt_io.write oc) d.body)
@@ -243,21 +250,20 @@ take as long as it needs, but it is aborted once nothing has moved for
 When a body fails half-way, reading it raises `Cloudflare_runtime.Error`,
 so a truncated body cannot be mistaken for a complete one.
 
-`Cloudflare_services_lwt.R2.get_stream` and `put_stream` do the same for
+`Cloudflare_r2_lwt.get_stream` and `put_stream` do the same for
 R2 objects, with R2's metadata.
 
 ## Clients, credentials and logging
 
-A **client** holds the settings that every request needs: credentials,
-timeout, retry policy, logger and `User-Agent`. Each runner has a
-`Client` module, with the same functions as the runner minus the
-settings:
+Besides the credentials, a client holds a timeout, a retry policy, a
+logger and a `User-Agent`. `Client.from_env` makes one from the
+environment:
 
 ```ocaml
 let list_zone_names () =
   let open Lwt.Syntax in
   let client = Cloudflare_lwt.Client.from_env ~user_agent:"my-tool/1.0" () in
-  let+ zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
+  let+ zones = Cloudflare_lwt.all client (Cloudflare_api_zones.list ()) in
   List.map (fun (z : Cloudflare_api_zones.Zone.t) -> z.name) zones
 ```
 
@@ -283,12 +289,18 @@ or `CLOUDFLARE_LOG=info` to see only retries and failures:
 [cloudflare] GET https://api.cloudflare.com/client/v4/zones: attempt 1 failed (HTTP 503; …), retrying in 0.43s
 ```
 
-To handle the events yourself, pass `~log` to a client or to a runner
-function. Logs never contain request headers, so they never contain
+To handle the events yourself, pass `~log` to `Client.make` or
+`Client.from_env`. Logs never contain request headers, so they never contain
 credentials.
 
 **Extra headers.** Every runner function takes `?headers`, added to the
 operation's own.
+
+**Bound clients.** `Cloudflare_lwt.bound client` gives a record of the
+runner's functions bound to `client`, which keep their optional
+arguments: `let cf = Cloudflare_lwt.bound client in cf.run ~timeout:10.
+op`. `List.map cf.run ops` is refused, though, and must be written
+`List.map (fun op -> cf.run op) ops`.
 
 ## Connections
 
@@ -304,14 +316,15 @@ How connections are reused depends on the backend:
 
 ## Eio
 
-`Cloudflare_eio` runs the same operations in direct style. Its functions
-take a connection value made from Eio's network and clock:
+`Cloudflare_eio` runs the same operations in direct style. Its clients
+hold a connection value made from Eio's network and clock:
 
 ```ocaml
 let print_zone_names () =
   Eio_main.run @@ fun env ->
   let conn = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
-  let zones = Cloudflare_eio.all ~auth conn (Cloudflare_api_zones.list ()) in
+  let client = Cloudflare_eio.Client.make auth conn in
+  let zones = Cloudflare_eio.all client (Cloudflare_api_zones.list ()) in
   List.iter (fun (z : Cloudflare_api_zones.Zone.t) -> print_endline z.name) zones
 ```
 
@@ -342,7 +355,7 @@ body from any `Eio.Flow.source`.
 ```ocaml
 let zone_names () =
   Async.Deferred.map
-    (Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()))
+    (Cloudflare_async.all (Cloudflare_async.Client.make auth) (Cloudflare_api_zones.list ()))
     ~f:(List.map (fun (z : Cloudflare_api_zones.Zone.t) -> z.name))
 ```
 
@@ -359,8 +372,8 @@ operations. They take a client:
 ```ocaml
 let read_setting ~account_id ~namespace_id key =
   let client = Cloudflare_lwt.Client.from_env () in
-  let kv = Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client in
-  Cloudflare_services_lwt.Kv.get kv key
+  let kv = Cloudflare_kv_lwt.v ~account_id ~namespace_id client in
+  Cloudflare_kv_lwt.get kv key
 ```
 
 The same interfaces exist in a Worker, where they use the Worker's

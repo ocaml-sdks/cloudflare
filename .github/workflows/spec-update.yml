@@ -26,8 +26,8 @@ jobs:
           ocaml-compiler: "5.4"
       # What the generator needs (openapi-gen, not released yet), and the
       # formatter CI checks with.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#d9b396ee50a7b2f7b3df02a1d1bf5f73953b1b43
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#0aa3ce6ecea44eb1e0dbca802757fa72834ab7f4
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#5738bd2b71e376fabafbdfad922a30ba5c20c0a3
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#685dbf05d3c272ec7f266c0e6a6c7ae37e191ac6
       - run: opam install dune openapi-gen cmarkit yojson ocamlformat.0.30.0
       - id: update
         run: |
@@ -46,7 +46,7 @@ jobs:
           git commit -q -m "Spec: $version" -m "$(tail -1 summary.txt)"
           git push --force origin spec-update
           {
-            echo "Regenerated from $version by \`gen/update-spec.sh\`. What changed in the interfaces (\`dev/tools/api_diff\`):"
+            echo "Regenerated from $version by \`gen/update-spec.sh\`. What changed in the interfaces (\`openapi-gen-diff\`):"
             echo
             echo '```'
             head -c 60000 summary.txt

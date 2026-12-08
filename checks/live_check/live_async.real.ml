@@ -20,14 +20,14 @@ let main () =
   let mb = int_of_string Sys.argv.(4) in
   (* DNS *)
   let auth = R.Token (token "CLOUDFLARE_API_TOKEN_FILE" "api-token") in
-  let* zones = Cloudflare_async.all ~auth (Cloudflare_api_zones.list ~name:zone_name ()) in
+  let* zones = Cloudflare_async.all (Cloudflare_async.Client.make auth) (Cloudflare_api_zones.list ~name:zone_name ()) in
   let* () =
     match zones with
     | [] -> return (Printf.printf "no zone %s\n" zone_name)
     | zone :: _ ->
         Printf.printf "zone %s\n" zone.name;
         let* pages =
-          Cloudflare_async.fold_pages ~auth
+          Cloudflare_async.fold_pages (Cloudflare_async.Client.make auth)
             (fun n (p : _ R.page) ->
               List.iter (fun r -> Printf.printf "  %s\n" (describe r)) p.items;
               return (n + 1))
@@ -35,7 +35,7 @@ let main () =
             (Dns.list ~zone_id:zone.id ~per_page:2. ())
         in
         Printf.printf "(%d pages of 2)\n" pages;
-        let* r = try_cf (fun () -> Cloudflare_async.run ~auth (Dns.get ~zone_id:zone.id ~dns_record_id:"00000000000000000000000000000000" ())) in
+        let* r = try_cf (fun () -> Cloudflare_async.run (Cloudflare_async.Client.make auth) (Dns.get ~zone_id:zone.id ~dns_record_id:"00000000000000000000000000000000" ())) in
         return
           (Printf.printf "get missing record: %s\n"
              (match r with Ok _ -> "unexpected success" | Error e -> Format.asprintf "%a" R.pp_error e))
@@ -45,7 +45,7 @@ let main () =
     Deferred.List.iter ~how:`Sequential bad_hosts ~f:(fun host ->
         let* r =
           try_cf (fun () ->
-              Cloudflare_async.run ~retry:Cloudflare_async.no_retry ~base_url:("https://" ^ host) ~auth:(R.Token "not-a-token")
+              Cloudflare_async.run ~retry:Cloudflare_async.no_retry (Cloudflare_async.Client.make ~base_url:("https://" ^ host) (R.Token "not-a-token"))
                 (Cloudflare_api_zones.list ()))
         in
         return (Printf.printf "TLS %-26s %s\n%!" host (tls_outcome_of r)))
@@ -69,15 +69,15 @@ let main () =
               loop ())
         in
         let t0 = Unix.gettimeofday () in
-        let r2 = Cloudflare_services_async.R2.v ~account_id ~bucket (Cloudflare_async.Client.make auth) in
-        let* () = Cloudflare_services_async.R2.put_stream ?length:(if with_length then Some n else None) r2 key source in
+        let r2 = Cloudflare_r2_async.v ~account_id ~bucket (Cloudflare_async.Client.make auth) in
+        let* () = Cloudflare_r2_async.put_stream ?length:(if with_length then Some n else None) r2 key source in
         let t1 = Unix.gettimeofday () in
-        let* d = Cloudflare_services_async.R2.get_stream r2 key in
+        let* d = Cloudflare_r2_async.get_stream r2 key in
         let d = match d with Some (_, d) -> d | None -> failwith "object not found" in
         let* got = Pipe.fold_without_pushback d.body ~init:start ~f:add in
         let* transfer = d.transfer in
         let t2 = Unix.gettimeofday () in
-        let* () = Cloudflare_services_async.R2.delete r2 key in
+        let* () = Cloudflare_r2_async.delete r2 key in
         return
           (Printf.printf "R2 %d MiB %s length: %s%s (up %.1fs, down %.1fs)\n%!" mb (if with_length then "with" else "without")
              (verdict ~n ~expected:(gen_sum n) got)
@@ -96,12 +96,12 @@ let main () =
   let t0 = Unix.gettimeofday () in
   let* r =
     try_cf (fun () ->
-        Cloudflare_async.upload ~timeout:2. ~length:n ~auth source (Objects.put ~account_id ~bucket_name:bucket ~object_key:key ~body:"" ()))
+        Cloudflare_async.upload ~timeout:2. ~length:n (Cloudflare_async.Client.make auth) source (Objects.put ~account_id ~bucket_name:bucket ~object_key:key ~body:"" ()))
   in
   Printf.printf "R2 %d MiB upload, idle timeout 2s: %s (%.1fs)\n%!" mb
     (match r with Ok _ -> "NOT TIMED OUT" | Error e -> Format.asprintf "%a" R.pp_error e)
     (Unix.gettimeofday () -. t0);
-  let* _ = try_cf (fun () -> Cloudflare_async.run ~auth (Objects.delete ~account_id ~bucket_name:bucket ~object_key:key ())) in
+  let* _ = try_cf (fun () -> Cloudflare_async.run (Cloudflare_async.Client.make auth) (Objects.delete ~account_id ~bucket_name:bucket ~object_key:key ())) in
   return (Printf.printf "peak memory: %d MiB\n" (peak_kib () / 1024))
 
 let () = Async_unix.Thread_safe.block_on_async_exn main

@@ -5,10 +5,10 @@ Sends the operations of
 a Cloudflare Worker. This counts the DNS records of a zone, page by page:
 
 {[
-let auth = Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN")
+let client = Cloudflare_lwt.Client.make (Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN"))
 
 let count_records ~zone_id =
-  Cloudflare_lwt.fold_pages ~auth
+  Cloudflare_lwt.fold_pages client
     (fun n (page : _ Cloudflare_runtime.page) -> Lwt.return (n + List.length page.items))
     0
     (Cloudflare_api_dns.Records.list ~zone_id ())

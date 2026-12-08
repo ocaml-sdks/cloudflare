@@ -222,7 +222,7 @@ module Summary_result : sig
 end
 
 (** Specifies the attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | COMPROMISED
     | BOT_CLASS
@@ -238,7 +238,7 @@ module Summary_dimension : sig
   (** JSON codec. *)
 end
 
-(** Type of the [botClass] parameter of {!val-summary}. *)
+(** Type of the [botClass] parameter of {!val-summary} and {!val-timeseries_groups}. *)
 module Summary_bot_class_item : sig
   type t =
     | LIKELY_AUTOMATED
@@ -255,7 +255,7 @@ module Summary_bot_class_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [compromised] parameter of {!val-summary}. *)
+(** Type of the [compromised] parameter of {!val-summary} and {!val-timeseries_groups}. *)
 module Summary_compromised_item : sig
   type t =
     | CLEAN
@@ -273,7 +273,7 @@ module Summary_compromised_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -429,7 +429,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -440,7 +440,7 @@ val summary :
   ?bot_class:Summary_bot_class_item.t list ->
   ?compromised:Summary_compromised_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get HTTP authentication requests distribution by dimension.
@@ -478,7 +478,7 @@ Retrieves an aggregated summary of HTTP authentication requests grouped by the s
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?agg_interval:Timeseries_groups_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
@@ -492,7 +492,7 @@ val timeseries_groups :
   ?check_result:Timeseries_groups_check_result_item.t list ->
   ?limit_per_group:int ->
   ?normalization:Timeseries_groups_normalization.t ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get time series distribution of HTTP authentication requests by dimension.

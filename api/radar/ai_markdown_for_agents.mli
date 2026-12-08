@@ -237,7 +237,7 @@ module Summary_result : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -341,7 +341,7 @@ val summary :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get AI markdown for agents reduction ratio summary.
@@ -370,7 +370,7 @@ val timeseries :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get AI markdown for agents reduction ratio time series.

@@ -9,15 +9,15 @@
 (executable
  (name native)
  (modules native)
- (libraries ai_check cloudflare_services_lwt openapi-lwt-curl lwt.unix))
+ (libraries ai_check cloudflare_ai_lwt openapi-lwt-curl lwt.unix))
 
-; The same through Cloudflare_services_eio and Cloudflare_services_async.
+; The same through Cloudflare_ai_eio and Cloudflare_ai_async.
 (executable
  (name native_eio)
  (modules native_eio)
  (libraries ai_check cloudflare_runtime
   (select native_eio.ml from
-   (cloudflare_services_eio cloudflare_eio eio_main -> native_eio.real.ml)
+   (cloudflare_ai_eio cloudflare_eio eio_main -> native_eio.real.ml)
    (-> native_eio.missing.ml))))
 
 (executable
@@ -25,14 +25,14 @@
  (modules native_async)
  (libraries ai_check cloudflare_runtime
   (select native_async.ml from
-   (cloudflare_services_async async_unix async_kernel -> native_async.real.ml)
+   (cloudflare_ai_async async_unix async_kernel -> native_async.real.ml)
    (-> native_async.missing.ml))))
 
 (executable
  (name worker)
  (modules worker env)
  (modes js wasm)
- (libraries ai_check cloudflare_services_lwt cloudflare_worker cloudflare_lwt
+ (libraries ai_check cloudflare_ai_lwt cloudflare_worker cloudflare_lwt
   openapi-lwt-js js_of_ocaml lwt)
  (js_of_ocaml (flags (:standard --effects=disabled)))
  (wasm_of_ocaml (flags (:standard --effects=disabled))))

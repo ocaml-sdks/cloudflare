@@ -125,7 +125,7 @@ module List_direction = struct
     Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_cf_r2_jurisdiction = struct
+module Cf_r2_jurisdiction = struct
   type t = Default | Eu | Us | Fedramp | Fedramp_high | Other of string
 
   let of_string = function
@@ -145,7 +145,7 @@ module List_cf_r2_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -201,7 +201,7 @@ let list ~account_id ?name_contains ?start_after ?per_page ?order ?direction
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -221,7 +221,7 @@ let create ~account_id ?cf_r2_jurisdiction ~body () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:
@@ -242,7 +242,7 @@ let get ~account_id ~bucket_name ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Bucket.jsont))
@@ -263,7 +263,7 @@ let create_by_name ~account_id ~bucket_name ?cf_r2_jurisdiction
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
            Cloudflare_runtime.Query.opt "cf-r2-storage-class"
              Storage_class.to_string cf_r2_storage_class;
          ])
@@ -285,7 +285,7 @@ let edit ~account_id ~bucket_name ?cf_r2_jurisdiction ~cf_r2_storage_class () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
            [
              ("cf-r2-storage-class", Storage_class.to_string cf_r2_storage_class);
            ];
@@ -308,7 +308,7 @@ let delete ~account_id ~bucket_name ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 

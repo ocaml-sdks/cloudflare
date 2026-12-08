@@ -33,3 +33,87 @@ Returns file bytes resolved by ref and path, with a sniffed content type and bro
 @param ref Git ref, branch, tag, or 40-character commit hash.
 
 @param path File path. May contain slashes. *)
+
+val get_bytes :
+  account_id:string ->
+  namespace:string ->
+  name:string ->
+  ref:string ->
+  path:string ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Read a raw file with content type.
+
+Asks for the response as [application/octet-stream] (the request's [Accept]).
+
+Returns file bytes resolved by ref and path, with a sniffed content type and browser-safe response headers.
+
+{b Request:} [GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}]
+
+{b Accepted API token permissions} (at least one required){b :} Artifacts Read.
+
+@param account_id Cloudflare account ID.
+
+@param namespace Artifacts namespace name.
+
+@param name Repository name.
+
+@param ref Git ref, branch, tag, or 40-character commit hash.
+
+@param path File path. May contain slashes. *)
+
+val get_html :
+  account_id:string ->
+  namespace:string ->
+  name:string ->
+  ref:string ->
+  path:string ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Read a raw file with content type.
+
+Asks for the response as [text/html] (the request's [Accept]).
+
+Returns file bytes resolved by ref and path, with a sniffed content type and browser-safe response headers.
+
+{b Request:} [GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}]
+
+{b Accepted API token permissions} (at least one required){b :} Artifacts Read.
+
+@param account_id Cloudflare account ID.
+
+@param namespace Artifacts namespace name.
+
+@param name Repository name.
+
+@param ref Git ref, branch, tag, or 40-character commit hash.
+
+@param path File path. May contain slashes. *)
+
+val get_text :
+  account_id:string ->
+  namespace:string ->
+  name:string ->
+  ref:string ->
+  path:string ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Read a raw file with content type.
+
+Asks for the response as [text/plain] (the request's [Accept]).
+
+Returns file bytes resolved by ref and path, with a sniffed content type and browser-safe response headers.
+
+{b Request:} [GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/raw/{ref}/{path}]
+
+{b Accepted API token permissions} (at least one required){b :} Artifacts Read.
+
+@param account_id Cloudflare account ID.
+
+@param namespace Artifacts namespace name.
+
+@param name Repository name.
+
+@param ref Git ref, branch, tag, or 40-character commit hash.
+
+@param path File path. May contain slashes. *)

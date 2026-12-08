@@ -146,14 +146,14 @@ module List_order_by = struct
     Jsont.map ~kind:"List_order_by" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Botnet_threat_feed_result_ases_item = struct
@@ -765,7 +765,7 @@ let list ?limit ?offset ?asn ?location ?order_by ?format () =
            Cloudflare_runtime.Query.opt "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt "orderBy" List_order_by.to_string
              order_by;
-           Cloudflare_runtime.Query.opt "format" List_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -792,7 +792,7 @@ let botnet_threat_feed ?limit ?offset ?metric ?date ?compare_date_range
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt "sortOrder"
              Botnet_threat_feed_sort_order.to_string sort_order;
-           Cloudflare_runtime.Query.opt "format" List_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -806,7 +806,7 @@ let ip ~ip ?format () =
       (Stdlib.List.concat
          [
            [ ("ip", Stdlib.Fun.id ip) ];
-           Cloudflare_runtime.Query.opt "format" List_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Ip_result.jsont))
@@ -825,7 +825,7 @@ let get ~asn ?include_confidence_level ?format () =
          [
            Cloudflare_runtime.Query.opt "includeConfidenceLevel"
              Stdlib.string_of_bool include_confidence_level;
-           Cloudflare_runtime.Query.opt "format" List_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -843,7 +843,7 @@ let as_set ~asn ?format () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "format" List_format.to_string format ])
+         [ Cloudflare_runtime.Query.opt "format" Format.to_string format ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont As_set_result.jsont))
@@ -862,7 +862,7 @@ let rel ~asn ?asn2 ?format () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "asn2" Stdlib.string_of_int asn2;
-           Cloudflare_runtime.Query.opt "format" List_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

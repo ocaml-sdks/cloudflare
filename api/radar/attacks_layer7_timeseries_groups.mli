@@ -258,7 +258,7 @@ module Http_method_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Http_method_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -276,7 +276,7 @@ module Http_method_agg_interval : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-http_method}. *)
+(** Type of the [ipVersion] parameter of {!val-http_method}, {!val-http_version}, {!val-industry}, {!val-managed_rules}, {!val-mitigation_product} and {!val-vertical}. *)
 module Http_method_ip_version_item : sig
   type t =
     | Ipv4
@@ -293,7 +293,7 @@ module Http_method_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpVersion] parameter of {!val-http_method}. *)
+(** Type of the [httpVersion] parameter of {!val-http_method}, {!val-industry}, {!val-ip_version}, {!val-managed_rules}, {!val-mitigation_product} and {!val-vertical}. *)
 module Http_method_http_version_item : sig
   type t =
     | Httpv1
@@ -311,7 +311,7 @@ module Http_method_http_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [mitigationProduct] parameter of {!val-http_method}. *)
+(** Type of the [mitigationProduct] parameter of {!val-http_method}, {!val-http_version}, {!val-industry}, {!val-ip_version}, {!val-managed_rules} and {!val-vertical}. *)
 module Http_method_mitigation_product_item : sig
   type t =
     | DDOS
@@ -334,7 +334,7 @@ module Http_method_mitigation_product_item : sig
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-module Http_method_normalization : sig
+module Normalization : sig
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -351,7 +351,7 @@ module Http_method_normalization : sig
 end
 
 (** Format in which results will be returned. *)
-module Http_method_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -408,7 +408,7 @@ module Http_version_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [httpMethod] parameter of {!val-http_version}. *)
+(** Type of the [httpMethod] parameter of {!val-http_version}, {!val-industry}, {!val-ip_version}, {!val-managed_rules}, {!val-mitigation_product} and {!val-vertical}. *)
 module Http_version_http_method_item : sig
   type t =
     | GET
@@ -625,7 +625,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val http_method :
-  ?agg_interval:Http_method_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -636,9 +636,9 @@ val http_method :
   ?ip_version:Http_method_ip_version_item.t list ->
   ?http_version:Http_method_http_version_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
-  ?normalization:Http_method_normalization.t ->
+  ?normalization:Normalization.t ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Http_method_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by HTTP method time series.
@@ -682,7 +682,7 @@ Retrieves the distribution of layer 7 attacks by HTTP method over time.
 @param format Format in which results will be returned. *)
 
 val http_version :
-  ?agg_interval:Http_method_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -693,8 +693,8 @@ val http_version :
   ?ip_version:Http_method_ip_version_item.t list ->
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
-  ?normalization:Http_method_normalization.t ->
-  ?format:Http_method_format.t ->
+  ?normalization:Normalization.t ->
+  ?format:Format.t ->
   unit ->
   Http_version_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by HTTP version time series.
@@ -736,7 +736,7 @@ Retrieves the distribution of layer 7 attacks by HTTP version over time.
 @param format Format in which results will be returned. *)
 
 val industry :
-  ?agg_interval:Http_method_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -748,9 +748,9 @@ val industry :
   ?http_version:Http_method_http_version_item.t list ->
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
-  ?normalization:Http_method_normalization.t ->
+  ?normalization:Normalization.t ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Industry_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by target industries time series.
@@ -796,7 +796,7 @@ Retrieves the distribution of layer 7 attacks by targeted industry over time.
 @param format Format in which results will be returned. *)
 
 val ip_version :
-  ?agg_interval:Http_method_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -807,8 +807,8 @@ val ip_version :
   ?http_version:Http_method_http_version_item.t list ->
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
-  ?normalization:Http_method_normalization.t ->
-  ?format:Http_method_format.t ->
+  ?normalization:Normalization.t ->
+  ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by IP version time series.
@@ -850,7 +850,7 @@ Retrieves the distribution of layer 7 attacks by IP version used over time.
 @param format Format in which results will be returned. *)
 
 val managed_rules :
-  ?agg_interval:Http_method_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -862,9 +862,9 @@ val managed_rules :
   ?http_version:Http_method_http_version_item.t list ->
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
-  ?normalization:Http_method_normalization.t ->
+  ?normalization:Normalization.t ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Managed_rules_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by managed rules time series.
@@ -910,7 +910,7 @@ Retrieves the distribution of layer 7 attacks by managed rules over time.
 @param format Format in which results will be returned. *)
 
 val mitigation_product :
-  ?agg_interval:Http_method_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -921,9 +921,9 @@ val mitigation_product :
   ?ip_version:Http_method_ip_version_item.t list ->
   ?http_version:Http_method_http_version_item.t list ->
   ?http_method:Http_version_http_method_item.t list ->
-  ?normalization:Http_method_normalization.t ->
+  ?normalization:Normalization.t ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Mitigation_product_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by mitigation product time series.
@@ -967,7 +967,7 @@ Retrieves the distribution of layer 7 attacks by mitigation product over time.
 @param format Format in which results will be returned. *)
 
 val vertical :
-  ?agg_interval:Http_method_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -979,9 +979,9 @@ val vertical :
   ?http_version:Http_method_http_version_item.t list ->
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
-  ?normalization:Http_method_normalization.t ->
+  ?normalization:Normalization.t ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Vertical_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by vertical time series.

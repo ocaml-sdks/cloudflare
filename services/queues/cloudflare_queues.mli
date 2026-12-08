@@ -4,8 +4,8 @@
 
     A {b producer} sends messages to a queue. A Worker sends them through
     its producer binding, [Cloudflare_worker.Queues], and any program
-    through the REST API, with [Cloudflare_services_lwt.Queues],
-    [Cloudflare_services_eio.Queues] or [Cloudflare_services_async.Queues].
+    through the REST API, with [Cloudflare_queues_lwt],
+    [Cloudflare_queues_eio] or [Cloudflare_queues_async].
     Each implements {!module-type:Producer}, so code written against
     {!module-type:Producer} runs with any of them.
     {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
@@ -14,8 +14,8 @@
     A {b consumer} receives the messages. A Worker consumes a queue with
     the [queue] handler of [Cloudflare_worker.run]. Any other program
     pulls messages over the REST API and acknowledges them, with
-    [Cloudflare_services_lwt.Queues.pull] and
-    [Cloudflare_services_lwt.Queues.ack] or their Eio and Async
+    [Cloudflare_queues_lwt.pull] and
+    [Cloudflare_queues_lwt.ack] or their Eio and Async
     counterparts. Both kinds of consumers get {!message}s.
 
     A call that fails is a failure of the implementation's [Io], with

@@ -33,9 +33,9 @@ let run ~mb ~with_length bucket =
   let line fmt = Printf.ksprintf (fun s -> Buffer.add_string report (s ^ "\n")) fmt in
   Lwt.catch
     (fun () ->
-      let* () = Cloudflare_services_lwt.R2.put_stream ?length:(if with_length then Some n else None) bucket key source in
+      let* () = Cloudflare_r2_lwt.put_stream ?length:(if with_length then Some n else None) bucket key source in
       line "uploaded %d MiB (%s Content-Length)" mb (if with_length then "with" else "without");
-      let* got = Cloudflare_services_lwt.R2.get_stream bucket key in
+      let* got = Cloudflare_r2_lwt.get_stream bucket key in
       let* () =
         match got with
         | None -> Lwt.return (line "download: object not found")
@@ -47,8 +47,8 @@ let run ~mb ~with_length bucket =
               (line "downloaded %d bytes in %d chunks (size header %.0f): adler32 %s, expected %s: %s" bytes chunks info.size
                  (adler_hex sum) (adler_hex !expected) (if sum = !expected && bytes = n then "OK" else "MISMATCH"))
       in
-      let* () = Cloudflare_services_lwt.R2.delete bucket key in
+      let* () = Cloudflare_r2_lwt.delete bucket key in
       Lwt.return (Buffer.contents report))
     (fun e ->
-      let* () = Lwt.catch (fun () -> Cloudflare_services_lwt.R2.delete bucket key) (fun _ -> Lwt.return ()) in
+      let* () = Lwt.catch (fun () -> Cloudflare_r2_lwt.delete bucket key) (fun _ -> Lwt.return ()) in
       Lwt.return (Buffer.contents report ^ "ERROR: " ^ Printexc.to_string e ^ "\n"))

@@ -58,8 +58,8 @@ Example: [85]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [behavior_id] parameter of {!val-get}. *)
-module Get_behavior_id : sig
+(** Type of the [behavior_id] parameter of {!val-get} and {!val-update}. *)
+module Behavior_id : sig
   type t =
     | Imp_travel
     | Malware
@@ -122,7 +122,7 @@ end
 
 val get :
   account_id:string ->
-  behavior_id:Get_behavior_id.t ->
+  behavior_id:Behavior_id.t ->
   unit ->
   Behavior.t Cloudflare_runtime.op
 (** Get a risk behavior.
@@ -139,7 +139,7 @@ Gets one risk behavior that has no additional configuration. Returns 404 when th
 
 val update :
   account_id:string ->
-  behavior_id:Get_behavior_id.t ->
+  behavior_id:Behavior_id.t ->
   body:Update_behavior.t ->
   unit ->
   Behavior.t Cloudflare_runtime.op

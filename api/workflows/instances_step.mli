@@ -64,8 +64,8 @@ module Get_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [type] parameter of {!val-get}. *)
-module Get_type : sig
+(** Type of the [type] parameter of {!val-get} and {!val-get_bytes}. *)
+module Type : sig
   type t =
     | Step
     | Wait_for_event
@@ -90,11 +90,40 @@ val get :
   workflow_name:string ->
   instance_id:string ->
   name:string ->
-  type_:Get_type.t ->
+  type_:Type.t ->
   ?attempt:int64 ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get full step output from instance.
+
+Retrieves the full, untruncated output for a specific step on a workflow instance. Returns a flat status-shaped JSON body with step [status] ('running' | 'waiting' | 'complete' | 'errored'), [error] (nullable), and [output] (the step value, or null while running/waiting/errored). When the step returned a ReadableStream from step.do, the response is served as 'application/octet-stream' with the raw bytes as the body instead of JSON. A [status='running'] response with non-null [error] indicates the step is currently retrying after a prior attempt failed.
+
+{b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/step]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param instance_id Instance identifier. User-created instances match [^[a-zA-Z0-9_][a-zA-Z0-9-_]*$] (max 100 characters); cron-triggered instances can use a longer, system-generated id derived from the cron expression.
+
+@param name Exact step name from the instance logs response, including the generated counter suffix.
+
+@param type_ Step type to disambiguate step.do and waitForEvent entries that share the same name.
+
+@param attempt Specific attempt number to retrieve output or error for. *)
+
+val get_bytes :
+  account_id:string ->
+  workflow_name:string ->
+  instance_id:string ->
+  name:string ->
+  type_:Type.t ->
+  ?attempt:int64 ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get full step output from instance.
+
+Asks for the response as [application/octet-stream] (the request's [Accept]).
 
 Retrieves the full, untruncated output for a specific step on a workflow instance. Returns a flat status-shaped JSON body with step [status] ('running' | 'waiting' | 'complete' | 'errored'), [error] (nullable), and [output] (the step value, or null while running/waiting/errored). When the step returned a ReadableStream from step.do, the response is served as 'application/octet-stream' with the raw bytes as the body instead of JSON. A [status='running'] response with non-null [error] indicates the step is currently retrying after a prior attempt failed.
 

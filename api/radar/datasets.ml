@@ -69,14 +69,14 @@ module List_dataset_type = struct
       Jsont.string
 end
 
-module List_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Download_body = struct
@@ -141,7 +141,7 @@ let list ?limit ?offset ?dataset_type ?date ?format () =
              List_dataset_type.to_string dataset_type;
            Cloudflare_runtime.Query.opt "date" Openapi_runtime.date_to_string
              date;
-           Cloudflare_runtime.Query.opt "format" List_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -153,7 +153,7 @@ let download ?format ~body () =
     ~path:(Stdlib.String.concat "" [ "/radar/datasets/download" ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "format" List_format.to_string format ])
+         [ Cloudflare_runtime.Query.opt "format" Format.to_string format ])
     ~body:(Cloudflare_runtime.Json_body (Download_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Download_response.jsont) ()
 

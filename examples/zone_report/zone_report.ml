@@ -6,7 +6,7 @@
    DNS: Read), or the other variables of Cloudflare_eio.Client.from_env.
    CLOUDFLARE_LOG=debug shows the requests. *)
 
-module C = Cloudflare_eio.Client
+module C = Cloudflare_eio
 module Records = Cloudflare_api_dns.Records
 
 (* A record's type, as in the API ("A", "CNAME", ...): the "type" member
@@ -36,7 +36,7 @@ let () =
       Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
         ()
     in
-    let client = C.from_env ~user_agent:"zone-report/1.0" conn in
+    let client = C.Client.from_env ~user_agent:"zone-report/1.0" conn in
     let zones = C.all client (Cloudflare_api_zones.list ()) in
     let reports =
       Eio.Fiber.List.map ~max_fibers:8

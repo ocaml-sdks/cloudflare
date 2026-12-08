@@ -2,7 +2,7 @@
    Token from $CLOUDFLARE_API_TOKEN_FILE or ~/.config/cloudflare/api-token
    (needs "Workers KV Storage: Edit"). Only touches keys under ocaml-cloudflare-test/. *)
 
-module Rest_check = Check.Make (Cloudflare_services_lwt.Kv)
+module Rest_check = Check.Make (Cloudflare_kv_lwt)
 
 let token () =
   let file =
@@ -14,5 +14,5 @@ let token () =
 
 let () =
   let account_id = Sys.argv.(1) and namespace_id = Sys.argv.(2) in
-  let kv = Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id (Cloudflare_lwt.Client.make (Cloudflare_runtime.Token (token ()))) in
+  let kv = Cloudflare_kv_lwt.v ~account_id ~namespace_id (Cloudflare_lwt.Client.make (Cloudflare_runtime.Token (token ()))) in
   print_string (Lwt_main.run (Rest_check.run kv))

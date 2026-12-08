@@ -473,7 +473,8 @@ let prepare_upload ~account_id ~dataset_id () =
          (Cloudflare_runtime.result_jsont Dataset_new_version.jsont))
     ()
 
-let upload ~account_id ~dataset_id ~version ~body () =
+let upload ~account_id ~dataset_id ~version
+    ?(content_type = "application/octet-stream") ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -485,9 +486,7 @@ let upload ~account_id ~dataset_id ~version ~body () =
            "/upload/";
            Cloudflare_runtime.path_segment (Stdlib.Int64.to_string version);
          ])
-    ~body:
-      (Cloudflare_runtime.Raw_body
-         { content_type = "application/octet-stream"; data = body })
+    ~body:(Cloudflare_runtime.Raw_body { content_type; data = body })
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Dataset.jsont))
     ()
@@ -512,7 +511,8 @@ let define_columns ~account_id ~dataset_id ~version ~body () =
             (Jsont.list Dataset_column.jsont)))
     ()
 
-let upload_column ~account_id ~dataset_id ~version ~entry_id ~body () =
+let upload_column ~account_id ~dataset_id ~version ~entry_id
+    ?(content_type = "application/octet-stream") ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -526,9 +526,7 @@ let upload_column ~account_id ~dataset_id ~version ~entry_id ~body () =
            "/entries/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id entry_id);
          ])
-    ~body:
-      (Cloudflare_runtime.Raw_body
-         { content_type = "application/octet-stream"; data = body })
+    ~body:(Cloudflare_runtime.Raw_body { content_type; data = body })
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Dataset_column.jsont))

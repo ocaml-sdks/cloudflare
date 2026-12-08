@@ -630,14 +630,14 @@ module Origin_as_category_item = struct
       Jsont.string
 end
 
-module Origin_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Origin_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Target_result_top_0_item = struct
@@ -717,7 +717,7 @@ let origin ?limit ?name ?date_range ?date_start ?date_end ?asn ?continent
              Origin_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt_list "asCategory"
              Origin_as_category_item.to_string as_category;
-           Cloudflare_runtime.Query.opt "format" Origin_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -743,7 +743,7 @@ let target ?limit ?name ?date_range ?date_start ?date_end ?continent
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Origin_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "format" Origin_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

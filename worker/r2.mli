@@ -2,7 +2,7 @@
 
     {b R2} is Cloudflare's object store: a {b bucket} holds {b objects},
     which are byte strings stored under keys. This module implements
-    {!Cloudflare_r2.S}, which [Cloudflare_services_lwt.R2] also implements
+    {!Cloudflare_r2.S}, which [Cloudflare_r2_lwt] also implements
     over the REST API, so code written against that interface runs in a
     Worker and natively. The binding can do more, and this module adds:
     - streaming, to serve or store an object without holding it in memory;

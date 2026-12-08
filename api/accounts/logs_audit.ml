@@ -410,14 +410,14 @@ module List_resource_scope_item = struct
       Jsont.string
 end
 
-module List_direction = struct
+module Direction = struct
   type t = Desc | Asc | Other of string
 
   let of_string = function "desc" -> Desc | "asc" -> Asc | s -> Other s
   let to_string = function Desc -> "desc" | Asc -> "asc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Audit_logs_v2_product_category_item = struct
@@ -570,7 +570,7 @@ let list ~account_id ?account_name ?action_result ?action_type ?actor_context
              zone_name_not;
            [ ("since", Openapi_runtime.date_to_string since) ];
            [ ("before", Openapi_runtime.date_to_string before) ];
-           Cloudflare_runtime.Query.opt "direction" List_direction.to_string
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float
              limit;
@@ -621,7 +621,7 @@ let history ~account_id ~id ~action_time ~since ~before ?direction ?limit
            [ ("action_time", Openapi_runtime.date_time_to_string action_time) ];
            [ ("since", Openapi_runtime.date_to_string since) ];
            [ ("before", Openapi_runtime.date_to_string before) ];
-           Cloudflare_runtime.Query.opt "direction" List_direction.to_string
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float
              limit;

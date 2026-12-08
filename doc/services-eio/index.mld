@@ -13,4 +13,6 @@ The guide {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.htm
 write code once for both, and how to make a KV namespace, an R2 bucket
 or a D1 database from a client.
 
-{!modules: Cloudflare_services_eio}
+One library per service, [cloudflare-services-eio.kv] and so on:
+
+{!modules: Cloudflare_kv_eio Cloudflare_r2_eio Cloudflare_d1_eio Cloudflare_queues_eio Cloudflare_ai_eio}

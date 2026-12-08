@@ -1,0 +1,5 @@
+; Workers AI over the REST API, with Lwt.
+(library
+ (name cloudflare_ai_lwt)
+ (public_name cloudflare-services-lwt.ai)
+ (libraries cloudflare_services_rest cloudflare_ai cloudflare_lwt cloudflare_runtime lwt))

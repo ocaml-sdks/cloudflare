@@ -365,6 +365,7 @@ val put :
   key_name:string ->
   ?expiration:float ->
   ?expiration_ttl:float ->
+  ?content_type:string ->
   body:string ->
   unit ->
   Jsont.json option Cloudflare_runtime.op
@@ -384,7 +385,9 @@ Writes a value under the specified key in the Workers KV namespace, creating the
 
 @param expiration Expires the key at a certain time, measured in number of seconds since the UNIX epoch.
 
-@param expiration_ttl Number of seconds until the key expires. Must be at least 60. Takes precedence over [expiration] when both are specified. *)
+@param expiration_ttl Number of seconds until the key expires. Must be at least 60. Takes precedence over [expiration] when both are specified.
+
+@param content_type The body's media type. Default: [application/octet-stream]. *)
 
 val put_multipart :
   account_id:string ->

@@ -24,7 +24,7 @@ The checks used read-only or test resources: a test zone, the KV namespace [ocam
 {- {b Zone settings} ([dev/tools/zone_settings], [dev/tools/decode_items]): all 56 settings of a real zone decode, as a union of 67 tagged cases. One needed an override: [proxy_read_timeout] comes as a string. 8 are not in the specification, and decode to [Other] with their [id]: [ech], [minify], [mobile_redirect], [pq_keyex] and others.}
 {- {b Dates:} DNS records' [modified_on] decodes as a [Ptime.t].}
 {- {b GraphQL Analytics} ([checks/graphql_check], 2026-12-04, with a token that has Account Analytics: Read and Zone Analytics: Read): the typed query of the guide, with the account's cost and budget, then a zone's daily traffic. The documents that graphql-select prints are accepted, the invocations and the days of the last week decode, [uint64] values arrive as JSON numbers, and an account that the token cannot see gives an [authz] error. [test/test_graphql.ml] pins the document and the retry rules' verdicts.}
-{- {b Stable names:} regenerating from the specification of a week earlier renamed only types whose schemas Cloudflare had renamed or changed. From a month earlier, the only renames without a change in the specification were 4 numbered alternatives ([Storage_config_4] and [_5]) of a union whose other alternatives had changed ([dev/tools/api_diff]).}}
+{- {b Stable names:} regenerating from the specification of a week earlier renamed only types whose schemas Cloudflare had renamed or changed. From a month earlier, the only renames without a change in the specification were 4 numbered alternatives ([Storage_config_4] and [_5]) of a union whose other alternatives had changed ([openapi-gen-diff]).}}
 
 {1 Workers, locally}
 

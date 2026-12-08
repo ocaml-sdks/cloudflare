@@ -41,8 +41,8 @@ Example: [https://example.com/error.html]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -107,7 +107,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?page:int ->
   ?per_page:int ->
@@ -130,7 +130,7 @@ Lists custom assets for an account or zone.
 @param per_page Number of custom assets per page. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Create_body.t ->
   unit ->
@@ -148,7 +148,7 @@ Creates a custom asset for an account or zone.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   asset_name:string ->
   unit ->
@@ -168,7 +168,7 @@ Returns a custom asset for an account or zone.
 @param asset_name The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   asset_name:string ->
   body:Update_body.t ->
@@ -189,7 +189,7 @@ Updates a custom asset for an account or zone.
 @param asset_name The unique name of the custom asset. Can only contain letters (A-Z, a-z), numbers (0-9), and underscores (_). *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   asset_name:string ->
   unit ->

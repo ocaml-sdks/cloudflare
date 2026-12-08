@@ -239,7 +239,7 @@ module Bot_class_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [deviceType] parameter of {!val-bot_class}. *)
+(** Type of the [deviceType] parameter of {!val-bot_class}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_device_type_item : sig
   type t =
     | DESKTOP
@@ -257,7 +257,7 @@ module Bot_class_device_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpProtocol] parameter of {!val-bot_class}. *)
+(** Type of the [httpProtocol] parameter of {!val-bot_class}, {!val-device_type}, {!val-http_version}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_http_protocol_item : sig
   type t =
     | HTTP
@@ -274,7 +274,7 @@ module Bot_class_http_protocol_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpVersion] parameter of {!val-bot_class}. *)
+(** Type of the [httpVersion] parameter of {!val-bot_class}, {!val-device_type}, {!val-http_protocol}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_http_version_item : sig
   type t =
     | Httpv1
@@ -292,7 +292,7 @@ module Bot_class_http_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-bot_class}. *)
+(** Type of the [ipVersion] parameter of {!val-bot_class}, {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_ip_version_item : sig
   type t =
     | Ipv4
@@ -309,7 +309,7 @@ module Bot_class_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [os] parameter of {!val-bot_class}. *)
+(** Type of the [os] parameter of {!val-bot_class}, {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_os_item : sig
   type t =
     | WINDOWS
@@ -331,7 +331,7 @@ module Bot_class_os_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [tlsVersion] parameter of {!val-bot_class}. *)
+(** Type of the [tlsVersion] parameter of {!val-bot_class}, {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-os} and {!val-post_quantum}. *)
 module Bot_class_tls_version_item : sig
   type t =
     | Tlsv1_0
@@ -351,7 +351,7 @@ module Bot_class_tls_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [browserFamily] parameter of {!val-bot_class}. *)
+(** Type of the [browserFamily] parameter of {!val-bot_class}, {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_browser_family_item : sig
   type t =
     | CHROME
@@ -371,7 +371,7 @@ module Bot_class_browser_family_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Bot_class_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -426,7 +426,7 @@ module Device_type_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [botClass] parameter of {!val-device_type}. *)
+(** Type of the [botClass] parameter of {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Device_type_bot_class_item : sig
   type t =
     | LIKELY_AUTOMATED
@@ -695,7 +695,7 @@ val bot_class :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Bot_class_result.t Cloudflare_runtime.op
 (** Get HTTP requests by bot class summary.
@@ -758,7 +758,7 @@ val device_type :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Device_type_result.t Cloudflare_runtime.op
 (** Get HTTP requests by device type summary.
@@ -821,7 +821,7 @@ val http_protocol :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Http_protocol_result.t Cloudflare_runtime.op
 (** Get HTTP requests by HTTP/HTTPS summary.
@@ -884,7 +884,7 @@ val http_version :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Http_version_result.t Cloudflare_runtime.op
 (** Get HTTP requests by HTTP version summary.
@@ -947,7 +947,7 @@ val ip_version :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
 (** Get HTTP requests by IP version summary.
@@ -1010,7 +1010,7 @@ val os :
   ?ip_version:Bot_class_ip_version_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Os_result.t Cloudflare_runtime.op
 (** Get HTTP requests by OS summary.
@@ -1074,7 +1074,7 @@ val post_quantum :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Post_quantum_result.t Cloudflare_runtime.op
 (** Get HTTP requests by post-quantum support summary.
@@ -1139,7 +1139,7 @@ val tls_version :
   ?ip_version:Bot_class_ip_version_item.t list ->
   ?os:Bot_class_os_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Tls_version_result.t Cloudflare_runtime.op
 (** Get HTTP requests by TLS version summary.

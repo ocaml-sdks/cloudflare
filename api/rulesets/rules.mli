@@ -2940,8 +2940,8 @@ module Create_result : sig
   (** JSON codec. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-create}. *)
-module Create_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-create}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -2971,7 +2971,7 @@ module Delete_result = Create_result
     Each function returns an operation, which a runner sends. *)
 
 val create :
-  account_or_zone:Create_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   ?dry_run:bool ->
@@ -2995,7 +2995,7 @@ Adds a new rule to an account or zone ruleset. The rule will be added to the end
 @param dry_run Validates the request without persisting changes when set to [true]. Responses that normally return 200 return [result: null]; endpoints that normally return 204 continue to return 204. *)
 
 val update :
-  account_or_zone:Create_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   rule_id:string ->
@@ -3022,7 +3022,7 @@ Updates an existing rule in an account or zone ruleset.
 @param dry_run Validates the request without persisting changes when set to [true]. Responses that normally return 200 return [result: null]; endpoints that normally return 204 continue to return 204. *)
 
 val delete :
-  account_or_zone:Create_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   rule_id:string ->

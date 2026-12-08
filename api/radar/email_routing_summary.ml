@@ -412,14 +412,14 @@ module Arc_encrypted_item = struct
       Jsont.string
 end
 
-module Arc_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Arc_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Dkim_result = Arc_result
@@ -516,7 +516,7 @@ let arc ?name ?date_range ?date_start ?date_end ?dkim ?dmarc ?spf ?ip_version
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -545,7 +545,7 @@ let dkim ?name ?date_range ?date_start ?date_end ?arc ?dmarc ?spf ?ip_version
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -573,7 +573,7 @@ let dmarc ?name ?date_range ?date_start ?date_end ?arc ?dkim ?spf ?ip_version
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -601,7 +601,7 @@ let encrypted ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc ?spf
            Cloudflare_runtime.Query.opt_list "spf" Arc_dkim_item.to_string spf;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Arc_ip_version_item.to_string ip_version;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -630,7 +630,7 @@ let ip_version ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc ?spf
            Cloudflare_runtime.Query.opt_list "spf" Arc_dkim_item.to_string spf;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -659,7 +659,7 @@ let spf ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc ?ip_version
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
-           Cloudflare_runtime.Query.opt "format" Arc_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

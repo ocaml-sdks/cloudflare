@@ -532,14 +532,14 @@ module Browser_browser_family_item = struct
       Jsont.string
 end
 
-module Browser_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Browser_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Browser_family_result = Browser_result
@@ -579,7 +579,7 @@ let browser ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
              Browser_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Browser_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Browser_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -619,7 +619,7 @@ let browser_family ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "os" Browser_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "tlsVersion"
              Browser_tls_version_item.to_string tls_version;
-           Cloudflare_runtime.Query.opt "format" Browser_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

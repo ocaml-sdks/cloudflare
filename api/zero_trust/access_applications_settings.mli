@@ -44,8 +44,8 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-update}. *)
-module Update_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-update} and {!val-edit}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -66,7 +66,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val update :
-  account_or_zone:Update_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   body:App_settings_request.t ->
@@ -83,7 +83,7 @@ Updates Access application settings.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val edit :
-  account_or_zone:Update_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   body:App_settings_request.t ->

@@ -516,15 +516,14 @@ module Bot_class_browser_family_item = struct
       ~enc:to_string Jsont.string
 end
 
-module Bot_class_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Device_type_result_summary_0 = struct
@@ -824,8 +823,7 @@ let bot_class ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -864,8 +862,7 @@ let device_type ?name ?date_range ?date_start ?date_end ?asn ?location
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -904,8 +901,7 @@ let http_protocol ?name ?date_range ?date_start ?date_end ?asn ?location
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -944,8 +940,7 @@ let http_version ?name ?date_range ?date_start ?date_end ?asn ?location
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -984,8 +979,7 @@ let ip_version ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1025,8 +1019,7 @@ let os ?name ?date_range ?date_start ?date_end ?asn ?location ?continent ?geo_id
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Os_result.jsont))
@@ -1066,8 +1059,7 @@ let post_quantum ?name ?date_range ?date_start ?date_end ?asn ?location
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1106,8 +1098,7 @@ let tls_version ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

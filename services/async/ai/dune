@@ -1,0 +1,5 @@
+; Workers AI over the REST API, with Async.
+(library
+ (name cloudflare_ai_async)
+ (public_name cloudflare-services-async.ai)
+ (libraries cloudflare_services_rest cloudflare_ai cloudflare_async cloudflare_runtime async_kernel))

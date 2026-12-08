@@ -439,15 +439,14 @@ module Histogram_metric_group = struct
       Jsont.string
 end
 
-module Histogram_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Histogram_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Summary_result_meta = struct
@@ -591,8 +590,7 @@ let histogram ?name ?date_end ?asn ?location ?continent ?bucket_size
              bucket_size;
            Cloudflare_runtime.Query.opt "metricGroup"
              Histogram_metric_group.to_string metric_group;
-           Cloudflare_runtime.Query.opt "format" Histogram_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -611,8 +609,7 @@ let summary ?name ?date_end ?asn ?location ?continent ?format () =
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           Cloudflare_runtime.Query.opt "format" Histogram_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

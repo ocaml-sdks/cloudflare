@@ -15,8 +15,8 @@ module By_class_result_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-by_class}. *)
-module By_class_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-by_class}, {!val-by_partner}, {!val-by_severity} and {!val-by_type}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -104,7 +104,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val by_class :
-  account_or_zone:By_class_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?dismissed:bool ->
   ?issue_class:string list ->
@@ -131,7 +131,7 @@ Retrieves Security Center insight counts aggregated by classification class.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val by_partner :
-  account_or_zone:By_class_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   source:string ->
   unit ->
@@ -147,7 +147,7 @@ Retrieves the uncapped count of active, non-dismissed, unclassified RiskRecon in
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val by_severity :
-  account_or_zone:By_class_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?dismissed:bool ->
   ?issue_class:string list ->
@@ -174,7 +174,7 @@ Retrieves Security Center insight counts aggregated by severity level (critical,
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val by_type :
-  account_or_zone:By_class_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?dismissed:bool ->
   ?issue_class:string list ->

@@ -703,8 +703,8 @@ Example: [30]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-update}, {!val-edit} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -959,7 +959,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Load_balancer.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -974,7 +974,7 @@ List configured account or zone-scoped load balancers.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Create_body.t ->
   unit ->
@@ -990,7 +990,7 @@ Create a new account or zone-scoped load balancer.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   load_balancer_id:string ->
   unit ->
@@ -1006,7 +1006,7 @@ Fetch a single configured account or zone-scoped load balancer.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   load_balancer_id:string ->
   body:Update_body.t ->
@@ -1023,7 +1023,7 @@ Update a configured account or zone-scoped load balancer.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val edit :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   load_balancer_id:string ->
   body:Load_balancer_editable.t ->
@@ -1040,7 +1040,7 @@ Apply changes to an existing account or zone-scoped load balancer, overwriting t
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   load_balancer_id:string ->
   unit ->

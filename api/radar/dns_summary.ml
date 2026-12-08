@@ -745,15 +745,14 @@ module Cache_hit_response_code_item = struct
       Jsont.string
 end
 
-module Cache_hit_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cache_hit_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Dnssec_result_summary_0 = struct
@@ -1092,8 +1091,7 @@ let cache_hit ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Cache_hit_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1128,8 +1126,7 @@ let dnssec ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Cache_hit_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1164,8 +1161,7 @@ let dnssec_aware ?name ?date_range ?date_start ?date_end ?asn ?location
              Cache_hit_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1200,8 +1196,7 @@ let dnssec_e2e ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Cache_hit_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1236,8 +1231,7 @@ let ip_version ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Cache_hit_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1272,8 +1266,7 @@ let matching_answer ?name ?date_range ?date_start ?date_end ?asn ?location
              Cache_hit_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1306,8 +1299,7 @@ let protocol ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              Cache_hit_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1340,8 +1332,7 @@ let query_type ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
              nodata;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1376,8 +1367,7 @@ let response_code ?name ?date_range ?date_start ?date_end ?asn ?location
              nodata;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1412,8 +1402,7 @@ let response_ttl ?name ?date_range ?date_start ?date_end ?asn ?location
              Cache_hit_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
-           Cloudflare_runtime.Query.opt "format" Cache_hit_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

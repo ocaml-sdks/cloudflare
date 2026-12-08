@@ -341,7 +341,7 @@ module Summary_result : sig
 end
 
 (** Specifies the certificate attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | CA
     | CA_OWNER
@@ -369,7 +369,7 @@ module Summary_dimension : sig
   (** JSON codec. *)
 end
 
-(** Type of the [duration] parameter of {!val-summary}. *)
+(** Type of the [duration] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_duration_item : sig
   type t =
     | LTE_3D
@@ -391,7 +391,7 @@ module Summary_duration_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [entryType] parameter of {!val-summary}. *)
+(** Type of the [entryType] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_entry_type_item : sig
   type t =
     | PRECERTIFICATE
@@ -408,7 +408,7 @@ module Summary_entry_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [expirationStatus] parameter of {!val-summary}. *)
+(** Type of the [expirationStatus] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_expiration_status_item : sig
   type t =
     | EXPIRED
@@ -425,7 +425,7 @@ module Summary_expiration_status_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [logApi] parameter of {!val-summary}. *)
+(** Type of the [logApi] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_log_api_item : sig
   type t =
     | RFC6962
@@ -442,7 +442,7 @@ module Summary_log_api_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [publicKeyAlgorithm] parameter of {!val-summary}. *)
+(** Type of the [publicKeyAlgorithm] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_public_key_algorithm_item : sig
   type t =
     | DSA
@@ -460,7 +460,7 @@ module Summary_public_key_algorithm_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [signatureAlgorithm] parameter of {!val-summary}. *)
+(** Type of the [signatureAlgorithm] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_signature_algorithm_item : sig
   type t =
     | DSA_SHA_1
@@ -490,7 +490,7 @@ module Summary_signature_algorithm_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [validationLevel] parameter of {!val-summary}. *)
+(** Type of the [validationLevel] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_validation_level_item : sig
   type t =
     | DOMAIN
@@ -508,7 +508,7 @@ module Summary_validation_level_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [uniqueEntries] parameter of {!val-summary}. *)
+(** Type of the [uniqueEntries] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_unique_entries_item : sig
   type t =
     | True
@@ -526,7 +526,7 @@ module Summary_unique_entries_item : sig
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-module Summary_normalization : sig
+module Normalization : sig
   type t =
     | RAW_VALUES
     | PERCENTAGE
@@ -543,7 +543,7 @@ module Summary_normalization : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -620,7 +620,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -793,7 +793,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -814,8 +814,8 @@ val summary :
   ?tld:string list ->
   ?validation_level:Summary_validation_level_item.t list ->
   ?unique_entries:Summary_unique_entries_item.t list ->
-  ?normalization:Summary_normalization.t ->
-  ?format:Summary_format.t ->
+  ?normalization:Normalization.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get certificate distribution by dimension.
@@ -875,7 +875,7 @@ Retrieves an aggregated summary of certificates grouped by the specified dimensi
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -895,7 +895,7 @@ val timeseries :
   ?tld:string list ->
   ?validation_level:Summary_validation_level_item.t list ->
   ?unique_entries:Summary_unique_entries_item.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get certificates time series.
@@ -951,8 +951,8 @@ Retrieves certificate volume over time.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -972,9 +972,9 @@ val timeseries_groups :
   ?signature_algorithm:Summary_signature_algorithm_item.t list ->
   ?validation_level:Summary_validation_level_item.t list ->
   ?tld:string list ->
-  ?normalization:Summary_normalization.t ->
+  ?normalization:Normalization.t ->
   ?unique_entries:Summary_unique_entries_item.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get time series of certificate distribution by dimension.

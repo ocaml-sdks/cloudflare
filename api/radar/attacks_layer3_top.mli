@@ -240,7 +240,7 @@ module Attacks_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-attacks}. *)
+(** Type of the [ipVersion] parameter of {!val-attacks}, {!val-industry} and {!val-vertical}. *)
 module Attacks_ip_version_item : sig
   type t =
     | Ipv4
@@ -257,7 +257,7 @@ module Attacks_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [protocol] parameter of {!val-attacks}. *)
+(** Type of the [protocol] parameter of {!val-attacks}, {!val-industry} and {!val-vertical}. *)
 module Attacks_protocol_item : sig
   type t =
     | UDP
@@ -328,7 +328,7 @@ module Attacks_normalization : sig
 end
 
 (** Format in which results will be returned. *)
-module Attacks_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -426,7 +426,7 @@ val attacks :
   ?limit_per_location:int ->
   ?magnitude:Attacks_magnitude.t ->
   ?normalization:Attacks_normalization.t ->
-  ?format:Attacks_format.t ->
+  ?format:Format.t ->
   unit ->
   Attacks_result.t Cloudflare_runtime.op
 (** Get top layer 3 attack pairs (origin and target locations).
@@ -477,7 +477,7 @@ val industry :
   ?continent:string list ->
   ?ip_version:Attacks_ip_version_item.t list ->
   ?protocol:Attacks_protocol_item.t list ->
-  ?format:Attacks_format.t ->
+  ?format:Format.t ->
   unit ->
   Industry_result.t Cloudflare_runtime.op
 (** Get top industries targeted by layer 3 attacks.
@@ -522,7 +522,7 @@ val vertical :
   ?continent:string list ->
   ?ip_version:Attacks_ip_version_item.t list ->
   ?protocol:Attacks_protocol_item.t list ->
-  ?format:Attacks_format.t ->
+  ?format:Format.t ->
   unit ->
   Vertical_result.t Cloudflare_runtime.op
 (** Get top verticals targeted by layer 3 attacks.

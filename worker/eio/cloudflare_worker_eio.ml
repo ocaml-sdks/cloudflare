@@ -374,7 +374,7 @@ module Rest = struct
              Lwt.map
                (fun (d : Cloudflare_lwt.download) ->
                  Some (info_of_headers key d.headers, Cloudflare_stream.of_lwt_stream ~on_cancel:d.close d.body))
-               (Cloudflare_lwt.Client.download (client t) (get_op t key)))
+               (Cloudflare_lwt.download (client t) (get_op t key)))
            (function
              | Cloudflare_runtime.Error (Cloudflare_runtime.Api { status = 404; errors; _ })
                when not (Cloudflare_services_rest.Common.is_missing_container errors) ->
@@ -384,7 +384,7 @@ module Rest = struct
     let put_stream ?content_type ?length t key s =
       ignore
         (await_lwt
-           (Cloudflare_lwt.Client.upload ?content_type ?length (client t) (Cloudflare_stream.to_lwt_stream s) (put_op t key)))
+           (Cloudflare_lwt.upload ?content_type ?length (client t) (Cloudflare_stream.to_lwt_stream s) (put_op t key)))
   end
 
   module D1 = Cloudflare_services_rest.D1.Make (Runner)
@@ -394,7 +394,7 @@ module Rest = struct
 
     let stream_text t model input =
       let op = text_op t model (Cloudflare_ai.Text_stream.input input) in
-      let d = await_lwt (Cloudflare_lwt.Client.download (client t) op) in
+      let d = await_lwt (Cloudflare_lwt.download (client t) op) in
       let p = Cloudflare_ai.Text_stream.parser () in
       let pending = ref [] in
       let finished = ref false in

@@ -219,7 +219,7 @@ module Rotate_result = struct
     }
 end
 
-module List_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -233,8 +233,7 @@ module List_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_body = struct
@@ -402,7 +401,7 @@ let list ~account_or_zone ~account_or_zone_id ?name ?search ?page ?per_page () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/service_tokens";
@@ -434,7 +433,7 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/service_tokens";
@@ -452,7 +451,7 @@ let get ~account_or_zone ~account_or_zone_id ~service_token_id () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/service_tokens/";
@@ -470,7 +469,7 @@ let update ~account_or_zone ~account_or_zone_id ~service_token_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/service_tokens/";
@@ -489,7 +488,7 @@ let delete ~account_or_zone ~account_or_zone_id ~service_token_id () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/service_tokens/";

@@ -1,0 +1,5 @@
+; D1 databases over the REST API, with Async.
+(library
+ (name cloudflare_d1_async)
+ (public_name cloudflare-services-async.d1)
+ (libraries cloudflare_services_rest cloudflare_d1 cloudflare_async cloudflare_runtime async_kernel))

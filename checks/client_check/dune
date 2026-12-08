@@ -6,7 +6,7 @@
  (name live)
  (modules live)
  (libraries cloudflare_lwt openapi-lwt-curl cloudflare_runtime cloudflare_api_accounts cloudflare_api_zones cloudflare_api_dns
-  cloudflare_api_kv cloudflare_services_lwt lwt lwt.unix))
+  cloudflare_api_kv cloudflare_kv_lwt lwt lwt.unix))
 
 (rule (copy live.ml live_cohttp.ml))
 
@@ -14,4 +14,4 @@
  (name live_cohttp)
  (modules live_cohttp)
  (libraries cloudflare_lwt openapi-lwt-cohttp cloudflare_runtime cloudflare_api_accounts cloudflare_api_zones cloudflare_api_dns
-  cloudflare_api_kv cloudflare_services_lwt lwt lwt.unix))
+  cloudflare_api_kv cloudflare_kv_lwt lwt lwt.unix))

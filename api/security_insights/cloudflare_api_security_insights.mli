@@ -200,8 +200,8 @@ Example: [25]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-classify} and {!val-dismiss}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -275,7 +275,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?dismissed:bool ->
   ?issue_class:string list ->
@@ -308,7 +308,7 @@ Lists all Security Center insights for the account or zone, showing security fin
 @param per_page Sets the number of results per page of results. *)
 
 val classify :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   issue_id:string ->
   body:User_classification_update.t ->
@@ -325,7 +325,7 @@ Updates the user classification for a Security Center insight. Valid values are 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val dismiss :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   issue_id:string ->
   body:Dismiss_body.t ->

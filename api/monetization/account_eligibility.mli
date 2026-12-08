@@ -42,8 +42,8 @@ module Monetization_eligibility_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-get}. *)
-module Get_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-get} and {!val-check}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -78,7 +78,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val get :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Monetization_eligibility_result.t Cloudflare_runtime.op
@@ -93,7 +93,7 @@ Returns the account or zone's latest stored monetization eligibility result.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val check :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Monetization_account_eligibility_check_input.t ->
   unit ->

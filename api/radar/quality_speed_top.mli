@@ -263,7 +263,7 @@ module Ases_result : sig
 end
 
 (** Specifies the metric to order the results by. *)
-module Ases_order_by : sig
+module Order_by : sig
   type t =
     | BANDWIDTH_DOWNLOAD
     | BANDWIDTH_UPLOAD
@@ -284,7 +284,7 @@ module Ases_order_by : sig
 end
 
 (** Format in which results will be returned. *)
-module Ases_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -376,9 +376,9 @@ val ases :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?order_by:Ases_order_by.t ->
+  ?order_by:Order_by.t ->
   ?reverse:bool ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Ases_result.t Cloudflare_runtime.op
 (** Get top ASes by speed test results.
@@ -416,9 +416,9 @@ val locations :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?order_by:Ases_order_by.t ->
+  ?order_by:Order_by.t ->
   ?reverse:bool ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Locations_result.t Cloudflare_runtime.op
 (** Get top locations by speed test results.

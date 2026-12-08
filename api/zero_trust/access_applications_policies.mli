@@ -1234,8 +1234,8 @@ module App_policy_result : sig
   (** JSON codec. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -1420,7 +1420,7 @@ Converts an application-scoped policy to a reusable policy. The policy will no l
 @param policy_id The policy ID. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   ?page:int ->
@@ -1444,7 +1444,7 @@ Lists Access policies configured for an application. Returns both exclusively sc
 @param per_page Number of results per page. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   body:App_policy_write_request.t ->
@@ -1463,7 +1463,7 @@ Creates a policy applying exclusive to a single application that defines the use
 @param app_id The application ID. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   policy_id:string ->
@@ -1484,7 +1484,7 @@ Fetches a single Access policy configured for an application. Returns both exclu
 @param policy_id The policy ID. *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   policy_id:string ->
@@ -1506,7 +1506,7 @@ Updates an Access policy specific to an application. To update a reusable policy
 @param policy_id The policy ID. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   policy_id:string ->

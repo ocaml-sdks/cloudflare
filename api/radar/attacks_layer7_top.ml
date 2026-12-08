@@ -480,14 +480,14 @@ module Attacks_normalization = struct
       Jsont.string
 end
 
-module Attacks_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Attacks_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Industry_result_top_0_item = struct
@@ -771,7 +771,7 @@ let attacks ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
              limit_per_location;
            Cloudflare_runtime.Query.opt "normalization"
              Attacks_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "format" Attacks_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -805,7 +805,7 @@ let industry ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
              Industry_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Attacks_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "format" Attacks_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -839,7 +839,7 @@ let vertical ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
              Industry_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
              Attacks_mitigation_product_item.to_string mitigation_product;
-           Cloudflare_runtime.Query.opt "format" Attacks_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

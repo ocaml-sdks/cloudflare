@@ -304,7 +304,7 @@ module Aggregate_all_response = struct
   let make ~combined ~priorities () = { combined; priorities }
 end
 
-module Aggregate_all_triage_state = struct
+module Triage_state = struct
   type t = New | Relevant | Not_relevant | Other of string
 
   let of_string = function
@@ -320,19 +320,18 @@ module Aggregate_all_triage_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Aggregate_all_triage_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Triage_state" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Aggregate_all_include_backfill = struct
+module Include_backfill = struct
   type t = True | False | Other of string
 
   let of_string = function "true" -> True | "false" -> False | s -> Other s
   let to_string = function True -> "true" | False -> "false" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Aggregate_all_include_backfill" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Include_backfill" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Update_body_matches_item = struct
@@ -558,10 +557,10 @@ let aggregate_all ~account_id ~aggregate_by ?limit ?since ?triage_state
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "since"
              Openapi_runtime.date_time_to_string since;
-           Cloudflare_runtime.Query.opt "triage_state"
-             Aggregate_all_triage_state.to_string triage_state;
+           Cloudflare_runtime.Query.opt "triage_state" Triage_state.to_string
+             triage_state;
            Cloudflare_runtime.Query.opt "include_backfill"
-             Aggregate_all_include_backfill.to_string include_backfill;
+             Include_backfill.to_string include_backfill;
          ])
     ~response:(Cloudflare_runtime.Json Aggregate_all_response.jsont) ()
 
@@ -581,8 +580,8 @@ let list ~account_id ~priority_id ?cursor ?per_page ?triage_state () =
          [
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Cloudflare_runtime.Query.opt "triage_state"
-             Aggregate_all_triage_state.to_string triage_state;
+           Cloudflare_runtime.Query.opt "triage_state" Triage_state.to_string
+             triage_state;
          ])
     ~response:Cloudflare_runtime.Empty ()
 
@@ -619,10 +618,10 @@ let aggregate ~account_id ~priority_id ~aggregate_by ?limit ?since ?triage_state
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "since"
              Openapi_runtime.date_time_to_string since;
-           Cloudflare_runtime.Query.opt "triage_state"
-             Aggregate_all_triage_state.to_string triage_state;
+           Cloudflare_runtime.Query.opt "triage_state" Triage_state.to_string
+             triage_state;
            Cloudflare_runtime.Query.opt "include_backfill"
-             Aggregate_all_include_backfill.to_string include_backfill;
+             Include_backfill.to_string include_backfill;
          ])
     ~response:(Cloudflare_runtime.Json Aggregate_response.jsont) ()
 
@@ -645,9 +644,9 @@ let series ~account_id ~priority_id ?since ?until ?triage_state
              Openapi_runtime.date_time_to_string since;
            Cloudflare_runtime.Query.opt "until"
              Openapi_runtime.date_time_to_string until;
-           Cloudflare_runtime.Query.opt "triage_state"
-             Aggregate_all_triage_state.to_string triage_state;
+           Cloudflare_runtime.Query.opt "triage_state" Triage_state.to_string
+             triage_state;
            Cloudflare_runtime.Query.opt "include_backfill"
-             Aggregate_all_include_backfill.to_string include_backfill;
+             Include_backfill.to_string include_backfill;
          ])
     ~response:(Cloudflare_runtime.Json Series_response.jsont) ()

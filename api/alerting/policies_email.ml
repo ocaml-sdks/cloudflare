@@ -82,6 +82,26 @@ let details ~account_id ~policy_id ~email ~token () =
          (Cloudflare_runtime.result_jsont Unsubscribe_email.jsont))
     ()
 
+let details_html ~account_id ~policy_id ~email ~token () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/alerting/v3/policies/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id policy_id);
+           "/email/unsubscribe";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("email", Stdlib.Fun.id email) ];
+           [ ("token", Stdlib.Fun.id token) ];
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "text/html") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
 let unsubscribe ~account_id ~policy_id ~email ~token () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
@@ -103,3 +123,23 @@ let unsubscribe ~account_id ~policy_id ~email ~token () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Unsubscribe_email_post.jsont))
     ()
+
+let unsubscribe_html ~account_id ~policy_id ~email ~token () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/alerting/v3/policies/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id policy_id);
+           "/email/unsubscribe";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("email", Stdlib.Fun.id email) ];
+           [ ("token", Stdlib.Fun.id token) ];
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "text/html") ] ])
+    ~response:Cloudflare_runtime.Text ()

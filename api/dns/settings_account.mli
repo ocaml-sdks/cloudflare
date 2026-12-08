@@ -188,8 +188,8 @@ Example: [false]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-get}. *)
-module Get_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-get} and {!val-edit}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -360,7 +360,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val get :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Account_settings.t Cloudflare_runtime.op
@@ -377,7 +377,7 @@ Show DNS settings for an account or zone
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val edit :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Account_settings_patch.t ->
   unit ->

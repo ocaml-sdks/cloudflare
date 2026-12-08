@@ -16,12 +16,6 @@ and [graphql-gen](https://github.com/ocaml-sdks/graphql-gen/blob/main/TODO.md).
 
 ## Bindings
 
-- **openapi-gen's main.** CI is pinned at openapi-gen d9b396e, 37
-  commits behind main, whose generator names acronyms and path
-  parameters with a default differently. Move the pin, regenerate, and
-  review what changes in `api/` and `worker/generated/`. Then
-  `gen/update-spec.sh` can use `openapi-gen-diff`, which openapi-gen now
-  installs, instead of `dev/tools/api_diff`, its copy.
 - **The Analytics API from graphql-gen.** `cloudflare-api.graphql` has
   the roots, an account and `workersInvocationsAdaptive`, a zone and
   `httpRequests1dGroups`, written by hand. graphql-gen, with a keep list,

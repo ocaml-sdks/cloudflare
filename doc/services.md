@@ -7,18 +7,20 @@ the interface runs in a Worker and natively alike.
 
 | Service | Interface | Bindings | REST API |
 |---|---|---|---|
-| KV | `Cloudflare_kv.S` | `Cloudflare_worker.Kv` | `Cloudflare_services_lwt.Kv` |
-| R2 | `Cloudflare_r2.S` | `Cloudflare_worker.R2` | `Cloudflare_services_lwt.R2` |
-| D1 | `Cloudflare_d1.S` | `Cloudflare_worker.D1` | `Cloudflare_services_lwt.D1` |
-| Queues | `Cloudflare_queues.Producer` | `Cloudflare_worker.Queues` | `Cloudflare_services_lwt.Queues` |
-| Workers AI | `Cloudflare_ai.S` | `Cloudflare_worker.Ai` | `Cloudflare_services_lwt.Ai` |
+| KV | `Cloudflare_kv.S` | `Cloudflare_worker.Kv` | `Cloudflare_kv_lwt` |
+| R2 | `Cloudflare_r2.S` | `Cloudflare_worker.R2` | `Cloudflare_r2_lwt` |
+| D1 | `Cloudflare_d1.S` | `Cloudflare_worker.D1` | `Cloudflare_d1_lwt` |
+| Queues | `Cloudflare_queues.Producer` | `Cloudflare_worker.Queues` | `Cloudflare_queues_lwt` |
+| Workers AI | `Cloudflare_ai.S` | `Cloudflare_worker.Ai` | `Cloudflare_ai_lwt` |
 
 The interfaces are in the `cloudflare-services` package, as the
 libraries `cloudflare-services.kv`, `.r2`, `.d1`, `.queues` and `.ai`.
-The bindings are in `cloudflare-worker`. The REST implementations with Lwt are
-in `cloudflare-services-lwt`, and work wherever `Cloudflare_lwt` does,
-natively and in Workers. `Cloudflare_services_eio` and
-`Cloudflare_services_async` have the same modules, for Eio and Async.
+The bindings are in `cloudflare-worker`. The REST implementations with
+Lwt are in the package `cloudflare-services-lwt`, one library per
+service, such as `cloudflare-services-lwt.kv` for `Cloudflare_kv_lwt`,
+and work wherever `Cloudflare_lwt` does, natively and in Workers.
+`cloudflare-services-eio` and `cloudflare-services-async` have the same
+libraries for Eio and Async, such as `Cloudflare_kv_eio`.
 [Workers with Eio](workers-eio.md) has them over bindings, in direct
 style.
 
@@ -46,23 +48,23 @@ its identifiers and a client, which holds the credentials and settings
 (see [The REST API](rest-api.md#clients-credentials-and-logging)):
 
 ```ocaml
-module Rest_visits = Visits (Cloudflare_services_lwt.Kv)
+module Rest_visits = Visits (Cloudflare_kv_lwt)
 
 let count_visit ~account_id ~namespace_id path =
   let client = Cloudflare_lwt.Client.from_env () in
-  Rest_visits.count (Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id client) path
+  Rest_visits.count (Cloudflare_kv_lwt.v ~account_id ~namespace_id client) path
 ```
 
 In a Worker, `Visits (Cloudflare_worker.Kv)` uses the Worker's KV binding
-instead. With Eio, `Visits (Cloudflare_services_eio.Kv)` runs in direct
+instead. With Eio, `Visits (Cloudflare_kv_eio)` runs in direct
 style:
 
 ```ocaml
-module Eio_visits = Visits (Cloudflare_services_eio.Kv)
+module Eio_visits = Visits (Cloudflare_kv_eio)
 
 let count_visit_eio conn ~account_id ~namespace_id path =
   let client = Cloudflare_eio.Client.from_env conn in
-  Eio_visits.count (Cloudflare_services_eio.Kv.v ~account_id ~namespace_id client) path
+  Eio_visits.count (Cloudflare_kv_eio.v ~account_id ~namespace_id client) path
 ```
 
 Code that is not generic can still use any Lwt implementation, binding
@@ -80,7 +82,7 @@ value. The implementations also have JSON helpers, `get_json` and
 
 ```ocaml
 let all_keys kv =
-  Cloudflare_services_lwt.Kv.fold_keys kv ~prefix:"visits:"
+  Cloudflare_kv_lwt.fold_keys kv ~prefix:"visits:"
     (fun acc (k : Cloudflare_kv.key) -> Lwt.return (k.name :: acc))
     []
 ```
@@ -103,7 +105,7 @@ file without holding it in memory:
 ```ocaml
 let download bucket key file =
   let open Lwt.Syntax in
-  let* o = Cloudflare_services_lwt.R2.get_stream bucket key in
+  let* o = Cloudflare_r2_lwt.get_stream bucket key in
   match o with
   | None -> Lwt.return false
   | Some (_info, d) ->
@@ -143,7 +145,7 @@ let user_jsont =
   |> Jsont.Object.finish
 
 let users_named db name =
-  Cloudflare_services_lwt.D1.all ~params:[ Text name ] db user_jsont "SELECT id, name FROM users WHERE name = ?"
+  Cloudflare_d1_lwt.all ~params:[ Text name ] db user_jsont "SELECT id, name FROM users WHERE name = ?"
 ```
 
 A row is decoded from a JSON object whose members are the columns.
@@ -157,7 +159,7 @@ batches of at most 100 with `send_batch`. `send_json` encodes a value
 with a codec:
 
 ```ocaml
-let notify queue user = Cloudflare_services_lwt.Queues.send_json queue user_jsont user
+let notify queue user = Cloudflare_queues_lwt.send_json queue user_jsont user
 ```
 
 The binding can also send raw bytes, with `send_bytes`.
@@ -170,7 +172,7 @@ them:
 ```ocaml
 let consume queue =
   let open Lwt.Syntax in
-  let module Q = Cloudflare_services_lwt.Queues in
+  let module Q = Cloudflare_queues_lwt in
   let* messages = Q.pull ~batch_size:10 queue in
   List.iter (fun (m, _) -> print_endline (Cloudflare_queues.json user_jsont m).name) messages;
   Q.ack queue (List.map snd messages)
@@ -192,7 +194,7 @@ let ask ai question =
   let open Lwt.Syntax in
   let module Tg = Cloudflare_ai.Text_generation in
   let+ out =
-    Cloudflare_services_lwt.Ai.run ai
+    Cloudflare_ai_lwt.run ai
       (Tg.model "@cf/ibm-granite/granite-4.0-h-micro")
       (Tg.input ~max_tokens:100 [ { role = "user"; content = question } ])
   in
@@ -217,12 +219,12 @@ access to it. Each exposes its client, its identifiers, such as
 `account_id` and `namespace_id`, and the operations it runs:
 `Kv.get_op`, `D1.query_op`, `Queues.send_op`, and so on. An operation is
 a record, so you can change it before running it with the runner's
-`Client.run`. This reads a value with its response headers:
+`run`. This reads a value with its response headers:
 
 ```ocaml
 let get_with_headers kv key =
-  let op = { (Cloudflare_services_lwt.Kv.get_op kv key) with response = Cloudflare_runtime.Raw } in
-  Cloudflare_lwt.Client.run (Cloudflare_services_lwt.Kv.client kv) op
+  let op = { (Cloudflare_kv_lwt.get_op kv key) with response = Cloudflare_runtime.Raw } in
+  Cloudflare_lwt.run (Cloudflare_kv_lwt.client kv) op
 ```
 
 The client also runs any other operation, for instance from

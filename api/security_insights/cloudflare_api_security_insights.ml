@@ -280,7 +280,7 @@ module List_result = struct
   let make ?count ?issues ?page ?per_page () = { count; issues; page; per_page }
 end
 
-module List_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -294,8 +294,7 @@ module List_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Severity_query_param_item = struct
@@ -361,7 +360,7 @@ let list ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/security-center/insights";
@@ -405,7 +404,7 @@ let classify ~account_or_zone ~account_or_zone_id ~issue_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/security-center/insights/";
@@ -423,7 +422,7 @@ let dismiss ~account_or_zone ~account_or_zone_id ~issue_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/security-center/insights/";

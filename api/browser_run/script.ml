@@ -137,6 +137,29 @@ let create ~account_id ?keep_alive ?lab ?recording ?browser ~body () =
          (Cloudflare_runtime.result_jsont Create_result.jsont))
     ()
 
+let create_bytes ~account_id ?keep_alive ?lab ?recording ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/script";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "keep_alive"
+             Cloudflare_runtime.Query.float keep_alive;
+           Cloudflare_runtime.Query.opt "lab" Stdlib.string_of_bool lab;
+           Cloudflare_runtime.Query.opt "recording" Stdlib.string_of_bool
+             recording;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/octet-stream") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
 let execute ~account_id ~session_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
@@ -152,3 +175,17 @@ let execute ~account_id ~session_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Execute_result.jsont))
     ()
+
+let execute_bytes ~account_id ~session_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/script/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/octet-stream") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Execute_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()

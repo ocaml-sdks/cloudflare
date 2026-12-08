@@ -4,7 +4,7 @@
     {b Cloudflare Queues} carry messages from producers to a consumer,
     which receives them in batches: in a Worker, with a [queue] handler
     and {!Cloudflare_worker.Queue_batch}. This module implements
-    [Cloudflare_queues.Producer_ext], which [Cloudflare_services_lwt.Queues]
+    [Cloudflare_queues.Producer_ext], which [Cloudflare_queues_lwt]
     also implements over the REST API, so code written against that
     interface runs in a Worker and natively. *)
 

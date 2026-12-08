@@ -38,9 +38,12 @@ Workers written in OCaml.
   a KV value, a queue message or a Worker's response, gives jsont's
   message with the path to the value, without the colours jsont adds in
   a terminal.
-- A client holds the credentials and settings. `Client.from_env` reads
-  `CLOUDFLARE_API_TOKEN`, or the legacy global key, or a user service
-  key. `CLOUDFLARE_LOG=debug` logs every request, with secrets removed.
+- A client holds the credentials and settings, and every function of a
+  runner takes one first: `Cloudflare_lwt.all client op`. `Client.from_env`
+  reads `CLOUDFLARE_API_TOKEN`, or the legacy global key, or a user
+  service key. `CLOUDFLARE_LOG=debug` logs every request, with secrets
+  removed. `items` gives the items of a list as they are needed, and
+  `bound client` binds the functions to a client.
 ### Analytics through GraphQL
 
 - `cloudflare-api.graphql` sends queries to the GraphQL Analytics API
@@ -56,7 +59,9 @@ Workers written in OCaml.
 - `cloudflare-services` gives KV, R2, D1, Queues and Workers AI one
   interface each, with two implementations: over the REST API, for Lwt,
   Eio and Async, and over a Worker's bindings. Code written against the
-  interface runs in both places.
+  interface runs in both places. The REST implementations are one library
+  per service and runner, such as `cloudflare-services-lwt.kv`, whose
+  module is `Cloudflare_kv_lwt`.
 - JSON helpers for KV and Queues, R2 multipart uploads, ranges,
   preconditions and checksums, and Workers AI models with typed inputs,
   binary outputs and streamed text.

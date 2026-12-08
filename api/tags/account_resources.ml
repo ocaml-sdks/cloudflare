@@ -737,7 +737,7 @@ module Tagged_resource_object = struct
     { etag; id; name; tags; tags_updated_at; type_ }
 end
 
-module Get_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -751,8 +751,7 @@ module Get_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Account_resource_type = struct
@@ -1101,7 +1100,7 @@ let get ~account_or_zone ~account_or_zone_id ~resource_id ~resource_type
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Get_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/tags";
@@ -1125,7 +1124,7 @@ let update ~account_or_zone ~account_or_zone_id ?if_match ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Get_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/tags";
@@ -1148,7 +1147,7 @@ let delete ~account_or_zone ~account_or_zone_id ~resource_id ~resource_type
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Get_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/tags";

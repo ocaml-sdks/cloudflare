@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [account_or_zone] parameter of {!val-query_get}. *)
-module Query_get_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-query_get} and {!val-query}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -26,7 +26,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val query_get :
-  account_or_zone:Query_get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   query:string ->
   unit ->
@@ -46,7 +46,7 @@ Run a SQL query against account or zone-level datasets. The SQL query is passed 
 @param query SQL query to execute. *)
 
 val query :
-  account_or_zone:Query_get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:string ->
   unit ->

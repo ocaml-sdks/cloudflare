@@ -69,7 +69,7 @@ module List_continent : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -141,7 +141,7 @@ val list :
   ?region:string ->
   ?subregion:string ->
   ?continent:List_continent.t ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List locations.
@@ -170,7 +170,7 @@ Retrieves a list of locations.
 
 val get :
   location:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get location details.

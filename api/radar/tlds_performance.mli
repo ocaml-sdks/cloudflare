@@ -240,7 +240,7 @@ module Summary_dimension : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -387,7 +387,7 @@ val summary :
   ?tld:string list ->
   ?nameserver:string ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get TLD Performance Summary.
@@ -434,7 +434,7 @@ val timeseries_groups :
   ?tld:string list ->
   ?nameserver:string ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get TLD Performance Over Time.

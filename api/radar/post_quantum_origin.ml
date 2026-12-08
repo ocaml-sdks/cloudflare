@@ -357,14 +357,14 @@ module Summary_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Summary_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Timeseries_groups_result_meta_agg_interval = struct
@@ -512,7 +512,7 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?format () =
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -538,7 +538,7 @@ let timeseries_groups ~dimension ?name ?date_range ?date_start ?date_end ?format
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

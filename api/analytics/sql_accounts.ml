@@ -347,6 +347,33 @@ let get ~account_id ~query () =
     ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
+let get_ndjson ~account_id ~query () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/analytics/sql";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/x-ndjson") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
+let get_tab_separated_values ~account_id ~query () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/analytics/sql";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "text/tab-separated-values") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
 let post ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
@@ -358,6 +385,33 @@ let post ~account_id ~body () =
          ])
     ~body:(Cloudflare_runtime.Json_body (Sql_query_request.jsont, body))
     ~response:(Cloudflare_runtime.Json Post_response.jsont) ()
+
+let post_ndjson ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/analytics/sql";
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/x-ndjson") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Sql_query_request.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let post_tab_separated_values ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/analytics/sql";
+         ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "text/tab-separated-values") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Sql_query_request.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
 
 (** {1 Subgroups} *)
 

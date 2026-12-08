@@ -295,8 +295,8 @@ Example: [example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -521,7 +521,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Logpush_job.t option list Cloudflare_runtime.op
@@ -540,7 +540,7 @@ Lists Logpush jobs for an account or zone.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Create_body.t ->
   unit ->
@@ -560,7 +560,7 @@ Creates a new Logpush job for an account or zone.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   job_id:int ->
   unit ->
@@ -582,7 +582,7 @@ Gets the details of a Logpush job.
 @param job_id Unique id of the job. *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   job_id:int ->
   body:Update_body.t ->
@@ -605,7 +605,7 @@ Updates a Logpush job.
 @param job_id Unique id of the job. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   job_id:int ->
   unit ->

@@ -1,5 +1,5 @@
-(** What every REST implementation of D1 gives: [Cloudflare_services_lwt.D1],
-    [Cloudflare_services_eio.D1], [Cloudflare_services_async.D1] and
+(** What every REST implementation of D1 gives: [Cloudflare_d1_lwt],
+    [Cloudflare_d1_eio], [Cloudflare_d1_async] and
     [Cloudflare_worker_eio.Rest.D1]. *)
 
 module type S = sig
@@ -17,7 +17,7 @@ module type S = sig
 
       The functions above run operations of the generated REST API,
       [Cloudflare_api_d1]. These functions give the operations, which you
-      can change before running them with the runner's [Client.run], and
+      can change before running them with the runner's [run], and
       what you need to run other operations of the database. *)
 
   val client : t -> client

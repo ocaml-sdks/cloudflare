@@ -2,8 +2,8 @@
     Worker's binding and through the REST API.
 
     A Worker runs models through its AI binding, [Cloudflare_worker.Ai],
-    and any program through the REST API, with [Cloudflare_services_lwt.Ai],
-    [Cloudflare_services_eio.Ai] or [Cloudflare_services_async.Ai]. Each
+    and any program through the REST API, with [Cloudflare_ai_lwt],
+    [Cloudflare_ai_eio] or [Cloudflare_ai_async]. Each
     implements {!module-type:S}, so code written against {!module-type:S}
     runs with any of them.
     {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}

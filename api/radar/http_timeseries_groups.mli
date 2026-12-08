@@ -257,7 +257,7 @@ module Bot_class_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Bot_class_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -275,7 +275,7 @@ module Bot_class_agg_interval : sig
   (** JSON codec. *)
 end
 
-(** Type of the [deviceType] parameter of {!val-bot_class}. *)
+(** Type of the [deviceType] parameter of {!val-bot_class}, {!val-browser}, {!val-browser_family}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_device_type_item : sig
   type t =
     | DESKTOP
@@ -293,7 +293,7 @@ module Bot_class_device_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpProtocol] parameter of {!val-bot_class}. *)
+(** Type of the [httpProtocol] parameter of {!val-bot_class}, {!val-browser}, {!val-browser_family}, {!val-device_type}, {!val-http_version}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_http_protocol_item : sig
   type t =
     | HTTP
@@ -310,7 +310,7 @@ module Bot_class_http_protocol_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpVersion] parameter of {!val-bot_class}. *)
+(** Type of the [httpVersion] parameter of {!val-bot_class}, {!val-browser}, {!val-browser_family}, {!val-device_type}, {!val-http_protocol}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_http_version_item : sig
   type t =
     | Httpv1
@@ -328,7 +328,7 @@ module Bot_class_http_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-bot_class}. *)
+(** Type of the [ipVersion] parameter of {!val-bot_class}, {!val-browser}, {!val-browser_family}, {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_ip_version_item : sig
   type t =
     | Ipv4
@@ -345,7 +345,7 @@ module Bot_class_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [os] parameter of {!val-bot_class}. *)
+(** Type of the [os] parameter of {!val-bot_class}, {!val-browser}, {!val-browser_family}, {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_os_item : sig
   type t =
     | WINDOWS
@@ -367,7 +367,7 @@ module Bot_class_os_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [tlsVersion] parameter of {!val-bot_class}. *)
+(** Type of the [tlsVersion] parameter of {!val-bot_class}, {!val-browser}, {!val-browser_family}, {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-os} and {!val-post_quantum}. *)
 module Bot_class_tls_version_item : sig
   type t =
     | Tlsv1_0
@@ -387,7 +387,7 @@ module Bot_class_tls_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [browserFamily] parameter of {!val-bot_class}. *)
+(** Type of the [browserFamily] parameter of {!val-bot_class}, {!val-browser}, {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Bot_class_browser_family_item : sig
   type t =
     | CHROME
@@ -407,7 +407,7 @@ module Bot_class_browser_family_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Bot_class_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -453,7 +453,7 @@ module Browser_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [botClass] parameter of {!val-browser}. *)
+(** Type of the [botClass] parameter of {!val-browser}, {!val-browser_family}, {!val-device_type}, {!val-http_protocol}, {!val-http_version}, {!val-ip_version}, {!val-os}, {!val-post_quantum} and {!val-tls_version}. *)
 module Browser_bot_class_item : sig
   type t =
     | LIKELY_AUTOMATED
@@ -735,7 +735,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val bot_class :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -751,7 +751,7 @@ val bot_class :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Bot_class_result.t Cloudflare_runtime.op
 (** Get HTTP requests by bot class time series.
@@ -801,7 +801,7 @@ Retrieves the distribution of HTTP requests classified as automated or human ove
 @param format Format in which results will be returned. *)
 
 val browser :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -819,7 +819,7 @@ val browser :
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
   ?limit_per_group:int ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Browser_result.t Cloudflare_runtime.op
 (** Get HTTP requests by user agent time series.
@@ -873,7 +873,7 @@ Retrieves the distribution of HTTP requests by user agent over time.
 @param format Format in which results will be returned. *)
 
 val browser_family :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -890,7 +890,7 @@ val browser_family :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?limit_per_group:int ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Browser_family_result.t Cloudflare_runtime.op
 (** Get HTTP requests by user agent family time series.
@@ -942,7 +942,7 @@ Retrieves the distribution of HTTP requests by user agent family over time.
 @param format Format in which results will be returned. *)
 
 val device_type :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -958,7 +958,7 @@ val device_type :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Device_type_result.t Cloudflare_runtime.op
 (** Get HTTP requests by device type time series.
@@ -1008,7 +1008,7 @@ Retrieves the distribution of HTTP requests by device type over time.
 @param format Format in which results will be returned. *)
 
 val http_protocol :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1024,7 +1024,7 @@ val http_protocol :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Http_protocol_result.t Cloudflare_runtime.op
 (** Get HTTP requests by HTTP/HTTPS time series.
@@ -1074,7 +1074,7 @@ Retrieves the distribution of HTTP requests by HTTP protocol (HTTP vs. HTTPS) ov
 @param format Format in which results will be returned. *)
 
 val http_version :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1090,7 +1090,7 @@ val http_version :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Http_version_result.t Cloudflare_runtime.op
 (** Get HTTP requests by HTTP version time series.
@@ -1140,7 +1140,7 @@ Retrieves the distribution of HTTP requests by HTTP version over time.
 @param format Format in which results will be returned. *)
 
 val ip_version :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1156,7 +1156,7 @@ val ip_version :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
 (** Get HTTP requests by IP version time series.
@@ -1206,7 +1206,7 @@ Retrieves the distribution of HTTP requests by IP version over time.
 @param format Format in which results will be returned. *)
 
 val os :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1222,7 +1222,7 @@ val os :
   ?ip_version:Bot_class_ip_version_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Os_result.t Cloudflare_runtime.op
 (** Get HTTP requests by OS time series.
@@ -1272,7 +1272,7 @@ Retrieves the distribution of HTTP requests by operating system over time.
 @param format Format in which results will be returned. *)
 
 val post_quantum :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1289,7 +1289,7 @@ val post_quantum :
   ?os:Bot_class_os_item.t list ->
   ?tls_version:Bot_class_tls_version_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Post_quantum_result.t Cloudflare_runtime.op
 (** Get HTTP requests by post-quantum support time series.
@@ -1341,7 +1341,7 @@ Retrieves the distribution of HTTP requests by post-quantum support over time.
 @param format Format in which results will be returned. *)
 
 val tls_version :
-  ?agg_interval:Bot_class_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1357,7 +1357,7 @@ val tls_version :
   ?ip_version:Bot_class_ip_version_item.t list ->
   ?os:Bot_class_os_item.t list ->
   ?browser_family:Bot_class_browser_family_item.t list ->
-  ?format:Bot_class_format.t ->
+  ?format:Format.t ->
   unit ->
   Tls_version_result.t Cloudflare_runtime.op
 (** Get HTTP requests by TLS version time series.

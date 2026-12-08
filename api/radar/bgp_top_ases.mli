@@ -83,7 +83,7 @@ module Get_update_type_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Get_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -154,7 +154,7 @@ val get :
   ?asn:string list ->
   ?prefix:string list ->
   ?update_type:Get_update_type_item.t list ->
-  ?format:Get_format.t ->
+  ?format:Format.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get top ASes by BGP updates.
@@ -188,7 +188,7 @@ Retrieves the top autonomous systems by BGP updates (announcements only).
 val prefixes :
   ?country:string ->
   ?limit:int ->
-  ?format:Get_format.t ->
+  ?format:Format.t ->
   unit ->
   Prefixes_result.t Cloudflare_runtime.op
 (** Get top ASes by prefix count.

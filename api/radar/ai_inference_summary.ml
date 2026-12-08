@@ -354,14 +354,14 @@ module Model_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Model_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Model_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Task_result = struct
@@ -400,7 +400,7 @@ let model ?name ?date_range ?date_start ?date_end ?limit_per_group ?format () =
              Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Model_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -422,7 +422,7 @@ let task ?name ?date_range ?date_start ?date_end ?limit_per_group ?format () =
              Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Model_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

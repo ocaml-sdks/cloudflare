@@ -390,15 +390,14 @@ module Bot_class_compromised_item = struct
       Jsont.string
 end
 
-module Bot_class_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Compromised_result_summary_0 = struct
@@ -470,8 +469,7 @@ let bot_class ?name ?date_range ?date_start ?date_end ?compromised ?format () =
              Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt_list "compromised"
              Bot_class_compromised_item.to_string compromised;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -495,8 +493,7 @@ let compromised ?name ?date_range ?date_start ?date_end ?bot_class ?format () =
              Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt_list "botClass"
              Compromised_bot_class_item.to_string bot_class;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

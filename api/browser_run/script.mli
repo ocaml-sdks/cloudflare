@@ -121,6 +121,37 @@ Acquires a browser session and runs the provided code in it. The session stays o
 
 @param browser Rendering backend for this script. Set to [kitesurf] to run it on Kitesurf (beta), which supports CDP only and rejects [keep_alive], [lab] and [recording]. *)
 
+val create_bytes :
+  account_id:string ->
+  ?keep_alive:float ->
+  ?lab:bool ->
+  ?recording:bool ->
+  ?browser:string ->
+  body:Create_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Dynamic Script - execute code and return browser session details.
+
+Asks for the response as [application/octet-stream] (the request's [Accept]).
+
+Acquires a browser session and runs the provided code in it. The session stays open for reuse; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/script]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param keep_alive Keep-alive time in milliseconds
+
+@param lab Use experimental browser.
+
+@param recording Record the browser session. Retrieve it with [GET /recording/:session_id].
+
+@param browser Rendering backend for this script. Set to [kitesurf] to run it on Kitesurf (beta), which supports CDP only and rejects [keep_alive], [lab] and [recording]. *)
+
 val execute :
   account_id:string ->
   session_id:string ->
@@ -128,6 +159,28 @@ val execute :
   unit ->
   Execute_result.t Cloudflare_runtime.op
 (** Dynamic Script - execute code in an existing browser session.
+
+Runs the provided code in an existing browser session. The session stays open; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/script/{session_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param session_id Browser session ID *)
+
+val execute_bytes :
+  account_id:string ->
+  session_id:string ->
+  body:Execute_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Dynamic Script - execute code in an existing browser session.
+
+Asks for the response as [application/octet-stream] (the request's [Accept]).
 
 Runs the provided code in an existing browser session. The session stays open; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
 

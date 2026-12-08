@@ -113,7 +113,7 @@ module Bucket_config = struct
   let make ?bucket_name ?queues () = { bucket_name; queues }
 end
 
-module List_cf_r2_jurisdiction = struct
+module Cf_r2_jurisdiction = struct
   type t = Default | Eu | Us | Fedramp | Fedramp_high | Other of string
 
   let of_string = function
@@ -133,7 +133,7 @@ module List_cf_r2_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -210,7 +210,7 @@ let list ~account_id ~bucket_name ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -233,7 +233,7 @@ let get ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -256,7 +256,7 @@ let update ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction ~body () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
     ~response:
@@ -279,7 +279,7 @@ let delete ~account_id ~bucket_name ~queue_id ?cf_r2_jurisdiction ~body () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~body:(Cloudflare_runtime.Json_body (Delete_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()

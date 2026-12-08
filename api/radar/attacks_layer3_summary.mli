@@ -254,7 +254,7 @@ module Bitrate_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-bitrate}. *)
+(** Type of the [ipVersion] parameter of {!val-bitrate}, {!val-duration}, {!val-industry}, {!val-protocol}, {!val-vector} and {!val-vertical}. *)
 module Bitrate_ip_version_item : sig
   type t =
     | Ipv4
@@ -271,7 +271,7 @@ module Bitrate_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [protocol] parameter of {!val-bitrate}. *)
+(** Type of the [protocol] parameter of {!val-bitrate}, {!val-duration}, {!val-industry}, {!val-ip_version}, {!val-vector} and {!val-vertical}. *)
 module Bitrate_protocol_item : sig
   type t =
     | UDP
@@ -291,7 +291,7 @@ module Bitrate_protocol_item : sig
 end
 
 (** Specifies whether the [location] filter applies to the source or target location. *)
-module Bitrate_direction : sig
+module Direction : sig
   type t =
     | ORIGIN
     | TARGET
@@ -308,7 +308,7 @@ module Bitrate_direction : sig
 end
 
 (** Format in which results will be returned. *)
-module Bitrate_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -528,8 +528,8 @@ val bitrate :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?direction:Bitrate_direction.t ->
-  ?format:Bitrate_format.t ->
+  ?direction:Direction.t ->
+  ?format:Format.t ->
   unit ->
   Bitrate_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by bitrate summary.
@@ -573,8 +573,8 @@ val duration :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?direction:Bitrate_direction.t ->
-  ?format:Bitrate_format.t ->
+  ?direction:Direction.t ->
+  ?format:Format.t ->
   unit ->
   Duration_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by duration summary.
@@ -618,9 +618,9 @@ val industry :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?direction:Bitrate_direction.t ->
+  ?direction:Direction.t ->
   ?limit_per_group:int ->
-  ?format:Bitrate_format.t ->
+  ?format:Format.t ->
   unit ->
   Industry_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by targeted industry summary.
@@ -665,8 +665,8 @@ val ip_version :
   ?location:string list ->
   ?continent:string list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?direction:Bitrate_direction.t ->
-  ?format:Bitrate_format.t ->
+  ?direction:Direction.t ->
+  ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by IP version summary.
@@ -707,8 +707,8 @@ val protocol :
   ?location:string list ->
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
-  ?direction:Bitrate_direction.t ->
-  ?format:Bitrate_format.t ->
+  ?direction:Direction.t ->
+  ?format:Format.t ->
   unit ->
   Protocol_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by protocol summary.
@@ -750,9 +750,9 @@ val vector :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?direction:Bitrate_direction.t ->
+  ?direction:Direction.t ->
   ?limit_per_group:int ->
-  ?format:Bitrate_format.t ->
+  ?format:Format.t ->
   unit ->
   Vector_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by vector summary.
@@ -798,9 +798,9 @@ val vertical :
   ?continent:string list ->
   ?ip_version:Bitrate_ip_version_item.t list ->
   ?protocol:Bitrate_protocol_item.t list ->
-  ?direction:Bitrate_direction.t ->
+  ?direction:Direction.t ->
   ?limit_per_group:int ->
-  ?format:Bitrate_format.t ->
+  ?format:Format.t ->
   unit ->
   Vertical_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by targeted vertical summary.

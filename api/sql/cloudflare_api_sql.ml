@@ -623,6 +623,21 @@ let query ~body () =
     ~body:(Cloudflare_runtime.Json_body (Sql_query_request.jsont, body))
     ~response:(Cloudflare_runtime.Json Query_response.jsont) ()
 
+let query_ndjson ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:(Stdlib.String.concat "" [ "/analytics/sql" ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/x-ndjson") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Sql_query_request.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let query_tab_separated_values ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:(Stdlib.String.concat "" [ "/analytics/sql" ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "text/tab-separated-values") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Sql_query_request.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
 let datasets ~account_tag ?include_columns ?include_custom_attributes
     ?include_attributes ?include_wae ?include_lex ?dataset_name () =
   Cloudflare_runtime.make ~meth:`GET

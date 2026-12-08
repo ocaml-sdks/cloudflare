@@ -130,8 +130,8 @@ Example: [{"environment":"production"}]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -272,7 +272,7 @@ Generates a new Client Secret for a service token and revokes the old one.
 @param service_token_id UUID. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?name:string ->
   ?search:string ->
@@ -299,7 +299,7 @@ Lists all service tokens.
 @param per_page Number of results per page. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Create_body.t ->
   unit ->
@@ -315,7 +315,7 @@ Generates a new service token. {b Note:} This is the only time you can get the C
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   service_token_id:string ->
   unit ->
@@ -333,7 +333,7 @@ Fetches a single service token.
 @param service_token_id UUID. *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   service_token_id:string ->
   body:Update_body.t ->
@@ -352,7 +352,7 @@ Updates a configured service token.
 @param service_token_id UUID. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   service_token_id:string ->
   unit ->

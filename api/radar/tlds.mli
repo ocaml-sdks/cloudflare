@@ -59,7 +59,7 @@ module List_tld_type : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -118,7 +118,7 @@ val list :
   ?tld_manager:string ->
   ?tld_type:List_tld_type.t ->
   ?tld:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List TLDs.
@@ -144,10 +144,7 @@ Retrieves a list of TLDs.
 @param format Format in which results will be returned. *)
 
 val get :
-  tld:string ->
-  ?format:List_format.t ->
-  unit ->
-  Get_result.t Cloudflare_runtime.op
+  tld:string -> ?format:Format.t -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get TLD details.
 
 Retrieves the requested TLD information.

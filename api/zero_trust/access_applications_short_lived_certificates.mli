@@ -26,8 +26,8 @@ Example: [7eddae4619b50ab1361ba8ae9bd72269a432fea041529ed9]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-get}, {!val-create} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -64,7 +64,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?page:int ->
   ?per_page:int ->
@@ -85,7 +85,7 @@ Lists short-lived certificate CAs and their public keys.
 @param per_page Number of results per page. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   unit ->
@@ -103,7 +103,7 @@ Fetches a short-lived certificate CA and its public key.
 @param app_id UUID. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   unit ->
@@ -121,7 +121,7 @@ Generates a new short-lived certificate CA and public key.
 @param app_id UUID. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   app_id:string ->
   unit ->

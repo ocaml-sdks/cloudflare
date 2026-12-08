@@ -436,7 +436,7 @@ module Ases_result = struct
   let make ~meta ~top_0 () = { meta; top_0 }
 end
 
-module Ases_order_by = struct
+module Order_by = struct
   type t =
     | BANDWIDTH_DOWNLOAD
     | BANDWIDTH_UPLOAD
@@ -465,17 +465,17 @@ module Ases_order_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ases_order_by" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Order_by" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Ases_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ases_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Locations_result_top_0_item = struct
@@ -600,10 +600,9 @@ let ases ?limit ?name ?date_end ?asn ?location ?continent ?order_by ?reverse
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           Cloudflare_runtime.Query.opt "orderBy" Ases_order_by.to_string
-             order_by;
+           Cloudflare_runtime.Query.opt "orderBy" Order_by.to_string order_by;
            Cloudflare_runtime.Query.opt "reverse" Stdlib.string_of_bool reverse;
-           Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -624,10 +623,9 @@ let locations ?limit ?name ?date_end ?asn ?location ?continent ?order_by
            Cloudflare_runtime.Query.opt_list "asn" Stdlib.Fun.id asn;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
-           Cloudflare_runtime.Query.opt "orderBy" Ases_order_by.to_string
-             order_by;
+           Cloudflare_runtime.Query.opt "orderBy" Order_by.to_string order_by;
            Cloudflare_runtime.Query.opt "reverse" Stdlib.string_of_bool reverse;
-           Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

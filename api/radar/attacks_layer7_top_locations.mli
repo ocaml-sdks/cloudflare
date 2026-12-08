@@ -338,7 +338,7 @@ module Origin_http_method_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [mitigationProduct] parameter of {!val-origin}. *)
+(** Type of the [mitigationProduct] parameter of {!val-origin} and {!val-target}. *)
 module Origin_mitigation_product_item : sig
   type t =
     | DDOS
@@ -380,7 +380,7 @@ module Origin_as_category_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Origin_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -453,7 +453,7 @@ val origin :
   ?http_method:Origin_http_method_item.t list ->
   ?mitigation_product:Origin_mitigation_product_item.t list ->
   ?as_category:Origin_as_category_item.t list ->
-  ?format:Origin_format.t ->
+  ?format:Format.t ->
   unit ->
   Origin_result.t Cloudflare_runtime.op
 (** Get top origin locations of layer 7 attacks.
@@ -500,7 +500,7 @@ val target :
   ?date_end:Ptime.t list ->
   ?continent:string list ->
   ?mitigation_product:Origin_mitigation_product_item.t list ->
-  ?format:Origin_format.t ->
+  ?format:Format.t ->
   unit ->
   Target_result.t Cloudflare_runtime.op
 (** Get top target locations of layer 7 attacks.

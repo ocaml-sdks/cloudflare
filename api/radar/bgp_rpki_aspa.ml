@@ -195,14 +195,14 @@ module Changes_result = struct
   let make ~asn_info ~changes ~meta () = { asn_info; changes; meta }
 end
 
-module Changes_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Changes_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Snapshot_result_aspa_objects_item = struct
@@ -347,7 +347,7 @@ let changes ?date_start ?date_end ?asn ?include_asn_info ?format () =
            Cloudflare_runtime.Query.opt "asn" Stdlib.string_of_int asn;
            Cloudflare_runtime.Query.opt "includeAsnInfo" Stdlib.string_of_bool
              include_asn_info;
-           Cloudflare_runtime.Query.opt "format" Changes_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -368,7 +368,7 @@ let snapshot ?customer_asn ?provider_asn ?date ?include_asn_info ?format () =
              Openapi_runtime.date_time_to_string date;
            Cloudflare_runtime.Query.opt "includeAsnInfo" Stdlib.string_of_bool
              include_asn_info;
-           Cloudflare_runtime.Query.opt "format" Changes_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -389,7 +389,7 @@ let timeseries ?date_start ?date_end ?name ?rir ?location ?format () =
            Cloudflare_runtime.Query.opt_list "rir" Timeseries_rir_item.to_string
              rir;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
-           Cloudflare_runtime.Query.opt "format" Changes_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

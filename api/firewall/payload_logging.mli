@@ -20,8 +20,8 @@ Example: [Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8=]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-get}. *)
-module Get_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-get}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -42,7 +42,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val get :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Payload_logging_key.t Cloudflare_runtime.op
@@ -59,7 +59,7 @@ Fetches the public key that payload logging uses to encrypt matched payloads for
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val update :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Payload_logging_key.t ->
   unit ->
@@ -77,7 +77,7 @@ Creates or replaces the public key that payload logging uses to encrypt matched 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val delete :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Payload_logging_key.t Cloudflare_runtime.op

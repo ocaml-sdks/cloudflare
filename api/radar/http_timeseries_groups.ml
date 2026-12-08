@@ -435,7 +435,7 @@ module Bot_class_result = struct
   let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
-module Bot_class_agg_interval = struct
+module Agg_interval = struct
   type t = M15m | M1h | M1d | M1w | Other of string
 
   let of_string = function
@@ -453,8 +453,7 @@ module Bot_class_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_agg_interval" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Agg_interval" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Bot_class_device_type_item = struct
@@ -601,15 +600,14 @@ module Bot_class_browser_family_item = struct
       ~enc:to_string Jsont.string
 end
 
-module Bot_class_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Browser_result_serie_0 = struct
@@ -1002,8 +1000,8 @@ let bot_class ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1028,8 +1026,7 @@ let bot_class ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1044,8 +1041,8 @@ let browser ?agg_interval ?name ?date_range ?date_start ?date_end ?asn ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1074,8 +1071,7 @@ let browser ?agg_interval ?name ?date_range ?date_start ?date_end ?asn ?location
              Bot_class_browser_family_item.to_string browser_family;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1092,8 +1088,8 @@ let browser_family ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1120,8 +1116,7 @@ let browser_family ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1137,8 +1132,8 @@ let device_type ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1163,8 +1158,7 @@ let device_type ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1181,8 +1175,8 @@ let http_protocol ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1207,8 +1201,7 @@ let http_protocol ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1224,8 +1217,8 @@ let http_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1250,8 +1243,7 @@ let http_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1267,8 +1259,8 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1293,8 +1285,7 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1309,8 +1300,8 @@ let os ?agg_interval ?name ?date_range ?date_start ?date_end ?asn ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1336,8 +1327,7 @@ let os ?agg_interval ?name ?date_range ?date_start ?date_end ?asn ?location
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Os_result.jsont))
@@ -1352,8 +1342,8 @@ let post_quantum ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1380,8 +1370,7 @@ let post_quantum ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Bot_class_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1397,8 +1386,8 @@ let tls_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1423,8 +1412,7 @@ let tls_version ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "browserFamily"
              Bot_class_browser_family_item.to_string browser_family;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

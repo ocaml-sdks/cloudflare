@@ -242,7 +242,7 @@ module Origin_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-origin}. *)
+(** Type of the [ipVersion] parameter of {!val-origin} and {!val-target}. *)
 module Origin_ip_version_item : sig
   type t =
     | Ipv4
@@ -259,7 +259,7 @@ module Origin_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [protocol] parameter of {!val-origin}. *)
+(** Type of the [protocol] parameter of {!val-origin} and {!val-target}. *)
 module Origin_protocol_item : sig
   type t =
     | UDP
@@ -279,7 +279,7 @@ module Origin_protocol_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Origin_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -349,7 +349,7 @@ val origin :
   ?continent:string list ->
   ?ip_version:Origin_ip_version_item.t list ->
   ?protocol:Origin_protocol_item.t list ->
-  ?format:Origin_format.t ->
+  ?format:Format.t ->
   unit ->
   Origin_result.t Cloudflare_runtime.op
 (** Get top origin locations of layer 3 attacks.
@@ -392,7 +392,7 @@ val target :
   ?continent:string list ->
   ?ip_version:Origin_ip_version_item.t list ->
   ?protocol:Origin_protocol_item.t list ->
-  ?format:Origin_format.t ->
+  ?format:Format.t ->
   unit ->
   Target_result.t Cloudflare_runtime.op
 (** Get top target locations of layer 3 attacks.

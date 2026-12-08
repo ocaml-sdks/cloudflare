@@ -250,7 +250,7 @@ module Arc_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Arc_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -286,7 +286,7 @@ module Arc_dkim_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [tlsVersion] parameter of {!val-arc}. *)
+(** Type of the [tlsVersion] parameter of {!val-arc}, {!val-dkim}, {!val-dmarc}, {!val-malicious}, {!val-spam}, {!val-spf}, {!val-spoof} and {!val-threat_category}. *)
 module Arc_tls_version_item : sig
   type t =
     | Tlsv1_0
@@ -306,7 +306,7 @@ module Arc_tls_version_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Arc_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -491,7 +491,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val arc :
-  ?agg_interval:Arc_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -500,7 +500,7 @@ val arc :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Arc_result.t Cloudflare_runtime.op
 (** Get email ARC validation time series.
@@ -536,7 +536,7 @@ Retrieves the distribution of emails by ARC (Authenticated Received Chain) valid
 @param format Format in which results will be returned. *)
 
 val dkim :
-  ?agg_interval:Arc_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -545,7 +545,7 @@ val dkim :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Dkim_result.t Cloudflare_runtime.op
 (** Get email DKIM validation time series.
@@ -581,7 +581,7 @@ Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) valida
 @param format Format in which results will be returned. *)
 
 val dmarc :
-  ?agg_interval:Arc_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -590,7 +590,7 @@ val dmarc :
   ?dkim:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Dmarc_result.t Cloudflare_runtime.op
 (** Get email DMARC validation time series.
@@ -626,7 +626,7 @@ Retrieves the distribution of emails by DMARC (Domain-based Message Authenticati
 @param format Format in which results will be returned. *)
 
 val malicious :
-  ?agg_interval:Arc_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -636,7 +636,7 @@ val malicious :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Malicious_result.t Cloudflare_runtime.op
 (** Get email malicious classification time series.
@@ -674,7 +674,7 @@ Retrieves the distribution of emails by malicious classification over time.
 @param format Format in which results will be returned. *)
 
 val spam :
-  ?agg_interval:Arc_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -684,7 +684,7 @@ val spam :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Spam_result.t Cloudflare_runtime.op
 (** Get email spam classification time series.
@@ -722,7 +722,7 @@ Retrieves the distribution of emails by spam classification (spam vs. non-spam) 
 @param format Format in which results will be returned. *)
 
 val spf :
-  ?agg_interval:Arc_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -731,7 +731,7 @@ val spf :
   ?dkim:Arc_dkim_item.t list ->
   ?dmarc:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Spf_result.t Cloudflare_runtime.op
 (** Get email SPF validation time series.
@@ -767,7 +767,7 @@ Retrieves the distribution of emails by SPF (Sender Policy Framework) validation
 @param format Format in which results will be returned. *)
 
 val spoof :
-  ?agg_interval:Arc_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -777,7 +777,7 @@ val spoof :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Spoof_result.t Cloudflare_runtime.op
 (** Get email spoof classification time series.
@@ -815,7 +815,7 @@ Retrieves the distribution of emails by spoof classification (spoof vs. non-spoo
 @param format Format in which results will be returned. *)
 
 val threat_category :
-  ?agg_interval:Arc_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -825,7 +825,7 @@ val threat_category :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Threat_category_result.t Cloudflare_runtime.op
 (** Get email threat category time series.
@@ -863,7 +863,7 @@ Retrieves the distribution of emails by threat category over time.
 @param format Format in which results will be returned. *)
 
 val tls_version :
-  ?agg_interval:Arc_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -872,7 +872,7 @@ val tls_version :
   ?dkim:Arc_dkim_item.t list ->
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Tls_version_result.t Cloudflare_runtime.op
 (** Get email TLS version time series.

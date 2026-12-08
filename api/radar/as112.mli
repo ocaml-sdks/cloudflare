@@ -222,7 +222,7 @@ module Summary_result : sig
 end
 
 (** Specifies the attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | DNSSEC
     | EDNS
@@ -242,7 +242,7 @@ module Summary_dimension : sig
   (** JSON codec. *)
 end
 
-(** Type of the [queryType] parameter of {!val-summary}. *)
+(** Type of the [queryType] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_query_type_item : sig
   type t =
     | A
@@ -345,7 +345,7 @@ module Summary_query_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [protocol] parameter of {!val-summary}. *)
+(** Type of the [protocol] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_protocol_item : sig
   type t =
     | UDP
@@ -364,7 +364,7 @@ module Summary_protocol_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [responseCode] parameter of {!val-summary}. *)
+(** Type of the [responseCode] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_response_code_item : sig
   type t =
     | NOERROR
@@ -399,7 +399,7 @@ module Summary_response_code_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -476,7 +476,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -529,7 +529,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -540,7 +540,7 @@ val summary :
   ?protocol:Summary_protocol_item.t list ->
   ?response_code:Summary_response_code_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get AS112 summary by dimension.
@@ -578,7 +578,7 @@ Retrieves the distribution of AS112 queries by the specified dimension.
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -588,7 +588,7 @@ val timeseries :
   ?query_type:Summary_query_type_item.t option list ->
   ?protocol:Summary_protocol_item.t list ->
   ?response_code:Summary_response_code_item.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get AS112 DNS queries time series.
@@ -624,8 +624,8 @@ Retrieves the AS112 DNS queries over time.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -636,7 +636,7 @@ val timeseries_groups :
   ?protocol:Summary_protocol_item.t list ->
   ?response_code:Summary_response_code_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get AS112 time series grouped by dimension.

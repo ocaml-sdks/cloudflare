@@ -115,8 +115,8 @@ Example: [false]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}. *)
-module List_cf_r2_jurisdiction : sig
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}, {!val-bulk_delete}, {!val-get}, {!val-put} and {!val-delete}. *)
+module Cf_r2_jurisdiction : sig
   type t =
     | Default
     | Eu
@@ -373,7 +373,7 @@ val list :
   ?delimiter:string ->
   ?cursor:string ->
   ?start_after:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   R2_object.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Objects.
@@ -404,7 +404,7 @@ val bulk_delete :
   account_id:string ->
   bucket_name:string ->
   ?prefix:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   ?cf_r2_data_catalog_check:string ->
   body:string list ->
   unit ->
@@ -439,7 +439,7 @@ val get :
   account_id:string ->
   bucket_name:string ->
   object_key:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   ?if_none_match:string ->
   ?if_modified_since:string ->
   unit ->
@@ -468,7 +468,7 @@ val put :
   account_id:string ->
   bucket_name:string ->
   object_key:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   ?content_type:string ->
   ?cf_r2_storage_class:Storage_class.t ->
   body:string ->
@@ -498,7 +498,7 @@ val delete :
   account_id:string ->
   bucket_name:string ->
   object_key:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   R2_delete_object_result.t option Cloudflare_runtime.op
 (** Delete Object.

@@ -309,24 +309,24 @@ module List_path = struct
     Jsont.map ~kind:"List_path" ~dec ~enc Jsont.json
 end
 
-module List_recursive = struct
+module Recursive = struct
   type t = True | False | Other of string
 
   let of_string = function "true" -> True | "false" -> False | s -> Other s
   let to_string = function True -> "true" | False -> "false" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_recursive" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Recursive" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_is_public = struct
+module Is_public = struct
   type t = True | False | Other of string
 
   let of_string = function "true" -> True | "false" -> False | s -> Other s
   let to_string = function True -> "true" | False -> "false" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_is_public" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Is_public" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Rule_action_action_config_value = struct
@@ -1273,10 +1273,10 @@ let list ~account_id ?namespace ?path ?recursive ?search ?is_public ?limit
            Cloudflare_runtime.Query.opt "path"
              (Cloudflare_runtime.Query.json List_path.jsont)
              path;
-           Cloudflare_runtime.Query.opt "recursive" List_recursive.to_string
+           Cloudflare_runtime.Query.opt "recursive" Recursive.to_string
              recursive;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "is_public" List_is_public.to_string
+           Cloudflare_runtime.Query.opt "is_public" Is_public.to_string
              is_public;
            Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float
              limit;
@@ -1327,10 +1327,10 @@ let search ~account_id ?namespace ?path ?recursive ?search ?is_public ?limit
            Cloudflare_runtime.Query.opt "path"
              (Cloudflare_runtime.Query.json List_path.jsont)
              path;
-           Cloudflare_runtime.Query.opt "recursive" List_recursive.to_string
+           Cloudflare_runtime.Query.opt "recursive" Recursive.to_string
              recursive;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
-           Cloudflare_runtime.Query.opt "is_public" List_is_public.to_string
+           Cloudflare_runtime.Query.opt "is_public" Is_public.to_string
              is_public;
            Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float
              limit;

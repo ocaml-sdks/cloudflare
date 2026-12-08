@@ -1,0 +1,5 @@
+; D1 databases over the REST API, with Lwt.
+(library
+ (name cloudflare_d1_lwt)
+ (public_name cloudflare-services-lwt.d1)
+ (libraries cloudflare_services_rest cloudflare_d1 cloudflare_lwt cloudflare_runtime lwt))

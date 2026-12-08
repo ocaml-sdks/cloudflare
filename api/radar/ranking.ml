@@ -435,7 +435,7 @@ module Timeseries_groups_result = struct
   let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
-module Timeseries_groups_ranking_type = struct
+module Ranking_type = struct
   type t = POPULAR | TRENDING_RISE | TRENDING_STEADY | Other of string
 
   let of_string = function
@@ -451,19 +451,17 @@ module Timeseries_groups_ranking_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_groups_ranking_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Ranking_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Timeseries_groups_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_groups_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Top_result_meta_confidence_info = struct
@@ -627,8 +625,8 @@ let timeseries_groups ?limit ?ranking_type ?name ?location ?domains
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
-           Cloudflare_runtime.Query.opt "rankingType"
-             Timeseries_groups_ranking_type.to_string ranking_type;
+           Cloudflare_runtime.Query.opt "rankingType" Ranking_type.to_string
+             ranking_type;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "domains" Stdlib.Fun.id domains;
@@ -640,8 +638,7 @@ let timeseries_groups ?limit ?ranking_type ?name ?location ?domains
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt "format"
-             Timeseries_groups_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -661,10 +658,9 @@ let top ?limit ?name ?location ?domain_category ?date ?ranking_type ?format () =
              domain_category;
            Cloudflare_runtime.Query.opt_list "date"
              Openapi_runtime.date_to_string date;
-           Cloudflare_runtime.Query.opt "rankingType"
-             Timeseries_groups_ranking_type.to_string ranking_type;
-           Cloudflare_runtime.Query.opt "format"
-             Timeseries_groups_format.to_string format;
+           Cloudflare_runtime.Query.opt "rankingType" Ranking_type.to_string
+             ranking_type;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

@@ -99,8 +99,8 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-get}. *)
-module Get_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-get} and {!val-create}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -158,7 +158,7 @@ Removes a custom nameserver from the account.
 @param custom_ns_id The FQDN of the name server. *)
 
 val get :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Custom_ns.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -175,7 +175,7 @@ List an account or zone's custom nameservers.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val create :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Custom_ns_input.t ->
   unit ->

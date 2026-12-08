@@ -34,9 +34,9 @@ gen/update-spec.sh        # or gen/update-spec.sh REV
 fetches the specification from Cloudflare's
 [api-schemas](https://github.com/cloudflare/api-schemas) repository, at
 its latest commit or at `REV`, regenerates `api/`, and prints what
-changed in the OCaml interfaces: the groups, operations and types
-removed or added. `dev/tools/api_diff -v OLD NEW`, which the script runs without `-v`,
-lists their names. Review the
+changed in the OCaml interfaces: the modules, values and types removed
+or added, with openapi-gen's `openapi-gen-diff`. `openapi-gen-diff -v
+OLD NEW`, which the script runs without `-v`, lists their names. Review the
 changes with `git diff`, then commit `gen/spec/` and `api/` together.
 
 A weekly workflow, `.github/workflows/spec-update.yml`, does this on its
@@ -96,7 +96,7 @@ out. This lists the rulesets of a zone:
 
 ```ocaml
 let zone_rulesets ~zone_id =
-  Cloudflare_lwt.Client.all (Cloudflare_lwt.Client.from_env ())
+  Cloudflare_lwt.all (Cloudflare_lwt.Client.from_env ())
     (Cloudflare_api_rulesets.list ~account_or_zone:Zones ~account_or_zone_id:zone_id ())
 ```
 

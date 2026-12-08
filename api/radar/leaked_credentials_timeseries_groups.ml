@@ -435,7 +435,7 @@ module Bot_class_result = struct
   let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
-module Bot_class_agg_interval = struct
+module Agg_interval = struct
   type t = M15m | M1h | M1d | M1w | Other of string
 
   let of_string = function
@@ -453,8 +453,7 @@ module Bot_class_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_agg_interval" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Agg_interval" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Bot_class_compromised_item = struct
@@ -475,15 +474,14 @@ module Bot_class_compromised_item = struct
       Jsont.string
 end
 
-module Bot_class_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Compromised_result_serie_0 = struct
@@ -559,8 +557,8 @@ let bot_class ?agg_interval ?name ?date_range ?date_start ?date_end ?compromised
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -570,8 +568,7 @@ let bot_class ?agg_interval ?name ?date_range ?date_start ?date_end ?compromised
              Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt_list "compromised"
              Bot_class_compromised_item.to_string compromised;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -587,8 +584,8 @@ let compromised ?agg_interval ?name ?date_range ?date_start ?date_end ?bot_class
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Bot_class_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -598,8 +595,7 @@ let compromised ?agg_interval ?name ?date_range ?date_start ?date_end ?bot_class
              Openapi_runtime.date_time_to_string date_end;
            Cloudflare_runtime.Query.opt_list "botClass"
              Compromised_bot_class_item.to_string bot_class;
-           Cloudflare_runtime.Query.opt "format" Bot_class_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

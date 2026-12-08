@@ -1,7 +1,0 @@
-; The services over the REST API, with Lwt (Cloudflare_lwt): natively and in
-; Workers. Instances of the functors of cloudflare_services_rest.
-(library
- (name cloudflare_services_lwt)
- (public_name cloudflare-services-lwt)
- (libraries cloudflare_services_rest cloudflare_kv cloudflare_r2 cloudflare_d1 cloudflare_queues cloudflare_ai
-  cloudflare_lwt cloudflare_runtime lwt))

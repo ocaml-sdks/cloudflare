@@ -46,10 +46,10 @@ and `main.ml`:
 
 ```ocaml
 let () =
-  let auth = Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN") in
+  let client = Cloudflare_lwt.Client.make (Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN")) in
   Lwt_main.run
     (let open Lwt.Syntax in
-     let+ zones = Cloudflare_lwt.all ~auth (Cloudflare_api_zones.list ()) in
+     let+ zones = Cloudflare_lwt.all client (Cloudflare_api_zones.list ()) in
      List.iter (fun (z : Cloudflare_api_zones.Zone.t) -> print_endline z.name) zones)
 ```
 
@@ -138,7 +138,7 @@ npx wrangler dev                                # or: npx wrangler deploy
 | `cloudflare-api-eio` | `Cloudflare_eio`, which runs operations with Eio, natively |
 | `cloudflare-api-async` | `Cloudflare_async`, which runs operations with Async |
 | `cloudflare-services` | The interfaces of KV, R2, D1, Queues and Workers AI |
-| `cloudflare-services-lwt`, `-eio`, `-async` | Their implementations over the REST API |
+| `cloudflare-services-lwt`, `-eio`, `-async` | Their implementations over the REST API, one library per service (`cloudflare-services-lwt.kv` and so on) |
 | `cloudflare-worker` | Workers in OCaml, their bindings, and `worker-bundle` |
 | `cloudflare-gen` | The generators, and `cloudflare-gen-env`, which generates a Worker's `Env` module |
 

@@ -19,7 +19,7 @@ module By_class_result_item = struct
   let make ?count ?value () = { count; value }
 end
 
-module By_class_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -33,8 +33,7 @@ module By_class_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"By_class_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Issue_type = struct
@@ -127,7 +126,7 @@ let by_class ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
          [
            "/";
            Cloudflare_runtime.path_segment
-             (By_class_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/security-center/insights/class";
@@ -170,7 +169,7 @@ let by_partner ~account_or_zone ~account_or_zone_id ~source () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (By_class_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/security-center/insights/partner-count";
@@ -190,7 +189,7 @@ let by_severity ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
          [
            "/";
            Cloudflare_runtime.path_segment
-             (By_class_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/security-center/insights/severity";
@@ -235,7 +234,7 @@ let by_type ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
          [
            "/";
            Cloudflare_runtime.path_segment
-             (By_class_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/security-center/insights/type";

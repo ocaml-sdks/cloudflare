@@ -9,7 +9,7 @@
    other variables of Cloudflare_lwt.Client.from_env. *)
 
 open Lwt.Syntax
-module R2 = Cloudflare_services_lwt.R2
+module R2 = Cloudflare_r2_lwt
 
 let chunk_size = 1 lsl 20
 

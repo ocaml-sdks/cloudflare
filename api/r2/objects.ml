@@ -157,7 +157,7 @@ module R2_object = struct
     }
 end
 
-module List_cf_r2_jurisdiction = struct
+module Cf_r2_jurisdiction = struct
   type t = Default | Eu | Us | Fedramp | Fedramp_high | Other of string
 
   let of_string = function
@@ -177,7 +177,7 @@ module List_cf_r2_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -504,7 +504,7 @@ let list ~account_id ~bucket_name ?per_page ?prefix ?delimiter ?cursor
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~paging:
       {
@@ -536,7 +536,7 @@ let bulk_delete ~account_id ~bucket_name ?prefix ?cf_r2_jurisdiction
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
            Cloudflare_runtime.Query.opt "cf-r2-data-catalog-check" Stdlib.Fun.id
              cf_r2_data_catalog_check;
          ])
@@ -560,7 +560,7 @@ let get ~account_id ~bucket_name ~object_key ?cf_r2_jurisdiction ?if_none_match
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
            Cloudflare_runtime.Query.opt "If-None-Match" Stdlib.Fun.id
              if_none_match;
            Cloudflare_runtime.Query.opt "If-Modified-Since" Stdlib.Fun.id
@@ -585,7 +585,7 @@ let put ~account_id ~bucket_name ~object_key ?cf_r2_jurisdiction ?content_type
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
            Cloudflare_runtime.Query.opt "Content-Type" Stdlib.Fun.id
              content_type;
            Cloudflare_runtime.Query.opt "cf-r2-storage-class"
@@ -615,7 +615,7 @@ let delete ~account_id ~bucket_name ~object_key ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json

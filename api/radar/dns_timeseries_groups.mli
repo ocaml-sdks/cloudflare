@@ -256,7 +256,7 @@ module Cache_hit_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Cache_hit_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -274,7 +274,7 @@ module Cache_hit_agg_interval : sig
   (** JSON codec. *)
 end
 
-(** Type of the [queryType] parameter of {!val-cache_hit}. *)
+(** Type of the [queryType] parameter of {!val-cache_hit}, {!val-dnssec}, {!val-dnssec_aware}, {!val-dnssec_e2e}, {!val-ip_version}, {!val-matching_answer}, {!val-protocol}, {!val-response_code} and {!val-response_ttl}. *)
 module Cache_hit_query_type_item : sig
   type t =
     | A
@@ -377,7 +377,7 @@ module Cache_hit_query_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [protocol] parameter of {!val-cache_hit}. *)
+(** Type of the [protocol] parameter of {!val-cache_hit}, {!val-dnssec}, {!val-dnssec_aware}, {!val-dnssec_e2e}, {!val-ip_version}, {!val-matching_answer}, {!val-query_type}, {!val-response_code} and {!val-response_ttl}. *)
 module Cache_hit_protocol_item : sig
   type t =
     | UDP
@@ -396,7 +396,7 @@ module Cache_hit_protocol_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [responseCode] parameter of {!val-cache_hit}. *)
+(** Type of the [responseCode] parameter of {!val-cache_hit}, {!val-dnssec}, {!val-dnssec_aware}, {!val-dnssec_e2e}, {!val-ip_version}, {!val-matching_answer}, {!val-protocol}, {!val-query_type} and {!val-response_ttl}. *)
 module Cache_hit_response_code_item : sig
   type t =
     | NOERROR
@@ -431,7 +431,7 @@ module Cache_hit_response_code_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Cache_hit_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -724,7 +724,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val cache_hit :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -737,7 +737,7 @@ val cache_hit :
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Cache_hit_result.t Cloudflare_runtime.op
 (** Get DNS queries by cache status time series.
@@ -781,7 +781,7 @@ Retrieves the distribution of DNS queries by cache status over time.
 @param format Format in which results will be returned. *)
 
 val dnssec :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -794,7 +794,7 @@ val dnssec :
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Dnssec_result.t Cloudflare_runtime.op
 (** Get DNS queries by DNSSEC support time series.
@@ -838,7 +838,7 @@ Retrieves the distribution of DNS responses by DNSSEC (DNS Security Extensions) 
 @param format Format in which results will be returned. *)
 
 val dnssec_aware :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -851,7 +851,7 @@ val dnssec_aware :
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Dnssec_aware_result.t Cloudflare_runtime.op
 (** Get DNS queries by DNSSEC awareness time series.
@@ -895,7 +895,7 @@ Retrieves the distribution of DNS queries by DNSSEC (DNS Security Extensions) cl
 @param format Format in which results will be returned. *)
 
 val dnssec_e2e :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -908,7 +908,7 @@ val dnssec_e2e :
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Dnssec_e2e_result.t Cloudflare_runtime.op
 (** Get DNS queries by DNSSEC end-to-end time series.
@@ -952,7 +952,7 @@ Retrieves the distribution of DNSSEC-validated answers by end-to-end security st
 @param format Format in which results will be returned. *)
 
 val ip_version :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -965,7 +965,7 @@ val ip_version :
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
 (** Get DNS queries by IP version time series.
@@ -1009,7 +1009,7 @@ Retrieves the distribution of DNS queries by IP version over time.
 @param format Format in which results will be returned. *)
 
 val matching_answer :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1022,7 +1022,7 @@ val matching_answer :
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Matching_answer_result.t Cloudflare_runtime.op
 (** Get DNS queries by matching answer time series.
@@ -1066,7 +1066,7 @@ Retrieves the distribution of DNS queries by matching answers over time.
 @param format Format in which results will be returned. *)
 
 val protocol :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1078,7 +1078,7 @@ val protocol :
   ?query_type:Cache_hit_query_type_item.t option list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Protocol_result.t Cloudflare_runtime.op
 (** Get DNS queries by protocol time series.
@@ -1120,7 +1120,7 @@ Retrieves the distribution of DNS queries by DNS transport protocol over time.
 @param format Format in which results will be returned. *)
 
 val query_type :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1133,7 +1133,7 @@ val query_type :
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
   ?limit_per_group:int ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Query_type_result.t Cloudflare_runtime.op
 (** Get DNS queries by type time series.
@@ -1177,7 +1177,7 @@ Retrieves the distribution of DNS queries by type over time.
 @param format Format in which results will be returned. *)
 
 val response_code :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1190,7 +1190,7 @@ val response_code :
   ?protocol:Cache_hit_protocol_item.t list ->
   ?nodata:bool list ->
   ?limit_per_group:int ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Response_code_result.t Cloudflare_runtime.op
 (** Get DNS queries by response code time series.
@@ -1234,7 +1234,7 @@ Retrieves the distribution of DNS queries by response code over time.
 @param format Format in which results will be returned. *)
 
 val response_ttl :
-  ?agg_interval:Cache_hit_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -1247,7 +1247,7 @@ val response_ttl :
   ?protocol:Cache_hit_protocol_item.t list ->
   ?response_code:Cache_hit_response_code_item.t list ->
   ?nodata:bool list ->
-  ?format:Cache_hit_format.t ->
+  ?format:Format.t ->
   unit ->
   Response_ttl_result.t Cloudflare_runtime.op
 (** Get DNS queries by response TTL time series.

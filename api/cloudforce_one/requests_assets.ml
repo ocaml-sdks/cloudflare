@@ -412,7 +412,7 @@ module List_response = struct
   let make ~properties ~type_ () = { properties; type_ }
 end
 
-module List_project_type = struct
+module Project_type = struct
   type t =
     | Threat_intelligence
     | Incident_response
@@ -459,8 +459,7 @@ module List_project_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_project_type" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Project_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Upload_response_properties_downloadable = struct
@@ -699,8 +698,7 @@ let list ~account_id ~project_type ~request_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/v2/requests/";
-           Cloudflare_runtime.path_segment
-             (List_project_type.to_string project_type);
+           Cloudflare_runtime.path_segment (Project_type.to_string project_type);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id request_id);
            "/assets/list";
@@ -715,8 +713,7 @@ let upload ~account_id ~project_type ~request_id ~body () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/v2/requests/";
-           Cloudflare_runtime.path_segment
-             (List_project_type.to_string project_type);
+           Cloudflare_runtime.path_segment (Project_type.to_string project_type);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id request_id);
            "/assets/upload";
@@ -732,8 +729,7 @@ let download ~account_id ~project_type ~request_id ~asset_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/v2/requests/";
-           Cloudflare_runtime.path_segment
-             (List_project_type.to_string project_type);
+           Cloudflare_runtime.path_segment (Project_type.to_string project_type);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id request_id);
            "/assets/";

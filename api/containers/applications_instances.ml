@@ -176,7 +176,7 @@ module Containers_list_container_instances = struct
   let make ~instances () = { instances }
 end
 
-module List_v1_state = struct
+module State = struct
   type t = Active | Not_active | Other of string
 
   let of_string = function
@@ -189,8 +189,7 @@ module List_v1_state = struct
     | Not_active -> "not-active"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"List_v1_state" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"State" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 let list_v1 ~account_id ~application_id ?per_page ?page_token ?state
@@ -210,7 +209,7 @@ let list_v1 ~account_id ~application_id ?per_page ?page_token ?state
          [
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
-           Cloudflare_runtime.Query.opt "state" List_v1_state.to_string state;
+           Cloudflare_runtime.Query.opt "state" State.to_string state;
            Cloudflare_runtime.Query.opt "name_prefix" Stdlib.Fun.id name_prefix;
          ])
     ~response:
@@ -236,7 +235,7 @@ let list ~account_id ~application_id ?per_page ?page_token ?state ?name_prefix
          [
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
-           Cloudflare_runtime.Query.opt "state" List_v1_state.to_string state;
+           Cloudflare_runtime.Query.opt "state" State.to_string state;
            Cloudflare_runtime.Query.opt "name_prefix" Stdlib.Fun.id name_prefix;
          ])
     ~paging:

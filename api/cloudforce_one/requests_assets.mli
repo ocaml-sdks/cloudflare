@@ -308,7 +308,7 @@ module List_response : sig
 end
 
 (** RFI project type. Valid values: threat-intelligence, incident-response, ir-emergency-response, table-top, pentest, irp, threat-hunting, cybersecurity-assessment, react-general, legal-response, soc-alerts, demo *)
-module List_project_type : sig
+module Project_type : sig
   type t =
     | Threat_intelligence
     | Incident_response
@@ -526,7 +526,7 @@ Removes an asset from a Cloudforce One intelligence request.
 
 val list :
   account_id:string ->
-  project_type:List_project_type.t ->
+  project_type:Project_type.t ->
   request_id:string ->
   unit ->
   List_response.t Cloudflare_runtime.op
@@ -546,7 +546,7 @@ List all file assets for a request. Customer can only list assets from their own
 
 val upload :
   account_id:string ->
-  project_type:List_project_type.t ->
+  project_type:Project_type.t ->
   request_id:string ->
   body:Upload_body.t ->
   unit ->
@@ -567,7 +567,7 @@ Upload a file asset to R2 storage and associate it with a request. Customer can 
 
 val download :
   account_id:string ->
-  project_type:List_project_type.t ->
+  project_type:Project_type.t ->
   request_id:string ->
   asset_id:string ->
   unit ->

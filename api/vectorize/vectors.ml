@@ -90,7 +90,7 @@ module Index_insert_v2_response = struct
   let make ?mutation_id () = { mutation_id }
 end
 
-module Insert_unparsable_behavior = struct
+module Unparsable_behavior = struct
   type t = Error | Discard | Other of string
 
   let of_string = function
@@ -104,7 +104,7 @@ module Insert_unparsable_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Insert_unparsable_behavior" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Unparsable_behavior" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -360,7 +360,7 @@ let insert ~account_id ~index_name ?unparsable_behavior ~body () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "unparsable-behavior"
-             Insert_unparsable_behavior.to_string unparsable_behavior;
+             Unparsable_behavior.to_string unparsable_behavior;
          ])
     ~body:
       (Cloudflare_runtime.Raw_body
@@ -424,7 +424,7 @@ let upsert ~account_id ~index_name ?unparsable_behavior ~body () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "unparsable-behavior"
-             Insert_unparsable_behavior.to_string unparsable_behavior;
+             Unparsable_behavior.to_string unparsable_behavior;
          ])
     ~body:
       (Cloudflare_runtime.Raw_body

@@ -306,6 +306,21 @@ Generate a takedown letter from a template. Returns V4 JSON for text format or a
 
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
 
+val generate_pdf :
+  account_id:string ->
+  body:Generate_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Generate takedown letter.
+
+Asks for the response as [application/pdf] (the request's [Accept]).
+
+Generate a takedown letter from a template. Returns V4 JSON for text format or a PDF binary for pdf format.
+
+{b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/letter/generate]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+
 val list :
   account_id:string ->
   notice_id:int ->

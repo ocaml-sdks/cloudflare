@@ -146,7 +146,7 @@ module List_result : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -220,7 +220,7 @@ val list :
   ?offset:int ->
   ?geo_id:string ->
   ?location:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List Geolocations.
@@ -245,7 +245,7 @@ Retrieves a list of geolocations. Geolocation names can be localized by sending 
 
 val get :
   geo_id:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get Geolocation details.

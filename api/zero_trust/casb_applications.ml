@@ -230,7 +230,7 @@ module Application_list = struct
     }
 end
 
-module List_environment = struct
+module Environment = struct
   type t = Fedramp | Standard | Other of string
 
   let of_string = function
@@ -244,8 +244,7 @@ module List_environment = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_environment" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Environment" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Auth_method = struct
@@ -560,7 +559,7 @@ let list ~account_id ?environment ?page ?page_size () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "environment" List_environment.to_string
+           Cloudflare_runtime.Query.opt "environment" Environment.to_string
              environment;
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
@@ -592,7 +591,7 @@ let get ~account_id ~application_id ?environment () =
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "environment" List_environment.to_string
+           Cloudflare_runtime.Query.opt "environment" Environment.to_string
              environment;
          ])
     ~response:

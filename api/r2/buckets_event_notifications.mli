@@ -109,8 +109,8 @@ module Bucket_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}. *)
-module List_cf_r2_jurisdiction : sig
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}, {!val-get}, {!val-update} and {!val-delete}. *)
+module Cf_r2_jurisdiction : sig
   type t =
     | Default
     | Eu
@@ -196,7 +196,7 @@ end
 val list :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Bucket_config.t Cloudflare_runtime.op
 (** List Event Notification Rules.
@@ -217,7 +217,7 @@ val get :
   account_id:string ->
   bucket_name:string ->
   queue_id:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Queues_config.t Cloudflare_runtime.op
 (** Get Event Notification Rules for a Queue.
@@ -240,7 +240,7 @@ val update :
   account_id:string ->
   bucket_name:string ->
   queue_id:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   body:Update_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
@@ -264,7 +264,7 @@ val delete :
   account_id:string ->
   bucket_name:string ->
   queue_id:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   body:Delete_body.t ->
   unit ->
   unit Cloudflare_runtime.op

@@ -222,7 +222,7 @@ module Summary_result : sig
 end
 
 (** Specifies the HTTP attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | ADM1
     | API_TRAFFIC
@@ -252,7 +252,7 @@ module Summary_dimension : sig
   (** JSON codec. *)
 end
 
-(** Type of the [apiTraffic] parameter of {!val-summary}. *)
+(** Type of the [apiTraffic] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_api_traffic_item : sig
   type t =
     | API
@@ -269,7 +269,7 @@ module Summary_api_traffic_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [asCategory] parameter of {!val-summary}. *)
+(** Type of the [asCategory] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_as_category_item : sig
   type t =
     | ACCESS_ISP
@@ -288,7 +288,7 @@ module Summary_as_category_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [botClass] parameter of {!val-summary}. *)
+(** Type of the [botClass] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_bot_class_item : sig
   type t =
     | LIKELY_AUTOMATED
@@ -305,7 +305,7 @@ module Summary_bot_class_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [contentType] parameter of {!val-summary}. *)
+(** Type of the [contentType] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_content_type_item : sig
   type t =
     | HTML
@@ -336,7 +336,7 @@ module Summary_content_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [deviceType] parameter of {!val-summary}. *)
+(** Type of the [deviceType] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_device_type_item : sig
   type t =
     | DESKTOP
@@ -354,7 +354,7 @@ module Summary_device_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpProtocol] parameter of {!val-summary}. *)
+(** Type of the [httpProtocol] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_http_protocol_item : sig
   type t =
     | HTTP
@@ -371,7 +371,7 @@ module Summary_http_protocol_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpVersion] parameter of {!val-summary}. *)
+(** Type of the [httpVersion] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_http_version_item : sig
   type t =
     | Httpv1
@@ -389,7 +389,7 @@ module Summary_http_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-summary}. *)
+(** Type of the [ipVersion] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_ip_version_item : sig
   type t =
     | Ipv4
@@ -406,7 +406,7 @@ module Summary_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [os] parameter of {!val-summary}. *)
+(** Type of the [os] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_os_item : sig
   type t =
     | WINDOWS
@@ -428,7 +428,7 @@ module Summary_os_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [tlsVersion] parameter of {!val-summary}. *)
+(** Type of the [tlsVersion] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_tls_version_item : sig
   type t =
     | Tlsv1_0
@@ -449,7 +449,7 @@ module Summary_tls_version_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -526,7 +526,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -632,7 +632,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -652,7 +652,7 @@ val summary :
   ?os:Summary_os_item.t list ->
   ?tls_version:Summary_tls_version_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get HTTP requests summary by dimension.
@@ -708,7 +708,7 @@ Retrieves the distribution of HTTP requests by the specified dimension.
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -729,7 +729,7 @@ val timeseries :
   ?os:Summary_os_item.t list ->
   ?tls_version:Summary_tls_version_item.t list ->
   ?browser_family:Timeseries_browser_family_item.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get HTTP requests time series.
@@ -787,8 +787,8 @@ Retrieves the HTTP requests over time.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -809,7 +809,7 @@ val timeseries_groups :
   ?ip_version:Summary_ip_version_item.t list ->
   ?os:Summary_os_item.t list ->
   ?tls_version:Summary_tls_version_item.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get HTTP requests time series grouped by dimension.

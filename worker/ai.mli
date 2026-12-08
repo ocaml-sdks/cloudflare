@@ -2,7 +2,7 @@
 
     {b Workers AI} runs AI models on Cloudflare's GPUs: text generation,
     embeddings, speech and others. This module implements
-    [Cloudflare_ai.S], which [Cloudflare_services_lwt.Ai] also implements
+    [Cloudflare_ai.S], which [Cloudflare_ai_lwt] also implements
     over the REST API, so code written against that interface runs in a
     Worker and natively. Calls are billed, also from [wrangler dev]. *)
 

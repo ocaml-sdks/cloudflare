@@ -248,7 +248,7 @@ module Summary_deprecated_result : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_deprecated_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -284,7 +284,7 @@ module Summary_result : sig
 end
 
 (** Specifies the NetFlows attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | ADM1
     | AS
@@ -303,7 +303,7 @@ module Summary_dimension : sig
   (** JSON codec. *)
 end
 
-(** Type of the [asCategory] parameter of {!val-summary}. *)
+(** Type of the [asCategory] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_as_category_item : sig
   type t =
     | ACCESS_ISP
@@ -322,7 +322,7 @@ module Summary_as_category_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [product] parameter of {!val-summary}. *)
+(** Type of the [product] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_product_item : sig
   type t =
     | HTTP
@@ -418,7 +418,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -514,7 +514,7 @@ val summary_deprecated :
   ?location:string list ->
   ?continent:string list ->
   ?geo_id:string list ->
-  ?format:Summary_deprecated_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_deprecated_result.t Cloudflare_runtime.op
 (** Get network traffic summary.
@@ -548,7 +548,7 @@ Retrieves the distribution of network traffic (NetFlows) by HTTP vs other protoc
 @param format Format in which results will be returned. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -560,7 +560,7 @@ val summary :
   ?as_category:Summary_as_category_item.t list ->
   ?product:Summary_product_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_deprecated_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get network traffic distribution by dimension.
@@ -600,7 +600,7 @@ Retrieves the distribution of network traffic (NetFlows) by the specified dimens
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -612,7 +612,7 @@ val timeseries :
   ?continent:string list ->
   ?geo_id:string list ->
   ?normalization:Timeseries_normalization.t ->
-  ?format:Summary_deprecated_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get network traffic time series.
@@ -652,8 +652,8 @@ Retrieves network traffic (NetFlows) over time.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -666,7 +666,7 @@ val timeseries_groups :
   ?normalization:Timeseries_groups_normalization.t ->
   ?as_category:Summary_as_category_item.t list ->
   ?product:Summary_product_item.t list ->
-  ?format:Summary_deprecated_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get time series distribution of network traffic by dimension.

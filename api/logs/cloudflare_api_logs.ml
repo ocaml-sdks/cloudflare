@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Query_get_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -16,8 +16,7 @@ module Query_get_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Query_get_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 let query_get ~account_or_zone ~account_or_zone_id ~query () =
@@ -27,7 +26,7 @@ let query_get ~account_or_zone ~account_or_zone_id ~query () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Query_get_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/logs/explorer/query/sql";
@@ -51,7 +50,7 @@ let query ~account_or_zone ~account_or_zone_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (Query_get_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/logs/explorer/query/sql";

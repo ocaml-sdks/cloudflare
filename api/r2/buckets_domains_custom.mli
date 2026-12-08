@@ -127,8 +127,8 @@ module List_custom_domains_legacy_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-list_legacy}. *)
-module List_legacy_cf_r2_jurisdiction : sig
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-list_legacy}, {!val-create_legacy}, {!val-delete_legacy}, {!val-list}, {!val-create}, {!val-get}, {!val-update} and {!val-delete}. *)
+module Cf_r2_jurisdiction : sig
   type t =
     | Default
     | Eu
@@ -385,7 +385,7 @@ end
 val list_legacy :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_legacy_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   List_custom_domains_legacy_response.t Cloudflare_runtime.op
 (** List Custom Domains of Bucket (Deprecated).
@@ -407,7 +407,7 @@ Deprecated: use {{:https://developers.cloudflare.com/api/resources/r2/subresourc
 val create_legacy :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_legacy_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   body:Add_custom_domain_legacy_request.t ->
   unit ->
   Custom_domain_legacy_response.t Cloudflare_runtime.op
@@ -431,7 +431,7 @@ val delete_legacy :
   account_id:string ->
   bucket_name:string ->
   domain:string ->
-  ?cf_r2_jurisdiction:List_legacy_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Custom_domain_legacy_response.t Cloudflare_runtime.op
 (** Remove Custom Domain From Bucket (Deprecated).
@@ -457,7 +457,7 @@ Deprecated: use {{:https://developers.cloudflare.com/api/resources/r2/subresourc
 val list :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_legacy_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   List_custom_domains_response.t Cloudflare_runtime.op
 (** List Custom Domains of Bucket.
@@ -475,7 +475,7 @@ Gets a list of all custom domains registered with an existing R2 bucket.
 val create :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_legacy_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   body:Add_custom_domain_request.t ->
   unit ->
   Add_custom_domain_response.t Cloudflare_runtime.op
@@ -495,7 +495,7 @@ val get :
   account_id:string ->
   bucket_name:string ->
   domain:string ->
-  ?cf_r2_jurisdiction:List_legacy_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Get_custom_domain_response.t Cloudflare_runtime.op
 (** Get Custom Domain Settings.
@@ -518,7 +518,7 @@ val update :
   account_id:string ->
   bucket_name:string ->
   domain:string ->
-  ?cf_r2_jurisdiction:List_legacy_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   body:Edit_custom_domain_request.t ->
   unit ->
   Edit_custom_domain_response.t Cloudflare_runtime.op
@@ -540,7 +540,7 @@ val delete :
   account_id:string ->
   bucket_name:string ->
   domain:string ->
-  ?cf_r2_jurisdiction:List_legacy_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   Remove_custom_domain_response.t Cloudflare_runtime.op
 (** Remove Custom Domain From Bucket.

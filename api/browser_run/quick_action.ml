@@ -1180,6 +1180,86 @@ let screenshot ~account_id ?cache_ttl ?browser ~body () =
     ~body:(Cloudflare_runtime.Json_body (Screenshot_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
+let screenshot_jpeg ~account_id ?cache_ttl ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/screenshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "image/jpeg") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Screenshot_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let screenshot_png ~account_id ?cache_ttl ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/screenshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "image/png") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Screenshot_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let screenshot_webp ~account_id ?cache_ttl ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/screenshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "image/webp") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Screenshot_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let screenshot_text ~account_id ?cache_ttl ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/screenshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "text/plain") ] ])
+    ~body:(Cloudflare_runtime.Json_body (Screenshot_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
 let snapshot ~account_id ?cache_ttl ?browser ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:

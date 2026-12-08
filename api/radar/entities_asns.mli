@@ -103,7 +103,7 @@ module List_order_by : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -542,7 +542,7 @@ val list :
   ?asn:string ->
   ?location:string ->
   ?order_by:List_order_by.t ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List autonomous systems.
@@ -576,7 +576,7 @@ val botnet_threat_feed :
   ?location:string ->
   ?asn:string list ->
   ?sort_order:Botnet_threat_feed_sort_order.t ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Botnet_threat_feed_result.t Cloudflare_runtime.op
 (** Get AS rankings by botnet threat feed activity.
@@ -608,10 +608,7 @@ Retrieves a ranked list of Autonomous Systems based on their presence in the Clo
 @param format Format in which results will be returned. *)
 
 val ip :
-  ip:string ->
-  ?format:List_format.t ->
-  unit ->
-  Ip_result.t Cloudflare_runtime.op
+  ip:string -> ?format:Format.t -> unit -> Ip_result.t Cloudflare_runtime.op
 (** Get AS details by IP address.
 
 Retrieves the requested autonomous system information based on IP address. Population estimates come from APNIC (refer to https://labs.apnic.net/?p=526).
@@ -629,7 +626,7 @@ Retrieves the requested autonomous system information based on IP address. Popul
 val get :
   asn:int ->
   ?include_confidence_level:bool ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get AS details by ASN.
@@ -649,10 +646,7 @@ Retrieves the requested autonomous system information. (A confidence level below
 @param format Format in which results will be returned. *)
 
 val as_set :
-  asn:int ->
-  ?format:List_format.t ->
-  unit ->
-  As_set_result.t Cloudflare_runtime.op
+  asn:int -> ?format:Format.t -> unit -> As_set_result.t Cloudflare_runtime.op
 (** Get IRR AS-SETs that an AS is a member of.
 
 Retrieves Internet Routing Registry AS-SETs that an AS is a member of.
@@ -670,7 +664,7 @@ Retrieves Internet Routing Registry AS-SETs that an AS is a member of.
 val rel :
   asn:int ->
   ?asn2:int ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Rel_result.t Cloudflare_runtime.op
 (** Get AS-level relationships by ASN.

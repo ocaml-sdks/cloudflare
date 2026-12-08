@@ -33,8 +33,8 @@ Example: [admin.example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-get}. *)
-module Get_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-get} and {!val-update}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -66,7 +66,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val get :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Settings.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -81,7 +81,7 @@ List all mTLS hostname settings for this account or zone.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val update :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Update_body.t ->
   unit ->

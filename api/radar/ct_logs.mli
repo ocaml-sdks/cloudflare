@@ -110,7 +110,7 @@ module List_result : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -323,7 +323,7 @@ end
 val list :
   ?limit:int ->
   ?offset:int ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List certificate logs.
@@ -344,7 +344,7 @@ Retrieves a list of certificate logs.
 
 val get :
   log_slug:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get certificate log details.

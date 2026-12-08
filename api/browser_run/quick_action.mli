@@ -635,6 +635,106 @@ Takes a screenshot of a webpage from provided URL or HTML. Control page loading 
 
 @param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
 
+val screenshot_jpeg :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Screenshot_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get screenshot.
+
+Asks for the response as [image/jpeg] (the request's [Accept]).
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val screenshot_png :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Screenshot_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get screenshot.
+
+Asks for the response as [image/png] (the request's [Accept]).
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val screenshot_webp :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Screenshot_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get screenshot.
+
+Asks for the response as [image/webp] (the request's [Accept]).
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
+val screenshot_text :
+  account_id:string ->
+  ?cache_ttl:float ->
+  ?browser:string ->
+  body:Screenshot_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get screenshot.
+
+Asks for the response as [text/plain] (the request's [Accept]).
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with [gotoOptions] and [waitFor*] options. Customize screenshots with [viewport], [fullPage], [clip] and others.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/screenshot]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param browser Rendering backend. Set to [kitesurf] to use Kitesurf (beta). *)
+
 val snapshot :
   account_id:string ->
   ?cache_ttl:float ->

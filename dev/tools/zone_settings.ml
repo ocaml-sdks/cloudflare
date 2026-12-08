@@ -11,7 +11,7 @@ let token () =
 
 let () =
   let auth = Cloudflare_runtime.Token (token ()) in
-  match Lwt_main.run (Cloudflare_lwt.run ~auth (S.list ~zone_id:Sys.argv.(1) ())) with
+  match Lwt_main.run (Cloudflare_lwt.run (Cloudflare_lwt.Client.make auth) (S.list ~zone_id:Sys.argv.(1) ())) with
   | items ->
       let others = List.filter (fun (i : S.List_result_item.t) -> match i.id with Other _ -> true | _ -> false) items in
       Printf.printf "%d settings decoded; %d as Other (no alternative matched)\n" (List.length items) (List.length others);

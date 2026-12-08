@@ -1,0 +1,5 @@
+; Workers KV over the REST API, with Lwt.
+(library
+ (name cloudflare_kv_lwt)
+ (public_name cloudflare-services-lwt.kv)
+ (libraries cloudflare_services_rest cloudflare_kv cloudflare_lwt cloudflare_runtime lwt))

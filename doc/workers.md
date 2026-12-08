@@ -207,7 +207,7 @@ secret `CLOUDFLARE_API_TOKEN`, and lists the zones of the account:
 let zones _req env _ctx =
   let open Lwt.Syntax in
   let client = Cloudflare_lwt.Client.from_env ~getenv:(Cloudflare_worker.var env) () in
-  let+ zones = Cloudflare_lwt.Client.all client (Cloudflare_api_zones.list ()) in
+  let+ zones = Cloudflare_lwt.all client (Cloudflare_api_zones.list ()) in
   Cloudflare_worker.Response.text
     (String.concat "\n" (List.map (fun (z : Cloudflare_api_zones.Zone.t) -> z.name) zones))
 ```

@@ -81,6 +81,27 @@ Shows details for unsubscribing an email address from a notification policy.
 
 @param policy_id The unique identifier of a notification policy *)
 
+val details_html :
+  account_id:string ->
+  policy_id:string ->
+  email:string ->
+  token:string ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Show email unsubscribe details.
+
+Asks for the response as [text/html] (the request's [Accept]).
+
+Shows details for unsubscribing an email address from a notification policy.
+
+{b Request:} [GET /accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe]
+
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Zero Trust: PII Read, Notifications Write, Notifications Read, Account Settings Write, Account Settings Read.
+
+@param account_id The account id
+
+@param policy_id The unique identifier of a notification policy *)
+
 val unsubscribe :
   account_id:string ->
   policy_id:string ->
@@ -89,6 +110,25 @@ val unsubscribe :
   unit ->
   Unsubscribe_email_post.t Cloudflare_runtime.op
 (** Unsubscribe email from a Notification policy.
+
+Unsubscribes an email address from a notification policy.
+
+{b Request:} [POST /accounts/{account_id}/alerting/v3/policies/{policy_id}/email/unsubscribe]
+
+@param account_id The account id
+
+@param policy_id The unique identifier of a notification policy *)
+
+val unsubscribe_html :
+  account_id:string ->
+  policy_id:string ->
+  email:string ->
+  token:string ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Unsubscribe email from a Notification policy.
+
+Asks for the response as [text/html] (the request's [Accept]).
 
 Unsubscribes an email address from a notification policy.
 

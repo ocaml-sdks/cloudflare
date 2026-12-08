@@ -4,8 +4,8 @@
     An R2 {b bucket} holds {b objects}: byte strings, each under a key,
     with a content type and other metadata. A Worker reaches a bucket
     through its binding, [Cloudflare_worker.R2], and any program through
-    the REST API, with [Cloudflare_services_lwt.R2],
-    [Cloudflare_services_eio.R2] or [Cloudflare_services_async.R2]. Each
+    the REST API, with [Cloudflare_r2_lwt],
+    [Cloudflare_r2_eio] or [Cloudflare_r2_async]. Each
     implements {!module-type:S}, so code written against {!module-type:S}
     runs with any of them.
     {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}

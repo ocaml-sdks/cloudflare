@@ -121,6 +121,33 @@ Executes a SQL query against the analytics datasets available to the caller. SQL
 
 @param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
 
+val get_ndjson : query:string -> unit -> string Cloudflare_runtime.op
+(** Query analytics datasets.
+
+Asks for the response as [application/x-ndjson] (the request's [Accept]).
+
+Executes a SQL query against the analytics datasets available to the caller. SQL placeholders can be bound with query parameters named [param_<name>], such as [param_status=404] for [$status]. A trailing [FORMAT JSON], [FORMAT JSONEachRow], [FORMAT TabSeparated], or [FORMAT TSV] is supported for all datasets. Without FORMAT, each backend retains its existing default JSON response.
+
+{b Request:} [GET /analytics/sql]
+
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
+
+val get_tab_separated_values :
+  query:string -> unit -> string Cloudflare_runtime.op
+(** Query analytics datasets.
+
+Asks for the response as [text/tab-separated-values] (the request's [Accept]).
+
+Executes a SQL query against the analytics datasets available to the caller. SQL placeholders can be bound with query parameters named [param_<name>], such as [param_status=404] for [$status]. A trailing [FORMAT JSON], [FORMAT JSONEachRow], [FORMAT TabSeparated], or [FORMAT TSV] is supported for all datasets. Without FORMAT, each backend retains its existing default JSON response.
+
+{b Request:} [GET /analytics/sql]
+
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
+
 (** {1 Subgroups} *)
 
 module Accounts = Sql_accounts

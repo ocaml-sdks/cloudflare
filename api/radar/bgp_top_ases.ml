@@ -88,14 +88,14 @@ module Get_update_type_item = struct
       Jsont.string
 end
 
-module Get_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Prefixes_result_asns_item = struct
@@ -177,7 +177,7 @@ let get ?limit ?name ?date_range ?date_start ?date_end ?asn ?prefix ?update_type
            Cloudflare_runtime.Query.opt_list "prefix" Stdlib.Fun.id prefix;
            Cloudflare_runtime.Query.opt_list "updateType"
              Get_update_type_item.to_string update_type;
-           Cloudflare_runtime.Query.opt "format" Get_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -192,7 +192,7 @@ let prefixes ?country ?limit ?format () =
          [
            Cloudflare_runtime.Query.opt "country" Stdlib.Fun.id country;
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
-           Cloudflare_runtime.Query.opt "format" Get_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

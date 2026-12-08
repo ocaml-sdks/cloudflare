@@ -374,8 +374,8 @@ let get ~account_id ~namespace_id ~key_name () =
          ])
     ~response:Cloudflare_runtime.Text ()
 
-let put ~account_id ~namespace_id ~key_name ?expiration ?expiration_ttl ~body ()
-    =
+let put ~account_id ~namespace_id ~key_name ?expiration ?expiration_ttl
+    ?(content_type = "application/octet-stream") ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -395,9 +395,7 @@ let put ~account_id ~namespace_id ~key_name ?expiration ?expiration_ttl ~body ()
            Cloudflare_runtime.Query.opt "expiration_ttl"
              Cloudflare_runtime.Query.float expiration_ttl;
          ])
-    ~body:
-      (Cloudflare_runtime.Raw_body
-         { content_type = "application/octet-stream"; data = body })
+    ~body:(Cloudflare_runtime.Raw_body { content_type; data = body })
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None

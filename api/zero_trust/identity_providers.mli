@@ -1533,8 +1533,8 @@ module List_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -1597,7 +1597,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?scim_enabled:string ->
   ?page:int ->
@@ -1621,7 +1621,7 @@ Lists all configured identity providers.
 @param per_page Number of results per page. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Identity_providers.t ->
   unit ->
@@ -1637,7 +1637,7 @@ Adds a new identity provider to Access.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   identity_provider_id:string ->
   unit ->
@@ -1655,7 +1655,7 @@ Fetches a configured identity provider.
 @param identity_provider_id UUID. *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   identity_provider_id:string ->
   body:Identity_providers.t ->
@@ -1674,7 +1674,7 @@ Updates a configured identity provider.
 @param identity_provider_id UUID. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   identity_provider_id:string ->
   unit ->

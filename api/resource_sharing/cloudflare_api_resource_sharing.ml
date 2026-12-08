@@ -348,14 +348,14 @@ module List_direction = struct
     Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_include_tags_from = struct
+module Include_tags_from = struct
   type t = Api | Mirror | Other of string
 
   let of_string = function "api" -> Api | "mirror" -> Mirror | s -> Other s
   let to_string = function Api -> "api" | Mirror -> "mirror" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_include_tags_from" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Include_tags_from" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -514,7 +514,7 @@ let list ~account_id ?status ?kind ?target_type ?resource_types ?order
            Cloudflare_runtime.Query.opt "include_recipient_counts"
              Stdlib.string_of_bool include_recipient_counts;
            Cloudflare_runtime.Query.opt "include_tags_from"
-             List_include_tags_from.to_string include_tags_from;
+             Include_tags_from.to_string include_tags_from;
            Cloudflare_runtime.Query.opt_list "tag" Stdlib.Fun.id tag;
          ])
     ~paging:
@@ -563,7 +563,7 @@ let get ~account_id ~share_id ?include_resources ?include_recipient_counts
            Cloudflare_runtime.Query.opt "include_recipient_counts"
              Stdlib.string_of_bool include_recipient_counts;
            Cloudflare_runtime.Query.opt "include_tags_from"
-             List_include_tags_from.to_string include_tags_from;
+             Include_tags_from.to_string include_tags_from;
          ])
     ~response:
       (Cloudflare_runtime.Json

@@ -3,8 +3,8 @@
 
     A Worker reaches a database through its binding, [Cloudflare_worker.D1],
     and any program through the REST API, with
-    [Cloudflare_services_lwt.D1], [Cloudflare_services_eio.D1] or
-    [Cloudflare_services_async.D1]. Each implements {!module-type:S}, so
+    [Cloudflare_d1_lwt], [Cloudflare_d1_eio] or
+    [Cloudflare_d1_async]. Each implements {!module-type:S}, so
     code written against {!module-type:S} runs with any of them.
     {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     shows how.

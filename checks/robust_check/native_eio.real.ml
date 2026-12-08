@@ -40,7 +40,7 @@ let () =
     let on_retry ~attempt ~delay e = retries := Printf.sprintf "#%d after %.2fs (%s)" attempt delay (Format.asprintf "%a" R.pp_error e) :: !retries in
     let t0 = now () in
     let outcome =
-      try Printf.sprintf "ok, server saw %d request(s)" ((if via_client then Cloudflare_eio.Client.run ~on_retry (Cloudflare_eio.Client.from_env ~getenv:(getenv base_url) ?timeout ?retry ?user_agent client) op else Cloudflare_eio.run ~base_url ?timeout ?retry ~on_retry ?user_agent ~auth client op))
+      try Printf.sprintf "ok, server saw %d request(s)" ((if via_client then Cloudflare_eio.run ~on_retry (Cloudflare_eio.Client.from_env ~getenv:(getenv base_url) ?timeout ?retry ?user_agent client) op else Cloudflare_eio.run ?timeout ?retry ~on_retry (Cloudflare_eio.Client.make ~base_url ?user_agent auth client) op))
       with R.Error e -> Format.asprintf "error: %a" R.pp_error e
     in
     Printf.printf "%-34s %-45s %.1fs\n%!" name outcome (now () -. t0);
@@ -51,8 +51,8 @@ let () =
   case "Client.from_env, User-Agent" ~via_client:true ~user_agent:"robust-check/1" "/ua";
   let events = ref [] in
   let c = Cloudflare_eio.Client.make ~base_url ~log:(fun e -> events := e :: !events) (R.Token "unused") client in
-  ignore (Cloudflare_services_eio.Kv.get (Cloudflare_services_eio.Kv.v ~account_id:"acc" ~namespace_id:id c) "key");
+  ignore (Cloudflare_kv_eio.get (Cloudflare_kv_eio.v ~account_id:"acc" ~namespace_id:id c) "key");
   ignore
-    (Cloudflare_services_eio.R2.get_stream (Cloudflare_services_eio.R2.v ~account_id:"acc" ~bucket:id c) "key" (fun _ body ->
+    (Cloudflare_r2_eio.get_stream (Cloudflare_r2_eio.v ~account_id:"acc" ~bucket:id c) "key" (fun _ body ->
          Eio.Buf_read.(parse_exn take_all) body ~max_size:1_000_000));
   print_endline (services_summary ~base_url (List.rev !events))

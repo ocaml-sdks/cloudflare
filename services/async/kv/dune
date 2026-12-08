@@ -1,0 +1,5 @@
+; Workers KV over the REST API, with Async.
+(library
+ (name cloudflare_kv_async)
+ (public_name cloudflare-services-async.kv)
+ (libraries cloudflare_services_rest cloudflare_kv cloudflare_async cloudflare_runtime async_kernel))

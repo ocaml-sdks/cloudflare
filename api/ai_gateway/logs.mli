@@ -168,7 +168,7 @@ module List_filters_item_value_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [filters] parameter of {!val-list}. *)
+(** Type of the [filters] parameter of {!val-list} and {!val-delete}. *)
 module List_filters_item : sig
   type t = {
     key : List_filters_item_key.t;

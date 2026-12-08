@@ -161,14 +161,14 @@ module Ases_sort_order = struct
     Jsont.map ~kind:"Ases_sort_order" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Ases_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ases_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Moas_result_meta = struct
@@ -718,7 +718,7 @@ let ases ?location ?limit ?sort_by ?sort_order ?format () =
            Cloudflare_runtime.Query.opt "sortBy" Ases_sort_by.to_string sort_by;
            Cloudflare_runtime.Query.opt "sortOrder" Ases_sort_order.to_string
              sort_order;
-           Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -735,7 +735,7 @@ let moas ?origin ?prefix ?invalid_only ?format () =
            Cloudflare_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
            Cloudflare_runtime.Query.opt "invalid_only" Stdlib.string_of_bool
              invalid_only;
-           Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -754,7 +754,7 @@ let pfx2as ?prefix ?origin ?rpki_status ?longest_prefix_match ?format () =
              Pfx2as_rpki_status.to_string rpki_status;
            Cloudflare_runtime.Query.opt "longestPrefixMatch"
              Stdlib.string_of_bool longest_prefix_match;
-           Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -768,7 +768,7 @@ let realtime ?prefix ?format () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "prefix" Stdlib.Fun.id prefix;
-           Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -783,7 +783,7 @@ let stats ?asn ?location ?format () =
          [
            Cloudflare_runtime.Query.opt "asn" Stdlib.string_of_int asn;
            Cloudflare_runtime.Query.opt "location" Stdlib.Fun.id location;
-           Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

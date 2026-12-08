@@ -742,14 +742,14 @@ module Dnssec_response_code_item = struct
       Jsont.string
 end
 
-module Dnssec_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dnssec_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Edns_result = Dnssec_result
@@ -890,7 +890,7 @@ let dnssec ?name ?date_range ?date_start ?date_end ?location ?continent
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Dnssec_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -921,7 +921,7 @@ let edns ?name ?date_range ?date_start ?date_end ?location ?continent
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Dnssec_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -952,7 +952,7 @@ let ip_version ?name ?date_range ?date_start ?date_end ?location ?continent
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Dnssec_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -981,7 +981,7 @@ let protocol ?name ?date_range ?date_start ?date_end ?location ?continent
              query_type;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Dnssec_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1010,7 +1010,7 @@ let query_type ?name ?date_range ?date_start ?date_end ?location ?continent
              Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1041,7 +1041,7 @@ let response_codes ?name ?date_range ?date_start ?date_end ?location ?continent
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

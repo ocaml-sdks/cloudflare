@@ -424,7 +424,7 @@ module Dnssec_result = struct
   let make ~meta ~serie_0 () = { meta; serie_0 }
 end
 
-module Dnssec_agg_interval = struct
+module Agg_interval = struct
   type t = M15m | M1h | M1d | M1w | Other of string
 
   let of_string = function
@@ -442,8 +442,7 @@ module Dnssec_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dnssec_agg_interval" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Agg_interval" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Dnssec_query_type_item = struct
@@ -819,14 +818,14 @@ module Dnssec_response_code_item = struct
       Jsont.string
 end
 
-module Dnssec_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dnssec_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Edns_result = Dnssec_result
@@ -988,8 +987,8 @@ let dnssec ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Dnssec_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1007,7 +1006,7 @@ let dnssec ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Dnssec_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1021,8 +1020,8 @@ let edns ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Dnssec_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1040,7 +1039,7 @@ let edns ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Dnssec_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1055,8 +1054,8 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Dnssec_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1074,7 +1073,7 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Dnssec_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1089,8 +1088,8 @@ let protocol ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Dnssec_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1106,7 +1105,7 @@ let protocol ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              query_type;
            Cloudflare_runtime.Query.opt_list "responseCode"
              Dnssec_response_code_item.to_string response_code;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1121,8 +1120,8 @@ let query_type ?agg_interval ?name ?date_range ?date_start ?date_end ?location
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Dnssec_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1138,7 +1137,7 @@ let query_type ?agg_interval ?name ?date_range ?date_start ?date_end ?location
              Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1154,8 +1153,8 @@ let response_codes ?agg_interval ?name ?date_range ?date_start ?date_end
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Dnssec_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -1173,7 +1172,7 @@ let response_codes ?agg_interval ?name ?date_range ?date_start ?date_end
              Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Dnssec_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

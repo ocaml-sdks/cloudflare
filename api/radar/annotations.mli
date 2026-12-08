@@ -391,7 +391,7 @@ module List_tags_item : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -493,7 +493,7 @@ val list :
   ?ca:string ->
   ?log:string ->
   ?bot:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** Get latest annotations.
@@ -547,10 +547,7 @@ Retrieves the latest annotations.
 @param format Format in which results will be returned. *)
 
 val get :
-  id:string ->
-  ?format:List_format.t ->
-  unit ->
-  Get_result.t Cloudflare_runtime.op
+  id:string -> ?format:Format.t -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get annotation by ID.
 
 Retrieves a single annotation by ID.

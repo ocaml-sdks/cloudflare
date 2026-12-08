@@ -11,7 +11,7 @@
 open Cloudflare_worker
 
 module Binding_check = Check.Make (Cloudflare_worker.Kv)
-module Rest_check = Check.Make (Cloudflare_services_lwt.Kv)
+module Rest_check = Check.Make (Cloudflare_kv_lwt)
 
 type info = { greeting : string; path : string }
 
@@ -28,7 +28,7 @@ let fetch req env ctx =
       match (Request.query req "account", Request.query req "namespace", Request.header req "authorization") with
       | Some account_id, Some namespace_id, Some a when String.starts_with ~prefix:"Bearer " a ->
           let auth = Cloudflare_runtime.Token (String.sub a 7 (String.length a - 7)) in
-          Lwt.map Response.text (Rest_check.run (Cloudflare_services_lwt.Kv.v ~account_id ~namespace_id (Cloudflare_lwt.Client.make auth)))
+          Lwt.map Response.text (Rest_check.run (Cloudflare_kv_lwt.v ~account_id ~namespace_id (Cloudflare_lwt.Client.make auth)))
       | _ -> Lwt.return (Response.text ~status:400 "need ?account=&namespace= and a Bearer token\n"))
   | "/hello" -> Lwt.return (Response.text (Env.greeting env ^ "\n"))
   | "/json" -> Lwt.return (Response.json info_jsont { greeting = Env.greeting env; path = Request.path req })

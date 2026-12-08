@@ -1,8 +1,8 @@
 #!/bin/sh
 # gen/update-spec.sh [REV]: update gen/spec/openapi.json to cloudflare/api-schemas
 # at REV (a commit, default: the latest on main), regenerate api/, and print
-# what changed in the interfaces (dev/tools/api_diff: operations and types
-# removed or added, per group). Review the changes with git diff, then
+# what changed in the interfaces (openapi-gen-diff, from openapi-gen:
+# modules, values and types removed or added). Review the changes with git diff, then
 # commit gen/spec and api/ together.
 set -eu
 cd "$(dirname "$0")/.."
@@ -21,5 +21,12 @@ curl -sfL "https://raw.githubusercontent.com/$REPO/$SHA/openapi.json" -o gen/spe
 mv gen/spec/openapi.json.new gen/spec/openapi.json
 echo "$REPO@$SHORT ($DATE)" > gen/spec/VERSION
 ./gen/gen-api.sh
-dune build ./dev/tools/api_diff.exe
-./_build/default/dev/tools/api_diff.exe "$OLD/api" api
+# openapi-gen-diff: from a checkout linked as openapi-gen, or else
+# installed.
+if [ -d openapi-gen/gen/diff ]; then
+  dune build ./openapi-gen/gen/diff/openapi_gen_diff.exe
+  DIFF=./_build/default/openapi-gen/gen/diff/openapi_gen_diff.exe
+else
+  DIFF=openapi-gen-diff
+fi
+"$DIFF" -name REST "$OLD/api" api

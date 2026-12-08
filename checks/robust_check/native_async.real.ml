@@ -39,7 +39,7 @@ let main () =
     let retries = ref [] in
     let on_retry ~attempt ~delay e = retries := Printf.sprintf "#%d after %.2fs (%s)" attempt delay (Format.asprintf "%a" R.pp_error e) :: !retries in
     let t0 = Unix.gettimeofday () in
-    let* r = Monitor.try_with ~extract_exn:true (fun () -> (if via_client then Cloudflare_async.Client.run ~on_retry (Cloudflare_async.Client.from_env ~getenv:(getenv base_url) ?timeout ?retry ?user_agent ()) op else Cloudflare_async.run ~base_url ?timeout ?retry ~on_retry ?user_agent ~auth op)) in
+    let* r = Monitor.try_with ~extract_exn:true (fun () -> (if via_client then Cloudflare_async.run ~on_retry (Cloudflare_async.Client.from_env ~getenv:(getenv base_url) ?timeout ?retry ?user_agent ()) op else Cloudflare_async.run ?timeout ?retry ~on_retry (Cloudflare_async.Client.make ~base_url ?user_agent auth) op)) in
     let outcome =
       match r with
       | Ok h -> Printf.sprintf "ok, server saw %d request(s)" h
@@ -55,8 +55,8 @@ let main () =
   let* () = case "Client.from_env, User-Agent" ~via_client:true ~user_agent:"robust-check/1" "/ua" in
   let events = ref [] in
   let c = Cloudflare_async.Client.make ~base_url ~log:(fun e -> events := e :: !events) (R.Token "unused") in
-  let* _ = Cloudflare_services_async.Kv.get (Cloudflare_services_async.Kv.v ~account_id:"acc" ~namespace_id:id c) "key" in
-  let* s = Cloudflare_services_async.R2.get_stream (Cloudflare_services_async.R2.v ~account_id:"acc" ~bucket:id c) "key" in
+  let* _ = Cloudflare_kv_async.get (Cloudflare_kv_async.v ~account_id:"acc" ~namespace_id:id c) "key" in
+  let* s = Cloudflare_r2_async.get_stream (Cloudflare_r2_async.v ~account_id:"acc" ~bucket:id c) "key" in
   let* () = match s with Some (_, d) -> Pipe.drain d.body | None -> Deferred.unit in
   print_endline (services_summary ~base_url (List.rev !events));
   Deferred.unit

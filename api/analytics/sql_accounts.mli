@@ -242,12 +242,78 @@ Executes a SQL query scoped to the account in the path. An accountTag predicate 
 
 @param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
 
+val get_ndjson :
+  account_id:string -> query:string -> unit -> string Cloudflare_runtime.op
+(** Query analytics datasets.
+
+Asks for the response as [application/x-ndjson] (the request's [Accept]).
+
+Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+
+{b Request:} [GET /accounts/{account_id}/analytics/sql]
+
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@param account_id 32-character hexadecimal account identifier (account tag).
+
+@param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
+
+val get_tab_separated_values :
+  account_id:string -> query:string -> unit -> string Cloudflare_runtime.op
+(** Query analytics datasets.
+
+Asks for the response as [text/tab-separated-values] (the request's [Accept]).
+
+Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+
+{b Request:} [GET /accounts/{account_id}/analytics/sql]
+
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@param account_id 32-character hexadecimal account identifier (account tag).
+
+@param query SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset. *)
+
 val post :
   account_id:string ->
   body:Sql_query_request.t ->
   unit ->
   Post_response.t Cloudflare_runtime.op
 (** Query analytics datasets.
+
+Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+
+{b Request:} [POST /accounts/{account_id}/analytics/sql]
+
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@param account_id 32-character hexadecimal account identifier (account tag). *)
+
+val post_ndjson :
+  account_id:string ->
+  body:Sql_query_request.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Query analytics datasets.
+
+Asks for the response as [application/x-ndjson] (the request's [Accept]).
+
+Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+
+{b Request:} [POST /accounts/{account_id}/analytics/sql]
+
+{b Accepted API token permissions} (at least one required){b :} Account Analytics Read.
+
+@param account_id 32-character hexadecimal account identifier (account tag). *)
+
+val post_tab_separated_values :
+  account_id:string ->
+  body:Sql_query_request.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Query analytics datasets.
+
+Asks for the response as [text/tab-separated-values] (the request's [Accept]).
 
 Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
 

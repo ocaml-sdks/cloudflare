@@ -84,8 +84,8 @@ module Scans_list_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list} and {!val-start}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -179,7 +179,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Scans_list_response.t Cloudflare_runtime.op
@@ -194,7 +194,7 @@ Returns the most recent on-demand scans for the account or zone, up to a maximum
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val start :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:New_scan_request.t ->
   unit ->

@@ -231,7 +231,7 @@ module Browser_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [botClass] parameter of {!val-browser}. *)
+(** Type of the [botClass] parameter of {!val-browser} and {!val-browser_family}. *)
 module Browser_bot_class_item : sig
   type t =
     | LIKELY_AUTOMATED
@@ -248,7 +248,7 @@ module Browser_bot_class_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [deviceType] parameter of {!val-browser}. *)
+(** Type of the [deviceType] parameter of {!val-browser} and {!val-browser_family}. *)
 module Browser_device_type_item : sig
   type t =
     | DESKTOP
@@ -266,7 +266,7 @@ module Browser_device_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpProtocol] parameter of {!val-browser}. *)
+(** Type of the [httpProtocol] parameter of {!val-browser} and {!val-browser_family}. *)
 module Browser_http_protocol_item : sig
   type t =
     | HTTP
@@ -283,7 +283,7 @@ module Browser_http_protocol_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpVersion] parameter of {!val-browser}. *)
+(** Type of the [httpVersion] parameter of {!val-browser} and {!val-browser_family}. *)
 module Browser_http_version_item : sig
   type t =
     | Httpv1
@@ -301,7 +301,7 @@ module Browser_http_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-browser}. *)
+(** Type of the [ipVersion] parameter of {!val-browser} and {!val-browser_family}. *)
 module Browser_ip_version_item : sig
   type t =
     | Ipv4
@@ -318,7 +318,7 @@ module Browser_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [os] parameter of {!val-browser}. *)
+(** Type of the [os] parameter of {!val-browser} and {!val-browser_family}. *)
 module Browser_os_item : sig
   type t =
     | WINDOWS
@@ -340,7 +340,7 @@ module Browser_os_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [tlsVersion] parameter of {!val-browser}. *)
+(** Type of the [tlsVersion] parameter of {!val-browser} and {!val-browser_family}. *)
 module Browser_tls_version_item : sig
   type t =
     | Tlsv1_0
@@ -380,7 +380,7 @@ module Browser_browser_family_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Browser_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -421,7 +421,7 @@ val browser :
   ?os:Browser_os_item.t list ->
   ?tls_version:Browser_tls_version_item.t list ->
   ?browser_family:Browser_browser_family_item.t list ->
-  ?format:Browser_format.t ->
+  ?format:Format.t ->
   unit ->
   Browser_result.t Cloudflare_runtime.op
 (** Get top user agents by HTTP requests.
@@ -489,7 +489,7 @@ val browser_family :
   ?ip_version:Browser_ip_version_item.t list ->
   ?os:Browser_os_item.t list ->
   ?tls_version:Browser_tls_version_item.t list ->
-  ?format:Browser_format.t ->
+  ?format:Format.t ->
   unit ->
   Browser_family_result.t Cloudflare_runtime.op
 (** Get top user agent families by HTTP requests.

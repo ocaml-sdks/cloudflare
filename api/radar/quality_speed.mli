@@ -264,7 +264,7 @@ module Histogram_metric_group : sig
 end
 
 (** Format in which results will be returned. *)
-module Histogram_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -379,7 +379,7 @@ val histogram :
   ?continent:string list ->
   ?bucket_size:int ->
   ?metric_group:Histogram_metric_group.t ->
-  ?format:Histogram_format.t ->
+  ?format:Format.t ->
   unit ->
   Histogram_result.t Cloudflare_runtime.op
 (** Get speed tests histogram.
@@ -414,7 +414,7 @@ val summary :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?format:Histogram_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get speed tests summary.

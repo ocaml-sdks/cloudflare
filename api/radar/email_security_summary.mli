@@ -254,7 +254,7 @@ module Arc_dkim_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [tlsVersion] parameter of {!val-arc}. *)
+(** Type of the [tlsVersion] parameter of {!val-arc}, {!val-dkim}, {!val-dmarc}, {!val-malicious}, {!val-spam}, {!val-spf}, {!val-spoof} and {!val-threat_category}. *)
 module Arc_tls_version_item : sig
   type t =
     | Tlsv1_0
@@ -274,7 +274,7 @@ module Arc_tls_version_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Arc_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -510,7 +510,7 @@ val arc :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Arc_result.t Cloudflare_runtime.op
 (** Get email ARC validation summary.
@@ -552,7 +552,7 @@ val dkim :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Dkim_result.t Cloudflare_runtime.op
 (** Get email DKIM validation summary.
@@ -594,7 +594,7 @@ val dmarc :
   ?dkim:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Dmarc_result.t Cloudflare_runtime.op
 (** Get email DMARC validation summary.
@@ -637,7 +637,7 @@ val malicious :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Malicious_result.t Cloudflare_runtime.op
 (** Get email malicious classification summary.
@@ -682,7 +682,7 @@ val spam :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Spam_result.t Cloudflare_runtime.op
 (** Get email spam classification summary.
@@ -726,7 +726,7 @@ val spf :
   ?dkim:Arc_dkim_item.t list ->
   ?dmarc:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Spf_result.t Cloudflare_runtime.op
 (** Get email SPF validation summary.
@@ -769,7 +769,7 @@ val spoof :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Spoof_result.t Cloudflare_runtime.op
 (** Get email spoof classification summary.
@@ -814,7 +814,7 @@ val threat_category :
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Threat_category_result.t Cloudflare_runtime.op
 (** Get email threat category summary.
@@ -858,7 +858,7 @@ val tls_version :
   ?dkim:Arc_dkim_item.t list ->
   ?dmarc:Arc_dkim_item.t list ->
   ?spf:Arc_dkim_item.t list ->
-  ?format:Arc_format.t ->
+  ?format:Format.t ->
   unit ->
   Tls_version_result.t Cloudflare_runtime.op
 (** Get email TLS version summary.

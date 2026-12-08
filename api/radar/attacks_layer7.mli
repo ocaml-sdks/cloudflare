@@ -222,7 +222,7 @@ module Summary_result : sig
 end
 
 (** Specifies the attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | AS_CATEGORY
     | HTTP_METHOD
@@ -244,7 +244,7 @@ module Summary_dimension : sig
   (** JSON codec. *)
 end
 
-(** Type of the [asCategory] parameter of {!val-summary}. *)
+(** Type of the [asCategory] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_as_category_item : sig
   type t =
     | ACCESS_ISP
@@ -263,7 +263,7 @@ module Summary_as_category_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-summary}. *)
+(** Type of the [ipVersion] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_ip_version_item : sig
   type t =
     | Ipv4
@@ -280,7 +280,7 @@ module Summary_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpVersion] parameter of {!val-summary}. *)
+(** Type of the [httpVersion] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_http_version_item : sig
   type t =
     | Httpv1
@@ -298,7 +298,7 @@ module Summary_http_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpMethod] parameter of {!val-summary}. *)
+(** Type of the [httpMethod] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_http_method_item : sig
   type t =
     | GET
@@ -359,7 +359,7 @@ module Summary_http_method_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [mitigationProduct] parameter of {!val-summary}. *)
+(** Type of the [mitigationProduct] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_mitigation_product_item : sig
   type t =
     | DDOS
@@ -382,7 +382,7 @@ module Summary_mitigation_product_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -477,7 +477,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -564,7 +564,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -578,7 +578,7 @@ val summary :
   ?http_method:Summary_http_method_item.t list ->
   ?mitigation_product:Summary_mitigation_product_item.t list ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks summary by dimension.
@@ -622,7 +622,7 @@ Retrieves the distribution of layer 7 attacks by the specified dimension.
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -636,7 +636,7 @@ val timeseries :
   ?http_version:Summary_http_version_item.t list ->
   ?http_method:Summary_http_method_item.t list ->
   ?mitigation_product:Summary_mitigation_product_item.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks time series.
@@ -680,8 +680,8 @@ Retrieves layer 7 attacks over time.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -696,7 +696,7 @@ val timeseries_groups :
   ?mitigation_product:Summary_mitigation_product_item.t list ->
   ?normalization:Timeseries_groups_normalization.t ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks time series grouped by dimension.

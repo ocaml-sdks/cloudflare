@@ -223,7 +223,7 @@ module Http_method_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-http_method}. *)
+(** Type of the [ipVersion] parameter of {!val-http_method}, {!val-http_version}, {!val-industry}, {!val-managed_rules}, {!val-mitigation_product} and {!val-vertical}. *)
 module Http_method_ip_version_item : sig
   type t =
     | Ipv4
@@ -240,7 +240,7 @@ module Http_method_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpVersion] parameter of {!val-http_method}. *)
+(** Type of the [httpVersion] parameter of {!val-http_method}, {!val-industry}, {!val-ip_version}, {!val-managed_rules}, {!val-mitigation_product} and {!val-vertical}. *)
 module Http_method_http_version_item : sig
   type t =
     | Httpv1
@@ -258,7 +258,7 @@ module Http_method_http_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [mitigationProduct] parameter of {!val-http_method}. *)
+(** Type of the [mitigationProduct] parameter of {!val-http_method}, {!val-http_version}, {!val-industry}, {!val-ip_version}, {!val-managed_rules} and {!val-vertical}. *)
 module Http_method_mitigation_product_item : sig
   type t =
     | DDOS
@@ -281,7 +281,7 @@ module Http_method_mitigation_product_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Http_method_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -327,7 +327,7 @@ module Http_version_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [httpMethod] parameter of {!val-http_version}. *)
+(** Type of the [httpMethod] parameter of {!val-http_version}, {!val-industry}, {!val-ip_version}, {!val-managed_rules}, {!val-mitigation_product} and {!val-vertical}. *)
 module Http_version_http_method_item : sig
   type t =
     | GET
@@ -510,7 +510,7 @@ val http_method :
   ?http_version:Http_method_http_version_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Http_method_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by HTTP method summary.
@@ -560,7 +560,7 @@ val http_version :
   ?ip_version:Http_method_ip_version_item.t list ->
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Http_version_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by HTTP version summary.
@@ -610,7 +610,7 @@ val industry :
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Industry_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by targeted industry summary.
@@ -662,7 +662,7 @@ val ip_version :
   ?http_version:Http_method_http_version_item.t list ->
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by IP version summary.
@@ -712,7 +712,7 @@ val managed_rules :
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Managed_rules_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by managed rules summary.
@@ -765,7 +765,7 @@ val mitigation_product :
   ?http_version:Http_method_http_version_item.t list ->
   ?http_method:Http_version_http_method_item.t list ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Mitigation_product_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by mitigation product summary.
@@ -817,7 +817,7 @@ val vertical :
   ?http_method:Http_version_http_method_item.t list ->
   ?mitigation_product:Http_method_mitigation_product_item.t list ->
   ?limit_per_group:int ->
-  ?format:Http_method_format.t ->
+  ?format:Format.t ->
   unit ->
   Vertical_result.t Cloudflare_runtime.op
 (** Get layer 7 attacks by targeted vertical summary.

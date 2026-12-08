@@ -416,14 +416,14 @@ module Origin_protocol_item = struct
       Jsont.string
 end
 
-module Origin_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Origin_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Target_result_top_0_item = struct
@@ -496,7 +496,7 @@ let origin ?limit ?name ?date_range ?date_start ?date_end ?location ?continent
              Origin_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
              Origin_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt "format" Origin_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -525,7 +525,7 @@ let target ?limit ?name ?date_range ?date_start ?date_end ?location ?continent
              Origin_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
              Origin_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt "format" Origin_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

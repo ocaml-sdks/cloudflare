@@ -187,7 +187,7 @@ module List_path : sig
 end
 
 (** For customer accounts, true enables descendant matching for namespaces. Paths always use exact matching. *)
-module List_recursive : sig
+module Recursive : sig
   type t =
     | True
     | False
@@ -204,7 +204,7 @@ module List_recursive : sig
 end
 
 (** Limits rules to the specified public visibility. *)
-module List_is_public : sig
+module Is_public : sig
   type t =
     | True
     | False
@@ -743,9 +743,9 @@ val list :
   account_id:string ->
   ?namespace:List_namespace.t ->
   ?path:List_path.t ->
-  ?recursive:List_recursive.t ->
+  ?recursive:Recursive.t ->
   ?search:string ->
-  ?is_public:List_is_public.t ->
+  ?is_public:Is_public.t ->
   ?limit:float ->
   ?offset:float ->
   unit ->
@@ -793,9 +793,9 @@ val search :
   account_id:string ->
   ?namespace:List_namespace.t ->
   ?path:List_path.t ->
-  ?recursive:List_recursive.t ->
+  ?recursive:Recursive.t ->
   ?search:string ->
-  ?is_public:List_is_public.t ->
+  ?is_public:Is_public.t ->
   ?limit:float ->
   ?offset:float ->
   query:string ->

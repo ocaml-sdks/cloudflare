@@ -3,7 +3,7 @@ opam-version: "2.0"
 synopsis:
   "Workers KV, R2, D1, Queues and Workers AI over the REST API, with Lwt"
 description:
-  "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-lwt: natively, or in Workers."
+  "The REST implementations of the interfaces of cloudflare-services, run with cloudflare-api-lwt: natively, or in Workers. One library per service: cloudflare-services-lwt.kv (Cloudflare_kv_lwt), .r2, .d1, .queues and .ai."
 maintainer: ["Jérôme Vouillon <jerome.vouillon@gmail.com>"]
 authors: ["Jérôme Vouillon"]
 license: "ISC"

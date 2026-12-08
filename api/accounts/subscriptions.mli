@@ -433,8 +433,8 @@ module Cancel_reason_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-get}. *)
-module Get_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-get} and {!val-create}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -603,7 +603,7 @@ Records a cancellation reason for an account subscription.
 @param subscription_identifier Subscription identifier tag. *)
 
 val get :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Subscription.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -620,7 +620,7 @@ Lists all of an account or zone's subscriptions.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val create :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Subscription_v2.t ->
   unit ->

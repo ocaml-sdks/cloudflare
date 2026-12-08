@@ -57,8 +57,8 @@ Example: [http://www.example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-get} and {!val-update}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -123,7 +123,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Custom_page.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -140,7 +140,7 @@ Lists all custom page configurations for an account or zone.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   identifier:Error_page_type.t ->
   unit ->
@@ -160,7 +160,7 @@ Returns the configuration for a custom page type.
 @param identifier Custom page type. *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   identifier:Error_page_type.t ->
   body:Update_body.t ->

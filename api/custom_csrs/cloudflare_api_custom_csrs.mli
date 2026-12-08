@@ -105,8 +105,8 @@ Example: [California]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -257,7 +257,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?page:float ->
   ?per_page:float ->
@@ -286,7 +286,7 @@ List all custom Certificate Signing Requests (CSRs) for an account or zone.
 @param direction The direction to sort by. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Custom_csr_create_request_2.t ->
   unit ->
@@ -304,7 +304,7 @@ Generate a new custom Certificate Signing Request (CSR) for an account or zone. 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   custom_csr_id:string ->
   unit ->
@@ -324,7 +324,7 @@ Retrieve details for a specific custom Certificate Signing Request (CSR).
 @param custom_csr_id Custom CSR identifier tag. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   custom_csr_id:string ->
   unit ->

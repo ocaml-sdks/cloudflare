@@ -252,7 +252,7 @@ module Model_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Model_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -271,7 +271,7 @@ module Model_agg_interval : sig
 end
 
 (** Format in which results will be returned. *)
-module Model_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -319,13 +319,13 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val model :
-  ?agg_interval:Model_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
   ?limit_per_group:int ->
-  ?format:Model_format.t ->
+  ?format:Format.t ->
   unit ->
   Model_result.t Cloudflare_runtime.op
 (** Get Workers AI models time series.
@@ -355,13 +355,13 @@ Retrieves the distribution of the number of inferences by model over time.
 @param format Format in which results will be returned. *)
 
 val task :
-  ?agg_interval:Model_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
   ?limit_per_group:int ->
-  ?format:Model_format.t ->
+  ?format:Format.t ->
   unit ->
   Task_result.t Cloudflare_runtime.op
 (** Get Workers AI tasks time series.

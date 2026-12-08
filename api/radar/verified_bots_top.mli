@@ -240,7 +240,7 @@ module Bots_result : sig
 end
 
 (** Format in which results will be returned. *)
-module Bots_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -303,7 +303,7 @@ val bots :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?format:Bots_format.t ->
+  ?format:Format.t ->
   unit ->
   Bots_result.t Cloudflare_runtime.op
 (** Get top verified bots by HTTP requests.
@@ -345,7 +345,7 @@ val categories :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?format:Bots_format.t ->
+  ?format:Format.t ->
   unit ->
   Categories_result.t Cloudflare_runtime.op
 (** Get top verified bot categories by HTTP requests.

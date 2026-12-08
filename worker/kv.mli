@@ -5,7 +5,7 @@
     a write can take a minute or more to be visible in other data
     centres. Values are
     byte strings. This module implements [Cloudflare_kv.Ext], which
-    [Cloudflare_services_lwt.Kv] also implements over the REST API, so
+    [Cloudflare_kv_lwt] also implements over the REST API, so
     code written against that interface runs in a Worker and natively.
     {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     has examples. *)

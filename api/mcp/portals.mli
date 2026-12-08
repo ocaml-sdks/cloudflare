@@ -81,8 +81,8 @@ module Tool_call_analytics_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [granularity] parameter of {!val-tool_call_analytics}. *)
-module Tool_call_analytics_granularity : sig
+(** Type of the [granularity] parameter of {!val-tool_call_analytics} and {!val-account_tool_call_analytics}. *)
+module Granularity : sig
   type t =
     | Daily
     | Monthly
@@ -98,8 +98,8 @@ module Tool_call_analytics_granularity : sig
   (** JSON codec. *)
 end
 
-(** Type of the [aggregate] parameter of {!val-tool_call_analytics}. *)
-module Tool_call_analytics_aggregate : sig
+(** Type of the [aggregate] parameter of {!val-tool_call_analytics} and {!val-account_tool_call_analytics}. *)
+module Aggregate : sig
   type t =
     | True
     | False
@@ -116,7 +116,7 @@ module Tool_call_analytics_aggregate : sig
 end
 
 (** Response status to count; 'all' counts every status *)
-module Tool_call_analytics_response_status : sig
+module Response_status : sig
   type t =
     | Success
     | Error
@@ -855,11 +855,11 @@ end
 val tool_call_analytics :
   account_id:string ->
   portal_id:string ->
-  ?granularity:Tool_call_analytics_granularity.t ->
-  ?aggregate:Tool_call_analytics_aggregate.t ->
+  ?granularity:Granularity.t ->
+  ?aggregate:Aggregate.t ->
   ?tz:string ->
   ?days:int ->
-  ?response_status:Tool_call_analytics_response_status.t ->
+  ?response_status:Response_status.t ->
   unit ->
   Tool_call_analytics_result.t Cloudflare_runtime.op
 (** Per-portal MCP tool-call timeseries.
@@ -878,11 +878,11 @@ Returns daily or monthly tool-call counts for a portal.
 
 val account_tool_call_analytics :
   account_id:string ->
-  ?granularity:Tool_call_analytics_granularity.t ->
-  ?aggregate:Tool_call_analytics_aggregate.t ->
+  ?granularity:Granularity.t ->
+  ?aggregate:Aggregate.t ->
   ?tz:string ->
   ?days:int ->
-  ?response_status:Tool_call_analytics_response_status.t ->
+  ?response_status:Response_status.t ->
   unit ->
   Account_tool_call_analytics_result.t Cloudflare_runtime.op
 (** Account-global MCP tool-call timeseries.

@@ -366,8 +366,8 @@ Example: [["023e105f4ecef8ad9ca31a8372d0c353"]]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-get}. *)
-module Get_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-get}, {!val-create}, {!val-update} and {!val-edit}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -693,7 +693,7 @@ module Edit_body = Update_body
     Each function returns an operation, which a runner sends. *)
 
 val get :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   unit ->
   Get_result.t Cloudflare_runtime.op
@@ -708,7 +708,7 @@ Returns the configuration for your Zero Trust organization.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val create :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Create_body.t ->
   unit ->
@@ -724,7 +724,7 @@ Sets up a Zero Trust organization for your account or zone.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val update :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Update_body.t ->
   unit ->
@@ -740,7 +740,7 @@ Updates the configuration for your Zero Trust organization.
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val edit :
-  account_or_zone:Get_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Edit_body.t ->
   unit ->

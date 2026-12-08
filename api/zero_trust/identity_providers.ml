@@ -2446,7 +2446,7 @@ module List_item = struct
     Jsont.map ~kind:"List_item" ~dec ~enc Jsont.json
 end
 
-module List_account_or_zone = struct
+module Account_or_zone = struct
   type t = Accounts | Zones | Other of string
 
   let of_string = function
@@ -2460,8 +2460,7 @@ module List_account_or_zone = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_account_or_zone" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Account_or_zone" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Identity_providers = struct
@@ -2790,7 +2789,7 @@ let list ~account_or_zone ~account_or_zone_id ?scim_enabled ?page ?per_page () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/identity_providers";
@@ -2821,7 +2820,7 @@ let create ~account_or_zone ~account_or_zone_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/identity_providers";
@@ -2839,7 +2838,7 @@ let get ~account_or_zone ~account_or_zone_id ~identity_provider_id () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/identity_providers/";
@@ -2857,7 +2856,7 @@ let update ~account_or_zone ~account_or_zone_id ~identity_provider_id ~body () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/identity_providers/";
@@ -2876,7 +2875,7 @@ let delete ~account_or_zone ~account_or_zone_id ~identity_provider_id () =
          [
            "/";
            Cloudflare_runtime.path_segment
-             (List_account_or_zone.to_string account_or_zone);
+             (Account_or_zone.to_string account_or_zone);
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/identity_providers/";

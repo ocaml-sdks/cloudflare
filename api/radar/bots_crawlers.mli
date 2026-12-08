@@ -222,7 +222,7 @@ module Summary_result : sig
 end
 
 (** Specifies the attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | CLIENT_TYPE
     | USER_AGENT
@@ -263,7 +263,7 @@ module Summary_client_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [responseStatusCategory] parameter of {!val-summary}. *)
+(** Type of the [responseStatusCategory] parameter of {!val-summary} and {!val-timeseries_groups}. *)
 module Summary_response_status_category_item : sig
   type t =
     | INFORMATIONAL
@@ -284,7 +284,7 @@ module Summary_response_status_category_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -421,7 +421,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -433,7 +433,7 @@ val summary :
   ?client_type:Summary_client_type_item.t list ->
   ?response_status:string list ->
   ?response_status_category:Summary_response_status_category_item.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get crawler HTTP request distribution by dimension.
@@ -473,7 +473,7 @@ Retrieves an aggregated summary of HTTP requests from crawlers, grouped by the s
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?agg_interval:Timeseries_groups_agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
@@ -487,7 +487,7 @@ val timeseries_groups :
   ?client_type:Summary_client_type_item.t list ->
   ?response_status:string list ->
   ?response_status_category:Summary_response_status_category_item.t list ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get time series of crawler HTTP request distribution by dimension.

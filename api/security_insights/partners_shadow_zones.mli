@@ -106,3 +106,26 @@ Lists domains discovered by the selected partner that are not in the account. Ba
 @param cursor Opaque cursor from the previous response's [result_info.cursor]. Omit for the first page.
 
 @param per_page Number of premium partner asset results per page. Values other than 1 must be a multiple of 5. *)
+
+val list_csv :
+  account_id:string ->
+  partner:string ->
+  ?cursor:string ->
+  ?per_page:int ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Lists Partner-Discovered Shadow Zones.
+
+Asks for the response as [text/csv] (the request's [Accept]).
+
+Lists domains discovered by the selected partner that are not in the account. Baseline accounts receive the total count only; premium accounts receive paginated items and may request CSV output.
+
+{b Request:} [GET /accounts/{account_id}/security-center/partners/{partner}/shadow-zones]
+
+@param account_id Identifier.
+
+@param partner The partner integration identifier.
+
+@param cursor Opaque cursor from the previous response's [result_info.cursor]. Omit for the first page.
+
+@param per_page Number of premium partner asset results per page. Values other than 1 must be a multiple of 5. *)

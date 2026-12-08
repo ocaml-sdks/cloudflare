@@ -140,14 +140,14 @@ module List_result = struct
   let make ~certificate_authorities () = { certificate_authorities }
 end
 
-module List_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Get_result_certificate_authority_apple_status = struct
@@ -390,7 +390,7 @@ let list ?limit ?offset ?format () =
          [
            Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
            Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
-           Cloudflare_runtime.Query.opt "format" List_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -407,7 +407,7 @@ let get ~ca_slug ?format () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "format" List_format.to_string format ])
+         [ Cloudflare_runtime.Query.opt "format" Format.to_string format ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))

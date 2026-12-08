@@ -31,15 +31,14 @@ module Categories_result = struct
   let make ~categories_0 () = { categories_0 }
 end
 
-module Categories_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Categories_format" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Timeseries_groups_result_meta_agg_interval = struct
@@ -611,8 +610,7 @@ let categories ?limit ?name ?date ?format () =
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "date"
              Openapi_runtime.date_to_string date;
-           Cloudflare_runtime.Query.opt "format" Categories_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -638,8 +636,7 @@ let timeseries_groups ?service_category ?limit ?name ?date_range ?date_start
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt "format" Categories_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -658,8 +655,7 @@ let top ?service_category ?limit ?name ?date ?format () =
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "date"
              Openapi_runtime.date_to_string date;
-           Cloudflare_runtime.Query.opt "format" Categories_format.to_string
-             format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

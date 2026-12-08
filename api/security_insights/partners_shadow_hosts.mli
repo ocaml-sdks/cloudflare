@@ -145,3 +145,28 @@ Lists partner-discovered hosts beneath the zone that are not in the account.
 @param cursor Opaque cursor from the previous response's [result_info.cursor]. Omit for the first page.
 
 @param per_page Number of premium partner asset results per page. Values other than 1 must be a multiple of 5. *)
+
+val list_csv :
+  zone_id:string ->
+  partner:string ->
+  ?cursor:string ->
+  ?per_page:int ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Lists Partner-Discovered Shadow Hosts for a Zone.
+
+Asks for the response as [text/csv] (the request's [Accept]).
+
+Lists partner-discovered hosts beneath the zone that are not in the account.
+
+{b Request:} [GET /zones/{zone_id}/security-center/partners/{partner}/shadow-hosts]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Settings Read.
+
+@param zone_id Identifier.
+
+@param partner The partner integration identifier.
+
+@param cursor Opaque cursor from the previous response's [result_info.cursor]. Omit for the first page.
+
+@param per_page Number of premium partner asset results per page. Values other than 1 must be a multiple of 5. *)

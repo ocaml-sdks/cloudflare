@@ -127,7 +127,7 @@ module List_kind : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -361,7 +361,7 @@ module Summary_result : sig
 end
 
 (** Specifies the attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | BOT
     | BOT_KIND
@@ -412,7 +412,7 @@ module Summary_bot_category_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [botKind] parameter of {!val-summary}. *)
+(** Type of the [botKind] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_bot_kind_item : sig
   type t =
     | AGENT
@@ -490,7 +490,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -645,7 +645,7 @@ val list :
   ?bot_operator:string ->
   ?kind:List_kind.t ->
   ?bot_verification_status:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** List bots.
@@ -673,7 +673,7 @@ Retrieves a list of bots.
 @param format Format in which results will be returned. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -687,7 +687,7 @@ val summary :
   ?bot_category:Summary_bot_category_item.t list ->
   ?bot_kind:Summary_bot_kind_item.t list ->
   ?bot_verification_status:string list ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get bots HTTP requests distribution by dimension.
@@ -731,7 +731,7 @@ Retrieves an aggregated summary of bots HTTP requests grouped by the specified d
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -744,7 +744,7 @@ val timeseries :
   ?bot_category:Summary_bot_category_item.t list ->
   ?bot_kind:Summary_bot_kind_item.t list ->
   ?bot_verification_status:string list ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get bots HTTP requests time series.
@@ -786,8 +786,8 @@ Retrieves bots HTTP request volume over time.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -801,7 +801,7 @@ val timeseries_groups :
   ?bot_category:Summary_bot_category_item.t list ->
   ?bot_kind:Summary_bot_kind_item.t list ->
   ?bot_verification_status:string list ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get time series distribution of bots HTTP requests by dimension.
@@ -848,7 +848,7 @@ Retrieves the distribution of HTTP requests from bots, grouped by the specified 
 
 val get :
   bot_slug:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   Get_result.t Cloudflare_runtime.op
 (** Get bot details.

@@ -171,7 +171,7 @@ module List_custom_domains_legacy_response = struct
   let make ~domains () = { domains }
 end
 
-module List_legacy_cf_r2_jurisdiction = struct
+module Cf_r2_jurisdiction = struct
   type t = Default | Eu | Us | Fedramp | Fedramp_high | Other of string
 
   let of_string = function
@@ -191,8 +191,8 @@ module List_legacy_cf_r2_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_legacy_cf_r2_jurisdiction" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Add_custom_domain_legacy_request = struct
@@ -501,7 +501,7 @@ let list_legacy ~account_id ~bucket_name ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_legacy_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -524,7 +524,7 @@ let create_legacy ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_legacy_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~body:
       (Cloudflare_runtime.Json_body
@@ -550,7 +550,7 @@ let delete_legacy ~account_id ~bucket_name ~domain ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_legacy_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -572,7 +572,7 @@ let list ~account_id ~bucket_name ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_legacy_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -594,7 +594,7 @@ let create ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_legacy_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~body:(Cloudflare_runtime.Json_body (Add_custom_domain_request.jsont, body))
     ~response:
@@ -618,7 +618,7 @@ let get ~account_id ~bucket_name ~domain ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_legacy_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -641,7 +641,7 @@ let update ~account_id ~bucket_name ~domain ?cf_r2_jurisdiction ~body () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_legacy_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Edit_custom_domain_request.jsont, body))
@@ -666,7 +666,7 @@ let delete ~account_id ~bucket_name ~domain ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             List_legacy_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json

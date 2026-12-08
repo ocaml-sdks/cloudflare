@@ -1,6 +1,6 @@
 (** What every REST implementation of Workers AI gives:
-    [Cloudflare_services_lwt.Ai], [Cloudflare_services_eio.Ai],
-    [Cloudflare_services_async.Ai] and [Cloudflare_worker_eio.Rest.Ai].
+    [Cloudflare_ai_lwt], [Cloudflare_ai_eio],
+    [Cloudflare_ai_async] and [Cloudflare_worker_eio.Rest.Ai].
 
     A model runs with [POST /accounts/{account_id}/ai/run/{model}]. A
     model name with an empty, ["."] or [".."] part between its slashes
@@ -21,7 +21,7 @@ module type S = sig
 
       The functions above run operations, which these functions give, so
       that you can change them before running them with the runner's
-      [Client.run], or stream their response with [Client.download]. The
+      [run], or stream their response with [download]. The
       generated REST API has the other operations of Workers AI, in
       [Cloudflare_api_ai]. *)
 

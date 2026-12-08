@@ -187,8 +187,8 @@ module Application_list : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [environment] parameter of {!val-list}. *)
-module List_environment : sig
+(** Type of the [environment] parameter of {!val-list} and {!val-get}. *)
+module Environment : sig
   type t =
     | Fedramp
     | Standard
@@ -414,7 +414,7 @@ end
 
 val list :
   account_id:string ->
-  ?environment:List_environment.t ->
+  ?environment:Environment.t ->
   ?page:int ->
   ?page_size:int ->
   unit ->
@@ -436,7 +436,7 @@ Returns a list of available applications with use cases and permissions.
 val get :
   account_id:string ->
   application_id:Get_application_id.t ->
-  ?environment:List_environment.t ->
+  ?environment:Environment.t ->
   unit ->
   Application_detail.t Cloudflare_runtime.op
 (** Get application details.

@@ -86,7 +86,7 @@ module Get_result = struct
     { error; event_type; output; status }
 end
 
-module Get_type = struct
+module Type = struct
   type t = Step | Wait_for_event | Other of string
 
   let of_string = function
@@ -99,8 +99,7 @@ module Get_type = struct
     | Wait_for_event -> "waitForEvent"
     | Other s -> s
 
-  let jsont =
-    Jsont.map ~kind:"Get_type" ~dec:of_string ~enc:to_string Jsont.string
+  let jsont = Jsont.map ~kind:"Type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 let get ~account_id ~workflow_name ~instance_id ~name ~type_ ?attempt () =
@@ -120,10 +119,33 @@ let get ~account_id ~workflow_name ~instance_id ~name ~type_ ?attempt () =
       (Stdlib.List.concat
          [
            [ ("name", Stdlib.Fun.id name) ];
-           [ ("type", Get_type.to_string type_) ];
+           [ ("type", Type.to_string type_) ];
            Cloudflare_runtime.Query.opt "attempt" Stdlib.Int64.to_string attempt;
          ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
+
+let get_bytes ~account_id ~workflow_name ~instance_id ~name ~type_ ?attempt () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/workflows/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id workflow_name);
+           "/instances/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id instance_id);
+           "/step";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           [ ("name", Stdlib.Fun.id name) ];
+           [ ("type", Type.to_string type_) ];
+           Cloudflare_runtime.Query.opt "attempt" Stdlib.Int64.to_string attempt;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/octet-stream") ] ])
+    ~response:Cloudflare_runtime.Text ()

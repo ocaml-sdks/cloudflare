@@ -357,7 +357,7 @@ module Summary_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Summary_dimension = struct
+module Dimension = struct
   type t =
     | PROTOCOL
     | IP_VERSION
@@ -389,8 +389,7 @@ module Summary_dimension = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_dimension" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Dimension" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Summary_ip_version_item = struct
@@ -426,7 +425,7 @@ module Summary_protocol_item = struct
       Jsont.string
 end
 
-module Summary_direction = struct
+module Direction = struct
   type t = ORIGIN | TARGET | Other of string
 
   let of_string = function
@@ -440,18 +439,17 @@ module Summary_direction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_direction" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Summary_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Timeseries_result_meta_agg_interval = struct
@@ -559,7 +557,7 @@ module Timeseries_result = struct
   let make ~meta () = { meta }
 end
 
-module Timeseries_agg_interval = struct
+module Agg_interval = struct
   type t = M15m | M1h | M1d | M1w | Other of string
 
   let of_string = function
@@ -577,8 +575,7 @@ module Timeseries_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_agg_interval" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Agg_interval" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Timeseries_normalization = struct
@@ -675,8 +672,7 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?location
       (Stdlib.String.concat ""
          [
            "/radar/attacks/layer3/summary/";
-           Cloudflare_runtime.path_segment
-             (Summary_dimension.to_string dimension);
+           Cloudflare_runtime.path_segment (Dimension.to_string dimension);
          ])
     ~query:
       (Stdlib.List.concat
@@ -694,11 +690,11 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?location
              Summary_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
              Summary_protocol_item.to_string protocol;
-           Cloudflare_runtime.Query.opt "direction" Summary_direction.to_string
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -713,8 +709,8 @@ let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Timeseries_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -733,9 +729,9 @@ let timeseries ?agg_interval ?name ?date_range ?date_start ?date_end ?asn
              Timeseries_normalization.to_string normalization;
            Cloudflare_runtime.Query.opt "metric" Timeseries_metric.to_string
              metric;
-           Cloudflare_runtime.Query.opt "direction" Summary_direction.to_string
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -750,14 +746,13 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
       (Stdlib.String.concat ""
          [
            "/radar/attacks/layer3/timeseries_groups/";
-           Cloudflare_runtime.path_segment
-             (Summary_dimension.to_string dimension);
+           Cloudflare_runtime.path_segment (Dimension.to_string dimension);
          ])
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "aggInterval"
-             Timeseries_agg_interval.to_string agg_interval;
+           Cloudflare_runtime.Query.opt "aggInterval" Agg_interval.to_string
+             agg_interval;
            Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
            Cloudflare_runtime.Query.opt_list "dateRange" Stdlib.Fun.id
              date_range;
@@ -773,11 +768,11 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
              Summary_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "normalization"
              Timeseries_groups_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "direction" Summary_direction.to_string
+           Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

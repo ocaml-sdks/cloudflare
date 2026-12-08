@@ -179,6 +179,21 @@ let get ~query () =
     ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
+let get_ndjson ~query () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/analytics/sql" ])
+    ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/x-ndjson") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
+let get_tab_separated_values ~query () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:(Stdlib.String.concat "" [ "/analytics/sql" ])
+    ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
+    ~headers:
+      (Stdlib.List.concat [ [ ("Accept", "text/tab-separated-values") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
 (** {1 Subgroups} *)
 
 module Accounts = Sql_accounts

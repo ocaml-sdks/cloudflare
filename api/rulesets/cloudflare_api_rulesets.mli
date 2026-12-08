@@ -102,8 +102,8 @@ Example: [http_request_firewall_custom]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-update} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -3034,7 +3034,7 @@ module Update_result = Create_result
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?cursor:string ->
   ?per_page:int ->
@@ -3057,7 +3057,7 @@ Fetches all rulesets.
 @param per_page The number of rulesets to return per page. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?dry_run:bool ->
   body:Create_body.t ->
@@ -3078,7 +3078,7 @@ Creates a ruleset.
 @param dry_run Validates the request without persisting changes when set to [true]. Responses that normally return 200 return [result: null]; endpoints that normally return 204 continue to return 204. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   unit ->
@@ -3098,7 +3098,7 @@ Fetches the latest version of an account or zone ruleset.
 @param ruleset_id The unique ID of the ruleset. *)
 
 val update :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   ?dry_run:bool ->
@@ -3122,7 +3122,7 @@ Updates an account or zone ruleset, creating a new version.
 @param dry_run Validates the request without persisting changes when set to [true]. Responses that normally return 200 return [result: null]; endpoints that normally return 204 continue to return 204. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   ?dry_run:bool ->

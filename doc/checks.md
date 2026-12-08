@@ -86,7 +86,7 @@ started with `cfgen-`.
   changed. From a month earlier, the only renames without a change in the
   specification were 4 numbered alternatives (`Storage_config_4` and
   `_5`) of a union whose other alternatives had changed
-  (`dev/tools/api_diff`).
+  (`openapi-gen-diff`).
 
 ## Workers, locally
 

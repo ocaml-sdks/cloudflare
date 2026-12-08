@@ -1,0 +1,5 @@
+; Queues: sending messages, and pulling them over the REST API, with Eio.
+(library
+ (name cloudflare_queues_eio)
+ (public_name cloudflare-services-eio.queues)
+ (libraries cloudflare_services_rest cloudflare_queues cloudflare_eio cloudflare_runtime eio))

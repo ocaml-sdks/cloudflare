@@ -157,3 +157,23 @@ let list ~zone_id ~partner ?cursor ?per_page () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont List_result.jsont))
     ()
+
+let list_csv ~zone_id ~partner ?cursor ?per_page () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/zones/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
+           "/security-center/partners/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id partner);
+           "/shadow-hosts";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "text/csv") ] ])
+    ~response:Cloudflare_runtime.Text ()

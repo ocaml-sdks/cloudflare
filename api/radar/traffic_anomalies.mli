@@ -181,7 +181,7 @@ module List_data_source : sig
 end
 
 (** Format in which results will be returned. *)
-module List_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -265,7 +265,7 @@ val list :
   ?asn:int ->
   ?location:string ->
   ?origin:string ->
-  ?format:List_format.t ->
+  ?format:Format.t ->
   unit ->
   List_result.t Cloudflare_runtime.op
 (** Get latest Internet traffic anomalies.
@@ -301,10 +301,7 @@ Retrieves the latest Internet traffic anomalies, which are signals that might in
 @param format Format in which results will be returned. *)
 
 val get :
-  uuid:string ->
-  ?format:List_format.t ->
-  unit ->
-  Get_result.t Cloudflare_runtime.op
+  uuid:string -> ?format:Format.t -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get traffic anomaly by UUID.
 
 Retrieves a single Internet traffic anomaly by UUID.

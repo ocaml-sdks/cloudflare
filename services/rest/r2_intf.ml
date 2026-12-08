@@ -1,5 +1,5 @@
-(** What every REST implementation of R2 gives: [Cloudflare_services_lwt.R2],
-    [Cloudflare_services_eio.R2], [Cloudflare_services_async.R2] and
+(** What every REST implementation of R2 gives: [Cloudflare_r2_lwt],
+    [Cloudflare_r2_eio], [Cloudflare_r2_async] and
     [Cloudflare_worker_eio.Rest.R2].
 
     The REST API has no request for what R2 knows of an object, so
@@ -21,9 +21,9 @@ module type S = sig
 
       The functions above run operations of the generated REST API,
       [Cloudflare_api_r2]. These functions give the operations, which the
-      runner's [Client.download] and [Client.upload] take to stream an
+      runner's [download] and [upload] take to stream an
       object, and what you need to run other operations of the bucket
-      with the runner's [Client.run]. *)
+      with the runner's [run]. *)
 
   val client : t -> client
   (** The client that {!v} was given. *)

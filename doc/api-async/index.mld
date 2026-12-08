@@ -5,11 +5,11 @@ Sends the operations of
 with libcurl. This lists the names of the zones:
 
 {[
-let auth = Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN")
+let client = Cloudflare_async.Client.make (Cloudflare_runtime.Token (Sys.getenv "CLOUDFLARE_API_TOKEN"))
 
 let zone_names () =
   Async.Deferred.map
-    (Cloudflare_async.all ~auth (Cloudflare_api_zones.list ()))
+    (Cloudflare_async.all client (Cloudflare_api_zones.list ()))
     ~f:(List.map (fun (z : Cloudflare_api_zones.Zone.t) -> z.name))
 ]}
 

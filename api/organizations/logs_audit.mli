@@ -334,7 +334,7 @@ module Get_actor_type_item : sig
 end
 
 (** Sets sorting order. *)
-module Get_direction : sig
+module Direction : sig
   type t =
     | Desc
     | Asc
@@ -394,7 +394,7 @@ val get :
   ?resource_scope_not:string list ->
   since:Ptime.date ->
   before:Ptime.date ->
-  ?direction:Get_direction.t ->
+  ?direction:Direction.t ->
   ?limit:float ->
   ?cursor:string ->
   unit ->
@@ -513,7 +513,7 @@ val history :
   action_time:Ptime.t ->
   since:Ptime.date ->
   before:Ptime.date ->
-  ?direction:Get_direction.t ->
+  ?direction:Direction.t ->
   ?limit:float ->
   ?cursor:string ->
   unit ->

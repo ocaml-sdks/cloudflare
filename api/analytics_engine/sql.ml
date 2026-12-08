@@ -55,6 +55,19 @@ let get ~account_id ~query () =
     ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
     ~response:(Cloudflare_runtime.Json Json_format_response.jsont) ()
 
+let get_ndjson ~account_id ~query () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/analytics_engine/sql";
+         ])
+    ~query:(Stdlib.List.concat [ [ ("query", Stdlib.Fun.id query) ] ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/x-ndjson") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
 let query ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
@@ -67,3 +80,17 @@ let query ~account_id ~body () =
     ~body:
       (Cloudflare_runtime.Raw_body { content_type = "text/plain"; data = body })
     ~response:(Cloudflare_runtime.Json Json_format_response.jsont) ()
+
+let query_ndjson ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/analytics_engine/sql";
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/x-ndjson") ] ])
+    ~body:
+      (Cloudflare_runtime.Raw_body { content_type = "text/plain"; data = body })
+    ~response:Cloudflare_runtime.Text ()

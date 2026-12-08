@@ -768,14 +768,14 @@ module List_tags_item = struct
     Jsont.map ~kind:"List_tags_item" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Locations_result_annotations_item = struct
@@ -851,7 +851,7 @@ let list ?limit ?offset ?date_range ?date_start ?date_end ?data_source
            Cloudflare_runtime.Query.opt "ca" Stdlib.Fun.id ca;
            Cloudflare_runtime.Query.opt "log" Stdlib.Fun.id log;
            Cloudflare_runtime.Query.opt "bot" Stdlib.Fun.id bot;
-           Cloudflare_runtime.Query.opt "format" List_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -870,7 +870,7 @@ let locations ?limit ?date_range ?date_start ?date_end ?format () =
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt "format" List_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

@@ -222,7 +222,7 @@ module Summary_result : sig
 end
 
 (** Specifies the attribute by which to group the results. *)
-module Summary_dimension : sig
+module Dimension : sig
   type t =
     | PROTOCOL
     | IP_VERSION
@@ -243,7 +243,7 @@ module Summary_dimension : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-summary}. *)
+(** Type of the [ipVersion] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_ip_version_item : sig
   type t =
     | Ipv4
@@ -260,7 +260,7 @@ module Summary_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [protocol] parameter of {!val-summary}. *)
+(** Type of the [protocol] parameter of {!val-summary}, {!val-timeseries} and {!val-timeseries_groups}. *)
 module Summary_protocol_item : sig
   type t =
     | UDP
@@ -280,7 +280,7 @@ module Summary_protocol_item : sig
 end
 
 (** Specifies whether the [location] filter applies to the source or target location. *)
-module Summary_direction : sig
+module Direction : sig
   type t =
     | ORIGIN
     | TARGET
@@ -297,7 +297,7 @@ module Summary_direction : sig
 end
 
 (** Format in which results will be returned. *)
-module Summary_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -374,7 +374,7 @@ module Timeseries_result : sig
 end
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected. *)
-module Timeseries_agg_interval : sig
+module Agg_interval : sig
   type t =
     | M15m
     | M1h
@@ -478,7 +478,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val summary :
-  dimension:Summary_dimension.t ->
+  dimension:Dimension.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -487,9 +487,9 @@ val summary :
   ?continent:string list ->
   ?ip_version:Summary_ip_version_item.t list ->
   ?protocol:Summary_protocol_item.t list ->
-  ?direction:Summary_direction.t ->
+  ?direction:Direction.t ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Summary_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks summary by dimension.
@@ -527,7 +527,7 @@ Retrieves the distribution of layer 3 attacks by the specified dimension.
 @param format Format in which results will be returned. *)
 
 val timeseries :
-  ?agg_interval:Timeseries_agg_interval.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -539,8 +539,8 @@ val timeseries :
   ?protocol:Summary_protocol_item.t list ->
   ?normalization:Timeseries_normalization.t ->
   ?metric:Timeseries_metric.t ->
-  ?direction:Summary_direction.t ->
-  ?format:Summary_format.t ->
+  ?direction:Direction.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks by bytes time series.
@@ -582,8 +582,8 @@ Retrieves layer 3 attacks over time.
 @param format Format in which results will be returned. *)
 
 val timeseries_groups :
-  dimension:Summary_dimension.t ->
-  ?agg_interval:Timeseries_agg_interval.t ->
+  dimension:Dimension.t ->
+  ?agg_interval:Agg_interval.t ->
   ?name:string list ->
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
@@ -593,9 +593,9 @@ val timeseries_groups :
   ?ip_version:Summary_ip_version_item.t list ->
   ?protocol:Summary_protocol_item.t list ->
   ?normalization:Timeseries_groups_normalization.t ->
-  ?direction:Summary_direction.t ->
+  ?direction:Direction.t ->
   ?limit_per_group:int ->
-  ?format:Summary_format.t ->
+  ?format:Format.t ->
   unit ->
   Timeseries_groups_result.t Cloudflare_runtime.op
 (** Get layer 3 attacks time series grouped by dimension.

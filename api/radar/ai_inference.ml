@@ -357,25 +357,24 @@ module Summary_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Summary_dimension = struct
+module Dimension = struct
   type t = MODEL | TASK | Other of string
 
   let of_string = function "MODEL" -> MODEL | "TASK" -> TASK | s -> Other s
   let to_string = function MODEL -> "MODEL" | TASK -> "TASK" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_dimension" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Dimension" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Summary_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Timeseries_groups_result_meta_agg_interval = struct
@@ -552,8 +551,7 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?asn ?location
       (Stdlib.String.concat ""
          [
            "/radar/ai/inference/summary/";
-           Cloudflare_runtime.path_segment
-             (Summary_dimension.to_string dimension);
+           Cloudflare_runtime.path_segment (Dimension.to_string dimension);
          ])
     ~query:
       (Stdlib.List.concat
@@ -570,7 +568,7 @@ let summary ~dimension ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
-           Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -585,8 +583,7 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
       (Stdlib.String.concat ""
          [
            "/radar/ai/inference/timeseries_groups/";
-           Cloudflare_runtime.path_segment
-             (Summary_dimension.to_string dimension);
+           Cloudflare_runtime.path_segment (Dimension.to_string dimension);
          ])
     ~query:
       (Stdlib.List.concat
@@ -607,7 +604,7 @@ let timeseries_groups ~dimension ?agg_interval ?name ?date_range ?date_start
              limit_per_group;
            Cloudflare_runtime.Query.opt "normalization"
              Timeseries_groups_normalization.to_string normalization;
-           Cloudflare_runtime.Query.opt "format" Summary_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

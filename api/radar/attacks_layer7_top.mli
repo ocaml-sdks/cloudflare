@@ -244,7 +244,7 @@ module Attacks_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [mitigationProduct] parameter of {!val-attacks}. *)
+(** Type of the [mitigationProduct] parameter of {!val-attacks}, {!val-industry} and {!val-vertical}. *)
 module Attacks_mitigation_product_item : sig
   type t =
     | DDOS
@@ -301,7 +301,7 @@ module Attacks_normalization : sig
 end
 
 (** Format in which results will be returned. *)
-module Attacks_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -349,7 +349,7 @@ module Industry_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-industry}. *)
+(** Type of the [ipVersion] parameter of {!val-industry} and {!val-vertical}. *)
 module Industry_ip_version_item : sig
   type t =
     | Ipv4
@@ -366,7 +366,7 @@ module Industry_ip_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpVersion] parameter of {!val-industry}. *)
+(** Type of the [httpVersion] parameter of {!val-industry} and {!val-vertical}. *)
 module Industry_http_version_item : sig
   type t =
     | Httpv1
@@ -384,7 +384,7 @@ module Industry_http_version_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [httpMethod] parameter of {!val-industry}. *)
+(** Type of the [httpMethod] parameter of {!val-industry} and {!val-vertical}. *)
 module Industry_http_method_item : sig
   type t =
     | GET
@@ -494,7 +494,7 @@ val attacks :
   ?limit_direction:Attacks_limit_direction.t ->
   ?limit_per_location:int ->
   ?normalization:Attacks_normalization.t ->
-  ?format:Attacks_format.t ->
+  ?format:Format.t ->
   unit ->
   Attacks_result.t Cloudflare_runtime.op
 (** Get top layer 7 attack pairs (origin and target locations).
@@ -546,7 +546,7 @@ val industry :
   ?http_version:Industry_http_version_item.t list ->
   ?http_method:Industry_http_method_item.t list ->
   ?mitigation_product:Attacks_mitigation_product_item.t list ->
-  ?format:Attacks_format.t ->
+  ?format:Format.t ->
   unit ->
   Industry_result.t Cloudflare_runtime.op
 (** Get top industries targeted by layer 7 attacks.
@@ -600,7 +600,7 @@ val vertical :
   ?http_version:Industry_http_version_item.t list ->
   ?http_method:Industry_http_method_item.t list ->
   ?mitigation_product:Attacks_mitigation_product_item.t list ->
-  ?format:Attacks_format.t ->
+  ?format:Format.t ->
   unit ->
   Vertical_result.t Cloudflare_runtime.op
 (** Get top verticals targeted by layer 7 attacks.

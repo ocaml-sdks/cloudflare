@@ -1,0 +1,5 @@
+; R2 object storage over the REST API, with Async.
+(library
+ (name cloudflare_r2_async)
+ (public_name cloudflare-services-async.r2)
+ (libraries cloudflare_services_rest cloudflare_r2 cloudflare_async cloudflare_runtime async_kernel))

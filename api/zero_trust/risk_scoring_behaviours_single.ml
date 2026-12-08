@@ -53,7 +53,7 @@ module Behavior = struct
     { description; enabled; name; points; risk_level }
 end
 
-module Get_behavior_id = struct
+module Behavior_id = struct
   type t =
     | Imp_travel
     | Malware
@@ -118,7 +118,7 @@ module Get_behavior_id = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_behavior_id" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Behavior_id" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Update_behavior = struct
@@ -152,8 +152,7 @@ let get ~account_id ~behavior_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/zt_risk_scoring/behaviors/";
-           Cloudflare_runtime.path_segment
-             (Get_behavior_id.to_string behavior_id);
+           Cloudflare_runtime.path_segment (Behavior_id.to_string behavior_id);
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Behavior.jsont))
@@ -167,8 +166,7 @@ let update ~account_id ~behavior_id ~body () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/zt_risk_scoring/behaviors/";
-           Cloudflare_runtime.path_segment
-             (Get_behavior_id.to_string behavior_id);
+           Cloudflare_runtime.path_segment (Behavior_id.to_string behavior_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Update_behavior.jsont, body))
     ~response:

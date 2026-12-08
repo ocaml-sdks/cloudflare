@@ -1129,14 +1129,14 @@ module List_item = struct
     }
 end
 
-module List_order_by_direction = struct
+module Order_by_direction = struct
   type t = Asc | Desc | Other of string
 
   let of_string = function "asc" -> Asc | "desc" -> Desc | s -> Other s
   let to_string = function Asc -> "asc" | Desc -> "desc" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_order_by_direction" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Order_by_direction" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -4546,7 +4546,7 @@ let list_account ~account_id ?page ?per_page ?search ?hostname ?namespace
            Cloudflare_runtime.Query.opt "namespace" Stdlib.Fun.id namespace;
            Cloudflare_runtime.Query.opt "order_by" Stdlib.Fun.id order_by;
            Cloudflare_runtime.Query.opt "order_by_direction"
-             List_order_by_direction.to_string order_by_direction;
+             Order_by_direction.to_string order_by_direction;
          ])
     ~paging:
       {
@@ -4688,7 +4688,7 @@ let list_account_2 ~account_id ?(namespace = "default") ?page ?per_page ?search
            Cloudflare_runtime.Query.opt "hostname" Stdlib.Fun.id hostname;
            Cloudflare_runtime.Query.opt "order_by" Stdlib.Fun.id order_by;
            Cloudflare_runtime.Query.opt "order_by_direction"
-             List_order_by_direction.to_string order_by_direction;
+             Order_by_direction.to_string order_by_direction;
          ])
     ~paging:
       {

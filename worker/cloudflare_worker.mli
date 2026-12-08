@@ -486,8 +486,8 @@ val run :
 
     KV, R2, D1, queue producers and Workers AI, through the Worker's
     bindings. Each module implements an interface of [cloudflare-services],
-    such as [Cloudflare_kv.S], which [Cloudflare_services_lwt] also
-    implements over the REST API, so that code written against the
+    such as [Cloudflare_kv.S], which [Cloudflare_kv_lwt] also implements
+    over the REST API, so that code written against the
     interface runs both in a Worker and natively.
     {{:https://ocaml-sdks.github.io/cloudflare/cloudflare-api/services.html}Services}
     describes them. A binding comes from the environment by name, as in

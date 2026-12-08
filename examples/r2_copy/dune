@@ -1,4 +1,4 @@
 ; Copy files to and from R2, streaming them: a native Lwt program.
 (executable
  (name r2_copy)
- (libraries cloudflare-services-lwt cloudflare-api-lwt openapi-lwt-curl lwt lwt.unix))
+ (libraries cloudflare-services-lwt.r2 cloudflare-api-lwt openapi-lwt-curl lwt lwt.unix))

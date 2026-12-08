@@ -209,8 +209,8 @@ module R2_bucket_jobs_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}. *)
-module List_cf_r2_jurisdiction : sig
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}, {!val-create} and {!val-get}. *)
+module Cf_r2_jurisdiction : sig
   type t =
     | Default
     | Eu
@@ -332,7 +332,7 @@ val list :
   ?status:R2_bucket_job_status.t ->
   ?max_keys:int ->
   ?continuation_token:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   R2_bucket_jobs_result.t Cloudflare_runtime.op
 (** List Bucket Jobs.
@@ -358,7 +358,7 @@ Lists background jobs for an R2 bucket, including prefix-delete (and bucket-empt
 val create :
   account_id:string ->
   bucket_name:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   ?cf_r2_data_catalog_check:string ->
   body:Create_body.t ->
   unit ->
@@ -393,7 +393,7 @@ val get :
   account_id:string ->
   bucket_name:string ->
   job_id:string ->
-  ?cf_r2_jurisdiction:List_cf_r2_jurisdiction.t ->
+  ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
   unit ->
   R2_bucket_job.t Cloudflare_runtime.op
 (** Get Bucket Job.

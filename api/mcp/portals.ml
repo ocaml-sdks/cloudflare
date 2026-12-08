@@ -111,7 +111,7 @@ module Tool_call_analytics_result = struct
     { aggregate; end_; granularity; response_status; series; start; total; tz }
 end
 
-module Tool_call_analytics_granularity = struct
+module Granularity = struct
   type t = Daily | Monthly | Other of string
 
   let of_string = function
@@ -125,22 +125,20 @@ module Tool_call_analytics_granularity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_call_analytics_granularity" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Granularity" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Tool_call_analytics_aggregate = struct
+module Aggregate = struct
   type t = True | False | Other of string
 
   let of_string = function "true" -> True | "false" -> False | s -> Other s
   let to_string = function True -> "true" | False -> "false" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_call_analytics_aggregate" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Aggregate" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Tool_call_analytics_response_status = struct
+module Response_status = struct
   type t = Success | Error | Cached | All | Other of string
 
   let of_string = function
@@ -158,8 +156,7 @@ module Tool_call_analytics_response_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Tool_call_analytics_response_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Response_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Account_tool_call_analytics_result = Tool_call_analytics_result
@@ -1325,14 +1322,14 @@ let tool_call_analytics ~account_id ~portal_id ?granularity ?aggregate ?tz ?days
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "granularity"
-             Tool_call_analytics_granularity.to_string granularity;
-           Cloudflare_runtime.Query.opt "aggregate"
-             Tool_call_analytics_aggregate.to_string aggregate;
+           Cloudflare_runtime.Query.opt "granularity" Granularity.to_string
+             granularity;
+           Cloudflare_runtime.Query.opt "aggregate" Aggregate.to_string
+             aggregate;
            Cloudflare_runtime.Query.opt "tz" Stdlib.Fun.id tz;
            Cloudflare_runtime.Query.opt "days" Stdlib.string_of_int days;
            Cloudflare_runtime.Query.opt "response_status"
-             Tool_call_analytics_response_status.to_string response_status;
+             Response_status.to_string response_status;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -1352,14 +1349,14 @@ let account_tool_call_analytics ~account_id ?granularity ?aggregate ?tz ?days
     ~query:
       (Stdlib.List.concat
          [
-           Cloudflare_runtime.Query.opt "granularity"
-             Tool_call_analytics_granularity.to_string granularity;
-           Cloudflare_runtime.Query.opt "aggregate"
-             Tool_call_analytics_aggregate.to_string aggregate;
+           Cloudflare_runtime.Query.opt "granularity" Granularity.to_string
+             granularity;
+           Cloudflare_runtime.Query.opt "aggregate" Aggregate.to_string
+             aggregate;
            Cloudflare_runtime.Query.opt "tz" Stdlib.Fun.id tz;
            Cloudflare_runtime.Query.opt "days" Stdlib.string_of_int days;
            Cloudflare_runtime.Query.opt "response_status"
-             Tool_call_analytics_response_status.to_string response_status;
+             Response_status.to_string response_status;
          ])
     ~response:
       (Cloudflare_runtime.Json

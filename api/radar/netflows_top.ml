@@ -397,14 +397,14 @@ module Ases_as_category_item = struct
       Jsont.string
 end
 
-module Ases_format = struct
+module Format = struct
   type t = JSON | CSV | Other of string
 
   let of_string = function "JSON" -> JSON | "CSV" -> CSV | s -> Other s
   let to_string = function JSON -> "JSON" | CSV -> "CSV" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ases_format" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Format" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Locations_result_top_0_item = struct
@@ -474,7 +474,7 @@ let ases ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "asCategory"
              Ases_as_category_item.to_string as_category;
-           Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -502,7 +502,7 @@ let locations ?limit ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "asCategory"
              Ases_as_category_item.to_string as_category;
-           Cloudflare_runtime.Query.opt "format" Ases_format.to_string format;
+           Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
       (Cloudflare_runtime.Json

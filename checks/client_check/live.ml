@@ -4,7 +4,7 @@
    the requests. Creates and changes nothing. *)
 
 module R = Cloudflare_runtime
-module C = Cloudflare_lwt.Client
+module C = Cloudflare_lwt
 
 let ( let* ) = Lwt.bind
 let events = ref 0
@@ -20,7 +20,7 @@ let () =
   in
   Lwt_main.run
   @@
-  let client = C.from_env ~log ~user_agent:"ocaml-cloudflare-client-check/1" () in
+  let client = C.Client.from_env ~log ~user_agent:"ocaml-cloudflare-client-check/1" () in
   let* accounts = C.all client (Cloudflare_api_accounts.list ()) in
   Printf.printf "accounts: %d\n" (List.length accounts);
   let* zones = C.all client (Cloudflare_api_zones.list ()) in
@@ -62,7 +62,7 @@ let () =
           | v -> Sys.getenv_opt v
         in
         let kv_client =
-          C.from_env ~getenv ~log ~user_agent:"ocaml-cloudflare-client-check/1" ()
+          C.Client.from_env ~getenv ~log ~user_agent:"ocaml-cloudflare-client-check/1" ()
         in
         Lwt.catch
           (fun () ->
@@ -75,16 +75,16 @@ let () =
             | [] -> Lwt.return ()
             | (ns : Cloudflare_api_kv.Namespaces.Namespace.t) :: _ -> (
                 let kv =
-                  Cloudflare_services_lwt.Kv.v ~account_id:account.id ~namespace_id:ns.id kv_client
+                  Cloudflare_kv_lwt.v ~account_id:account.id ~namespace_id:ns.id kv_client
                 in
-                let* page = Cloudflare_services_lwt.Kv.list ~limit:10 kv in
+                let* page = Cloudflare_kv_lwt.list ~limit:10 kv in
                 Printf.printf
                   "keys in the first namespace (first page of 10): %d, more: %b\n"
                   (List.length page.keys) (page.cursor <> None);
                 match page.keys with
                 | [] -> Lwt.return ()
                 | k :: _ ->
-                    let* v = Cloudflare_services_lwt.Kv.get kv k.name in
+                    let* v = Cloudflare_kv_lwt.get kv k.name in
                     Printf.printf "first key's value: %s\n"
                       (match v with
                       | Some v -> Printf.sprintf "%d bytes" (String.length v)
@@ -102,7 +102,7 @@ let () =
         Lwt.catch
           (fun () ->
             Lwt.map Result.ok
-              (Cloudflare_lwt.run ~base_url:("https://" ^ host) ~retry:Cloudflare_lwt.no_retry ~auth:(R.Token "not-a-token")
+              (Cloudflare_lwt.run ~retry:Cloudflare_lwt.no_retry (Cloudflare_lwt.Client.make ~base_url:("https://" ^ host) (R.Token "not-a-token"))
                  (Cloudflare_api_zones.list ())))
           (function Cloudflare_lwt.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
       in

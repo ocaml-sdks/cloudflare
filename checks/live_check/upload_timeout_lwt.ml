@@ -15,10 +15,10 @@ let () =
     try
       ignore
         (Lwt_main.run
-           (Cloudflare_lwt.upload ~timeout:2. ~length:n ~auth (Lwt_stream.from_direct gen)
+           (Cloudflare_lwt.upload ~timeout:2. ~length:n (Cloudflare_lwt.Client.make auth) (Lwt_stream.from_direct gen)
               (Objects.put ~account_id ~bucket_name:bucket ~object_key:key ~body:"" ())));
       "NOT TIMED OUT"
     with R.Error e -> Format.asprintf "%a" R.pp_error e
   in
   Printf.printf "R2 %d MiB upload, idle timeout 2s: %s (%.1fs)\n%!" mb r (Unix.gettimeofday () -. t0);
-  ignore (try Some (Lwt_main.run (Cloudflare_lwt.run ~auth (Objects.delete ~account_id ~bucket_name:bucket ~object_key:key ()))) with R.Error _ -> None)
+  ignore (try Some (Lwt_main.run (Cloudflare_lwt.run (Cloudflare_lwt.Client.make auth) (Objects.delete ~account_id ~bucket_name:bucket ~object_key:key ()))) with R.Error _ -> None)

@@ -233,7 +233,7 @@ module Ases_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [protocol] parameter of {!val-ases}. *)
+(** Type of the [protocol] parameter of {!val-ases} and {!val-locations}. *)
 module Ases_protocol_item : sig
   type t =
     | UDP
@@ -252,7 +252,7 @@ module Ases_protocol_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [queryType] parameter of {!val-ases}. *)
+(** Type of the [queryType] parameter of {!val-ases} and {!val-locations}. *)
 module Ases_query_type_item : sig
   type t =
     | A
@@ -355,7 +355,7 @@ module Ases_query_type_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [responseCode] parameter of {!val-ases}. *)
+(** Type of the [responseCode] parameter of {!val-ases} and {!val-locations}. *)
 module Ases_response_code_item : sig
   type t =
     | NOERROR
@@ -389,7 +389,7 @@ module Ases_response_code_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [responseTtl] parameter of {!val-ases}. *)
+(** Type of the [responseTtl] parameter of {!val-ases} and {!val-locations}. *)
 module Ases_response_ttl_item : sig
   type t =
     | LTE_1M
@@ -411,7 +411,7 @@ module Ases_response_ttl_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [dnssec] parameter of {!val-ases}. *)
+(** Type of the [dnssec] parameter of {!val-ases} and {!val-locations}. *)
 module Ases_dnssec_item : sig
   type t =
     | INVALID
@@ -430,7 +430,7 @@ module Ases_dnssec_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [dnssecAware] parameter of {!val-ases}. *)
+(** Type of the [dnssecAware] parameter of {!val-ases} and {!val-locations}. *)
 module Ases_dnssec_aware_item : sig
   type t =
     | SUPPORTED
@@ -447,7 +447,7 @@ module Ases_dnssec_aware_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [asCategory] parameter of {!val-ases}. *)
+(** Type of the [asCategory] parameter of {!val-ases} and {!val-locations}. *)
 module Ases_as_category_item : sig
   type t =
     | ACCESS_ISP
@@ -466,7 +466,7 @@ module Ases_as_category_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [ipVersion] parameter of {!val-ases}. *)
+(** Type of the [ipVersion] parameter of {!val-ases} and {!val-locations}. *)
 module Ases_ip_version_item : sig
   type t =
     | Ipv4
@@ -484,7 +484,7 @@ module Ases_ip_version_item : sig
 end
 
 (** Format in which results will be returned. *)
-module Ases_format : sig
+module Format : sig
   type t =
     | JSON
     | CSV
@@ -566,7 +566,7 @@ val ases :
   ?as_category:Ases_as_category_item.t list ->
   ?ip_version:Ases_ip_version_item.t list ->
   ?matching_answer:bool list ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Ases_result.t Cloudflare_runtime.op
 (** Get top ASes by DNS queries.
@@ -646,7 +646,7 @@ val locations :
   ?ip_version:Ases_ip_version_item.t list ->
   ?matching_answer:bool list ->
   ?tld:string list ->
-  ?format:Ases_format.t ->
+  ?format:Format.t ->
   unit ->
   Locations_result.t Cloudflare_runtime.op
 (** Get top locations by DNS queries.

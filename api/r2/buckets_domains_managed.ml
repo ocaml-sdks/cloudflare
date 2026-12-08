@@ -19,7 +19,7 @@ module Managed_domain_response = struct
   let make ~bucket_id ~domain ~enabled () = { bucket_id; domain; enabled }
 end
 
-module Get_cf_r2_jurisdiction = struct
+module Cf_r2_jurisdiction = struct
   type t = Default | Eu | Us | Fedramp | Fedramp_high | Other of string
 
   let of_string = function
@@ -39,7 +39,7 @@ module Get_cf_r2_jurisdiction = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -71,7 +71,7 @@ let get ~account_id ~bucket_name ?cf_r2_jurisdiction () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             Get_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -93,7 +93,7 @@ let update ~account_id ~bucket_name ?cf_r2_jurisdiction ~body () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
-             Get_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
+             Cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~body:
       (Cloudflare_runtime.Json_body (Edit_managed_domain_request.jsont, body))

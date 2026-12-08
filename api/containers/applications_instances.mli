@@ -137,8 +137,8 @@ module Containers_list_container_instances : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [state] parameter of {!val-list_v1}. *)
-module List_v1_state : sig
+(** Type of the [state] parameter of {!val-list_v1} and {!val-list}. *)
+module State : sig
   type t =
     | Active
     | Not_active
@@ -163,7 +163,7 @@ val list_v1 :
   application_id:string ->
   ?per_page:int ->
   ?page_token:string ->
-  ?state:List_v1_state.t ->
+  ?state:State.t ->
   ?name_prefix:string ->
   unit ->
   Containers_list_container_instances.t Cloudflare_runtime.op
@@ -194,7 +194,7 @@ val list :
   application_id:string ->
   ?per_page:int ->
   ?page_token:string ->
-  ?state:List_v1_state.t ->
+  ?state:State.t ->
   ?name_prefix:string ->
   unit ->
   Container_instance.t Cloudflare_runtime.page Cloudflare_runtime.op

@@ -19,3 +19,60 @@ let get ~account_id ~namespace ~name ~ref ~path () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id path);
          ])
     ~response:(Cloudflare_runtime.Json Jsont.string) ()
+
+let get_bytes ~account_id ~namespace ~name ~ref ~path () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/artifacts/namespaces/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id namespace);
+           "/repos/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
+           "/raw/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id ref);
+           "/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id path);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/octet-stream") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
+let get_html ~account_id ~namespace ~name ~ref ~path () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/artifacts/namespaces/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id namespace);
+           "/repos/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
+           "/raw/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id ref);
+           "/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id path);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "text/html") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
+let get_text ~account_id ~namespace ~name ~ref ~path () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/artifacts/namespaces/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id namespace);
+           "/repos/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
+           "/raw/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id ref);
+           "/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id path);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "text/plain") ] ])
+    ~response:Cloudflare_runtime.Text ()

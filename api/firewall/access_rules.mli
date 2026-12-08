@@ -215,8 +215,8 @@ Example: [This rule is enabled because of an event that occurred on date X.]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}. *)
-module List_account_or_zone : sig
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-edit} and {!val-delete}. *)
+module Account_or_zone : sig
   type t =
     | Accounts
     | Zones
@@ -350,7 +350,7 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ?mode:Schemas_mode.t ->
   ?configuration_target:List_configuration_target.t ->
@@ -394,7 +394,7 @@ Fetches IP Access rules of an account or zone. These rules apply to all the zone
 @param direction Defines the direction used to sort returned rules. *)
 
 val create :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Create_body.t ->
   unit ->
@@ -414,7 +414,7 @@ Note: To create an IP Access rule that applies to a single zone, refer to the {{
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 val get :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   rule_id:string ->
   unit ->
@@ -434,7 +434,7 @@ Fetches the details of an IP Access rule defined.
 @param rule_id Unique identifier for a rule. *)
 
 val edit :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   rule_id:string ->
   body:Schemas_rule.t ->
@@ -457,7 +457,7 @@ Note: This operation will affect all zones in the account or zone.
 @param rule_id Unique identifier for a rule. *)
 
 val delete :
-  account_or_zone:List_account_or_zone.t ->
+  account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   rule_id:string ->
   unit ->

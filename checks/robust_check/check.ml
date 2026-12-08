@@ -46,7 +46,7 @@ let run ~now ~sleep:_ ~base_url =
     let t0 = now () in
     let* outcome =
       Lwt.catch
-        (fun () -> Lwt.map (fun h -> Printf.sprintf "ok, server saw %d request(s)" h) ((if via_client then Cloudflare_lwt.Client.run ~on_retry (Cloudflare_lwt.Client.from_env ~getenv:(getenv base_url) ?timeout ?retry ?user_agent ()) op else Cloudflare_lwt.run ~base_url ?timeout ?retry ~on_retry ?user_agent ~auth op)))
+        (fun () -> Lwt.map (fun h -> Printf.sprintf "ok, server saw %d request(s)" h) ((if via_client then Cloudflare_lwt.run ~on_retry (Cloudflare_lwt.Client.from_env ~getenv:(getenv base_url) ?timeout ?retry ?user_agent ()) op else Cloudflare_lwt.run ?timeout ?retry ~on_retry (Cloudflare_lwt.Client.make ~base_url ?user_agent auth) op)))
         (function Cloudflare_lwt.Error e -> Lwt.return (Format.asprintf "error: %a" R.pp_error e) | e -> Lwt.fail e)
     in
     line "%-34s %-45s %.1fs" name outcome (now () -. t0);
@@ -59,8 +59,8 @@ let run ~now ~sleep:_ ~base_url =
   let* () =
     let events = ref [] in
     let client = Cloudflare_lwt.Client.make ~base_url ~log:(fun e -> events := e :: !events) (R.Token "unused") in
-    let* _ = Cloudflare_services_lwt.Kv.get (Cloudflare_services_lwt.Kv.v ~account_id:"acc" ~namespace_id:id client) "key" in
-    let* s = Cloudflare_services_lwt.R2.get_stream (Cloudflare_services_lwt.R2.v ~account_id:"acc" ~bucket:id client) "key" in
+    let* _ = Cloudflare_kv_lwt.get (Cloudflare_kv_lwt.v ~account_id:"acc" ~namespace_id:id client) "key" in
+    let* s = Cloudflare_r2_lwt.get_stream (Cloudflare_r2_lwt.v ~account_id:"acc" ~bucket:id client) "key" in
     let* () = match s with Some (_, d) -> Lwt_stream.junk_while (fun _ -> true) d.body | None -> Lwt.return () in
     line "%s" (services_summary ~base_url (List.rev !events));
     Lwt.return ()
