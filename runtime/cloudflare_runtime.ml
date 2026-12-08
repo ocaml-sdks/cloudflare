@@ -114,6 +114,7 @@ module Api = struct
   let headers = []
   let log = Log.resolve
   let config_from_env = Config.from_env
+  let timeout = 60.
 
   (* As Cloudflare's official SDKs: 409 retried, and every method. The
      GraphQL Analytics API reports some rate limits as an error whose
