@@ -26,7 +26,7 @@ jobs:
           ocaml-compiler: "5.4"
       # What the generator needs (openapi-gen, not released yet), and the
       # formatter CI checks with.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#5738bd2b71e376fabafbdfad922a30ba5c20c0a3
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#eb49a9d230e848288666f9548a1f373f2421c02e
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#685dbf05d3c272ec7f266c0e6a6c7ae37e191ac6
       - run: opam install dune openapi-gen cmarkit yojson ocamlformat.0.30.0
       - id: update
