@@ -49,3 +49,7 @@ and [graphql-gen](https://github.com/ocaml-sdks/graphql-gen/blob/main/TODO.md).
 
 - **The wasm_of_ocaml loader shim**, `worker/shim/`, which js_of_ocaml's
   `loader-hooks` prototype would remove.
+- **`eio_wrap` as a package of its own**, once something besides the
+  Workers bindings needs it: it writes direct-style Eio wrappers of any
+  Lwt interface, and only the names of `await_lwt` and `to_lwt` are
+  Cloudflare's, which would become options.
