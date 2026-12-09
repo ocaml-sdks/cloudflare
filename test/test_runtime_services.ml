@@ -20,13 +20,15 @@ let test_pagination () =
   let make_page ?page ?per_page ?count ?total_count ?total_pages ?cursor () =
     { R.items = [ 1 ]; info = Some { page; per_page; count; total_count; total_pages; cursor; raw = Jsont.Json.null () } }
   in
-  (* Cursor progression + repeated-cursor termination. *)
+  (* Cursor progression; a repeated cursor is an error of the loop over
+     pages (follow_page), rather than a silent stop. *)
   (match R.next_page base_op (make_page ~cursor:"c1" ()) with
   | Some op1 -> (
       check (List.assoc_opt "cursor" op1.query = Some "c1") "cursor set to c1";
-      match R.next_page op1 (make_page ~cursor:"c1" ()) with
-      | None -> ()
-      | Some _ -> failwith "repeated cursor should stop pagination")
+      match R.follow_page (R.first_page op1) op1 (make_page ~cursor:"c1" ()) with
+      | _ -> failwith "repeated cursor should be a Page_cycle error"
+      | exception R.Error (R.Page_cycle { query; _ }) ->
+          check (List.assoc_opt "cursor" query = Some "c1") "Page_cycle names the cursor")
   | None -> failwith "expected next cursor page");
   (* Page / total_pages progression. *)
   (match R.next_page base_op (make_page ~page:1 ~total_pages:2 ()) with

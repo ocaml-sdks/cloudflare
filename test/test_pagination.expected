@@ -6,7 +6,7 @@ rulesets, no cursor: last page
 organizations, next_page_token: next page with page_token=T2
 organizations, empty token: last page
 next_cursor: next page with cursor=C2
-same cursor again: last page
+same cursor again (the same request, which follow_page refuses): next page with cursor=C2
 DNS records, pages 1/3: next page with page=2
 DNS records, page 3/3: last page
 page, per_page and total_count: next page with page=3

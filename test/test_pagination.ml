@@ -40,7 +40,7 @@ let () =
   show "organizations, next_page_token" orgs (envelope {|{"next_page_token":"T2","total_size":10}|});
   show "organizations, empty token" orgs (envelope {|{"next_page_token":"","total_size":10}|});
   show "next_cursor" (manual { none with cursor_param = Some "cursor" }) (envelope {|{"next_cursor":"C2","count":2}|});
-  show "same cursor again"
+  show "same cursor again (the same request, which follow_page refuses)"
     { (manual { none with cursor_param = Some "cursor" }) with query = [ ("cursor", "C2") ] }
     (envelope {|{"cursor":"C2"}|});
   (* Page numbers. The DNS records spec declares a cursor, but the API
