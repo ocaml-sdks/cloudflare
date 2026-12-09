@@ -208,9 +208,9 @@ module Create_blocked_sender = struct
   let make ?comments ?created_at ?expires_at ?id ?is_regex ?last_modified
       ?modified_at ?pattern ?pattern_type () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       is_regex;
       last_modified;
@@ -304,9 +304,9 @@ module Bulk_apply_body_patches_item = struct
   let make ?comments ?created_at ?expires_at ~id ?is_regex ?last_modified
       ?modified_at ?pattern ?pattern_type () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       is_regex;
       last_modified;
@@ -388,9 +388,9 @@ module Bulk_apply_body_puts_item = struct
   let make ?comments ?created_at ?expires_at ~id ?is_regex ?last_modified
       ?modified_at ?pattern ?pattern_type () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       is_regex;
       last_modified;
@@ -553,9 +553,9 @@ module Update_blocked_sender = struct
   let make ?comments ?created_at ?expires_at ?id ?is_regex ?last_modified
       ?modified_at ?pattern ?pattern_type () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       is_regex;
       last_modified;

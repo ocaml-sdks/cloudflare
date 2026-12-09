@@ -83,7 +83,7 @@ module Create_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~config ~name ~type_ () = { config; name; type_ }
+  let make ~config ~name () = { config; name; type_ = "tls" }
 end
 
 module Update_body = struct

@@ -873,11 +873,11 @@ module Mechanisms_email_item = struct
   let make ?id () = { id }
 end
 
-module Mechanisms_pagerduty_item = struct
+module Mechanisms_webhooks_item = struct
   type t = { id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Mechanisms_pagerduty_item" (fun id -> { id })
+    Jsont.Object.map ~kind:"Mechanisms_webhooks_item" (fun id -> { id })
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
@@ -889,8 +889,8 @@ end
 module Mechanisms = struct
   type t = {
     email : Mechanisms_email_item.t list option;
-    pagerduty : Mechanisms_pagerduty_item.t list option;
-    webhooks : Mechanisms_pagerduty_item.t list option;
+    pagerduty : Mechanisms_webhooks_item.t list option;
+    webhooks : Mechanisms_webhooks_item.t list option;
   }
 
   let jsont =
@@ -901,11 +901,11 @@ module Mechanisms = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.email)
     |> Jsont.Object.mem "pagerduty"
-         (Jsont.option (Jsont.list Mechanisms_pagerduty_item.jsont))
+         (Jsont.option (Jsont.list Mechanisms_webhooks_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pagerduty)
     |> Jsont.Object.mem "webhooks"
-         (Jsont.option (Jsont.list Mechanisms_pagerduty_item.jsont))
+         (Jsont.option (Jsont.list Mechanisms_webhooks_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.webhooks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1035,8 +1035,8 @@ module Create_body = struct
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "filters" (Jsont.option Filters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
@@ -1046,7 +1046,7 @@ module Create_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?alert_interval ~alert_type ?description ~enabled ?filters
+  let make ?alert_interval ~alert_type ?description ?(enabled = true) ?filters
       ~mechanisms ~name () =
     {
       alert_interval;

@@ -293,7 +293,7 @@ module Create_body = struct
       enabled;
       name;
       previous_client_secret_expires_at;
-      tags;
+      tags = Stdlib.Option.map Stdlib.Option.some tags;
     }
 end
 
@@ -357,7 +357,7 @@ module Update_body = struct
       enabled;
       name;
       previous_client_secret_expires_at;
-      tags;
+      tags = Stdlib.Option.map Stdlib.Option.some tags;
     }
 end
 

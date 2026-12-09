@@ -41,8 +41,8 @@ module Get_result = struct
     |> Jsont.Object.mem "value" Aegis_value.jsont ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ~value () =
+    { editable; id = "aegis"; modified_on; value }
 end
 
 module Edit_body = struct
@@ -82,8 +82,8 @@ module Delete_result = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ?value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ?value () =
+    { editable; id = "aegis"; modified_on; value }
 end
 
 let get ~zone_id () =

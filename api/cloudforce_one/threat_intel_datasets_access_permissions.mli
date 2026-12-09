@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [role] member of {!List_response_item.t}. *)
-module List_response_item_role : sig
+module Create_body_role : sig
   type t =
     | Read
     | Write
@@ -22,7 +22,7 @@ module List_response_item_role : sig
 end
 
 (** Type of the [subjectType] member of {!List_response_item.t}. *)
-module List_response_item_subject_type : sig
+module Create_body_subject_type : sig
   type t =
     | Account
     | Group
@@ -46,11 +46,13 @@ module List_response_item : sig
         (** The resource ID this permission applies to account_id or group_id
 
 Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
-    resource_type : string;  (** Example: [dataset]. *)
-    role : List_response_item_role.t;  (** Example: [read]. *)
+    resource_type : string;
+        (** Example: [dataset].
+
+Always ["dataset"]: [make] sets it. *)
+    role : Create_body_role.t;  (** Example: [read]. *)
     subject_id : string;  (** Example: [123]. *)
-    subject_type : List_response_item_subject_type.t;
-        (** Example: [account]. *)
+    subject_type : Create_body_subject_type.t;  (** Example: [account]. *)
     updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
@@ -61,10 +63,9 @@ Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
   val make :
     ?created_at:Ptime.t ->
     ?resource_id:string ->
-    resource_type:string ->
-    role:List_response_item_role.t ->
+    role:Create_body_role.t ->
     subject_id:string ->
-    subject_type:List_response_item_subject_type.t ->
+    subject_type:Create_body_subject_type.t ->
     ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
@@ -75,18 +76,18 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    role : List_response_item_role.t;  (** Example: [read]. *)
+    role : Create_body_role.t;  (** Example: [read]. *)
     subject_id : string;  (** Example: [123]. *)
-    subject_type : List_response_item_subject_type.t;  (** Example: [account]. *)
+    subject_type : Create_body_subject_type.t;  (** Example: [account]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    role:List_response_item_role.t ->
+    role:Create_body_role.t ->
     subject_id:string ->
-    subject_type:List_response_item_subject_type.t ->
+    subject_type:Create_body_subject_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -100,11 +101,13 @@ module Create_response : sig
         (** The resource ID this permission applies to account_id or group_id
 
 Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
-    resource_type : string;  (** Example: [dataset]. *)
-    role : List_response_item_role.t;  (** Example: [read]. *)
+    resource_type : string;
+        (** Example: [dataset].
+
+Always ["dataset"]: [make] sets it. *)
+    role : Create_body_role.t;  (** Example: [read]. *)
     subject_id : string;  (** Example: [123]. *)
-    subject_type : List_response_item_subject_type.t;
-        (** Example: [account]. *)
+    subject_type : Create_body_subject_type.t;  (** Example: [account]. *)
     updated_at : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     uuid : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
   }
@@ -115,10 +118,9 @@ Example: [08846b9f-dba9-4410-be6f-cf883b5ea8d2]. *)
   val make :
     ?created_at:Ptime.t ->
     ?resource_id:string ->
-    resource_type:string ->
-    role:List_response_item_role.t ->
+    role:Create_body_role.t ->
     subject_id:string ->
-    subject_type:List_response_item_subject_type.t ->
+    subject_type:Create_body_subject_type.t ->
     ?updated_at:Ptime.t ->
     uuid:string ->
     unit ->
@@ -128,12 +130,12 @@ end
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
-  type t = { role : List_response_item_role.t  (** Example: [read]. *) }
+  type t = { role : Create_body_role.t  (** Example: [read]. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : role:List_response_item_role.t -> unit -> t
+  val make : role:Create_body_role.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

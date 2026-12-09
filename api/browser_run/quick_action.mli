@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** An alternative of {!Accessibility_tree_body.t}. *)
-module Accessibility_tree_body_1 : sig
+module Pdf_body_1 : sig
   type t = { html : string option; url : string }
 
   val jsont : t Jsont.t
@@ -16,7 +16,7 @@ module Accessibility_tree_body_1 : sig
 end
 
 (** An alternative of {!Accessibility_tree_body.t}. *)
-module Accessibility_tree_body_2 : sig
+module Pdf_body_2 : sig
   type t = { html : string; url : string option }
 
   val jsont : t Jsont.t
@@ -29,8 +29,8 @@ end
 (** Request body of {!val-accessibility_tree}. *)
 module Accessibility_tree_body : sig
   type t =
-    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
-    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Accessibility_tree_body_1 of Pdf_body_1.t
+    | Accessibility_tree_body_2 of Pdf_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -38,7 +38,7 @@ module Accessibility_tree_body : sig
 end
 
 (** Type of the [checked] member of {!Serialized_ax_node.t}. *)
-module Accessibility_tree_result_accessibility_tree_checked : sig
+module Serialized_ax_node_checked : sig
   type t =
     | Bool of bool
     | Mixed
@@ -63,7 +63,7 @@ end
 module Serialized_ax_node : sig
   type t = {
     autocomplete : string option;
-    checked : Accessibility_tree_result_accessibility_tree_checked.t option;
+    checked : Serialized_ax_node_checked.t option;
     children : t list option;
     description : string option;
     disabled : bool option;
@@ -78,7 +78,7 @@ module Serialized_ax_node : sig
     multiselectable : bool option;
     name : string option;
     orientation : string option;
-    pressed : Accessibility_tree_result_accessibility_tree_checked.t option;
+    pressed : Serialized_ax_node_checked.t option;
     readonly : bool option;
     required : bool option;
     role : string;
@@ -95,7 +95,7 @@ module Serialized_ax_node : sig
 
   val make :
     ?autocomplete:string ->
-    ?checked:Accessibility_tree_result_accessibility_tree_checked.t ->
+    ?checked:Serialized_ax_node_checked.t ->
     ?children:t list ->
     ?description:string ->
     ?disabled:bool ->
@@ -110,7 +110,7 @@ module Serialized_ax_node : sig
     ?multiselectable:bool ->
     ?name:string ->
     ?orientation:string ->
-    ?pressed:Accessibility_tree_result_accessibility_tree_checked.t ->
+    ?pressed:Serialized_ax_node_checked.t ->
     ?readonly:bool ->
     ?required:bool ->
     role:string ->
@@ -129,7 +129,7 @@ end
 module Accessibility_tree_result_accessibility_tree : sig
   type t = {
     autocomplete : string option;
-    checked : Accessibility_tree_result_accessibility_tree_checked.t option;
+    checked : Serialized_ax_node_checked.t option;
     children : Serialized_ax_node.t list option;
     description : string option;
     disabled : bool option;
@@ -144,7 +144,7 @@ module Accessibility_tree_result_accessibility_tree : sig
     multiselectable : bool option;
     name : string option;
     orientation : string option;
-    pressed : Accessibility_tree_result_accessibility_tree_checked.t option;
+    pressed : Serialized_ax_node_checked.t option;
     readonly : bool option;
     required : bool option;
     role : string;
@@ -161,7 +161,7 @@ module Accessibility_tree_result_accessibility_tree : sig
 
   val make :
     ?autocomplete:string ->
-    ?checked:Accessibility_tree_result_accessibility_tree_checked.t ->
+    ?checked:Serialized_ax_node_checked.t ->
     ?children:Serialized_ax_node.t list ->
     ?description:string ->
     ?disabled:bool ->
@@ -176,7 +176,7 @@ module Accessibility_tree_result_accessibility_tree : sig
     ?multiselectable:bool ->
     ?name:string ->
     ?orientation:string ->
-    ?pressed:Accessibility_tree_result_accessibility_tree_checked.t ->
+    ?pressed:Serialized_ax_node_checked.t ->
     ?readonly:bool ->
     ?required:bool ->
     role:string ->
@@ -210,8 +210,8 @@ end
 (** Request body of {!val-content}. *)
 module Content_body : sig
   type t =
-    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
-    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Accessibility_tree_body_1 of Pdf_body_1.t
+    | Accessibility_tree_body_2 of Pdf_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -221,8 +221,8 @@ end
 (** Request body of {!val-json}. *)
 module Json_body : sig
   type t =
-    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
-    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Accessibility_tree_body_1 of Pdf_body_1.t
+    | Accessibility_tree_body_2 of Pdf_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -232,8 +232,8 @@ end
 (** Request body of {!val-links}. *)
 module Links_body : sig
   type t =
-    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
-    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Accessibility_tree_body_1 of Pdf_body_1.t
+    | Accessibility_tree_body_2 of Pdf_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -246,8 +246,8 @@ module Markdown_body = Content_body
 (** Request body of {!val-pdf}. *)
 module Pdf_body : sig
   type t =
-    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
-    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Accessibility_tree_body_1 of Pdf_body_1.t
+    | Accessibility_tree_body_2 of Pdf_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -257,8 +257,8 @@ end
 (** Request body of {!val-scrape}. *)
 module Scrape_body : sig
   type t =
-    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
-    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Accessibility_tree_body_1 of Pdf_body_1.t
+    | Accessibility_tree_body_2 of Pdf_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -325,8 +325,8 @@ end
 (** Request body of {!val-screenshot}. *)
 module Screenshot_body : sig
   type t =
-    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
-    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Accessibility_tree_body_1 of Pdf_body_1.t
+    | Accessibility_tree_body_2 of Pdf_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -336,8 +336,8 @@ end
 (** Request body of {!val-snapshot}. *)
 module Snapshot_body : sig
   type t =
-    | Accessibility_tree_body_1 of Accessibility_tree_body_1.t
-    | Accessibility_tree_body_2 of Accessibility_tree_body_2.t
+    | Accessibility_tree_body_1 of Pdf_body_1.t
+    | Accessibility_tree_body_2 of Pdf_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t

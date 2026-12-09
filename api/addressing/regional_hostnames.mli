@@ -18,7 +18,9 @@ Example: [ca]. *)
     routing : string;
         (** Configure which routing method to use for the regional hostname
 
-Example: [dns]. *)
+Example: [dns].
+
+Default: ["dns"]. *)
   }
 
   val jsont : t Jsont.t
@@ -28,7 +30,7 @@ Example: [dns]. *)
     ?created_on:Ptime.t ->
     hostname:string ->
     region_key:string ->
-    routing:string ->
+    ?routing:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

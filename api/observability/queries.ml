@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Query_parameters_calculations_item_1_key_type = struct
+module Query_parameters_group_bys_item_type = struct
   type t = String | Number | Boolean | Other of string
 
   let of_string = function
@@ -18,8 +18,8 @@ module Query_parameters_calculations_item_1_key_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Query_parameters_calculations_item_1_key_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Query_parameters_group_bys_item_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Query_parameters_calculations_item_1_operator = struct
@@ -37,7 +37,7 @@ module Query_parameters_calculations_item_1 = struct
   type t = {
     alias : string option;
     key : string option;
-    key_type : Query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_parameters_group_bys_item_type.t option;
     operator : Query_parameters_calculations_item_1_operator.t;
   }
 
@@ -51,7 +51,7 @@ module Query_parameters_calculations_item_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "keyType"
-         (Jsont.option Query_parameters_calculations_item_1_key_type.jsont)
+         (Jsont.option Query_parameters_group_bys_item_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_type)
     |> Jsont.Object.mem "operator"
@@ -190,7 +190,7 @@ module Query_parameters_calculations_item_2 = struct
   type t = {
     alias : string option;
     key : string;
-    key_type : Query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_parameters_group_bys_item_type.t option;
     operator : Query_parameters_calculations_item_2_operator.t;
   }
 
@@ -203,7 +203,7 @@ module Query_parameters_calculations_item_2 = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "keyType"
-         (Jsont.option Query_parameters_calculations_item_1_key_type.jsont)
+         (Jsont.option Query_parameters_group_bys_item_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_type)
     |> Jsont.Object.mem "operator"
@@ -572,16 +572,12 @@ module Filter_node = struct
 end
 
 module Query_parameters_group_bys_item = struct
-  type t = {
-    type_ : Query_parameters_calculations_item_1_key_type.t;
-    value : string;
-  }
+  type t = { type_ : Query_parameters_group_bys_item_type.t; value : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Query_parameters_group_bys_item" (fun type_ value ->
         { type_; value })
-    |> Jsont.Object.mem "type"
-         Query_parameters_calculations_item_1_key_type.jsont
+    |> Jsont.Object.mem "type" Query_parameters_group_bys_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)

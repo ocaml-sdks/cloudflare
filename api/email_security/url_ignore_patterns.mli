@@ -50,7 +50,7 @@ module Create_url_ignore_pattern : sig
 
 Example: [Trusted internal redirect service].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     pattern : string;
         (** Regular expression identifying URLs to exempt from rewriting.
 
@@ -60,7 +60,7 @@ Example: [https://example\.com/.*]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?comments:string option -> pattern:string -> unit -> t
+  val make : ?comments:string -> pattern:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -88,7 +88,7 @@ module Bulk_apply_body_patches_item : sig
 
 Example: [Trusted internal redirect service].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     pattern : string option;
         (** Regular expression identifying URLs to exempt from rewriting.
 
@@ -102,8 +102,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?comments:string option -> ?pattern:string -> id:string -> unit -> t
+  val make : ?comments:string -> ?pattern:string -> id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -115,7 +114,7 @@ module Bulk_apply_body_puts_item : sig
 
 Example: [Trusted internal redirect service].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     pattern : string;
         (** Regular expression identifying URLs to exempt from rewriting.
 
@@ -129,7 +128,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?comments:string option -> pattern:string -> id:string -> unit -> t
+  val make : ?comments:string -> pattern:string -> id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -205,7 +204,7 @@ module Update_url_ignore_pattern : sig
 
 Example: [Trusted internal redirect service].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     pattern : string option;
         (** Regular expression identifying URLs to exempt from rewriting.
 
@@ -215,7 +214,7 @@ Example: [https://example\.com/.*]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?comments:string option -> ?pattern:string -> unit -> t
+  val make : ?comments:string -> ?pattern:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

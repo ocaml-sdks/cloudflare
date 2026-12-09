@@ -90,7 +90,7 @@ module Bulk_job_action_params : sig
 end
 
 (** Type of the [action_type] parameter of {!val-list}. *)
-module Bulk_job_detail_action_type : sig
+module List_action_type : sig
   type t =
     | MOVE
     | RELEASE
@@ -157,17 +157,17 @@ module Bulk_search_params : sig
     alert_id : string option option;
         (** Alert ID of the detection to filter by.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with alert_id = Some None }]. *)
     delivery_status : Message_delivery_status.t option option;
         (** Delivery status to filter by.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with delivery_status = Some None }]. *)
     detections_only : bool option;
         (** Whether to include only detections in search results. *)
     domain : string option option;
         (** Match messages that mention this domain — sender domain, recipient domain, or a domain in a link.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with domain = Some None }]. *)
     end_ : Ptime.t option;
         (** End of search date range.
 
@@ -175,39 +175,39 @@ Example: [2022-07-25T14:30:00Z]. *)
     exact_subject : string option option;
         (** Match messages whose subject line equals this value exactly.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with exact_subject = Some None }]. *)
     final_disposition : Disposition_label.t option option;
         (** Dispositions to filter by.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with final_disposition = Some None }]. *)
     message_action : Bulk_search_params_message_action.t option option;
         (** Message actions to filter by.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with message_action = Some None }]. *)
     message_id : string option option;
         (** Message-ID header value to filter by.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with message_id = Some None }]. *)
     metric : string option option;
         (** Metric name to filter the search by.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metric = Some None }]. *)
     query : string option option;
         (** Space-delimited search term. Case-insensitive.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with query = Some None }]. *)
     recipient : string option option;
         (** Match messages whose recipient is this email address or domain.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with recipient = Some None }]. *)
     sender : string option option;
         (** Match messages whose sender is this email address or domain.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with sender = Some None }]. *)
     smtp_helo_ip : string option option;
         (** Matches messages whose SMTP HELO server IP address equals this value.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with smtp_helo_ip = Some None }]. *)
     start : Ptime.t option;
         (** Beginning of search date range.
 
@@ -215,7 +215,7 @@ Example: [2022-06-25T14:30:00Z]. *)
     subject : string option option;
         (** Match messages whose subject contains these keywords, in any order.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with subject = Some None }]. *)
     submissions : bool option;
         (** Whether to search reclassification submissions instead of original messages. *)
   }
@@ -225,22 +225,22 @@ Example: [2022-06-25T14:30:00Z]. *)
 
   val make :
     ?action_log:bool ->
-    ?alert_id:string option ->
-    ?delivery_status:Message_delivery_status.t option ->
+    ?alert_id:string ->
+    ?delivery_status:Message_delivery_status.t ->
     ?detections_only:bool ->
-    ?domain:string option ->
+    ?domain:string ->
     ?end_:Ptime.t ->
-    ?exact_subject:string option ->
-    ?final_disposition:Disposition_label.t option ->
-    ?message_action:Bulk_search_params_message_action.t option ->
-    ?message_id:string option ->
-    ?metric:string option ->
-    ?query:string option ->
-    ?recipient:string option ->
-    ?sender:string option ->
-    ?smtp_helo_ip:string option ->
+    ?exact_subject:string ->
+    ?final_disposition:Disposition_label.t ->
+    ?message_action:Bulk_search_params_message_action.t ->
+    ?message_id:string ->
+    ?metric:string ->
+    ?query:string ->
+    ?recipient:string ->
+    ?sender:string ->
+    ?smtp_helo_ip:string ->
     ?start:Ptime.t ->
-    ?subject:string option ->
+    ?subject:string ->
     ?submissions:bool ->
     unit ->
     t
@@ -272,7 +272,7 @@ end
 module Bulk_job_detail : sig
   type t = {
     action_params : Bulk_job_action_params.t;
-    action_type : Bulk_job_detail_action_type.t;
+    action_type : List_action_type.t;
     comment : string option;
     completed_at : Ptime.t option;
     created_at : Ptime.t option;
@@ -296,7 +296,7 @@ module Bulk_job_detail : sig
 
   val make :
     action_params:Bulk_job_action_params.t ->
-    action_type:Bulk_job_detail_action_type.t ->
+    action_type:List_action_type.t ->
     ?comment:string ->
     ?completed_at:Ptime.t ->
     ?created_at:Ptime.t ->
@@ -341,13 +341,13 @@ module Bulk_action_request : sig
     comment : string option option;
         (** Optional note describing the job.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comment = Some None }]. *)
     destination : Mailbox_destination.t option;
         (** Required when action is 'MOVE'. *)
     expected_disposition : Disposition_label.t option option;
         (** Nonfunctional field. End of life: December 1, 2026.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expected_disposition = Some None }].
 
 {b Deprecated.} *)
     search_params : Bulk_search_params.t;
@@ -358,9 +358,9 @@ module Bulk_action_request : sig
 
   val make :
     action:Bulk_action_request_action.t ->
-    ?comment:string option ->
+    ?comment:string ->
     ?destination:Mailbox_destination.t ->
-    ?expected_disposition:Disposition_label.t option ->
+    ?expected_disposition:Disposition_label.t ->
     search_params:Bulk_search_params.t ->
     unit ->
     t
@@ -386,7 +386,7 @@ val list :
   account_id:string ->
   ?page:int ->
   ?per_page:int ->
-  ?action_type:Bulk_job_detail_action_type.t ->
+  ?action_type:List_action_type.t ->
   ?status:Bulk_job_status.t ->
   unit ->
   Bulk_job_detail.t Cloudflare_runtime.page Cloudflare_runtime.op

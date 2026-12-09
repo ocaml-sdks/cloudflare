@@ -94,14 +94,14 @@ module List_direction = struct
     Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_allowed_op = struct
+module List_idp_op = struct
   type t = Eq | Neq | Other of string
 
   let of_string = function "eq" -> Eq | "neq" -> Neq | s -> Other s
   let to_string = function Eq -> "eq" | Neq -> "neq" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_allowed_op" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"List_idp_op" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_email_op = struct
@@ -150,22 +150,22 @@ let list ~account_id ?limit ?direction ?since ?until ?page ?per_page ?email
            Cloudflare_runtime.Query.opt "email_exact" Stdlib.string_of_bool
              email_exact;
            Cloudflare_runtime.Query.opt "user_id" Stdlib.Fun.id user_id;
-           Cloudflare_runtime.Query.opt "allowedOp" List_allowed_op.to_string
+           Cloudflare_runtime.Query.opt "allowedOp" List_idp_op.to_string
              allowed_op;
-           Cloudflare_runtime.Query.opt "country_codeOp"
-             List_allowed_op.to_string country_code_op;
-           Cloudflare_runtime.Query.opt "app_typeOp" List_allowed_op.to_string
+           Cloudflare_runtime.Query.opt "country_codeOp" List_idp_op.to_string
+             country_code_op;
+           Cloudflare_runtime.Query.opt "app_typeOp" List_idp_op.to_string
              app_type_op;
-           Cloudflare_runtime.Query.opt "app_uidOp" List_allowed_op.to_string
+           Cloudflare_runtime.Query.opt "app_uidOp" List_idp_op.to_string
              app_uid_op;
-           Cloudflare_runtime.Query.opt "ray_idOp" List_allowed_op.to_string
+           Cloudflare_runtime.Query.opt "ray_idOp" List_idp_op.to_string
              ray_id_op;
            Cloudflare_runtime.Query.opt "emailOp" List_email_op.to_string
              email_op;
-           Cloudflare_runtime.Query.opt "idpOp" List_allowed_op.to_string idp_op;
-           Cloudflare_runtime.Query.opt "non_identityOp"
-             List_allowed_op.to_string non_identity_op;
-           Cloudflare_runtime.Query.opt "user_idOp" List_allowed_op.to_string
+           Cloudflare_runtime.Query.opt "idpOp" List_idp_op.to_string idp_op;
+           Cloudflare_runtime.Query.opt "non_identityOp" List_idp_op.to_string
+             non_identity_op;
+           Cloudflare_runtime.Query.opt "user_idOp" List_idp_op.to_string
              user_id_op;
            Cloudflare_runtime.Query.opt "fields" Stdlib.Fun.id fields;
          ])

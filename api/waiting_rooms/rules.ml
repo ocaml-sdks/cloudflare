@@ -71,8 +71,8 @@ module Create_rule = struct
          ~enc:(fun (r : t) -> r.expression)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?description ?enabled ~expression () =
-    { action; description; enabled; expression }
+  let make ?description ?enabled ~expression () =
+    { action = "bypass_waiting_room"; description; enabled; expression }
 end
 
 module Rule_position_with_index = struct
@@ -182,8 +182,14 @@ module Patch_rule = struct
          ~enc:(fun (r : t) -> r.position)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?description ?enabled ~expression ?position () =
-    { action; description; enabled; expression; position }
+  let make ?description ?enabled ~expression ?position () =
+    {
+      action = "bypass_waiting_room";
+      description;
+      enabled;
+      expression;
+      position;
+    }
 end
 
 let list ~zone_id ~waiting_room_id () =

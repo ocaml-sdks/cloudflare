@@ -241,7 +241,13 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~asn ~cidr ?delegate_loa_creation ?description ?loa_document_id () =
-    { asn; cidr; delegate_loa_creation; description; loa_document_id }
+    {
+      asn;
+      cidr;
+      delegate_loa_creation;
+      description;
+      loa_document_id = Stdlib.Option.map Stdlib.Option.some loa_document_id;
+    }
 end
 
 module Edit_body = struct

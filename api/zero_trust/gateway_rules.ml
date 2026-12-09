@@ -974,34 +974,39 @@ module Rule_settings = struct
       ?resolve_dns_internally ?resolve_dns_through_cloudflare ?set_headers
       ?untrusted_cert () =
     {
-      add_headers;
-      allow_child_bypass;
+      add_headers = Stdlib.Option.map Stdlib.Option.some add_headers;
+      allow_child_bypass =
+        Stdlib.Option.map Stdlib.Option.some allow_child_bypass;
       biso_admin_controls;
-      block_page;
+      block_page = Stdlib.Option.map Stdlib.Option.some block_page;
       block_page_enabled;
-      block_reason;
-      bypass_parent_rule;
-      check_session;
-      delete_headers;
-      dns_resolvers;
-      egress;
-      forensic_copy;
-      forward;
+      block_reason = Stdlib.Option.map Stdlib.Option.some block_reason;
+      bypass_parent_rule =
+        Stdlib.Option.map Stdlib.Option.some bypass_parent_rule;
+      check_session = Stdlib.Option.map Stdlib.Option.some check_session;
+      delete_headers = Stdlib.Option.map Stdlib.Option.some delete_headers;
+      dns_resolvers = Stdlib.Option.map Stdlib.Option.some dns_resolvers;
+      egress = Stdlib.Option.map Stdlib.Option.some egress;
+      forensic_copy = Stdlib.Option.map Stdlib.Option.some forensic_copy;
+      forward = Stdlib.Option.map Stdlib.Option.some forward;
       ignore_cname_category_matches;
       insecure_disable_dnssec_validation;
       ip_categories;
       ip_indicator_feeds;
-      l4override;
-      notification_settings;
+      l4override = Stdlib.Option.map Stdlib.Option.some l4override;
+      notification_settings =
+        Stdlib.Option.map Stdlib.Option.some notification_settings;
       override_host;
-      override_ips;
-      payload_log;
-      quarantine;
-      redirect;
-      resolve_dns_internally;
-      resolve_dns_through_cloudflare;
-      set_headers;
-      untrusted_cert;
+      override_ips = Stdlib.Option.map Stdlib.Option.some override_ips;
+      payload_log = Stdlib.Option.map Stdlib.Option.some payload_log;
+      quarantine = Stdlib.Option.map Stdlib.Option.some quarantine;
+      redirect = Stdlib.Option.map Stdlib.Option.some redirect;
+      resolve_dns_internally =
+        Stdlib.Option.map Stdlib.Option.some resolve_dns_internally;
+      resolve_dns_through_cloudflare =
+        Stdlib.Option.map Stdlib.Option.some resolve_dns_through_cloudflare;
+      set_headers = Stdlib.Option.map Stdlib.Option.some set_headers;
+      untrusted_cert = Stdlib.Option.map Stdlib.Option.some untrusted_cert;
     }
 end
 
@@ -1187,10 +1192,10 @@ module Rules = struct
          ~enc:(fun (r : t) -> r.warning_status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ?created_at ?deleted_at ?description ?device_posture ~enabled
-      ?expiration ~filters ?id ?identity ~name ~precedence ?read_only
-      ?rule_settings ?schedule ?sharable ?source_account ~traffic ?updated_at
-      ?version ?warning_status () =
+  let make ~action ?created_at ?deleted_at ?description ?device_posture
+      ?(enabled = false) ?expiration ~filters ?id ?identity ~name ~precedence
+      ?read_only ?rule_settings ?schedule ?sharable ?source_account
+      ?(traffic = "") ?updated_at ?version ?warning_status () =
     {
       action;
       created_at;
@@ -1337,13 +1342,13 @@ module Create_body = struct
       description;
       device_posture;
       enabled;
-      expiration;
+      expiration = Stdlib.Option.map Stdlib.Option.some expiration;
       filters;
       identity;
       name;
       precedence;
       rule_settings;
-      schedule;
+      schedule = Stdlib.Option.map Stdlib.Option.some schedule;
       traffic;
     }
 end

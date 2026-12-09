@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [initiatedBy] member of {!List_item_activity_item.t}. *)
-module List_item_activity_item_initiated_by : sig
+module Notify_result_run_initiated_by : sig
   type t =
     | Automatic
     | Manual
@@ -22,7 +22,7 @@ module List_item_activity_item_initiated_by : sig
 end
 
 (** Type of the [scope] member of {!List_item_activity_item.t}. *)
-module List_item_activity_item_scope : sig
+module Notify_result_run_scope : sig
   type t =
     | Account
     | Service
@@ -39,7 +39,7 @@ module List_item_activity_item_scope : sig
 end
 
 (** Type of the [status] member of {!List_item_activity_item.t}. *)
-module List_item_activity_item_status : sig
+module Notify_result_run_status : sig
   type t =
     | Pending
     | Succeeded
@@ -57,7 +57,7 @@ module List_item_activity_item_status : sig
 end
 
 (** Type of the [triggerType] member of {!List_item_activity_item.t}. *)
-module List_item_activity_item_trigger_type : sig
+module Notify_result_run_trigger_type : sig
   type t =
     | Occurrence_threshold
     | Recurrence_after_inactivity
@@ -82,17 +82,17 @@ module List_item_activity_item : sig
     created : float;
     id : string;
     inactivity_seconds : float option;
-    initiated_by : List_item_activity_item_initiated_by.t;
+    initiated_by : Notify_result_run_initiated_by.t;
     issue_count : float;
     issue_id : string;
     last_error : string option;
     policy_id : string;
-    scope : List_item_activity_item_scope.t option;
-    status : List_item_activity_item_status.t;
+    scope : Notify_result_run_scope.t option;
+    status : Notify_result_run_status.t;
     terminal_at : float option;
     threshold : float option;
-    trigger_type : List_item_activity_item_trigger_type.t option;
-    type_ : string;
+    trigger_type : Notify_result_run_trigger_type.t option;
+    type_ : string;  (** Always ["notification"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -105,17 +105,16 @@ module List_item_activity_item : sig
     created:float ->
     id:string ->
     ?inactivity_seconds:float ->
-    initiated_by:List_item_activity_item_initiated_by.t ->
+    initiated_by:Notify_result_run_initiated_by.t ->
     issue_count:float ->
     issue_id:string ->
     ?last_error:string ->
     policy_id:string ->
-    ?scope:List_item_activity_item_scope.t ->
-    status:List_item_activity_item_status.t ->
+    ?scope:Notify_result_run_scope.t ->
+    status:Notify_result_run_status.t ->
     ?terminal_at:float ->
     ?threshold:float ->
-    ?trigger_type:List_item_activity_item_trigger_type.t ->
-    type_:string ->
+    ?trigger_type:Notify_result_run_trigger_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -133,7 +132,7 @@ module List_item_members_item : sig
 end
 
 (** Type of the [status] parameter of {!val-list}. *)
-module List_item_status : sig
+module List_status : sig
   type t =
     | Active
     | Resolved
@@ -162,7 +161,7 @@ module List_item : sig
     last_observed : float;
     members : List_item_members_item.t list option;
     service : string;
-    status : List_item_status.t;
+    status : List_status.t;
     status_updated : float;
     title : string;
     type_ : string option;
@@ -182,7 +181,7 @@ module List_item : sig
     last_observed:float ->
     ?members:List_item_members_item.t list ->
     service:string ->
-    status:List_item_status.t ->
+    status:List_status.t ->
     status_updated:float ->
     title:string ->
     ?type_:string ->
@@ -257,7 +256,7 @@ module Group_result : sig
     last_observed : float;
     members : List_item_members_item.t list option;
     service : string;
-    status : List_item_status.t;
+    status : List_status.t;
     status_updated : float;
     title : string;
     type_ : string option;
@@ -276,7 +275,7 @@ module Group_result : sig
     last_observed:float ->
     ?members:List_item_members_item.t list ->
     service:string ->
-    status:List_item_status.t ->
+    status:List_status.t ->
     status_updated:float ->
     title:string ->
     ?type_:string ->
@@ -322,7 +321,7 @@ module Remove_result : sig
     last_observed : float;
     members : List_item_members_item.t list option;
     service : string;
-    status : List_item_status.t;
+    status : List_status.t;
     status_updated : float;
     title : string;
     type_ : string option;
@@ -341,7 +340,7 @@ module Remove_result : sig
     last_observed:float ->
     ?members:List_item_members_item.t list ->
     service:string ->
-    status:List_item_status.t ->
+    status:List_status.t ->
     status_updated:float ->
     title:string ->
     ?type_:string ->
@@ -385,7 +384,7 @@ module Get_result_issue : sig
     last_observed : float;
     members : List_item_members_item.t list option;
     service : string;
-    status : List_item_status.t;
+    status : List_status.t;
     status_updated : float;
     title : string;
     type_ : string option;
@@ -405,7 +404,7 @@ module Get_result_issue : sig
     last_observed:float ->
     ?members:List_item_members_item.t list ->
     service:string ->
-    status:List_item_status.t ->
+    status:List_status.t ->
     status_updated:float ->
     title:string ->
     ?type_:string ->
@@ -428,12 +427,12 @@ end
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
-  type t = { status : List_item_status.t option; title : string option }
+  type t = { status : List_status.t option; title : string option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?status:List_item_status.t -> ?title:string -> unit -> t
+  val make : ?status:List_status.t -> ?title:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -460,16 +459,16 @@ module Notify_result_run : sig
     created : float;
     id : string;
     inactivity_seconds : float option;
-    initiated_by : List_item_activity_item_initiated_by.t;
+    initiated_by : Notify_result_run_initiated_by.t;
     issue_count : float;
     issue_id : string;
     last_error : string option;
     policy_id : string;
-    scope : List_item_activity_item_scope.t option;
-    status : List_item_activity_item_status.t;
+    scope : Notify_result_run_scope.t option;
+    status : Notify_result_run_status.t;
     terminal_at : float option;
     threshold : float option;
-    trigger_type : List_item_activity_item_trigger_type.t option;
+    trigger_type : Notify_result_run_trigger_type.t option;
   }
 
   val jsont : t Jsont.t
@@ -482,16 +481,16 @@ module Notify_result_run : sig
     created:float ->
     id:string ->
     ?inactivity_seconds:float ->
-    initiated_by:List_item_activity_item_initiated_by.t ->
+    initiated_by:Notify_result_run_initiated_by.t ->
     issue_count:float ->
     issue_id:string ->
     ?last_error:string ->
     policy_id:string ->
-    ?scope:List_item_activity_item_scope.t ->
-    status:List_item_activity_item_status.t ->
+    ?scope:Notify_result_run_scope.t ->
+    status:Notify_result_run_status.t ->
     ?terminal_at:float ->
     ?threshold:float ->
-    ?trigger_type:List_item_activity_item_trigger_type.t ->
+    ?trigger_type:Notify_result_run_trigger_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -767,7 +766,7 @@ val list :
   ?search:string ->
   ?service:string ->
   ?type_:string ->
-  ?status:List_item_status.t ->
+  ?status:List_status.t ->
   unit ->
   List_item.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List detected issues.

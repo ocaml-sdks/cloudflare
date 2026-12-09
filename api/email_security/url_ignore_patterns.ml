@@ -55,7 +55,8 @@ module Create_url_ignore_pattern = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?comments ~pattern () = { comments; pattern }
+  let make ?comments ~pattern () =
+    { comments = Stdlib.Option.map Stdlib.Option.some comments; pattern }
 end
 
 module Bulk_apply_body_deletes_item = struct
@@ -90,7 +91,8 @@ module Bulk_apply_body_patches_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?comments ?pattern ~id () = { comments; pattern; id }
+  let make ?comments ?pattern ~id () =
+    { comments = Stdlib.Option.map Stdlib.Option.some comments; pattern; id }
 end
 
 module Bulk_apply_body_puts_item = struct
@@ -108,7 +110,8 @@ module Bulk_apply_body_puts_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?comments ~pattern ~id () = { comments; pattern; id }
+  let make ?comments ~pattern ~id () =
+    { comments = Stdlib.Option.map Stdlib.Option.some comments; pattern; id }
 end
 
 module Bulk_apply_body = struct
@@ -206,7 +209,8 @@ module Update_url_ignore_pattern = struct
          ~enc:(fun (r : t) -> r.pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?comments ?pattern () = { comments; pattern }
+  let make ?comments ?pattern () =
+    { comments = Stdlib.Option.map Stdlib.Option.some comments; pattern }
 end
 
 let list ~account_id ?page ?per_page () =

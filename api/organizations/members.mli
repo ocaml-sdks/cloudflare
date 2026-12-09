@@ -194,13 +194,13 @@ module Batch_create_members_request : sig
     members : Create_single_member.t list option option;
         (** Omitted or null members are treated as an empty batch.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with members = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?members:Create_single_member.t list option -> unit -> t
+  val make : ?members:Create_single_member.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

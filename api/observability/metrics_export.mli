@@ -49,12 +49,15 @@ end
 
 (** Type of the [requester] member of {!Upsert_body.t}. *)
 module Upsert_body_requester : sig
-  type t = { requester_id : string; requester_type : string }
+  type t = {
+    requester_id : string;
+    requester_type : string;  (** Always ["workers"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : requester_id:string -> requester_type:string -> unit -> t
+  val make : requester_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

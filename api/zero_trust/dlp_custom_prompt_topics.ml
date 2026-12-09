@@ -93,7 +93,13 @@ module New_custom_prompt_topic = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ~enabled ~name ?profile_id ~topic () =
-    { description; enabled; name; profile_id; topic }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      enabled;
+      name;
+      profile_id;
+      topic;
+    }
 end
 
 module Custom_prompt_topic_update = struct
@@ -120,7 +126,12 @@ module Custom_prompt_topic_update = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ~enabled ~name ~topic () =
-    { description; enabled; name; topic }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      enabled;
+      name;
+      topic;
+    }
 end
 
 let list ~account_id () =

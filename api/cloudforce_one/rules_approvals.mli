@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [change_type] member of {!Rule_approvals_list_response_approvals_item.t}. *)
-module Rule_approvals_list_response_approvals_item_change_type : sig
+module Rule_approval_detail_response_approval_change_type : sig
   type t =
     | Create
     | Update
@@ -127,7 +127,7 @@ module Approval_proposed_changes : sig
 end
 
 (** Review policy: general Nomos approvers for default; general approvers or Phishguard for email. *)
-module Rule_approvals_list_response_approvals_item_reviewer_scope : sig
+module Rule_approval_detail_response_approval_reviewer_scope : sig
   type t =
     | Default
     | Email
@@ -145,7 +145,7 @@ module Rule_approvals_list_response_approvals_item_reviewer_scope : sig
 end
 
 (** Type of the [status] member of {!Rule_approvals_list_response_approvals_item.t}. *)
-module Rule_approvals_list_response_approvals_item_status : sig
+module Rule_approval_detail_response_approval_status : sig
   type t =
     | Pending
     | Approved
@@ -180,7 +180,7 @@ Example: [1679529600000]. *)
 
 Example: [requester@example.com]. *)
     change_description : string;  (** Example: [Updated rule content]. *)
-    change_type : Rule_approvals_list_response_approvals_item_change_type.t;
+    change_type : Rule_approval_detail_response_approval_change_type.t;
         (** Example: [create]. *)
     commit_message : string option;
         (** The requester supplies this human-readable justification with the change. Internal-account mutations require it; customer accounts and sync-originated changes may omit it.
@@ -196,8 +196,7 @@ Example: [Narrow the hostname match to avoid false positives.]. *)
     requested_at : float;  (** Example: [1679529600000]. *)
     requested_by : string;  (** Example: [user@example.com]. *)
     reviewed_at : float option;  (** Example: [1679529600000]. *)
-    reviewer_scope :
-      Rule_approvals_list_response_approvals_item_reviewer_scope.t;
+    reviewer_scope : Rule_approval_detail_response_approval_reviewer_scope.t;
         (** Review policy: general Nomos approvers for default; general approvers or Phishguard for email.
 
 Example: [email]. *)
@@ -207,7 +206,7 @@ Example: [email]. *)
 Example: [2]. *)
     rule_id : string;  (** Example: [550e8400-e29b-41d4-a716-446655440000]. *)
     rule_name : string;  (** Example: [suspicious_email.yar]. *)
-    status : Rule_approvals_list_response_approvals_item_status.t;
+    status : Rule_approval_detail_response_approval_status.t;
         (** Example: [pending]. *)
     superseded_by_approval_id : float option;
         (** Newer approval revision that replaced this approval.
@@ -228,7 +227,7 @@ Example: [12344]. *)
     ?cancelled_at:float ->
     ?cancelled_by:string ->
     change_description:string ->
-    change_type:Rule_approvals_list_response_approvals_item_change_type.t ->
+    change_type:Rule_approval_detail_response_approval_change_type.t ->
     ?commit_message:string ->
     id:float ->
     ?proposed_changes:Approval_proposed_changes.t ->
@@ -236,11 +235,11 @@ Example: [12344]. *)
     requested_at:float ->
     requested_by:string ->
     ?reviewed_at:float ->
-    reviewer_scope:Rule_approvals_list_response_approvals_item_reviewer_scope.t ->
+    reviewer_scope:Rule_approval_detail_response_approval_reviewer_scope.t ->
     revision_number:int ->
     rule_id:string ->
     rule_name:string ->
-    status:Rule_approvals_list_response_approvals_item_status.t ->
+    status:Rule_approval_detail_response_approval_status.t ->
     ?superseded_by_approval_id:float ->
     ?supersedes_approval_id:float ->
     unit ->
@@ -591,7 +590,7 @@ Example: [1679529600000]. *)
 
 Example: [requester@example.com]. *)
     change_description : string;  (** Example: [Updated rule content]. *)
-    change_type : Rule_approvals_list_response_approvals_item_change_type.t;
+    change_type : Rule_approval_detail_response_approval_change_type.t;
         (** Example: [create]. *)
     commit_message : string option;
         (** The requester supplies this human-readable justification with the change. Internal-account mutations require it; customer accounts and sync-originated changes may omit it.
@@ -609,8 +608,7 @@ Example: [Narrow the hostname match to avoid false positives.]. *)
     requested_at : float;  (** Example: [1679529600000]. *)
     requested_by : string;  (** Example: [user@example.com]. *)
     reviewed_at : float option;  (** Example: [1679529600000]. *)
-    reviewer_scope :
-      Rule_approvals_list_response_approvals_item_reviewer_scope.t;
+    reviewer_scope : Rule_approval_detail_response_approval_reviewer_scope.t;
         (** Review policy: general Nomos approvers for default; general approvers or Phishguard for email.
 
 Example: [email]. *)
@@ -620,7 +618,7 @@ Example: [email]. *)
 Example: [2]. *)
     rule_id : string;  (** Example: [550e8400-e29b-41d4-a716-446655440000]. *)
     rule_name : string;  (** Example: [suspicious_email.yar]. *)
-    status : Rule_approvals_list_response_approvals_item_status.t;
+    status : Rule_approval_detail_response_approval_status.t;
         (** Example: [pending]. *)
     superseded_by_approval_id : float option;
         (** Newer approval revision that replaced this approval.
@@ -642,7 +640,7 @@ Example: [12344]. *)
     ?cancelled_at:float ->
     ?cancelled_by:string ->
     change_description:string ->
-    change_type:Rule_approvals_list_response_approvals_item_change_type.t ->
+    change_type:Rule_approval_detail_response_approval_change_type.t ->
     ?commit_message:string ->
     ?compiler_warnings:Compiler_warning.t list ->
     ?current_rule:Rule_preview.t ->
@@ -652,11 +650,11 @@ Example: [12344]. *)
     requested_at:float ->
     requested_by:string ->
     ?reviewed_at:float ->
-    reviewer_scope:Rule_approvals_list_response_approvals_item_reviewer_scope.t ->
+    reviewer_scope:Rule_approval_detail_response_approval_reviewer_scope.t ->
     revision_number:int ->
     rule_id:string ->
     rule_name:string ->
-    status:Rule_approvals_list_response_approvals_item_status.t ->
+    status:Rule_approval_detail_response_approval_status.t ->
     ?superseded_by_approval_id:float ->
     ?supersedes_approval_id:float ->
     unit ->

@@ -70,7 +70,11 @@ module Payload_log_setting_update_legacy = struct
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?masking_level ?public_key () = { masking_level; public_key }
+  let make ?masking_level ?public_key () =
+    {
+      masking_level;
+      public_key = Stdlib.Option.map Stdlib.Option.some public_key;
+    }
 end
 
 let get ~account_id () =

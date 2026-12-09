@@ -12,7 +12,8 @@ module Activity_log_settings = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled () = { enabled }
+  let make ?enabled () =
+    { enabled = Stdlib.Option.map Stdlib.Option.some enabled }
 end
 
 module Notification_settings = struct
@@ -87,10 +88,13 @@ module Anti_virus_settings = struct
   let make ?enabled_download_phase ?enabled_upload_phase ?fail_closed
       ?notification_settings () =
     {
-      enabled_download_phase;
-      enabled_upload_phase;
-      fail_closed;
-      notification_settings;
+      enabled_download_phase =
+        Stdlib.Option.map Stdlib.Option.some enabled_download_phase;
+      enabled_upload_phase =
+        Stdlib.Option.map Stdlib.Option.some enabled_upload_phase;
+      fail_closed = Stdlib.Option.map Stdlib.Option.some fail_closed;
+      notification_settings =
+        Stdlib.Option.map Stdlib.Option.some notification_settings;
     }
 end
 
@@ -221,7 +225,7 @@ module Block_page_settings = struct
       ?source_account ?suppress_footer ?target_uri ?version () =
     {
       background_color;
-      enabled;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
       footer_text;
       header_text;
       include_context;
@@ -363,7 +367,12 @@ module Extended_email_matching = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled ?read_only ?source_account ?version () =
-    { enabled; read_only; source_account; version }
+    {
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+      read_only;
+      source_account;
+      version;
+    }
 end
 
 module Fips_settings = struct
@@ -389,7 +398,8 @@ module Host_selector_settings = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled () = { enabled }
+  let make ?enabled () =
+    { enabled = Stdlib.Option.map Stdlib.Option.some enabled }
 end
 
 module Inspection_settings_mode = struct
@@ -433,7 +443,8 @@ module Protocol_detection = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled () = { enabled }
+  let make ?enabled () =
+    { enabled = Stdlib.Option.map Stdlib.Option.some enabled }
 end
 
 module Tls_settings = struct
@@ -466,7 +477,11 @@ module Region_setting = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.tls_decrypt)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?certificate ?tls_decrypt () = { certificate; tls_decrypt }
+  let make ?certificate ?tls_decrypt () =
+    {
+      certificate = Stdlib.Option.map Stdlib.Option.some certificate;
+      tls_decrypt;
+    }
 end
 
 module Sandbox_fallback_action = struct
@@ -498,7 +513,8 @@ module Sandbox = struct
          ~enc:(fun (r : t) -> r.fallback_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled ?fallback_action () = { enabled; fallback_action }
+  let make ?enabled ?fallback_action () =
+    { enabled = Stdlib.Option.map Stdlib.Option.some enabled; fallback_action }
 end
 
 module Get_result_settings = struct
@@ -628,22 +644,25 @@ module Get_result_settings = struct
       ?extended_email_matching ?fips ?host_selector ?inspection ?max_ttl_secs
       ?protocol_detection ?regions ?sandbox ?tls_decrypt () =
     {
-      activity_log;
-      antivirus;
-      block_page;
-      body_scanning;
-      browser_isolation;
-      certificate;
-      custom_certificate;
-      extended_email_matching;
-      fips;
-      host_selector;
-      inspection;
-      max_ttl_secs;
-      protocol_detection;
-      regions;
-      sandbox;
-      tls_decrypt;
+      activity_log = Stdlib.Option.map Stdlib.Option.some activity_log;
+      antivirus = Stdlib.Option.map Stdlib.Option.some antivirus;
+      block_page = Stdlib.Option.map Stdlib.Option.some block_page;
+      body_scanning = Stdlib.Option.map Stdlib.Option.some body_scanning;
+      browser_isolation = Stdlib.Option.map Stdlib.Option.some browser_isolation;
+      certificate = Stdlib.Option.map Stdlib.Option.some certificate;
+      custom_certificate =
+        Stdlib.Option.map Stdlib.Option.some custom_certificate;
+      extended_email_matching =
+        Stdlib.Option.map Stdlib.Option.some extended_email_matching;
+      fips = Stdlib.Option.map Stdlib.Option.some fips;
+      host_selector = Stdlib.Option.map Stdlib.Option.some host_selector;
+      inspection = Stdlib.Option.map Stdlib.Option.some inspection;
+      max_ttl_secs = Stdlib.Option.map Stdlib.Option.some max_ttl_secs;
+      protocol_detection =
+        Stdlib.Option.map Stdlib.Option.some protocol_detection;
+      regions = Stdlib.Option.map Stdlib.Option.some regions;
+      sandbox = Stdlib.Option.map Stdlib.Option.some sandbox;
+      tls_decrypt = Stdlib.Option.map Stdlib.Option.some tls_decrypt;
     }
 end
 

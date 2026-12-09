@@ -26,7 +26,7 @@ module Containers_create_application_rollout_request_kind : sig
 end
 
 (** Type of the [step_size] member of {!Rollout_step_request.t}. *)
-module Rollout_step_request_step_size : sig
+module Rollout_step_step_size : sig
   type t = {
     percentage : int;
         (** Percentage of instances affected in this step. Min 10% and Max 100%. *)
@@ -43,17 +43,14 @@ end
 module Rollout_step_request : sig
   type t = {
     description : string;  (** Description of the rollout step. *)
-    step_size : Rollout_step_request_step_size.t;
+    step_size : Rollout_step_step_size.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    description:string ->
-    step_size:Rollout_step_request_step_size.t ->
-    unit ->
-    t
+    description:string -> step_size:Rollout_step_step_size.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -582,7 +579,7 @@ Example: [2021-04-01T12:32:41.488Z]. *)
 
 Example: [2021-04-01T12:32:41.488Z]. *)
     status : Rollout_step_status.t;  (** Status of the rollout step. *)
-    step_size : Rollout_step_request_step_size.t;
+    step_size : Rollout_step_step_size.t;
   }
 
   val jsont : t Jsont.t
@@ -595,7 +592,7 @@ Example: [2021-04-01T12:32:41.488Z]. *)
     ?reason:string ->
     ?started_at:string ->
     status:Rollout_step_status.t ->
-    step_size:Rollout_step_request_step_size.t ->
+    step_size:Rollout_step_step_size.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

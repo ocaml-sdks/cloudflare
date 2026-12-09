@@ -33,7 +33,7 @@ module Evaluate_body : sig
 end
 
 (** Type of the [metadata] member of {!Evaluation_result.t}. *)
-module Evaluation_result_metadata_value : sig
+module Flag_metadata_value : sig
   type t =
     | Bool of bool
     | String of string
@@ -68,8 +68,7 @@ end
 module Evaluation_result : sig
   type t = {
     flag_key : string;  (** Key of the evaluated flag. *)
-    metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option;
+    metadata : Flag_metadata_value.t Cloudflare_runtime.String_map.t option;
         (** Key-value metadata associated with the flag. Returned only when the flag has metadata. *)
     reason : Evaluation_result_reason.t;
         (** Reason the evaluator selected this variation. *)
@@ -83,7 +82,7 @@ module Evaluation_result : sig
 
   val make :
     flag_key:string ->
-    ?metadata:Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?metadata:Flag_metadata_value.t Cloudflare_runtime.String_map.t ->
     reason:Evaluation_result_reason.t ->
     ?value:Json_value.t ->
     variant:string ->
@@ -141,7 +140,7 @@ module Base_condition : sig
 end
 
 (** Type of the [logical_operator] member of {!Logical_condition4.t}. *)
-module Logical_condition4_logical_operator : sig
+module Logical_condition_logical_operator : sig
   type t =
     | AND
     | OR
@@ -161,7 +160,7 @@ end
 module Logical_condition4 : sig
   type t = {
     clauses : Base_condition.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -169,7 +168,7 @@ module Logical_condition4 : sig
 
   val make :
     clauses:Base_condition.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -190,7 +189,7 @@ end
 module Logical_condition3 : sig
   type t = {
     clauses : Condition4.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -198,7 +197,7 @@ module Logical_condition3 : sig
 
   val make :
     clauses:Condition4.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -219,7 +218,7 @@ end
 module Logical_condition2 : sig
   type t = {
     clauses : Condition3.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -227,7 +226,7 @@ module Logical_condition2 : sig
 
   val make :
     clauses:Condition3.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -248,7 +247,7 @@ end
 module Logical_condition1 : sig
   type t = {
     clauses : Condition2.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -256,7 +255,7 @@ module Logical_condition1 : sig
 
   val make :
     clauses:Condition2.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -277,7 +276,7 @@ end
 module Logical_condition : sig
   type t = {
     clauses : Condition1.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -285,7 +284,7 @@ module Logical_condition : sig
 
   val make :
     clauses:Condition1.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -373,8 +372,7 @@ module Flag : sig
         (** When false, the flag bypasses all rules and always serves [default_variation]. *)
     key : string;
         (** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. *)
-    metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option;
+    metadata : Flag_metadata_value.t Cloudflare_runtime.String_map.t option;
         (** Key-value metadata associated with the flag. Returned only when the flag has metadata. *)
     rules : Rule.t list;
         (** Targeting rules evaluated in ascending [priority]; the first matching rule wins. An empty array means the flag always serves [default_variation]. *)
@@ -394,7 +392,7 @@ module Flag : sig
     ?description:string ->
     enabled:bool ->
     key:string ->
-    ?metadata:Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?metadata:Flag_metadata_value.t Cloudflare_runtime.String_map.t ->
     rules:Rule.t list ->
     type_:Flag_type.t ->
     ?updated_at:string ->
@@ -432,17 +430,16 @@ module Create_body : sig
     description : string option option;
         (** Optional operator-facing description. It does not affect flag evaluation.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool;
         (** When false, the flag bypasses all rules and always serves [default_variation]. *)
     key : string;
         (** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. *)
     metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option
-      option;
+      Flag_metadata_value.t Cloudflare_runtime.String_map.t option option;
         (** Key-value metadata associated with the flag. [null] or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
     rules : Rule.t list;
         (** Targeting rules evaluated in ascending [priority]; the first matching rule wins. An empty array means the flag always serves [default_variation]. *)
     type_ : Create_body_type.t option;
@@ -458,11 +455,10 @@ module Create_body : sig
 
   val make :
     default_variation:string ->
-    ?description:string option ->
+    ?description:string ->
     enabled:bool ->
     key:string ->
-    ?metadata:
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option ->
+    ?metadata:Flag_metadata_value.t Cloudflare_runtime.String_map.t ->
     rules:Rule.t list ->
     ?type_:Create_body_type.t ->
     variations:Json_value.t Cloudflare_runtime.String_map.t ->
@@ -482,15 +478,14 @@ module Patch_body : sig
     description : string option option;
         (** Optional operator-facing description. It does not affect flag evaluation.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool option;
         (** When false, the flag bypasses all rules and always serves [default_variation]. *)
     metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option
-      option;
+      Flag_metadata_value.t Cloudflare_runtime.String_map.t option option;
         (** Key-value metadata associated with the flag. [null] or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -498,10 +493,9 @@ module Patch_body : sig
 
   val make :
     ?default_variation:string ->
-    ?description:string option ->
+    ?description:string ->
     ?enabled:bool ->
-    ?metadata:
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option ->
+    ?metadata:Flag_metadata_value.t Cloudflare_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

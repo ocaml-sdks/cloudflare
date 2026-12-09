@@ -234,7 +234,9 @@ Example: [10000]. *)
     system : string;
         (** The system used to collect packet captures.
 
-Example: [magic-transit]. *)
+Example: [magic-transit].
+
+Always ["magic-transit"]: [make] sets it. *)
     time_limit : float;
         (** The packet capture duration in seconds.
 
@@ -252,7 +254,6 @@ Example: [simple]. *)
     ?filter_v1:Pcaps_filter_v1.t ->
     ?offset_time:Ptime.t ->
     packet_limit:float ->
-    system:string ->
     time_limit:float ->
     type_:Pcaps_type.t ->
     unit ->
@@ -284,7 +285,9 @@ Example: [10000]. *)
     system : string;
         (** The system used to collect packet captures.
 
-Example: [magic-transit]. *)
+Example: [magic-transit].
+
+Always ["magic-transit"]: [make] sets it. *)
     time_limit : float;
         (** The packet capture duration in seconds.
 
@@ -304,7 +307,6 @@ Example: [simple]. *)
     destination_conf:string ->
     ?filter_v1:Pcaps_filter_v1.t ->
     ?packet_limit:float ->
-    system:string ->
     time_limit:float ->
     type_:Pcaps_type.t ->
     unit ->

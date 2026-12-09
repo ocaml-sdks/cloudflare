@@ -97,7 +97,7 @@ module Payload_log_setting_update : sig
 {- Set to an empty string to disable payload logging.}
 {- Omit or set to null to leave unchanged (PATCH) or reset to disabled (PUT).}}
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with public_key = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -105,7 +105,7 @@ module Payload_log_setting_update : sig
 
   val make :
     ?masking_level:Payload_log_masking_level.t ->
-    ?public_key:string option ->
+    ?public_key:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -121,11 +121,11 @@ module Dlp_settings_update : sig
     ai_context_analysis : bool option option;
         (** Whether AI context analysis is enabled at the account level.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ai_context_analysis = Some None }]. *)
     ocr : bool option option;
         (** Whether OCR is enabled at the account level.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ocr = Some None }]. *)
     payload_logging : Payload_log_setting_update.t option;
         (** Request model for payload log settings within the DLP settings endpoint. Unlike the legacy endpoint, null and missing are treated identically here (both mean "not provided" for PATCH, "reset to default" for PUT). *)
   }
@@ -134,8 +134,8 @@ module Dlp_settings_update : sig
   (** JSON codec. *)
 
   val make :
-    ?ai_context_analysis:bool option ->
-    ?ocr:bool option ->
+    ?ai_context_analysis:bool ->
+    ?ocr:bool ->
     ?payload_logging:Payload_log_setting_update.t ->
     unit ->
     t

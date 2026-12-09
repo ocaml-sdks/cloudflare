@@ -106,7 +106,7 @@ Example: [block]. *)
 {- ["none"] - skip running schema validation entirely for the request}
 {- [null] - clears any existing override}}
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with validation_override_mitigation_action = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -115,7 +115,7 @@ Example: [block]. *)
   val make :
     validation_default_mitigation_action:
       Update_body_validation_default_mitigation_action.t ->
-    ?validation_override_mitigation_action:string option ->
+    ?validation_override_mitigation_action:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -141,7 +141,7 @@ Example: [block]. *)
 {- ["none"] - skip running schema validation entirely for the request}
 {- [null] - clears any existing override}}
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with validation_override_mitigation_action = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -150,7 +150,7 @@ Example: [block]. *)
   val make :
     ?validation_default_mitigation_action:
       Update_body_validation_default_mitigation_action.t ->
-    ?validation_override_mitigation_action:string option ->
+    ?validation_override_mitigation_action:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

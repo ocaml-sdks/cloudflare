@@ -61,14 +61,14 @@ module Risk_score_integration = struct
          ~enc:(fun (r : t) -> r.well_known_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~account_tag ~active ?created_at ~id ~integration_type ~reference_id
-      ~tenant_url ~well_known_url () =
+  let make ~account_tag ~active ?created_at ~id ~reference_id ~tenant_url
+      ~well_known_url () =
     {
       account_tag;
       active;
       created_at;
       id;
-      integration_type;
+      integration_type = "Okta";
       reference_id;
       tenant_url;
       well_known_url;
@@ -98,8 +98,12 @@ module Create_integration_body = struct
          ~enc:(fun (r : t) -> r.tenant_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~integration_type ?reference_id ~tenant_url () =
-    { integration_type; reference_id; tenant_url }
+  let make ?reference_id ~tenant_url () =
+    {
+      integration_type = "Okta";
+      reference_id = Stdlib.Option.map Stdlib.Option.some reference_id;
+      tenant_url;
+    }
 end
 
 module Update_integration_body = struct
@@ -125,7 +129,11 @@ module Update_integration_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~active ?reference_id ~tenant_url () =
-    { active; reference_id; tenant_url }
+    {
+      active;
+      reference_id = Stdlib.Option.map Stdlib.Option.some reference_id;
+      tenant_url;
+    }
 end
 
 let list ~account_id () =

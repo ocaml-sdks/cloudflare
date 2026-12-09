@@ -1669,7 +1669,7 @@ module App_policy_request = struct
   let make ?precedence ?approval_groups ?approval_required ?connection_rules
       ?isolation_required ?mfa_config ?purpose_justification_prompt
       ?purpose_justification_required ?session_duration ~decision ?exclude
-      ~include_ ~name ?policy_resolution_account_id ?require () =
+      ?(include_ = []) ~name ?policy_resolution_account_id ?require () =
     {
       precedence;
       approval_groups;
@@ -1679,7 +1679,7 @@ module App_policy_request = struct
       mfa_config;
       purpose_justification_prompt;
       purpose_justification_required;
-      session_duration;
+      session_duration = Stdlib.Option.map Stdlib.Option.some session_duration;
       decision;
       exclude;
       include_;
@@ -1752,8 +1752,8 @@ module Infra_policy_req = struct
          ~enc:(fun (r : t) -> r.require)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?connection_rules ?mfa_config ~decision ?exclude ~include_ ~name
-      ?policy_resolution_account_id ?require () =
+  let make ?connection_rules ?mfa_config ~decision ?exclude ?(include_ = [])
+      ~name ?policy_resolution_account_id ?require () =
     {
       connection_rules;
       mfa_config;

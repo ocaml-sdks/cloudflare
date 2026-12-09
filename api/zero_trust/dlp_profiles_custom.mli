@@ -368,7 +368,9 @@ module Custom_profile : sig
     allowed_match_count : int;
         (** Related DLP policies will trigger when the match count exceeds the number set.
 
-Example: [5]. *)
+Example: [5].
+
+Default: [0]. *)
     confidence_threshold : Confidence.t option;
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
@@ -383,7 +385,7 @@ Example: [5]. *)
     entries : Entry.t list option;  (** {b Deprecated.} *)
     id : string;  (** The id of the profile (uuid). *)
     name : string;  (** The name of the profile. *)
-    ocr_enabled : bool;
+    ocr_enabled : bool;  (** Default: [false]. *)
     sensitivity_levels : Sensitivity_level_ref.t list option;
         (** Sensitivity levels associated with this profile. *)
     shared_entries : Entry.t list option;
@@ -395,7 +397,7 @@ Example: [5]. *)
 
   val make :
     ?ai_context_enabled:bool ->
-    allowed_match_count:int ->
+    ?allowed_match_count:int ->
     ?confidence_threshold:Confidence.t ->
     ?context_awareness:Context_awareness.t ->
     ?created_at:Ptime.t ->
@@ -405,7 +407,7 @@ Example: [5]. *)
     ?entries:Entry.t list ->
     id:string ->
     name:string ->
-    ocr_enabled:bool ->
+    ?ocr_enabled:bool ->
     ?sensitivity_levels:Sensitivity_level_ref.t list ->
     ?shared_entries:Entry.t list ->
     ?updated_at:Ptime.t ->
@@ -418,7 +420,7 @@ end
 module New_custom_entry : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool;
     name : string;
     pattern : Pattern.t;
@@ -428,7 +430,7 @@ module New_custom_entry : sig
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     enabled:bool ->
     name:string ->
     pattern:Pattern.t ->
@@ -479,7 +481,7 @@ module New_custom_profile : sig
 
 Example: [5]. *)
     confidence_threshold : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with confidence_threshold = Some None }]. *)
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
 
@@ -491,7 +493,7 @@ Example: [5]. *)
     description : string option option;
         (** The description of the profile.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     entries : Entry_of_new_profile.t list option;
     name : string;
     ocr_enabled : bool option;
@@ -507,11 +509,11 @@ Example: [5]. *)
   val make :
     ?ai_context_enabled:bool ->
     ?allowed_match_count:int ->
-    ?confidence_threshold:string option ->
+    ?confidence_threshold:string ->
     ?context_awareness:Context_awareness.t ->
     ?data_classes:string list ->
     ?data_tags:string list ->
-    ?description:string option ->
+    ?description:string ->
     ?entries:Entry_of_new_profile.t list ->
     name:string ->
     ?ocr_enabled:bool ->
@@ -529,7 +531,9 @@ module Profile_Custom : sig
     allowed_match_count : int;
         (** Related DLP policies will trigger when the match count exceeds the number set.
 
-Example: [5]. *)
+Example: [5].
+
+Default: [0]. *)
     confidence_threshold : Confidence.t option;
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
@@ -544,7 +548,7 @@ Example: [5]. *)
     entries : Entry.t list option;  (** {b Deprecated.} *)
     id : string;  (** The id of the profile (uuid). *)
     name : string;  (** The name of the profile. *)
-    ocr_enabled : bool;
+    ocr_enabled : bool;  (** Default: [false]. *)
     sensitivity_levels : Sensitivity_level_ref.t list option;
         (** Sensitivity levels associated with this profile. *)
     shared_entries : Entry.t list option;
@@ -556,7 +560,7 @@ Example: [5]. *)
 
   val make :
     ?ai_context_enabled:bool ->
-    allowed_match_count:int ->
+    ?allowed_match_count:int ->
     ?confidence_threshold:Confidence.t ->
     ?context_awareness:Context_awareness.t ->
     ?created_at:Ptime.t ->
@@ -566,7 +570,7 @@ Example: [5]. *)
     ?entries:Entry.t list ->
     id:string ->
     name:string ->
-    ocr_enabled:bool ->
+    ?ocr_enabled:bool ->
     ?sensitivity_levels:Sensitivity_level_ref.t list ->
     ?shared_entries:Entry.t list ->
     ?updated_at:Ptime.t ->
@@ -664,7 +668,7 @@ end
 module New_custom_entry_with_id : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool;
     name : string;
     pattern : Pattern.t;
@@ -675,7 +679,7 @@ module New_custom_entry_with_id : sig
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     enabled:bool ->
     name:string ->
     pattern:Pattern.t ->
@@ -712,9 +716,9 @@ module Custom_profile_update : sig
   type t = {
     ai_context_enabled : bool option;
     allowed_match_count : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_match_count = Some None }]. *)
     confidence_threshold : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with confidence_threshold = Some None }]. *)
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
 
@@ -722,19 +726,19 @@ module Custom_profile_update : sig
     data_classes : string list option option;
         (** Data class IDs to associate with the profile. If omitted, existing associations are unchanged.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with data_classes = Some None }]. *)
     data_tags : string list option option;
         (** Data tag IDs to associate with the profile. If omitted, existing associations are unchanged.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with data_tags = Some None }]. *)
     description : string option option;
         (** The description of the profile.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     entries : Profile_entry_update.t list option option;
         (** Custom entries from this profile. If this field is omitted, entries owned by this profile will not be changed.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with entries = Some None }].
 
 {b Deprecated.} *)
     name : string;
@@ -742,7 +746,7 @@ module Custom_profile_update : sig
     sensitivity_levels : Sensitivity_level_ref.t list option option;
         (** Sensitivity levels to associate with the profile. If omitted, existing associations are unchanged.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with sensitivity_levels = Some None }]. *)
     shared_entries : Shared_entry_update.t list option;
         (** Other entries, e.g. predefined or integration. *)
   }
@@ -752,16 +756,16 @@ module Custom_profile_update : sig
 
   val make :
     ?ai_context_enabled:bool ->
-    ?allowed_match_count:int option ->
-    ?confidence_threshold:string option ->
+    ?allowed_match_count:int ->
+    ?confidence_threshold:string ->
     ?context_awareness:Context_awareness.t ->
-    ?data_classes:string list option ->
-    ?data_tags:string list option ->
-    ?description:string option ->
-    ?entries:Profile_entry_update.t list option ->
+    ?data_classes:string list ->
+    ?data_tags:string list ->
+    ?description:string ->
+    ?entries:Profile_entry_update.t list ->
     name:string ->
     ?ocr_enabled:bool ->
-    ?sensitivity_levels:Sensitivity_level_ref.t list option ->
+    ?sensitivity_levels:Sensitivity_level_ref.t list ->
     ?shared_entries:Shared_entry_update.t list ->
     unit ->
     t

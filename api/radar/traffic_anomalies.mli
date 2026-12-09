@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [location] member of {!List_result_traffic_anomalies_item_asn_details.t}. *)
-module List_result_traffic_anomalies_item_asn_details_location : sig
+(** Type of the [location] member of {!Get_result_traffic_anomaly_asn_details.t}. *)
+module Get_result_traffic_anomaly_location_details : sig
   type t = {
     code : string;  (** Example: [US]. *)
     name : string;  (** Example: [United States]. *)
@@ -19,10 +19,10 @@ module List_result_traffic_anomalies_item_asn_details_location : sig
 end
 
 (** Type of the [asnDetails] member of {!List_result_traffic_anomalies_item.t}. *)
-module List_result_traffic_anomalies_item_asn_details : sig
+module Get_result_traffic_anomaly_asn_details : sig
   type t = {
     asn : string;  (** Example: [189]. *)
-    location : List_result_traffic_anomalies_item_asn_details_location.t option;
+    location : Get_result_traffic_anomaly_location_details.t option;
     name : string option;  (** Example: [LUMEN-LEGACY-L3-PARTITION]. *)
   }
 
@@ -31,7 +31,7 @@ module List_result_traffic_anomalies_item_asn_details : sig
 
   val make :
     asn:string ->
-    ?location:List_result_traffic_anomalies_item_asn_details_location.t ->
+    ?location:Get_result_traffic_anomaly_location_details.t ->
     ?name:string ->
     unit ->
     t
@@ -39,7 +39,7 @@ module List_result_traffic_anomalies_item_asn_details : sig
 end
 
 (** Type of the [originDetails] member of {!List_result_traffic_anomalies_item.t}. *)
-module List_result_traffic_anomalies_item_origin_details : sig
+module Get_result_traffic_anomaly_origin_details : sig
   type t = {
     name : string option;  (** Example: [us-east-1 Amazon Web Services]. *)
     origin : string;  (** Example: [amazon-us-east-1]. *)
@@ -55,11 +55,10 @@ end
 (** Type of the [trafficAnomalies] member of {!List_result.t}. *)
 module List_result_traffic_anomalies_item : sig
   type t = {
-    asn_details : List_result_traffic_anomalies_item_asn_details.t option;
+    asn_details : Get_result_traffic_anomaly_asn_details.t option;
     end_date : Ptime.t option;
-    location_details :
-      List_result_traffic_anomalies_item_asn_details_location.t option;
-    origin_details : List_result_traffic_anomalies_item_origin_details.t option;
+    location_details : Get_result_traffic_anomaly_location_details.t option;
+    origin_details : Get_result_traffic_anomaly_origin_details.t option;
     outage_id : string option;
         (** ID of the published outage this anomaly was confirmed as, if any.
 
@@ -78,10 +77,10 @@ Example: [UNVERIFIED]. *)
   (** JSON codec. *)
 
   val make :
-    ?asn_details:List_result_traffic_anomalies_item_asn_details.t ->
+    ?asn_details:Get_result_traffic_anomaly_asn_details.t ->
     ?end_date:Ptime.t ->
-    ?location_details:List_result_traffic_anomalies_item_asn_details_location.t ->
-    ?origin_details:List_result_traffic_anomalies_item_origin_details.t ->
+    ?location_details:Get_result_traffic_anomaly_location_details.t ->
+    ?origin_details:Get_result_traffic_anomaly_origin_details.t ->
     ?outage_id:string ->
     ?start_date:Ptime.t ->
     status:string ->
@@ -200,11 +199,10 @@ end
 (** Type of the [trafficAnomaly] member of {!Get_result.t}. *)
 module Get_result_traffic_anomaly : sig
   type t = {
-    asn_details : List_result_traffic_anomalies_item_asn_details.t option;
+    asn_details : Get_result_traffic_anomaly_asn_details.t option;
     end_date : Ptime.t option;
-    location_details :
-      List_result_traffic_anomalies_item_asn_details_location.t option;
-    origin_details : List_result_traffic_anomalies_item_origin_details.t option;
+    location_details : Get_result_traffic_anomaly_location_details.t option;
+    origin_details : Get_result_traffic_anomaly_origin_details.t option;
     outage_id : string option;
         (** ID of the published outage this anomaly was confirmed as, if any.
 
@@ -223,10 +221,10 @@ Example: [UNVERIFIED]. *)
   (** JSON codec. *)
 
   val make :
-    ?asn_details:List_result_traffic_anomalies_item_asn_details.t ->
+    ?asn_details:Get_result_traffic_anomaly_asn_details.t ->
     ?end_date:Ptime.t ->
-    ?location_details:List_result_traffic_anomalies_item_asn_details_location.t ->
-    ?origin_details:List_result_traffic_anomalies_item_origin_details.t ->
+    ?location_details:Get_result_traffic_anomaly_location_details.t ->
+    ?origin_details:Get_result_traffic_anomaly_origin_details.t ->
     ?outage_id:string ->
     ?start_date:Ptime.t ->
     status:string ->

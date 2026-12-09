@@ -121,7 +121,7 @@ Example: [true]. *)
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string option;
         (** Content policy identifier.
 
@@ -136,7 +136,7 @@ Example: [Block phishing keywords]. *)
 
 Example: [Blocks common phishing subject lines].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with notes = Some None }]. *)
     pattern : string option;
         (** Regular expression the policy matches against.
 
@@ -153,11 +153,11 @@ Example: [["SUBJECT"]]. *)
   val make :
     ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     ?id:string ->
     ?modified_at:Ptime.t ->
     ?name:string ->
-    ?notes:string option ->
+    ?notes:string ->
     ?pattern:string ->
     ?targets:Content_policy_target.t list ->
     unit ->
@@ -194,7 +194,7 @@ Example: [true]. *)
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string;
         (** Content policy identifier.
 
@@ -209,7 +209,7 @@ Example: [Block phishing keywords]. *)
 
 Example: [Blocks common phishing subject lines].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with notes = Some None }]. *)
     pattern : string option;
         (** Regular expression the policy matches against.
 
@@ -226,11 +226,11 @@ Example: [["SUBJECT"]]. *)
   val make :
     ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     id:string ->
     ?modified_at:Ptime.t ->
     ?name:string ->
-    ?notes:string option ->
+    ?notes:string ->
     ?pattern:string ->
     ?targets:Content_policy_target.t list ->
     unit ->
@@ -251,7 +251,7 @@ Example: [true]. *)
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string;
         (** Content policy identifier.
 
@@ -266,7 +266,7 @@ Example: [Block phishing keywords]. *)
 
 Example: [Blocks common phishing subject lines].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with notes = Some None }]. *)
     pattern : string option;
         (** Regular expression the policy matches against.
 
@@ -283,11 +283,11 @@ Example: [["SUBJECT"]]. *)
   val make :
     ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     id:string ->
     ?modified_at:Ptime.t ->
     ?name:string ->
-    ?notes:string option ->
+    ?notes:string ->
     ?pattern:string ->
     ?targets:Content_policy_target.t list ->
     unit ->
@@ -371,7 +371,7 @@ Example: [true]. *)
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string option;
         (** Content policy identifier.
 
@@ -386,7 +386,7 @@ Example: [Block phishing keywords]. *)
 
 Example: [Blocks common phishing subject lines].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with notes = Some None }]. *)
     pattern : string option;
         (** Regular expression the policy matches against.
 
@@ -403,11 +403,11 @@ Example: [["SUBJECT"]]. *)
   val make :
     ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     ?id:string ->
     ?modified_at:Ptime.t ->
     ?name:string ->
-    ?notes:string option ->
+    ?notes:string ->
     ?pattern:string ->
     ?targets:Content_policy_target.t list ->
     unit ->

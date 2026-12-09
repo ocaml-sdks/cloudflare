@@ -14,14 +14,13 @@ module New_predefined_entry : sig
     profile_id : string option option;
         (** This field is not used as the owning profile. For predefined entries it is already set to a predefined profile.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with profile_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    enabled:bool -> entry_id:string -> ?profile_id:string option -> unit -> t
+  val make : enabled:bool -> entry_id:string -> ?profile_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

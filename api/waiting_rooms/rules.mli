@@ -56,7 +56,9 @@ module Create_rule : sig
     action : string;
         (** The action to take when the expression matches.
 
-Example: [bypass_waiting_room]. *)
+Example: [bypass_waiting_room].
+
+Always ["bypass_waiting_room"]: [make] sets it. *)
     description : string option;
         (** The description of the rule.
 
@@ -75,12 +77,7 @@ Example: [ip.src in {10.20.30.40}]. *)
   (** JSON codec. *)
 
   val make :
-    action:string ->
-    ?description:string ->
-    ?enabled:bool ->
-    expression:string ->
-    unit ->
-    t
+    ?description:string -> ?enabled:bool -> expression:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -148,7 +145,9 @@ module Patch_rule : sig
     action : string;
         (** The action to take when the expression matches.
 
-Example: [bypass_waiting_room]. *)
+Example: [bypass_waiting_room].
+
+Always ["bypass_waiting_room"]: [make] sets it. *)
     description : string option;
         (** The description of the rule.
 
@@ -168,7 +167,6 @@ Example: [ip.src in {10.20.30.40}]. *)
   (** JSON codec. *)
 
   val make :
-    action:string ->
     ?description:string ->
     ?enabled:bool ->
     expression:string ->

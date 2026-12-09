@@ -162,7 +162,7 @@ module Preset_config : sig
     livestream_viewer_qualities : int list option option;
         (** Livestream viewer quality levels.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with livestream_viewer_qualities = Some None }]. *)
     max_screenshare_count : float;
         (** Maximum number of screen shares that can be active at a given time *)
     max_video_streams : Preset_config_max_video_streams.t;
@@ -176,7 +176,7 @@ module Preset_config : sig
   (** JSON codec. *)
 
   val make :
-    ?livestream_viewer_qualities:int list option ->
+    ?livestream_viewer_qualities:int list ->
     max_screenshare_count:float ->
     max_video_streams:Preset_config_max_video_streams.t ->
     media:Preset_config_media.t ->
@@ -852,7 +852,7 @@ module Update_preset_config : sig
     livestream_viewer_qualities : int list option option;
         (** Livestream viewer quality levels.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with livestream_viewer_qualities = Some None }]. *)
     max_screenshare_count : float option;
         (** Maximum number of screen shares that can be active at a given time *)
     max_video_streams : Update_preset_config_max_video_streams.t option;
@@ -866,7 +866,7 @@ module Update_preset_config : sig
   (** JSON codec. *)
 
   val make :
-    ?livestream_viewer_qualities:int list option ->
+    ?livestream_viewer_qualities:int list ->
     ?max_screenshare_count:float ->
     ?max_video_streams:Update_preset_config_max_video_streams.t ->
     ?media:Update_preset_config_media.t ->

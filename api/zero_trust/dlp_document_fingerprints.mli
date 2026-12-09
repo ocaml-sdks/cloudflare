@@ -29,7 +29,7 @@ end
 module Document_fingerprint : sig
   type t = {
     created_at : Ptime.t option;
-    description : string;
+    description : string;  (** Default: [""]. *)
     entry_id : string;
     file_name : string option;
     id : string;
@@ -45,7 +45,7 @@ module Document_fingerprint : sig
 
   val make :
     ?created_at:Ptime.t ->
-    description:string ->
+    ?description:string ->
     entry_id:string ->
     ?file_name:string ->
     id:string ->
@@ -75,22 +75,18 @@ end
 module Update_document_fingerprint : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     match_percent : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with match_percent = Some None }]. *)
     name : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
-    ?match_percent:int option ->
-    ?name:string option ->
-    unit ->
-    t
+    ?description:string -> ?match_percent:int -> ?name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

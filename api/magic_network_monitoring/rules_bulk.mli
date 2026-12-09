@@ -126,7 +126,7 @@ Example: [10000]. *)
 
 Example: [exact].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with prefix_match = Some None }]. *)
     prefixes : string list;
     type_ : Mnm_rule_type.t;  (** MNM rule type.
 
@@ -136,13 +136,13 @@ Example: [zscore]. *)
 
 Example: [high].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with zscore_sensitivity = Some None }]. *)
     zscore_target : Mnm_rule_zscore_target.t option option;
         (** Target of the zscore rule analysis.
 
 Example: [bits].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with zscore_target = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -154,11 +154,11 @@ Example: [bits].
     ?duration:Mnm_rule_duration.t ->
     name:string ->
     ?packet_threshold:float ->
-    ?prefix_match:Mnm_rule_prefix_match.t option ->
+    ?prefix_match:Mnm_rule_prefix_match.t ->
     prefixes:string list ->
     type_:Mnm_rule_type.t ->
-    ?zscore_sensitivity:Mnm_rule_zscore_sensitivity.t option ->
-    ?zscore_target:Mnm_rule_zscore_target.t option ->
+    ?zscore_sensitivity:Mnm_rule_zscore_sensitivity.t ->
+    ?zscore_target:Mnm_rule_zscore_target.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

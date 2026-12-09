@@ -84,8 +84,8 @@ module Report_bytime_query = struct
     |> Jsont.Object.mem "filters" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 100000 Jsont.int)
+         ~dec_absent:100000 ~enc:(fun (r : t) -> r.limit)
     |> Jsont.Object.mem "metrics"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -106,8 +106,8 @@ module Report_bytime_query = struct
         r.time_delta)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~dimensions ?filters ~limit ~metrics ?since ?sort ?until ~time_delta
-      () =
+  let make ~dimensions ?filters ?(limit = 100000) ~metrics ?since ?sort ?until
+      ~time_delta () =
     { dimensions; filters; limit; metrics; since; sort; until; time_delta }
 end
 

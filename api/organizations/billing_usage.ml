@@ -260,12 +260,11 @@ module Cost_and_usage_data = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?billed_cost ?billing_account_id ?billing_account_name
-      ?billing_currency ?billing_period_end ?billing_period_start
-      ~charge_category ?charge_class ~charge_description ~charge_frequency
-      ?charge_period_end ?charge_period_start ?consumed_quantity ~consumed_unit
-      ?contracted_cost ?contracted_unit_price ?effective_cost
-      ~host_provider_name ~invoice_issuer_name ?list_cost ?list_unit_price
-      ?pricing_quantity ?pricing_unit ?region_id ?region_name
+      ?billing_currency ?billing_period_end ?billing_period_start ?charge_class
+      ~charge_description ?charge_period_end ?charge_period_start
+      ?consumed_quantity ~consumed_unit ?contracted_cost ?contracted_unit_price
+      ?effective_cost ~host_provider_name ~invoice_issuer_name ?list_cost
+      ?list_unit_price ?pricing_quantity ?pricing_unit ?region_id ?region_name
       ~service_provider_name ?sub_account_id ?sub_account_name ?tags
       ~x_billable_metric_id ?x_billable_metric_name ?x_product_category_name
       ?x_product_family_id ?x_product_family_name ?x_zone_id ?x_zone_name () =
@@ -276,10 +275,10 @@ module Cost_and_usage_data = struct
       billing_currency;
       billing_period_end;
       billing_period_start;
-      charge_category;
+      charge_category = "Usage";
       charge_class;
       charge_description;
-      charge_frequency;
+      charge_frequency = "Usage-Based";
       charge_period_end;
       charge_period_start;
       consumed_quantity;

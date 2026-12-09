@@ -74,7 +74,8 @@ module Environment = struct
       ~position ~ref ?version () =
     {
       expression;
-      http_application_id;
+      http_application_id =
+        Stdlib.Option.map Stdlib.Option.some http_application_id;
       locked_on_deployment;
       name;
       position;

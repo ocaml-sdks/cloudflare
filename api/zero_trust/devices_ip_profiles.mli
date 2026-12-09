@@ -71,7 +71,7 @@ module Ip_profile_create_request : sig
 
 Example: [example comment].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool option;
         (** Whether the Device IP profile will be applied to matching devices.
 
@@ -98,7 +98,7 @@ Example: [b70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     ?enabled:bool ->
     match_:string ->
     name:string ->

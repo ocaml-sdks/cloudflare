@@ -356,11 +356,11 @@ module Predefined_profile_config_update : sig
     allowed_match_count : int option option;
         (** Example: [5].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_match_count = Some None }]. *)
     confidence_threshold : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with confidence_threshold = Some None }]. *)
     enabled_entries : string list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled_entries = Some None }]. *)
     entries : Predefined_profile_entry_update.t list option;
         (** {b Deprecated.} *)
     ocr_enabled : bool option;
@@ -371,9 +371,9 @@ module Predefined_profile_config_update : sig
 
   val make :
     ?ai_context_enabled:bool ->
-    ?allowed_match_count:int option ->
-    ?confidence_threshold:string option ->
-    ?enabled_entries:string list option ->
+    ?allowed_match_count:int ->
+    ?confidence_threshold:string ->
+    ?enabled_entries:string list ->
     ?entries:Predefined_profile_entry_update.t list ->
     ?ocr_enabled:bool ->
     unit ->

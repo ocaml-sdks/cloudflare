@@ -192,7 +192,7 @@ module Run_result_with_bullet_points : sig
   type t = {
     bullet_points : Run_result_with_bullet_points_bullet_points.t option;
     persisted : bool;
-    skill_id : string;
+    skill_id : string;  (** Always ["default-summary-skill"]: [make] sets it. *)
     skill_version : string;
     summary : string;
   }
@@ -203,7 +203,6 @@ module Run_result_with_bullet_points : sig
   val make :
     ?bullet_points:Run_result_with_bullet_points_bullet_points.t ->
     persisted:bool ->
-    skill_id:string ->
     skill_version:string ->
     summary:string ->
     unit ->
@@ -255,7 +254,7 @@ end
 module Run_result_with_tag_skill_version : sig
   type t = {
     persisted : bool;
-    skill_id : string;
+    skill_id : string;  (** Always ["default-tagging-skill"]: [make] sets it. *)
     tag_skill_version : string;
     tags : Run_result_with_tag_skill_version_tags_item.t list;
         (** Final hydrated assignment set; may be empty when no applicable tags are selected. *)
@@ -266,7 +265,6 @@ module Run_result_with_tag_skill_version : sig
 
   val make :
     persisted:bool ->
-    skill_id:string ->
     tag_skill_version:string ->
     tags:Run_result_with_tag_skill_version_tags_item.t list ->
     unit ->
@@ -481,20 +479,15 @@ end
 (** Type of the [skill_metadata] member of {!Run_result_3_custom_output_enrichments_item.t}. *)
 module Run_result_3_custom_output_enrichments_item_skill_metadata : sig
   type t = {
-    processing_method : string;
-    skill_name : string;
-    skill_version : string;
+    processing_method : string;  (** Always ["llm_refined"]: [make] sets it. *)
+    skill_name : string;  (** Always ["ioc-context-skill"]: [make] sets it. *)
+    skill_version : string;  (** Always ["1.1.0"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    processing_method:string ->
-    skill_name:string ->
-    skill_version:string ->
-    unit ->
-    t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -536,7 +529,7 @@ module Run_result_3_custom_output : sig
   type t = {
     enrichments : Run_result_3_custom_output_enrichments_item.t list;
     generated_at : string;
-    schema_version : string;
+    schema_version : string;  (** Always ["1.1.0"]: [make] sets it. *)
     source_article_id : string;
   }
 
@@ -546,7 +539,6 @@ module Run_result_3_custom_output : sig
   val make :
     enrichments:Run_result_3_custom_output_enrichments_item.t list ->
     generated_at:string ->
-    schema_version:string ->
     source_article_id:string ->
     unit ->
     t
@@ -562,6 +554,7 @@ module Run_result_3 : sig
     output_schema : string;
     persisted : bool;
     skill_id : string;
+        (** Always ["default-ioc-context-skill"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -573,7 +566,6 @@ module Run_result_3 : sig
     custom_skill_version:string ->
     output_schema:string ->
     persisted:bool ->
-    skill_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

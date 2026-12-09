@@ -10,7 +10,9 @@ module Virtual_network : sig
     comment : string;
         (** Optional remark describing the virtual network.
 
-Example: [Staging VPC for data science]. *)
+Example: [Staging VPC for data science].
+
+Default: [""]. *)
     created_at : Ptime.t option;
         (** Timestamp of when the resource was created.
 
@@ -37,7 +39,7 @@ Example: [us-east-1-vpc]. *)
   (** JSON codec. *)
 
   val make :
-    comment:string ->
+    ?comment:string ->
     ?created_at:Ptime.t ->
     ?deleted_at:Ptime.t ->
     id:string ->

@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_result_item_configuration_job_status = struct
+module Create_result_configuration_job_status = struct
   type t = {
     error_message : string;
     last_complete : string;
@@ -10,7 +10,7 @@ module List_result_item_configuration_job_status = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_configuration_job_status"
+    Jsont.Object.map ~kind:"Create_result_configuration_job_status"
       (fun error_message last_complete last_error ->
         { error_message; last_complete; last_error })
     |> Jsont.Object.mem "error_message"
@@ -28,17 +28,17 @@ module List_result_item_configuration_job_status = struct
     { error_message; last_complete; last_error }
 end
 
-module List_result_item_configuration = struct
+module Create_result_configuration = struct
   type t = {
     headers : string option Cloudflare_runtime.String_map.t;
-    job_status : List_result_item_configuration_job_status.t;
+    job_status : Create_result_configuration_job_status.t;
     logpush_dataset : string;
     type_ : string;
     url : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_configuration"
+    Jsont.Object.map ~kind:"Create_result_configuration"
       (fun headers job_status logpush_dataset type_ url ->
         { headers; job_status; logpush_dataset; type_; url })
     |> Jsont.Object.mem "headers"
@@ -46,9 +46,8 @@ module List_result_item_configuration = struct
             (Jsont.Object.as_string_map (Jsont.option Jsont.string)))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.headers)
-    |> Jsont.Object.mem "jobStatus"
-         List_result_item_configuration_job_status.jsont ~enc:(fun (r : t) ->
-           r.job_status)
+    |> Jsont.Object.mem "jobStatus" Create_result_configuration_job_status.jsont
+         ~enc:(fun (r : t) -> r.job_status)
     |> Jsont.Object.mem "logpushDataset"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.logpush_dataset)
@@ -58,13 +57,13 @@ module List_result_item_configuration = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~headers ~job_status ~logpush_dataset ~type_ ~url () =
-    { headers; job_status; logpush_dataset; type_; url }
+  let make ~headers ~job_status ~logpush_dataset ~url () =
+    { headers; job_status; logpush_dataset; type_ = "logpush"; url }
 end
 
 module List_result_item = struct
   type t = {
-    configuration : List_result_item_configuration.t;
+    configuration : Create_result_configuration.t;
     enabled : bool;
     name : string;
     scripts : string list;
@@ -75,7 +74,7 @@ module List_result_item = struct
     Jsont.Object.map ~kind:"List_result_item"
       (fun configuration enabled name scripts slug ->
         { configuration; enabled; name; scripts; slug })
-    |> Jsont.Object.mem "configuration" List_result_item_configuration.jsont
+    |> Jsont.Object.mem "configuration" Create_result_configuration.jsont
          ~enc:(fun (r : t) -> r.configuration)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -146,8 +145,8 @@ module Create_body_configuration = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~headers ~logpush_dataset ~type_ ~url () =
-    { headers; logpush_dataset; type_; url }
+  let make ~headers ~logpush_dataset ~url () =
+    { headers; logpush_dataset; type_ = "logpush"; url }
 end
 
 module Create_body = struct
@@ -179,7 +178,7 @@ end
 
 module Create_result = struct
   type t = {
-    configuration : List_result_item_configuration.t;
+    configuration : Create_result_configuration.t;
     enabled : bool;
     name : string;
     scripts : string list;
@@ -190,7 +189,7 @@ module Create_result = struct
     Jsont.Object.map ~kind:"Create_result"
       (fun configuration enabled name scripts slug ->
         { configuration; enabled; name; scripts; slug })
-    |> Jsont.Object.mem "configuration" List_result_item_configuration.jsont
+    |> Jsont.Object.mem "configuration" Create_result_configuration.jsont
          ~enc:(fun (r : t) -> r.configuration)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -236,8 +235,8 @@ module Update_body_configuration = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~headers ?replace_headers ~type_ ~url () =
-    { headers; replace_headers; type_; url }
+  let make ~headers ?replace_headers ~url () =
+    { headers; replace_headers; type_ = "logpush"; url }
 end
 
 module Update_body = struct

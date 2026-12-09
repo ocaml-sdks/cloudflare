@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only. *)
-module Subscription_response_app : sig
+module Subscription_v2_app : sig
   type t = {
     install_id : string option;  (** app install id.
 
@@ -191,7 +191,7 @@ end
 (** Response of {!val-get}. *)
 module Subscription_response : sig
   type t = {
-    app : Subscription_response_app.t option;
+    app : Subscription_v2_app.t option;
         (** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only.
 
 {b Deprecated.} *)
@@ -233,7 +233,7 @@ Example: [Paid]. *)
   (** JSON codec. *)
 
   val make :
-    ?app:Subscription_response_app.t ->
+    ?app:Subscription_v2_app.t ->
     ?component_values:Component_value.t list ->
     ?currency:string ->
     ?current_period_end:Ptime.t ->
@@ -271,7 +271,7 @@ end
 (** Request body of {!val-create}. *)
 module Subscription_v2 : sig
   type t = {
-    app : Subscription_response_app.t option;
+    app : Subscription_v2_app.t option;
         (** Cloudflare Apps Marketplace is sunset. This field is retained for legacy grandfathered app subscriptions only.
 
 {b Deprecated.} *)
@@ -315,7 +315,7 @@ Example: [Paid]. *)
   (** JSON codec. *)
 
   val make :
-    ?app:Subscription_response_app.t ->
+    ?app:Subscription_v2_app.t ->
     ?component_values:Component_value.t list ->
     ?currency:string ->
     ?current_period_end:Ptime.t ->

@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [operations] member of {!Cloudflare_jwt_token.t}. *)
-module Cloudflare_jwt_token_operations_item : sig
+module Create_body_operations_item : sig
   type t =
     | Publish
     | Subscribe
@@ -35,7 +35,7 @@ Example: [f3a1b2c3d4e5f67890a1b2c3d4e5f678]. *)
         (** Optional, customer-set.
 
 Example: [primary-encoder]. *)
-    operations : Cloudflare_jwt_token_operations_item.t list;
+    operations : Create_body_operations_item.t list;
         (** Signed allowlist of what the token may do. V1 coarse roles; the array form extends to fine-grained MoQT message names later without a breaking change.
 
 Example: [["publish","subscribe"]]. *)
@@ -53,7 +53,7 @@ Example: [eyJhbGciOiJFZDI1NTE5...]. *)
     ?expires:Ptime.t ->
     jti:string ->
     ?label:string ->
-    operations:Cloudflare_jwt_token_operations_item.t list ->
+    operations:Create_body_operations_item.t list ->
     ?secret:string ->
     unit ->
     t
@@ -71,7 +71,7 @@ module Issuer : sig
   type t = {
     cloudflare_tokens : Cloudflare_jwt_token.t list;
         (** Always present (\[\] when empty). *)
-    type_ : string;
+    type_ : string;  (** Always ["cloudflare_jwt"]: [make] sets it. *)
     issuer : case;  (** The member [issuer] selects the case. *)
   }
 
@@ -79,11 +79,7 @@ module Issuer : sig
   (** JSON codec. *)
 
   val make :
-    cloudflare_tokens:Cloudflare_jwt_token.t list ->
-    type_:string ->
-    issuer:case ->
-    unit ->
-    t
+    cloudflare_tokens:Cloudflare_jwt_token.t list -> issuer:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -109,7 +105,7 @@ Example: [2027-03-27T15:00:00Z]. *)
         (** Optional, customer-set label.
 
 Example: [primary-encoder]. *)
-    operations : Cloudflare_jwt_token_operations_item.t list;
+    operations : Create_body_operations_item.t list;
         (** Non-empty subset of the V1 roles the token is allowed to perform. Signed into the token.
 
 Example: [["publish","subscribe"]]. *)
@@ -121,7 +117,7 @@ Example: [["publish","subscribe"]]. *)
   val make :
     ?expires:Ptime.t ->
     ?label:string ->
-    operations:Cloudflare_jwt_token_operations_item.t list ->
+    operations:Create_body_operations_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -483,8 +483,8 @@ module Upsert_body = struct
          ~enc:(fun (r : t) -> r.wait_for_completion)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~key ~next_action ?wait_for_completion () =
-    { key; next_action; wait_for_completion }
+  let make ~key ?wait_for_completion () =
+    { key; next_action = "INDEX"; wait_for_completion }
 end
 
 module Upsert_result = struct
@@ -609,8 +609,8 @@ module Sync_body = struct
          ~enc:(fun (r : t) -> r.wait_for_completion)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~next_action ?wait_for_completion () =
-    { next_action; wait_for_completion }
+  let make ?wait_for_completion () =
+    { next_action = "INDEX"; wait_for_completion }
 end
 
 module Sync_result = Upsert_result

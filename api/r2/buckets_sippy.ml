@@ -136,7 +136,7 @@ module Cf_r2_jurisdiction = struct
       Jsont.string
 end
 
-module Enable_sippy_aws_destination = struct
+module Enable_sippy_s3_destination = struct
   type t = {
     access_key_id : string option;
     provider : string option;
@@ -144,7 +144,7 @@ module Enable_sippy_aws_destination = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Enable_sippy_aws_destination"
+    Jsont.Object.map ~kind:"Enable_sippy_s3_destination"
       (fun access_key_id provider secret_access_key ->
         { access_key_id; provider; secret_access_key })
     |> Jsont.Object.mem "accessKeyId" (Jsont.option Jsont.string)
@@ -198,7 +198,7 @@ end
 
 module Enable_sippy_aws = struct
   type t = {
-    destination : Enable_sippy_aws_destination.t option;
+    destination : Enable_sippy_s3_destination.t option;
     source : Enable_sippy_aws_source.t option;
   }
 
@@ -206,7 +206,7 @@ module Enable_sippy_aws = struct
     Jsont.Object.map ~kind:"Enable_sippy_aws" (fun destination source ->
         { destination; source })
     |> Jsont.Object.mem "destination"
-         (Jsont.option Enable_sippy_aws_destination.jsont)
+         (Jsont.option Enable_sippy_s3_destination.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination)
     |> Jsont.Object.mem "source" (Jsont.option Enable_sippy_aws_source.jsont)
@@ -326,7 +326,7 @@ end
 
 module Enable_sippy_s3 = struct
   type t = {
-    destination : Enable_sippy_aws_destination.t option;
+    destination : Enable_sippy_s3_destination.t option;
     source : Enable_sippy_s3_source.t option;
   }
 
@@ -334,7 +334,7 @@ module Enable_sippy_s3 = struct
     Jsont.Object.map ~kind:"Enable_sippy_s3" (fun destination source ->
         { destination; source })
     |> Jsont.Object.mem "destination"
-         (Jsont.option Enable_sippy_aws_destination.jsont)
+         (Jsont.option Enable_sippy_s3_destination.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination)
     |> Jsont.Object.mem "source" (Jsont.option Enable_sippy_s3_source.jsont)
@@ -381,7 +381,7 @@ end
 
 module Enable_sippy_azure = struct
   type t = {
-    destination : Enable_sippy_aws_destination.t option;
+    destination : Enable_sippy_s3_destination.t option;
     source : Enable_sippy_azure_source.t option;
   }
 
@@ -389,7 +389,7 @@ module Enable_sippy_azure = struct
     Jsont.Object.map ~kind:"Enable_sippy_azure" (fun destination source ->
         { destination; source })
     |> Jsont.Object.mem "destination"
-         (Jsont.option Enable_sippy_aws_destination.jsont)
+         (Jsont.option Enable_sippy_s3_destination.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination)
     |> Jsont.Object.mem "source" (Jsont.option Enable_sippy_azure_source.jsont)

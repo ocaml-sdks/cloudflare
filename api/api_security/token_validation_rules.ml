@@ -60,7 +60,11 @@ module Selector = struct
          ~enc:(fun (r : t) -> r.include_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?exclude ?include_ () = { exclude; include_ }
+  let make ?exclude ?include_ () =
+    {
+      exclude = Stdlib.Option.map Stdlib.Option.some exclude;
+      include_ = Stdlib.Option.map Stdlib.Option.some include_;
+    }
 end
 
 module Rule = struct

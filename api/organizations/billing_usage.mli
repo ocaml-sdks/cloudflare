@@ -45,7 +45,9 @@ Example: [2025-05-01T00:00:00Z]. *)
     charge_category : string;
         (** Highest-level classification of a charge based on the nature of how it gets billed. Currently only "Usage" is supported.
 
-Example: [Usage]. *)
+Example: [Usage].
+
+Always ["Usage"]: [make] sets it. *)
     charge_class : string option;
         (** Indicates whether the row represents a correction to one or more charges invoiced in a previous billing period. *)
     charge_description : string;
@@ -55,7 +57,9 @@ Example: [Workers Standard Requests]. *)
     charge_frequency : string;
         (** Indicates how often a charge occurs. Currently only "Usage-Based" is supported.
 
-Example: [Usage-Based]. *)
+Example: [Usage-Based].
+
+Always ["Usage-Based"]: [make] sets it. *)
     charge_period_end : Ptime.t option;
         (** Exclusive end of the time interval during which the usage was consumed.
 
@@ -173,10 +177,8 @@ Example: [example.com]. *)
     ?billing_currency:string ->
     ?billing_period_end:Ptime.t ->
     ?billing_period_start:Ptime.t ->
-    charge_category:string ->
     ?charge_class:string ->
     charge_description:string ->
-    charge_frequency:string ->
     ?charge_period_end:Ptime.t ->
     ?charge_period_start:Ptime.t ->
     ?consumed_quantity:float ->

@@ -162,18 +162,18 @@ module Tool_call_analytics_response_status = struct
       ~enc:to_string Jsont.string
 end
 
-module List_result_item_auth_config_summary_auth_mode = struct
+module Create_result_auth_config_summary_auth_mode = struct
   type t = Dcr | Manual | Other of string
 
   let of_string = function "dcr" -> Dcr | "manual" -> Manual | s -> Other s
   let to_string = function Dcr -> "dcr" | Manual -> "manual" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_auth_config_summary_auth_mode"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_result_auth_config_summary_auth_mode" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module List_result_item_auth_config_summary_config = struct
+module Create_result_auth_config_summary_config = struct
   type t = {
     authorization_endpoint : string option;
     issuer : string option;
@@ -183,7 +183,7 @@ module List_result_item_auth_config_summary_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_auth_config_summary_config"
+    Jsont.Object.map ~kind:"Create_result_auth_config_summary_config"
       (fun
         authorization_endpoint
         issuer
@@ -226,7 +226,7 @@ module List_result_item_auth_config_summary_config = struct
     }
 end
 
-module List_result_item_auth_config_summary_registration_info = struct
+module Create_result_auth_config_summary_registration_info = struct
   type t = {
     client_id : string option;
     redirect_uris : string list option;
@@ -235,8 +235,7 @@ module List_result_item_auth_config_summary_registration_info = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_result_item_auth_config_summary_registration_info"
+    Jsont.Object.map ~kind:"Create_result_auth_config_summary_registration_info"
       (fun client_id redirect_uris scope token_endpoint_auth_method ->
         { client_id; redirect_uris; scope; token_endpoint_auth_method })
     |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
@@ -258,18 +257,18 @@ module List_result_item_auth_config_summary_registration_info = struct
     { client_id; redirect_uris; scope; token_endpoint_auth_method }
 end
 
-module List_result_item_auth_config_summary = struct
+module Create_result_auth_config_summary = struct
   type t = {
-    auth_mode : List_result_item_auth_config_summary_auth_mode.t option;
+    auth_mode : Create_result_auth_config_summary_auth_mode.t option;
     client_secret_version : float option;
-    config : List_result_item_auth_config_summary_config.t option;
+    config : Create_result_auth_config_summary_config.t option;
     has_client_secret : bool option;
     registration_info :
-      List_result_item_auth_config_summary_registration_info.t option;
+      Create_result_auth_config_summary_registration_info.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_auth_config_summary"
+    Jsont.Object.map ~kind:"Create_result_auth_config_summary"
       (fun
         auth_mode
         client_secret_version
@@ -285,22 +284,21 @@ module List_result_item_auth_config_summary = struct
           registration_info;
         })
     |> Jsont.Object.mem "auth_mode"
-         (Jsont.option List_result_item_auth_config_summary_auth_mode.jsont)
+         (Jsont.option Create_result_auth_config_summary_auth_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auth_mode)
     |> Jsont.Object.mem "client_secret_version" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_secret_version)
     |> Jsont.Object.mem "config"
-         (Jsont.option List_result_item_auth_config_summary_config.jsont)
+         (Jsont.option Create_result_auth_config_summary_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "has_client_secret" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.has_client_secret)
     |> Jsont.Object.mem "registration_info"
-         (Jsont.option
-            List_result_item_auth_config_summary_registration_info.jsont)
+         (Jsont.option Create_result_auth_config_summary_registration_info.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.registration_info)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -316,7 +314,7 @@ module List_result_item_auth_config_summary = struct
     }
 end
 
-module List_result_item_auth_type = struct
+module Create_body_auth_type = struct
   type t = Oauth | Bearer | Unauthenticated | Other of string
 
   let of_string = function
@@ -332,11 +330,11 @@ module List_result_item_auth_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_auth_type" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Create_body_auth_type" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module List_result_item_authentication_status = struct
+module Create_result_authentication_status = struct
   type t =
     | Not_required
     | Required
@@ -362,11 +360,11 @@ module List_result_item_authentication_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_authentication_status" ~dec:of_string
+    Jsont.map ~kind:"Create_result_authentication_status" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_result_item_error_details = struct
+module Sync_result_error_details = struct
   type t = {
     cause : string option;
     is_upstream : bool option;
@@ -376,7 +374,7 @@ module List_result_item_error_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_error_details"
+    Jsont.Object.map ~kind:"Sync_result_error_details"
       (fun cause is_upstream mcp_code retryable status_code ->
         { cause; is_upstream; mcp_code; retryable; status_code })
     |> Jsont.Object.mem "cause" (Jsont.option Jsont.string)
@@ -400,7 +398,7 @@ module List_result_item_error_details = struct
     { cause; is_upstream; mcp_code; retryable; status_code }
 end
 
-module List_result_item_status = struct
+module Create_result_status = struct
   type t = Waiting | Ready | Stale | Error | Other of string
 
   let of_string = function
@@ -418,11 +416,11 @@ module List_result_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_status" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Create_result_status" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module List_result_item_updated_prompts_item = struct
+module Create_body_updated_tools_item = struct
   type t = {
     alias : string option;
     description : string option;
@@ -431,7 +429,7 @@ module List_result_item_updated_prompts_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_updated_prompts_item"
+    Jsont.Object.map ~kind:"Create_body_updated_tools_item"
       (fun alias description enabled name ->
         { alias; description; enabled; name })
     |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
@@ -453,14 +451,14 @@ end
 
 module List_result_item = struct
   type t = {
-    auth_config_summary : List_result_item_auth_config_summary.t option;
-    auth_type : List_result_item_auth_type.t;
-    authentication_status : List_result_item_authentication_status.t option;
+    auth_config_summary : Create_result_auth_config_summary.t option;
+    auth_type : Create_body_auth_type.t;
+    authentication_status : Create_result_authentication_status.t option;
     created_at : Ptime.t option;
     created_by : string option;
     description : string option;
     error : string option;
-    error_details : List_result_item_error_details.t option;
+    error_details : Sync_result_error_details.t option;
     hostname : string;
     id : string;
     is_shared_oauth_callback_enabled : bool option;
@@ -472,10 +470,10 @@ module List_result_item = struct
     prompts : Jsont.json list;
     registered_at : Ptime.t option;
     secure_web_gateway : bool option;
-    status : List_result_item_status.t option;
+    status : Create_result_status.t option;
     tools : Jsont.json list;
-    updated_prompts : List_result_item_updated_prompts_item.t list option;
-    updated_tools : List_result_item_updated_prompts_item.t list option;
+    updated_prompts : Create_body_updated_tools_item.t list option;
+    updated_tools : Create_body_updated_tools_item.t list option;
   }
 
   let jsont =
@@ -531,13 +529,13 @@ module List_result_item = struct
           updated_tools;
         })
     |> Jsont.Object.mem "auth_config_summary"
-         (Jsont.option List_result_item_auth_config_summary.jsont)
+         (Jsont.option Create_result_auth_config_summary.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auth_config_summary)
-    |> Jsont.Object.mem "auth_type" List_result_item_auth_type.jsont
+    |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
          ~enc:(fun (r : t) -> r.auth_type)
     |> Jsont.Object.mem "authentication_status"
-         (Jsont.option List_result_item_authentication_status.jsont)
+         (Jsont.option Create_result_authentication_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authentication_status)
     |> Jsont.Object.mem "created_at"
@@ -554,7 +552,7 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "error_details"
-         (Jsont.option List_result_item_error_details.jsont)
+         (Jsont.option Sync_result_error_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_details)
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -593,7 +591,7 @@ module List_result_item = struct
     |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secure_web_gateway)
-    |> Jsont.Object.mem "status" (Jsont.option List_result_item_status.jsont)
+    |> Jsont.Object.mem "status" (Jsont.option Create_result_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "tools"
@@ -601,11 +599,11 @@ module List_result_item = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tools)
     |> Jsont.Object.mem "updated_prompts"
-         (Jsont.option (Jsont.list List_result_item_updated_prompts_item.jsont))
+         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_prompts)
     |> Jsont.Object.mem "updated_tools"
-         (Jsont.option (Jsont.list List_result_item_updated_prompts_item.jsont))
+         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -646,7 +644,7 @@ end
 module Create_body = struct
   type t = {
     auth_credentials : string option;
-    auth_type : List_result_item_auth_type.t;
+    auth_type : Create_body_auth_type.t;
     client_secret : string option;
     description : string option option;
     hostname : string;
@@ -654,8 +652,8 @@ module Create_body = struct
     is_shared_oauth_callback_enabled : bool option;
     name : string;
     secure_web_gateway : bool option;
-    updated_prompts : List_result_item_updated_prompts_item.t list option;
-    updated_tools : List_result_item_updated_prompts_item.t list option;
+    updated_prompts : Create_body_updated_tools_item.t list option;
+    updated_tools : Create_body_updated_tools_item.t list option;
   }
 
   let jsont =
@@ -689,7 +687,7 @@ module Create_body = struct
     |> Jsont.Object.mem "auth_credentials" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auth_credentials)
-    |> Jsont.Object.mem "auth_type" List_result_item_auth_type.jsont
+    |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
          ~enc:(fun (r : t) -> r.auth_type)
     |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -711,11 +709,11 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secure_web_gateway)
     |> Jsont.Object.mem "updated_prompts"
-         (Jsont.option (Jsont.list List_result_item_updated_prompts_item.jsont))
+         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_prompts)
     |> Jsont.Object.mem "updated_tools"
-         (Jsont.option (Jsont.list List_result_item_updated_prompts_item.jsont))
+         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -727,7 +725,7 @@ module Create_body = struct
       auth_credentials;
       auth_type;
       client_secret;
-      description;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       hostname;
       id;
       is_shared_oauth_callback_enabled;
@@ -740,14 +738,14 @@ end
 
 module Create_result = struct
   type t = {
-    auth_config_summary : List_result_item_auth_config_summary.t option;
-    auth_type : List_result_item_auth_type.t;
-    authentication_status : List_result_item_authentication_status.t option;
+    auth_config_summary : Create_result_auth_config_summary.t option;
+    auth_type : Create_body_auth_type.t;
+    authentication_status : Create_result_authentication_status.t option;
     created_at : Ptime.t option;
     created_by : string option;
     description : string option;
     error : string option;
-    error_details : List_result_item_error_details.t option;
+    error_details : Sync_result_error_details.t option;
     hostname : string;
     id : string;
     is_shared_oauth_callback_enabled : bool option;
@@ -759,10 +757,10 @@ module Create_result = struct
     prompts : Jsont.json list;
     registered_at : Ptime.t option;
     secure_web_gateway : bool option;
-    status : List_result_item_status.t option;
+    status : Create_result_status.t option;
     tools : Jsont.json list;
-    updated_prompts : List_result_item_updated_prompts_item.t list option;
-    updated_tools : List_result_item_updated_prompts_item.t list option;
+    updated_prompts : Create_body_updated_tools_item.t list option;
+    updated_tools : Create_body_updated_tools_item.t list option;
   }
 
   let jsont =
@@ -818,13 +816,13 @@ module Create_result = struct
           updated_tools;
         })
     |> Jsont.Object.mem "auth_config_summary"
-         (Jsont.option List_result_item_auth_config_summary.jsont)
+         (Jsont.option Create_result_auth_config_summary.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auth_config_summary)
-    |> Jsont.Object.mem "auth_type" List_result_item_auth_type.jsont
+    |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
          ~enc:(fun (r : t) -> r.auth_type)
     |> Jsont.Object.mem "authentication_status"
-         (Jsont.option List_result_item_authentication_status.jsont)
+         (Jsont.option Create_result_authentication_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authentication_status)
     |> Jsont.Object.mem "created_at"
@@ -841,7 +839,7 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "error_details"
-         (Jsont.option List_result_item_error_details.jsont)
+         (Jsont.option Sync_result_error_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_details)
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -880,7 +878,7 @@ module Create_result = struct
     |> Jsont.Object.mem "secure_web_gateway" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.secure_web_gateway)
-    |> Jsont.Object.mem "status" (Jsont.option List_result_item_status.jsont)
+    |> Jsont.Object.mem "status" (Jsont.option Create_result_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "tools"
@@ -888,11 +886,11 @@ module Create_result = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tools)
     |> Jsont.Object.mem "updated_prompts"
-         (Jsont.option (Jsont.list List_result_item_updated_prompts_item.jsont))
+         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_prompts)
     |> Jsont.Object.mem "updated_tools"
-         (Jsont.option (Jsont.list List_result_item_updated_prompts_item.jsont))
+         (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -940,9 +938,8 @@ module Update_body = struct
     is_shared_oauth_callback_enabled : bool option;
     name : string option;
     secure_web_gateway : bool option;
-    updated_prompts :
-      List_result_item_updated_prompts_item.t list option option;
-    updated_tools : List_result_item_updated_prompts_item.t list option option;
+    updated_prompts : Create_body_updated_tools_item.t list option option;
+    updated_tools : Create_body_updated_tools_item.t list option option;
   }
 
   let jsont =
@@ -988,12 +985,12 @@ module Update_body = struct
          ~enc:(fun (r : t) -> r.secure_web_gateway)
     |> Jsont.Object.mem "updated_prompts"
          (Cloudflare_runtime.nullable
-            (Jsont.list List_result_item_updated_prompts_item.jsont))
+            (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_prompts)
     |> Jsont.Object.mem "updated_tools"
          (Cloudflare_runtime.nullable
-            (Jsont.list List_result_item_updated_prompts_item.jsont))
+            (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1004,12 +1001,12 @@ module Update_body = struct
     {
       auth_credentials;
       client_secret;
-      description;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       is_shared_oauth_callback_enabled;
       name;
       secure_web_gateway;
-      updated_prompts;
-      updated_tools;
+      updated_prompts = Stdlib.Option.map Stdlib.Option.some updated_prompts;
+      updated_tools = Stdlib.Option.map Stdlib.Option.some updated_tools;
     }
 end
 
@@ -1041,7 +1038,7 @@ end
 module Sync_result = struct
   type t = {
     error : string option;
-    error_details : List_result_item_error_details.t option;
+    error_details : Sync_result_error_details.t option;
     status : Sync_result_status.t option;
   }
 
@@ -1052,7 +1049,7 @@ module Sync_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "error_details"
-         (Jsont.option List_result_item_error_details.jsont)
+         (Jsont.option Sync_result_error_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_details)
     |> Jsont.Object.mem "status" (Jsont.option Sync_result_status.jsont)

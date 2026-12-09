@@ -163,13 +163,13 @@ module Graph_result_graph_workflow_functions_value : sig
   type t = {
     name : string;
     nodes : Jsont.json list;  (** Child nodes (recursive). *)
-    type_ : string;
+    type_ : string;  (** Always ["function_def"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> nodes:Jsont.json list -> type_:string -> unit -> t
+  val make : name:string -> nodes:Jsont.json list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -313,8 +313,8 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "object"] in {!Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t}. *)
-module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object : sig
+(** Members specific to [type = "object"] in {!Graph_result_graph_workflow_payload.t}. *)
+module Graph_result_graph_workflow_payload_Object : sig
   type t = {
     fields : Jsont.json Cloudflare_runtime.String_map.t;
         (** Nested JsonShape fields (recursive structure). *)
@@ -328,12 +328,10 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object
 end
 
 (** Shape descriptor for JSON payloads. *)
-module Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload : sig
+module Graph_result_graph_workflow_payload : sig
   type case =
     | Unknown
-    | Object of
-        Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload_Object
-        .t
+    | Object of Graph_result_graph_workflow_payload_Object.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)
@@ -355,9 +353,7 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event : sig
       Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options.t
       option;
         (** Options for a waitForEvent step. *)
-    payload :
-      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t
-      option;
+    payload : Graph_result_graph_workflow_payload.t option;
         (** Shape descriptor for JSON payloads. *)
     resolves : float option;
     starts : float option;
@@ -370,8 +366,7 @@ module Graph_result_graph_workflow_nodes_item_Step_wait_for_event : sig
     name:string ->
     ?options:
       Graph_result_graph_workflow_nodes_item_Step_wait_for_event_options.t ->
-    ?payload:
-      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t ->
+    ?payload:Graph_result_graph_workflow_payload.t ->
     ?resolves:float ->
     ?starts:float ->
     unit ->
@@ -527,36 +522,35 @@ module Graph_result_graph_workflow_nodes_item_Parallel : sig
 end
 
 (** Type of the [catch_block] member of {!Graph_result_graph_workflow_nodes_item_Try.t}. *)
-module Graph_result_graph_workflow_nodes_item_Try_catch_block : sig
+module Graph_result_graph_workflow_nodes_item_Try_try_block : sig
   type t = {
     nodes : Jsont.json list;  (** Child nodes (recursive). *)
-    type_ : string;
+    type_ : string;  (** Always ["block"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : nodes:Jsont.json list -> type_:string -> unit -> t
+  val make : nodes:Jsont.json list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Members specific to [type = "try"] in {!Graph_result_graph_workflow_nodes_item.t}. *)
 module Graph_result_graph_workflow_nodes_item_Try : sig
   type t = {
-    catch_block :
-      Graph_result_graph_workflow_nodes_item_Try_catch_block.t option;
+    catch_block : Graph_result_graph_workflow_nodes_item_Try_try_block.t option;
     finally_block :
-      Graph_result_graph_workflow_nodes_item_Try_catch_block.t option;
-    try_block : Graph_result_graph_workflow_nodes_item_Try_catch_block.t option;
+      Graph_result_graph_workflow_nodes_item_Try_try_block.t option;
+    try_block : Graph_result_graph_workflow_nodes_item_Try_try_block.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?catch_block:Graph_result_graph_workflow_nodes_item_Try_catch_block.t ->
-    ?finally_block:Graph_result_graph_workflow_nodes_item_Try_catch_block.t ->
-    ?try_block:Graph_result_graph_workflow_nodes_item_Try_catch_block.t ->
+    ?catch_block:Graph_result_graph_workflow_nodes_item_Try_try_block.t ->
+    ?finally_block:Graph_result_graph_workflow_nodes_item_Try_try_block.t ->
+    ?try_block:Graph_result_graph_workflow_nodes_item_Try_try_block.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -629,9 +623,7 @@ module Graph_result_graph_workflow_nodes_item_Start : sig
       Graph_result_graph_workflow_functions_value.t
       Cloudflare_runtime.String_map.t;
     nodes : Jsont.json list;  (** Child nodes (recursive). *)
-    payload :
-      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t
-      option;
+    payload : Graph_result_graph_workflow_payload.t option;
         (** Shape descriptor for JSON payloads. *)
   }
 
@@ -644,8 +636,7 @@ module Graph_result_graph_workflow_nodes_item_Start : sig
       Graph_result_graph_workflow_functions_value.t
       Cloudflare_runtime.String_map.t ->
     nodes:Jsont.json list ->
-    ?payload:
-      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t ->
+    ?payload:Graph_result_graph_workflow_payload.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -750,9 +741,7 @@ module Graph_result_graph_workflow : sig
       Graph_result_graph_workflow_functions_value.t
       Cloudflare_runtime.String_map.t;
     nodes : Graph_result_graph_workflow_nodes_item.t list;
-    payload :
-      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t
-      option;
+    payload : Graph_result_graph_workflow_payload.t option;
         (** Shape descriptor for JSON payloads. *)
   }
 
@@ -765,8 +754,7 @@ module Graph_result_graph_workflow : sig
       Graph_result_graph_workflow_functions_value.t
       Cloudflare_runtime.String_map.t ->
     nodes:Graph_result_graph_workflow_nodes_item.t list ->
-    ?payload:
-      Graph_result_graph_workflow_nodes_item_Step_wait_for_event_payload.t ->
+    ?payload:Graph_result_graph_workflow_payload.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -165,7 +165,7 @@ module Email_rules_list_response : sig
 end
 
 (** Type of the [operator] member of {!Email_rule_scalar_condition.t}. *)
-module Email_rule_scalar_condition_operator : sig
+module Email_rule_header_condition_operator : sig
   type t =
     | M
     | M_2
@@ -203,7 +203,7 @@ end
 module Email_rule_scalar_condition : sig
   type t = {
     field : string;
-    operator : Email_rule_scalar_condition_operator.t;
+    operator : Email_rule_header_condition_operator.t;
     value : Email_rule_scalar_condition_value.t;
   }
 
@@ -212,7 +212,7 @@ module Email_rule_scalar_condition : sig
 
   val make :
     field:string ->
-    operator:Email_rule_scalar_condition_operator.t ->
+    operator:Email_rule_header_condition_operator.t ->
     value:Email_rule_scalar_condition_value.t ->
     unit ->
     t
@@ -222,7 +222,7 @@ end
 (** Type of the [conditions] member of {!Email_rule_array_condition.t}. *)
 module Email_rule_array_condition_conditions_item : sig
   type t = {
-    operator : Email_rule_scalar_condition_operator.t;
+    operator : Email_rule_header_condition_operator.t;
     subfield : string;
     value : Email_rule_scalar_condition_value.t;
   }
@@ -231,7 +231,7 @@ module Email_rule_array_condition_conditions_item : sig
   (** JSON codec. *)
 
   val make :
-    operator:Email_rule_scalar_condition_operator.t ->
+    operator:Email_rule_header_condition_operator.t ->
     subfield:string ->
     value:Email_rule_scalar_condition_value.t ->
     unit ->
@@ -312,7 +312,7 @@ module Email_rule_header_condition : sig
   type t = {
     header_name : string;
     match_type : Email_rule_header_condition_match_type.t;
-    operator : Email_rule_scalar_condition_operator.t;
+    operator : Email_rule_header_condition_operator.t;
     value : Email_rule_header_condition_value.t;
   }
 
@@ -322,7 +322,7 @@ module Email_rule_header_condition : sig
   val make :
     header_name:string ->
     match_type:Email_rule_header_condition_match_type.t ->
-    operator:Email_rule_scalar_condition_operator.t ->
+    operator:Email_rule_header_condition_operator.t ->
     value:Email_rule_header_condition_value.t ->
     unit ->
     t
@@ -330,7 +330,7 @@ module Email_rule_header_condition : sig
 end
 
 (** Type of the [operator] member of {!Email_rule_condition_group_2.t}. *)
-module Email_rule_condition_group_2_operator : sig
+module Email_rule_condition_group_operator : sig
   type t =
     | And
     | Or
@@ -350,7 +350,7 @@ end
 module rec Email_rule_condition_group_2 : sig
   type t = {
     conditions : Email_rule_condition.t list;
-    operator : Email_rule_condition_group_2_operator.t;
+    operator : Email_rule_condition_group_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -358,7 +358,7 @@ module rec Email_rule_condition_group_2 : sig
 
   val make :
     conditions:Email_rule_condition.t list ->
-    operator:Email_rule_condition_group_2_operator.t ->
+    operator:Email_rule_condition_group_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -388,8 +388,8 @@ end
 module Email_rule_condition_group : sig
   type t = {
     conditions : Email_rule_condition.t list;
-    operator : Email_rule_condition_group_2_operator.t;
-    type_ : string;
+    operator : Email_rule_condition_group_operator.t;
+    type_ : string;  (** Always ["group"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -397,8 +397,7 @@ module Email_rule_condition_group : sig
 
   val make :
     conditions:Email_rule_condition.t list ->
-    operator:Email_rule_condition_group_2_operator.t ->
-    type_:string ->
+    operator:Email_rule_condition_group_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -487,7 +486,7 @@ module Create_body_strings_item : sig
     identifier : string;
     match_type : Create_body_strings_item_match_type.t option;
     modifiers : Create_body_strings_item_modifiers_item.t list option;
-    type_ : string;
+    type_ : string;  (** Always ["string_match"]: [make] sets it. *)
     value : string;
   }
 
@@ -498,7 +497,6 @@ module Create_body_strings_item : sig
     identifier:string ->
     ?match_type:Create_body_strings_item_match_type.t ->
     ?modifiers:Create_body_strings_item_modifiers_item.t list ->
-    type_:string ->
     value:string ->
     unit ->
     t

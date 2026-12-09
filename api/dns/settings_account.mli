@@ -85,7 +85,7 @@ module Zone_mode : sig
 end
 
 (** Nameserver type *)
-module Dns_settings_account_response_nameservers_type : sig
+module Dns_settings_account_patch_nameservers_type : sig
   type t =
     | Cloudflare_standard
     | Cloudflare_advanced
@@ -107,7 +107,7 @@ end
 (** Settings determining the nameservers through which the zone should be available. *)
 module Dns_settings_account_response_nameservers : sig
   type t = {
-    type_ : Dns_settings_account_response_nameservers_type.t;
+    type_ : Dns_settings_account_patch_nameservers_type.t;
         (** Nameserver type
 
 Example: [cloudflare.standard]. *)
@@ -116,7 +116,7 @@ Example: [cloudflare.standard]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:Dns_settings_account_response_nameservers_type.t -> unit -> t
+  val make : type_:Dns_settings_account_patch_nameservers_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -234,7 +234,7 @@ Example: [1800]. *)
 
 Example: [kristina.ns.cloudflare.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mname = Some None }]. *)
     refresh : float option;
         (** Time in seconds after which secondary servers should re-check the SOA record to see if the zone has been updated.
 
@@ -259,7 +259,7 @@ Example: [3600]. *)
   val make :
     ?expire:float ->
     ?min_ttl:float ->
-    ?mname:string option ->
+    ?mname:string ->
     ?refresh:float ->
     ?retry:float ->
     ?rname:string ->
@@ -272,7 +272,7 @@ end
 (** Settings determining the nameservers through which the zone should be available. *)
 module Dns_settings_account_patch_nameservers : sig
   type t = {
-    type_ : Dns_settings_account_response_nameservers_type.t option;
+    type_ : Dns_settings_account_patch_nameservers_type.t option;
         (** Nameserver type
 
 Example: [cloudflare.standard]. *)
@@ -281,8 +281,7 @@ Example: [cloudflare.standard]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?type_:Dns_settings_account_response_nameservers_type.t -> unit -> t
+  val make : ?type_:Dns_settings_account_patch_nameservers_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

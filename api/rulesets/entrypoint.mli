@@ -1850,7 +1850,7 @@ Example: [/static/js/*.js]. *)
 end
 
 (** How the header value is treated when building the cache key. *)
-module Set_cache_settings_vary_default_action : sig
+module Set_cache_settings_vary_header_action : sig
   type t =
     | Bypass
     | Passthrough
@@ -1870,7 +1870,7 @@ end
 (** Controls how response Vary headers without a per-header override contribute to the cache key. *)
 module Set_cache_settings_vary_default : sig
   type t = {
-    action : Set_cache_settings_vary_default_action.t;
+    action : Set_cache_settings_vary_header_action.t;
         (** How the header value is treated when building the cache key.
 
 Example: [normalize]. *)
@@ -1879,14 +1879,14 @@ Example: [normalize]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : action:Set_cache_settings_vary_default_action.t -> unit -> t
+  val make : action:Set_cache_settings_vary_header_action.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Controls how a single request header contributes to the cache key. *)
 module Set_cache_settings_vary_header : sig
   type t = {
-    action : Set_cache_settings_vary_default_action.t;
+    action : Set_cache_settings_vary_header_action.t;
         (** How the header value is treated when building the cache key.
 
 Example: [normalize]. *)
@@ -1900,7 +1900,7 @@ Example: [normalize]. *)
   (** JSON codec. *)
 
   val make :
-    action:Set_cache_settings_vary_default_action.t ->
+    action:Set_cache_settings_vary_header_action.t ->
     ?languages:string list ->
     ?media_types:string list ->
     unit ->

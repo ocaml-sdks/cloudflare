@@ -5,8 +5,7 @@
 (** {1 Types} *)
 
 (** Data source for annotations. *)
-module
-  Summary_deprecated_result_meta_confidence_info_annotations_item_data_source : sig
+module Timeseries_result_meta_confidence_info_annotations_item_data_source : sig
   type t =
     | ALL
     | AI_BOTS
@@ -46,8 +45,7 @@ module
 end
 
 (** Event type for annotations. *)
-module
-  Summary_deprecated_result_meta_confidence_info_annotations_item_event_type : sig
+module Timeseries_result_meta_confidence_info_annotations_item_event_type : sig
   type t =
     | GENERAL
     | OUTAGE
@@ -67,17 +65,15 @@ module
 end
 
 (** Annotation associated with the result (e.g. outage or other type of event). *)
-module Summary_deprecated_result_meta_confidence_info_annotations_item : sig
+module Timeseries_result_meta_confidence_info_annotations_item : sig
   type t = {
     data_source :
-      Summary_deprecated_result_meta_confidence_info_annotations_item_data_source
-      .t;
+      Timeseries_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
     end_date : Ptime.t option;
     event_type :
-      Summary_deprecated_result_meta_confidence_info_annotations_item_event_type
-      .t;
+      Timeseries_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
@@ -91,13 +87,11 @@ module Summary_deprecated_result_meta_confidence_info_annotations_item : sig
 
   val make :
     data_source:
-      Summary_deprecated_result_meta_confidence_info_annotations_item_data_source
-      .t ->
+      Timeseries_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
     ?end_date:Ptime.t ->
     event_type:
-      Summary_deprecated_result_meta_confidence_info_annotations_item_event_type
-      .t ->
+      Timeseries_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
     ?start_date:Ptime.t ->
@@ -107,11 +101,11 @@ module Summary_deprecated_result_meta_confidence_info_annotations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [confidenceInfo] member of {!Summary_deprecated_result_meta.t}. *)
-module Summary_deprecated_result_meta_confidence_info : sig
+(** Type of the [confidenceInfo] member of {!Summary_result_meta.t}. *)
+module Timeseries_result_meta_confidence_info : sig
   type t = {
     annotations :
-      Summary_deprecated_result_meta_confidence_info_annotations_item.t list;
+      Timeseries_result_meta_confidence_info_annotations_item.t list;
     level : int;
         (** Provides an indication of how much confidence Cloudflare has in the data. *)
   }
@@ -120,16 +114,15 @@ module Summary_deprecated_result_meta_confidence_info : sig
   (** JSON codec. *)
 
   val make :
-    annotations:
-      Summary_deprecated_result_meta_confidence_info_annotations_item.t list ->
+    annotations:Timeseries_result_meta_confidence_info_annotations_item.t list ->
     level:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [dateRange] member of {!Summary_deprecated_result_meta.t}. *)
-module Summary_deprecated_result_meta_date_range_item : sig
+(** Type of the [dateRange] member of {!Summary_result_meta.t}. *)
+module Timeseries_result_meta_date_range_item : sig
   type t = {
     end_time : Ptime.t option;
         (** Adjusted end of date range.
@@ -149,7 +142,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-module Summary_deprecated_result_meta_normalization : sig
+module Timeseries_result_meta_normalization : sig
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -171,8 +164,8 @@ module Summary_deprecated_result_meta_normalization : sig
   (** JSON codec. *)
 end
 
-(** Type of the [units] member of {!Summary_deprecated_result_meta.t}. *)
-module Summary_deprecated_result_meta_units_item : sig
+(** Type of the [units] member of {!Summary_result_meta.t}. *)
+module Timeseries_result_meta_units_item : sig
   type t = {
     name : string;  (** Example: [*]. *)
     value : string;  (** Example: [requests]. *)
@@ -186,14 +179,14 @@ module Summary_deprecated_result_meta_units_item : sig
 end
 
 (** Metadata for the results. *)
-module Summary_deprecated_result_meta : sig
+module Summary_result_meta : sig
   type t = {
-    confidence_info : Summary_deprecated_result_meta_confidence_info.t;
-    date_range : Summary_deprecated_result_meta_date_range_item.t list;
+    confidence_info : Timeseries_result_meta_confidence_info.t;
+    date_range : Timeseries_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
-    normalization : Summary_deprecated_result_meta_normalization.t;
+    normalization : Timeseries_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-    units : Summary_deprecated_result_meta_units_item.t list;
+    units : Timeseries_result_meta_units_item.t list;
         (** Measurement units for the results. *)
   }
 
@@ -201,11 +194,11 @@ module Summary_deprecated_result_meta : sig
   (** JSON codec. *)
 
   val make :
-    confidence_info:Summary_deprecated_result_meta_confidence_info.t ->
-    date_range:Summary_deprecated_result_meta_date_range_item.t list ->
+    confidence_info:Timeseries_result_meta_confidence_info.t ->
+    date_range:Timeseries_result_meta_date_range_item.t list ->
     ?last_updated:Ptime.t ->
-    normalization:Summary_deprecated_result_meta_normalization.t ->
-    units:Summary_deprecated_result_meta_units_item.t list ->
+    normalization:Timeseries_result_meta_normalization.t ->
+    units:Timeseries_result_meta_units_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -232,7 +225,7 @@ end
 (** Response of {!val-summary_deprecated}. *)
 module Summary_deprecated_result : sig
   type t = {
-    meta : Summary_deprecated_result_meta.t;  (** Metadata for the results. *)
+    meta : Summary_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Summary_deprecated_result_summary_0.t;
   }
 
@@ -240,7 +233,7 @@ module Summary_deprecated_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Summary_deprecated_result_meta.t ->
+    meta:Summary_result_meta.t ->
     summary_0:Summary_deprecated_result_summary_0.t ->
     unit ->
     t
@@ -267,7 +260,7 @@ end
 (** Response of {!val-summary}. *)
 module Summary_result : sig
   type t = {
-    meta : Summary_deprecated_result_meta.t;  (** Metadata for the results. *)
+    meta : Summary_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
         (** Example: [{"Germany":"25.084366","United States":"50.168733"}]. *)
   }
@@ -276,7 +269,7 @@ module Summary_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Summary_deprecated_result_meta.t ->
+    meta:Summary_result_meta.t ->
     summary_0:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -364,12 +357,12 @@ module Timeseries_result_meta : sig
   type t = {
     agg_interval : Timeseries_result_meta_agg_interval.t;
         (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. *)
-    confidence_info : Summary_deprecated_result_meta_confidence_info.t;
-    date_range : Summary_deprecated_result_meta_date_range_item.t list;
+    confidence_info : Timeseries_result_meta_confidence_info.t;
+    date_range : Timeseries_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
-    normalization : Summary_deprecated_result_meta_normalization.t;
+    normalization : Timeseries_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-    units : Summary_deprecated_result_meta_units_item.t list;
+    units : Timeseries_result_meta_units_item.t list;
         (** Measurement units for the results. *)
   }
 
@@ -378,11 +371,11 @@ module Timeseries_result_meta : sig
 
   val make :
     agg_interval:Timeseries_result_meta_agg_interval.t ->
-    confidence_info:Summary_deprecated_result_meta_confidence_info.t ->
-    date_range:Summary_deprecated_result_meta_date_range_item.t list ->
+    confidence_info:Timeseries_result_meta_confidence_info.t ->
+    date_range:Timeseries_result_meta_date_range_item.t list ->
     ?last_updated:Ptime.t ->
-    normalization:Summary_deprecated_result_meta_normalization.t ->
-    units:Summary_deprecated_result_meta_units_item.t list ->
+    normalization:Timeseries_result_meta_normalization.t ->
+    units:Timeseries_result_meta_units_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

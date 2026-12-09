@@ -34,15 +34,17 @@ module Create_body : sig
 
 Example: [Mary Sue].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     picture : string option option;
         (** (Optional) A URL to a picture to be used for the participant.
 
 Example: [https://i.imgur.com/test.jpg].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with picture = Some None }]. *)
     preset_name : string;
-        (** Name of the preset to apply to this participant. *)
+        (** Name of the preset to apply to this participant.
+
+Default: ["group_call_host"]. *)
     token : Participant_token_validity.t option;
         (** Validity window of the participant authentication token. The window is \[not_before, expires_on) and cannot be longer than 100 days. Defaults to a token valid from now for 100 days. *)
   }
@@ -52,9 +54,9 @@ Example: [https://i.imgur.com/test.jpg].
 
   val make :
     custom_participant_id:string ->
-    ?name:string option ->
-    ?picture:string option ->
-    preset_name:string ->
+    ?name:string ->
+    ?picture:string ->
+    ?preset_name:string ->
     ?token:Participant_token_validity.t ->
     unit ->
     t
@@ -69,11 +71,11 @@ module Replace_body : sig
     name : string option option;
         (** (Optional) Name of the participant.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     picture : string option option;
         (** (Optional) A URL to a picture to be used for the participant.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with picture = Some None }]. *)
     preset_name : string;
         (** Name of the preset to apply to this participant. *)
   }
@@ -83,8 +85,8 @@ module Replace_body : sig
 
   val make :
     custom_participant_id:string ->
-    ?name:string option ->
-    ?picture:string option ->
+    ?name:string ->
+    ?picture:string ->
     preset_name:string ->
     unit ->
     t
@@ -99,26 +101,21 @@ module Edit_body : sig
 
 Example: [Jane Doe].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     picture : string option option;
         (** (Optional) A URL to a picture to be used for the participant.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with picture = Some None }]. *)
     preset_name : string option option;
         (** (Optional) Name of the preset to apply to this participant.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with preset_name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?name:string option ->
-    ?picture:string option ->
-    ?preset_name:string option ->
-    unit ->
-    t
+  val make : ?name:string -> ?picture:string -> ?preset_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

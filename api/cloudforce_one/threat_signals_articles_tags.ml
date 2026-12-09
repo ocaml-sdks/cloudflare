@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Generate_result_tags_item_applied_by = struct
+module Add_result_applied_by = struct
   type t = Ai | Analyst | System | Other of string
 
   let of_string = function
@@ -18,13 +18,13 @@ module Generate_result_tags_item_applied_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Generate_result_tags_item_applied_by" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Add_result_applied_by" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Generate_result_tags_item = struct
   type t = {
-    applied_by : Generate_result_tags_item_applied_by.t;
+    applied_by : Add_result_applied_by.t;
     category_id : string option;
     uuid : string;
     value : string;
@@ -34,7 +34,7 @@ module Generate_result_tags_item = struct
     Jsont.Object.map ~kind:"Generate_result_tags_item"
       (fun applied_by category_id uuid value ->
         { applied_by; category_id; uuid; value })
-    |> Jsont.Object.mem "applied_by" Generate_result_tags_item_applied_by.jsont
+    |> Jsont.Object.mem "applied_by" Add_result_applied_by.jsont
          ~enc:(fun (r : t) -> r.applied_by)
     |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
@@ -84,7 +84,7 @@ end
 
 module Add_result = struct
   type t = {
-    applied_by : Generate_result_tags_item_applied_by.t;
+    applied_by : Add_result_applied_by.t;
     category_id : string option;
     uuid : string;
     value : string;
@@ -94,7 +94,7 @@ module Add_result = struct
     Jsont.Object.map ~kind:"Add_result"
       (fun applied_by category_id uuid value ->
         { applied_by; category_id; uuid; value })
-    |> Jsont.Object.mem "applied_by" Generate_result_tags_item_applied_by.jsont
+    |> Jsont.Object.mem "applied_by" Add_result_applied_by.jsont
          ~enc:(fun (r : t) -> r.applied_by)
     |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)

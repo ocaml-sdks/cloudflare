@@ -6,12 +6,15 @@
 
 (** Condition for lifecycle transitions to apply after an object reaches an age in seconds. *)
 module Lifecycle_age_condition : sig
-  type t = { max_age : int; type_ : string }
+  type t = {
+    max_age : int;
+    type_ : string;  (** Always ["Age"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : max_age:int -> type_:string -> unit -> t
+  val make : max_age:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -66,7 +69,7 @@ module Lifecycle_date_condition : sig
 end
 
 (** Type of the [condition] member of {!Lifecycle_rule_delete_objects_transition.t}. *)
-module Lifecycle_rule_delete_objects_transition_condition : sig
+module Lifecycle_storage_transition_condition : sig
   type case =
     | Age of Lifecycle_age_condition_2.t
     | Date of Lifecycle_date_condition.t
@@ -85,33 +88,26 @@ end
 
 (** Transition to delete objects. *)
 module Lifecycle_rule_delete_objects_transition : sig
-  type t = {
-    condition : Lifecycle_rule_delete_objects_transition_condition.t option;
-  }
+  type t = { condition : Lifecycle_storage_transition_condition.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?condition:Lifecycle_rule_delete_objects_transition_condition.t -> unit -> t
+  val make : ?condition:Lifecycle_storage_transition_condition.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [storageClassTransitions] member of {!Lifecycle_rule.t}. *)
 module Lifecycle_storage_transition : sig
   type t = {
-    condition : Lifecycle_rule_delete_objects_transition_condition.t;
-    storage_class : string;
+    condition : Lifecycle_storage_transition_condition.t;
+    storage_class : string;  (** Always ["InfrequentAccess"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    condition:Lifecycle_rule_delete_objects_transition_condition.t ->
-    storage_class:string ->
-    unit ->
-    t
+  val make : condition:Lifecycle_storage_transition_condition.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

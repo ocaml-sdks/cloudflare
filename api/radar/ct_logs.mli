@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** The API standard that the certificate log follows. *)
-module List_result_certificate_logs_item_api : sig
+module Get_result_certificate_log_api : sig
   type t =
     | RFC6962
     | STATIC
@@ -22,7 +22,7 @@ module List_result_certificate_logs_item_api : sig
 end
 
 (** The current state of the certificate log. More details about log states can be found here: https://googlechrome.github.io/CertificateTransparency/log_states.html *)
-module List_result_certificate_logs_item_state : sig
+module Get_result_certificate_log_state : sig
   type t =
     | USABLE
     | PENDING
@@ -45,7 +45,7 @@ end
 (** Type of the [certificateLogs] member of {!List_result.t}. *)
 module List_result_certificate_logs_item : sig
   type t = {
-    api : List_result_certificate_logs_item_api.t;
+    api : Get_result_certificate_log_api.t;
         (** The API standard that the certificate log follows. *)
     description : string;
         (** A brief description of the certificate log.
@@ -67,7 +67,7 @@ Example: [argon2024]. *)
         (** The start date and time for when the log starts accepting certificates.
 
 Example: [2024-01-01T00:00:00Z]. *)
-    state : List_result_certificate_logs_item_state.t;
+    state : Get_result_certificate_log_state.t;
         (** The current state of the certificate log. More details about log states can be found here: https://googlechrome.github.io/CertificateTransparency/log_states.html *)
     state_timestamp : Ptime.t option;
         (** Timestamp of when the log state was last updated.
@@ -83,13 +83,13 @@ Example: [https://ct.googleapis.com/logs/us1/argon2024/]. *)
   (** JSON codec. *)
 
   val make :
-    api:List_result_certificate_logs_item_api.t ->
+    api:Get_result_certificate_log_api.t ->
     description:string ->
     ?end_exclusive:Ptime.t ->
     operator:string ->
     slug:string ->
     ?start_inclusive:Ptime.t ->
-    state:List_result_certificate_logs_item_state.t ->
+    state:Get_result_certificate_log_state.t ->
     ?state_timestamp:Ptime.t ->
     url:string ->
     unit ->
@@ -208,7 +208,7 @@ Example: [argon2024]. *)
         (** The start date and time for when the log starts accepting certificates.
 
 Example: [2024-01-01T00:00:00Z]. *)
-    state : List_result_certificate_logs_item_state.t;
+    state : Get_result_certificate_log_state.t;
         (** The current state of the certificate log. More details about log states can be found here: https://googlechrome.github.io/CertificateTransparency/log_states.html *)
   }
 
@@ -220,7 +220,7 @@ Example: [2024-01-01T00:00:00Z]. *)
     ?end_exclusive:Ptime.t ->
     slug:string ->
     ?start_inclusive:Ptime.t ->
-    state:List_result_certificate_logs_item_state.t ->
+    state:Get_result_certificate_log_state.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -229,7 +229,7 @@ end
 (** Type of the [certificateLog] member of {!Get_result.t}. *)
 module Get_result_certificate_log : sig
   type t = {
-    api : List_result_certificate_logs_item_api.t;
+    api : Get_result_certificate_log_api.t;
         (** The API standard that the certificate log follows. *)
     avg_throughput : float;
         (** The average throughput of the CT log, measured in certificates per hour (certs/hour). *)
@@ -261,7 +261,7 @@ Example: [argon2024]. *)
         (** The start date and time for when the log starts accepting certificates.
 
 Example: [2024-01-01T00:00:00Z]. *)
-    state : List_result_certificate_logs_item_state.t;
+    state : Get_result_certificate_log_state.t;
         (** The current state of the certificate log. More details about log states can be found here: https://googlechrome.github.io/CertificateTransparency/log_states.html *)
     state_timestamp : Ptime.t option;
         (** Timestamp of when the log state was last updated.
@@ -285,7 +285,7 @@ Example: [https://ct.googleapis.com/logs/us1/argon2024/]. *)
   (** JSON codec. *)
 
   val make :
-    api:List_result_certificate_logs_item_api.t ->
+    api:Get_result_certificate_log_api.t ->
     avg_throughput:float ->
     description:string ->
     ?end_exclusive:Ptime.t ->
@@ -295,7 +295,7 @@ Example: [https://ct.googleapis.com/logs/us1/argon2024/]. *)
     related:Get_result_certificate_log_related_item.t list ->
     slug:string ->
     ?start_inclusive:Ptime.t ->
-    state:List_result_certificate_logs_item_state.t ->
+    state:Get_result_certificate_log_state.t ->
     ?state_timestamp:Ptime.t ->
     ?submittable_cert_count:string ->
     ?submitted_cert_count:string ->

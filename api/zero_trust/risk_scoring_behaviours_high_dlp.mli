@@ -81,12 +81,12 @@ module Update_high_dlp_behavior : sig
     config : Dlp_behavior_config.t option option;
         (** DLP configuration of the behavior. A null value is the same as an omitted value.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with config = Some None }]. *)
     enabled : bool;  (** Whether the behavior counts toward the risk score. *)
     points : int option option;
         (** Risk score points of the behavior. A null value is the same as an omitted value.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with points = Some None }]. *)
     risk_level : Risk_level.t option;
         (** Risk level of a behavior or an event. *)
   }
@@ -95,9 +95,9 @@ module Update_high_dlp_behavior : sig
   (** JSON codec. *)
 
   val make :
-    ?config:Dlp_behavior_config.t option ->
+    ?config:Dlp_behavior_config.t ->
     enabled:bool ->
-    ?points:int option ->
+    ?points:int ->
     ?risk_level:Risk_level.t ->
     unit ->
     t

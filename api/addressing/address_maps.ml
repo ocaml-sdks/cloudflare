@@ -140,7 +140,12 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ?enabled ?ips ?memberships () =
-    { description; enabled; ips; memberships }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+      ips;
+      memberships;
+    }
 end
 
 module Address_maps_ip = struct
@@ -308,7 +313,11 @@ module Edit_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?default_sni ?description ?enabled () =
-    { default_sni; description; enabled }
+    {
+      default_sni = Stdlib.Option.map Stdlib.Option.some default_sni;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+    }
 end
 
 let list ~account_id () =

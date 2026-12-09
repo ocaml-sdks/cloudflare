@@ -203,8 +203,10 @@ module Create_policy_set_input_body = struct
       ?policies ?tags () =
     {
       description;
-      exclude_workload_ids;
-      include_workload_ids;
+      exclude_workload_ids =
+        Stdlib.Option.map Stdlib.Option.some exclude_workload_ids;
+      include_workload_ids =
+        Stdlib.Option.map Stdlib.Option.some include_workload_ids;
       name;
       policies;
       tags;
@@ -266,8 +268,10 @@ module Update_policy_set_input_body = struct
       ?policies ?tags () =
     {
       description;
-      exclude_workload_ids;
-      include_workload_ids;
+      exclude_workload_ids =
+        Stdlib.Option.map Stdlib.Option.some exclude_workload_ids;
+      include_workload_ids =
+        Stdlib.Option.map Stdlib.Option.some include_workload_ids;
       name;
       policies;
       tags;

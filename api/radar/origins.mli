@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [regions] member of {!List_result_origins_item.t}. *)
-module List_result_origins_item_regions_item : sig
+module Get_result_origin_regions_item : sig
   type t = { region : string  (** The region code.
 
 Example: [us-east-1]. *) }
@@ -20,7 +20,7 @@ end
 (** Type of the [origins] member of {!List_result.t}. *)
 module List_result_origins_item : sig
   type t = {
-    regions : List_result_origins_item_regions_item.t list;
+    regions : Get_result_origin_regions_item.t list;
     slug : string;  (** The origin slug.
 
 Example: [amazon]. *)
@@ -30,10 +30,7 @@ Example: [amazon]. *)
   (** JSON codec. *)
 
   val make :
-    regions:List_result_origins_item_regions_item.t list ->
-    slug:string ->
-    unit ->
-    t
+    regions:Get_result_origin_regions_item.t list -> slug:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -491,7 +488,7 @@ end
 (** Type of the [origin] member of {!Get_result.t}. *)
 module Get_result_origin : sig
   type t = {
-    regions : List_result_origins_item_regions_item.t list;
+    regions : Get_result_origin_regions_item.t list;
     slug : string;  (** The origin slug.
 
 Example: [amazon]. *)
@@ -501,10 +498,7 @@ Example: [amazon]. *)
   (** JSON codec. *)
 
   val make :
-    regions:List_result_origins_item_regions_item.t list ->
-    slug:string ->
-    unit ->
-    t
+    regions:Get_result_origin_regions_item.t list -> slug:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

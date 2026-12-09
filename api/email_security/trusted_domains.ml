@@ -185,7 +185,7 @@ module Create_trusted_domain = struct
   let make ?comments ?created_at ?id ?is_recent ?is_regex ?is_similarity
       ?last_modified ?modified_at ?pattern () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
       id;
       is_recent;
@@ -280,7 +280,7 @@ module Bulk_apply_body_patches_item = struct
   let make ?comments ?created_at ~id ?is_recent ?is_regex ?is_similarity
       ?last_modified ?modified_at ?pattern () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
       id;
       is_recent;
@@ -363,7 +363,7 @@ module Bulk_apply_body_puts_item = struct
   let make ?comments ?created_at ~id ?is_recent ?is_regex ?is_similarity
       ?last_modified ?modified_at ?pattern () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
       id;
       is_recent;
@@ -527,7 +527,7 @@ module Update_trusted_domain = struct
   let make ?comments ?created_at ?id ?is_recent ?is_regex ?is_similarity
       ?last_modified ?modified_at ?pattern () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
       id;
       is_recent;

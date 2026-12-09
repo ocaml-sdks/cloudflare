@@ -136,7 +136,15 @@ module Create_sending_domain_restriction = struct
 
   let make ?comments ?created_at ?domain ?exclude ?id ?last_modified
       ?modified_at () =
-    { comments; created_at; domain; exclude; id; last_modified; modified_at }
+    {
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
+      created_at;
+      domain;
+      exclude;
+      id;
+      last_modified;
+      modified_at;
+    }
 end
 
 module Bulk_delete_body_deletes_item = struct
@@ -233,7 +241,15 @@ module Update_sending_domain_restriction = struct
 
   let make ?comments ?created_at ?domain ?exclude ?id ?last_modified
       ?modified_at () =
-    { comments; created_at; domain; exclude; id; last_modified; modified_at }
+    {
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
+      created_at;
+      domain;
+      exclude;
+      id;
+      last_modified;
+      modified_at;
+    }
 end
 
 module Deleted_sending_domain_restriction = struct

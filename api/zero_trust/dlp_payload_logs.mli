@@ -85,7 +85,7 @@ For all other customers:
 {ul
 {- If the field is missing, the existing setting will be cleared.}}
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with public_key = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -93,7 +93,7 @@ For all other customers:
 
   val make :
     ?masking_level:Payload_log_masking_level.t ->
-    ?public_key:string option ->
+    ?public_key:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

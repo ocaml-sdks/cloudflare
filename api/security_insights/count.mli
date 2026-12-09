@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** An item of the response of {!val-by_class}. *)
-module By_class_result_item : sig
+module By_type_result_item : sig
   type t = { count : int option;  (** Example: [1]. *) value : string option }
 
   val jsont : t Jsont.t
@@ -119,7 +119,7 @@ val by_class :
   ?severity_neq:Severity_query_param_item.t list ->
   ?subject_neq:string list ->
   unit ->
-  By_class_result_item.t list Cloudflare_runtime.op
+  By_type_result_item.t list Cloudflare_runtime.op
 (** Retrieves Security Center Insight Counts by Class.
 
 Retrieves Security Center insight counts aggregated by classification class.
@@ -162,7 +162,7 @@ val by_severity :
   ?severity_neq:Severity_query_param_item.t list ->
   ?subject_neq:string list ->
   unit ->
-  By_class_result_item.t list Cloudflare_runtime.op
+  By_type_result_item.t list Cloudflare_runtime.op
 (** Retrieves Security Center Insight Counts by Severity.
 
 Retrieves Security Center insight counts aggregated by severity level (critical, high, medium, low).
@@ -189,7 +189,7 @@ val by_type :
   ?severity_neq:Severity_query_param_item.t list ->
   ?subject_neq:string list ->
   unit ->
-  By_class_result_item.t list Cloudflare_runtime.op
+  By_type_result_item.t list Cloudflare_runtime.op
 (** Retrieves Security Center Insight Counts by Type.
 
 Retrieves Security Center insight counts aggregated by insight type.

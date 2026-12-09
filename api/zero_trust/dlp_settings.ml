@@ -94,7 +94,11 @@ module Payload_log_setting_update = struct
          ~enc:(fun (r : t) -> r.public_key)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?masking_level ?public_key () = { masking_level; public_key }
+  let make ?masking_level ?public_key () =
+    {
+      masking_level;
+      public_key = Stdlib.Option.map Stdlib.Option.some public_key;
+    }
 end
 
 module Dlp_settings_update = struct
@@ -122,7 +126,12 @@ module Dlp_settings_update = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?ai_context_analysis ?ocr ?payload_logging () =
-    { ai_context_analysis; ocr; payload_logging }
+    {
+      ai_context_analysis =
+        Stdlib.Option.map Stdlib.Option.some ai_context_analysis;
+      ocr = Stdlib.Option.map Stdlib.Option.some ocr;
+      payload_logging;
+    }
 end
 
 let get ~account_id () =

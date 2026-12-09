@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [matchType] member of {!List_response_notices_item.t}. *)
-module List_response_notices_item_match_type : sig
+module Update_body_match_type : sig
   type t =
     | Logo
     | Domain
@@ -22,7 +22,7 @@ module List_response_notices_item_match_type : sig
 end
 
 (** Type of the [status] member of {!List_response_notices_item.t}. *)
-module List_response_notices_item_status : sig
+module Update_body_status : sig
   type t =
     | Draft
     | Sent
@@ -47,9 +47,9 @@ module List_response_notices_item : sig
     domain : string;
     id : float;
     match_id : float option;
-    match_type : List_response_notices_item_match_type.t option;
+    match_type : Update_body_match_type.t option;
     query_id : float option;
-    status : List_response_notices_item_status.t;
+    status : Update_body_status.t;
     updated_at : string option;
   }
 
@@ -61,9 +61,9 @@ module List_response_notices_item : sig
     domain:string ->
     id:float ->
     ?match_id:float ->
-    ?match_type:List_response_notices_item_match_type.t ->
+    ?match_type:Update_body_match_type.t ->
     ?query_id:float ->
-    status:List_response_notices_item_status.t ->
+    status:Update_body_status.t ->
     ?updated_at:string ->
     unit ->
     t
@@ -148,9 +148,9 @@ module Create_response : sig
     domain : string;
     id : float;
     match_id : float option;
-    match_type : List_response_notices_item_match_type.t option;
+    match_type : Update_body_match_type.t option;
     query_id : float option;
-    status : List_response_notices_item_status.t;
+    status : Update_body_status.t;
     updated_at : string option;
   }
 
@@ -162,9 +162,9 @@ module Create_response : sig
     domain:string ->
     id:float ->
     ?match_id:float ->
-    ?match_type:List_response_notices_item_match_type.t ->
+    ?match_type:Update_body_match_type.t ->
     ?query_id:float ->
-    status:List_response_notices_item_status.t ->
+    status:Update_body_status.t ->
     ?updated_at:string ->
     unit ->
     t
@@ -194,9 +194,9 @@ module Lookup_response_notices_item_notice : sig
     domain : string;
     id : float;
     match_id : float option;
-    match_type : List_response_notices_item_match_type.t option;
+    match_type : Update_body_match_type.t option;
     query_id : float option;
-    status : List_response_notices_item_status.t;
+    status : Update_body_status.t;
     updated_at : string option;
   }
 
@@ -208,9 +208,9 @@ module Lookup_response_notices_item_notice : sig
     domain:string ->
     id:float ->
     ?match_id:float ->
-    ?match_type:List_response_notices_item_match_type.t ->
+    ?match_type:Update_body_match_type.t ->
     ?query_id:float ->
-    status:List_response_notices_item_status.t ->
+    status:Update_body_status.t ->
     ?updated_at:string ->
     unit ->
     t
@@ -256,12 +256,12 @@ module Update_body : sig
   type t = {
     domain : string option;
     match_id : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    match_type : List_response_notices_item_match_type.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with match_id = Some None }]. *)
+    match_type : Update_body_match_type.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with match_type = Some None }]. *)
     query_id : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    status : List_response_notices_item_status.t option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with query_id = Some None }]. *)
+    status : Update_body_status.t option;
   }
 
   val jsont : t Jsont.t
@@ -269,10 +269,10 @@ module Update_body : sig
 
   val make :
     ?domain:string ->
-    ?match_id:int option ->
-    ?match_type:List_response_notices_item_match_type.t option ->
-    ?query_id:int option ->
-    ?status:List_response_notices_item_status.t ->
+    ?match_id:int ->
+    ?match_type:Update_body_match_type.t ->
+    ?query_id:int ->
+    ?status:Update_body_status.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

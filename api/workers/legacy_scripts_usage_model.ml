@@ -31,7 +31,7 @@ module User_limits = struct
          ~enc:(fun (r : t) -> r.cpu_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cpu_ms () = { cpu_ms }
+  let make ?cpu_ms () = { cpu_ms = Stdlib.Option.map Stdlib.Option.some cpu_ms }
 end
 
 module Get_result = struct
@@ -52,7 +52,11 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.user_limits)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?usage_model ?user_limits () = { usage_model; user_limits }
+  let make ?usage_model ?user_limits () =
+    {
+      usage_model;
+      user_limits = Stdlib.Option.map Stdlib.Option.some user_limits;
+    }
 end
 
 module Update_body = Get_result

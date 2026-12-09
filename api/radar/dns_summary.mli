@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Data source for annotations. *)
-module Cache_hit_result_meta_confidence_info_annotations_item_data_source : sig
+module Dnssec_result_meta_confidence_info_annotations_item_data_source : sig
   type t =
     | ALL
     | AI_BOTS
@@ -45,7 +45,7 @@ module Cache_hit_result_meta_confidence_info_annotations_item_data_source : sig
 end
 
 (** Event type for annotations. *)
-module Cache_hit_result_meta_confidence_info_annotations_item_event_type : sig
+module Dnssec_result_meta_confidence_info_annotations_item_event_type : sig
   type t =
     | GENERAL
     | OUTAGE
@@ -65,15 +65,15 @@ module Cache_hit_result_meta_confidence_info_annotations_item_event_type : sig
 end
 
 (** Annotation associated with the result (e.g. outage or other type of event). *)
-module Cache_hit_result_meta_confidence_info_annotations_item : sig
+module Dnssec_result_meta_confidence_info_annotations_item : sig
   type t = {
     data_source :
-      Cache_hit_result_meta_confidence_info_annotations_item_data_source.t;
+      Dnssec_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
     end_date : Ptime.t option;
     event_type :
-      Cache_hit_result_meta_confidence_info_annotations_item_event_type.t;
+      Dnssec_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
@@ -87,11 +87,10 @@ module Cache_hit_result_meta_confidence_info_annotations_item : sig
 
   val make :
     data_source:
-      Cache_hit_result_meta_confidence_info_annotations_item_data_source.t ->
+      Dnssec_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
     ?end_date:Ptime.t ->
-    event_type:
-      Cache_hit_result_meta_confidence_info_annotations_item_event_type.t ->
+    event_type:Dnssec_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
     ?start_date:Ptime.t ->
@@ -101,10 +100,10 @@ module Cache_hit_result_meta_confidence_info_annotations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [confidenceInfo] member of {!Cache_hit_result_meta.t}. *)
-module Cache_hit_result_meta_confidence_info : sig
+(** Type of the [confidenceInfo] member of {!Dnssec_result_meta.t}. *)
+module Dnssec_result_meta_confidence_info : sig
   type t = {
-    annotations : Cache_hit_result_meta_confidence_info_annotations_item.t list;
+    annotations : Dnssec_result_meta_confidence_info_annotations_item.t list;
     level : int;
         (** Provides an indication of how much confidence Cloudflare has in the data. *)
   }
@@ -113,15 +112,15 @@ module Cache_hit_result_meta_confidence_info : sig
   (** JSON codec. *)
 
   val make :
-    annotations:Cache_hit_result_meta_confidence_info_annotations_item.t list ->
+    annotations:Dnssec_result_meta_confidence_info_annotations_item.t list ->
     level:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [dateRange] member of {!Cache_hit_result_meta.t}. *)
-module Cache_hit_result_meta_date_range_item : sig
+(** Type of the [dateRange] member of {!Dnssec_result_meta.t}. *)
+module Dnssec_result_meta_date_range_item : sig
   type t = {
     end_time : Ptime.t option;
         (** Adjusted end of date range.
@@ -141,7 +140,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-module Cache_hit_result_meta_normalization : sig
+module Dnssec_result_meta_normalization : sig
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -163,8 +162,8 @@ module Cache_hit_result_meta_normalization : sig
   (** JSON codec. *)
 end
 
-(** Type of the [units] member of {!Cache_hit_result_meta.t}. *)
-module Cache_hit_result_meta_units_item : sig
+(** Type of the [units] member of {!Dnssec_result_meta.t}. *)
+module Dnssec_result_meta_units_item : sig
   type t = {
     name : string;  (** Example: [*]. *)
     value : string;  (** Example: [requests]. *)
@@ -178,14 +177,14 @@ module Cache_hit_result_meta_units_item : sig
 end
 
 (** Metadata for the results. *)
-module Cache_hit_result_meta : sig
+module Dnssec_result_meta : sig
   type t = {
-    confidence_info : Cache_hit_result_meta_confidence_info.t;
-    date_range : Cache_hit_result_meta_date_range_item.t list;
+    confidence_info : Dnssec_result_meta_confidence_info.t;
+    date_range : Dnssec_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
-    normalization : Cache_hit_result_meta_normalization.t;
+    normalization : Dnssec_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-    units : Cache_hit_result_meta_units_item.t list;
+    units : Dnssec_result_meta_units_item.t list;
         (** Measurement units for the results. *)
   }
 
@@ -193,11 +192,11 @@ module Cache_hit_result_meta : sig
   (** JSON codec. *)
 
   val make :
-    confidence_info:Cache_hit_result_meta_confidence_info.t ->
-    date_range:Cache_hit_result_meta_date_range_item.t list ->
+    confidence_info:Dnssec_result_meta_confidence_info.t ->
+    date_range:Dnssec_result_meta_date_range_item.t list ->
     ?last_updated:Ptime.t ->
-    normalization:Cache_hit_result_meta_normalization.t ->
-    units:Cache_hit_result_meta_units_item.t list ->
+    normalization:Dnssec_result_meta_normalization.t ->
+    units:Dnssec_result_meta_units_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -224,7 +223,7 @@ end
 (** Response of {!val-cache_hit}. *)
 module Cache_hit_result : sig
   type t = {
-    meta : Cache_hit_result_meta.t;  (** Metadata for the results. *)
+    meta : Dnssec_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Cache_hit_result_summary_0.t;
   }
 
@@ -232,7 +231,7 @@ module Cache_hit_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Cache_hit_result_meta.t ->
+    meta:Dnssec_result_meta.t ->
     summary_0:Cache_hit_result_summary_0.t ->
     unit ->
     t
@@ -240,7 +239,7 @@ module Cache_hit_result : sig
 end
 
 (** Type of the [queryType] parameter of {!val-cache_hit}, {!val-dnssec}, {!val-dnssec_aware}, {!val-dnssec_e2e}, {!val-ip_version}, {!val-matching_answer}, {!val-protocol}, {!val-response_code} and {!val-response_ttl}. *)
-module Cache_hit_query_type_item : sig
+module Dnssec_query_type_item : sig
   type t =
     | A
     | AAAA
@@ -343,7 +342,7 @@ module Cache_hit_query_type_item : sig
 end
 
 (** Type of the [protocol] parameter of {!val-cache_hit}, {!val-dnssec}, {!val-dnssec_aware}, {!val-dnssec_e2e}, {!val-ip_version}, {!val-matching_answer}, {!val-query_type}, {!val-response_code} and {!val-response_ttl}. *)
-module Cache_hit_protocol_item : sig
+module Dnssec_protocol_item : sig
   type t =
     | UDP
     | TCP
@@ -362,7 +361,7 @@ module Cache_hit_protocol_item : sig
 end
 
 (** Type of the [responseCode] parameter of {!val-cache_hit}, {!val-dnssec}, {!val-dnssec_aware}, {!val-dnssec_e2e}, {!val-ip_version}, {!val-matching_answer}, {!val-protocol}, {!val-query_type} and {!val-response_ttl}. *)
-module Cache_hit_response_code_item : sig
+module Dnssec_response_code_item : sig
   type t =
     | NOERROR
     | FORMERR
@@ -445,7 +444,7 @@ end
 (** Response of {!val-dnssec}. *)
 module Dnssec_result : sig
   type t = {
-    meta : Cache_hit_result_meta.t;  (** Metadata for the results. *)
+    meta : Dnssec_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Dnssec_result_summary_0.t;
   }
 
@@ -453,7 +452,7 @@ module Dnssec_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Cache_hit_result_meta.t ->
+    meta:Dnssec_result_meta.t ->
     summary_0:Dnssec_result_summary_0.t ->
     unit ->
     t
@@ -481,7 +480,7 @@ end
 (** Response of {!val-dnssec_aware}. *)
 module Dnssec_aware_result : sig
   type t = {
-    meta : Cache_hit_result_meta.t;  (** Metadata for the results. *)
+    meta : Dnssec_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Dnssec_aware_result_summary_0.t;
   }
 
@@ -489,7 +488,7 @@ module Dnssec_aware_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Cache_hit_result_meta.t ->
+    meta:Dnssec_result_meta.t ->
     summary_0:Dnssec_aware_result_summary_0.t ->
     unit ->
     t
@@ -517,7 +516,7 @@ end
 (** Response of {!val-dnssec_e2e}. *)
 module Dnssec_e2e_result : sig
   type t = {
-    meta : Cache_hit_result_meta.t;  (** Metadata for the results. *)
+    meta : Dnssec_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Dnssec_e2e_result_summary_0.t;
   }
 
@@ -525,7 +524,7 @@ module Dnssec_e2e_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Cache_hit_result_meta.t ->
+    meta:Dnssec_result_meta.t ->
     summary_0:Dnssec_e2e_result_summary_0.t ->
     unit ->
     t
@@ -553,7 +552,7 @@ end
 (** Response of {!val-ip_version}. *)
 module Ip_version_result : sig
   type t = {
-    meta : Cache_hit_result_meta.t;  (** Metadata for the results. *)
+    meta : Dnssec_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Ip_version_result_summary_0.t;
   }
 
@@ -561,7 +560,7 @@ module Ip_version_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Cache_hit_result_meta.t ->
+    meta:Dnssec_result_meta.t ->
     summary_0:Ip_version_result_summary_0.t ->
     unit ->
     t
@@ -598,7 +597,7 @@ end
 (** Response of {!val-protocol}. *)
 module Protocol_result : sig
   type t = {
-    meta : Cache_hit_result_meta.t;  (** Metadata for the results. *)
+    meta : Dnssec_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Protocol_result_summary_0.t;
   }
 
@@ -606,7 +605,7 @@ module Protocol_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Cache_hit_result_meta.t ->
+    meta:Dnssec_result_meta.t ->
     summary_0:Protocol_result_summary_0.t ->
     unit ->
     t
@@ -616,7 +615,7 @@ end
 (** Response of {!val-query_type}. *)
 module Query_type_result : sig
   type t = {
-    meta : Cache_hit_result_meta.t;  (** Metadata for the results. *)
+    meta : Dnssec_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
         (** Example: [{"A":"20","AAAA":"20","HTTPS":"20","NS":"20","PTR":"20"}]. *)
   }
@@ -625,7 +624,7 @@ module Query_type_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Cache_hit_result_meta.t ->
+    meta:Dnssec_result_meta.t ->
     summary_0:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -635,7 +634,7 @@ end
 (** Response of {!val-response_code}. *)
 module Response_code_result : sig
   type t = {
-    meta : Cache_hit_result_meta.t;  (** Metadata for the results. *)
+    meta : Dnssec_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
         (** Example: [{"NOERROR":"70","NOTIMP":"5","NXDOMAIN":"10","REFUSED":"5","SERVFAIL":"5"}]. *)
   }
@@ -644,7 +643,7 @@ module Response_code_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Cache_hit_result_meta.t ->
+    meta:Dnssec_result_meta.t ->
     summary_0:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -696,7 +695,7 @@ end
 (** Response of {!val-response_ttl}. *)
 module Response_ttl_result : sig
   type t = {
-    meta : Cache_hit_result_meta.t;  (** Metadata for the results. *)
+    meta : Dnssec_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Response_ttl_result_summary_0.t;
   }
 
@@ -704,7 +703,7 @@ module Response_ttl_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Cache_hit_result_meta.t ->
+    meta:Dnssec_result_meta.t ->
     summary_0:Response_ttl_result_summary_0.t ->
     unit ->
     t
@@ -724,9 +723,9 @@ val cache_hit :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t option list ->
-  ?protocol:Cache_hit_protocol_item.t list ->
-  ?response_code:Cache_hit_response_code_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
+  ?protocol:Dnssec_protocol_item.t list ->
+  ?response_code:Dnssec_response_code_item.t list ->
   ?nodata:bool list ->
   ?format:Format.t ->
   unit ->
@@ -778,9 +777,9 @@ val dnssec :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t option list ->
-  ?protocol:Cache_hit_protocol_item.t list ->
-  ?response_code:Cache_hit_response_code_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
+  ?protocol:Dnssec_protocol_item.t list ->
+  ?response_code:Dnssec_response_code_item.t list ->
   ?nodata:bool list ->
   ?format:Format.t ->
   unit ->
@@ -832,9 +831,9 @@ val dnssec_aware :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t option list ->
-  ?protocol:Cache_hit_protocol_item.t list ->
-  ?response_code:Cache_hit_response_code_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
+  ?protocol:Dnssec_protocol_item.t list ->
+  ?response_code:Dnssec_response_code_item.t list ->
   ?nodata:bool list ->
   ?format:Format.t ->
   unit ->
@@ -886,9 +885,9 @@ val dnssec_e2e :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t option list ->
-  ?protocol:Cache_hit_protocol_item.t list ->
-  ?response_code:Cache_hit_response_code_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
+  ?protocol:Dnssec_protocol_item.t list ->
+  ?response_code:Dnssec_response_code_item.t list ->
   ?nodata:bool list ->
   ?format:Format.t ->
   unit ->
@@ -940,9 +939,9 @@ val ip_version :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t option list ->
-  ?protocol:Cache_hit_protocol_item.t list ->
-  ?response_code:Cache_hit_response_code_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
+  ?protocol:Dnssec_protocol_item.t list ->
+  ?response_code:Dnssec_response_code_item.t list ->
   ?nodata:bool list ->
   ?format:Format.t ->
   unit ->
@@ -994,9 +993,9 @@ val matching_answer :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t option list ->
-  ?protocol:Cache_hit_protocol_item.t list ->
-  ?response_code:Cache_hit_response_code_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
+  ?protocol:Dnssec_protocol_item.t list ->
+  ?response_code:Dnssec_response_code_item.t list ->
   ?nodata:bool list ->
   ?format:Format.t ->
   unit ->
@@ -1048,8 +1047,8 @@ val protocol :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t option list ->
-  ?response_code:Cache_hit_response_code_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
+  ?response_code:Dnssec_response_code_item.t list ->
   ?nodata:bool list ->
   ?format:Format.t ->
   unit ->
@@ -1099,8 +1098,8 @@ val query_type :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?protocol:Cache_hit_protocol_item.t list ->
-  ?response_code:Cache_hit_response_code_item.t list ->
+  ?protocol:Dnssec_protocol_item.t list ->
+  ?response_code:Dnssec_response_code_item.t list ->
   ?nodata:bool list ->
   ?limit_per_group:int ->
   ?format:Format.t ->
@@ -1153,8 +1152,8 @@ val response_code :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t option list ->
-  ?protocol:Cache_hit_protocol_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
+  ?protocol:Dnssec_protocol_item.t list ->
   ?nodata:bool list ->
   ?limit_per_group:int ->
   ?format:Format.t ->
@@ -1207,9 +1206,9 @@ val response_ttl :
   ?location:string list ->
   ?continent:string list ->
   ?tld:string list ->
-  ?query_type:Cache_hit_query_type_item.t option list ->
-  ?protocol:Cache_hit_protocol_item.t list ->
-  ?response_code:Cache_hit_response_code_item.t list ->
+  ?query_type:Dnssec_query_type_item.t option list ->
+  ?protocol:Dnssec_protocol_item.t list ->
+  ?response_code:Dnssec_response_code_item.t list ->
   ?nodata:bool list ->
   ?format:Format.t ->
   unit ->

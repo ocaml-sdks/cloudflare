@@ -112,11 +112,11 @@ module Create_policy_set_input_body : sig
     exclude_workload_ids : string list option option;
         (** Workload IDs that exclude matching requests. Exclusions take precedence.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with exclude_workload_ids = Some None }]. *)
     include_workload_ids : string list option option;
         (** Workload IDs that include matching requests. Empty or omitted includes all requests before exclusions.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with include_workload_ids = Some None }]. *)
     name : string;  (** Name of the policy set *)
     policies : Policy_set_policy_input.t list option;
         (** Policies to include with per-membership enforcement mode *)
@@ -129,8 +129,8 @@ module Create_policy_set_input_body : sig
 
   val make :
     ?description:string ->
-    ?exclude_workload_ids:string list option ->
-    ?include_workload_ids:string list option ->
+    ?exclude_workload_ids:string list ->
+    ?include_workload_ids:string list ->
     name:string ->
     ?policies:Policy_set_policy_input.t list ->
     ?tags:string Cloudflare_runtime.String_map.t ->
@@ -146,11 +146,11 @@ module Update_policy_set_input_body : sig
     exclude_workload_ids : string list option option;
         (** Replacement set of excluded workload IDs. Exclusions take precedence.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with exclude_workload_ids = Some None }]. *)
     include_workload_ids : string list option option;
         (** Replacement set of included workload IDs. Empty or omitted includes all requests before exclusions.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with include_workload_ids = Some None }]. *)
     name : string;  (** Name of the policy set *)
     policies : Policy_set_policy_input.t list option;
         (** Replacement set of policies with per-membership enforcement mode *)
@@ -163,8 +163,8 @@ module Update_policy_set_input_body : sig
 
   val make :
     ?description:string ->
-    ?exclude_workload_ids:string list option ->
-    ?include_workload_ids:string list option ->
+    ?exclude_workload_ids:string list ->
+    ?include_workload_ids:string list ->
     name:string ->
     ?policies:Policy_set_policy_input.t list ->
     ?tags:string Cloudflare_runtime.String_map.t ->

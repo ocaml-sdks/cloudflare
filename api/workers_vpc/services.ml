@@ -70,7 +70,11 @@ module Resolver_network = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?resolver_ips ~tunnel_id () = { resolver_ips; tunnel_id }
+  let make ?resolver_ips ~tunnel_id () =
+    {
+      resolver_ips = Stdlib.Option.map Stdlib.Option.some resolver_ips;
+      tunnel_id;
+    }
 end
 
 module Hostname_host = struct
@@ -162,7 +166,13 @@ module Api_tls_settings = struct
 
   let make ~cert_verification_mode ?certificate_authority ?client_certificate ()
       =
-    { cert_verification_mode; certificate_authority; client_certificate }
+    {
+      cert_verification_mode;
+      certificate_authority =
+        Stdlib.Option.map Stdlib.Option.some certificate_authority;
+      client_certificate =
+        Stdlib.Option.map Stdlib.Option.some client_certificate;
+    }
 end
 
 module Service_type = struct
@@ -246,11 +256,11 @@ module Http_service_config = struct
       host;
       name;
       service_id;
-      tls_settings;
+      tls_settings = Stdlib.Option.map Stdlib.Option.some tls_settings;
       type_;
       updated_at;
-      http_port;
-      https_port;
+      http_port = Stdlib.Option.map Stdlib.Option.some http_port;
+      https_port = Stdlib.Option.map Stdlib.Option.some https_port;
     }
 end
 
@@ -344,11 +354,11 @@ module Tcp_service_config = struct
       host;
       name;
       service_id;
-      tls_settings;
+      tls_settings = Stdlib.Option.map Stdlib.Option.some tls_settings;
       type_;
       updated_at;
-      app_protocol;
-      tcp_port;
+      app_protocol = Stdlib.Option.map Stdlib.Option.some app_protocol;
+      tcp_port = Stdlib.Option.map Stdlib.Option.some tcp_port;
     }
 end
 

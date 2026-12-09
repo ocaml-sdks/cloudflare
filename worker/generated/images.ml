@@ -1146,7 +1146,7 @@ module Info_response_with_format = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~format () = { format }
+  let make () = { format = "image/svg+xml" }
 end
 
 module Info_response = struct

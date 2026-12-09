@@ -136,7 +136,8 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~hostname ~ip ?tags () = { hostname; ip; tags }
+  let make ~hostname ~ip ?tags () =
+    { hostname; ip; tags = Stdlib.Option.map Stdlib.Option.some tags }
 end
 
 module Bulk_create_body_item = struct
@@ -158,7 +159,8 @@ module Bulk_create_body_item = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~hostname ~ip ?tags () = { hostname; ip; tags }
+  let make ~hostname ~ip ?tags () =
+    { hostname; ip; tags = Stdlib.Option.map Stdlib.Option.some tags }
 end
 
 module Bulk_delete_deprecated_body = struct

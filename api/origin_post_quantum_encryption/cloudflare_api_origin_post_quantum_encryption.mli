@@ -26,15 +26,20 @@ end
 module Get_result : sig
   type t = {
     editable : bool;  (** Whether the setting is editable. *)
-    id : string;  (** Value of the zone setting.
+    id : string;
+        (** Value of the zone setting.
 
-Example: [origin_pqe]. *)
+Example: [origin_pqe].
+
+Always ["origin_pqe"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : Origin_post_quantum_encryption_value.t;
-        (** Value of the Origin Post Quantum Encryption Setting. *)
+        (** Value of the Origin Post Quantum Encryption Setting.
+
+Default: ["supported"]. *)
   }
 
   val jsont : t Jsont.t
@@ -42,9 +47,8 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     editable:bool ->
-    id:string ->
     ?modified_on:Ptime.t ->
-    value:Origin_post_quantum_encryption_value.t ->
+    ?value:Origin_post_quantum_encryption_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -54,13 +58,15 @@ end
 module Update_body : sig
   type t = {
     value : Origin_post_quantum_encryption_value.t;
-        (** Value of the Origin Post Quantum Encryption Setting. *)
+        (** Value of the Origin Post Quantum Encryption Setting.
+
+Default: ["supported"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:Origin_post_quantum_encryption_value.t -> unit -> t
+  val make : ?value:Origin_post_quantum_encryption_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

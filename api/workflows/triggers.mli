@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [filter] member of {!Get_result_triggers_item.t}. *)
-module Get_result_triggers_item_filter_value : sig
+(** Type of the [filter] member of {!Add_body_item.t}. *)
+module Add_body_item_filter_value : sig
   type t =
     | String of string
     | Number of float
@@ -16,25 +16,27 @@ module Get_result_triggers_item_filter_value : sig
   (** JSON codec. *)
 end
 
-(** Type of the [targets] member of {!Get_result_triggers_item.t}. *)
-module Get_result_triggers_item_targets_item : sig
-  type t = { script_name : string; type_ : string; workflow_name : string }
+(** Type of the [targets] member of {!Add_body_item.t}. *)
+module Add_body_item_targets_item : sig
+  type t = {
+    script_name : string;
+    type_ : string;  (** Always ["workflow"]: [make] sets it. *)
+    workflow_name : string;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    script_name:string -> type_:string -> workflow_name:string -> unit -> t
+  val make : script_name:string -> workflow_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-replace}. *)
-module Get_result_triggers_item : sig
+module Add_body_item : sig
   type t = {
     filter :
-      Get_result_triggers_item_filter_value.t Cloudflare_runtime.String_map.t
-      option;
-    targets : Get_result_triggers_item_targets_item.t list;
+      Add_body_item_filter_value.t Cloudflare_runtime.String_map.t option;
+    targets : Add_body_item_targets_item.t list;
     type_ : string;
   }
 
@@ -42,9 +44,8 @@ module Get_result_triggers_item : sig
   (** JSON codec. *)
 
   val make :
-    ?filter:
-      Get_result_triggers_item_filter_value.t Cloudflare_runtime.String_map.t ->
-    targets:Get_result_triggers_item_targets_item.t list ->
+    ?filter:Add_body_item_filter_value.t Cloudflare_runtime.String_map.t ->
+    targets:Add_body_item_targets_item.t list ->
     type_:string ->
     unit ->
     t
@@ -53,13 +54,12 @@ end
 
 (** Response of {!val-get}. *)
 module Get_result : sig
-  type t = { script_name : string; triggers : Get_result_triggers_item.t list }
+  type t = { script_name : string; triggers : Add_body_item.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    script_name:string -> triggers:Get_result_triggers_item.t list -> unit -> t
+  val make : script_name:string -> triggers:Add_body_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -100,7 +100,7 @@ Returns the event trigger declarations owned by a Worker script.
 val replace :
   account_id:string ->
   script_name:string ->
-  body:Get_result_triggers_item.t list ->
+  body:Add_body_item.t list ->
   unit ->
   Replace_result.t Cloudflare_runtime.op
 (** Replace script triggers.
@@ -114,7 +114,7 @@ Replaces all event trigger declarations owned by a Worker script.
 val add :
   account_id:string ->
   script_name:string ->
-  body:Get_result_triggers_item.t list ->
+  body:Add_body_item.t list ->
   unit ->
   Add_result.t Cloudflare_runtime.op
 (** Add script triggers.

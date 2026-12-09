@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [fields] member of {!Generate_body.t}. *)
-module Generate_body_fields : sig
+module Create_body_fields : sig
   type t = {
     discovery_date : string option;
     domain : string option;
@@ -108,7 +108,7 @@ end
 module Generate_body : sig
   type t = {
     create_notice : bool option;
-    fields : Generate_body_fields.t;
+    fields : Create_body_fields.t;
     format : Generate_body_format.t option;
     notice_params : Generate_body_notice_params.t option;
     template_id : string;
@@ -119,7 +119,7 @@ module Generate_body : sig
 
   val make :
     ?create_notice:bool ->
-    fields:Generate_body_fields.t ->
+    fields:Create_body_fields.t ->
     ?format:Generate_body_format.t ->
     ?notice_params:Generate_body_notice_params.t ->
     template_id:string ->
@@ -251,12 +251,12 @@ end
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
-  type t = { fields : Generate_body_fields.t; template_id : string }
+  type t = { fields : Create_body_fields.t; template_id : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : fields:Generate_body_fields.t -> template_id:string -> unit -> t
+  val make : fields:Create_body_fields.t -> template_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

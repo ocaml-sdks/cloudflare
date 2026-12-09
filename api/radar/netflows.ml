@@ -2,8 +2,7 @@
 
 [@@@warning "-30"]
 
-module
-  Summary_deprecated_result_meta_confidence_info_annotations_item_data_source =
+module Timeseries_result_meta_confidence_info_annotations_item_data_source =
 struct
   type t =
     | ALL
@@ -92,12 +91,11 @@ struct
   let jsont =
     Jsont.map
       ~kind:
-        "Summary_deprecated_result_meta_confidence_info_annotations_item_data_source"
+        "Timeseries_result_meta_confidence_info_annotations_item_data_source"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module
-  Summary_deprecated_result_meta_confidence_info_annotations_item_event_type =
+module Timeseries_result_meta_confidence_info_annotations_item_event_type =
 struct
   type t =
     | GENERAL
@@ -125,21 +123,18 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Summary_deprecated_result_meta_confidence_info_annotations_item_event_type"
+      ~kind:"Timeseries_result_meta_confidence_info_annotations_item_event_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Summary_deprecated_result_meta_confidence_info_annotations_item = struct
+module Timeseries_result_meta_confidence_info_annotations_item = struct
   type t = {
     data_source :
-      Summary_deprecated_result_meta_confidence_info_annotations_item_data_source
-      .t;
+      Timeseries_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
     end_date : Ptime.t option;
     event_type :
-      Summary_deprecated_result_meta_confidence_info_annotations_item_event_type
-      .t;
+      Timeseries_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
     start_date : Ptime.t option;
@@ -148,7 +143,7 @@ module Summary_deprecated_result_meta_confidence_info_annotations_item = struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Summary_deprecated_result_meta_confidence_info_annotations_item"
+      ~kind:"Timeseries_result_meta_confidence_info_annotations_item"
       (fun
         data_source
         description
@@ -170,7 +165,7 @@ module Summary_deprecated_result_meta_confidence_info_annotations_item = struct
           tags;
         })
     |> Jsont.Object.mem "dataSource"
-         Summary_deprecated_result_meta_confidence_info_annotations_item_data_source
+         Timeseries_result_meta_confidence_info_annotations_item_data_source
          .jsont ~enc:(fun (r : t) -> r.data_source)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -180,7 +175,7 @@ module Summary_deprecated_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
-         Summary_deprecated_result_meta_confidence_info_annotations_item_event_type
+         Timeseries_result_meta_confidence_info_annotations_item_event_type
          .jsont ~enc:(fun (r : t) -> r.event_type)
     |> Jsont.Object.mem "isInstantaneous"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -211,21 +206,20 @@ module Summary_deprecated_result_meta_confidence_info_annotations_item = struct
     }
 end
 
-module Summary_deprecated_result_meta_confidence_info = struct
+module Timeseries_result_meta_confidence_info = struct
   type t = {
     annotations :
-      Summary_deprecated_result_meta_confidence_info_annotations_item.t list;
+      Timeseries_result_meta_confidence_info_annotations_item.t list;
     level : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Summary_deprecated_result_meta_confidence_info"
+    Jsont.Object.map ~kind:"Timeseries_result_meta_confidence_info"
       (fun annotations level -> { annotations; level })
     |> Jsont.Object.mem "annotations"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Summary_deprecated_result_meta_confidence_info_annotations_item
-               .jsont))
+               Timeseries_result_meta_confidence_info_annotations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -235,11 +229,11 @@ module Summary_deprecated_result_meta_confidence_info = struct
   let make ~annotations ~level () = { annotations; level }
 end
 
-module Summary_deprecated_result_meta_date_range_item = struct
+module Timeseries_result_meta_date_range_item = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Summary_deprecated_result_meta_date_range_item"
+    Jsont.Object.map ~kind:"Timeseries_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
     |> Jsont.Object.mem "endTime"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -254,7 +248,7 @@ module Summary_deprecated_result_meta_date_range_item = struct
   let make ?end_time ?start_time () = { end_time; start_time }
 end
 
-module Summary_deprecated_result_meta_normalization = struct
+module Timeseries_result_meta_normalization = struct
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -289,15 +283,15 @@ module Summary_deprecated_result_meta_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Summary_deprecated_result_meta_normalization"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Timeseries_result_meta_normalization" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Summary_deprecated_result_meta_units_item = struct
+module Timeseries_result_meta_units_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Summary_deprecated_result_meta_units_item"
+    Jsont.Object.map ~kind:"Timeseries_result_meta_units_item"
       (fun name value -> { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -308,25 +302,25 @@ module Summary_deprecated_result_meta_units_item = struct
   let make ~name ~value () = { name; value }
 end
 
-module Summary_deprecated_result_meta = struct
+module Summary_result_meta = struct
   type t = {
-    confidence_info : Summary_deprecated_result_meta_confidence_info.t;
-    date_range : Summary_deprecated_result_meta_date_range_item.t list;
+    confidence_info : Timeseries_result_meta_confidence_info.t;
+    date_range : Timeseries_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Summary_deprecated_result_meta_normalization.t;
-    units : Summary_deprecated_result_meta_units_item.t list;
+    normalization : Timeseries_result_meta_normalization.t;
+    units : Timeseries_result_meta_units_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Summary_deprecated_result_meta"
+    Jsont.Object.map ~kind:"Summary_result_meta"
       (fun confidence_info date_range last_updated normalization units ->
         { confidence_info; date_range; last_updated; normalization; units })
     |> Jsont.Object.mem "confidenceInfo"
-         Summary_deprecated_result_meta_confidence_info.jsont
-         ~enc:(fun (r : t) -> r.confidence_info)
+         Timeseries_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
+           r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Summary_deprecated_result_meta_date_range_item.jsont))
+            (Jsont.list Timeseries_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
@@ -334,11 +328,11 @@ module Summary_deprecated_result_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "normalization"
-         Summary_deprecated_result_meta_normalization.jsont ~enc:(fun (r : t) ->
+         Timeseries_result_meta_normalization.jsont ~enc:(fun (r : t) ->
            r.normalization)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Summary_deprecated_result_meta_units_item.jsont))
+            (Jsont.list Timeseries_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -364,15 +358,15 @@ end
 
 module Summary_deprecated_result = struct
   type t = {
-    meta : Summary_deprecated_result_meta.t;
+    meta : Summary_result_meta.t;
     summary_0 : Summary_deprecated_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Summary_deprecated_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Summary_deprecated_result_meta.jsont
-         ~enc:(fun (r : t) -> r.meta)
+    |> Jsont.Object.mem "meta" Summary_result_meta.jsont ~enc:(fun (r : t) ->
+        r.meta)
     |> Jsont.Object.mem "summary_0" Summary_deprecated_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -392,15 +386,15 @@ end
 
 module Summary_result = struct
   type t = {
-    meta : Summary_deprecated_result_meta.t;
+    meta : Summary_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Summary_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Summary_deprecated_result_meta.jsont
-         ~enc:(fun (r : t) -> r.meta)
+    |> Jsont.Object.mem "meta" Summary_result_meta.jsont ~enc:(fun (r : t) ->
+        r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -505,11 +499,11 @@ end
 module Timeseries_result_meta = struct
   type t = {
     agg_interval : Timeseries_result_meta_agg_interval.t;
-    confidence_info : Summary_deprecated_result_meta_confidence_info.t;
-    date_range : Summary_deprecated_result_meta_date_range_item.t list;
+    confidence_info : Timeseries_result_meta_confidence_info.t;
+    date_range : Timeseries_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Summary_deprecated_result_meta_normalization.t;
-    units : Summary_deprecated_result_meta_units_item.t list;
+    normalization : Timeseries_result_meta_normalization.t;
+    units : Timeseries_result_meta_units_item.t list;
   }
 
   let jsont =
@@ -533,11 +527,11 @@ module Timeseries_result_meta = struct
     |> Jsont.Object.mem "aggInterval" Timeseries_result_meta_agg_interval.jsont
          ~enc:(fun (r : t) -> r.agg_interval)
     |> Jsont.Object.mem "confidenceInfo"
-         Summary_deprecated_result_meta_confidence_info.jsont
-         ~enc:(fun (r : t) -> r.confidence_info)
+         Timeseries_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
+           r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Summary_deprecated_result_meta_date_range_item.jsont))
+            (Jsont.list Timeseries_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
@@ -545,11 +539,11 @@ module Timeseries_result_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
     |> Jsont.Object.mem "normalization"
-         Summary_deprecated_result_meta_normalization.jsont ~enc:(fun (r : t) ->
+         Timeseries_result_meta_normalization.jsont ~enc:(fun (r : t) ->
            r.normalization)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Summary_deprecated_result_meta_units_item.jsont))
+            (Jsont.list Timeseries_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -19,9 +19,9 @@ end
 module Query : sig
   type t = {
     max_time : Ptime.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_time = Some None }]. *)
     min_time : Ptime.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with min_time = Some None }]. *)
     scan : bool option;
     string_matches : Query_string_matches_item.t list option;
     tag : string option;
@@ -31,8 +31,8 @@ module Query : sig
   (** JSON codec. *)
 
   val make :
-    ?max_time:Ptime.t option ->
-    ?min_time:Ptime.t option ->
+    ?max_time:Ptime.t ->
+    ?min_time:Ptime.t ->
     ?scan:bool ->
     ?string_matches:Query_string_matches_item.t list ->
     ?tag:string ->

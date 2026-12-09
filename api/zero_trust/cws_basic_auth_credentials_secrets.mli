@@ -44,7 +44,7 @@ module Create_basic_auth_secret_body : sig
     expires_at : Ptime.t option option;
         (** Optional deactivation deadline (RFC 3339). Omit or null for no expiry.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     password : string;
         (** Password stored only as a one-way hash and never returned. Maximum 72 UTF-8 bytes. *)
   }
@@ -52,7 +52,7 @@ module Create_basic_auth_secret_body : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?expires_at:Ptime.t option -> password:string -> unit -> t
+  val make : ?expires_at:Ptime.t -> password:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -54,9 +54,12 @@ Example: [["responseCode","queryName"]]. *)
         (** Segmentation filter in 'attribute operator value' format.
 
 Example: [responseCode==NOERROR,queryType==A]. *)
-    limit : int;  (** Limit number of returned metrics.
+    limit : int;
+        (** Limit number of returned metrics.
 
-Example: [100]. *)
+Example: [100].
+
+Default: [100000]. *)
     metrics : string list;
         (** Array of metric names.
 
@@ -85,7 +88,7 @@ Example: [hour]. *)
   val make :
     dimensions:string list ->
     ?filters:string ->
-    limit:int ->
+    ?limit:int ->
     metrics:string list ->
     ?since:Ptime.t ->
     ?sort:string list ->

@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [model_rule] parameter of {!val-list}. *)
-module List_result_item_model_rule : sig
+module List_model_rule : sig
   type t =
     | Equals
     | Starts_with
@@ -34,7 +34,7 @@ module List_result_item : sig
     enable : bool option;
     id : string;
     model : string;
-    model_rule : List_result_item_model_rule.t option;
+    model_rule : List_model_rule.t option;
     modified_at : Ptime.t option;
     token_pricing : string option;
     weight : int option;
@@ -53,7 +53,7 @@ module List_result_item : sig
     ?enable:bool ->
     id:string ->
     model:string ->
-    ?model_rule:List_result_item_model_rule.t ->
+    ?model_rule:List_model_rule.t ->
     ?modified_at:Ptime.t ->
     ?token_pricing:string ->
     ?weight:int ->
@@ -110,7 +110,7 @@ module Create_body : sig
     cost_type : string option;
     enable : bool option;
     model : string;
-    model_rule : List_result_item_model_rule.t option;
+    model_rule : List_model_rule.t option;
     token_pricing : Create_body_token_pricing.t option;
   }
 
@@ -124,7 +124,7 @@ module Create_body : sig
     ?cost_type:string ->
     ?enable:bool ->
     model:string ->
-    ?model_rule:List_result_item_model_rule.t ->
+    ?model_rule:List_model_rule.t ->
     ?token_pricing:Create_body_token_pricing.t ->
     unit ->
     t
@@ -143,7 +143,7 @@ module Create_result : sig
     enable : bool option;
     id : string;
     model : string;
-    model_rule : List_result_item_model_rule.t option;
+    model_rule : List_model_rule.t option;
     modified_at : Ptime.t option;
     token_pricing : string option;
     weight : int option;
@@ -162,7 +162,7 @@ module Create_result : sig
     ?enable:bool ->
     id:string ->
     model:string ->
-    ?model_rule:List_result_item_model_rule.t ->
+    ?model_rule:List_model_rule.t ->
     ?modified_at:Ptime.t ->
     ?token_pricing:string ->
     ?weight:int ->
@@ -182,7 +182,7 @@ module Update_body : sig
     cost_type : string option;
     enable : bool option;
     model : string option;
-    model_rule : List_result_item_model_rule.t option;
+    model_rule : List_model_rule.t option;
     token_pricing : Create_body_token_pricing.t option;
   }
 
@@ -195,7 +195,7 @@ module Update_body : sig
     ?cost_type:string ->
     ?enable:bool ->
     ?model:string ->
-    ?model_rule:List_result_item_model_rule.t ->
+    ?model_rule:List_model_rule.t ->
     ?token_pricing:Create_body_token_pricing.t ->
     unit ->
     t
@@ -218,7 +218,7 @@ val list :
   ?per_page:int ->
   ?enable:bool ->
   ?account_provider_id:string ->
-  ?model_rule:List_result_item_model_rule.t ->
+  ?model_rule:List_model_rule.t ->
   ?cost_type:string ->
   ?search:string ->
   unit ->

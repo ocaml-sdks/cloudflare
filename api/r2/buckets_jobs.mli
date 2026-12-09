@@ -263,7 +263,7 @@ Example: [path/to/]. *)
 end
 
 (** Type of the [destinationStorageClass] member of {!Create_storage_class_migration_job_request.t}. *)
-module Create_storage_class_migration_job_request_destination_storage_class : sig
+module Create_storage_class_migration_job_request_source_storage_class : sig
   type t =
     | Standard
     | Infrequent_access
@@ -283,11 +283,9 @@ end
 module Create_storage_class_migration_job_request : sig
   type t = {
     destination_storage_class :
-      Create_storage_class_migration_job_request_destination_storage_class.t
-      option;
+      Create_storage_class_migration_job_request_source_storage_class.t option;
     source_storage_class :
-      Create_storage_class_migration_job_request_destination_storage_class.t
-      option;
+      Create_storage_class_migration_job_request_source_storage_class.t option;
   }
 
   val jsont : t Jsont.t
@@ -295,9 +293,9 @@ module Create_storage_class_migration_job_request : sig
 
   val make :
     ?destination_storage_class:
-      Create_storage_class_migration_job_request_destination_storage_class.t ->
+      Create_storage_class_migration_job_request_source_storage_class.t ->
     ?source_storage_class:
-      Create_storage_class_migration_job_request_destination_storage_class.t ->
+      Create_storage_class_migration_job_request_source_storage_class.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

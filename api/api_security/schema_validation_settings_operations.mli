@@ -85,16 +85,14 @@ module Bulk_edit_body_value : sig
 
 Example: [block].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mitigation_action = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?mitigation_action:Bulk_edit_body_value_mitigation_action.t option ->
-    unit ->
-    t
+    ?mitigation_action:Bulk_edit_body_value_mitigation_action.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -105,7 +103,7 @@ end
 {- ["block"] - deny access to the site when request does not conform to schema for this operation}
 {- ["none"] - will skip mitigation for this operation}
 {- [null] - clears any mitigation action}} *)
-module Per_operation_setting_change_base_mitigation_action : sig
+module Update_body_mitigation_action : sig
   type t =
     | Log
     | Block
@@ -125,8 +123,7 @@ end
 (** Response of {!val-bulk_edit}. *)
 module Per_operation_setting_change_base : sig
   type t = {
-    mitigation_action :
-      Per_operation_setting_change_base_mitigation_action.t option;
+    mitigation_action : Update_body_mitigation_action.t option;
         (** When set, this applies a mitigation action to this operation
 
 {ul
@@ -141,18 +138,14 @@ Example: [block]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?mitigation_action:Per_operation_setting_change_base_mitigation_action.t ->
-    unit ->
-    t
+  val make : ?mitigation_action:Update_body_mitigation_action.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
-    mitigation_action :
-      Per_operation_setting_change_base_mitigation_action.t option;
+    mitigation_action : Update_body_mitigation_action.t option;
         (** When set, this applies a mitigation action to this operation
 
 {ul
@@ -167,10 +160,7 @@ Example: [block]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?mitigation_action:Per_operation_setting_change_base_mitigation_action.t ->
-    unit ->
-    t
+  val make : ?mitigation_action:Update_body_mitigation_action.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

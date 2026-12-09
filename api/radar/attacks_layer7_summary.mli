@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Data source for annotations. *)
-module Http_method_result_meta_confidence_info_annotations_item_data_source : sig
+module Industry_result_meta_confidence_info_annotations_item_data_source : sig
   type t =
     | ALL
     | AI_BOTS
@@ -45,7 +45,7 @@ module Http_method_result_meta_confidence_info_annotations_item_data_source : si
 end
 
 (** Event type for annotations. *)
-module Http_method_result_meta_confidence_info_annotations_item_event_type : sig
+module Industry_result_meta_confidence_info_annotations_item_event_type : sig
   type t =
     | GENERAL
     | OUTAGE
@@ -65,15 +65,15 @@ module Http_method_result_meta_confidence_info_annotations_item_event_type : sig
 end
 
 (** Annotation associated with the result (e.g. outage or other type of event). *)
-module Http_method_result_meta_confidence_info_annotations_item : sig
+module Industry_result_meta_confidence_info_annotations_item : sig
   type t = {
     data_source :
-      Http_method_result_meta_confidence_info_annotations_item_data_source.t;
+      Industry_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
     end_date : Ptime.t option;
     event_type :
-      Http_method_result_meta_confidence_info_annotations_item_event_type.t;
+      Industry_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
@@ -87,11 +87,11 @@ module Http_method_result_meta_confidence_info_annotations_item : sig
 
   val make :
     data_source:
-      Http_method_result_meta_confidence_info_annotations_item_data_source.t ->
+      Industry_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
     ?end_date:Ptime.t ->
     event_type:
-      Http_method_result_meta_confidence_info_annotations_item_event_type.t ->
+      Industry_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
     ?start_date:Ptime.t ->
@@ -101,11 +101,10 @@ module Http_method_result_meta_confidence_info_annotations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [confidenceInfo] member of {!Http_method_result_meta.t}. *)
-module Http_method_result_meta_confidence_info : sig
+(** Type of the [confidenceInfo] member of {!Industry_result_meta.t}. *)
+module Industry_result_meta_confidence_info : sig
   type t = {
-    annotations :
-      Http_method_result_meta_confidence_info_annotations_item.t list;
+    annotations : Industry_result_meta_confidence_info_annotations_item.t list;
     level : int;
         (** Provides an indication of how much confidence Cloudflare has in the data. *)
   }
@@ -114,15 +113,15 @@ module Http_method_result_meta_confidence_info : sig
   (** JSON codec. *)
 
   val make :
-    annotations:Http_method_result_meta_confidence_info_annotations_item.t list ->
+    annotations:Industry_result_meta_confidence_info_annotations_item.t list ->
     level:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [dateRange] member of {!Http_method_result_meta.t}. *)
-module Http_method_result_meta_date_range_item : sig
+(** Type of the [dateRange] member of {!Industry_result_meta.t}. *)
+module Industry_result_meta_date_range_item : sig
   type t = {
     end_time : Ptime.t option;
         (** Adjusted end of date range.
@@ -142,7 +141,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-module Http_method_result_meta_normalization : sig
+module Industry_result_meta_normalization : sig
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -164,8 +163,8 @@ module Http_method_result_meta_normalization : sig
   (** JSON codec. *)
 end
 
-(** Type of the [units] member of {!Http_method_result_meta.t}. *)
-module Http_method_result_meta_units_item : sig
+(** Type of the [units] member of {!Industry_result_meta.t}. *)
+module Industry_result_meta_units_item : sig
   type t = {
     name : string;  (** Example: [*]. *)
     value : string;  (** Example: [requests]. *)
@@ -179,14 +178,14 @@ module Http_method_result_meta_units_item : sig
 end
 
 (** Metadata for the results. *)
-module Http_method_result_meta : sig
+module Industry_result_meta : sig
   type t = {
-    confidence_info : Http_method_result_meta_confidence_info.t;
-    date_range : Http_method_result_meta_date_range_item.t list;
+    confidence_info : Industry_result_meta_confidence_info.t;
+    date_range : Industry_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
-    normalization : Http_method_result_meta_normalization.t;
+    normalization : Industry_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-    units : Http_method_result_meta_units_item.t list;
+    units : Industry_result_meta_units_item.t list;
         (** Measurement units for the results. *)
   }
 
@@ -194,11 +193,11 @@ module Http_method_result_meta : sig
   (** JSON codec. *)
 
   val make :
-    confidence_info:Http_method_result_meta_confidence_info.t ->
-    date_range:Http_method_result_meta_date_range_item.t list ->
+    confidence_info:Industry_result_meta_confidence_info.t ->
+    date_range:Industry_result_meta_date_range_item.t list ->
     ?last_updated:Ptime.t ->
-    normalization:Http_method_result_meta_normalization.t ->
-    units:Http_method_result_meta_units_item.t list ->
+    normalization:Industry_result_meta_normalization.t ->
+    units:Industry_result_meta_units_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -207,7 +206,7 @@ end
 (** Response of {!val-http_method}. *)
 module Http_method_result : sig
   type t = {
-    meta : Http_method_result_meta.t;  (** Metadata for the results. *)
+    meta : Industry_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
         (** Example: [{"GET":"99.100257","POST":"0.899743"}]. *)
   }
@@ -216,7 +215,7 @@ module Http_method_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Http_method_result_meta.t ->
+    meta:Industry_result_meta.t ->
     summary_0:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -224,7 +223,7 @@ module Http_method_result : sig
 end
 
 (** Type of the [ipVersion] parameter of {!val-http_method}, {!val-http_version}, {!val-industry}, {!val-managed_rules}, {!val-mitigation_product} and {!val-vertical}. *)
-module Http_method_ip_version_item : sig
+module Industry_ip_version_item : sig
   type t =
     | Ipv4
     | Ipv6
@@ -241,7 +240,7 @@ module Http_method_ip_version_item : sig
 end
 
 (** Type of the [httpVersion] parameter of {!val-http_method}, {!val-industry}, {!val-ip_version}, {!val-managed_rules}, {!val-mitigation_product} and {!val-vertical}. *)
-module Http_method_http_version_item : sig
+module Industry_http_version_item : sig
   type t =
     | Httpv1
     | Httpv2
@@ -259,7 +258,7 @@ module Http_method_http_version_item : sig
 end
 
 (** Type of the [mitigationProduct] parameter of {!val-http_method}, {!val-http_version}, {!val-industry}, {!val-ip_version}, {!val-managed_rules} and {!val-vertical}. *)
-module Http_method_mitigation_product_item : sig
+module Industry_mitigation_product_item : sig
   type t =
     | DDOS
     | WAF
@@ -311,7 +310,7 @@ end
 (** Response of {!val-http_version}. *)
 module Http_version_result : sig
   type t = {
-    meta : Http_method_result_meta.t;  (** Metadata for the results. *)
+    meta : Industry_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Http_version_result_summary_0.t;
         (** Example: [{"HTTP/1.x":"21.722365","HTTP/2":"77.056555","HTTP/3":"1.22108"}]. *)
   }
@@ -320,7 +319,7 @@ module Http_version_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Http_method_result_meta.t ->
+    meta:Industry_result_meta.t ->
     summary_0:Http_version_result_summary_0.t ->
     unit ->
     t
@@ -328,7 +327,7 @@ module Http_version_result : sig
 end
 
 (** Type of the [httpMethod] parameter of {!val-http_version}, {!val-industry}, {!val-ip_version}, {!val-managed_rules}, {!val-mitigation_product} and {!val-vertical}. *)
-module Http_version_http_method_item : sig
+module Industry_http_method_item : sig
   type t =
     | GET
     | POST
@@ -391,7 +390,7 @@ end
 (** Response of {!val-industry}. *)
 module Industry_result : sig
   type t = {
-    meta : Http_method_result_meta.t;  (** Metadata for the results. *)
+    meta : Industry_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
         (** Example: [{"Computer Software":"65"}]. *)
   }
@@ -400,7 +399,7 @@ module Industry_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Http_method_result_meta.t ->
+    meta:Industry_result_meta.t ->
     summary_0:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -421,7 +420,7 @@ end
 (** Response of {!val-ip_version}. *)
 module Ip_version_result : sig
   type t = {
-    meta : Http_method_result_meta.t;  (** Metadata for the results. *)
+    meta : Industry_result_meta.t;  (** Metadata for the results. *)
     summary_0 : Ip_version_result_summary_0.t;
         (** Example: [{"IPv4":"99.935733","IPv6":"0.064267"}]. *)
   }
@@ -430,7 +429,7 @@ module Ip_version_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Http_method_result_meta.t ->
+    meta:Industry_result_meta.t ->
     summary_0:Ip_version_result_summary_0.t ->
     unit ->
     t
@@ -440,7 +439,7 @@ end
 (** Response of {!val-managed_rules}. *)
 module Managed_rules_result : sig
   type t = {
-    meta : Http_method_result_meta.t;  (** Metadata for the results. *)
+    meta : Industry_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
         (** Example: [{"HTTP Anomaly":"85.714286","XSS":"10.274394"}]. *)
   }
@@ -449,7 +448,7 @@ module Managed_rules_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Http_method_result_meta.t ->
+    meta:Industry_result_meta.t ->
     summary_0:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -459,7 +458,7 @@ end
 (** Response of {!val-mitigation_product}. *)
 module Mitigation_product_result : sig
   type t = {
-    meta : Http_method_result_meta.t;  (** Metadata for the results. *)
+    meta : Industry_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
         (** Example: [{"DDOS":"24.421594","WAF":"53.213368"}]. *)
   }
@@ -468,7 +467,7 @@ module Mitigation_product_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Http_method_result_meta.t ->
+    meta:Industry_result_meta.t ->
     summary_0:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -478,7 +477,7 @@ end
 (** Response of {!val-vertical}. *)
 module Vertical_result : sig
   type t = {
-    meta : Http_method_result_meta.t;  (** Metadata for the results. *)
+    meta : Industry_result_meta.t;  (** Metadata for the results. *)
     summary_0 : string Cloudflare_runtime.String_map.t;
         (** Example: [{"Internet and Telecom":"5.519081"}]. *)
   }
@@ -487,7 +486,7 @@ module Vertical_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Http_method_result_meta.t ->
+    meta:Industry_result_meta.t ->
     summary_0:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -506,9 +505,9 @@ val http_method :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Http_method_ip_version_item.t list ->
-  ?http_version:Http_method_http_version_item.t list ->
-  ?mitigation_product:Http_method_mitigation_product_item.t list ->
+  ?ip_version:Industry_ip_version_item.t list ->
+  ?http_version:Industry_http_version_item.t list ->
+  ?mitigation_product:Industry_mitigation_product_item.t list ->
   ?limit_per_group:int ->
   ?format:Format.t ->
   unit ->
@@ -557,9 +556,9 @@ val http_version :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Http_method_ip_version_item.t list ->
-  ?http_method:Http_version_http_method_item.t list ->
-  ?mitigation_product:Http_method_mitigation_product_item.t list ->
+  ?ip_version:Industry_ip_version_item.t list ->
+  ?http_method:Industry_http_method_item.t list ->
+  ?mitigation_product:Industry_mitigation_product_item.t list ->
   ?format:Format.t ->
   unit ->
   Http_version_result.t Cloudflare_runtime.op
@@ -605,10 +604,10 @@ val industry :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Http_method_ip_version_item.t list ->
-  ?http_version:Http_method_http_version_item.t list ->
-  ?http_method:Http_version_http_method_item.t list ->
-  ?mitigation_product:Http_method_mitigation_product_item.t list ->
+  ?ip_version:Industry_ip_version_item.t list ->
+  ?http_version:Industry_http_version_item.t list ->
+  ?http_method:Industry_http_method_item.t list ->
+  ?mitigation_product:Industry_mitigation_product_item.t list ->
   ?limit_per_group:int ->
   ?format:Format.t ->
   unit ->
@@ -659,9 +658,9 @@ val ip_version :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?http_version:Http_method_http_version_item.t list ->
-  ?http_method:Http_version_http_method_item.t list ->
-  ?mitigation_product:Http_method_mitigation_product_item.t list ->
+  ?http_version:Industry_http_version_item.t list ->
+  ?http_method:Industry_http_method_item.t list ->
+  ?mitigation_product:Industry_mitigation_product_item.t list ->
   ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
@@ -707,10 +706,10 @@ val managed_rules :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Http_method_ip_version_item.t list ->
-  ?http_version:Http_method_http_version_item.t list ->
-  ?http_method:Http_version_http_method_item.t list ->
-  ?mitigation_product:Http_method_mitigation_product_item.t list ->
+  ?ip_version:Industry_ip_version_item.t list ->
+  ?http_version:Industry_http_version_item.t list ->
+  ?http_method:Industry_http_method_item.t list ->
+  ?mitigation_product:Industry_mitigation_product_item.t list ->
   ?limit_per_group:int ->
   ?format:Format.t ->
   unit ->
@@ -761,9 +760,9 @@ val mitigation_product :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Http_method_ip_version_item.t list ->
-  ?http_version:Http_method_http_version_item.t list ->
-  ?http_method:Http_version_http_method_item.t list ->
+  ?ip_version:Industry_ip_version_item.t list ->
+  ?http_version:Industry_http_version_item.t list ->
+  ?http_method:Industry_http_method_item.t list ->
   ?limit_per_group:int ->
   ?format:Format.t ->
   unit ->
@@ -812,10 +811,10 @@ val vertical :
   ?asn:string list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Http_method_ip_version_item.t list ->
-  ?http_version:Http_method_http_version_item.t list ->
-  ?http_method:Http_version_http_method_item.t list ->
-  ?mitigation_product:Http_method_mitigation_product_item.t list ->
+  ?ip_version:Industry_ip_version_item.t list ->
+  ?http_version:Industry_http_version_item.t list ->
+  ?http_method:Industry_http_method_item.t list ->
+  ?mitigation_product:Industry_mitigation_product_item.t list ->
   ?limit_per_group:int ->
   ?format:Format.t ->
   unit ->

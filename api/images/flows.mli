@@ -6,12 +6,15 @@
 
 (** Members specific to [type = "provider"] in {!Get_result_flows_item.t}. *)
 module Get_result_flows_item_Provider : sig
-  type t = { provider : string; version : float }
+  type t = {
+    provider : string;  (** Always ["fastly"]: [make] sets it. *)
+    version : float;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : provider:string -> version:float -> unit -> t
+  val make : version:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

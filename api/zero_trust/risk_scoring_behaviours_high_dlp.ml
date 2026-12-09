@@ -100,7 +100,12 @@ module Update_high_dlp_behavior = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?config ~enabled ?points ?risk_level () =
-    { config; enabled; points; risk_level }
+    {
+      config = Stdlib.Option.map Stdlib.Option.some config;
+      enabled;
+      points = Stdlib.Option.map Stdlib.Option.some points;
+      risk_level;
+    }
 end
 
 let get ~account_id () =

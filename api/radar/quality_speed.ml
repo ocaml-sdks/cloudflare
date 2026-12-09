@@ -31,8 +31,7 @@ module Histogram_result_histogram_0 = struct
     { bandwidth_download; bandwidth_upload; bucket_min }
 end
 
-module Histogram_result_meta_confidence_info_annotations_item_data_source =
-struct
+module Summary_result_meta_confidence_info_annotations_item_data_source = struct
   type t =
     | ALL
     | AI_BOTS
@@ -119,12 +118,11 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:"Histogram_result_meta_confidence_info_annotations_item_data_source"
+      ~kind:"Summary_result_meta_confidence_info_annotations_item_data_source"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Histogram_result_meta_confidence_info_annotations_item_event_type =
-struct
+module Summary_result_meta_confidence_info_annotations_item_event_type = struct
   type t =
     | GENERAL
     | OUTAGE
@@ -151,18 +149,18 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:"Histogram_result_meta_confidence_info_annotations_item_event_type"
+      ~kind:"Summary_result_meta_confidence_info_annotations_item_event_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Histogram_result_meta_confidence_info_annotations_item = struct
+module Summary_result_meta_confidence_info_annotations_item = struct
   type t = {
     data_source :
-      Histogram_result_meta_confidence_info_annotations_item_data_source.t;
+      Summary_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
     end_date : Ptime.t option;
     event_type :
-      Histogram_result_meta_confidence_info_annotations_item_event_type.t;
+      Summary_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
     start_date : Ptime.t option;
@@ -171,7 +169,7 @@ module Histogram_result_meta_confidence_info_annotations_item = struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Histogram_result_meta_confidence_info_annotations_item"
+      ~kind:"Summary_result_meta_confidence_info_annotations_item"
       (fun
         data_source
         description
@@ -193,8 +191,8 @@ module Histogram_result_meta_confidence_info_annotations_item = struct
           tags;
         })
     |> Jsont.Object.mem "dataSource"
-         Histogram_result_meta_confidence_info_annotations_item_data_source
-         .jsont ~enc:(fun (r : t) -> r.data_source)
+         Summary_result_meta_confidence_info_annotations_item_data_source.jsont
+         ~enc:(fun (r : t) -> r.data_source)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
@@ -203,7 +201,7 @@ module Histogram_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
-         Histogram_result_meta_confidence_info_annotations_item_event_type.jsont
+         Summary_result_meta_confidence_info_annotations_item_event_type.jsont
          ~enc:(fun (r : t) -> r.event_type)
     |> Jsont.Object.mem "isInstantaneous"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -234,19 +232,19 @@ module Histogram_result_meta_confidence_info_annotations_item = struct
     }
 end
 
-module Histogram_result_meta_confidence_info = struct
+module Summary_result_meta_confidence_info = struct
   type t = {
-    annotations : Histogram_result_meta_confidence_info_annotations_item.t list;
+    annotations : Summary_result_meta_confidence_info_annotations_item.t list;
     level : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Histogram_result_meta_confidence_info"
+    Jsont.Object.map ~kind:"Summary_result_meta_confidence_info"
       (fun annotations level -> { annotations; level })
     |> Jsont.Object.mem "annotations"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Histogram_result_meta_confidence_info_annotations_item.jsont))
+               Summary_result_meta_confidence_info_annotations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -256,11 +254,11 @@ module Histogram_result_meta_confidence_info = struct
   let make ~annotations ~level () = { annotations; level }
 end
 
-module Histogram_result_meta_date_range_item = struct
+module Summary_result_meta_date_range_item = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Histogram_result_meta_date_range_item"
+    Jsont.Object.map ~kind:"Summary_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
     |> Jsont.Object.mem "endTime"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -275,7 +273,7 @@ module Histogram_result_meta_date_range_item = struct
   let make ?end_time ?start_time () = { end_time; start_time }
 end
 
-module Histogram_result_meta_normalization = struct
+module Summary_result_meta_normalization = struct
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -310,15 +308,15 @@ module Histogram_result_meta_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Histogram_result_meta_normalization" ~dec:of_string
+    Jsont.map ~kind:"Summary_result_meta_normalization" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Histogram_result_meta_units_item = struct
+module Summary_result_meta_units_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Histogram_result_meta_units_item" (fun name value ->
+    Jsont.Object.map ~kind:"Summary_result_meta_units_item" (fun name value ->
         { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -332,12 +330,12 @@ end
 module Histogram_result_meta = struct
   type t = {
     bucket_size : int;
-    confidence_info : Histogram_result_meta_confidence_info.t;
-    date_range : Histogram_result_meta_date_range_item.t list;
+    confidence_info : Summary_result_meta_confidence_info.t;
+    date_range : Summary_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Histogram_result_meta_normalization.t;
+    normalization : Summary_result_meta_normalization.t;
     total_tests : int list;
-    units : Histogram_result_meta_units_item.t list;
+    units : Summary_result_meta_units_item.t list;
   }
 
   let jsont =
@@ -363,27 +361,26 @@ module Histogram_result_meta = struct
     |> Jsont.Object.mem "bucketSize" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.bucket_size)
     |> Jsont.Object.mem "confidenceInfo"
-         Histogram_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
+         Summary_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
            r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Histogram_result_meta_date_range_item.jsont))
+            (Jsont.list Summary_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization"
-         Histogram_result_meta_normalization.jsont ~enc:(fun (r : t) ->
-           r.normalization)
+    |> Jsont.Object.mem "normalization" Summary_result_meta_normalization.jsont
+         ~enc:(fun (r : t) -> r.normalization)
     |> Jsont.Object.mem "totalTests"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.total_tests)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Histogram_result_meta_units_item.jsont))
+            (Jsont.list Summary_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -451,11 +448,11 @@ end
 
 module Summary_result_meta = struct
   type t = {
-    confidence_info : Histogram_result_meta_confidence_info.t;
-    date_range : Histogram_result_meta_date_range_item.t list;
+    confidence_info : Summary_result_meta_confidence_info.t;
+    date_range : Summary_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Histogram_result_meta_normalization.t;
-    units : Histogram_result_meta_units_item.t list;
+    normalization : Summary_result_meta_normalization.t;
+    units : Summary_result_meta_units_item.t list;
   }
 
   let jsont =
@@ -463,23 +460,22 @@ module Summary_result_meta = struct
       (fun confidence_info date_range last_updated normalization units ->
         { confidence_info; date_range; last_updated; normalization; units })
     |> Jsont.Object.mem "confidenceInfo"
-         Histogram_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
+         Summary_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
            r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Histogram_result_meta_date_range_item.jsont))
+            (Jsont.list Summary_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization"
-         Histogram_result_meta_normalization.jsont ~enc:(fun (r : t) ->
-           r.normalization)
+    |> Jsont.Object.mem "normalization" Summary_result_meta_normalization.jsont
+         ~enc:(fun (r : t) -> r.normalization)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Histogram_result_meta_units_item.jsont))
+            (Jsont.list Summary_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

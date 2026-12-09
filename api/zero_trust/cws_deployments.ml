@@ -256,7 +256,7 @@ module Create_deployment_input_body = struct
       basic_auth_credential_ids;
       default_mode;
       description;
-      domain_acl_id;
+      domain_acl_id = Stdlib.Option.map Stdlib.Option.some domain_acl_id;
       name;
       on_error_action;
       policy_set_ids;
@@ -352,7 +352,7 @@ module Update_deployment_input_body = struct
       basic_auth_credential_ids;
       default_mode;
       description;
-      domain_acl_id;
+      domain_acl_id = Stdlib.Option.map Stdlib.Option.some domain_acl_id;
       name;
       on_error_action;
       policy_set_ids;

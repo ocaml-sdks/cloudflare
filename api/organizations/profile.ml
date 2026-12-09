@@ -105,11 +105,11 @@ module Modify_profile_request = struct
   let make ?business_address ?business_email ?business_name ?business_phone
       ?external_metadata () =
     {
-      business_address;
-      business_email;
-      business_name;
-      business_phone;
-      external_metadata;
+      business_address = Stdlib.Option.map Stdlib.Option.some business_address;
+      business_email = Stdlib.Option.map Stdlib.Option.some business_email;
+      business_name = Stdlib.Option.map Stdlib.Option.some business_name;
+      business_phone = Stdlib.Option.map Stdlib.Option.some business_phone;
+      external_metadata = Stdlib.Option.map Stdlib.Option.some external_metadata;
     }
 end
 

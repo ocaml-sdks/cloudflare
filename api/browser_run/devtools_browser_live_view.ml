@@ -11,7 +11,7 @@ module Create_body_guardrails = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode () = { mode }
+  let make () = { mode = "readonly" }
 end
 
 module Create_body_mode = struct
@@ -74,7 +74,7 @@ module Create_response_options_guardrails = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode () = { mode }
+  let make () = { mode = "readonly" }
 end
 
 module Create_response_options_mode = struct

@@ -108,7 +108,7 @@ module Domain_joined_input_request = struct
          ~enc:(fun (r : t) -> r.operating_system)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?domain ~operating_system () = { domain; operating_system }
+  let make ?domain () = { domain; operating_system = "windows" }
 end
 
 module Os_version_input_request_operator = struct
@@ -181,10 +181,10 @@ module Os_version_input_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~operating_system ~operator ?os_distro_name ?os_distro_revision
-      ?os_version_extra ~version () =
+  let make ~operator ?os_distro_name ?os_distro_revision ?os_version_extra
+      ~version () =
     {
-      operating_system;
+      operating_system = "windows";
       operator;
       os_distro_name;
       os_distro_revision;
@@ -1041,7 +1041,7 @@ module Sentinelone_s2s_input_request_operational_state = struct
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Sentinelone_s2s_input_request_operator = struct
+module Custom_s2s_input_request_operator = struct
   type t = M | M_2 | M_3 | M_4 | M_5 | Other of string
 
   let of_string = function
@@ -1061,7 +1061,7 @@ module Sentinelone_s2s_input_request_operator = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Sentinelone_s2s_input_request_operator" ~dec:of_string
+    Jsont.map ~kind:"Custom_s2s_input_request_operator" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -1074,7 +1074,7 @@ module Sentinelone_s2s_input_request = struct
     network_status : Sentinelone_s2s_input_request_network_status.t option;
     operational_state :
       Sentinelone_s2s_input_request_operational_state.t option;
-    operator : Sentinelone_s2s_input_request_operator.t option;
+    operator : Custom_s2s_input_request_operator.t option;
   }
 
   let jsont =
@@ -1118,7 +1118,7 @@ module Sentinelone_s2s_input_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.operational_state)
     |> Jsont.Object.mem "operator"
-         (Jsont.option Sentinelone_s2s_input_request_operator.jsont)
+         (Jsont.option Custom_s2s_input_request_operator.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1139,7 +1139,7 @@ end
 module Custom_s2s_input_request = struct
   type t = {
     connection_id : string;
-    operator : Sentinelone_s2s_input_request_operator.t;
+    operator : Custom_s2s_input_request_operator.t;
     score : float;
   }
 
@@ -1149,7 +1149,7 @@ module Custom_s2s_input_request = struct
     |> Jsont.Object.mem "connection_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.connection_id)
-    |> Jsont.Object.mem "operator" Sentinelone_s2s_input_request_operator.jsont
+    |> Jsont.Object.mem "operator" Custom_s2s_input_request_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)

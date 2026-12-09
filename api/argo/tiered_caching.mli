@@ -25,14 +25,20 @@ end
 module Get_result : sig
   type t = {
     editable : bool;  (** Whether the setting is editable. *)
-    id : string;  (** ID of the zone setting.
+    id : string;
+        (** ID of the zone setting.
 
-Example: [tiered_caching]. *)
+Example: [tiered_caching].
+
+Always ["tiered_caching"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
-    value : Tiered_cache_value.t;  (** Value of the Tiered Cache zone setting. *)
+    value : Tiered_cache_value.t;
+        (** Value of the Tiered Cache zone setting.
+
+Default: ["off"]. *)
   }
 
   val jsont : t Jsont.t
@@ -40,9 +46,8 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     editable:bool ->
-    id:string ->
     ?modified_on:Ptime.t ->
-    value:Tiered_cache_value.t ->
+    ?value:Tiered_cache_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

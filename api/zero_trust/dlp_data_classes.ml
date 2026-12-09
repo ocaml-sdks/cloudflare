@@ -127,7 +127,13 @@ module New_data_class = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~data_tags ?description ~expression ~name ~sensitivity_levels () =
-    { data_tags; description; expression; name; sensitivity_levels }
+    {
+      data_tags;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      expression;
+      name;
+      sensitivity_levels;
+    }
 end
 
 module Data_class_update = struct
@@ -163,7 +169,14 @@ module Data_class_update = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?data_tags ?description ?expression ?name ?sensitivity_levels () =
-    { data_tags; description; expression; name; sensitivity_levels }
+    {
+      data_tags = Stdlib.Option.map Stdlib.Option.some data_tags;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      expression = Stdlib.Option.map Stdlib.Option.some expression;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      sensitivity_levels =
+        Stdlib.Option.map Stdlib.Option.some sensitivity_levels;
+    }
 end
 
 let list ~account_id () =

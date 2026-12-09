@@ -41,8 +41,8 @@ module Domain = struct
         })
     |> Jsont.Object.mem "cert_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.cert_id)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "environment"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.environment)
@@ -61,8 +61,8 @@ module Domain = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(cert_id = "") ~enabled ?(environment = "") ~hostname ?(id = "")
-      ~previews_enabled ~service ~zone_id ~zone_name () =
+  let make ?(cert_id = "") ?(enabled = true) ?(environment = "") ~hostname
+      ?(id = "") ?(previews_enabled = false) ~service ~zone_id ~zone_name () =
     {
       cert_id;
       enabled;
@@ -118,8 +118,8 @@ module Update_body = struct
          ~dec_absent:""
          ~enc_omit:(fun v -> v = "")
          ~enc:(fun (r : t) -> r.cert_id)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "environment"
          (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:""
@@ -143,8 +143,8 @@ module Update_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(cert_id = "") ~enabled ?(environment = "") ~hostname ?(id = "")
-      ~previews_enabled ~service ~zone_id ~zone_name () =
+  let make ?(cert_id = "") ?(enabled = true) ?(environment = "") ~hostname
+      ?(id = "") ?(previews_enabled = false) ~service ~zone_id ~zone_name () =
     {
       cert_id;
       enabled;

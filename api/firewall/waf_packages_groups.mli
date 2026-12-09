@@ -53,7 +53,9 @@ Example: [10]. *)
 
 Example: [["on","off"]]. *)
     mode : Mode.t;
-        (** Defines the state of the rules contained in the rule group. When [on], the rules in the group are configurable/usable. *)
+        (** Defines the state of the rules contained in the rule group. When [on], the rules in the group are configurable/usable.
+
+Default: ["on"]. *)
   }
 
   val jsont : t Jsont.t
@@ -67,7 +69,7 @@ Example: [["on","off"]]. *)
     ?package_id:string ->
     ?rules_count:float ->
     ?allowed_modes:Mode.t list ->
-    mode:Mode.t ->
+    ?mode:Mode.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

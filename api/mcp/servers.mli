@@ -134,8 +134,8 @@ module Tool_call_analytics_response_status : sig
   (** JSON codec. *)
 end
 
-(** Type of the [auth_mode] member of {!List_result_item_auth_config_summary.t}. *)
-module List_result_item_auth_config_summary_auth_mode : sig
+(** Type of the [auth_mode] member of {!Create_result_auth_config_summary.t}. *)
+module Create_result_auth_config_summary_auth_mode : sig
   type t =
     | Dcr
     | Manual
@@ -151,8 +151,8 @@ module List_result_item_auth_config_summary_auth_mode : sig
   (** JSON codec. *)
 end
 
-(** Type of the [config] member of {!List_result_item_auth_config_summary.t}. *)
-module List_result_item_auth_config_summary_config : sig
+(** Type of the [config] member of {!Create_result_auth_config_summary.t}. *)
+module Create_result_auth_config_summary_config : sig
   type t = {
     authorization_endpoint : string option;
     issuer : string option;
@@ -175,8 +175,8 @@ module List_result_item_auth_config_summary_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [registration_info] member of {!List_result_item_auth_config_summary.t}. *)
-module List_result_item_auth_config_summary_registration_info : sig
+(** Type of the [registration_info] member of {!Create_result_auth_config_summary.t}. *)
+module Create_result_auth_config_summary_registration_info : sig
   type t = {
     client_id : string option;
     redirect_uris : string list option;
@@ -198,32 +198,32 @@ module List_result_item_auth_config_summary_registration_info : sig
 end
 
 (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
-module List_result_item_auth_config_summary : sig
+module Create_result_auth_config_summary : sig
   type t = {
-    auth_mode : List_result_item_auth_config_summary_auth_mode.t option;
+    auth_mode : Create_result_auth_config_summary_auth_mode.t option;
     client_secret_version : float option;
-    config : List_result_item_auth_config_summary_config.t option;
+    config : Create_result_auth_config_summary_config.t option;
     has_client_secret : bool option;
     registration_info :
-      List_result_item_auth_config_summary_registration_info.t option;
+      Create_result_auth_config_summary_registration_info.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?auth_mode:List_result_item_auth_config_summary_auth_mode.t ->
+    ?auth_mode:Create_result_auth_config_summary_auth_mode.t ->
     ?client_secret_version:float ->
-    ?config:List_result_item_auth_config_summary_config.t ->
+    ?config:Create_result_auth_config_summary_config.t ->
     ?has_client_secret:bool ->
-    ?registration_info:List_result_item_auth_config_summary_registration_info.t ->
+    ?registration_info:Create_result_auth_config_summary_registration_info.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Authentication method used to connect to the upstream MCP server. *)
-module List_result_item_auth_type : sig
+module Create_body_auth_type : sig
   type t =
     | Oauth
     | Bearer
@@ -241,7 +241,7 @@ module List_result_item_auth_type : sig
 end
 
 (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
-module List_result_item_authentication_status : sig
+module Create_result_authentication_status : sig
   type t =
     | Not_required
     | Required
@@ -261,7 +261,7 @@ module List_result_item_authentication_status : sig
 end
 
 (** Type of the [error_details] member of {!List_result_item.t}. *)
-module List_result_item_error_details : sig
+module Sync_result_error_details : sig
   type t = {
     cause : string option;  (** Underlying error message *)
     is_upstream : bool option;
@@ -287,7 +287,7 @@ module List_result_item_error_details : sig
 end
 
 (** Current sync state of the server *)
-module List_result_item_status : sig
+module Create_result_status : sig
   type t =
     | Waiting
     | Ready
@@ -306,7 +306,7 @@ module List_result_item_status : sig
 end
 
 (** Type of the [updated_prompts] member of {!List_result_item.t}. *)
-module List_result_item_updated_prompts_item : sig
+module Create_body_updated_tools_item : sig
   type t = {
     alias : string option;
         (** Custom name exposed for the capability.
@@ -335,13 +335,13 @@ end
 (** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
-    auth_config_summary : List_result_item_auth_config_summary.t option;
+    auth_config_summary : Create_result_auth_config_summary.t option;
         (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
-    auth_type : List_result_item_auth_type.t;
+    auth_type : Create_body_auth_type.t;
         (** Authentication method used to connect to the upstream MCP server.
 
 Example: [unauthenticated]. *)
-    authentication_status : List_result_item_authentication_status.t option;
+    authentication_status : Create_result_authentication_status.t option;
         (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
     created_at : Ptime.t option;
     created_by : string option;
@@ -350,7 +350,7 @@ Example: [unauthenticated]. *)
 
 Example: [This is one remote MCP server]. *)
     error : string option;
-    error_details : List_result_item_error_details.t option;
+    error_details : Sync_result_error_details.t option;
     hostname : string;
         (** URL of the upstream MCP endpoint.
 
@@ -376,14 +376,14 @@ Example: [My MCP Server]. *)
         (** Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
 
 Example: [false]. *)
-    status : List_result_item_status.t option;
+    status : Create_result_status.t option;
         (** Current sync state of the server
 
 Example: [ready]. *)
     tools : Jsont.json list;
-    updated_prompts : List_result_item_updated_prompts_item.t list option;
+    updated_prompts : Create_body_updated_tools_item.t list option;
         (** Server-wide prompt capability overrides. *)
-    updated_tools : List_result_item_updated_prompts_item.t list option;
+    updated_tools : Create_body_updated_tools_item.t list option;
         (** Server-wide tool capability overrides. *)
   }
 
@@ -391,14 +391,14 @@ Example: [ready]. *)
   (** JSON codec. *)
 
   val make :
-    ?auth_config_summary:List_result_item_auth_config_summary.t ->
-    auth_type:List_result_item_auth_type.t ->
-    ?authentication_status:List_result_item_authentication_status.t ->
+    ?auth_config_summary:Create_result_auth_config_summary.t ->
+    auth_type:Create_body_auth_type.t ->
+    ?authentication_status:Create_result_authentication_status.t ->
     ?created_at:Ptime.t ->
     ?created_by:string ->
     ?description:string ->
     ?error:string ->
-    ?error_details:List_result_item_error_details.t ->
+    ?error_details:Sync_result_error_details.t ->
     hostname:string ->
     id:string ->
     ?is_shared_oauth_callback_enabled:bool ->
@@ -410,10 +410,10 @@ Example: [ready]. *)
     ?prompts:Jsont.json list ->
     ?registered_at:Ptime.t ->
     ?secure_web_gateway:bool ->
-    ?status:List_result_item_status.t ->
+    ?status:Create_result_status.t ->
     ?tools:Jsont.json list ->
-    ?updated_prompts:List_result_item_updated_prompts_item.t list ->
-    ?updated_tools:List_result_item_updated_prompts_item.t list ->
+    ?updated_prompts:Create_body_updated_tools_item.t list ->
+    ?updated_tools:Create_body_updated_tools_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -426,7 +426,7 @@ module Create_body : sig
         (** Credential configuration for the upstream MCP server. For auth_type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as [Authorization: Bearer <token>], or a JSON-encoded object of the form [{"headers":{"Header-Name":"value",...}}] for custom or multiple static headers (e.g. Cloudflare Access service tokens: [{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}]). For auth_type "oauth" with a pre-registered client, send a JSON-encoded object containing [auth_mode:"manual"], [config.authorization_endpoint], [config.token_endpoint], and [registration_info.client_id]. Also provide [registration_info.redirect_uris] unless [is_shared_oauth_callback_enabled] is true. Optional fields include [config.issuer], [config.revocation_endpoint], [registration_info.scope], and [registration_info.token_endpoint_auth_method]. Send the client secret in the separate [client_secret] field. Omit [auth_credentials] on update to preserve the existing configuration.
 
 Example: [sk-my-bearer-token]. *)
-    auth_type : List_result_item_auth_type.t;
+    auth_type : Create_body_auth_type.t;
         (** Authentication method used to connect to the upstream MCP server.
 
 Example: [unauthenticated]. *)
@@ -437,7 +437,7 @@ Example: [unauthenticated]. *)
 
 Example: [This is one remote MCP server].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     hostname : string;
         (** URL of the upstream MCP endpoint.
 
@@ -456,9 +456,9 @@ Example: [My MCP Server]. *)
         (** Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
 
 Example: [false]. *)
-    updated_prompts : List_result_item_updated_prompts_item.t list option;
+    updated_prompts : Create_body_updated_tools_item.t list option;
         (** Server-wide prompt capability overrides. *)
-    updated_tools : List_result_item_updated_prompts_item.t list option;
+    updated_tools : Create_body_updated_tools_item.t list option;
         (** Server-wide tool capability overrides. *)
   }
 
@@ -467,16 +467,16 @@ Example: [false]. *)
 
   val make :
     ?auth_credentials:string ->
-    auth_type:List_result_item_auth_type.t ->
+    auth_type:Create_body_auth_type.t ->
     ?client_secret:string ->
-    ?description:string option ->
+    ?description:string ->
     hostname:string ->
     id:string ->
     ?is_shared_oauth_callback_enabled:bool ->
     name:string ->
     ?secure_web_gateway:bool ->
-    ?updated_prompts:List_result_item_updated_prompts_item.t list ->
-    ?updated_tools:List_result_item_updated_prompts_item.t list ->
+    ?updated_prompts:Create_body_updated_tools_item.t list ->
+    ?updated_tools:Create_body_updated_tools_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -485,13 +485,13 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    auth_config_summary : List_result_item_auth_config_summary.t option;
+    auth_config_summary : Create_result_auth_config_summary.t option;
         (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
-    auth_type : List_result_item_auth_type.t;
+    auth_type : Create_body_auth_type.t;
         (** Authentication method used to connect to the upstream MCP server.
 
 Example: [unauthenticated]. *)
-    authentication_status : List_result_item_authentication_status.t option;
+    authentication_status : Create_result_authentication_status.t option;
         (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
     created_at : Ptime.t option;
     created_by : string option;
@@ -500,7 +500,7 @@ Example: [unauthenticated]. *)
 
 Example: [This is one remote MCP server]. *)
     error : string option;
-    error_details : List_result_item_error_details.t option;
+    error_details : Sync_result_error_details.t option;
     hostname : string;
         (** URL of the upstream MCP endpoint.
 
@@ -526,14 +526,14 @@ Example: [My MCP Server]. *)
         (** Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
 
 Example: [false]. *)
-    status : List_result_item_status.t option;
+    status : Create_result_status.t option;
         (** Current sync state of the server
 
 Example: [ready]. *)
     tools : Jsont.json list;
-    updated_prompts : List_result_item_updated_prompts_item.t list option;
+    updated_prompts : Create_body_updated_tools_item.t list option;
         (** Server-wide prompt capability overrides. *)
-    updated_tools : List_result_item_updated_prompts_item.t list option;
+    updated_tools : Create_body_updated_tools_item.t list option;
         (** Server-wide tool capability overrides. *)
   }
 
@@ -541,14 +541,14 @@ Example: [ready]. *)
   (** JSON codec. *)
 
   val make :
-    ?auth_config_summary:List_result_item_auth_config_summary.t ->
-    auth_type:List_result_item_auth_type.t ->
-    ?authentication_status:List_result_item_authentication_status.t ->
+    ?auth_config_summary:Create_result_auth_config_summary.t ->
+    auth_type:Create_body_auth_type.t ->
+    ?authentication_status:Create_result_authentication_status.t ->
     ?created_at:Ptime.t ->
     ?created_by:string ->
     ?description:string ->
     ?error:string ->
-    ?error_details:List_result_item_error_details.t ->
+    ?error_details:Sync_result_error_details.t ->
     hostname:string ->
     id:string ->
     ?is_shared_oauth_callback_enabled:bool ->
@@ -560,10 +560,10 @@ Example: [ready]. *)
     ?prompts:Jsont.json list ->
     ?registered_at:Ptime.t ->
     ?secure_web_gateway:bool ->
-    ?status:List_result_item_status.t ->
+    ?status:Create_result_status.t ->
     ?tools:Jsont.json list ->
-    ?updated_prompts:List_result_item_updated_prompts_item.t list ->
-    ?updated_tools:List_result_item_updated_prompts_item.t list ->
+    ?updated_prompts:Create_body_updated_tools_item.t list ->
+    ?updated_tools:Create_body_updated_tools_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -586,7 +586,7 @@ Example: [sk-my-bearer-token]. *)
 
 Example: [This is one remote MCP server].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     is_shared_oauth_callback_enabled : bool option;
         (** When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect_uri' instead of the portal callback URL. The default is false. Set 'is_shared_oauth_callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server. *)
     name : string option;
@@ -597,15 +597,14 @@ Example: [My MCP Server]. *)
         (** Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
 
 Example: [false]. *)
-    updated_prompts :
-      List_result_item_updated_prompts_item.t list option option;
+    updated_prompts : Create_body_updated_tools_item.t list option option;
         (** Prompt overrides. Omit to preserve, send \[\] to clear, or null to reset the field to absence.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    updated_tools : List_result_item_updated_prompts_item.t list option option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with updated_prompts = Some None }]. *)
+    updated_tools : Create_body_updated_tools_item.t list option option;
         (** Tool overrides. Omit to preserve, send \[\] to clear, or null to reset the field to absence.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with updated_tools = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -614,12 +613,12 @@ Example: [false]. *)
   val make :
     ?auth_credentials:string ->
     ?client_secret:string ->
-    ?description:string option ->
+    ?description:string ->
     ?is_shared_oauth_callback_enabled:bool ->
     ?name:string ->
     ?secure_web_gateway:bool ->
-    ?updated_prompts:List_result_item_updated_prompts_item.t list option ->
-    ?updated_tools:List_result_item_updated_prompts_item.t list option ->
+    ?updated_prompts:Create_body_updated_tools_item.t list ->
+    ?updated_tools:Create_body_updated_tools_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -654,7 +653,7 @@ end
 module Sync_result : sig
   type t = {
     error : string option;
-    error_details : List_result_item_error_details.t option;
+    error_details : Sync_result_error_details.t option;
     status : Sync_result_status.t option;
   }
 
@@ -663,7 +662,7 @@ module Sync_result : sig
 
   val make :
     ?error:string ->
-    ?error_details:List_result_item_error_details.t ->
+    ?error_details:Sync_result_error_details.t ->
     ?status:Sync_result_status.t ->
     unit ->
     t

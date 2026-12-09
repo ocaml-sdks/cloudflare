@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [applied_by] member of {!Generate_result_tags_item.t}. *)
-module Generate_result_tags_item_applied_by : sig
+module Add_result_applied_by : sig
   type t =
     | Ai
     | Analyst
@@ -25,7 +25,7 @@ end
 (** Type of the [tags] member of {!Generate_result.t}. *)
 module Generate_result_tags_item : sig
   type t = {
-    applied_by : Generate_result_tags_item_applied_by.t;
+    applied_by : Add_result_applied_by.t;
     category_id : string option;
     uuid : string;
     value : string;
@@ -35,7 +35,7 @@ module Generate_result_tags_item : sig
   (** JSON codec. *)
 
   val make :
-    applied_by:Generate_result_tags_item_applied_by.t ->
+    applied_by:Add_result_applied_by.t ->
     ?category_id:string ->
     uuid:string ->
     value:string ->
@@ -80,7 +80,7 @@ end
 (** Response of {!val-add}. *)
 module Add_result : sig
   type t = {
-    applied_by : Generate_result_tags_item_applied_by.t;
+    applied_by : Add_result_applied_by.t;
     category_id : string option;
     uuid : string;
     value : string;
@@ -90,7 +90,7 @@ module Add_result : sig
   (** JSON codec. *)
 
   val make :
-    applied_by:Generate_result_tags_item_applied_by.t ->
+    applied_by:Add_result_applied_by.t ->
     ?category_id:string ->
     uuid:string ->
     value:string ->

@@ -37,7 +37,10 @@ module Old_operation_schema_validation_settings_multiple_request_entry = struct
          ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?mitigation_action () = { mitigation_action }
+  let make ?mitigation_action () =
+    {
+      mitigation_action = Stdlib.Option.map Stdlib.Option.some mitigation_action;
+    }
 end
 
 module Old_operation_schema_validation_settings = struct
@@ -78,7 +81,10 @@ module Old_operation_schema_validation_settings_modify_request = struct
          ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?mitigation_action () = { mitigation_action }
+  let make ?mitigation_action () =
+    {
+      mitigation_action = Stdlib.Option.map Stdlib.Option.some mitigation_action;
+    }
 end
 
 let bulk_edit ~zone_id ~body () =

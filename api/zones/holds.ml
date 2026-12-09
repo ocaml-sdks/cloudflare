@@ -72,7 +72,10 @@ module Edit_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?hold_after ?include_subdomains () =
-    { hold_after; include_subdomains }
+    {
+      hold_after = Stdlib.Option.map Stdlib.Option.some hold_after;
+      include_subdomains;
+    }
 end
 
 module Edit_result = struct

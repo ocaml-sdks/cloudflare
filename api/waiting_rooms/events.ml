@@ -316,21 +316,25 @@ module Query_event = struct
       ?shuffle_at_event_start ?suspended ?total_active_users ?turnstile_action
       ?turnstile_mode () =
     {
-      custom_page_html;
+      custom_page_html = Stdlib.Option.map Stdlib.Option.some custom_page_html;
       description;
-      disable_session_renewal;
+      disable_session_renewal =
+        Stdlib.Option.map Stdlib.Option.some disable_session_renewal;
       event_end_time;
       event_start_time;
       name;
-      new_users_per_minute;
-      prequeue_start_time;
-      queueing_method;
-      session_duration;
+      new_users_per_minute =
+        Stdlib.Option.map Stdlib.Option.some new_users_per_minute;
+      prequeue_start_time =
+        Stdlib.Option.map Stdlib.Option.some prequeue_start_time;
+      queueing_method = Stdlib.Option.map Stdlib.Option.some queueing_method;
+      session_duration = Stdlib.Option.map Stdlib.Option.some session_duration;
       shuffle_at_event_start;
       suspended;
-      total_active_users;
-      turnstile_action;
-      turnstile_mode;
+      total_active_users =
+        Stdlib.Option.map Stdlib.Option.some total_active_users;
+      turnstile_action = Stdlib.Option.map Stdlib.Option.some turnstile_action;
+      turnstile_mode = Stdlib.Option.map Stdlib.Option.some turnstile_mode;
     }
 end
 

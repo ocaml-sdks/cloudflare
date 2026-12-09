@@ -138,9 +138,9 @@ module Http_config = struct
     {
       allow_insecure;
       expected_body;
-      expected_codes;
+      expected_codes = Stdlib.Option.map Stdlib.Option.some expected_codes;
       follow_redirects;
-      header;
+      header = Stdlib.Option.map Stdlib.Option.some header;
       method_;
       path;
       port;
@@ -315,13 +315,13 @@ module Healthchecks = struct
       () =
     {
       address;
-      check_regions;
+      check_regions = Stdlib.Option.map Stdlib.Option.some check_regions;
       consecutive_fails;
       consecutive_successes;
       created_on;
       description;
       failure_reason;
-      http_config;
+      http_config = Stdlib.Option.map Stdlib.Option.some http_config;
       id;
       interval;
       modified_on;
@@ -329,7 +329,7 @@ module Healthchecks = struct
       retries;
       status;
       suspended;
-      tcp_config;
+      tcp_config = Stdlib.Option.map Stdlib.Option.some tcp_config;
       timeout;
       type_;
     }
@@ -431,16 +431,16 @@ module Query_healthcheck = struct
       ?timeout ?type_ () =
     {
       address;
-      check_regions;
+      check_regions = Stdlib.Option.map Stdlib.Option.some check_regions;
       consecutive_fails;
       consecutive_successes;
       description;
-      http_config;
+      http_config = Stdlib.Option.map Stdlib.Option.some http_config;
       interval;
       name;
       retries;
       suspended;
-      tcp_config;
+      tcp_config = Stdlib.Option.map Stdlib.Option.some tcp_config;
       timeout;
       type_;
     }

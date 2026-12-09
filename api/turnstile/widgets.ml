@@ -185,14 +185,15 @@ module Widget_list = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "offlabel" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.offlabel)
-    |> Jsont.Object.mem "region" Region.jsont ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.mem "region" Region.jsont ~dec_absent:Region.World
+         ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "sitekey" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sitekey)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~bot_fight_mode ~clearance_level ?created_on ?deployed_via ~domains
       ~ephemeral_id ?last_modified_via ~mode ?modified_on ~name ~offlabel
-      ~region ~sitekey () =
+      ?(region = Region.World) ~sitekey () =
     {
       bot_fight_mode;
       clearance_level;
@@ -399,7 +400,8 @@ module Widget_detail = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "offlabel" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.offlabel)
-    |> Jsont.Object.mem "region" Region.jsont ~enc:(fun (r : t) -> r.region)
+    |> Jsont.Object.mem "region" Region.jsont ~dec_absent:Region.World
+         ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.secret)
     |> Jsont.Object.mem "sitekey" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -408,7 +410,7 @@ module Widget_detail = struct
 
   let make ~bot_fight_mode ~clearance_level ?created_on ?deployed_via ~domains
       ~ephemeral_id ?last_modified_via ~mode ?modified_on ~name ~offlabel
-      ~region ~secret ~sitekey () =
+      ?(region = Region.World) ~secret ~sitekey () =
     {
       bot_fight_mode;
       clearance_level;

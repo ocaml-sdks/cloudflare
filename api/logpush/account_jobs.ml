@@ -292,18 +292,18 @@ module Output_options = struct
       ?record_prefix ?record_suffix ?record_template ?sample_rate
       ?timestamp_format () =
     {
-      cve_2021_44228;
-      batch_prefix;
-      batch_suffix;
-      field_delimiter;
+      cve_2021_44228 = Stdlib.Option.map Stdlib.Option.some cve_2021_44228;
+      batch_prefix = Stdlib.Option.map Stdlib.Option.some batch_prefix;
+      batch_suffix = Stdlib.Option.map Stdlib.Option.some batch_suffix;
+      field_delimiter = Stdlib.Option.map Stdlib.Option.some field_delimiter;
       field_names;
-      merge_subrequests;
+      merge_subrequests = Stdlib.Option.map Stdlib.Option.some merge_subrequests;
       output_type;
-      record_delimiter;
-      record_prefix;
-      record_suffix;
-      record_template;
-      sample_rate;
+      record_delimiter = Stdlib.Option.map Stdlib.Option.some record_delimiter;
+      record_prefix = Stdlib.Option.map Stdlib.Option.some record_prefix;
+      record_suffix = Stdlib.Option.map Stdlib.Option.some record_suffix;
+      record_template = Stdlib.Option.map Stdlib.Option.some record_template;
+      sample_rate = Stdlib.Option.map Stdlib.Option.some sample_rate;
       timestamp_format;
     }
 end
@@ -573,19 +573,21 @@ module Create_body = struct
       ?max_upload_interval_seconds ?max_upload_records ?name ?output_options
       ?ownership_challenge () =
     {
-      dataset;
+      dataset = Stdlib.Option.map Stdlib.Option.some dataset;
       destination_conf;
       enabled;
-      filter;
+      filter = Stdlib.Option.map Stdlib.Option.some filter;
       filter_attack_traffic;
-      frequency;
+      frequency = Stdlib.Option.map Stdlib.Option.some frequency;
       kind;
-      logpull_options;
-      max_upload_bytes;
-      max_upload_interval_seconds;
-      max_upload_records;
-      name;
-      output_options;
+      logpull_options = Stdlib.Option.map Stdlib.Option.some logpull_options;
+      max_upload_bytes = Stdlib.Option.map Stdlib.Option.some max_upload_bytes;
+      max_upload_interval_seconds =
+        Stdlib.Option.map Stdlib.Option.some max_upload_interval_seconds;
+      max_upload_records =
+        Stdlib.Option.map Stdlib.Option.some max_upload_records;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      output_options = Stdlib.Option.map Stdlib.Option.some output_options;
       ownership_challenge;
     }
 end
@@ -692,16 +694,18 @@ module Update_body = struct
     {
       destination_conf;
       enabled;
-      filter;
+      filter = Stdlib.Option.map Stdlib.Option.some filter;
       filter_attack_traffic;
-      frequency;
+      frequency = Stdlib.Option.map Stdlib.Option.some frequency;
       kind;
-      logpull_options;
-      max_upload_bytes;
-      max_upload_interval_seconds;
-      max_upload_records;
-      name;
-      output_options;
+      logpull_options = Stdlib.Option.map Stdlib.Option.some logpull_options;
+      max_upload_bytes = Stdlib.Option.map Stdlib.Option.some max_upload_bytes;
+      max_upload_interval_seconds =
+        Stdlib.Option.map Stdlib.Option.some max_upload_interval_seconds;
+      max_upload_records =
+        Stdlib.Option.map Stdlib.Option.some max_upload_records;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      output_options = Stdlib.Option.map Stdlib.Option.some output_options;
       ownership_challenge;
     }
 end

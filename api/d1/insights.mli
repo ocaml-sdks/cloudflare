@@ -228,7 +228,10 @@ end
 (** Type of the [suggestions] member of {!Insights_recommendation.t}. *)
 module Insights_recommendation_suggestions_item : sig
   type t = {
-    kind : string;  (** The kind of change. Always [index_creation]. *)
+    kind : string;
+        (** The kind of change. Always [index_creation].
+
+Always ["index_creation"]: [make] sets it. *)
     sql : string;
         (** The statement to run, for example in a migration. D1 checks that it parses as one [CREATE INDEX] statement. It does not check it against the database schema or run it.
 
@@ -238,7 +241,7 @@ Example: [CREATE INDEX idx_OrderDetail_OrderId ON OrderDetail(OrderId);]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : kind:string -> sql:string -> unit -> t
+  val make : sql:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -277,7 +280,10 @@ Example: [Two query patterns filter OrderDetail by OrderId and scan the whole ta
         (** A short description of the recommended change.
 
 Example: [Create an index on OrderDetail.OrderId]. *)
-    type_ : string;  (** The kind of recommendation. *)
+    type_ : string;
+        (** The kind of recommendation.
+
+Always ["index_suggestion"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -294,7 +300,6 @@ Example: [Create an index on OrderDetail.OrderId]. *)
     reasoning:string ->
     suggestions:Insights_recommendation_suggestions_item.t list ->
     summary:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Generate_body_fields = struct
+module Create_body_fields = struct
   type t = {
     discovery_date : string option;
     domain : string option;
@@ -22,7 +22,7 @@ module Generate_body_fields = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Generate_body_fields"
+    Jsont.Object.map ~kind:"Create_body_fields"
       (fun
         discovery_date
         domain
@@ -187,7 +187,7 @@ end
 module Generate_body = struct
   type t = {
     create_notice : bool option;
-    fields : Generate_body_fields.t;
+    fields : Create_body_fields.t;
     format : Generate_body_format.t option;
     notice_params : Generate_body_notice_params.t option;
     template_id : string;
@@ -200,7 +200,7 @@ module Generate_body = struct
     |> Jsont.Object.mem "createNotice" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.create_notice)
-    |> Jsont.Object.mem "fields" Generate_body_fields.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "fields" Create_body_fields.jsont ~enc:(fun (r : t) ->
         r.fields)
     |> Jsont.Object.mem "format" (Jsont.option Generate_body_format.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -381,12 +381,12 @@ module List_response = struct
 end
 
 module Create_body = struct
-  type t = { fields : Generate_body_fields.t; template_id : string }
+  type t = { fields : Create_body_fields.t; template_id : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_body" (fun fields template_id ->
         { fields; template_id })
-    |> Jsont.Object.mem "fields" Generate_body_fields.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "fields" Create_body_fields.jsont ~enc:(fun (r : t) ->
         r.fields)
     |> Jsont.Object.mem "templateId"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""

@@ -10,13 +10,15 @@ module Get_result : sig
     search_engine_crawler_bypass : bool;
         (** Whether to allow verified search engine crawlers to bypass all waiting rooms on this zone. Verified search engine crawlers will not be tracked or counted by the waiting room system, and will not appear in waiting room analytics.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [false]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : search_engine_crawler_bypass:bool -> unit -> t
+  val make : ?search_engine_crawler_bypass:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

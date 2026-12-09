@@ -48,15 +48,18 @@ module Auth_id_characteristic_jwt_claim : sig
         (** Claim location expressed as [$(token_config_id):$(json_path)], where [token_config_id] is the ID of the token configuration used in validating the JWT, and [json_path] is a RFC 9535 JSONPath (https://goessner.net/articles/JsonPath/, https://www.rfc-editor.org/rfc/rfc9535.html). The JSONPath expression may be in dot or bracket notation, may only specify literal keys or array indexes, and must return a singleton value, which will be interpreted as a string.
 
 Example: [e0de1a3a-8c2c-4f90-98d8-cbdf0a3f2cb5:$.foo.bar[0].baz]. *)
-    type_ : string;  (** The type of characteristic.
+    type_ : string;
+        (** The type of characteristic.
 
-Example: [jwt]. *)
+Example: [jwt].
+
+Always ["jwt"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> type_:string -> unit -> t
+  val make : name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

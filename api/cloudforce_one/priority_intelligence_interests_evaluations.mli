@@ -14,7 +14,7 @@ module Create_body : sig
     established_min_absolute_delta : int option;
     established_min_prior_count : int option;
     established_min_relative_delta : float option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with established_min_relative_delta = Some None }]. *)
     window_days : int option;
   }
 
@@ -28,7 +28,7 @@ module Create_body : sig
     ?emerging_min_current_count:int ->
     ?established_min_absolute_delta:int ->
     ?established_min_prior_count:int ->
-    ?established_min_relative_delta:float option ->
+    ?established_min_relative_delta:float ->
     ?window_days:int ->
     unit ->
     t

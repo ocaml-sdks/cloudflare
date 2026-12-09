@@ -143,7 +143,9 @@ Example: [blog.cloudflare.com login form]. *)
 
 Example: [false]. *)
     region : Region.t;
-        (** Region where this widget can be used. This cannot be changed after creation. *)
+        (** Region where this widget can be used. This cannot be changed after creation.
+
+Default: ["world"]. *)
     sitekey : string;
         (** Unique identifier for a Turnstile widget.
 
@@ -165,7 +167,7 @@ Example: [0x4AAF00AAAABn0R22HWm-YUc]. *)
     ?modified_on:Ptime.t ->
     name:string ->
     offlabel:bool ->
-    region:Region.t ->
+    ?region:Region.t ->
     sitekey:string ->
     unit ->
     t
@@ -303,7 +305,9 @@ Example: [blog.cloudflare.com login form]. *)
 
 Example: [false]. *)
     region : Region.t;
-        (** Region where this widget can be used. This cannot be changed after creation. *)
+        (** Region where this widget can be used. This cannot be changed after creation.
+
+Default: ["world"]. *)
     secret : string;
         (** Secret key for this widget.
 
@@ -329,7 +333,7 @@ Example: [0x4AAF00AAAABn0R22HWm-YUc]. *)
     ?modified_on:Ptime.t ->
     name:string ->
     offlabel:bool ->
-    region:Region.t ->
+    ?region:Region.t ->
     secret:string ->
     sitekey:string ->
     unit ->

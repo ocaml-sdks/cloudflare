@@ -181,7 +181,7 @@ Example: [Internal test prefix]. *)
 
 Example: [d933b1530bc56c9953cf8ce166da8004].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with loa_document_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -192,7 +192,7 @@ Example: [d933b1530bc56c9953cf8ce166da8004].
     cidr:string ->
     ?delegate_loa_creation:bool ->
     ?description:string ->
-    ?loa_document_id:string option ->
+    ?loa_document_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

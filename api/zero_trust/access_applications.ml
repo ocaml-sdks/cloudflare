@@ -15,7 +15,7 @@ module Destination_overrides_item = struct
          ~enc:(fun (r : t) -> r.path_pattern)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~behavior ~path_pattern () = { behavior; path_pattern }
+  let make ~path_pattern () = { behavior = "public"; path_pattern }
 end
 
 module End_user_public_destination = struct
@@ -148,7 +148,7 @@ module End_user_destinations_item = struct
   let make ?overrides ~type_ () = { overrides; type_ }
 end
 
-module End_user_oauth_configuration_dynamic_client_registration = struct
+module Oauth_configuration_dynamic_client_registration = struct
   type t = {
     allow_any_on_localhost : bool option;
     allow_any_on_loopback : bool option;
@@ -157,8 +157,7 @@ module End_user_oauth_configuration_dynamic_client_registration = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"End_user_oauth_configuration_dynamic_client_registration"
+    Jsont.Object.map ~kind:"Oauth_configuration_dynamic_client_registration"
       (fun allow_any_on_localhost allow_any_on_loopback allowed_uris enabled ->
         { allow_any_on_localhost; allow_any_on_loopback; allowed_uris; enabled })
     |> Jsont.Object.mem "allow_any_on_localhost" (Jsont.option Jsont.bool)
@@ -181,14 +180,14 @@ module End_user_oauth_configuration_dynamic_client_registration = struct
     { allow_any_on_localhost; allow_any_on_loopback; allowed_uris; enabled }
 end
 
-module End_user_oauth_configuration_grant = struct
+module Oauth_configuration_grant = struct
   type t = {
     access_token_lifetime : string option;
     session_duration : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"End_user_oauth_configuration_grant"
+    Jsont.Object.map ~kind:"Oauth_configuration_grant"
       (fun access_token_lifetime session_duration ->
         { access_token_lifetime; session_duration })
     |> Jsont.Object.mem "access_token_lifetime" (Jsont.option Jsont.string)
@@ -206,9 +205,9 @@ end
 module End_user_oauth_configuration = struct
   type t = {
     dynamic_client_registration :
-      End_user_oauth_configuration_dynamic_client_registration.t option;
+      Oauth_configuration_dynamic_client_registration.t option;
     enabled : bool option;
-    grant : End_user_oauth_configuration_grant.t option;
+    grant : Oauth_configuration_grant.t option;
   }
 
   let jsont =
@@ -216,15 +215,13 @@ module End_user_oauth_configuration = struct
       (fun dynamic_client_registration enabled grant ->
         { dynamic_client_registration; enabled; grant })
     |> Jsont.Object.mem "dynamic_client_registration"
-         (Jsont.option
-            End_user_oauth_configuration_dynamic_client_registration.jsont)
+         (Jsont.option Oauth_configuration_dynamic_client_registration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dynamic_client_registration)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "grant"
-         (Jsont.option End_user_oauth_configuration_grant.jsont)
+    |> Jsont.Object.mem "grant" (Jsont.option Oauth_configuration_grant.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.grant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -233,7 +230,7 @@ module End_user_oauth_configuration = struct
     { dynamic_client_registration; enabled; grant }
 end
 
-module App_response_end_user_application_type = struct
+module End_user_props_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -289,8 +286,8 @@ module App_response_end_user_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_end_user_application_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"End_user_props_type" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module App_response_end_user_application = struct
@@ -305,7 +302,7 @@ module App_response_end_user_application = struct
     name : string option;
     oauth_configuration : End_user_oauth_configuration.t;
     self_hosted_domains : string list option;
-    type_ : App_response_end_user_application_type.t;
+    type_ : End_user_props_type.t;
     user_populations : string list;
   }
 
@@ -373,8 +370,8 @@ module App_response_end_user_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
-    |> Jsont.Object.mem "type" App_response_end_user_application_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" End_user_props_type.jsont ~enc:(fun (r : t) ->
+        r.type_)
     |> Jsont.Object.mem "user_populations"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -821,9 +818,9 @@ end
 module Oauth_configuration = struct
   type t = {
     dynamic_client_registration :
-      End_user_oauth_configuration_dynamic_client_registration.t option;
+      Oauth_configuration_dynamic_client_registration.t option;
     enabled : bool option;
-    grant : End_user_oauth_configuration_grant.t option;
+    grant : Oauth_configuration_grant.t option;
   }
 
   let jsont =
@@ -831,15 +828,13 @@ module Oauth_configuration = struct
       (fun dynamic_client_registration enabled grant ->
         { dynamic_client_registration; enabled; grant })
     |> Jsont.Object.mem "dynamic_client_registration"
-         (Jsont.option
-            End_user_oauth_configuration_dynamic_client_registration.jsont)
+         (Jsont.option Oauth_configuration_dynamic_client_registration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dynamic_client_registration)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "grant"
-         (Jsont.option End_user_oauth_configuration_grant.jsont)
+    |> Jsont.Object.mem "grant" (Jsont.option Oauth_configuration_grant.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.grant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -862,7 +857,7 @@ module Scim_config_authentication_http_basic = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~password ~scheme ~user () = { password; scheme; user }
+  let make ~password ~user () = { password; scheme = "httpbasic"; user }
 end
 
 module Scim_config_authentication_oauth_bearer_token = struct
@@ -877,7 +872,7 @@ module Scim_config_authentication_oauth_bearer_token = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~scheme ~token () = { scheme; token }
+  let make ~token () = { scheme = "oauthbearertoken"; token }
 end
 
 module Scim_config_authentication_oauth2 = struct
@@ -919,9 +914,15 @@ module Scim_config_authentication_oauth2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.token_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~authorization_url ~client_id ~client_secret ~scheme ?scopes
-      ~token_url () =
-    { authorization_url; client_id; client_secret; scheme; scopes; token_url }
+  let make ~authorization_url ~client_id ~client_secret ?scopes ~token_url () =
+    {
+      authorization_url;
+      client_id;
+      client_secret;
+      scheme = "oauth2";
+      scopes;
+      token_url;
+    }
 end
 
 module Scim_config_authentication_access_service_token = struct
@@ -940,8 +941,8 @@ module Scim_config_authentication_access_service_token = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.scheme)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~client_id ~client_secret ~scheme () =
-    { client_id; client_secret; scheme }
+  let make ~client_id ~client_secret () =
+    { client_id; client_secret; scheme = "access_service_token" }
 end
 
 module Scim_config_authentication_http_basic_2 = struct
@@ -1312,7 +1313,7 @@ module Scim_config = struct
     }
 end
 
-module App_response_self_hosted_application_type = struct
+module App_request_self_hosted_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -1368,7 +1369,7 @@ module App_response_self_hosted_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_self_hosted_application_type" ~dec:of_string
+    Jsont.map ~kind:"App_request_self_hosted_application_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -2650,7 +2651,7 @@ module App_response_self_hosted_application = struct
     session_duration : string option;
     skip_interstitial : bool option;
     tags : string list option;
-    type_ : App_response_self_hosted_application_type.t;
+    type_ : App_request_self_hosted_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
     policies : App_policy_response.t list option;
   }
@@ -2842,7 +2843,7 @@ module App_response_self_hosted_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_self_hosted_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_self_hosted_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
@@ -3479,7 +3480,7 @@ module Oidc_saas_app = struct
     }
 end
 
-module App_response_saa_s_application_saas_app = struct
+module App_request_saa_s_application_saas_app = struct
   type t =
     | Saml_saas_app of Saml_saas_app.t
     | Oidc_saas_app of Oidc_saas_app.t
@@ -3542,11 +3543,11 @@ module App_response_saa_s_application_saas_app = struct
           Cloudflare_runtime.Untagged.encode Oidc_saas_app.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"App_response_saa_s_application_saas_app" ~dec ~enc
+    Jsont.map ~kind:"App_request_saa_s_application_saas_app" ~dec ~enc
       Jsont.json
 end
 
-module App_response_saa_s_application_type = struct
+module App_request_saa_s_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -3602,7 +3603,7 @@ module App_response_saa_s_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_saa_s_application_type" ~dec:of_string
+    Jsont.map ~kind:"App_request_saa_s_application_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -3618,10 +3619,10 @@ module App_response_saa_s_application = struct
     custom_pages : string list option;
     logo_url : string option;
     name : string option;
-    saas_app : App_response_saa_s_application_saas_app.t option;
+    saas_app : App_request_saa_s_application_saas_app.t option;
     scim_config : Scim_config.t option;
     tags : string list option;
-    type_ : App_response_saa_s_application_type.t option;
+    type_ : App_request_saa_s_application_type.t option;
     policies : App_policy_response.t list option;
   }
 
@@ -3696,7 +3697,7 @@ module App_response_saa_s_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "saas_app"
-         (Jsont.option App_response_saa_s_application_saas_app.jsont)
+         (Jsont.option App_request_saa_s_application_saas_app.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saas_app)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
@@ -3707,7 +3708,7 @@ module App_response_saa_s_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
-         (Jsont.option App_response_saa_s_application_type.jsont)
+         (Jsont.option App_request_saa_s_application_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
@@ -3738,7 +3739,7 @@ module App_response_saa_s_application = struct
     }
 end
 
-module App_response_browser_ssh_application_type = struct
+module App_request_browser_ssh_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -3794,7 +3795,7 @@ module App_response_browser_ssh_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_browser_ssh_application_type" ~dec:of_string
+    Jsont.map ~kind:"App_request_browser_ssh_application_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -3833,7 +3834,7 @@ module App_response_browser_ssh_application = struct
     session_duration : string option;
     skip_interstitial : bool option;
     tags : string list option;
-    type_ : App_response_browser_ssh_application_type.t;
+    type_ : App_request_browser_ssh_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
     policies : App_policy_response.t list option;
   }
@@ -4025,7 +4026,7 @@ module App_response_browser_ssh_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_browser_ssh_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_browser_ssh_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
@@ -4088,7 +4089,7 @@ module App_response_browser_ssh_application = struct
     }
 end
 
-module App_response_browser_vnc_application_type = struct
+module App_request_browser_vnc_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -4144,7 +4145,7 @@ module App_response_browser_vnc_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_browser_vnc_application_type" ~dec:of_string
+    Jsont.map ~kind:"App_request_browser_vnc_application_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -4183,7 +4184,7 @@ module App_response_browser_vnc_application = struct
     session_duration : string option;
     skip_interstitial : bool option;
     tags : string list option;
-    type_ : App_response_browser_vnc_application_type.t;
+    type_ : App_request_browser_vnc_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
     policies : App_policy_response.t list option;
   }
@@ -4375,7 +4376,7 @@ module App_response_browser_vnc_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_browser_vnc_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_browser_vnc_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
@@ -4438,7 +4439,7 @@ module App_response_browser_vnc_application = struct
     }
 end
 
-module App_response_app_launcher_application_type = struct
+module App_request_app_launcher_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -4494,7 +4495,7 @@ module App_response_app_launcher_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_app_launcher_application_type" ~dec:of_string
+    Jsont.map ~kind:"App_request_app_launcher_application_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -4560,7 +4561,7 @@ module App_response_app_launcher_application = struct
     domain : string option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_app_launcher_application_type.t;
+    type_ : App_request_app_launcher_application_type.t;
     app_launcher_logo_url : string option;
     bg_color : string option;
     footer_links : Footer_links_item.t list option;
@@ -4657,7 +4658,7 @@ module App_response_app_launcher_application = struct
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
-    |> Jsont.Object.mem "type" App_response_app_launcher_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_app_launcher_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "app_launcher_logo_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -4714,7 +4715,7 @@ module App_response_app_launcher_application = struct
     }
 end
 
-module App_response_device_enrollment_permissions_application_type = struct
+module App_request_device_enrollment_permissions_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -4770,8 +4771,7 @@ module App_response_device_enrollment_permissions_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"App_response_device_enrollment_permissions_application_type"
+    Jsont.map ~kind:"App_request_device_enrollment_permissions_application_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -4789,7 +4789,7 @@ module App_response_device_enrollment_permissions_application = struct
     domain : string option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_device_enrollment_permissions_application_type.t;
+    type_ : App_request_device_enrollment_permissions_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -4870,7 +4870,7 @@ module App_response_device_enrollment_permissions_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
-         App_response_device_enrollment_permissions_application_type.jsont
+         App_request_device_enrollment_permissions_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
@@ -4899,7 +4899,7 @@ module App_response_device_enrollment_permissions_application = struct
     }
 end
 
-module App_response_browser_isolation_permissions_application_type = struct
+module App_request_browser_isolation_permissions_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -4955,8 +4955,7 @@ module App_response_browser_isolation_permissions_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"App_response_browser_isolation_permissions_application_type"
+    Jsont.map ~kind:"App_request_browser_isolation_permissions_application_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -4974,7 +4973,7 @@ module App_response_browser_isolation_permissions_application = struct
     domain : string option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_browser_isolation_permissions_application_type.t;
+    type_ : App_request_browser_isolation_permissions_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -5055,7 +5054,7 @@ module App_response_browser_isolation_permissions_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
-         App_response_browser_isolation_permissions_application_type.jsont
+         App_request_browser_isolation_permissions_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
@@ -5084,7 +5083,7 @@ module App_response_browser_isolation_permissions_application = struct
     }
 end
 
-module App_response_gateway_identity_proxy_endpoint_application_type = struct
+module App_request_gateway_identity_proxy_endpoint_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -5141,7 +5140,7 @@ module App_response_gateway_identity_proxy_endpoint_application_type = struct
 
   let jsont =
     Jsont.map
-      ~kind:"App_response_gateway_identity_proxy_endpoint_application_type"
+      ~kind:"App_request_gateway_identity_proxy_endpoint_application_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -5159,7 +5158,7 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
     domain : string option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_gateway_identity_proxy_endpoint_application_type.t;
+    type_ : App_request_gateway_identity_proxy_endpoint_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -5240,7 +5239,7 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
-         App_response_gateway_identity_proxy_endpoint_application_type.jsont
+         App_request_gateway_identity_proxy_endpoint_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
@@ -5269,7 +5268,7 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
     }
 end
 
-module App_response_bookmark_application_type = struct
+module App_request_bookmark_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -5325,7 +5324,7 @@ module App_response_bookmark_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_bookmark_application_type" ~dec:of_string
+    Jsont.map ~kind:"App_request_bookmark_application_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -5340,7 +5339,7 @@ module App_response_bookmark_application = struct
     logo_url : string option;
     name : string option;
     tags : string list option;
-    type_ : App_response_bookmark_application_type.t option;
+    type_ : App_request_bookmark_application_type.t option;
     policies : App_policy_response.t list option;
   }
 
@@ -5403,7 +5402,7 @@ module App_response_bookmark_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
-         (Jsont.option App_response_bookmark_application_type.jsont)
+         (Jsont.option App_request_bookmark_application_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
@@ -5476,7 +5475,7 @@ module Infra_mfa_config = struct
     { allowed_authenticators; mfa_disabled; session_duration }
 end
 
-module App_response_infrastructure_application_type = struct
+module App_request_infrastructure_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -5532,8 +5531,8 @@ module App_response_infrastructure_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_infrastructure_application_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"App_request_infrastructure_application_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Target_criteria_infra_app = struct
@@ -5684,7 +5683,7 @@ module App_response_infrastructure_application = struct
     mfa_config : Infra_mfa_config.t option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_infrastructure_application_type.t;
+    type_ : App_request_infrastructure_application_type.t;
     target_criteria : Target_criteria_infra_app.t list;
     policies : Infra_policy_resp.t list option;
   }
@@ -5738,9 +5737,8 @@ module App_response_infrastructure_application = struct
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
-    |> Jsont.Object.mem "type"
-         App_response_infrastructure_application_type.jsont ~enc:(fun (r : t) ->
-           r.type_)
+    |> Jsont.Object.mem "type" App_request_infrastructure_application_type.jsont
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "target_criteria"
          (Cloudflare_runtime.lenient []
             (Jsont.list Target_criteria_infra_app.jsont))
@@ -5774,7 +5772,7 @@ module Target_criteria_self_hosted_app = struct
   let jsont = Jsont.json
 end
 
-module App_response_browser_rdp_application_type = struct
+module App_request_browser_rdp_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -5830,7 +5828,7 @@ module App_response_browser_rdp_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_browser_rdp_application_type" ~dec:of_string
+    Jsont.map ~kind:"App_request_browser_rdp_application_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -5870,7 +5868,7 @@ module App_response_browser_rdp_application = struct
     session_duration : string option;
     skip_interstitial : bool option;
     tags : string list option;
-    type_ : App_response_browser_rdp_application_type.t;
+    type_ : App_request_browser_rdp_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
     policies : App_policy_response.t list option;
   }
@@ -6069,7 +6067,7 @@ module App_response_browser_rdp_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_browser_rdp_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_browser_rdp_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
@@ -6133,7 +6131,7 @@ module App_response_browser_rdp_application = struct
     }
 end
 
-module App_response_mcp_server_application_type = struct
+module App_request_mcp_server_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -6189,7 +6187,7 @@ module App_response_mcp_server_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_mcp_server_application_type" ~dec:of_string
+    Jsont.map ~kind:"App_request_mcp_server_application_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -6216,7 +6214,7 @@ module App_response_mcp_server_application = struct
     scim_config : Scim_config.t option;
     session_duration : string option;
     tags : string list option;
-    type_ : App_response_mcp_server_application_type.t;
+    type_ : App_request_mcp_server_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -6343,7 +6341,7 @@ module App_response_mcp_server_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_mcp_server_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_mcp_server_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
@@ -6384,7 +6382,7 @@ module App_response_mcp_server_application = struct
     }
 end
 
-module App_response_mcp_server_portal_application_type = struct
+module App_request_mcp_server_portal_application_type = struct
   type t =
     | Self_hosted
     | End_user
@@ -6440,7 +6438,7 @@ module App_response_mcp_server_portal_application_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"App_response_mcp_server_portal_application_type"
+    Jsont.map ~kind:"App_request_mcp_server_portal_application_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -6468,7 +6466,7 @@ module App_response_mcp_server_portal_application = struct
     scim_config : Scim_config.t option;
     session_duration : string option;
     tags : string list option;
-    type_ : App_response_mcp_server_portal_application_type.t;
+    type_ : App_request_mcp_server_portal_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -6601,7 +6599,7 @@ module App_response_mcp_server_portal_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
-         App_response_mcp_server_portal_application_type.jsont
+         App_request_mcp_server_portal_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option (Jsont.list App_policy_response.jsont))
@@ -7145,7 +7143,7 @@ module End_user_props = struct
     name : string option;
     oauth_configuration : End_user_oauth_configuration.t;
     self_hosted_domains : string list option;
-    type_ : App_response_end_user_application_type.t;
+    type_ : End_user_props_type.t;
     user_populations : string list;
   }
 
@@ -7191,8 +7189,8 @@ module End_user_props = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.self_hosted_domains)
-    |> Jsont.Object.mem "type" App_response_end_user_application_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" End_user_props_type.jsont ~enc:(fun (r : t) ->
+        r.type_)
     |> Jsont.Object.mem "user_populations"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -7237,7 +7235,7 @@ module App_policy_link = struct
   let make ?account_id ?id ?precedence () = { account_id; id; precedence }
 end
 
-module App_request_self_hosted_application_policies_item_with_decision = struct
+module App_request_saa_s_application_policies_item_with_decision = struct
   type t = {
     id : string option;
     precedence : int option;
@@ -7259,7 +7257,7 @@ module App_request_self_hosted_application_policies_item_with_decision = struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:"App_request_self_hosted_application_policies_item_with_decision"
+      ~kind:"App_request_saa_s_application_policies_item_with_decision"
       (fun
         id
         precedence
@@ -7355,7 +7353,7 @@ module App_request_self_hosted_application_policies_item_with_decision = struct
   let make ?id ?precedence ?approval_groups ?approval_required ?connection_rules
       ?isolation_required ?mfa_config ?purpose_justification_prompt
       ?purpose_justification_required ?session_duration ~decision ?exclude
-      ~include_ ~name ?policy_resolution_account_id ?require () =
+      ?(include_ = []) ~name ?policy_resolution_account_id ?require () =
     {
       id;
       precedence;
@@ -7366,7 +7364,7 @@ module App_request_self_hosted_application_policies_item_with_decision = struct
       mfa_config;
       purpose_justification_prompt;
       purpose_justification_required;
-      session_duration;
+      session_duration = Stdlib.Option.map Stdlib.Option.some session_duration;
       decision;
       exclude;
       include_;
@@ -7376,12 +7374,12 @@ module App_request_self_hosted_application_policies_item_with_decision = struct
     }
 end
 
-module App_request_self_hosted_application_policies_item = struct
+module App_request_saa_s_application_policies_item = struct
   type t =
     | App_policy_link of App_policy_link.t
     | String of string
     | With_decision of
-        App_request_self_hosted_application_policies_item_with_decision.t
+        App_request_saa_s_application_policies_item_with_decision.t
     | Other of Jsont.json
 
   let jsont =
@@ -7417,8 +7415,7 @@ module App_request_self_hosted_application_policies_item = struct
                    "require";
                  ],
                  [ "name"; "decision"; "include" ] ))
-            App_request_self_hosted_application_policies_item_with_decision
-            .jsont
+            App_request_saa_s_application_policies_item_with_decision.jsont
             (fun x -> With_decision x);
         ]
     in
@@ -7428,12 +7425,11 @@ module App_request_self_hosted_application_policies_item = struct
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | With_decision x ->
           Cloudflare_runtime.Untagged.encode
-            App_request_self_hosted_application_policies_item_with_decision
-            .jsont x
+            App_request_saa_s_application_policies_item_with_decision.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"App_request_self_hosted_application_policies_item" ~dec
-      ~enc Jsont.json
+    Jsont.map ~kind:"App_request_saa_s_application_policies_item" ~dec ~enc
+      Jsont.json
 end
 
 module App_request_self_hosted_application = struct
@@ -7467,9 +7463,9 @@ module App_request_self_hosted_application = struct
     session_duration : string option;
     skip_interstitial : bool option;
     tags : string list option;
-    type_ : App_response_self_hosted_application_type.t;
+    type_ : App_request_self_hosted_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -7637,7 +7633,7 @@ module App_request_self_hosted_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_self_hosted_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_self_hosted_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
@@ -7645,7 +7641,7 @@ module App_request_self_hosted_application = struct
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -7704,11 +7700,11 @@ module App_request_saa_s_application = struct
     custom_pages : string list option;
     logo_url : string option;
     name : string option;
-    saas_app : App_response_saa_s_application_saas_app.t option;
+    saas_app : App_request_saa_s_application_saas_app.t option;
     scim_config : Scim_config.t option;
     tags : string list option;
-    type_ : App_response_saa_s_application_type.t option;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_saa_s_application_type.t option;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -7760,7 +7756,7 @@ module App_request_saa_s_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "saas_app"
-         (Jsont.option App_response_saa_s_application_saas_app.jsont)
+         (Jsont.option App_request_saa_s_application_saas_app.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saas_app)
     |> Jsont.Object.mem "scim_config" (Jsont.option Scim_config.jsont)
@@ -7771,12 +7767,12 @@ module App_request_saa_s_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
-         (Jsont.option App_response_saa_s_application_type.jsont)
+         (Jsont.option App_request_saa_s_application_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -7830,9 +7826,9 @@ module App_request_browser_ssh_application = struct
     session_duration : string option;
     skip_interstitial : bool option;
     tags : string list option;
-    type_ : App_response_browser_ssh_application_type.t;
+    type_ : App_request_browser_ssh_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -8000,7 +7996,7 @@ module App_request_browser_ssh_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_browser_ssh_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_browser_ssh_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
@@ -8008,7 +8004,7 @@ module App_request_browser_ssh_application = struct
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -8090,9 +8086,9 @@ module App_request_browser_vnc_application = struct
     session_duration : string option;
     skip_interstitial : bool option;
     tags : string list option;
-    type_ : App_response_browser_vnc_application_type.t;
+    type_ : App_request_browser_vnc_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -8260,7 +8256,7 @@ module App_request_browser_vnc_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_browser_vnc_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_browser_vnc_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
@@ -8268,7 +8264,7 @@ module App_request_browser_vnc_application = struct
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -8329,14 +8325,14 @@ module App_request_app_launcher_application = struct
     domain : string option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_app_launcher_application_type.t;
+    type_ : App_request_app_launcher_application_type.t;
     app_launcher_logo_url : string option;
     bg_color : string option;
     footer_links : Footer_links_item.t list option;
     header_bg_color : string option;
     landing_page_design : Landing_page_design.t option;
     skip_app_launcher_login_page : bool option;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -8404,7 +8400,7 @@ module App_request_app_launcher_application = struct
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
-    |> Jsont.Object.mem "type" App_response_app_launcher_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_app_launcher_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "app_launcher_logo_url" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -8428,7 +8424,7 @@ module App_request_app_launcher_application = struct
          ~enc:(fun (r : t) -> r.skip_app_launcher_login_page)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -8468,8 +8464,8 @@ module App_request_device_enrollment_permissions_application = struct
     domain : string option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_device_enrollment_permissions_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_device_enrollment_permissions_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -8527,11 +8523,11 @@ module App_request_device_enrollment_permissions_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
-         App_response_device_enrollment_permissions_application_type.jsont
+         App_request_device_enrollment_permissions_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -8563,8 +8559,8 @@ module App_request_browser_isolation_permissions_application = struct
     domain : string option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_browser_isolation_permissions_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_browser_isolation_permissions_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -8622,11 +8618,11 @@ module App_request_browser_isolation_permissions_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
-         App_response_browser_isolation_permissions_application_type.jsont
+         App_request_browser_isolation_permissions_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -8658,8 +8654,8 @@ module App_request_gateway_identity_proxy_endpoint_application = struct
     domain : string option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_gateway_identity_proxy_endpoint_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_gateway_identity_proxy_endpoint_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -8717,11 +8713,11 @@ module App_request_gateway_identity_proxy_endpoint_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
     |> Jsont.Object.mem "type"
-         App_response_gateway_identity_proxy_endpoint_application_type.jsont
+         App_request_gateway_identity_proxy_endpoint_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -8750,8 +8746,8 @@ module App_request_bookmark_application = struct
     logo_url : string option;
     name : string option;
     tags : string list option;
-    type_ : App_response_bookmark_application_type.t option;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_bookmark_application_type.t option;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -8775,12 +8771,12 @@ module App_request_bookmark_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
-         (Jsont.option App_response_bookmark_application_type.jsont)
+         (Jsont.option App_request_bookmark_application_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -8853,8 +8849,8 @@ module Infra_policy_req = struct
          ~enc:(fun (r : t) -> r.require)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?connection_rules ?mfa_config ~decision ?exclude ~include_ ~name
-      ?policy_resolution_account_id ?require () =
+  let make ?connection_rules ?mfa_config ~decision ?exclude ?(include_ = [])
+      ~name ?policy_resolution_account_id ?require () =
     {
       connection_rules;
       mfa_config;
@@ -8872,7 +8868,7 @@ module App_request_infrastructure_application = struct
     mfa_config : Infra_mfa_config.t option;
     name : string option;
     session_duration : string option;
-    type_ : App_response_infrastructure_application_type.t;
+    type_ : App_request_infrastructure_application_type.t;
     target_criteria : Target_criteria_infra_app.t list;
     policies : Infra_policy_req.t list option;
   }
@@ -8890,9 +8886,8 @@ module App_request_infrastructure_application = struct
     |> Jsont.Object.mem "session_duration" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_duration)
-    |> Jsont.Object.mem "type"
-         App_response_infrastructure_application_type.jsont ~enc:(fun (r : t) ->
-           r.type_)
+    |> Jsont.Object.mem "type" App_request_infrastructure_application_type.jsont
+         ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "target_criteria"
          (Cloudflare_runtime.lenient []
             (Jsont.list Target_criteria_infra_app.jsont))
@@ -8941,9 +8936,9 @@ module App_request_browser_rdp_application = struct
     session_duration : string option;
     skip_interstitial : bool option;
     tags : string list option;
-    type_ : App_response_browser_rdp_application_type.t;
+    type_ : App_request_browser_rdp_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -9118,7 +9113,7 @@ module App_request_browser_rdp_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_browser_rdp_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_browser_rdp_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "use_clientless_isolation_app_launcher_url"
          (Jsont.option Jsont.bool) ~dec_absent:Stdlib.Option.None
@@ -9126,7 +9121,7 @@ module App_request_browser_rdp_application = struct
            r.use_clientless_isolation_app_launcher_url)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -9198,8 +9193,8 @@ module App_request_mcp_server_application = struct
     scim_config : Scim_config.t option;
     session_duration : string option;
     tags : string list option;
-    type_ : App_response_mcp_server_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_mcp_server_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -9303,11 +9298,11 @@ module App_request_mcp_server_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "type" App_response_mcp_server_application_type.jsont
+    |> Jsont.Object.mem "type" App_request_mcp_server_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -9360,8 +9355,8 @@ module App_request_mcp_server_portal_application = struct
     scim_config : Scim_config.t option;
     session_duration : string option;
     tags : string list option;
-    type_ : App_response_mcp_server_portal_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_mcp_server_portal_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
   }
 
   let jsont =
@@ -9471,11 +9466,11 @@ module App_request_mcp_server_portal_application = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "type"
-         App_response_mcp_server_portal_application_type.jsont
+         App_request_mcp_server_portal_application_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "policies"
          (Jsont.option
-            (Jsont.list App_request_self_hosted_application_policies_item.jsont))
+            (Jsont.list App_request_saa_s_application_policies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

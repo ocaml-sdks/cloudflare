@@ -25,7 +25,8 @@ module Settings_request = struct
          ~enc:(fun (r : t) -> r.default_asn)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?default_asn () = { default_asn }
+  let make ?default_asn () =
+    { default_asn = Stdlib.Option.map Stdlib.Option.some default_asn }
 end
 
 let get ~account_id () =

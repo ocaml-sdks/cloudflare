@@ -93,12 +93,12 @@ module Get_result = Create_result
 
 (** Request body of {!val-cancel_account}. *)
 module Cancel_body : sig
-  type t = { action : string }
+  type t = { action : string  (** Always ["cancel"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : action:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

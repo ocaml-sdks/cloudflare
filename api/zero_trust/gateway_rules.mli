@@ -643,19 +643,19 @@ module Rule_settings : sig
 
 Example: [{"My-Next-Header":["foo","bar"],"X-Custom-Header-Name":["somecustomvalue"]}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with add_headers = Some None }]. *)
     allow_child_bypass : bool option option;
         (** Set to enable MSP children to bypass this rule. Only parent MSP accounts can set this. this rule. Settable for all types of rules.
 
 Example: [false].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allow_child_bypass = Some None }]. *)
     biso_admin_controls : Rule_settings_biso_admin_controls.t option;
         (** Configure browser isolation behavior. Settable only for [http] rules with the action set to [isolate]. *)
     block_page : Rule_settings_block_page.t option option;
         (** Configure custom block page settings. If missing or null, use the account settings. Settable only for [http] rules with the action set to [block].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with block_page = Some None }]. *)
     block_page_enabled : bool option;
         (** Enable the custom block page. Settable only for [dns] rules with action [block].
 
@@ -665,39 +665,39 @@ Example: [true]. *)
 
 Example: [This website is a security risk].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with block_reason = Some None }]. *)
     bypass_parent_rule : bool option option;
         (** Set to enable MSP accounts to bypass their parent's rules. Only MSP child accounts can set this. Settable for all types of rules.
 
 Example: [false].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with bypass_parent_rule = Some None }]. *)
     check_session : Rule_settings_check_session.t option option;
         (** Configure session check behavior. Settable only for [l4] and [http] rules with the action set to [allow].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with check_session = Some None }]. *)
     delete_headers : string list option option;
         (** Remove headers from allowed requests by name. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes. Settable only for [http] rules with the action set to [allow].
 
 Example: [["X-Old-Header","X-Remove-Me"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with delete_headers = Some None }]. *)
     dns_resolvers : Rule_settings_dns_resolvers.t option option;
         (** Configure custom resolvers to route queries that match the resolver policy. Unused with 'resolve_dns_through_cloudflare' or 'resolve_dns_internally' settings. DNS queries get routed to the address closest to their origin. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with dns_resolvers = Some None }]. *)
     egress : Rule_settings_egress.t option option;
         (** Configure how Gateway Proxy traffic egresses. You can enable this setting for rules with Egress actions and filters, or omit it to indicate local egress via WARP IPs. Settable only for [egress] rules.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with egress = Some None }]. *)
     forensic_copy : Rule_settings_forensic_copy.t option option;
         (** Configure whether a copy of the HTTP request will be sent to storage when the rule matches.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with forensic_copy = Some None }]. *)
     forward : Rule_settings_forward.t option option;
         (** Forward matching HTTP requests to a Worker. Required for [http] rules with the action set to [forward].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with forward = Some None }]. *)
     ignore_cname_category_matches : bool option;
         (** Ignore category matches at CNAME domains in a response. When off, evaluate categories in this rule against all CNAME domain categories in the response. Settable only for [dns] and [dns_resolver] rules.
 
@@ -717,11 +717,11 @@ Example: [true]. *)
     l4override : Rule_settings_l4override.t option option;
         (** Send matching traffic to the supplied destination IP address and port. Settable only for [l4] rules with the action set to [l4_override].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with l4override = Some None }]. *)
     notification_settings : Rule_settings_notification_settings.t option option;
         (** Configure a notification to display on the user's device when this rule matched. Settable for all types of rules with the action set to [block].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with notification_settings = Some None }]. *)
     override_host : string option;
         (** Defines a hostname for override, for the matching DNS queries. Settable only for [dns] rules with the action set to [override].
 
@@ -731,74 +731,74 @@ Example: [example.com]. *)
 
 Example: [["1.1.1.1","2.2.2.2"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with override_ips = Some None }]. *)
     payload_log : Rule_settings_payload_log.t option option;
         (** Configure DLP payload logging. Settable only for [http] rules.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with payload_log = Some None }]. *)
     quarantine : Rule_settings_quarantine.t option option;
         (** Configure settings that apply to quarantine rules. Settable only for [http] rules.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with quarantine = Some None }]. *)
     redirect : Rule_settings_redirect.t option option;
         (** Apply settings to redirect rules. Settable only for [http] rules with the action set to [redirect].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with redirect = Some None }]. *)
     resolve_dns_internally :
       Rule_settings_resolve_dns_internally.t option option;
         (** Configure to forward the query to the internal DNS service, passing the specified 'view_id' as input. Not used when 'dns_resolvers' is specified or 'resolve_dns_through_cloudflare' is set. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with resolve_dns_internally = Some None }]. *)
     resolve_dns_through_cloudflare : bool option option;
         (** Enable to send queries that match the policy to Cloudflare's default 1.1.1.1 DNS resolver. Cannot set when 'dns_resolvers' specified or 'resolve_dns_internally' is set. Only valid when a rule's action set to 'resolve'. Settable only for [dns_resolver] rules.
 
 Example: [true].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with resolve_dns_through_cloudflare = Some None }]. *)
     set_headers : string list Cloudflare_runtime.String_map.t option option;
         (** Replace existing headers on allowed requests with the specified key-value pairs. If a header does not exist, it is added. Header values may contain [@{selector.name}] variable references that are interpolated at the edge. Use [@@{] to escape a literal [@{]. A maximum of 20 header operations (add + set + delete) is allowed per policy. Each header name may not exceed 256 bytes and each header value may not exceed 4 KB. Settable only for [http] rules with the action set to [allow].
 
 Example: [{"X-User-Identity":["user=@{identity.name}"]}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with set_headers = Some None }]. *)
     untrusted_cert : Rule_settings_untrusted_cert.t option option;
         (** Configure behavior when an upstream certificate is invalid or an SSL error occurs. Settable only for [http] rules with the action set to [allow].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with untrusted_cert = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?add_headers:string list Cloudflare_runtime.String_map.t option ->
-    ?allow_child_bypass:bool option ->
+    ?add_headers:string list Cloudflare_runtime.String_map.t ->
+    ?allow_child_bypass:bool ->
     ?biso_admin_controls:Rule_settings_biso_admin_controls.t ->
-    ?block_page:Rule_settings_block_page.t option ->
+    ?block_page:Rule_settings_block_page.t ->
     ?block_page_enabled:bool ->
-    ?block_reason:string option ->
-    ?bypass_parent_rule:bool option ->
-    ?check_session:Rule_settings_check_session.t option ->
-    ?delete_headers:string list option ->
-    ?dns_resolvers:Rule_settings_dns_resolvers.t option ->
-    ?egress:Rule_settings_egress.t option ->
-    ?forensic_copy:Rule_settings_forensic_copy.t option ->
-    ?forward:Rule_settings_forward.t option ->
+    ?block_reason:string ->
+    ?bypass_parent_rule:bool ->
+    ?check_session:Rule_settings_check_session.t ->
+    ?delete_headers:string list ->
+    ?dns_resolvers:Rule_settings_dns_resolvers.t ->
+    ?egress:Rule_settings_egress.t ->
+    ?forensic_copy:Rule_settings_forensic_copy.t ->
+    ?forward:Rule_settings_forward.t ->
     ?ignore_cname_category_matches:bool ->
     ?insecure_disable_dnssec_validation:bool ->
     ?ip_categories:bool ->
     ?ip_indicator_feeds:bool ->
-    ?l4override:Rule_settings_l4override.t option ->
-    ?notification_settings:Rule_settings_notification_settings.t option ->
+    ?l4override:Rule_settings_l4override.t ->
+    ?notification_settings:Rule_settings_notification_settings.t ->
     ?override_host:string ->
-    ?override_ips:string list option ->
-    ?payload_log:Rule_settings_payload_log.t option ->
-    ?quarantine:Rule_settings_quarantine.t option ->
-    ?redirect:Rule_settings_redirect.t option ->
-    ?resolve_dns_internally:Rule_settings_resolve_dns_internally.t option ->
-    ?resolve_dns_through_cloudflare:bool option ->
-    ?set_headers:string list Cloudflare_runtime.String_map.t option ->
-    ?untrusted_cert:Rule_settings_untrusted_cert.t option ->
+    ?override_ips:string list ->
+    ?payload_log:Rule_settings_payload_log.t ->
+    ?quarantine:Rule_settings_quarantine.t ->
+    ?redirect:Rule_settings_redirect.t ->
+    ?resolve_dns_internally:Rule_settings_resolve_dns_internally.t ->
+    ?resolve_dns_through_cloudflare:bool ->
+    ?set_headers:string list Cloudflare_runtime.String_map.t ->
+    ?untrusted_cert:Rule_settings_untrusted_cert.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -878,7 +878,9 @@ Example: [any(device_posture.checks.passed[*] in {"1308749e-fcfb-4ebc-b051-fe022
     enabled : bool;
         (** Specify whether the rule is enabled.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [false]. *)
     expiration : Expiration.t option;
         (** Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's [schedule] configuration, if any. This does not apply to HTTP or network policies. Settable only for [dns] rules. *)
     filters : Filters_item.t list;
@@ -912,7 +914,9 @@ Example: [block bad websites]. *)
     traffic : string;
         (** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
 
-Example: [http.request.uri matches ".*a/partial/uri.*" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10]. *)
+Example: [http.request.uri matches ".*a/partial/uri.*" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10].
+
+Default: [""]. *)
     updated_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     version : int option;
         (** Indicate the version number of the rule(read-only).
@@ -931,7 +935,7 @@ Example: [1]. *)
     ?deleted_at:Ptime.t ->
     ?description:string ->
     ?device_posture:string ->
-    enabled:bool ->
+    ?enabled:bool ->
     ?expiration:Expiration.t ->
     filters:Filters_item.t list ->
     ?id:string ->
@@ -943,7 +947,7 @@ Example: [1]. *)
     ?schedule:Schedule.t ->
     ?sharable:bool ->
     ?source_account:string ->
-    traffic:string ->
+    ?traffic:string ->
     ?updated_at:Ptime.t ->
     ?version:int ->
     ?warning_status:string ->
@@ -1010,7 +1014,7 @@ Example: [true]. *)
     expiration : Expiration.t option option;
         (** Defines the expiration time stamp and default duration of a DNS policy. Takes precedence over the policy's [schedule] configuration, if any. This does not apply to HTTP or network policies. Settable only for [dns] rules.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expiration = Some None }]. *)
     filters : Filters_item.t list option;
         (** Specify the protocol or layer to evaluate the traffic, identity, and device posture expressions. Can only contain a single value.
 
@@ -1030,7 +1034,7 @@ Example: [block bad websites]. *)
     schedule : Schedule.t option option;
         (** Defines the schedule for activating DNS policies. Settable only for [dns] and [dns_resolver] rules.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with schedule = Some None }]. *)
     traffic : string option;
         (** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
 
@@ -1045,13 +1049,13 @@ Example: [http.request.uri matches ".*a/partial/uri.*" and http.request.host in 
     ?description:string ->
     ?device_posture:string ->
     ?enabled:bool ->
-    ?expiration:Expiration.t option ->
+    ?expiration:Expiration.t ->
     ?filters:Filters_item.t list ->
     ?identity:string ->
     name:string ->
     ?precedence:int ->
     ?rule_settings:Rule_settings.t ->
-    ?schedule:Schedule.t option ->
+    ?schedule:Schedule.t ->
     ?traffic:string ->
     unit ->
     t

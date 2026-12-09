@@ -168,10 +168,17 @@ module Saml_certificate_set = struct
 
   let make ?created_at ?current_certificate ?previous_certificate ~uid
       ?updated_at () =
-    { created_at; current_certificate; previous_certificate; uid; updated_at }
+    {
+      created_at;
+      current_certificate;
+      previous_certificate =
+        Stdlib.Option.map Stdlib.Option.some previous_certificate;
+      uid;
+      updated_at;
+    }
 end
 
-module Azure_ad_scim_config_identity_update_behavior = struct
+module Duo_scim_config_identity_update_behavior = struct
   type t = Automatic | Reauth | No_action | Other of string
 
   let of_string = function
@@ -187,15 +194,15 @@ module Azure_ad_scim_config_identity_update_behavior = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Azure_ad_scim_config_identity_update_behavior"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Duo_scim_config_identity_update_behavior" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Azure_ad_scim_config = struct
+module Duo_scim_config = struct
   type t = {
     enabled : bool option;
     identity_update_behavior :
-      Azure_ad_scim_config_identity_update_behavior.t option;
+      Duo_scim_config_identity_update_behavior.t option;
     scim_base_url : string option;
     seat_deprovision : bool option;
     secret : string option;
@@ -203,7 +210,7 @@ module Azure_ad_scim_config = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Azure_ad_scim_config"
+    Jsont.Object.map ~kind:"Duo_scim_config"
       (fun
         enabled
         identity_update_behavior
@@ -224,7 +231,7 @@ module Azure_ad_scim_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "identity_update_behavior"
-         (Jsont.option Azure_ad_scim_config_identity_update_behavior.jsont)
+         (Jsont.option Duo_scim_config_identity_update_behavior.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.identity_update_behavior)
     |> Jsont.Object.mem "scim_base_url" (Jsont.option Jsont.string)
@@ -253,7 +260,7 @@ module Azure_ad_scim_config = struct
     }
 end
 
-module Azure_ad_type = struct
+module Oidc_type = struct
   type t =
     | Onetimepin
     | Azure_ad
@@ -315,7 +322,7 @@ module Azure_ad_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Azure_ad_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Oidc_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Azure_ad = struct
@@ -326,8 +333,8 @@ module Azure_ad = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -369,10 +376,10 @@ module Azure_ad = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -458,8 +465,8 @@ module Centrify = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -501,10 +508,10 @@ module Centrify = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -546,8 +553,8 @@ module Facebook = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -589,10 +596,10 @@ module Facebook = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -617,8 +624,8 @@ module Github = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -660,10 +667,10 @@ module Github = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -719,8 +726,8 @@ module Google = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -762,10 +769,10 @@ module Google = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -878,8 +885,8 @@ module Google_apps = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -921,10 +928,10 @@ module Google_apps = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -949,8 +956,8 @@ module Linkedin = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -992,10 +999,10 @@ module Linkedin = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -1103,8 +1110,8 @@ module Oidc = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -1146,10 +1153,10 @@ module Oidc = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -1200,7 +1207,7 @@ module Duo = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
     type_ : string;
   }
 
@@ -1242,7 +1249,7 @@ module Duo = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1250,7 +1257,7 @@ module Duo = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
-      ?saml_certificate_set_id ?scim_config ~type_ () =
+      ?saml_certificate_set_id ?scim_config () =
     {
       config;
       id;
@@ -1259,7 +1266,7 @@ module Duo = struct
       saml_certificate_set;
       saml_certificate_set_id;
       scim_config;
-      type_;
+      type_ = "duo";
     }
 end
 
@@ -1332,8 +1339,8 @@ module Okta = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -1375,10 +1382,10 @@ module Okta = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -1439,8 +1446,8 @@ module Onelogin = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -1482,10 +1489,10 @@ module Onelogin = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -1545,8 +1552,8 @@ module Pingone = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -1588,10 +1595,10 @@ module Pingone = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -1732,8 +1739,8 @@ module Saml = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -1775,10 +1782,10 @@ module Saml = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -1803,8 +1810,8 @@ module Yandex = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
-    type_ : Azure_ad_type.t;
+    scim_config : Duo_scim_config.t option;
+    type_ : Oidc_type.t;
   }
 
   let jsont =
@@ -1846,10 +1853,10 @@ module Yandex = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
-    |> Jsont.Object.mem "type" Azure_ad_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Oidc_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
@@ -1888,7 +1895,7 @@ module Onetimepin = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
     type_ : string;
   }
 
@@ -1931,7 +1938,7 @@ module Onetimepin = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1939,7 +1946,7 @@ module Onetimepin = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
-      ?saml_certificate_set_id ?scim_config ~type_ () =
+      ?saml_certificate_set_id ?scim_config () =
     {
       config;
       id;
@@ -1948,7 +1955,7 @@ module Onetimepin = struct
       saml_certificate_set;
       saml_certificate_set_id;
       scim_config;
-      type_;
+      type_ = "onetimepin";
     }
 end
 
@@ -1982,7 +1989,7 @@ module Cloudflare = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
     type_ : string;
   }
 
@@ -2025,7 +2032,7 @@ module Cloudflare = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -2033,7 +2040,7 @@ module Cloudflare = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
-      ?saml_certificate_set_id ?scim_config ~type_ () =
+      ?saml_certificate_set_id ?scim_config () =
     {
       config;
       id;
@@ -2042,7 +2049,7 @@ module Cloudflare = struct
       saml_certificate_set;
       saml_certificate_set_id;
       scim_config;
-      type_;
+      type_ = "cloudflare";
     }
 end
 
@@ -2076,7 +2083,7 @@ module Passkeys = struct
     read_only : bool option;
     saml_certificate_set : Saml_certificate_set.t option;
     saml_certificate_set_id : string option;
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
     type_ : string;
   }
 
@@ -2119,7 +2126,7 @@ module Passkeys = struct
     |> Jsont.Object.mem "saml_certificate_set_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.saml_certificate_set_id)
-    |> Jsont.Object.mem "scim_config" (Jsont.option Azure_ad_scim_config.jsont)
+    |> Jsont.Object.mem "scim_config" (Jsont.option Duo_scim_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scim_config)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -2127,7 +2134,7 @@ module Passkeys = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~config ?id ~name ?read_only ?saml_certificate_set
-      ?saml_certificate_set_id ?scim_config ~type_ () =
+      ?saml_certificate_set_id ?scim_config () =
     {
       config;
       id;
@@ -2136,7 +2143,7 @@ module Passkeys = struct
       saml_certificate_set;
       saml_certificate_set_id;
       scim_config;
-      type_;
+      type_ = "passkeys";
     }
 end
 

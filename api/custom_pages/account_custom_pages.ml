@@ -166,7 +166,7 @@ module Update_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~state ~url () = { state; url }
+  let make ~state ?(url = "") () = { state; url }
 end
 
 let list ~account_or_zone ~account_or_zone_id () =

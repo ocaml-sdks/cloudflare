@@ -42,7 +42,7 @@ module Edit_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~value () = { value }
+  let make () = { value = "on" }
 end
 
 let get ~account_id () =

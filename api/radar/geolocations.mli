@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** The type of the geolocation. *)
-module List_result_geolocations_item_parent_parent_type : sig
+module Get_result_geolocation_type : sig
   type t =
     | CONTINENT
     | COUNTRY
@@ -22,8 +22,8 @@ module List_result_geolocations_item_parent_parent_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [parent] member of {!List_result_geolocations_item_parent.t}. *)
-module List_result_geolocations_item_parent_parent : sig
+(** Type of the [parent] member of {!Get_result_geolocation_parent.t}. *)
+module Get_result_geolocation_parent_parent : sig
   type t = {
     code : string option;  (** Example: [PT-11]. *)
     geo_id : string;  (** Example: [2267056]. *)
@@ -38,8 +38,7 @@ Example: [pt-PT]. *)
 
 Example: [10]. *)
     name : string;  (** Example: [Lisbon]. *)
-    type_ : List_result_geolocations_item_parent_parent_type.t;
-        (** The type of the geolocation. *)
+    type_ : Get_result_geolocation_type.t;  (** The type of the geolocation. *)
   }
 
   val jsont : t Jsont.t
@@ -52,14 +51,14 @@ Example: [10]. *)
     ?locale:string ->
     longitude:string ->
     name:string ->
-    type_:List_result_geolocations_item_parent_parent_type.t ->
+    type_:Get_result_geolocation_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [parent] member of {!List_result_geolocations_item.t}. *)
-module List_result_geolocations_item_parent : sig
+module Get_result_geolocation_parent : sig
   type t = {
     code : string option;  (** Example: [PT-11]. *)
     geo_id : string;  (** Example: [2267056]. *)
@@ -74,9 +73,8 @@ Example: [pt-PT]. *)
 
 Example: [10]. *)
     name : string;  (** Example: [Lisbon]. *)
-    parent : List_result_geolocations_item_parent_parent.t;
-    type_ : List_result_geolocations_item_parent_parent_type.t;
-        (** The type of the geolocation. *)
+    parent : Get_result_geolocation_parent_parent.t;
+    type_ : Get_result_geolocation_type.t;  (** The type of the geolocation. *)
   }
 
   val jsont : t Jsont.t
@@ -89,8 +87,8 @@ Example: [10]. *)
     ?locale:string ->
     longitude:string ->
     name:string ->
-    parent:List_result_geolocations_item_parent_parent.t ->
-    type_:List_result_geolocations_item_parent_parent_type.t ->
+    parent:Get_result_geolocation_parent_parent.t ->
+    type_:Get_result_geolocation_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -112,9 +110,8 @@ Example: [pt-PT]. *)
 
 Example: [10]. *)
     name : string;  (** Example: [Lisbon]. *)
-    parent : List_result_geolocations_item_parent.t;
-    type_ : List_result_geolocations_item_parent_parent_type.t;
-        (** The type of the geolocation. *)
+    parent : Get_result_geolocation_parent.t;
+    type_ : Get_result_geolocation_type.t;  (** The type of the geolocation. *)
   }
 
   val jsont : t Jsont.t
@@ -127,8 +124,8 @@ Example: [10]. *)
     ?locale:string ->
     longitude:string ->
     name:string ->
-    parent:List_result_geolocations_item_parent.t ->
-    type_:List_result_geolocations_item_parent_parent_type.t ->
+    parent:Get_result_geolocation_parent.t ->
+    type_:Get_result_geolocation_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -178,9 +175,8 @@ Example: [pt-PT]. *)
 
 Example: [10]. *)
     name : string;  (** Example: [Lisbon]. *)
-    parent : List_result_geolocations_item_parent.t;
-    type_ : List_result_geolocations_item_parent_parent_type.t;
-        (** The type of the geolocation. *)
+    parent : Get_result_geolocation_parent.t;
+    type_ : Get_result_geolocation_type.t;  (** The type of the geolocation. *)
   }
 
   val jsont : t Jsont.t
@@ -193,8 +189,8 @@ Example: [10]. *)
     ?locale:string ->
     longitude:string ->
     name:string ->
-    parent:List_result_geolocations_item_parent.t ->
-    type_:List_result_geolocations_item_parent_parent_type.t ->
+    parent:Get_result_geolocation_parent.t ->
+    type_:Get_result_geolocation_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

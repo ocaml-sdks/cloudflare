@@ -71,7 +71,7 @@ module Upsert_body_requester = struct
          ~enc:(fun (r : t) -> r.requester_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~requester_id ~requester_type () = { requester_id; requester_type }
+  let make ~requester_id () = { requester_id; requester_type = "workers" }
 end
 
 module Upsert_body_resources_item = struct

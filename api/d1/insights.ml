@@ -258,7 +258,7 @@ module Insights_recommendation_suggestions_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.sql)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~kind ~sql () = { kind; sql }
+  let make ~sql () = { kind = "index_creation"; sql }
 end
 
 module Insights_recommendation = struct
@@ -341,7 +341,7 @@ module Insights_recommendation = struct
 
   let make ?(database_id = "") ~database_name ?generated_at ~id
       ~impacted_queries ~priority ~query_window ~reasoning ~suggestions ~summary
-      ~type_ () =
+      () =
     {
       database_id;
       database_name;
@@ -353,7 +353,7 @@ module Insights_recommendation = struct
       reasoning;
       suggestions;
       summary;
-      type_;
+      type_ = "index_suggestion";
     }
 end
 

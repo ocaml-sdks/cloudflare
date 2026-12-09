@@ -868,17 +868,17 @@ module Dmca_report = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~address1 ~agent_name ~agree ~city ~country ~host_notification
-      ~original_work ~owner_notification ~signature ~state () =
+  let make ~address1 ~agent_name ~agree ~city ~country ~original_work ~signature
+      ~state () =
     {
       address1;
       agent_name;
       agree;
       city;
       country;
-      host_notification;
+      host_notification = "send";
       original_work;
-      owner_notification;
+      owner_notification = "send";
       signature;
       state;
     }
@@ -932,19 +932,19 @@ module Trademark_report = struct
          ~enc:(fun (r : t) -> r.trademark_symbol)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~host_notification ~justification ~owner_notification
-      ~trademark_number ~trademark_office ~trademark_symbol () =
+  let make ~justification ~trademark_number ~trademark_office ~trademark_symbol
+      () =
     {
-      host_notification;
+      host_notification = "send";
       justification;
-      owner_notification;
+      owner_notification = "send";
       trademark_number;
       trademark_office;
       trademark_symbol;
     }
 end
 
-module General_report_host_notification = struct
+module Csam_report_host_notification = struct
   type t = Send | Send_anon | Other of string
 
   let of_string = function
@@ -958,16 +958,16 @@ module General_report_host_notification = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"General_report_host_notification" ~dec:of_string
+    Jsont.map ~kind:"Csam_report_host_notification" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
 module General_report = struct
   type t = {
     destination_ips : string option;
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
     justification : string;
-    owner_notification : General_report_host_notification.t;
+    owner_notification : Csam_report_host_notification.t;
     ports_protocols : string option;
     source_ips : string option;
   }
@@ -993,15 +993,13 @@ module General_report = struct
     |> Jsont.Object.mem "destination_ips" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination_ips)
-    |> Jsont.Object.mem "host_notification"
-         General_report_host_notification.jsont ~enc:(fun (r : t) ->
-           r.host_notification)
+    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
+         ~enc:(fun (r : t) -> r.host_notification)
     |> Jsont.Object.mem "justification"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.mem "owner_notification"
-         General_report_host_notification.jsont ~enc:(fun (r : t) ->
-           r.owner_notification)
+    |> Jsont.Object.mem "owner_notification" Csam_report_host_notification.jsont
+         ~enc:(fun (r : t) -> r.owner_notification)
     |> Jsont.Object.mem "ports_protocols" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ports_protocols)
@@ -1024,28 +1022,26 @@ end
 
 module Phishing_report = struct
   type t = {
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
     justification : string;
     original_work : string option;
-    owner_notification : General_report_host_notification.t;
+    owner_notification : Csam_report_host_notification.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Phishing_report"
       (fun host_notification justification original_work owner_notification ->
         { host_notification; justification; original_work; owner_notification })
-    |> Jsont.Object.mem "host_notification"
-         General_report_host_notification.jsont ~enc:(fun (r : t) ->
-           r.host_notification)
+    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
+         ~enc:(fun (r : t) -> r.host_notification)
     |> Jsont.Object.mem "justification"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.justification)
     |> Jsont.Object.mem "original_work" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.original_work)
-    |> Jsont.Object.mem "owner_notification"
-         General_report_host_notification.jsont ~enc:(fun (r : t) ->
-           r.owner_notification)
+    |> Jsont.Object.mem "owner_notification" Csam_report_host_notification.jsont
+         ~enc:(fun (r : t) -> r.owner_notification)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~host_notification ~justification ?original_work ~owner_notification
@@ -1094,7 +1090,7 @@ end
 module Csam_report = struct
   type t = {
     country : string option;
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
     justification : string;
     ncmec_notification : Csam_report_ncmec_notification.t;
     owner_notification : Csam_report_owner_notification.t;
@@ -1119,9 +1115,8 @@ module Csam_report = struct
     |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "host_notification"
-         General_report_host_notification.jsont ~enc:(fun (r : t) ->
-           r.host_notification)
+    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
+         ~enc:(fun (r : t) -> r.host_notification)
     |> Jsont.Object.mem "justification"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.justification)
@@ -1146,24 +1141,22 @@ end
 
 module Threat_report = struct
   type t = {
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
     justification : string;
-    owner_notification : General_report_host_notification.t;
+    owner_notification : Csam_report_host_notification.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Threat_report"
       (fun host_notification justification owner_notification ->
         { host_notification; justification; owner_notification })
-    |> Jsont.Object.mem "host_notification"
-         General_report_host_notification.jsont ~enc:(fun (r : t) ->
-           r.host_notification)
+    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
+         ~enc:(fun (r : t) -> r.host_notification)
     |> Jsont.Object.mem "justification"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.justification)
-    |> Jsont.Object.mem "owner_notification"
-         General_report_host_notification.jsont ~enc:(fun (r : t) ->
-           r.owner_notification)
+    |> Jsont.Object.mem "owner_notification" Csam_report_host_notification.jsont
+         ~enc:(fun (r : t) -> r.owner_notification)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~host_notification ~justification ~owner_notification () =
@@ -1196,7 +1189,7 @@ end
 module Ncsei_report = struct
   type t = {
     country : string option;
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
     ncsei_subject_representation : bool;
     owner_notification : Csam_report_owner_notification.t;
   }
@@ -1218,9 +1211,8 @@ module Ncsei_report = struct
     |> Jsont.Object.mem "country" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.country)
-    |> Jsont.Object.mem "host_notification"
-         General_report_host_notification.jsont ~enc:(fun (r : t) ->
-           r.host_notification)
+    |> Jsont.Object.mem "host_notification" Csam_report_host_notification.jsont
+         ~enc:(fun (r : t) -> r.host_notification)
     |> Jsont.Object.mem "ncsei_subject_representation"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.ncsei_subject_representation)

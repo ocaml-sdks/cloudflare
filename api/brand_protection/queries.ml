@@ -52,7 +52,13 @@ module Query = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?max_time ?min_time ?scan ?string_matches ?tag () =
-    { max_time; min_time; scan; string_matches; tag }
+    {
+      max_time = Stdlib.Option.map Stdlib.Option.some max_time;
+      min_time = Stdlib.Option.map Stdlib.Option.some min_time;
+      scan;
+      string_matches;
+      tag;
+    }
 end
 
 module Edit_body_string_matches_item = struct

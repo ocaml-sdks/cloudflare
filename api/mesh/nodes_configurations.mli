@@ -144,7 +144,7 @@ module Mesh_configuration_request_body : sig
     config : Mesh_configuration_request_body_config.t option option;
         (** Provider-specific configuration. Required shape depends on ha_mode. For [aws], must contain [fnr_id]. For [local], must contain [vips]. For [none] and [disabled], must be empty or omitted.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with config = Some None }]. *)
     ha_mode : Mesh_ha_mode.t;
         (** High-availability mode for the Mesh node. [none] means HA is enabled but no provider is configured yet (newly created nodes default to this). [disabled] means HA is explicitly turned off. [aws] uses AWS ENI move for failover. [local] uses virtual IPs (VIPs) on the local interface.
 
@@ -155,7 +155,7 @@ Example: [aws]. *)
   (** JSON codec. *)
 
   val make :
-    ?config:Mesh_configuration_request_body_config.t option ->
+    ?config:Mesh_configuration_request_body_config.t ->
     ha_mode:Mesh_ha_mode.t ->
     unit ->
     t

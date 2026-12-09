@@ -53,11 +53,11 @@ module Update_output_request = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Update_output_request" (fun enabled -> { enabled })
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~enabled () = { enabled }
+  let make ?(enabled = true) () = { enabled }
 end
 
 let list ~account_id ~live_input_identifier () =

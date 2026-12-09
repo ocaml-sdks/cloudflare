@@ -71,7 +71,9 @@ module Temp_access_creds_request : sig
     prefixes : string list option;
         (** Optional prefix paths to scope the credentials to. *)
     ttl_seconds : float;
-        (** Lifetime of the temporary credentials in seconds, up to 604800 seconds (7 days). *)
+        (** Lifetime of the temporary credentials in seconds, up to 604800 seconds (7 days).
+
+Default: [900]. *)
   }
 
   val jsont : t Jsont.t
@@ -84,7 +86,7 @@ module Temp_access_creds_request : sig
     parent_access_key_id:string ->
     ?permission:Temp_access_creds_request_permission.t ->
     ?prefixes:string list ->
-    ttl_seconds:float ->
+    ?ttl_seconds:float ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

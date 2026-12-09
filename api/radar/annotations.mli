@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [location] member of {!List_result_annotations_item_asns_details_item.t}. *)
-module List_result_annotations_item_asns_details_item_location : sig
+(** Type of the [location] member of {!Get_result_annotation_asns_details_item.t}. *)
+module Get_result_annotation_asns_details_item_location : sig
   type t = {
     code : string;  (** Example: [US]. *)
     name : string;  (** Example: [United States]. *)
@@ -19,10 +19,10 @@ module List_result_annotations_item_asns_details_item_location : sig
 end
 
 (** Type of the [asnsDetails] member of {!List_result_annotations_item.t}. *)
-module List_result_annotations_item_asns_details_item : sig
+module Get_result_annotation_asns_details_item : sig
   type t = {
     asn : string;  (** Example: [189]. *)
-    location : List_result_annotations_item_asns_details_item_location.t option;
+    location : Get_result_annotation_asns_details_item_location.t option;
     name : string option;  (** Example: [LUMEN-LEGACY-L3-PARTITION]. *)
   }
 
@@ -31,7 +31,7 @@ module List_result_annotations_item_asns_details_item : sig
 
   val make :
     asn:string ->
-    ?location:List_result_annotations_item_asns_details_item_location.t ->
+    ?location:Get_result_annotation_asns_details_item_location.t ->
     ?name:string ->
     unit ->
     t
@@ -39,7 +39,7 @@ module List_result_annotations_item_asns_details_item : sig
 end
 
 (** Type of the [entities] member of {!List_result_annotations_item.t}. *)
-module List_result_annotations_item_entities_item : sig
+module Get_result_annotation_entities_item : sig
   type t = {
     entity_location : string option;
         (** Alpha-2 code of the country the entity belongs to (GEOLOCATION and AS entities only).
@@ -64,7 +64,7 @@ Example: [PT]. *)
 end
 
 (** Type of the [locationsDetails] member of {!List_result_annotations_item.t}. *)
-module List_result_annotations_item_locations_details_item : sig
+module Get_result_annotation_locations_details_item : sig
   type t = {
     code : string;  (** Example: [US]. *)
     name : string;  (** Example: [United States]. *)
@@ -78,7 +78,7 @@ module List_result_annotations_item_locations_details_item : sig
 end
 
 (** Type of the [originsDetails] member of {!List_result_annotations_item.t}. *)
-module List_result_annotations_item_origins_details_item : sig
+module Get_result_annotation_origins_details_item : sig
   type t = {
     name : string option;  (** Example: [us-east-1 Amazon Web Services]. *)
     origin : string;  (** Example: [amazon-us-east-1]. *)
@@ -92,7 +92,7 @@ module List_result_annotations_item_origins_details_item : sig
 end
 
 (** Type of the [outage] member of {!List_result_annotations_item.t}. *)
-module List_result_annotations_item_outage : sig
+module Get_result_annotation_outage : sig
   type t = {
     outage_cause : string;  (** Example: [CABLE_CUT]. *)
     outage_type : string;  (** Example: [NATIONWIDE]. *)
@@ -109,21 +109,20 @@ end
 module List_result_annotations_item : sig
   type t = {
     asns : int list;
-    asns_details : List_result_annotations_item_asns_details_item.t list;
+    asns_details : Get_result_annotation_asns_details_item.t list;
     data_source : string;  (** Example: [ALL]. *)
     description : string option;  (** Example: [example]. *)
     end_date : string option;  (** Example: [2022-09-08T10:00:28Z]. *)
-    entities : List_result_annotations_item_entities_item.t list;
+    entities : Get_result_annotation_entities_item.t list;
     event_type : string;  (** Example: [OUTAGE]. *)
     geo_ids : string list;
     id : string;  (** Example: [550]. *)
     linked_url : string option;  (** Example: [http://example.com]. *)
     locations : string list;
-    locations_details :
-      List_result_annotations_item_locations_details_item.t list;
+    locations_details : Get_result_annotation_locations_details_item.t list;
     origins : string list;
-    origins_details : List_result_annotations_item_origins_details_item.t list;
-    outage : List_result_annotations_item_outage.t option;
+    origins_details : Get_result_annotation_origins_details_item.t list;
+    outage : Get_result_annotation_outage.t option;
     scope : string option;  (** Example: [Colima, Michoacán, México]. *)
     start_date : string;  (** Example: [2022-09-06T10:00:28Z]. *)
     tags : string list;
@@ -134,20 +133,20 @@ module List_result_annotations_item : sig
 
   val make :
     asns:int list ->
-    asns_details:List_result_annotations_item_asns_details_item.t list ->
+    asns_details:Get_result_annotation_asns_details_item.t list ->
     data_source:string ->
     ?description:string ->
     ?end_date:string ->
-    entities:List_result_annotations_item_entities_item.t list ->
+    entities:Get_result_annotation_entities_item.t list ->
     event_type:string ->
     geo_ids:string list ->
     id:string ->
     ?linked_url:string ->
     locations:string list ->
-    locations_details:List_result_annotations_item_locations_details_item.t list ->
+    locations_details:Get_result_annotation_locations_details_item.t list ->
     origins:string list ->
-    origins_details:List_result_annotations_item_origins_details_item.t list ->
-    ?outage:List_result_annotations_item_outage.t ->
+    origins_details:Get_result_annotation_origins_details_item.t list ->
+    ?outage:Get_result_annotation_outage.t ->
     ?scope:string ->
     start_date:string ->
     tags:string list ->
@@ -411,21 +410,20 @@ end
 module Get_result_annotation : sig
   type t = {
     asns : int list;
-    asns_details : List_result_annotations_item_asns_details_item.t list;
+    asns_details : Get_result_annotation_asns_details_item.t list;
     data_source : string;  (** Example: [ALL]. *)
     description : string option;  (** Example: [example]. *)
     end_date : Ptime.t option;
-    entities : List_result_annotations_item_entities_item.t list;
+    entities : Get_result_annotation_entities_item.t list;
     event_type : string;  (** Example: [OUTAGE]. *)
     geo_ids : string list;
     id : string;  (** Example: [550]. *)
     linked_url : string option;  (** Example: [http://example.com]. *)
     locations : string list;
-    locations_details :
-      List_result_annotations_item_locations_details_item.t list;
+    locations_details : Get_result_annotation_locations_details_item.t list;
     origins : string list;
-    origins_details : List_result_annotations_item_origins_details_item.t list;
-    outage : List_result_annotations_item_outage.t option;
+    origins_details : Get_result_annotation_origins_details_item.t list;
+    outage : Get_result_annotation_outage.t option;
     scope : string option;  (** Example: [Colima, Michoacán, México]. *)
     start_date : Ptime.t option;
     tags : string list;
@@ -436,20 +434,20 @@ module Get_result_annotation : sig
 
   val make :
     asns:int list ->
-    asns_details:List_result_annotations_item_asns_details_item.t list ->
+    asns_details:Get_result_annotation_asns_details_item.t list ->
     data_source:string ->
     ?description:string ->
     ?end_date:Ptime.t ->
-    entities:List_result_annotations_item_entities_item.t list ->
+    entities:Get_result_annotation_entities_item.t list ->
     event_type:string ->
     geo_ids:string list ->
     id:string ->
     ?linked_url:string ->
     locations:string list ->
-    locations_details:List_result_annotations_item_locations_details_item.t list ->
+    locations_details:Get_result_annotation_locations_details_item.t list ->
     origins:string list ->
-    origins_details:List_result_annotations_item_origins_details_item.t list ->
-    ?outage:List_result_annotations_item_outage.t ->
+    origins_details:Get_result_annotation_origins_details_item.t list ->
+    ?outage:Get_result_annotation_outage.t ->
     ?scope:string ->
     ?start_date:Ptime.t ->
     tags:string list ->

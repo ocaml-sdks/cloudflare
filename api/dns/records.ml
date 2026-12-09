@@ -1233,8 +1233,8 @@ module Dns_record_response = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
-    |> Jsont.Object.mem "ttl" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.ttl)
+    |> Jsont.Object.mem "ttl" (Cloudflare_runtime.lenient 1. Jsont.number)
+         ~dec_absent:1. ~enc:(fun (r : t) -> r.ttl)
     |> Jsont.Object.case_mem "type"
          (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
@@ -1292,8 +1292,8 @@ module Dns_record_response = struct
     |> Jsont.Object.finish
 
   let make ?comment_modified_on ?created_on ~id ~meta ?modified_on
-      ?(proxiable = false) ?tags_modified_on ?comment ~name ~proxied ~tags ~ttl
-      ~type_ () =
+      ?(proxiable = false) ?tags_modified_on ?comment ~name ?(proxied = false)
+      ?(tags = []) ?(ttl = 1.) ~type_ () =
     {
       comment_modified_on;
       created_on;
@@ -1678,7 +1678,14 @@ module Dns_record_post = struct
     |> Jsont.Object.finish
 
   let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    { comment; name; proxied; tags; ttl; type_ }
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      tags;
+      ttl;
+      type_;
+    }
 end
 
 module Dns_record_batch_delete = struct
@@ -1926,7 +1933,15 @@ module Dns_record_batch_patch = struct
     |> Jsont.Object.finish
 
   let make ~id ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    { id; comment; name; proxied; tags; ttl; type_ }
+    {
+      id;
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      tags;
+      ttl;
+      type_;
+    }
 end
 
 module Dns_record_batch_post = struct
@@ -2158,7 +2173,14 @@ module Dns_record_batch_post = struct
     |> Jsont.Object.finish
 
   let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    { comment; name; proxied; tags; ttl; type_ }
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      tags;
+      ttl;
+      type_;
+    }
 end
 
 module Dns_record_batch_put = struct
@@ -2393,7 +2415,15 @@ module Dns_record_batch_put = struct
     |> Jsont.Object.finish
 
   let make ~id ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    { id; comment; name; proxied; tags; ttl; type_ }
+    {
+      id;
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      tags;
+      ttl;
+      type_;
+    }
 end
 
 module Dns_request_batch_object = struct
@@ -2710,7 +2740,14 @@ module Dns_record_scan_batch_accept = struct
     |> Jsont.Object.finish
 
   let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    { comment; name; proxied; tags; ttl; type_ }
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      tags;
+      ttl;
+      type_;
+    }
 end
 
 module Dns_record_scan_batch_reject = struct
@@ -2999,7 +3036,14 @@ module Dns_record_patch = struct
     |> Jsont.Object.finish
 
   let make ?comment ?name ?proxied ?tags ?ttl ~type_ () =
-    { comment; name; proxied; tags; ttl; type_ }
+    {
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      name;
+      proxied;
+      tags;
+      ttl;
+      type_;
+    }
 end
 
 module Delete_response_result = struct

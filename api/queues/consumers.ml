@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Worker_consumer_response_settings = struct
+module Worker_consumer_request_settings = struct
   type t = {
     batch_size : float option;
     max_concurrency : float option;
@@ -12,7 +12,7 @@ module Worker_consumer_response_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_consumer_response_settings"
+    Jsont.Object.map ~kind:"Worker_consumer_request_settings"
       (fun
         batch_size max_concurrency max_retries max_wait_time_ms retry_delay ->
         {
@@ -47,7 +47,7 @@ end
 module Worker_consumer_response = struct
   type t = {
     script_name : string option;
-    settings : Worker_consumer_response_settings.t option;
+    settings : Worker_consumer_request_settings.t option;
   }
 
   let jsont =
@@ -57,7 +57,7 @@ module Worker_consumer_response = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.script_name)
     |> Jsont.Object.mem "settings"
-         (Jsont.option Worker_consumer_response_settings.jsont)
+         (Jsont.option Worker_consumer_request_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -65,7 +65,7 @@ module Worker_consumer_response = struct
   let make ?script_name ?settings () = { script_name; settings }
 end
 
-module Http_consumer_response_settings = struct
+module Http_consumer_request_settings = struct
   type t = {
     batch_size : float option;
     max_retries : float option;
@@ -74,7 +74,7 @@ module Http_consumer_response_settings = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_consumer_response_settings"
+    Jsont.Object.map ~kind:"Http_consumer_request_settings"
       (fun batch_size max_retries retry_delay visibility_timeout_ms ->
         { batch_size; max_retries; retry_delay; visibility_timeout_ms })
     |> Jsont.Object.mem "batch_size" (Jsont.option Jsont.number)
@@ -96,13 +96,13 @@ module Http_consumer_response_settings = struct
 end
 
 module Http_consumer_response = struct
-  type t = { settings : Http_consumer_response_settings.t option }
+  type t = { settings : Http_consumer_request_settings.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Http_consumer_response" (fun settings ->
         { settings })
     |> Jsont.Object.mem "settings"
-         (Jsont.option Http_consumer_response_settings.jsont)
+         (Jsont.option Http_consumer_request_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -180,7 +180,7 @@ end
 module Worker_consumer_request = struct
   type t = {
     script_name : string;
-    settings : Worker_consumer_response_settings.t option;
+    settings : Worker_consumer_request_settings.t option;
   }
 
   let jsont =
@@ -190,7 +190,7 @@ module Worker_consumer_request = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_name)
     |> Jsont.Object.mem "settings"
-         (Jsont.option Worker_consumer_response_settings.jsont)
+         (Jsont.option Worker_consumer_request_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -199,13 +199,13 @@ module Worker_consumer_request = struct
 end
 
 module Http_consumer_request = struct
-  type t = { settings : Http_consumer_response_settings.t option }
+  type t = { settings : Http_consumer_request_settings.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Http_consumer_request" (fun settings ->
         { settings })
     |> Jsont.Object.mem "settings"
-         (Jsont.option Http_consumer_response_settings.jsont)
+         (Jsont.option Http_consumer_request_settings.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.settings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

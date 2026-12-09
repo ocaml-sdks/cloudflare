@@ -16,7 +16,11 @@ module Regex_validation_query = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.regex)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?max_match_bytes ~regex () = { max_match_bytes; regex }
+  let make ?max_match_bytes ~regex () =
+    {
+      max_match_bytes = Stdlib.Option.map Stdlib.Option.some max_match_bytes;
+      regex;
+    }
 end
 
 module Regex_validation_result = struct

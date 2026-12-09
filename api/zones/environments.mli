@@ -20,7 +20,7 @@ module Environment : sig
   type t = {
     expression : string;
     http_application_id : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with http_application_id = Some None }]. *)
     locked_on_deployment : bool option;
     name : string;
     position : Environment_position.t;
@@ -33,7 +33,7 @@ module Environment : sig
 
   val make :
     expression:string ->
-    ?http_application_id:string option ->
+    ?http_application_id:string ->
     ?locked_on_deployment:bool ->
     name:string ->
     position:Environment_position.t ->

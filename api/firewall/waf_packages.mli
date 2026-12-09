@@ -197,8 +197,13 @@ Example: [OWASP ModSecurity Core Rule Set]. *)
 
 Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     action_mode : Action_mode.t;
-        (** The default action performed by the rules in the WAF package. *)
-    sensitivity : Sensitivity.t;  (** The sensitivity of the WAF package. *)
+        (** The default action performed by the rules in the WAF package.
+
+Default: ["challenge"]. *)
+    sensitivity : Sensitivity.t;
+        (** The sensitivity of the WAF package.
+
+Default: ["high"]. *)
   }
 
   val jsont : t Jsont.t
@@ -211,8 +216,8 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     ?name:string ->
     ?status:string ->
     ?zone_id:string ->
-    action_mode:Action_mode.t ->
-    sensitivity:Sensitivity.t ->
+    ?action_mode:Action_mode.t ->
+    ?sensitivity:Sensitivity.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

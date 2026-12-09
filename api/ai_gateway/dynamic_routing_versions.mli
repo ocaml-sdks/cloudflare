@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [next] member of {!Create_body_elements_item_Start_outputs.t}. *)
-module Create_body_elements_item_Start_outputs_next : sig
+(** Type of the [next] member of {!Get_result_elements_item_Start_outputs.t}. *)
+module Get_result_elements_item_Start_outputs_next : sig
   type t = { element_id : string }
 
   val jsont : t Jsont.t
@@ -15,48 +15,48 @@ module Create_body_elements_item_Start_outputs_next : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [outputs] member of {!Create_body_elements_item_Start.t}. *)
-module Create_body_elements_item_Start_outputs : sig
-  type t = { next : Create_body_elements_item_Start_outputs_next.t }
+(** Type of the [outputs] member of {!Get_result_elements_item_Start.t}. *)
+module Get_result_elements_item_Start_outputs : sig
+  type t = { next : Get_result_elements_item_Start_outputs_next.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : next:Create_body_elements_item_Start_outputs_next.t -> unit -> t
+  val make : next:Get_result_elements_item_Start_outputs_next.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "start"] in {!Create_body_elements_item.t}. *)
-module Create_body_elements_item_Start : sig
-  type t = { outputs : Create_body_elements_item_Start_outputs.t }
+(** Members specific to [type = "start"] in {!Get_result_elements_item.t}. *)
+module Get_result_elements_item_Start : sig
+  type t = { outputs : Get_result_elements_item_Start_outputs.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : outputs:Create_body_elements_item_Start_outputs.t -> unit -> t
+  val make : outputs:Get_result_elements_item_Start_outputs.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [outputs] member of {!Create_body_elements_item_Conditional.t}. *)
-module Create_body_elements_item_Conditional_outputs : sig
+(** Type of the [outputs] member of {!Get_result_elements_item_Conditional.t}. *)
+module Get_result_elements_item_Conditional_outputs : sig
   type t = {
-    false_ : Create_body_elements_item_Start_outputs_next.t;
-    true_ : Create_body_elements_item_Start_outputs_next.t;
+    false_ : Get_result_elements_item_Start_outputs_next.t;
+    true_ : Get_result_elements_item_Start_outputs_next.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    false_:Create_body_elements_item_Start_outputs_next.t ->
-    true_:Create_body_elements_item_Start_outputs_next.t ->
+    false_:Get_result_elements_item_Start_outputs_next.t ->
+    true_:Get_result_elements_item_Start_outputs_next.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [properties] member of {!Create_body_elements_item_Conditional.t}. *)
-module Create_body_elements_item_Conditional_properties : sig
+(** Type of the [properties] member of {!Get_result_elements_item_Conditional.t}. *)
+module Get_result_elements_item_Conditional_properties : sig
   type t = { conditions : Jsont.json option }
 
   val jsont : t Jsont.t
@@ -66,26 +66,26 @@ module Create_body_elements_item_Conditional_properties : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "conditional"] in {!Create_body_elements_item.t}. *)
-module Create_body_elements_item_Conditional : sig
+(** Members specific to [type = "conditional"] in {!Get_result_elements_item.t}. *)
+module Get_result_elements_item_Conditional : sig
   type t = {
-    outputs : Create_body_elements_item_Conditional_outputs.t;
-    properties : Create_body_elements_item_Conditional_properties.t;
+    outputs : Get_result_elements_item_Conditional_outputs.t;
+    properties : Get_result_elements_item_Conditional_properties.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    outputs:Create_body_elements_item_Conditional_outputs.t ->
-    properties:Create_body_elements_item_Conditional_properties.t ->
+    outputs:Get_result_elements_item_Conditional_outputs.t ->
+    properties:Get_result_elements_item_Conditional_properties.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [outputs] member of {!Create_body_elements_item_Percentage.t}. *)
-module Create_body_elements_item_Percentage_outputs_value : sig
+(** Type of the [outputs] member of {!Get_result_elements_item_Percentage.t}. *)
+module Create_body_elements_item_End_outputs_value : sig
   type t = { element_id : string }
 
   val jsont : t Jsont.t
@@ -95,11 +95,11 @@ module Create_body_elements_item_Percentage_outputs_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "percentage"] in {!Create_body_elements_item.t}. *)
-module Create_body_elements_item_Percentage : sig
+(** Members specific to [type = "percentage"] in {!Get_result_elements_item.t}. *)
+module Get_result_elements_item_Percentage : sig
   type t = {
     outputs :
-      Create_body_elements_item_Percentage_outputs_value.t
+      Create_body_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t;
   }
 
@@ -108,33 +108,33 @@ module Create_body_elements_item_Percentage : sig
 
   val make :
     outputs:
-      Create_body_elements_item_Percentage_outputs_value.t
+      Create_body_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [outputs] member of {!Create_body_elements_item_Rate.t}. *)
-module Create_body_elements_item_Rate_outputs : sig
+(** Type of the [outputs] member of {!Get_result_elements_item_Rate.t}. *)
+module Get_result_elements_item_Rate_outputs : sig
   type t = {
-    fallback : Create_body_elements_item_Start_outputs_next.t;
-    success : Create_body_elements_item_Start_outputs_next.t;
+    fallback : Get_result_elements_item_Start_outputs_next.t;
+    success : Get_result_elements_item_Start_outputs_next.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    fallback:Create_body_elements_item_Start_outputs_next.t ->
-    success:Create_body_elements_item_Start_outputs_next.t ->
+    fallback:Get_result_elements_item_Start_outputs_next.t ->
+    success:Get_result_elements_item_Start_outputs_next.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [limitType] member of {!Create_body_elements_item_Rate_properties.t}. *)
-module Create_body_elements_item_Rate_properties_limit_type : sig
+(** Type of the [limitType] member of {!Get_result_elements_item_Rate_properties.t}. *)
+module Get_result_elements_item_Rate_properties_limit_type : sig
   type t =
     | Count
     | Cost
@@ -150,12 +150,12 @@ module Create_body_elements_item_Rate_properties_limit_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [properties] member of {!Create_body_elements_item_Rate.t}. *)
-module Create_body_elements_item_Rate_properties : sig
+(** Type of the [properties] member of {!Get_result_elements_item_Rate.t}. *)
+module Get_result_elements_item_Rate_properties : sig
   type t = {
     key : string;
     limit : float;
-    limit_type : Create_body_elements_item_Rate_properties_limit_type.t;
+    limit_type : Get_result_elements_item_Rate_properties_limit_type.t;
     window : float;
   }
 
@@ -165,33 +165,33 @@ module Create_body_elements_item_Rate_properties : sig
   val make :
     key:string ->
     limit:float ->
-    limit_type:Create_body_elements_item_Rate_properties_limit_type.t ->
+    limit_type:Get_result_elements_item_Rate_properties_limit_type.t ->
     window:float ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "rate"] in {!Create_body_elements_item.t}. *)
-module Create_body_elements_item_Rate : sig
+(** Members specific to [type = "rate"] in {!Get_result_elements_item.t}. *)
+module Get_result_elements_item_Rate : sig
   type t = {
-    outputs : Create_body_elements_item_Rate_outputs.t;
-    properties : Create_body_elements_item_Rate_properties.t;
+    outputs : Get_result_elements_item_Rate_outputs.t;
+    properties : Get_result_elements_item_Rate_properties.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    outputs:Create_body_elements_item_Rate_outputs.t ->
-    properties:Create_body_elements_item_Rate_properties.t ->
+    outputs:Get_result_elements_item_Rate_outputs.t ->
+    properties:Get_result_elements_item_Rate_properties.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [properties] member of {!Create_body_elements_item_Model.t}. *)
-module Create_body_elements_item_Model_properties : sig
+(** Type of the [properties] member of {!Get_result_elements_item_Model.t}. *)
+module Get_result_elements_item_Model_properties : sig
   type t = {
     model : string;
     provider : string;
@@ -212,29 +212,29 @@ module Create_body_elements_item_Model_properties : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "model"] in {!Create_body_elements_item.t}. *)
-module Create_body_elements_item_Model : sig
+(** Members specific to [type = "model"] in {!Get_result_elements_item.t}. *)
+module Get_result_elements_item_Model : sig
   type t = {
-    outputs : Create_body_elements_item_Rate_outputs.t;
-    properties : Create_body_elements_item_Model_properties.t;
+    outputs : Get_result_elements_item_Rate_outputs.t;
+    properties : Get_result_elements_item_Model_properties.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    outputs:Create_body_elements_item_Rate_outputs.t ->
-    properties:Create_body_elements_item_Model_properties.t ->
+    outputs:Get_result_elements_item_Rate_outputs.t ->
+    properties:Get_result_elements_item_Model_properties.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "end"] in {!Create_body_elements_item.t}. *)
-module Create_body_elements_item_End : sig
+(** Members specific to [type = "end"] in {!Get_result_elements_item.t}. *)
+module Get_result_elements_item_End : sig
   type t = {
     outputs :
-      Create_body_elements_item_Percentage_outputs_value.t
+      Create_body_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t;
   }
 
@@ -243,7 +243,7 @@ module Create_body_elements_item_End : sig
 
   val make :
     outputs:
-      Create_body_elements_item_Percentage_outputs_value.t
+      Create_body_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -251,14 +251,14 @@ module Create_body_elements_item_End : sig
 end
 
 (** Type of the [elements] member of {!Create_body.t}. *)
-module Create_body_elements_item : sig
+module Get_result_elements_item : sig
   type case =
-    | Start of Create_body_elements_item_Start.t
-    | Conditional of Create_body_elements_item_Conditional.t
-    | Percentage of Create_body_elements_item_Percentage.t
-    | Rate of Create_body_elements_item_Rate.t
-    | Model of Create_body_elements_item_Model.t
-    | End of Create_body_elements_item_End.t
+    | Start of Get_result_elements_item_Start.t
+    | Conditional of Get_result_elements_item_Conditional.t
+    | Percentage of Get_result_elements_item_Percentage.t
+    | Rate of Get_result_elements_item_Rate.t
+    | Model of Get_result_elements_item_Model.t
+    | End of Get_result_elements_item_End.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)
@@ -277,12 +277,12 @@ end
 
 (** Request body of {!val-create}. *)
 module Create_body : sig
-  type t = { elements : Create_body_elements_item.t list }
+  type t = { elements : Get_result_elements_item.t list }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : elements:Create_body_elements_item.t list -> unit -> t
+  val make : elements:Get_result_elements_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -290,7 +290,7 @@ end
 module Create_result : sig
   type t = {
     created_at : Ptime.t option;
-    elements : Create_body_elements_item.t list;
+    elements : Get_result_elements_item.t list;
     gateway_id : string;
     id : string;
     modified_at : Ptime.t option;
@@ -302,7 +302,7 @@ module Create_result : sig
 
   val make :
     ?created_at:Ptime.t ->
-    elements:Create_body_elements_item.t list ->
+    elements:Get_result_elements_item.t list ->
     gateway_id:string ->
     id:string ->
     ?modified_at:Ptime.t ->
@@ -335,7 +335,7 @@ module Get_result : sig
     active : Get_result_active.t;
     created_at : string;
     data : string;
-    elements : Create_body_elements_item.t list;
+    elements : Get_result_elements_item.t list;
     gateway_id : string;
     id : string;
     is_valid : bool option;
@@ -351,7 +351,7 @@ module Get_result : sig
     active:Get_result_active.t ->
     created_at:string ->
     data:string ->
-    elements:Create_body_elements_item.t list ->
+    elements:Get_result_elements_item.t list ->
     gateway_id:string ->
     id:string ->
     ?is_valid:bool ->

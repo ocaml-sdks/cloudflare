@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Filename generation strategy. *)
-module R2_table_public_file_naming_strategy : sig
+module R2_table_file_naming_strategy : sig
   type t =
     | Serial
     | Uuid
@@ -24,11 +24,11 @@ module R2_table_public_file_naming_strategy : sig
 end
 
 (** Controls filename prefix/suffix and strategy. *)
-module R2_table_public_file_naming : sig
+module R2_table_file_naming : sig
   type t = {
     prefix : string option;
         (** The prefix to use in file name. i.e prefix-<uuid>.parquet *)
-    strategy : R2_table_public_file_naming_strategy.t option;
+    strategy : R2_table_file_naming_strategy.t option;
         (** Filename generation strategy. *)
     suffix : string option;
         (** This will overwrite the default file suffix. i.e .parquet, use with caution *)
@@ -39,7 +39,7 @@ module R2_table_public_file_naming : sig
 
   val make :
     ?prefix:string ->
-    ?strategy:R2_table_public_file_naming_strategy.t ->
+    ?strategy:R2_table_file_naming_strategy.t ->
     ?suffix:string ->
     unit ->
     t
@@ -47,7 +47,7 @@ module R2_table_public_file_naming : sig
 end
 
 (** Data-layout partitioning for sinks. *)
-module R2_table_public_partitioning : sig
+module R2_table_partitioning : sig
   type t = {
     time_pattern : string option;
         (** The pattern of the date string
@@ -90,10 +90,10 @@ module R2_table_public : sig
   type t = {
     account_id : string;  (** Cloudflare Account ID for the bucket *)
     bucket : string;  (** R2 Bucket to write to *)
-    file_naming : R2_table_public_file_naming.t option;
+    file_naming : R2_table_file_naming.t option;
         (** Controls filename prefix/suffix and strategy. *)
     jurisdiction : string option;  (** Jurisdiction this bucket is hosted in *)
-    partitioning : R2_table_public_partitioning.t option;
+    partitioning : R2_table_partitioning.t option;
         (** Data-layout partitioning for sinks. *)
     path : string option;  (** Subpath within the bucket to write to *)
     rolling_policy : Sink_rolling_policy.t option;
@@ -106,9 +106,9 @@ module R2_table_public : sig
   val make :
     account_id:string ->
     bucket:string ->
-    ?file_naming:R2_table_public_file_naming.t ->
+    ?file_naming:R2_table_file_naming.t ->
     ?jurisdiction:string ->
-    ?partitioning:R2_table_public_partitioning.t ->
+    ?partitioning:R2_table_partitioning.t ->
     ?path:string ->
     ?rolling_policy:Sink_rolling_policy.t ->
     unit ->
@@ -148,7 +148,7 @@ Example: [my-bucket]. *)
 end
 
 (** Defines the configuration of the R2 Sink. *)
-module List_item_config : sig
+module Sink_config : sig
   type t =
     | R2_table_public of R2_table_public.t  (** R2 Sink public configuration. *)
     | R2_data_catalog_table_public of R2_data_catalog_table_public.t
@@ -259,17 +259,14 @@ module Sink_parquet_format : sig
   type t = {
     compression : Parquet_compression.t option;
     row_group_bytes : int64 option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with row_group_bytes = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?compression:Parquet_compression.t ->
-    ?row_group_bytes:int64 option ->
-    unit ->
-    t
+    ?compression:Parquet_compression.t -> ?row_group_bytes:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -363,7 +360,7 @@ and Source_field : sig
 
   type t = {
     metadata_key : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata_key = Some None }]. *)
     name : string;
     required : bool option;
     sql_name : string option;
@@ -374,7 +371,7 @@ and Source_field : sig
   (** JSON codec. *)
 
   val make :
-    ?metadata_key:string option ->
+    ?metadata_key:string ->
     name:string ->
     ?required:bool ->
     ?sql_name:string ->
@@ -389,18 +386,18 @@ module Connection_schema : sig
   type t = {
     fields : Source_field.t list option;
     inferred : bool option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inferred = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?fields:Source_field.t list -> ?inferred:bool option -> unit -> t
+  val make : ?fields:Source_field.t list -> ?inferred:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Specifies the type of sink. *)
-module List_item_type : sig
+module Sink_type : sig
   type t =
     | R2
     | R2_data_catalog
@@ -420,7 +417,7 @@ end
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
-    config : List_item_config.t option;
+    config : Sink_config.t option;
         (** Defines the configuration of the R2 Sink. *)
     created_at : Ptime.t option;
     format : Sink_format.t option;
@@ -435,7 +432,7 @@ Example: [01234567890123457689012345678901]. *)
 Example: [my_sink]. *)
     schema : Connection_schema.t option;
         (** Defines the schema of the events in the data stream. *)
-    type_ : List_item_type.t;  (** Specifies the type of sink.
+    type_ : Sink_type.t;  (** Specifies the type of sink.
 
 Example: [r2]. *)
   }
@@ -444,14 +441,14 @@ Example: [r2]. *)
   (** JSON codec. *)
 
   val make :
-    ?config:List_item_config.t ->
+    ?config:Sink_config.t ->
     ?created_at:Ptime.t ->
     ?format:Sink_format.t ->
     id:string ->
     ?modified_at:Ptime.t ->
     name:string ->
     ?schema:Connection_schema.t ->
-    type_:List_item_type.t ->
+    type_:Sink_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -511,10 +508,10 @@ module R2_table : sig
     account_id : string;  (** Cloudflare Account ID for the bucket *)
     bucket : string;  (** R2 Bucket to write to *)
     credentials : R2_table_credentials.t;
-    file_naming : R2_table_public_file_naming.t option;
+    file_naming : R2_table_file_naming.t option;
         (** Controls filename prefix/suffix and strategy. *)
     jurisdiction : string option;  (** Jurisdiction this bucket is hosted in *)
-    partitioning : R2_table_public_partitioning.t option;
+    partitioning : R2_table_partitioning.t option;
         (** Data-layout partitioning for sinks. *)
     path : string option;  (** Subpath within the bucket to write to *)
     rolling_policy : Sink_rolling_policy.t option;
@@ -528,9 +525,9 @@ module R2_table : sig
     account_id:string ->
     bucket:string ->
     credentials:R2_table_credentials.t ->
-    ?file_naming:R2_table_public_file_naming.t ->
+    ?file_naming:R2_table_file_naming.t ->
     ?jurisdiction:string ->
-    ?partitioning:R2_table_public_partitioning.t ->
+    ?partitioning:R2_table_partitioning.t ->
     ?path:string ->
     ?rolling_policy:Sink_rolling_policy.t ->
     unit ->
@@ -597,7 +594,7 @@ module Create_body : sig
 Example: [my_sink]. *)
     schema : Connection_schema.t option;
         (** Defines the schema of the events in the data stream. *)
-    type_ : List_item_type.t;  (** Specifies the type of sink.
+    type_ : Sink_type.t;  (** Specifies the type of sink.
 
 Example: [r2]. *)
   }
@@ -610,7 +607,7 @@ Example: [r2]. *)
     ?format:Sink_format.t ->
     name:string ->
     ?schema:Connection_schema.t ->
-    type_:List_item_type.t ->
+    type_:Sink_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -645,7 +642,7 @@ Example: [01234567890123457689012345678901]. *)
 Example: [my_sink]. *)
     schema : Connection_schema.t option;
         (** Defines the schema of the events in the data stream. *)
-    type_ : List_item_type.t;  (** Specifies the type of sink.
+    type_ : Sink_type.t;  (** Specifies the type of sink.
 
 Example: [r2]. *)
   }
@@ -661,7 +658,7 @@ Example: [r2]. *)
     ?modified_at:Ptime.t ->
     name:string ->
     ?schema:Connection_schema.t ->
-    type_:List_item_type.t ->
+    type_:Sink_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -678,20 +675,22 @@ Example: [01234567890123457689012345678901]. *)
     type_ : string;
         (** Indicates the type of resource using this sink.
 
-Example: [pipeline]. *)
+Example: [pipeline].
+
+Always ["pipeline"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : href:string -> id:string -> type_:string -> unit -> t
+  val make : href:string -> id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Response of {!val-get}. *)
 module Sink : sig
   type t = {
-    config : List_item_config.t option;
+    config : Sink_config.t option;
         (** Defines the configuration of the R2 Sink. *)
     created_at : Ptime.t option;
     format : Sink_format.t option;
@@ -710,8 +709,7 @@ Example: [2]. *)
 Example: [my_sink]. *)
     schema : Connection_schema.t option;
         (** Defines the schema of the events in the data stream. *)
-    type_ : List_item_type.t;
-        (** Specifies the type of sink.
+    type_ : Sink_type.t;  (** Specifies the type of sink.
 
 Example: [r2]. *)
     used_by : Sink_used_by_item.t list option;
@@ -725,7 +723,7 @@ Example: [2]. *)
   (** JSON codec. *)
 
   val make :
-    ?config:List_item_config.t ->
+    ?config:Sink_config.t ->
     ?created_at:Ptime.t ->
     ?format:Sink_format.t ->
     id:string ->
@@ -733,7 +731,7 @@ Example: [2]. *)
     ?modified_at:Ptime.t ->
     name:string ->
     ?schema:Connection_schema.t ->
-    type_:List_item_type.t ->
+    type_:Sink_type.t ->
     ?used_by:Sink_used_by_item.t list ->
     version:int ->
     unit ->

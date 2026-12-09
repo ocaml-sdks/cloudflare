@@ -237,7 +237,7 @@ module Arc_result : sig
 end
 
 (** Type of the [dkim] parameter of {!val-arc}. *)
-module Arc_dkim_item : sig
+module Arc_spf_item : sig
   type t =
     | PASS
     | NONE
@@ -506,9 +506,9 @@ val arc :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -548,9 +548,9 @@ val dkim :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -590,9 +590,9 @@ val dmarc :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -632,10 +632,10 @@ val malicious :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -677,10 +677,10 @@ val spam :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -722,9 +722,9 @@ val spf :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -764,10 +764,10 @@ val spoof :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -809,10 +809,10 @@ val threat_category :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?tls_version:Arc_tls_version_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -854,10 +854,10 @@ val tls_version :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?format:Format.t ->
   unit ->
   Tls_version_result.t Cloudflare_runtime.op

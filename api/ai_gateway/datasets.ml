@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_result_item_filters_item_key = struct
+module Create_body_filters_item_key = struct
   type t =
     | Created_at
     | Request_content_type
@@ -52,11 +52,11 @@ module List_result_item_filters_item_key = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_filters_item_key" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_body_filters_item_key" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module List_result_item_filters_item_operator = struct
+module Create_body_filters_item_operator = struct
   type t = Eq | Contains | Lt | Gt | Other of string
 
   let of_string = function
@@ -74,11 +74,11 @@ module List_result_item_filters_item_operator = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_filters_item_operator" ~dec:of_string
+    Jsont.map ~kind:"Create_body_filters_item_operator" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_result_item_filters_item_value_item = struct
+module Create_body_filters_item_value_item = struct
   type t =
     | String of string
     | Number of float
@@ -104,27 +104,26 @@ module List_result_item_filters_item_value_item = struct
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
       | Other j -> j
     in
-    Jsont.map ~kind:"List_result_item_filters_item_value_item" ~dec ~enc
-      Jsont.json
+    Jsont.map ~kind:"Create_body_filters_item_value_item" ~dec ~enc Jsont.json
 end
 
-module List_result_item_filters_item = struct
+module Create_body_filters_item = struct
   type t = {
-    key : List_result_item_filters_item_key.t;
-    operator : List_result_item_filters_item_operator.t;
-    value : List_result_item_filters_item_value_item.t list;
+    key : Create_body_filters_item_key.t;
+    operator : Create_body_filters_item_operator.t;
+    value : Create_body_filters_item_value_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_filters_item"
-      (fun key operator value -> { key; operator; value })
-    |> Jsont.Object.mem "key" List_result_item_filters_item_key.jsont
+    Jsont.Object.map ~kind:"Create_body_filters_item" (fun key operator value ->
+        { key; operator; value })
+    |> Jsont.Object.mem "key" Create_body_filters_item_key.jsont
          ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "operator" List_result_item_filters_item_operator.jsont
+    |> Jsont.Object.mem "operator" Create_body_filters_item_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "value"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_item_filters_item_value_item.jsont))
+            (Jsont.list Create_body_filters_item_value_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -136,7 +135,7 @@ module List_result_item = struct
   type t = {
     created_at : Ptime.t option;
     enable : bool;
-    filters : List_result_item_filters_item.t list;
+    filters : Create_body_filters_item.t list;
     gateway_id : string;
     id : string;
     modified_at : Ptime.t option;
@@ -155,7 +154,7 @@ module List_result_item = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enable)
     |> Jsont.Object.mem "filters"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_item_filters_item.jsont))
+            (Jsont.list Create_body_filters_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "gateway_id"
@@ -178,7 +177,7 @@ end
 module Create_body = struct
   type t = {
     enable : bool;
-    filters : List_result_item_filters_item.t list;
+    filters : Create_body_filters_item.t list;
     name : string;
   }
 
@@ -189,7 +188,7 @@ module Create_body = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enable)
     |> Jsont.Object.mem "filters"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_item_filters_item.jsont))
+            (Jsont.list Create_body_filters_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -203,7 +202,7 @@ module Create_result = struct
   type t = {
     created_at : Ptime.t option;
     enable : bool;
-    filters : List_result_item_filters_item.t list;
+    filters : Create_body_filters_item.t list;
     gateway_id : string;
     id : string;
     modified_at : Ptime.t option;
@@ -222,7 +221,7 @@ module Create_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enable)
     |> Jsont.Object.mem "filters"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_item_filters_item.jsont))
+            (Jsont.list Create_body_filters_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "gateway_id"

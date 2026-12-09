@@ -50,7 +50,7 @@ module New_data_class : sig
   type t = {
     data_tags : string list;
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     expression : string;
     name : string;
     sensitivity_levels : Sensitivity_level_ref.t list;
@@ -61,7 +61,7 @@ module New_data_class : sig
 
   val make :
     data_tags:string list ->
-    ?description:string option ->
+    ?description:string ->
     expression:string ->
     name:string ->
     sensitivity_levels:Sensitivity_level_ref.t list ->
@@ -74,26 +74,26 @@ end
 module Data_class_update : sig
   type t = {
     data_tags : string list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with data_tags = Some None }]. *)
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     expression : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expression = Some None }]. *)
     name : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     sensitivity_levels : Sensitivity_level_ref.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with sensitivity_levels = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?data_tags:string list option ->
-    ?description:string option ->
-    ?expression:string option ->
-    ?name:string option ->
-    ?sensitivity_levels:Sensitivity_level_ref.t list option ->
+    ?data_tags:string list ->
+    ?description:string ->
+    ?expression:string ->
+    ?name:string ->
+    ?sensitivity_levels:Sensitivity_level_ref.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

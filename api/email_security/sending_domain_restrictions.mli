@@ -87,7 +87,7 @@ module Create_sending_domain_restriction : sig
     comments : string option option;
         (** Example: [Enforce TLS for all mail from this domain].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     domain : string option;
         (** Domain that requires TLS enforcement.
@@ -114,7 +114,7 @@ Example: [2014-01-01T05:20:00.12345Z].
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
     ?domain:string ->
     ?exclude:string list ->
@@ -173,7 +173,7 @@ module Update_sending_domain_restriction : sig
     comments : string option option;
         (** Example: [Enforce TLS for all mail from this domain].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     domain : string option;
         (** Domain that requires TLS enforcement.
@@ -200,7 +200,7 @@ Example: [2014-01-01T05:20:00.12345Z].
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
     ?domain:string ->
     ?exclude:string list ->

@@ -362,8 +362,7 @@ module Create_prefix_delete_job_request = struct
   let make ~prefix () = { prefix }
 end
 
-module Create_storage_class_migration_job_request_destination_storage_class =
-struct
+module Create_storage_class_migration_job_request_source_storage_class = struct
   type t = Standard | Infrequent_access | Other of string
 
   let of_string = function
@@ -378,19 +377,16 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Create_storage_class_migration_job_request_destination_storage_class"
+      ~kind:"Create_storage_class_migration_job_request_source_storage_class"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Create_storage_class_migration_job_request = struct
   type t = {
     destination_storage_class :
-      Create_storage_class_migration_job_request_destination_storage_class.t
-      option;
+      Create_storage_class_migration_job_request_source_storage_class.t option;
     source_storage_class :
-      Create_storage_class_migration_job_request_destination_storage_class.t
-      option;
+      Create_storage_class_migration_job_request_source_storage_class.t option;
   }
 
   let jsont =
@@ -399,13 +395,13 @@ module Create_storage_class_migration_job_request = struct
         { destination_storage_class; source_storage_class })
     |> Jsont.Object.mem "destinationStorageClass"
          (Jsont.option
-            Create_storage_class_migration_job_request_destination_storage_class
+            Create_storage_class_migration_job_request_source_storage_class
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.destination_storage_class)
     |> Jsont.Object.mem "sourceStorageClass"
          (Jsont.option
-            Create_storage_class_migration_job_request_destination_storage_class
+            Create_storage_class_migration_job_request_source_storage_class
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_storage_class)

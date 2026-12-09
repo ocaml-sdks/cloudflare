@@ -21,9 +21,9 @@ module S3_source_schema : sig
     endpoint : string option option;
         (** Custom S3-compatible endpoint that must use https://.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with endpoint = Some None }]. *)
     region : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with region = Some None }]. *)
     secret : S3_like_creds_schema.t;
   }
 
@@ -31,8 +31,8 @@ module S3_source_schema : sig
   (** JSON codec. *)
 
   val make :
-    ?endpoint:string option ->
-    ?region:string option ->
+    ?endpoint:string ->
+    ?region:string ->
     secret:S3_like_creds_schema.t ->
     unit ->
     t
@@ -84,7 +84,7 @@ end
 module R2_source_schema : sig
   type t = {
     jurisdiction : Jurisdiction.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with jurisdiction = Some None }]. *)
     secret : S3_like_creds_schema.t;
   }
 
@@ -92,10 +92,7 @@ module R2_source_schema : sig
   (** JSON codec. *)
 
   val make :
-    ?jurisdiction:Jurisdiction.t option ->
-    secret:S3_like_creds_schema.t ->
-    unit ->
-    t
+    ?jurisdiction:Jurisdiction.t -> secret:S3_like_creds_schema.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -112,9 +109,9 @@ module Source_job_schema : sig
   type t = {
     bucket : string;
     keys : string list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with keys = Some None }]. *)
     path_prefix : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with path_prefix = Some None }]. *)
     vendor : case;  (** The member [vendor] selects the case. *)
   }
 
@@ -123,8 +120,8 @@ module Source_job_schema : sig
 
   val make :
     bucket:string ->
-    ?keys:string list option ->
-    ?path_prefix:string option ->
+    ?keys:string list ->
+    ?path_prefix:string ->
     vendor:case ->
     unit ->
     t
@@ -169,9 +166,9 @@ module R2_target_schema : sig
   type t = {
     bucket : string;
     jurisdiction : Jurisdiction.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with jurisdiction = Some None }]. *)
     secret : S3_like_creds_schema.t;
-    vendor : string;
+    vendor : string;  (** Always ["r2"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -179,9 +176,8 @@ module R2_target_schema : sig
 
   val make :
     bucket:string ->
-    ?jurisdiction:Jurisdiction.t option ->
+    ?jurisdiction:Jurisdiction.t ->
     secret:S3_like_creds_schema.t ->
-    vendor:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

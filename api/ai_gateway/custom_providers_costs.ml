@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_result_item_model_rule = struct
+module List_model_rule = struct
   type t = Equals | Starts_with | Contains | Other of string
 
   let of_string = function
@@ -18,8 +18,7 @@ module List_result_item_model_rule = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_model_rule" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"List_model_rule" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_result_item = struct
@@ -33,7 +32,7 @@ module List_result_item = struct
     enable : bool option;
     id : string;
     model : string;
-    model_rule : List_result_item_model_rule.t option;
+    model_rule : List_model_rule.t option;
     modified_at : Ptime.t option;
     token_pricing : string option;
     weight : int option;
@@ -97,8 +96,7 @@ module List_result_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "model_rule"
-         (Jsont.option List_result_item_model_rule.jsont)
+    |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model_rule)
     |> Jsont.Object.mem "modified_at"
@@ -246,7 +244,7 @@ module Create_body = struct
     cost_type : string option;
     enable : bool option;
     model : string;
-    model_rule : List_result_item_model_rule.t option;
+    model_rule : List_model_rule.t option;
     token_pricing : Create_body_token_pricing.t option;
   }
 
@@ -289,8 +287,7 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.enable)
     |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "model_rule"
-         (Jsont.option List_result_item_model_rule.jsont)
+    |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model_rule)
     |> Jsont.Object.mem "token_pricing"
@@ -324,7 +321,7 @@ module Create_result = struct
     enable : bool option;
     id : string;
     model : string;
-    model_rule : List_result_item_model_rule.t option;
+    model_rule : List_model_rule.t option;
     modified_at : Ptime.t option;
     token_pricing : string option;
     weight : int option;
@@ -388,8 +385,7 @@ module Create_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "model" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "model_rule"
-         (Jsont.option List_result_item_model_rule.jsont)
+    |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model_rule)
     |> Jsont.Object.mem "modified_at"
@@ -433,7 +429,7 @@ module Update_body = struct
     cost_type : string option;
     enable : bool option;
     model : string option;
-    model_rule : List_result_item_model_rule.t option;
+    model_rule : List_model_rule.t option;
     token_pricing : Create_body_token_pricing.t option;
   }
 
@@ -464,8 +460,7 @@ module Update_body = struct
     |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model)
-    |> Jsont.Object.mem "model_rule"
-         (Jsont.option List_result_item_model_rule.jsont)
+    |> Jsont.Object.mem "model_rule" (Jsont.option List_model_rule.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model_rule)
     |> Jsont.Object.mem "token_pricing"
@@ -500,8 +495,8 @@ let list ~account_id ?page ?per_page ?enable ?account_provider_id ?model_rule
            Cloudflare_runtime.Query.opt "enable" Stdlib.string_of_bool enable;
            Cloudflare_runtime.Query.opt "account_provider_id" Stdlib.Fun.id
              account_provider_id;
-           Cloudflare_runtime.Query.opt "model_rule"
-             List_result_item_model_rule.to_string model_rule;
+           Cloudflare_runtime.Query.opt "model_rule" List_model_rule.to_string
+             model_rule;
            Cloudflare_runtime.Query.opt "cost_type" Stdlib.Fun.id cost_type;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
          ])

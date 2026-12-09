@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** [default] for Cloudforce One managed skills (read-only), [custom] for account skills. *)
-module List_result_skills_item_source : sig
+module Create_result_source : sig
   type t =
     | Default
     | Custom
@@ -33,7 +33,7 @@ module List_result_skills_item : sig
     output_schema : string option;
         (** JSON-encoded JSON Schema the skill output must satisfy. *)
     prompt : string;
-    source : List_result_skills_item_source.t;
+    source : Create_result_source.t;
         (** [default] for Cloudforce One managed skills (read-only), [custom] for account skills. *)
     type_ : string;  (** Example: [summary]. *)
     updated_at : string;
@@ -50,7 +50,7 @@ module List_result_skills_item : sig
     name:string ->
     ?output_schema:string ->
     prompt:string ->
-    source:List_result_skills_item_source.t ->
+    source:Create_result_source.t ->
     type_:string ->
     updated_at:string ->
     unit ->
@@ -141,7 +141,7 @@ module Create_result : sig
     output_schema : string option;
         (** JSON-encoded JSON Schema the skill output must satisfy. *)
     prompt : string;
-    source : List_result_skills_item_source.t;
+    source : Create_result_source.t;
         (** [default] for Cloudforce One managed skills (read-only), [custom] for account skills. *)
     type_ : string;  (** Example: [summary]. *)
     updated_at : string;
@@ -158,7 +158,7 @@ module Create_result : sig
     name:string ->
     ?output_schema:string ->
     prompt:string ->
-    source:List_result_skills_item_source.t ->
+    source:Create_result_source.t ->
     type_:string ->
     updated_at:string ->
     unit ->

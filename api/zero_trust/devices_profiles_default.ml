@@ -536,7 +536,8 @@ module Exclude_split_tunnel_with_address_request = struct
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~address ?description () = { address; description }
+  let make ~address ?description () =
+    { address; description = Stdlib.Option.map Stdlib.Option.some description }
 end
 
 module Exclude_split_tunnel_with_host_request = struct
@@ -552,7 +553,8 @@ module Exclude_split_tunnel_with_host_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ~host () = { description; host }
+  let make ?description ~host () =
+    { description = Stdlib.Option.map Stdlib.Option.some description; host }
 end
 
 module Split_tunnel_request = struct
@@ -605,7 +607,8 @@ module Include_split_tunnel_with_address_request = struct
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~address ?description () = { address; description }
+  let make ~address ?description () =
+    { address; description = Stdlib.Option.map Stdlib.Option.some description }
 end
 
 module Include_split_tunnel_with_host_request = struct
@@ -621,7 +624,8 @@ module Include_split_tunnel_with_host_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ~host () = { description; host }
+  let make ?description ~host () =
+    { description = Stdlib.Option.map Stdlib.Option.some description; host }
 end
 
 module Split_tunnel_include_request = struct
@@ -839,10 +843,12 @@ module Update_body = struct
       enable_netbt;
       exclude;
       exclude_office_ips;
-      global_acceleration;
+      global_acceleration =
+        Stdlib.Option.map Stdlib.Option.some global_acceleration;
       include_;
-      lan_allow_minutes;
-      lan_allow_subnet_size;
+      lan_allow_minutes = Stdlib.Option.map Stdlib.Option.some lan_allow_minutes;
+      lan_allow_subnet_size =
+        Stdlib.Option.map Stdlib.Option.some lan_allow_subnet_size;
       register_interface_ip_with_dns;
       sccm_vpn_boundary_support;
       service_mode_v2;
@@ -850,7 +856,7 @@ module Update_body = struct
       switch_locked;
       tunnel_protocol;
       uninstall_protection;
-      virtual_networks;
+      virtual_networks = Stdlib.Option.map Stdlib.Option.some virtual_networks;
     }
 end
 

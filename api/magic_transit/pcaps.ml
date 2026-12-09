@@ -361,8 +361,15 @@ module Pcaps_request_simple = struct
     |> Jsont.Object.mem "type" Pcaps_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?filter_v1 ?offset_time ~packet_limit ~system ~time_limit ~type_ () =
-    { filter_v1; offset_time; packet_limit; system; time_limit; type_ }
+  let make ?filter_v1 ?offset_time ~packet_limit ~time_limit ~type_ () =
+    {
+      filter_v1;
+      offset_time;
+      packet_limit;
+      system = "magic-transit";
+      time_limit;
+      type_;
+    }
 end
 
 module Pcaps_request_full = struct
@@ -422,14 +429,14 @@ module Pcaps_request_full = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?byte_limit ~colo_name ~destination_conf ?filter_v1 ?packet_limit
-      ~system ~time_limit ~type_ () =
+      ~time_limit ~type_ () =
     {
       byte_limit;
       colo_name;
       destination_conf;
       filter_v1;
       packet_limit;
-      system;
+      system = "magic-transit";
       time_limit;
       type_;
     }

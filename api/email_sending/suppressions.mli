@@ -175,7 +175,7 @@ Example: [user@example.com]. *)
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     note : string option;
         (** Advisory note for this suppression. Not enforced or validated beyond length.
 
@@ -191,7 +191,7 @@ Example: [{"type":"sending_domain","value":"mail.example.com"}]. *)
 
   val make :
     email:string ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     ?note:string ->
     ?scope:Create_body_scope.t ->
     unit ->
@@ -231,7 +231,7 @@ Example: [user@example.com]. *)
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     note : string option;
         (** Advisory note for this suppression. Not enforced or validated beyond length.
 
@@ -247,7 +247,7 @@ Example: [{"type":"sending_domain","value":"mail.example.com"}]. *)
 
   val make :
     email:string ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     ?note:string ->
     ?scope:Create_body_scope.t ->
     unit ->
@@ -441,7 +441,7 @@ module Edit_body : sig
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     note : string option;
         (** Replacement advisory note. Send an empty string to clear it; omit to leave it unchanged.
 
@@ -456,7 +456,7 @@ Example: [{"type":"account"}]. *)
   (** JSON codec. *)
 
   val make :
-    ?expires_at:Ptime.t option -> ?note:string -> ?scope:Jsont.json -> unit -> t
+    ?expires_at:Ptime.t -> ?note:string -> ?scope:Jsont.json -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -13,7 +13,8 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.search_engine_crawler_bypass)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~search_engine_crawler_bypass () = { search_engine_crawler_bypass }
+  let make ?(search_engine_crawler_bypass = false) () =
+    { search_engine_crawler_bypass }
 end
 
 module Zone_settings = struct

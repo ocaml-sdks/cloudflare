@@ -27,7 +27,7 @@ end
 module Create_body : sig
   type t = {
     default : Jsont.json option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default = Some None }]. *)
     name : string;
     required : bool option;
     type_ : Create_body_type.t;
@@ -37,7 +37,7 @@ module Create_body : sig
   (** JSON codec. *)
 
   val make :
-    ?default:Jsont.json option ->
+    ?default:Jsont.json ->
     name:string ->
     ?required:bool ->
     type_:Create_body_type.t ->

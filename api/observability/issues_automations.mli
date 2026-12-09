@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [scope] member of {!List_result_automations_item.t}. *)
-module List_result_automations_item_scope : sig
+module Create_result_automation_scope : sig
   type t =
     | Account
     | Service
@@ -22,7 +22,7 @@ module List_result_automations_item_scope : sig
 end
 
 (** Type of the [triggerType] member of {!List_result_automations_item.t}. *)
-module List_result_automations_item_trigger_type : sig
+module Create_result_automation_trigger_type : sig
   type t =
     | Occurrence_threshold
     | Recurrence_after_inactivity
@@ -49,11 +49,11 @@ module List_result_automations_item : sig
     inactivity_seconds : float option;
     name : string;
     revision : float;
-    scope : List_result_automations_item_scope.t;
+    scope : Create_result_automation_scope.t;
     service : string option;
     service_type : string option;
     threshold : float option;
-    trigger_type : List_result_automations_item_trigger_type.t;
+    trigger_type : Create_result_automation_trigger_type.t;
     updated : float;
     updated_by_user_id : string option;
   }
@@ -70,11 +70,11 @@ module List_result_automations_item : sig
     ?inactivity_seconds:float ->
     name:string ->
     revision:float ->
-    scope:List_result_automations_item_scope.t ->
+    scope:Create_result_automation_scope.t ->
     ?service:string ->
     ?service_type:string ->
     ?threshold:float ->
-    trigger_type:List_result_automations_item_trigger_type.t ->
+    trigger_type:Create_result_automation_trigger_type.t ->
     updated:float ->
     ?updated_by_user_id:string ->
     unit ->
@@ -130,11 +130,11 @@ module Create_result_automation : sig
     inactivity_seconds : float option;
     name : string;
     revision : float;
-    scope : List_result_automations_item_scope.t;
+    scope : Create_result_automation_scope.t;
     service : string option;
     service_type : string option;
     threshold : float option;
-    trigger_type : List_result_automations_item_trigger_type.t;
+    trigger_type : Create_result_automation_trigger_type.t;
     updated : float;
     updated_by_user_id : string option;
   }
@@ -151,11 +151,11 @@ module Create_result_automation : sig
     ?inactivity_seconds:float ->
     name:string ->
     revision:float ->
-    scope:List_result_automations_item_scope.t ->
+    scope:Create_result_automation_scope.t ->
     ?service:string ->
     ?service_type:string ->
     ?threshold:float ->
-    trigger_type:List_result_automations_item_trigger_type.t ->
+    trigger_type:Create_result_automation_trigger_type.t ->
     updated:float ->
     ?updated_by_user_id:string ->
     unit ->

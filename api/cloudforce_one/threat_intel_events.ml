@@ -464,7 +464,7 @@ module List_search_item_3 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~field ~value () = { field; op = "containsAny"; value }
 end
 
 module List_search_item_4_op = struct
@@ -533,7 +533,7 @@ module List_search_item_4 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "killChain"; op; value }
 end
 
 module List_search_item_5 = struct
@@ -557,7 +557,7 @@ module List_search_item_5 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "killChain"; op; value }
 end
 
 module List_search_item_6_value = struct
@@ -627,7 +627,7 @@ module List_search_item_6 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "hasChildren"; op; value }
 end
 
 module List_search_item_7 = struct
@@ -651,7 +651,7 @@ module List_search_item_7 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "hasChildren"; op; value }
 end
 
 module List_search_item = struct
@@ -981,8 +981,13 @@ module Create_body_source = struct
          ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~resource_id ~resource_type ~system ?title () =
-    { resource_id; resource_type; system; title }
+  let make ~resource_id ?title () =
+    {
+      resource_id;
+      resource_type = "article";
+      system = "threat-signals";
+      title = Stdlib.Option.map Stdlib.Option.some title;
+    }
 end
 
 module Create_body = struct
@@ -1102,7 +1107,7 @@ module Create_body = struct
       ?target_country ?target_industry ~tlp () =
     {
       account_id;
-      attacker;
+      attacker = Stdlib.Option.map Stdlib.Option.some attacker;
       attacker_country;
       category;
       dataset_id;
@@ -1454,7 +1459,7 @@ module Bulk_create_body_data_item = struct
       ?target_country ?target_industry ~tlp () =
     {
       account_id;
-      attacker;
+      attacker = Stdlib.Option.map Stdlib.Option.some attacker;
       attacker_country;
       category;
       dataset_id;
@@ -1757,7 +1762,7 @@ module Graphql_response = struct
   let make ?data ?errors () = { data; errors }
 end
 
-module Bulk_update_body_updates_raw = struct
+module Replace_body_raw = struct
   type t = {
     data : Jsont.json option option;
     source : string option;
@@ -1765,8 +1770,8 @@ module Bulk_update_body_updates_raw = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_update_body_updates_raw"
-      (fun data source tlp -> { data; source; tlp })
+    Jsont.Object.map ~kind:"Replace_body_raw" (fun data source tlp ->
+        { data; source; tlp })
     |> Jsont.Object.mem "data" (Cloudflare_runtime.nullable Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
@@ -1778,7 +1783,8 @@ module Bulk_update_body_updates_raw = struct
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?data ?source ?tlp () = { data; source; tlp }
+  let make ?data ?source ?tlp () =
+    { data = Stdlib.Option.map Stdlib.Option.some data; source; tlp }
 end
 
 module Bulk_update_body_updates = struct
@@ -1791,7 +1797,7 @@ module Bulk_update_body_updates = struct
     indicator : string option;
     indicator_type : string option;
     insight : string option;
-    raw : Bulk_update_body_updates_raw.t option;
+    raw : Replace_body_raw.t option;
     target_country : string option;
     target_industry : string option;
     tlp : string option;
@@ -1852,7 +1858,7 @@ module Bulk_update_body_updates = struct
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.insight)
-    |> Jsont.Object.mem "raw" (Jsont.option Bulk_update_body_updates_raw.jsont)
+    |> Jsont.Object.mem "raw" (Jsont.option Replace_body_raw.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "targetCountry" (Jsont.option Jsont.string)
@@ -1869,7 +1875,7 @@ module Bulk_update_body_updates = struct
   let make ?attacker ?attacker_country ?category ?created_at ?event ?indicator
       ?indicator_type ?insight ?raw ?target_country ?target_industry ?tlp () =
     {
-      attacker;
+      attacker = Stdlib.Option.map Stdlib.Option.some attacker;
       attacker_country;
       category;
       created_at;
@@ -1962,7 +1968,7 @@ module Replace_body = struct
     indicator : string option;
     indicator_type : string option;
     insight : string option;
-    raw : Bulk_update_body_updates_raw.t option;
+    raw : Replace_body_raw.t option;
     target_country : string option;
     target_industry : string option;
     tlp : string option;
@@ -2033,7 +2039,7 @@ module Replace_body = struct
     |> Jsont.Object.mem "insight" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.insight)
-    |> Jsont.Object.mem "raw" (Jsont.option Bulk_update_body_updates_raw.jsont)
+    |> Jsont.Object.mem "raw" (Jsont.option Replace_body_raw.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.raw)
     |> Jsont.Object.mem "targetCountry" (Jsont.option Jsont.string)
@@ -2051,7 +2057,7 @@ module Replace_body = struct
       ?event ?indicator ?indicator_type ?insight ?raw ?target_country
       ?target_industry ?tlp () =
     {
-      attacker;
+      attacker = Stdlib.Option.map Stdlib.Option.some attacker;
       attacker_country;
       category;
       created_at;

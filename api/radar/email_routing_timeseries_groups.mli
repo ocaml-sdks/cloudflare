@@ -269,7 +269,7 @@ module Agg_interval : sig
 end
 
 (** Type of the [dkim] parameter of {!val-arc}. *)
-module Arc_dkim_item : sig
+module Arc_spf_item : sig
   type t =
     | PASS
     | NONE
@@ -408,9 +408,9 @@ val arc :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
   ?format:Format.t ->
@@ -456,9 +456,9 @@ val dkim :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
   ?format:Format.t ->
@@ -504,9 +504,9 @@ val dmarc :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
   ?format:Format.t ->
@@ -552,10 +552,10 @@ val encrypted :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -600,10 +600,10 @@ val ip_version :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
-  ?spf:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
+  ?spf:Arc_spf_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
   ?format:Format.t ->
   unit ->
@@ -648,9 +648,9 @@ val spf :
   ?date_range:string list ->
   ?date_start:Ptime.t list ->
   ?date_end:Ptime.t list ->
-  ?arc:Arc_dkim_item.t list ->
-  ?dkim:Arc_dkim_item.t list ->
-  ?dmarc:Arc_dkim_item.t list ->
+  ?arc:Arc_spf_item.t list ->
+  ?dkim:Arc_spf_item.t list ->
+  ?dmarc:Arc_spf_item.t list ->
   ?ip_version:Arc_ip_version_item.t list ->
   ?encrypted:Arc_encrypted_item.t list ->
   ?format:Format.t ->

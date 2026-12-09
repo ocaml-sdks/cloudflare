@@ -44,8 +44,8 @@ module Override_code_create_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?device_id ~duration_hours ~scope ~type_ () =
-    { device_id; duration_hours; scope; type_ }
+  let make ?device_id ~duration_hours ~scope () =
+    { device_id; duration_hours; scope; type_ = "uninstall_protection" }
 end
 
 module Override_code = struct

@@ -132,42 +132,42 @@ module Edit_body : sig
 
 Example: [US].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with country = Some None }]. *)
     first_name : string option option;
         (** User's first name
 
 Example: [John].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with first_name = Some None }]. *)
     last_name : string option option;
         (** User's last name
 
 Example: [Appleseed].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with last_name = Some None }]. *)
     telephone : string option option;
         (** User's telephone number
 
 Example: [+1 123-123-1234].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with telephone = Some None }]. *)
     zipcode : string option option;
         (** The zipcode or postal code where the user lives.
 
 Example: [12345].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with zipcode = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?country:string option ->
-    ?first_name:string option ->
-    ?last_name:string option ->
-    ?telephone:string option ->
-    ?zipcode:string option ->
+    ?country:string ->
+    ?first_name:string ->
+    ?last_name:string ->
+    ?telephone:string ->
+    ?zipcode:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -122,8 +122,8 @@ module Create_body_with_action_timeout_goto_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [custom_ai] member of {!Create_body_with_action_timeout_json_options.t}. *)
-module Create_body_with_action_timeout_json_options_custom_ai_item : sig
+(** Type of the [custom_ai] member of {!Create_body_2_json_options.t}. *)
+module Create_body_2_json_options_custom_ai_item : sig
   type t = {
     authorization : string option;
         (** Authorization token for the AI model: [Bearer <token>]. Not needed for workers-ai models. *)
@@ -138,50 +138,46 @@ module Create_body_with_action_timeout_json_options_custom_ai_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [response_format] member of {!Create_body_with_action_timeout_json_options.t}. *)
-module Create_body_with_action_timeout_json_options_response_format : sig
+(** Type of the [response_format] member of {!Create_body_2_json_options.t}. *)
+module Create_body_2_json_options_response_format : sig
   type t = {
     json_schema : Jsont.json option option;
         (** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with json_schema = Some None }]. *)
     type_ : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?json_schema:Jsont.json option -> type_:string -> unit -> t
+  val make : ?json_schema:Jsont.json -> type_:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Options for JSON extraction. *)
-module Create_body_with_action_timeout_json_options : sig
+module Create_body_2_json_options : sig
   type t = {
-    custom_ai :
-      Create_body_with_action_timeout_json_options_custom_ai_item.t list option;
+    custom_ai : Create_body_2_json_options_custom_ai_item.t list option;
         (** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. *)
     prompt : string option;
-    response_format :
-      Create_body_with_action_timeout_json_options_response_format.t option;
+    response_format : Create_body_2_json_options_response_format.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?custom_ai:
-      Create_body_with_action_timeout_json_options_custom_ai_item.t list ->
+    ?custom_ai:Create_body_2_json_options_custom_ai_item.t list ->
     ?prompt:string ->
-    ?response_format:
-      Create_body_with_action_timeout_json_options_response_format.t ->
+    ?response_format:Create_body_2_json_options_response_format.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Additional options for the crawler. *)
-module Create_body_with_action_timeout_options : sig
+module Create_body_2_options : sig
   type t = {
     exclude_patterns : string list option;
         (** Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'. *)
@@ -287,14 +283,14 @@ module Create_body_with_action_timeout : sig
     formats : string list option;  (** Formats to return. Default is [html]. *)
     goto_options : Create_body_with_action_timeout_goto_options.t option;
         (** Check {{:https://pptr.dev/api/puppeteer.gotooptions} options}. *)
-    json_options : Create_body_with_action_timeout_json_options.t option;
+    json_options : Create_body_2_json_options.t option;
         (** Options for JSON extraction. *)
     limit : float option;  (** Maximum number of URLs to crawl. *)
     max_age : float option;
         (** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. *)
     modified_since : int option;
         (** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. *)
-    options : Create_body_with_action_timeout_options.t option;
+    options : Create_body_2_options.t option;
         (** Additional options for the crawler. *)
     reject_request_pattern : string list option;
         (** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. *)
@@ -335,11 +331,11 @@ module Create_body_with_action_timeout : sig
     ?emulate_media_type:string ->
     ?formats:string list ->
     ?goto_options:Create_body_with_action_timeout_goto_options.t ->
-    ?json_options:Create_body_with_action_timeout_json_options.t ->
+    ?json_options:Create_body_2_json_options.t ->
     ?limit:float ->
     ?max_age:float ->
     ?modified_since:int ->
-    ?options:Create_body_with_action_timeout_options.t ->
+    ?options:Create_body_2_options.t ->
     ?reject_request_pattern:string list ->
     ?reject_resource_types:string list ->
     ?render:bool ->
@@ -365,14 +361,14 @@ module Create_body_2 : sig
     depth : float option;
         (** Maximum number of levels deep the crawler will traverse from the starting URL. *)
     formats : string list option;  (** Formats to return. Default is [html]. *)
-    json_options : Create_body_with_action_timeout_json_options.t option;
+    json_options : Create_body_2_json_options.t option;
         (** Options for JSON extraction. *)
     limit : float option;  (** Maximum number of URLs to crawl. *)
     max_age : float option;
         (** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. *)
     modified_since : int option;
         (** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. *)
-    options : Create_body_with_action_timeout_options.t option;
+    options : Create_body_2_options.t option;
         (** Additional options for the crawler. *)
     render : bool;
         (** Whether to render the page or fetch static content. True by default. *)
@@ -389,11 +385,11 @@ module Create_body_2 : sig
     ?crawl_purposes:string list ->
     ?depth:float ->
     ?formats:string list ->
-    ?json_options:Create_body_with_action_timeout_json_options.t ->
+    ?json_options:Create_body_2_json_options.t ->
     ?limit:float ->
     ?max_age:float ->
     ?modified_since:int ->
-    ?options:Create_body_with_action_timeout_options.t ->
+    ?options:Create_body_2_options.t ->
     render:bool ->
     ?source:string ->
     url:string ->

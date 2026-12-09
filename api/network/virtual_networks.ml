@@ -35,7 +35,8 @@ module Virtual_network = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~comment ?created_at ?deleted_at ~id ~is_default_network ~name () =
+  let make ?(comment = "") ?created_at ?deleted_at ~id ~is_default_network ~name
+      () =
     { comment; created_at; deleted_at; id; is_default_network; name }
 end
 

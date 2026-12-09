@@ -63,7 +63,13 @@ module Google_tag_gateway_config = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~enabled ~endpoint ?hide_original_ip ~measurement_id ?set_up_tag () =
-    { enabled; endpoint; hide_original_ip; measurement_id; set_up_tag }
+    {
+      enabled;
+      endpoint;
+      hide_original_ip;
+      measurement_id;
+      set_up_tag = Stdlib.Option.map Stdlib.Option.some set_up_tag;
+    }
 end
 
 let get ~zone_id () =

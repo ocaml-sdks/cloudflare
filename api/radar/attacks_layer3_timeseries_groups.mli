@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. *)
-module Bitrate_result_meta_agg_interval : sig
+module Vector_result_meta_agg_interval : sig
   type t =
     | FIFTEEN_MINUTES
     | ONE_HOUR
@@ -25,7 +25,7 @@ module Bitrate_result_meta_agg_interval : sig
 end
 
 (** Data source for annotations. *)
-module Bitrate_result_meta_confidence_info_annotations_item_data_source : sig
+module Vector_result_meta_confidence_info_annotations_item_data_source : sig
   type t =
     | ALL
     | AI_BOTS
@@ -65,7 +65,7 @@ module Bitrate_result_meta_confidence_info_annotations_item_data_source : sig
 end
 
 (** Event type for annotations. *)
-module Bitrate_result_meta_confidence_info_annotations_item_event_type : sig
+module Vector_result_meta_confidence_info_annotations_item_event_type : sig
   type t =
     | GENERAL
     | OUTAGE
@@ -85,15 +85,15 @@ module Bitrate_result_meta_confidence_info_annotations_item_event_type : sig
 end
 
 (** Annotation associated with the result (e.g. outage or other type of event). *)
-module Bitrate_result_meta_confidence_info_annotations_item : sig
+module Vector_result_meta_confidence_info_annotations_item : sig
   type t = {
     data_source :
-      Bitrate_result_meta_confidence_info_annotations_item_data_source.t;
+      Vector_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
     end_date : Ptime.t option;
     event_type :
-      Bitrate_result_meta_confidence_info_annotations_item_event_type.t;
+      Vector_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
@@ -107,10 +107,10 @@ module Bitrate_result_meta_confidence_info_annotations_item : sig
 
   val make :
     data_source:
-      Bitrate_result_meta_confidence_info_annotations_item_data_source.t ->
+      Vector_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
     ?end_date:Ptime.t ->
-    event_type:Bitrate_result_meta_confidence_info_annotations_item_event_type.t ->
+    event_type:Vector_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
     ?start_date:Ptime.t ->
@@ -120,10 +120,10 @@ module Bitrate_result_meta_confidence_info_annotations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [confidenceInfo] member of {!Bitrate_result_meta.t}. *)
-module Bitrate_result_meta_confidence_info : sig
+(** Type of the [confidenceInfo] member of {!Vector_result_meta.t}. *)
+module Vector_result_meta_confidence_info : sig
   type t = {
-    annotations : Bitrate_result_meta_confidence_info_annotations_item.t list;
+    annotations : Vector_result_meta_confidence_info_annotations_item.t list;
     level : int;
         (** Provides an indication of how much confidence Cloudflare has in the data. *)
   }
@@ -132,15 +132,15 @@ module Bitrate_result_meta_confidence_info : sig
   (** JSON codec. *)
 
   val make :
-    annotations:Bitrate_result_meta_confidence_info_annotations_item.t list ->
+    annotations:Vector_result_meta_confidence_info_annotations_item.t list ->
     level:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [dateRange] member of {!Bitrate_result_meta.t}. *)
-module Bitrate_result_meta_date_range_item : sig
+(** Type of the [dateRange] member of {!Vector_result_meta.t}. *)
+module Vector_result_meta_date_range_item : sig
   type t = {
     end_time : Ptime.t option;
         (** Adjusted end of date range.
@@ -160,7 +160,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-module Bitrate_result_meta_normalization : sig
+module Vector_result_meta_normalization : sig
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -182,8 +182,8 @@ module Bitrate_result_meta_normalization : sig
   (** JSON codec. *)
 end
 
-(** Type of the [units] member of {!Bitrate_result_meta.t}. *)
-module Bitrate_result_meta_units_item : sig
+(** Type of the [units] member of {!Vector_result_meta.t}. *)
+module Vector_result_meta_units_item : sig
   type t = {
     name : string;  (** Example: [*]. *)
     value : string;  (** Example: [requests]. *)
@@ -197,16 +197,16 @@ module Bitrate_result_meta_units_item : sig
 end
 
 (** Metadata for the results. *)
-module Bitrate_result_meta : sig
+module Vector_result_meta : sig
   type t = {
-    agg_interval : Bitrate_result_meta_agg_interval.t;
+    agg_interval : Vector_result_meta_agg_interval.t;
         (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. *)
-    confidence_info : Bitrate_result_meta_confidence_info.t;
-    date_range : Bitrate_result_meta_date_range_item.t list;
+    confidence_info : Vector_result_meta_confidence_info.t;
+    date_range : Vector_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
-    normalization : Bitrate_result_meta_normalization.t;
+    normalization : Vector_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-    units : Bitrate_result_meta_units_item.t list;
+    units : Vector_result_meta_units_item.t list;
         (** Measurement units for the results. *)
   }
 
@@ -214,12 +214,12 @@ module Bitrate_result_meta : sig
   (** JSON codec. *)
 
   val make :
-    agg_interval:Bitrate_result_meta_agg_interval.t ->
-    confidence_info:Bitrate_result_meta_confidence_info.t ->
-    date_range:Bitrate_result_meta_date_range_item.t list ->
+    agg_interval:Vector_result_meta_agg_interval.t ->
+    confidence_info:Vector_result_meta_confidence_info.t ->
+    date_range:Vector_result_meta_date_range_item.t list ->
     ?last_updated:Ptime.t ->
-    normalization:Bitrate_result_meta_normalization.t ->
-    units:Bitrate_result_meta_units_item.t list ->
+    normalization:Vector_result_meta_normalization.t ->
+    units:Vector_result_meta_units_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -254,7 +254,7 @@ end
 (** Response of {!val-bitrate}. *)
 module Bitrate_result : sig
   type t = {
-    meta : Bitrate_result_meta.t;  (** Metadata for the results. *)
+    meta : Vector_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Bitrate_result_serie_0.t;
   }
 
@@ -262,7 +262,7 @@ module Bitrate_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Bitrate_result_meta.t -> serie_0:Bitrate_result_serie_0.t -> unit -> t
+    meta:Vector_result_meta.t -> serie_0:Bitrate_result_serie_0.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -286,7 +286,7 @@ module Agg_interval : sig
 end
 
 (** Type of the [ipVersion] parameter of {!val-bitrate}, {!val-duration}, {!val-industry}, {!val-protocol}, {!val-vector} and {!val-vertical}. *)
-module Bitrate_ip_version_item : sig
+module Vector_ip_version_item : sig
   type t =
     | Ipv4
     | Ipv6
@@ -303,7 +303,7 @@ module Bitrate_ip_version_item : sig
 end
 
 (** Type of the [protocol] parameter of {!val-bitrate}, {!val-duration}, {!val-industry}, {!val-ip_version}, {!val-vector} and {!val-vertical}. *)
-module Bitrate_protocol_item : sig
+module Vector_protocol_item : sig
   type t =
     | UDP
     | TCP
@@ -403,7 +403,7 @@ end
 (** Response of {!val-duration}. *)
 module Duration_result : sig
   type t = {
-    meta : Bitrate_result_meta.t;  (** Metadata for the results. *)
+    meta : Vector_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Duration_result_serie_0.t;
   }
 
@@ -411,7 +411,7 @@ module Duration_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Bitrate_result_meta.t -> serie_0:Duration_result_serie_0.t -> unit -> t
+    meta:Vector_result_meta.t -> serie_0:Duration_result_serie_0.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -429,7 +429,7 @@ end
 (** Response of {!val-industry}. *)
 module Industry_result : sig
   type t = {
-    meta : Bitrate_result_meta.t;  (** Metadata for the results. *)
+    meta : Vector_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Industry_result_serie_0.t;
         (** Example: [{"Internet":["5.519081"],"timestamps":["2023-08-08T10:15:00Z"]}]. *)
   }
@@ -438,7 +438,7 @@ module Industry_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Bitrate_result_meta.t -> serie_0:Industry_result_serie_0.t -> unit -> t
+    meta:Vector_result_meta.t -> serie_0:Industry_result_serie_0.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -457,7 +457,7 @@ end
 (** Response of {!val-ip_version}. *)
 module Ip_version_result : sig
   type t = {
-    meta : Bitrate_result_meta.t;  (** Metadata for the results. *)
+    meta : Vector_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Ip_version_result_serie_0.t;
   }
 
@@ -465,7 +465,7 @@ module Ip_version_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Bitrate_result_meta.t ->
+    meta:Vector_result_meta.t ->
     serie_0:Ip_version_result_serie_0.t ->
     unit ->
     t
@@ -499,7 +499,7 @@ end
 (** Response of {!val-protocol}. *)
 module Protocol_result : sig
   type t = {
-    meta : Bitrate_result_meta.t;  (** Metadata for the results. *)
+    meta : Vector_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Protocol_result_serie_0.t;
   }
 
@@ -507,7 +507,7 @@ module Protocol_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Bitrate_result_meta.t -> serie_0:Protocol_result_serie_0.t -> unit -> t
+    meta:Vector_result_meta.t -> serie_0:Protocol_result_serie_0.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -525,7 +525,7 @@ end
 (** Response of {!val-vector}. *)
 module Vector_result : sig
   type t = {
-    meta : Bitrate_result_meta.t;  (** Metadata for the results. *)
+    meta : Vector_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Vector_result_serie_0.t;
         (** Example: [{"ACK Flood":["97.28898"],"timestamps":["2023-08-08T10:15:00Z"]}]. *)
   }
@@ -534,7 +534,7 @@ module Vector_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Bitrate_result_meta.t -> serie_0:Vector_result_serie_0.t -> unit -> t
+    meta:Vector_result_meta.t -> serie_0:Vector_result_serie_0.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -552,7 +552,7 @@ end
 (** Response of {!val-vertical}. *)
 module Vertical_result : sig
   type t = {
-    meta : Bitrate_result_meta.t;  (** Metadata for the results. *)
+    meta : Vector_result_meta.t;  (** Metadata for the results. *)
     serie_0 : Vertical_result_serie_0.t;
         (** Example: [{"Internet and Telecom":["5.519081"],"timestamps":["2023-08-08T10:15:00Z"]}]. *)
   }
@@ -561,7 +561,7 @@ module Vertical_result : sig
   (** JSON codec. *)
 
   val make :
-    meta:Bitrate_result_meta.t -> serie_0:Vertical_result_serie_0.t -> unit -> t
+    meta:Vector_result_meta.t -> serie_0:Vertical_result_serie_0.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -577,8 +577,8 @@ val bitrate :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Bitrate_ip_version_item.t list ->
-  ?protocol:Bitrate_protocol_item.t list ->
+  ?ip_version:Vector_ip_version_item.t list ->
+  ?protocol:Vector_protocol_item.t list ->
   ?normalization:Normalization.t ->
   ?direction:Direction.t ->
   ?format:Format.t ->
@@ -628,8 +628,8 @@ val duration :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Bitrate_ip_version_item.t list ->
-  ?protocol:Bitrate_protocol_item.t list ->
+  ?ip_version:Vector_ip_version_item.t list ->
+  ?protocol:Vector_protocol_item.t list ->
   ?normalization:Normalization.t ->
   ?direction:Direction.t ->
   ?format:Format.t ->
@@ -679,8 +679,8 @@ val industry :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Bitrate_ip_version_item.t list ->
-  ?protocol:Bitrate_protocol_item.t list ->
+  ?ip_version:Vector_ip_version_item.t list ->
+  ?protocol:Vector_protocol_item.t list ->
   ?normalization:Normalization.t ->
   ?direction:Direction.t ->
   ?limit_per_group:int ->
@@ -733,7 +733,7 @@ val ip_version :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?protocol:Bitrate_protocol_item.t list ->
+  ?protocol:Vector_protocol_item.t list ->
   ?normalization:Normalization.t ->
   ?direction:Direction.t ->
   ?format:Format.t ->
@@ -781,7 +781,7 @@ val protocol :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Bitrate_ip_version_item.t list ->
+  ?ip_version:Vector_ip_version_item.t list ->
   ?normalization:Normalization.t ->
   ?direction:Direction.t ->
   ?format:Format.t ->
@@ -829,8 +829,8 @@ val vector :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Bitrate_ip_version_item.t list ->
-  ?protocol:Bitrate_protocol_item.t list ->
+  ?ip_version:Vector_ip_version_item.t list ->
+  ?protocol:Vector_protocol_item.t list ->
   ?normalization:Normalization.t ->
   ?direction:Direction.t ->
   ?limit_per_group:int ->
@@ -883,8 +883,8 @@ val vertical :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?ip_version:Bitrate_ip_version_item.t list ->
-  ?protocol:Bitrate_protocol_item.t list ->
+  ?ip_version:Vector_ip_version_item.t list ->
+  ?protocol:Vector_protocol_item.t list ->
   ?normalization:Normalization.t ->
   ?direction:Direction.t ->
   ?limit_per_group:int ->

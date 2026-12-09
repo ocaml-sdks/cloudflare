@@ -16,7 +16,7 @@ Example: [true]. *)
 
 Example: [0.1].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with head_sampling_rate = Some None }]. *)
     persist : bool option;
         (** Whether Agents observability data is persisted for the Worker.
 
@@ -27,11 +27,7 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool ->
-    ?head_sampling_rate:float option ->
-    ?persist:bool ->
-    unit ->
-    t
+    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -67,7 +63,7 @@ Example: [true]. *)
 
 Example: [0.1].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with head_sampling_rate = Some None }]. *)
     invocation_logs : bool;
         (** Whether {{:https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs} invocation logs} are enabled for the Worker.
 
@@ -84,7 +80,7 @@ Example: [true]. *)
   val make :
     ?destinations:string list ->
     enabled:bool ->
-    ?head_sampling_rate:float option ->
+    ?head_sampling_rate:float ->
     invocation_logs:bool ->
     ?persist:bool ->
     unit ->
@@ -125,7 +121,7 @@ Example: [true]. *)
 
 Example: [0.1].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with head_sampling_rate = Some None }]. *)
     persist : bool option;
         (** Whether trace persistence is enabled for the Worker.
 
@@ -135,7 +131,7 @@ Example: [true]. *)
       option;
         (** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with propagation_policy = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -144,10 +140,10 @@ Example: [true]. *)
   val make :
     ?destinations:string list ->
     ?enabled:bool ->
-    ?head_sampling_rate:float option ->
+    ?head_sampling_rate:float ->
     ?persist:bool ->
     ?propagation_policy:
-      Script_settings_item_observability_traces_propagation_policy.t option ->
+      Script_settings_item_observability_traces_propagation_policy.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -159,7 +155,7 @@ module Script_settings_item_observability : sig
     agents : Script_settings_item_observability_agents.t option option;
         (** Agents observability settings for the Worker.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agents = Some None }]. *)
     enabled : bool;
         (** Whether observability is enabled for the Worker.
 
@@ -169,15 +165,15 @@ Example: [true]. *)
 
 Example: [0.1].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with head_sampling_rate = Some None }]. *)
     issues : Script_settings_item_observability_issues.t option option;
         (** Real-time Issues settings for the Worker.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with issues = Some None }]. *)
     logs : Script_settings_item_observability_logs.t option option;
         (** Log settings for the Worker.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with logs = Some None }]. *)
     redact_query_string : bool option;
         (** Whether query strings are removed from request URLs in logs and traces.
 
@@ -185,20 +181,20 @@ Example: [false]. *)
     traces : Script_settings_item_observability_traces.t option option;
         (** Trace settings for the Worker.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with traces = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?agents:Script_settings_item_observability_agents.t option ->
+    ?agents:Script_settings_item_observability_agents.t ->
     enabled:bool ->
-    ?head_sampling_rate:float option ->
-    ?issues:Script_settings_item_observability_issues.t option ->
-    ?logs:Script_settings_item_observability_logs.t option ->
+    ?head_sampling_rate:float ->
+    ?issues:Script_settings_item_observability_issues.t ->
+    ?logs:Script_settings_item_observability_logs.t ->
     ?redact_query_string:bool ->
-    ?traces:Script_settings_item_observability_traces.t option ->
+    ?traces:Script_settings_item_observability_traces.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -241,7 +237,7 @@ Example: [false]. *)
     tail_consumers : Tail_consumers_script.t list option option;
         (** List of Workers that will consume logs from the attached Worker.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tail_consumers = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -251,7 +247,7 @@ Example: [false]. *)
     ?logpush:bool ->
     ?observability:Script_settings_item_observability.t ->
     ?tags:string list ->
-    ?tail_consumers:Tail_consumers_script.t list option ->
+    ?tail_consumers:Tail_consumers_script.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

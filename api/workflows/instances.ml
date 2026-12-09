@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_item_status = struct
+module List_status = struct
   type t =
     | Queued
     | Running
@@ -40,8 +40,7 @@ module List_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_item_trigger_source = struct
@@ -75,7 +74,7 @@ module List_item = struct
     id : string;
     modified_on : Ptime.t option;
     started_on : Ptime.t option;
-    status : List_item_status.t;
+    status : List_status.t;
     trigger_source : List_item_trigger_source.t option;
     version_id : string;
     workflow_id : string;
@@ -123,7 +122,7 @@ module List_item = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.started_on)
-    |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "trigger_source"
          (Jsont.option List_item_trigger_source.jsont)
@@ -316,7 +315,7 @@ end
 module Create_result = struct
   type t = {
     id : string;
-    status : List_item_status.t;
+    status : List_status.t;
     trigger_source : List_item_trigger_source.t option;
     version_id : string;
     workflow_id : string;
@@ -328,7 +327,7 @@ module Create_result = struct
         { id; status; trigger_source; version_id; workflow_id })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "trigger_source"
          (Jsont.option List_item_trigger_source.jsont)
@@ -675,8 +674,8 @@ module Get_result_steps_item_2 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?end_ ?error ~finished ~name ?start ~type_ () =
-    { end_; error; finished; name; start; type_ }
+  let make ?end_ ?error ~finished ~name ?start () =
+    { end_; error; finished; name; start; type_ = "sleep" }
 end
 
 module Get_result_steps_item_with_trigger_trigger = struct
@@ -708,7 +707,7 @@ module Get_result_steps_item_with_trigger = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~trigger ~type_ () = { trigger; type_ }
+  let make ~trigger () = { trigger; type_ = "termination" }
 end
 
 module Get_result_steps_item_with_event_type = struct
@@ -751,8 +750,17 @@ module Get_result_steps_item_with_event_type = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?end_ ?error ?event_type ~finished ~name ?output ?start ~type_ () =
-    { end_; error; event_type; finished; name; output; start; type_ }
+  let make ?end_ ?error ?event_type ~finished ~name ?output ?start () =
+    {
+      end_;
+      error;
+      event_type;
+      finished;
+      name;
+      output;
+      start;
+      type_ = "waitForEvent";
+    }
 end
 
 module Get_result_steps_item = struct
@@ -859,7 +867,7 @@ module Get_result = struct
     rollback : Get_result_rollback.t option;
     schedule : Get_result_schedule.t option;
     start : Ptime.t option;
-    status : List_item_status.t;
+    status : List_status.t;
     step_count : int64;
     steps : Get_result_steps_item.t list;
     success : bool option;
@@ -923,7 +931,7 @@ module Get_result = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start)
-    |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "step_count"
          (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
@@ -1037,8 +1045,7 @@ let list ~account_id ~workflow_name ?page ?per_page ?cursor ?direction ?status
            Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
            Cloudflare_runtime.Query.opt "direction" List_direction.to_string
              direction;
-           Cloudflare_runtime.Query.opt "status" List_item_status.to_string
-             status;
+           Cloudflare_runtime.Query.opt "status" List_status.to_string status;
            Cloudflare_runtime.Query.opt "date_start"
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt "date_end"

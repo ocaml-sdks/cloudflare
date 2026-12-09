@@ -16,7 +16,8 @@ module Get_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.skill_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~category_uuids ~skill_id () = { category_uuids; skill_id }
+  let make ~category_uuids () =
+    { category_uuids; skill_id = "default-tagging-skill" }
 end
 
 module Update_body = struct

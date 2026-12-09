@@ -50,8 +50,8 @@ module List_response_indicators_item_sources_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~resource_id ~resource_type ~system ?title () =
-    { resource_id; resource_type; system; title }
+  let make ~resource_id ?title () =
+    { resource_id; resource_type = "article"; system = "threat-signals"; title }
 end
 
 module List_response_indicators_item_tags_item = struct

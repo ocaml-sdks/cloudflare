@@ -96,7 +96,7 @@ module Create_result_elements_item_Conditional : sig
 end
 
 (** Type of the [outputs] member of {!Create_result_elements_item_Percentage.t}. *)
-module Create_result_elements_item_Percentage_outputs_value : sig
+module Create_result_elements_item_End_outputs_value : sig
   type t = { element_id : string }
 
   val jsont : t Jsont.t
@@ -110,7 +110,7 @@ end
 module Create_result_elements_item_Percentage : sig
   type t = {
     outputs :
-      Create_result_elements_item_Percentage_outputs_value.t
+      Create_result_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t;
   }
 
@@ -119,7 +119,7 @@ module Create_result_elements_item_Percentage : sig
 
   val make :
     outputs:
-      Create_result_elements_item_Percentage_outputs_value.t
+      Create_result_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t ->
     unit ->
     t
@@ -245,7 +245,7 @@ end
 module Create_result_elements_item_End : sig
   type t = {
     outputs :
-      Create_result_elements_item_Percentage_outputs_value.t
+      Create_result_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t;
   }
 
@@ -254,7 +254,7 @@ module Create_result_elements_item_End : sig
 
   val make :
     outputs:
-      Create_result_elements_item_Percentage_outputs_value.t
+      Create_result_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t ->
     unit ->
     t

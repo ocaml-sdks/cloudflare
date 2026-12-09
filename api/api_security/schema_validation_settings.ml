@@ -106,7 +106,9 @@ module Update_body = struct
       ?validation_override_mitigation_action () =
     {
       validation_default_mitigation_action;
-      validation_override_mitigation_action;
+      validation_override_mitigation_action =
+        Stdlib.Option.map Stdlib.Option.some
+          validation_override_mitigation_action;
     }
 end
 
@@ -141,7 +143,9 @@ module Global_setting_change_base = struct
       ?validation_override_mitigation_action () =
     {
       validation_default_mitigation_action;
-      validation_override_mitigation_action;
+      validation_override_mitigation_action =
+        Stdlib.Option.map Stdlib.Option.some
+          validation_override_mitigation_action;
     }
 end
 

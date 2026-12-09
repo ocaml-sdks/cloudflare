@@ -2,12 +2,11 @@
 
 [@@@warning "-30"]
 
-module List_result_traffic_anomalies_item_asn_details_location = struct
+module Get_result_traffic_anomaly_location_details = struct
   type t = { code : string; name : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_result_traffic_anomalies_item_asn_details_location"
+    Jsont.Object.map ~kind:"Get_result_traffic_anomaly_location_details"
       (fun code name -> { code; name })
     |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
@@ -18,21 +17,20 @@ module List_result_traffic_anomalies_item_asn_details_location = struct
   let make ~code ~name () = { code; name }
 end
 
-module List_result_traffic_anomalies_item_asn_details = struct
+module Get_result_traffic_anomaly_asn_details = struct
   type t = {
     asn : string;
-    location : List_result_traffic_anomalies_item_asn_details_location.t option;
+    location : Get_result_traffic_anomaly_location_details.t option;
     name : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_traffic_anomalies_item_asn_details"
+    Jsont.Object.map ~kind:"Get_result_traffic_anomaly_asn_details"
       (fun asn location name -> { asn; location; name })
     |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "location"
-         (Jsont.option
-            List_result_traffic_anomalies_item_asn_details_location.jsont)
+         (Jsont.option Get_result_traffic_anomaly_location_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
@@ -41,11 +39,11 @@ module List_result_traffic_anomalies_item_asn_details = struct
   let make ~asn ?location ?name () = { asn; location; name }
 end
 
-module List_result_traffic_anomalies_item_origin_details = struct
+module Get_result_traffic_anomaly_origin_details = struct
   type t = { name : string option; origin : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_traffic_anomalies_item_origin_details"
+    Jsont.Object.map ~kind:"Get_result_traffic_anomaly_origin_details"
       (fun name origin -> { name; origin })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
@@ -58,11 +56,10 @@ end
 
 module List_result_traffic_anomalies_item = struct
   type t = {
-    asn_details : List_result_traffic_anomalies_item_asn_details.t option;
+    asn_details : Get_result_traffic_anomaly_asn_details.t option;
     end_date : Ptime.t option;
-    location_details :
-      List_result_traffic_anomalies_item_asn_details_location.t option;
-    origin_details : List_result_traffic_anomalies_item_origin_details.t option;
+    location_details : Get_result_traffic_anomaly_location_details.t option;
+    origin_details : Get_result_traffic_anomaly_origin_details.t option;
     outage_id : string option;
     start_date : Ptime.t option;
     status : string;
@@ -98,18 +95,17 @@ module List_result_traffic_anomalies_item = struct
           visible_in_data_sources;
         })
     |> Jsont.Object.mem "asnDetails"
-         (Jsont.option List_result_traffic_anomalies_item_asn_details.jsont)
+         (Jsont.option Get_result_traffic_anomaly_asn_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.asn_details)
     |> Jsont.Object.mem "endDate"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "locationDetails"
-         (Jsont.option
-            List_result_traffic_anomalies_item_asn_details_location.jsont)
+         (Jsont.option Get_result_traffic_anomaly_location_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location_details)
     |> Jsont.Object.mem "originDetails"
-         (Jsont.option List_result_traffic_anomalies_item_origin_details.jsont)
+         (Jsont.option Get_result_traffic_anomaly_origin_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.origin_details)
     |> Jsont.Object.mem "outageId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.outage_id)
@@ -299,11 +295,10 @@ end
 
 module Get_result_traffic_anomaly = struct
   type t = {
-    asn_details : List_result_traffic_anomalies_item_asn_details.t option;
+    asn_details : Get_result_traffic_anomaly_asn_details.t option;
     end_date : Ptime.t option;
-    location_details :
-      List_result_traffic_anomalies_item_asn_details_location.t option;
-    origin_details : List_result_traffic_anomalies_item_origin_details.t option;
+    location_details : Get_result_traffic_anomaly_location_details.t option;
+    origin_details : Get_result_traffic_anomaly_origin_details.t option;
     outage_id : string option;
     start_date : Ptime.t option;
     status : string;
@@ -339,18 +334,17 @@ module Get_result_traffic_anomaly = struct
           visible_in_data_sources;
         })
     |> Jsont.Object.mem "asnDetails"
-         (Jsont.option List_result_traffic_anomalies_item_asn_details.jsont)
+         (Jsont.option Get_result_traffic_anomaly_asn_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.asn_details)
     |> Jsont.Object.mem "endDate"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "locationDetails"
-         (Jsont.option
-            List_result_traffic_anomalies_item_asn_details_location.jsont)
+         (Jsont.option Get_result_traffic_anomaly_location_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.location_details)
     |> Jsont.Object.mem "originDetails"
-         (Jsont.option List_result_traffic_anomalies_item_origin_details.jsont)
+         (Jsont.option Get_result_traffic_anomaly_origin_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.origin_details)
     |> Jsont.Object.mem "outageId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.outage_id)

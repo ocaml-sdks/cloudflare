@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_response_messages_item_attachments_item_origin = struct
+module Create_response_attachments_item_origin = struct
   type t = Cloudflare | Self | Other of string
 
   let of_string = function
@@ -16,11 +16,11 @@ module List_response_messages_item_attachments_item_origin = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_response_messages_item_attachments_item_origin"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_response_attachments_item_origin" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module List_response_messages_item_attachments_item_state = struct
+module Create_response_attachments_item_state = struct
   type t = Active | Expired | Revoked | Other of string
 
   let of_string = function
@@ -36,11 +36,11 @@ module List_response_messages_item_attachments_item_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_response_messages_item_attachments_item_state"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_response_attachments_item_state" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module List_response_messages_item_attachments_item = struct
+module Create_response_attachments_item = struct
   type t = {
     content_type : string;
     downloadable : bool;
@@ -48,12 +48,12 @@ module List_response_messages_item_attachments_item = struct
     file_size : int;
     id : string;
     is_cloudflare_team : bool;
-    origin : List_response_messages_item_attachments_item_origin.t;
-    state : List_response_messages_item_attachments_item_state.t;
+    origin : Create_response_attachments_item_origin.t;
+    state : Create_response_attachments_item_state.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_messages_item_attachments_item"
+    Jsont.Object.map ~kind:"Create_response_attachments_item"
       (fun
         content_type
         downloadable
@@ -89,11 +89,9 @@ module List_response_messages_item_attachments_item = struct
     |> Jsont.Object.mem "is_cloudflare_team"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_cloudflare_team)
-    |> Jsont.Object.mem "origin"
-         List_response_messages_item_attachments_item_origin.jsont
+    |> Jsont.Object.mem "origin" Create_response_attachments_item_origin.jsont
          ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "state"
-         List_response_messages_item_attachments_item_state.jsont
+    |> Jsont.Object.mem "state" Create_response_attachments_item_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -111,7 +109,7 @@ module List_response_messages_item_attachments_item = struct
     }
 end
 
-module List_response_messages_item_tlp = struct
+module Create_response_tlp = struct
   type t = Clear | Green | Amber | Amber_strict | Red | Other of string
 
   let of_string = function
@@ -131,20 +129,20 @@ module List_response_messages_item_tlp = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_response_messages_item_tlp" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_response_tlp" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module List_response_messages_item = struct
   type t = {
-    attachments : List_response_messages_item_attachments_item.t list;
+    attachments : Create_response_attachments_item.t list;
     content : string;
     created : string;
     id : int;
     is_cloudflare_team : bool;
     is_published : bool;
     published : string option;
-    tlp : List_response_messages_item_tlp.t;
+    tlp : Create_response_tlp.t;
     updated : string;
   }
 
@@ -174,7 +172,7 @@ module List_response_messages_item = struct
         })
     |> Jsont.Object.mem "attachments"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_response_messages_item_attachments_item.jsont))
+            (Jsont.list Create_response_attachments_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.attachments)
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -191,8 +189,8 @@ module List_response_messages_item = struct
          ~enc:(fun (r : t) -> r.is_published)
     |> Jsont.Object.mem "published" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.published)
-    |> Jsont.Object.mem "tlp" List_response_messages_item_tlp.jsont
-         ~enc:(fun (r : t) -> r.tlp)
+    |> Jsont.Object.mem "tlp" Create_response_tlp.jsont ~enc:(fun (r : t) ->
+        r.tlp)
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -327,14 +325,14 @@ end
 
 module Create_response = struct
   type t = {
-    attachments : List_response_messages_item_attachments_item.t list;
+    attachments : Create_response_attachments_item.t list;
     content : string;
     created : string;
     id : int;
     is_cloudflare_team : bool;
     is_published : bool;
     published : string option;
-    tlp : List_response_messages_item_tlp.t;
+    tlp : Create_response_tlp.t;
     updated : string;
   }
 
@@ -364,7 +362,7 @@ module Create_response = struct
         })
     |> Jsont.Object.mem "attachments"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_response_messages_item_attachments_item.jsont))
+            (Jsont.list Create_response_attachments_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.attachments)
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -381,8 +379,8 @@ module Create_response = struct
          ~enc:(fun (r : t) -> r.is_published)
     |> Jsont.Object.mem "published" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.published)
-    |> Jsont.Object.mem "tlp" List_response_messages_item_tlp.jsont
-         ~enc:(fun (r : t) -> r.tlp)
+    |> Jsont.Object.mem "tlp" Create_response_tlp.jsont ~enc:(fun (r : t) ->
+        r.tlp)
     |> Jsont.Object.mem "updated" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.updated)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

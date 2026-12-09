@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [settings] member of {!Worker_consumer_response.t}. *)
-module Worker_consumer_response_settings : sig
+module Worker_consumer_request_settings : sig
   type t = {
     batch_size : float option;
         (** The maximum number of messages to include in a batch.
@@ -50,7 +50,7 @@ module Worker_consumer_response : sig
         (** Name of a Worker
 
 Example: [my-consumer-worker]. *)
-    settings : Worker_consumer_response_settings.t option;
+    settings : Worker_consumer_request_settings.t option;
   }
 
   val jsont : t Jsont.t
@@ -58,14 +58,14 @@ Example: [my-consumer-worker]. *)
 
   val make :
     ?script_name:string ->
-    ?settings:Worker_consumer_response_settings.t ->
+    ?settings:Worker_consumer_request_settings.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [settings] member of {!Http_consumer_response.t}. *)
-module Http_consumer_response_settings : sig
+module Http_consumer_request_settings : sig
   type t = {
     batch_size : float option;
         (** The maximum number of messages to include in a batch.
@@ -100,12 +100,12 @@ end
 
 (** Members specific to [type = "http_pull"] in {!Consumer_response.t}. *)
 module Http_consumer_response : sig
-  type t = { settings : Http_consumer_response_settings.t option }
+  type t = { settings : Http_consumer_request_settings.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?settings:Http_consumer_response_settings.t -> unit -> t
+  val make : ?settings:Http_consumer_request_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -151,7 +151,7 @@ module Worker_consumer_request : sig
         (** Name of a Worker
 
 Example: [my-consumer-worker]. *)
-    settings : Worker_consumer_response_settings.t option;
+    settings : Worker_consumer_request_settings.t option;
   }
 
   val jsont : t Jsont.t
@@ -159,7 +159,7 @@ Example: [my-consumer-worker]. *)
 
   val make :
     script_name:string ->
-    ?settings:Worker_consumer_response_settings.t ->
+    ?settings:Worker_consumer_request_settings.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -167,12 +167,12 @@ end
 
 (** Members specific to [type = "http_pull"] in {!Consumer_request.t}. *)
 module Http_consumer_request : sig
-  type t = { settings : Http_consumer_response_settings.t option }
+  type t = { settings : Http_consumer_request_settings.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?settings:Http_consumer_response_settings.t -> unit -> t
+  val make : ?settings:Http_consumer_request_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

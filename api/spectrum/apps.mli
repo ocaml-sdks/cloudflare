@@ -292,7 +292,9 @@ Example: [off]. *)
     traffic_type : Traffic_type.t;
         (** Determines how data travels from the edge to your origin. When set to "direct", Spectrum will send traffic directly to your origin, and the application's type is derived from the [protocol]. When set to "http" or "https", Spectrum will apply Cloudflare's HTTP/HTTPS features as it sends traffic to your origin, and the application type matches this property exactly. When set to "worker", traffic is sent to the Worker specified by [origin_worker_id].
 
-Example: [direct]. *)
+Example: [direct].
+
+Default: ["direct"]. *)
     virtual_network_id : string option;
         (** Optional UUID of a virtual network for routing origin traffic through tunnel virtual networks.
 
@@ -320,7 +322,7 @@ Example: [aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee]. *)
     protocol:string ->
     ?proxy_protocol:Proxy_protocol.t ->
     ?tls:Tls.t ->
-    traffic_type:Traffic_type.t ->
+    ?traffic_type:Traffic_type.t ->
     ?virtual_network_id:string ->
     unit ->
     t

@@ -638,12 +638,12 @@ module Info_response_with_file_size : sig
 end
 
 module Info_response_with_format : sig
-  type t = { format : string }
+  type t = { format : string  (** Always ["image/svg+xml"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : format:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

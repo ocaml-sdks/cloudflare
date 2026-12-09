@@ -6,12 +6,12 @@
 
 (** Connection guardrails. Use [{ mode: 'readonly' }] to generate a view-only link. *)
 module Create_body_guardrails : sig
-  type t = { mode : string }
+  type t = { mode : string  (** Always ["readonly"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -61,12 +61,12 @@ end
 
 (** Connection guardrails applied to this link *)
 module Create_response_options_guardrails : sig
-  type t = { mode : string }
+  type t = { mode : string  (** Always ["readonly"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

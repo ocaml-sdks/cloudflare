@@ -19,13 +19,13 @@ end
 module Settings_request : sig
   type t = {
     default_asn : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_asn = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?default_asn:int option -> unit -> t
+  val make : ?default_asn:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

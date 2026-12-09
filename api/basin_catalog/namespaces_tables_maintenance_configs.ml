@@ -280,7 +280,8 @@ module Queue_maintenance_request = struct
          ~enc:(fun (r : t) -> r.request_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?request_id () = { request_id }
+  let make ?request_id () =
+    { request_id = Stdlib.Option.map Stdlib.Option.some request_id }
 end
 
 module Queue_maintenance_response = struct

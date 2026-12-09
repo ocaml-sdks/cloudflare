@@ -53,7 +53,9 @@ module Hyperdrive_planet_scale_integration : sig
     provider : string;
         (** The database integration provider used by this operation.
 
-Example: [planetscale]. *)
+Example: [planetscale].
+
+Always ["planetscale"]: [make] sets it. *)
     scheme : Hyperdrive_scheme.t;
         (** Specifies the URL scheme used to connect to your origin database. *)
   }
@@ -66,7 +68,6 @@ Example: [planetscale]. *)
     database_branch_name:string ->
     database_name:string ->
     organization_name:string ->
-    provider:string ->
     scheme:Hyperdrive_scheme.t ->
     unit ->
     t
@@ -301,20 +302,16 @@ module Hyperdrive_caching_create_disabled : sig
   type t = {
     disabled : bool;
     max_age : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_age = Some None }]. *)
     stale_while_revalidate : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with stale_while_revalidate = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    disabled:bool ->
-    ?max_age:int option ->
-    ?stale_while_revalidate:int option ->
-    unit ->
-    t
+    disabled:bool -> ?max_age:int -> ?stale_while_revalidate:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -327,24 +324,20 @@ module Hyperdrive_caching_create_enabled : sig
 
 Example: [60].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_age = Some None }]. *)
     stale_while_revalidate : int option option;
         (** Specify the number of seconds the cache may serve a stale response. Defaults to 15 seconds if not specified.
 
 Example: [15].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with stale_while_revalidate = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?disabled:bool ->
-    ?max_age:int option ->
-    ?stale_while_revalidate:int option ->
-    unit ->
-    t
+    ?disabled:bool -> ?max_age:int -> ?stale_while_revalidate:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -378,7 +371,7 @@ Maximum allowed: 20 for free tier accounts, 100 for paid tier accounts. If not s
 
 Example: [60]. *)
     integration : Jsont.json option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with integration = Some None }]. *)
     origin : Hyperdrive_origin_full.t;
         (** Combines database connection fields with exactly one supported network location. *)
   }
@@ -391,7 +384,7 @@ Example: [60]. *)
     ?mtls:Hyperdrive_mtls.t ->
     name:string ->
     ?origin_connection_limit:int ->
-    ?integration:Jsont.json option ->
+    ?integration:Jsont.json ->
     origin:Hyperdrive_origin_full.t ->
     unit ->
     t
@@ -417,7 +410,7 @@ Example: [60]. *)
     integration : Hyperdrive_planet_scale_integration.t;
         (** Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations. *)
     origin : Jsont.json option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with origin = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -429,7 +422,7 @@ Example: [60]. *)
     name:string ->
     ?origin_connection_limit:int ->
     integration:Hyperdrive_planet_scale_integration.t ->
-    ?origin:Jsont.json option ->
+    ?origin:Jsont.json ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

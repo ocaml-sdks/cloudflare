@@ -123,7 +123,7 @@ Example: [2024-01-15T08:30:00Z]. *)
 end
 
 (** Time range specification for reports and queries. Used to define the period of data to include in analysis. *)
-module Application_security_report_v1_input_time_range : sig
+module Application_security_report_v1_data_time_range : sig
   type t = {
     end_time : Ptime.t option;
         (** End timestamp for the time range (exclusive). Must be after start_time. Accepts ISO 8601 date strings or Date objects.
@@ -145,7 +145,7 @@ end
 (** Input parameters required to generate an Application Security Report V1 *)
 module Application_security_report_v1_input : sig
   type t = {
-    time_range : Application_security_report_v1_input_time_range.t;
+    time_range : Application_security_report_v1_data_time_range.t;
         (** Time range specification for reports and queries. Used to define the period of data to include in analysis. *)
   }
 
@@ -153,13 +153,12 @@ module Application_security_report_v1_input : sig
   (** JSON codec. *)
 
   val make :
-    time_range:Application_security_report_v1_input_time_range.t -> unit -> t
+    time_range:Application_security_report_v1_data_time_range.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [top_countries_by_mitigated_requests] member of {!Application_security_report_v1_data.t}. *)
-module
-  Application_security_report_v1_data_top_countries_by_mitigated_requests_item : sig
+module Application_security_report_v1_data_top_countries_by_served_requests_item : sig
   type t = {
     count : int;  (** Number of requests from this country.
 
@@ -279,15 +278,15 @@ Example: [internet]. *)
         (** Percentile ranking of this account's security posture within their industry (0-100). Null when industry is unknown/unsupported or benchmarks are unavailable.
 
 Example: [75.5]. *)
-    time_range : Application_security_report_v1_input_time_range.t;
+    time_range : Application_security_report_v1_data_time_range.t;
         (** Time range specification for reports and queries. Used to define the period of data to include in analysis. *)
     top_countries_by_mitigated_requests :
-      Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+      Application_security_report_v1_data_top_countries_by_served_requests_item
       .t
       list;
         (** Countries that generated the most mitigated (blocked/challenged) requests *)
     top_countries_by_served_requests :
-      Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+      Application_security_report_v1_data_top_countries_by_served_requests_item
       .t
       list;
         (** Countries that generated the most legitimate (served) requests *)
@@ -326,13 +325,13 @@ Example: [23]. *)
     account_name:string ->
     industry:string ->
     ?industry_percentile:float ->
-    time_range:Application_security_report_v1_input_time_range.t ->
+    time_range:Application_security_report_v1_data_time_range.t ->
     top_countries_by_mitigated_requests:
-      Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+      Application_security_report_v1_data_top_countries_by_served_requests_item
       .t
       list ->
     top_countries_by_served_requests:
-      Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+      Application_security_report_v1_data_top_countries_by_served_requests_item
       .t
       list ->
     top_hostnames_by_mitigated_requests:

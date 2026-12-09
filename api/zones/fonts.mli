@@ -54,13 +54,15 @@ end
 module Edit_body : sig
   type t = {
     value : Cloudflare_fonts_value.t;
-        (** Whether the feature is enabled or disabled. *)
+        (** Whether the feature is enabled or disabled.
+
+Default: ["off"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:Cloudflare_fonts_value.t -> unit -> t
+  val make : ?value:Cloudflare_fonts_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

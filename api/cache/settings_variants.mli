@@ -77,9 +77,12 @@ end
 module Get_result : sig
   type t = {
     editable : bool;  (** Whether the setting is editable. *)
-    id : string;  (** ID of the zone setting.
+    id : string;
+        (** ID of the zone setting.
 
-Example: [variants]. *)
+Example: [variants].
+
+Always ["variants"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
@@ -91,12 +94,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   (** JSON codec. *)
 
   val make :
-    editable:bool ->
-    id:string ->
-    ?modified_on:Ptime.t ->
-    value:Variants_value.t ->
-    unit ->
-    t
+    editable:bool -> ?modified_on:Ptime.t -> value:Variants_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -118,9 +116,12 @@ module Edit_result = Get_result
 module Delete_result : sig
   type t = {
     editable : bool;  (** Whether the setting is editable. *)
-    id : string;  (** ID of the zone setting.
+    id : string;
+        (** ID of the zone setting.
 
-Example: [variants]. *)
+Example: [variants].
+
+Always ["variants"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
@@ -130,7 +131,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : editable:bool -> id:string -> ?modified_on:Ptime.t -> unit -> t
+  val make : editable:bool -> ?modified_on:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

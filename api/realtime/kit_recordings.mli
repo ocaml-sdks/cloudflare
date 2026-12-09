@@ -388,7 +388,7 @@ module Start_body : sig
     realtimekit_bucket_config : Realtimekit_bucket_config.t option;
     rtmp_out_config : Livestreaming_config.t option;
     storage_config : Storage_config.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with storage_config = Some None }]. *)
     url : string option;  (** Pass a custom url to record arbitary screen *)
     video_config : Video_config.t option;
   }
@@ -405,7 +405,7 @@ module Start_body : sig
     meeting_id:string ->
     ?realtimekit_bucket_config:Realtimekit_bucket_config.t ->
     ?rtmp_out_config:Livestreaming_config.t ->
-    ?storage_config:Storage_config.t option ->
+    ?storage_config:Storage_config.t ->
     ?url:string ->
     ?video_config:Video_config.t ->
     unit ->

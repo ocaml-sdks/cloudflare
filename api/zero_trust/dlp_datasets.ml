@@ -218,7 +218,13 @@ module New_dataset = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?case_sensitive ?description ?encoding_version ~name ?secret () =
-    { case_sensitive; description; encoding_version; name; secret }
+    {
+      case_sensitive;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      encoding_version;
+      name;
+      secret;
+    }
 end
 
 module Dataset_creation = struct
@@ -276,7 +282,11 @@ module Dataset_update = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?case_sensitive ?description ?name () =
-    { case_sensitive; description; name }
+    {
+      case_sensitive;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+    }
 end
 
 module Dataset_new_version = struct

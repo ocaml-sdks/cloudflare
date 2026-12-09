@@ -40,7 +40,8 @@ module Email_rule_action = struct
          Jsont.Object.Case.[ make case_Block; make case_other ]
     |> Jsont.Object.finish
 
-  let make ?message ~action () = { message; action }
+  let make ?message ~action () =
+    { message = Stdlib.Option.map Stdlib.Option.some message; action }
 end
 
 module Email_rule_operator = struct
@@ -241,7 +242,13 @@ module Create_email_rule = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~action ~conditions ?description ~enabled ~name () =
-    { action; conditions; description; enabled; name }
+    {
+      action;
+      conditions;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      enabled;
+      name;
+    }
 end
 
 module Update_email_rule_priorities = struct

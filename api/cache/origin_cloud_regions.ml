@@ -79,8 +79,8 @@ module Origin_cloud_regions_list_result = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ~value () =
+    { editable; id = "origin_public_cloud_region"; modified_on; value }
 end
 
 module Origin_cloud_region_request_vendor = struct
@@ -150,8 +150,8 @@ module Origin_cloud_region_single_result = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ~value () =
+    { editable; id = "origin_public_cloud_region"; modified_on; value }
 end
 
 module Origin_cloud_region_batch_item_result = struct
@@ -231,8 +231,8 @@ module Origin_cloud_region_batch_result = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ~value () =
+    { editable; id = "origin_public_cloud_region"; modified_on; value }
 end
 
 module Supported_cloud_region = struct

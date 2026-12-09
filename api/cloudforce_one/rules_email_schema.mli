@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [type] member of {!Get_response_arrays_item_fields_item.t}. *)
-module Get_response_arrays_item_fields_item_type : sig
+(** Type of the [type] member of {!Get_response_headers_fields_item.t}. *)
+module Get_response_scalars_item_type : sig
   type t =
     | String
     | Integer
@@ -24,20 +24,13 @@ module Get_response_arrays_item_fields_item_type : sig
 end
 
 (** Type of the [fields] member of {!Get_response_arrays_item.t}. *)
-module Get_response_arrays_item_fields_item : sig
-  type t = {
-    name : string;
-    type_ : Get_response_arrays_item_fields_item_type.t;
-  }
+module Get_response_headers_fields_item : sig
+  type t = { name : string; type_ : Get_response_scalars_item_type.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    name:string ->
-    type_:Get_response_arrays_item_fields_item_type.t ->
-    unit ->
-    t
+  val make : name:string -> type_:Get_response_scalars_item_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -45,7 +38,7 @@ end
 module Get_response_arrays_item : sig
   type t = {
     counter : string;
-    fields : Get_response_arrays_item_fields_item.t list;
+    fields : Get_response_headers_fields_item.t list;
     path : string;
   }
 
@@ -54,7 +47,7 @@ module Get_response_arrays_item : sig
 
   val make :
     counter:string ->
-    fields:Get_response_arrays_item_fields_item.t list ->
+    fields:Get_response_headers_fields_item.t list ->
     path:string ->
     unit ->
     t
@@ -63,19 +56,13 @@ end
 
 (** Type of the [headers] member of {!Get_response.t}. *)
 module Get_response_headers : sig
-  type t = {
-    fields : Get_response_arrays_item_fields_item.t list;
-    path : string;
-  }
+  type t = { fields : Get_response_headers_fields_item.t list; path : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    fields:Get_response_arrays_item_fields_item.t list ->
-    path:string ->
-    unit ->
-    t
+    fields:Get_response_headers_fields_item.t list -> path:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -103,19 +90,12 @@ end
 
 (** Type of the [scalars] member of {!Get_response.t}. *)
 module Get_response_scalars_item : sig
-  type t = {
-    path : string;
-    type_ : Get_response_arrays_item_fields_item_type.t;
-  }
+  type t = { path : string; type_ : Get_response_scalars_item_type.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    path:string ->
-    type_:Get_response_arrays_item_fields_item_type.t ->
-    unit ->
-    t
+  val make : path:string -> type_:Get_response_scalars_item_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -132,19 +112,13 @@ end
 
 (** Type of the [structs] member of {!Get_response.t}. *)
 module Get_response_structs_item : sig
-  type t = {
-    fields : Get_response_arrays_item_fields_item.t list;
-    path : string;
-  }
+  type t = { fields : Get_response_headers_fields_item.t list; path : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    fields:Get_response_arrays_item_fields_item.t list ->
-    path:string ->
-    unit ->
-    t
+    fields:Get_response_headers_fields_item.t list -> path:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

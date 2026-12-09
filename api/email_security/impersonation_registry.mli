@@ -124,16 +124,16 @@ module Create_impersonation_registry : sig
     comments : string option option;
         (** Optional note describing the entry.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     directory_id : int option option;
         (** Identifier of the directory the entry was synced from, when directory-synced.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with directory_id = Some None }]. *)
     directory_node_id : int option option;
         (** Identifier of the directory node the entry was synced from, when directory-synced.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with directory_node_id = Some None }]. *)
     email : string option;
         (** Email address (or pattern) of the protected identity.
 
@@ -141,7 +141,7 @@ Example: [john.doe@example.com]. *)
     external_directory_node_id : string option option;
         (** Deprecated. External identifier of the directory node.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with external_directory_node_id = Some None }].
 
 {b Deprecated.} *)
     id : string option;
@@ -166,25 +166,25 @@ Example: [John Doe]. *)
     provenance : Provenance.t option option;
         (** Source the entry was created from.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with provenance = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?directory_id:int option ->
-    ?directory_node_id:int option ->
+    ?directory_id:int ->
+    ?directory_node_id:int ->
     ?email:string ->
-    ?external_directory_node_id:string option ->
+    ?external_directory_node_id:string ->
     ?id:string ->
     ?is_email_regex:bool ->
     ?last_modified:Ptime.t ->
     ?modified_at:Ptime.t ->
     ?name:string ->
-    ?provenance:Provenance.t option ->
+    ?provenance:Provenance.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -196,16 +196,16 @@ module Update_impersonation_registry : sig
     comments : string option option;
         (** Optional note describing the entry.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     directory_id : int option option;
         (** Identifier of the directory the entry was synced from, when directory-synced.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with directory_id = Some None }]. *)
     directory_node_id : int option option;
         (** Identifier of the directory node the entry was synced from, when directory-synced.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with directory_node_id = Some None }]. *)
     email : string option;
         (** Email address (or pattern) of the protected identity.
 
@@ -213,7 +213,7 @@ Example: [john.doe@example.com]. *)
     external_directory_node_id : string option option;
         (** Deprecated. External identifier of the directory node.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with external_directory_node_id = Some None }].
 
 {b Deprecated.} *)
     id : string option;
@@ -238,25 +238,25 @@ Example: [John Doe]. *)
     provenance : Provenance.t option option;
         (** Source the entry was created from.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with provenance = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?directory_id:int option ->
-    ?directory_node_id:int option ->
+    ?directory_id:int ->
+    ?directory_node_id:int ->
     ?email:string ->
-    ?external_directory_node_id:string option ->
+    ?external_directory_node_id:string ->
     ?id:string ->
     ?is_email_regex:bool ->
     ?last_modified:Ptime.t ->
     ?modified_at:Ptime.t ->
     ?name:string ->
-    ?provenance:Provenance.t option ->
+    ?provenance:Provenance.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -32,12 +32,12 @@ module Get_result = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "value" Tiered_cache_value.jsont ~enc:(fun (r : t) ->
-        r.value)
+    |> Jsont.Object.mem "value" Tiered_cache_value.jsont
+         ~dec_absent:Tiered_cache_value.Off ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ?(value = Tiered_cache_value.Off) () =
+    { editable; id = "tiered_caching"; modified_on; value }
 end
 
 module Value = struct

@@ -358,8 +358,15 @@ module Prefix_delete_job = struct
         r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?end_time ~id ~job_type ~prefix_delete ?start_time ~status () =
-    { end_time; id; job_type; prefix_delete; start_time; status }
+  let make ?end_time ~id ~prefix_delete ?start_time ~status () =
+    {
+      end_time;
+      id;
+      job_type = "prefixDelete";
+      prefix_delete;
+      start_time;
+      status;
+    }
 end
 
 module Bulk_delete_response_prefix_delete_job_created_deprecated = struct

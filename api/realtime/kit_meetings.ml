@@ -670,7 +670,7 @@ module Recording_config = struct
       live_streaming_config;
       max_seconds;
       realtimekit_bucket_config;
-      storage_config;
+      storage_config = Stdlib.Option.map Stdlib.Option.some storage_config;
       video_config;
     }
 end
@@ -756,13 +756,14 @@ module Create_body = struct
     {
       ai_config;
       enable_sip;
-      live_stream_on_start;
+      live_stream_on_start =
+        Stdlib.Option.map Stdlib.Option.some live_stream_on_start;
       persist_chat;
-      record_on_start;
+      record_on_start = Stdlib.Option.map Stdlib.Option.some record_on_start;
       recording_config;
       session_keep_alive_time_in_secs;
       summarize_on_end;
-      title;
+      title = Stdlib.Option.map Stdlib.Option.some title;
       transcribe_on_end;
     }
 end

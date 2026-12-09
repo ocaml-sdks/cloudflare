@@ -25,7 +25,11 @@ module Bgp_control = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~customer_asn ~extra_prefixes ?md5_key () =
-    { customer_asn; extra_prefixes; md5_key }
+    {
+      customer_asn;
+      extra_prefixes;
+      md5_key = Stdlib.Option.map Stdlib.Option.some md5_key;
+    }
 end
 
 module Bgp_mode = struct
@@ -104,7 +108,16 @@ module Cni = struct
 
   let make ~account ?bgp ?bgp_mode ~cust_ip ~id ~interconnect ~magic ~p2p_ip ()
       =
-    { account; bgp; bgp_mode; cust_ip; id; interconnect; magic; p2p_ip }
+    {
+      account;
+      bgp = Stdlib.Option.map Stdlib.Option.some bgp;
+      bgp_mode = Stdlib.Option.map Stdlib.Option.some bgp_mode;
+      cust_ip;
+      id;
+      interconnect;
+      magic;
+      p2p_ip;
+    }
 end
 
 module Cni_list = struct
@@ -148,7 +161,12 @@ module Cni_create = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~account ?bgp ~interconnect ~magic () =
-    { account; bgp; interconnect; magic }
+    {
+      account;
+      bgp = Stdlib.Option.map Stdlib.Option.some bgp;
+      interconnect;
+      magic;
+    }
 end
 
 let list ~account_id ?slot ?tunnel_id ?cursor ?limit () =

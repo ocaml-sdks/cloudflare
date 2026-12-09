@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Get_response_arrays_item_fields_item_type = struct
+module Get_response_scalars_item_type = struct
   type t = String | Integer | Float | Boolean | Other of string
 
   let of_string = function
@@ -20,22 +20,19 @@ module Get_response_arrays_item_fields_item_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_response_arrays_item_fields_item_type" ~dec:of_string
+    Jsont.map ~kind:"Get_response_scalars_item_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Get_response_arrays_item_fields_item = struct
-  type t = {
-    name : string;
-    type_ : Get_response_arrays_item_fields_item_type.t;
-  }
+module Get_response_headers_fields_item = struct
+  type t = { name : string; type_ : Get_response_scalars_item_type.t }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_arrays_item_fields_item"
-      (fun name type_ -> { name; type_ })
+    Jsont.Object.map ~kind:"Get_response_headers_fields_item" (fun name type_ ->
+        { name; type_ })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "type" Get_response_arrays_item_fields_item_type.jsont
+    |> Jsont.Object.mem "type" Get_response_scalars_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -45,7 +42,7 @@ end
 module Get_response_arrays_item = struct
   type t = {
     counter : string;
-    fields : Get_response_arrays_item_fields_item.t list;
+    fields : Get_response_headers_fields_item.t list;
     path : string;
   }
 
@@ -56,7 +53,7 @@ module Get_response_arrays_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.counter)
     |> Jsont.Object.mem "fields"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Get_response_arrays_item_fields_item.jsont))
+            (Jsont.list Get_response_headers_fields_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -67,17 +64,14 @@ module Get_response_arrays_item = struct
 end
 
 module Get_response_headers = struct
-  type t = {
-    fields : Get_response_arrays_item_fields_item.t list;
-    path : string;
-  }
+  type t = { fields : Get_response_headers_fields_item.t list; path : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_response_headers" (fun fields path ->
         { fields; path })
     |> Jsont.Object.mem "fields"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Get_response_arrays_item_fields_item.jsont))
+            (Jsont.list Get_response_headers_fields_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -121,17 +115,14 @@ module Get_response_operators = struct
 end
 
 module Get_response_scalars_item = struct
-  type t = {
-    path : string;
-    type_ : Get_response_arrays_item_fields_item_type.t;
-  }
+  type t = { path : string; type_ : Get_response_scalars_item_type.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_response_scalars_item" (fun path type_ ->
         { path; type_ })
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
-    |> Jsont.Object.mem "type" Get_response_arrays_item_fields_item_type.jsont
+    |> Jsont.Object.mem "type" Get_response_scalars_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -154,17 +145,14 @@ module Get_response_string_arrays_item = struct
 end
 
 module Get_response_structs_item = struct
-  type t = {
-    fields : Get_response_arrays_item_fields_item.t list;
-    path : string;
-  }
+  type t = { fields : Get_response_headers_fields_item.t list; path : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_response_structs_item" (fun fields path ->
         { fields; path })
     |> Jsont.Object.mem "fields"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Get_response_arrays_item_fields_item.jsont))
+            (Jsont.list Get_response_headers_fields_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.fields)
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)

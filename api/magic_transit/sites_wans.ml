@@ -330,7 +330,13 @@ module Wan_static_addressing_update = struct
 
   let make ?address ?gateway_address ?secondary_address
       ?secondary_gateway_address () =
-    { address; gateway_address; secondary_address; secondary_gateway_address }
+    {
+      address;
+      gateway_address;
+      secondary_address;
+      secondary_gateway_address =
+        Stdlib.Option.map Stdlib.Option.some secondary_gateway_address;
+    }
 end
 
 module Wan_update_request = struct
@@ -409,12 +415,15 @@ module Wan_update_request = struct
       ?static_addressing ?vlan_tag () =
     {
       health_check_rate;
-      load_balance_inner_flows;
+      load_balance_inner_flows =
+        Stdlib.Option.map Stdlib.Option.some load_balance_inner_flows;
       name;
       physport;
       priority;
-      provisioned_download_kbps;
-      provisioned_upload_kbps;
+      provisioned_download_kbps =
+        Stdlib.Option.map Stdlib.Option.some provisioned_download_kbps;
+      provisioned_upload_kbps =
+        Stdlib.Option.map Stdlib.Option.some provisioned_upload_kbps;
       static_addressing;
       vlan_tag;
     }

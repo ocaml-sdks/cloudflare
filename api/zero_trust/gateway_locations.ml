@@ -37,7 +37,11 @@ module Doh_endpoint = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled ?networks ?require_token () =
-    { enabled; networks; require_token }
+    {
+      enabled;
+      networks = Stdlib.Option.map Stdlib.Option.some networks;
+      require_token;
+    }
 end
 
 module Dot_endpoint = struct
@@ -55,7 +59,8 @@ module Dot_endpoint = struct
          ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled ?networks () = { enabled; networks }
+  let make ?enabled ?networks () =
+    { enabled; networks = Stdlib.Option.map Stdlib.Option.some networks }
 end
 
 module Ipv4_endpoint = struct
@@ -101,7 +106,8 @@ module Ipv6_endpoint = struct
          ~enc:(fun (r : t) -> r.networks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled ?networks () = { enabled; networks }
+  let make ?enabled ?networks () =
+    { enabled; networks = Stdlib.Option.map Stdlib.Option.some networks }
 end
 
 module Endpoints = struct
@@ -154,7 +160,8 @@ module Max_ttl = struct
          ~enc:(fun (r : t) -> r.ttl_secs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode ?ttl_secs () = { mode; ttl_secs }
+  let make ~mode ?ttl_secs () =
+    { mode; ttl_secs = Stdlib.Option.map Stdlib.Option.some ttl_secs }
 end
 
 module Ipv4_network = struct
@@ -402,10 +409,10 @@ module Create_body = struct
       dns64_enabled;
       dns_destination_ips_id;
       ecs_support;
-      endpoints;
-      max_ttl;
+      endpoints = Stdlib.Option.map Stdlib.Option.some endpoints;
+      max_ttl = Stdlib.Option.map Stdlib.Option.some max_ttl;
       name;
-      networks;
+      networks = Stdlib.Option.map Stdlib.Option.some networks;
     }
 end
 

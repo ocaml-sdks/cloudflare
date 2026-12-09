@@ -243,7 +243,7 @@ module User_classification_update : sig
 
 Example: [false_positive].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with classification = Some None }]. *)
     rationale : string option;
         (** Rationale for the classification change. Required when classification is 'accept_risk' or 'other'. *)
   }
@@ -252,10 +252,7 @@ Example: [false_positive].
   (** JSON codec. *)
 
   val make :
-    ?classification:User_classification.t option ->
-    ?rationale:string ->
-    unit ->
-    t
+    ?classification:User_classification.t -> ?rationale:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

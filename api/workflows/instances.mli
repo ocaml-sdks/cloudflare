@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [status] parameter of {!val-list}. *)
-module List_item_status : sig
+module List_status : sig
   type t =
     | Queued
     | Running
@@ -56,7 +56,7 @@ module List_item : sig
     id : string;
     modified_on : Ptime.t option;
     started_on : Ptime.t option;
-    status : List_item_status.t;
+    status : List_status.t;
     trigger_source : List_item_trigger_source.t option;
     version_id : string;
     workflow_id : string;
@@ -71,7 +71,7 @@ module List_item : sig
     id:string ->
     ?modified_on:Ptime.t ->
     ?started_on:Ptime.t ->
-    status:List_item_status.t ->
+    status:List_status.t ->
     ?trigger_source:List_item_trigger_source.t ->
     version_id:string ->
     workflow_id:string ->
@@ -194,7 +194,7 @@ end
 module Create_result : sig
   type t = {
     id : string;
-    status : List_item_status.t;
+    status : List_status.t;
     trigger_source : List_item_trigger_source.t option;
     version_id : string;
     workflow_id : string;
@@ -205,7 +205,7 @@ module Create_result : sig
 
   val make :
     id:string ->
-    status:List_item_status.t ->
+    status:List_status.t ->
     ?trigger_source:List_item_trigger_source.t ->
     version_id:string ->
     workflow_id:string ->
@@ -443,7 +443,7 @@ module Get_result_steps_item_2 : sig
     finished : bool;
     name : string;
     start : Ptime.t option;
-    type_ : string;
+    type_ : string;  (** Always ["sleep"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -455,7 +455,6 @@ module Get_result_steps_item_2 : sig
     finished:bool ->
     name:string ->
     ?start:Ptime.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -476,17 +475,13 @@ end
 module Get_result_steps_item_with_trigger : sig
   type t = {
     trigger : Get_result_steps_item_with_trigger_trigger.t;
-    type_ : string;
+    type_ : string;  (** Always ["termination"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    trigger:Get_result_steps_item_with_trigger_trigger.t ->
-    type_:string ->
-    unit ->
-    t
+  val make : trigger:Get_result_steps_item_with_trigger_trigger.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -500,7 +495,7 @@ module Get_result_steps_item_with_event_type : sig
     name : string;
     output : string option;
     start : Ptime.t option;
-    type_ : string;
+    type_ : string;  (** Always ["waitForEvent"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -514,7 +509,6 @@ module Get_result_steps_item_with_event_type : sig
     name:string ->
     ?output:string ->
     ?start:Ptime.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -555,7 +549,7 @@ module Get_result : sig
     rollback : Get_result_rollback.t option;
     schedule : Get_result_schedule.t option;
     start : Ptime.t option;
-    status : List_item_status.t;
+    status : List_status.t;
     step_count : int64;
     steps : Get_result_steps_item.t list;
     success : bool option;
@@ -575,7 +569,7 @@ module Get_result : sig
     ?rollback:Get_result_rollback.t ->
     ?schedule:Get_result_schedule.t ->
     ?start:Ptime.t ->
-    status:List_item_status.t ->
+    status:List_status.t ->
     step_count:int64 ->
     steps:Get_result_steps_item.t list ->
     ?success:bool ->
@@ -657,7 +651,7 @@ val list :
   ?per_page:float ->
   ?cursor:string ->
   ?direction:List_direction.t ->
-  ?status:List_item_status.t ->
+  ?status:List_status.t ->
   ?date_start:Ptime.t ->
   ?date_end:Ptime.t ->
   unit ->

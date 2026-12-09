@@ -69,7 +69,7 @@ Example: [3]. *)
 end
 
 (** Additional info about the trigger. *)
-module Project_canonical_deployment_deployment_trigger_metadata : sig
+module Project_latest_deployment_deployment_trigger_metadata : sig
   type t = {
     branch : string;  (** Where the trigger happened.
 
@@ -102,7 +102,7 @@ Example: [Update index.html]. *)
 end
 
 (** What caused the deployment. *)
-module Project_canonical_deployment_deployment_trigger_type : sig
+module Project_latest_deployment_deployment_trigger_type : sig
   type t =
     | Github_push
     | Ad_hoc
@@ -120,11 +120,11 @@ module Project_canonical_deployment_deployment_trigger_type : sig
 end
 
 (** Info about what caused the deployment. *)
-module Project_canonical_deployment_deployment_trigger : sig
+module Project_latest_deployment_deployment_trigger : sig
   type t = {
-    metadata : Project_canonical_deployment_deployment_trigger_metadata.t;
+    metadata : Project_latest_deployment_deployment_trigger_metadata.t;
         (** Additional info about the trigger. *)
-    type_ : Project_canonical_deployment_deployment_trigger_type.t;
+    type_ : Project_latest_deployment_deployment_trigger_type.t;
         (** What caused the deployment.
 
 Example: [ad_hoc]. *)
@@ -134,8 +134,8 @@ Example: [ad_hoc]. *)
   (** JSON codec. *)
 
   val make :
-    metadata:Project_canonical_deployment_deployment_trigger_metadata.t ->
-    type_:Project_canonical_deployment_deployment_trigger_type.t ->
+    metadata:Project_latest_deployment_deployment_trigger_metadata.t ->
+    type_:Project_latest_deployment_deployment_trigger_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -182,7 +182,7 @@ module Env_vars_value : sig
 end
 
 (** Type of deploy. *)
-module Project_canonical_deployment_environment : sig
+module Project_latest_deployment_environment : sig
   type t =
     | Preview
     | Production
@@ -273,7 +273,7 @@ Example: [success]. *)
 end
 
 (** Why the deployment was skipped. *)
-module Project_canonical_deployment_skip_reason : sig
+module Project_latest_deployment_skip_reason : sig
   type t =
     | Commit_message
     | Preview_deployments_disabled
@@ -420,11 +420,11 @@ Example: [["https://branchname.projectname.pages.dev"]]. *)
         (** When the deployment was created.
 
 Example: [2021-03-09T00:55:03.923456Z]. *)
-    deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
+    deployment_trigger : Project_latest_deployment_deployment_trigger.t;
         (** Info about what caused the deployment. *)
     env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
-    environment : Project_canonical_deployment_environment.t;
+    environment : Project_latest_deployment_environment.t;
         (** Type of deploy.
 
 Example: [preview]. *)
@@ -453,7 +453,7 @@ Example: [this-is-my-project-01]. *)
         (** Short Id (8 character) of the deployment.
 
 Example: [f64788e9]. *)
-    skip_reason : Project_canonical_deployment_skip_reason.t option;
+    skip_reason : Project_latest_deployment_skip_reason.t option;
         (** Why the deployment was skipped.
 
 Example: [commit_message]. *)
@@ -473,9 +473,9 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     ?aliases:string list ->
     build_config:Build_config.t ->
     ?created_on:Ptime.t ->
-    deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
+    deployment_trigger:Project_latest_deployment_deployment_trigger.t ->
     ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
-    environment:Project_canonical_deployment_environment.t ->
+    environment:Project_latest_deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->
     latest_stage:Stage.t ->
@@ -483,7 +483,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     ?project_id:string ->
     project_name:string ->
     ?short_id:string ->
-    ?skip_reason:Project_canonical_deployment_skip_reason.t ->
+    ?skip_reason:Project_latest_deployment_skip_reason.t ->
     source:Source.t ->
     ?stages:Stage.t list ->
     ?url:string ->
@@ -906,11 +906,11 @@ Example: [["https://branchname.projectname.pages.dev"]]. *)
         (** When the deployment was created.
 
 Example: [2021-03-09T00:55:03.923456Z]. *)
-    deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
+    deployment_trigger : Project_latest_deployment_deployment_trigger.t;
         (** Info about what caused the deployment. *)
     env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
-    environment : Project_canonical_deployment_environment.t;
+    environment : Project_latest_deployment_environment.t;
         (** Type of deploy.
 
 Example: [preview]. *)
@@ -939,7 +939,7 @@ Example: [this-is-my-project-01]. *)
         (** Short Id (8 character) of the deployment.
 
 Example: [f64788e9]. *)
-    skip_reason : Project_canonical_deployment_skip_reason.t option;
+    skip_reason : Project_latest_deployment_skip_reason.t option;
         (** Why the deployment was skipped.
 
 Example: [commit_message]. *)
@@ -959,9 +959,9 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     ?aliases:string list ->
     build_config:Build_config.t ->
     ?created_on:Ptime.t ->
-    deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
+    deployment_trigger:Project_latest_deployment_deployment_trigger.t ->
     ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
-    environment:Project_canonical_deployment_environment.t ->
+    environment:Project_latest_deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->
     latest_stage:Stage.t ->
@@ -969,7 +969,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     ?project_id:string ->
     project_name:string ->
     ?short_id:string ->
-    ?skip_reason:Project_canonical_deployment_skip_reason.t ->
+    ?skip_reason:Project_latest_deployment_skip_reason.t ->
     source:Source.t ->
     ?stages:Stage.t list ->
     ?url:string ->
@@ -1056,7 +1056,7 @@ Example: [helloworld.pages.dev]. *)
 end
 
 (** Configs for the project build process. *)
-module Create_body_build_config : sig
+module Edit_body_build_config : sig
   type t = {
     build_caching : bool option;
         (** Enable build caching for the project.
@@ -1079,13 +1079,13 @@ Example: [/]. *)
 
 Example: [cee1c73f6e4743d0b5e6bb1a0bcaabcc].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with web_analytics_tag = Some None }]. *)
     web_analytics_token : string option option;
         (** The auth token for analytics.
 
 Example: [021e1057c18547eca7b79f2516f06o7x].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with web_analytics_token = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -1096,8 +1096,8 @@ Example: [021e1057c18547eca7b79f2516f06o7x].
     ?build_command:string ->
     ?destination_dir:string ->
     ?root_dir:string ->
-    ?web_analytics_tag:string option ->
-    ?web_analytics_token:string option ->
+    ?web_analytics_tag:string ->
+    ?web_analytics_token:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1223,7 +1223,7 @@ module Deployment_config_values_request_r2_buckets_value : sig
 
 Example: [eu].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with jurisdiction = Some None }]. *)
     name : string;  (** Name of the R2 bucket.
 
 Example: [some-bucket]. *)
@@ -1232,7 +1232,7 @@ Example: [some-bucket]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?jurisdiction:string option -> name:string -> unit -> t
+  val make : ?jurisdiction:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1242,7 +1242,7 @@ module Deployment_config_values_request_services_value : sig
     entrypoint : string option option;
         (** The entrypoint to bind to.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with entrypoint = Some None }]. *)
     environment : string option;  (** The Service environment. *)
     service : string;  (** The Service name. *)
   }
@@ -1251,11 +1251,7 @@ module Deployment_config_values_request_services_value : sig
   (** JSON codec. *)
 
   val make :
-    ?entrypoint:string option ->
-    ?environment:string ->
-    service:string ->
-    unit ->
-    t
+    ?entrypoint:string -> ?environment:string -> service:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1288,7 +1284,7 @@ module Deployment_config_values_request_vectorize_bindings_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [preview] member of {!Create_body_deployment_configs.t}. *)
+(** Type of the [preview] member of {!Edit_body_deployment_configs.t}. *)
 module Deployment_config_values_request : sig
   type t = {
     ai_bindings :
@@ -1468,7 +1464,7 @@ Example: [abc123def456]. *)
 end
 
 (** Configs for deployments in a project. *)
-module Create_body_deployment_configs : sig
+module Edit_body_deployment_configs : sig
   type t = {
     preview : Deployment_config_values_request.t option;
         (** Configs for preview deploys. *)
@@ -1487,8 +1483,8 @@ module Create_body_deployment_configs : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [config] member of {!Create_body_source.t}. *)
-module Create_body_source_config : sig
+(** Type of the [config] member of {!Edit_body_source.t}. *)
+module Edit_body_source_config : sig
   type t = {
     deployments_enabled : bool option;
         (** Whether to enable automatic deployments when pushing to the source repository. When disabled, no deployments (production or preview) will be triggered automatically.
@@ -1553,7 +1549,7 @@ Example: [my-repo]. *)
 end
 
 (** The source control management provider. *)
-module Create_body_source_type : sig
+module Edit_body_source_type : sig
   type t =
     | Github
     | Gitlab
@@ -1570,10 +1566,10 @@ module Create_body_source_type : sig
 end
 
 (** Configs for the project source control. *)
-module Create_body_source : sig
+module Edit_body_source : sig
   type t = {
-    config : Create_body_source_config.t;
-    type_ : Create_body_source_type.t;
+    config : Edit_body_source_config.t;
+    type_ : Edit_body_source_type.t;
         (** The source control management provider.
 
 Example: [github]. *)
@@ -1583,8 +1579,8 @@ Example: [github]. *)
   (** JSON codec. *)
 
   val make :
-    config:Create_body_source_config.t ->
-    type_:Create_body_source_type.t ->
+    config:Edit_body_source_config.t ->
+    type_:Edit_body_source_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1593,9 +1589,9 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    build_config : Create_body_build_config.t option;
+    build_config : Edit_body_build_config.t option;
         (** Configs for the project build process. *)
-    deployment_configs : Create_body_deployment_configs.t option;
+    deployment_configs : Edit_body_deployment_configs.t option;
         (** Configs for deployments in a project. *)
     name : string;
         (** Name for the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
@@ -1605,7 +1601,7 @@ Example: [my-pages-app]. *)
         (** Production branch of the project. Used to identify production deployments.
 
 Example: [main]. *)
-    source : Create_body_source.t option;
+    source : Edit_body_source.t option;
         (** Configs for the project source control. *)
   }
 
@@ -1613,11 +1609,11 @@ Example: [main]. *)
   (** JSON codec. *)
 
   val make :
-    ?build_config:Create_body_build_config.t ->
-    ?deployment_configs:Create_body_deployment_configs.t ->
+    ?build_config:Edit_body_build_config.t ->
+    ?deployment_configs:Edit_body_deployment_configs.t ->
     name:string ->
     production_branch:string ->
-    ?source:Create_body_source.t ->
+    ?source:Edit_body_source.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1626,9 +1622,9 @@ end
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
-    build_config : Create_body_build_config.t option;
+    build_config : Edit_body_build_config.t option;
         (** Configs for the project build process. *)
-    deployment_configs : Create_body_deployment_configs.t option;
+    deployment_configs : Edit_body_deployment_configs.t option;
         (** Configs for deployments in a project. *)
     name : string option;
         (** Name for the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
@@ -1638,7 +1634,7 @@ Example: [my-pages-app]. *)
         (** Production branch of the project. Used to identify production deployments.
 
 Example: [main]. *)
-    source : Create_body_source.t option;
+    source : Edit_body_source.t option;
         (** Configs for the project source control. *)
   }
 
@@ -1646,11 +1642,11 @@ Example: [main]. *)
   (** JSON codec. *)
 
   val make :
-    ?build_config:Create_body_build_config.t ->
-    ?deployment_configs:Create_body_deployment_configs.t ->
+    ?build_config:Edit_body_build_config.t ->
+    ?deployment_configs:Edit_body_deployment_configs.t ->
     ?name:string ->
     ?production_branch:string ->
-    ?source:Create_body_source.t ->
+    ?source:Edit_body_source.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

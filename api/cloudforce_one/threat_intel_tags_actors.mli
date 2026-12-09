@@ -27,7 +27,7 @@ module List_response_pagination : sig
 end
 
 (** Type of the [tlp] member of {!List_response_tags_item_active_duration_annotated.t}. *)
-module List_response_tags_item_active_duration_annotated_tlp : sig
+module List_response_tags_item_priority_annotated_tlp : sig
   type t =
     | Red
     | Amber
@@ -51,7 +51,7 @@ end
 (** Type of the [activeDuration_annotated] member of {!List_response_tags_item.t}. *)
 module List_response_tags_item_active_duration_annotated : sig
   type t = {
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : string;
   }
 
@@ -59,7 +59,7 @@ module List_response_tags_item_active_duration_annotated : sig
   (** JSON codec. *)
 
   val make :
-    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    ?tlp:List_response_tags_item_priority_annotated_tlp.t ->
     value:string ->
     unit ->
     t
@@ -67,10 +67,10 @@ module List_response_tags_item_active_duration_annotated : sig
 end
 
 (** Type of the [actorCategory_annotated] member of {!List_response_tags_item.t}. *)
-module List_response_tags_item_actor_category_annotated : sig
+module List_response_tags_item_motive_annotated : sig
   type t = {
     confidence : float option;
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : string;
   }
 
@@ -79,7 +79,7 @@ module List_response_tags_item_actor_category_annotated : sig
 
   val make :
     ?confidence:float ->
-    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    ?tlp:List_response_tags_item_priority_annotated_tlp.t ->
     value:string ->
     unit ->
     t
@@ -146,7 +146,7 @@ end
 (** Type of the [externalReferences_annotated] member of {!List_response_tags_item.t}. *)
 module List_response_tags_item_external_references_annotated_item : sig
   type t = {
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : string;
   }
 
@@ -154,7 +154,7 @@ module List_response_tags_item_external_references_annotated_item : sig
   (** JSON codec. *)
 
   val make :
-    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    ?tlp:List_response_tags_item_priority_annotated_tlp.t ->
     value:string ->
     unit ->
     t
@@ -165,7 +165,7 @@ end
 module List_response_tags_item_origin_country_iso_annotated : sig
   type t = {
     confidence : float option;
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : string option;
   }
 
@@ -174,7 +174,7 @@ module List_response_tags_item_origin_country_iso_annotated : sig
 
   val make :
     ?confidence:float ->
-    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    ?tlp:List_response_tags_item_priority_annotated_tlp.t ->
     ?value:string ->
     unit ->
     t
@@ -184,7 +184,7 @@ end
 (** Type of the [priority_annotated] member of {!List_response_tags_item.t}. *)
 module List_response_tags_item_priority_annotated : sig
   type t = {
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : float;
   }
 
@@ -192,7 +192,7 @@ module List_response_tags_item_priority_annotated : sig
   (** JSON codec. *)
 
   val make :
-    ?tlp:List_response_tags_item_active_duration_annotated_tlp.t ->
+    ?tlp:List_response_tags_item_priority_annotated_tlp.t ->
     value:float ->
     unit ->
     t
@@ -229,14 +229,14 @@ module List_response_tags_item : sig
       List_response_tags_item_active_duration_annotated.t option;
     actor_category : string option;
     actor_category_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+      List_response_tags_item_motive_annotated.t option;
     alias_group_names : string list option;
     alias_group_names_internal : string list option;
     aliases : List_response_tags_item_aliases_item.t list option;
         (** Structured aliases (\{ value, confidence 1-10, tlp \}). Public: returned to all accounts with per-entry TLP filtering (entries with tlp: purple are removed for non-CFONE accounts). *)
     attribution_organization : string option;
     attribution_organization_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+      List_response_tags_item_motive_annotated.t option;
     category_name : string option;  (** Example: [Actor]. *)
     category_uuid : string option;
         (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
@@ -258,11 +258,9 @@ Example: [8]. *)
     internal_description : string option;
     last_seen : string option;
     motive : string option;
-    motive_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+    motive_annotated : List_response_tags_item_motive_annotated.t option;
     opsec_level : string option;
-    opsec_level_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+    opsec_level_annotated : List_response_tags_item_motive_annotated.t option;
     origin_country_iso : string option;
         (** ISO country code (alpha-2 or alpha-3). Normalized to uppercase on read. Null when stored value is blank/whitespace. *)
     origin_country_iso_annotated :
@@ -273,7 +271,7 @@ Example: [8]. *)
         (** Parsed custom field values. Null when the tag has no custom fields. *)
     sophistication_level : string option;
     sophistication_level_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+      List_response_tags_item_motive_annotated.t option;
     tlp : List_response_tags_item_tlp.t option;
         (** Tag-level TLP handling marking.
 
@@ -292,13 +290,13 @@ Example: [amber]. *)
     ?active_duration_annotated:
       List_response_tags_item_active_duration_annotated.t ->
     ?actor_category:string ->
-    ?actor_category_annotated:List_response_tags_item_actor_category_annotated.t ->
+    ?actor_category_annotated:List_response_tags_item_motive_annotated.t ->
     ?alias_group_names:string list ->
     ?alias_group_names_internal:string list ->
     ?aliases:List_response_tags_item_aliases_item.t list ->
     ?attribution_organization:string ->
     ?attribution_organization_annotated:
-      List_response_tags_item_actor_category_annotated.t ->
+      List_response_tags_item_motive_annotated.t ->
     ?category_name:string ->
     ?category_uuid:string ->
     ?confidence:int ->
@@ -313,9 +311,9 @@ Example: [amber]. *)
     ?internal_description:string ->
     ?last_seen:string ->
     ?motive:string ->
-    ?motive_annotated:List_response_tags_item_actor_category_annotated.t ->
+    ?motive_annotated:List_response_tags_item_motive_annotated.t ->
     ?opsec_level:string ->
-    ?opsec_level_annotated:List_response_tags_item_actor_category_annotated.t ->
+    ?opsec_level_annotated:List_response_tags_item_motive_annotated.t ->
     ?origin_country_iso:string ->
     ?origin_country_iso_annotated:
       List_response_tags_item_origin_country_iso_annotated.t ->
@@ -323,8 +321,7 @@ Example: [amber]. *)
     ?priority_annotated:List_response_tags_item_priority_annotated.t ->
     ?properties:Jsont.json ->
     ?sophistication_level:string ->
-    ?sophistication_level_annotated:
-      List_response_tags_item_actor_category_annotated.t ->
+    ?sophistication_level_annotated:List_response_tags_item_motive_annotated.t ->
     ?tlp:List_response_tags_item_tlp.t ->
     ?updated_at:string ->
     uuid:string ->

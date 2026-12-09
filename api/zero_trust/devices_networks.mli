@@ -94,16 +94,18 @@ Example: [{"sha256":"b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae
         (** The name of the device managed network. This name must be unique.
 
 Example: [managed-network-1]. *)
-    type_ : string;  (** The type of device managed network.
+    type_ : string;
+        (** The type of device managed network.
 
-Example: [tls]. *)
+Example: [tls].
+
+Always ["tls"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    config:Schemas_config_request.t -> name:string -> type_:string -> unit -> t
+  val make : config:Schemas_config_request.t -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

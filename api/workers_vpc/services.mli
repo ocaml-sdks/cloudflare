@@ -58,14 +58,14 @@ end
 module Resolver_network : sig
   type t = {
     resolver_ips : string list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with resolver_ips = Some None }]. *)
     tunnel_id : string;  (** Example: [0191dce4-9ab4-7fce-b660-8e5dec5172da]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?resolver_ips:string list option -> tunnel_id:string -> unit -> t
+  val make : ?resolver_ips:string list -> tunnel_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -115,13 +115,13 @@ Example: [verify_full]. *)
 
 Example: [705db030-8247-489b-80dd-0d6256e5950d].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with certificate_authority = Some None }]. *)
     client_certificate : string option option;
         (** UUID of the mTLS client certificate and private key.
 
 Example: [a493fbb4-34bc-4218-a63c-61a9323ac725].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with client_certificate = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -129,8 +129,8 @@ Example: [a493fbb4-34bc-4218-a63c-61a9323ac725].
 
   val make :
     cert_verification_mode:string ->
-    ?certificate_authority:string option ->
-    ?client_certificate:string option ->
+    ?certificate_authority:string ->
+    ?client_certificate:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -164,17 +164,17 @@ module Http_service_config : sig
     tls_settings : Api_tls_settings.t option option;
         (** TLS settings for a connectivity service.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tls_settings = Some None }]. *)
     type_ : Service_type.t;
     updated_at : Ptime.t option;  (** Example: [2024-01-15T10:45:00Z]. *)
     http_port : int option option;
         (** Example: [8080].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with http_port = Some None }]. *)
     https_port : int option option;
         (** Example: [8443].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with https_port = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -185,11 +185,11 @@ module Http_service_config : sig
     host:Service_host.t ->
     name:string ->
     ?service_id:string ->
-    ?tls_settings:Api_tls_settings.t option ->
+    ?tls_settings:Api_tls_settings.t ->
     type_:Service_type.t ->
     ?updated_at:Ptime.t ->
-    ?http_port:int option ->
-    ?https_port:int option ->
+    ?http_port:int ->
+    ?https_port:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -223,17 +223,17 @@ module Tcp_service_config : sig
     tls_settings : Api_tls_settings.t option option;
         (** TLS settings for a connectivity service.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tls_settings = Some None }]. *)
     type_ : Service_type.t;
     updated_at : Ptime.t option;  (** Example: [2024-01-15T10:45:00Z]. *)
     app_protocol : Tcp_service_config_app_protocol.t option option;
         (** Example: [postgresql].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with app_protocol = Some None }]. *)
     tcp_port : int option option;
         (** Example: [5432].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tcp_port = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -244,11 +244,11 @@ module Tcp_service_config : sig
     host:Service_host.t ->
     name:string ->
     ?service_id:string ->
-    ?tls_settings:Api_tls_settings.t option ->
+    ?tls_settings:Api_tls_settings.t ->
     type_:Service_type.t ->
     ?updated_at:Ptime.t ->
-    ?app_protocol:Tcp_service_config_app_protocol.t option ->
-    ?tcp_port:int option ->
+    ?app_protocol:Tcp_service_config_app_protocol.t ->
+    ?tcp_port:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

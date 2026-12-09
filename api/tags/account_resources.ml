@@ -903,8 +903,8 @@ module Set_tags_request_account_level_worker_version = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~resource_id ~resource_type ~worker_id ?tags () =
-    { resource_id; resource_type; worker_id; tags }
+  let make ~resource_id ~worker_id ?tags () =
+    { resource_id; resource_type = "worker_version"; worker_id; tags }
 end
 
 module Account_resource_type_base_enum = struct

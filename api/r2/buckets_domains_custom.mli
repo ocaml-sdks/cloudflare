@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. *)
-module List_custom_domains_legacy_response_domains_item_min_tls : sig
+module Add_custom_domain_request_min_tls : sig
   type t =
     | M1_0
     | M1_1
@@ -24,7 +24,7 @@ module List_custom_domains_legacy_response_domains_item_min_tls : sig
 end
 
 (** Ownership status of the domain. *)
-module List_custom_domains_legacy_response_domains_item_status_ownership : sig
+module Get_custom_domain_response_status_ownership : sig
   type t =
     | Pending
     | Active
@@ -45,7 +45,7 @@ module List_custom_domains_legacy_response_domains_item_status_ownership : sig
 end
 
 (** SSL certificate status. *)
-module List_custom_domains_legacy_response_domains_item_status_ssl : sig
+module Get_custom_domain_response_status_ssl : sig
   type t =
     | Initializing
     | Pending
@@ -66,12 +66,11 @@ module List_custom_domains_legacy_response_domains_item_status_ssl : sig
 end
 
 (** Type of the [status] member of {!List_custom_domains_legacy_response_domains_item.t}. *)
-module List_custom_domains_legacy_response_domains_item_status : sig
+module Get_custom_domain_response_status : sig
   type t = {
-    ownership :
-      List_custom_domains_legacy_response_domains_item_status_ownership.t;
+    ownership : Get_custom_domain_response_status_ownership.t;
         (** Ownership status of the domain. *)
-    ssl : List_custom_domains_legacy_response_domains_item_status_ssl.t;
+    ssl : Get_custom_domain_response_status_ssl.t;
         (** SSL certificate status. *)
   }
 
@@ -79,9 +78,8 @@ module List_custom_domains_legacy_response_domains_item_status : sig
   (** JSON codec. *)
 
   val make :
-    ownership:
-      List_custom_domains_legacy_response_domains_item_status_ownership.t ->
-    ssl:List_custom_domains_legacy_response_domains_item_status_ssl.t ->
+    ownership:Get_custom_domain_response_status_ownership.t ->
+    ssl:Get_custom_domain_response_status_ssl.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -93,9 +91,9 @@ module List_custom_domains_legacy_response_domains_item : sig
     ciphers : string list option;
         (** An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format. *)
     domain : string;  (** Domain name of the custom domain. *)
-    min_tls : List_custom_domains_legacy_response_domains_item_min_tls.t option;
+    min_tls : Add_custom_domain_request_min_tls.t option;
         (** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. *)
-    status : List_custom_domains_legacy_response_domains_item_status.t;
+    status : Get_custom_domain_response_status.t;
     zone_id : string option;  (** Zone ID of the custom domain. *)
     zone_name : string option;  (** Zone that the custom domain resides in. *)
   }
@@ -106,8 +104,8 @@ module List_custom_domains_legacy_response_domains_item : sig
   val make :
     ?ciphers:string list ->
     domain:string ->
-    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
-    status:List_custom_domains_legacy_response_domains_item_status.t ->
+    ?min_tls:Add_custom_domain_request_min_tls.t ->
+    status:Get_custom_domain_response_status.t ->
     ?zone_id:string ->
     ?zone_name:string ->
     unit ->
@@ -180,9 +178,9 @@ module List_custom_domains_response_domains_item : sig
     domain : string;  (** Domain name of the custom domain to be added. *)
     enabled : bool;
         (** Whether this bucket is publicly accessible at the specified custom domain. *)
-    min_tls : List_custom_domains_legacy_response_domains_item_min_tls.t option;
+    min_tls : Add_custom_domain_request_min_tls.t option;
         (** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. *)
-    status : List_custom_domains_legacy_response_domains_item_status.t;
+    status : Get_custom_domain_response_status.t;
     zone_id : string option;  (** Zone ID of the custom domain resides in. *)
     zone_name : string option;  (** Zone that the custom domain resides in. *)
   }
@@ -194,8 +192,8 @@ module List_custom_domains_response_domains_item : sig
     ?ciphers:string list ->
     domain:string ->
     enabled:bool ->
-    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
-    status:List_custom_domains_legacy_response_domains_item_status.t ->
+    ?min_tls:Add_custom_domain_request_min_tls.t ->
+    status:Get_custom_domain_response_status.t ->
     ?zone_id:string ->
     ?zone_name:string ->
     unit ->
@@ -223,7 +221,7 @@ module Add_custom_domain_request : sig
     domain : string;  (** Name of the custom domain to be added. *)
     enabled : bool;
         (** Whether to enable public bucket access at the custom domain. If undefined, the domain will be enabled. *)
-    min_tls : List_custom_domains_legacy_response_domains_item_min_tls.t option;
+    min_tls : Add_custom_domain_request_min_tls.t option;
         (** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. *)
     zone_id : string;  (** Zone ID of the custom domain. *)
   }
@@ -235,7 +233,7 @@ module Add_custom_domain_request : sig
     ?ciphers:string list ->
     domain:string ->
     enabled:bool ->
-    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
+    ?min_tls:Add_custom_domain_request_min_tls.t ->
     zone_id:string ->
     unit ->
     t
@@ -250,7 +248,7 @@ module Add_custom_domain_response : sig
     domain : string;  (** Domain name of the affected custom domain. *)
     enabled : bool;
         (** Whether this bucket is publicly accessible at the specified custom domain. *)
-    min_tls : List_custom_domains_legacy_response_domains_item_min_tls.t option;
+    min_tls : Add_custom_domain_request_min_tls.t option;
         (** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. *)
     zone_id : string;  (** Zone ID of the custom domain. *)
   }
@@ -262,7 +260,7 @@ module Add_custom_domain_response : sig
     ?ciphers:string list ->
     domain:string ->
     enabled:bool ->
-    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
+    ?min_tls:Add_custom_domain_request_min_tls.t ->
     zone_id:string ->
     unit ->
     t
@@ -277,9 +275,9 @@ module Get_custom_domain_response : sig
     domain : string;  (** Domain name of the custom domain to be added. *)
     enabled : bool;
         (** Whether this bucket is publicly accessible at the specified custom domain. *)
-    min_tls : List_custom_domains_legacy_response_domains_item_min_tls.t option;
+    min_tls : Add_custom_domain_request_min_tls.t option;
         (** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. *)
-    status : List_custom_domains_legacy_response_domains_item_status.t;
+    status : Get_custom_domain_response_status.t;
     zone_id : string option;  (** Zone ID of the custom domain resides in. *)
     zone_name : string option;  (** Zone that the custom domain resides in. *)
   }
@@ -291,8 +289,8 @@ module Get_custom_domain_response : sig
     ?ciphers:string list ->
     domain:string ->
     enabled:bool ->
-    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
-    status:List_custom_domains_legacy_response_domains_item_status.t ->
+    ?min_tls:Add_custom_domain_request_min_tls.t ->
+    status:Get_custom_domain_response_status.t ->
     ?zone_id:string ->
     ?zone_name:string ->
     unit ->
@@ -350,7 +348,7 @@ module Edit_custom_domain_response : sig
     domain : string;  (** Domain name of the affected custom domain. *)
     enabled : bool option;
         (** Whether this bucket is publicly accessible at the specified custom domain. *)
-    min_tls : List_custom_domains_legacy_response_domains_item_min_tls.t option;
+    min_tls : Add_custom_domain_request_min_tls.t option;
         (** Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0. *)
   }
 
@@ -361,7 +359,7 @@ module Edit_custom_domain_response : sig
     ?ciphers:string list ->
     domain:string ->
     ?enabled:bool ->
-    ?min_tls:List_custom_domains_legacy_response_domains_item_min_tls.t ->
+    ?min_tls:Add_custom_domain_request_min_tls.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

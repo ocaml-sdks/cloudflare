@@ -182,7 +182,7 @@ Example: [3]. *)
 end
 
 (** Additional info about the trigger. *)
-module Project_canonical_deployment_deployment_trigger_metadata : sig
+module Project_latest_deployment_deployment_trigger_metadata : sig
   type t = {
     branch : string;  (** Where the trigger happened.
 
@@ -215,7 +215,7 @@ Example: [Update index.html]. *)
 end
 
 (** What caused the deployment. *)
-module Project_canonical_deployment_deployment_trigger_type : sig
+module Project_latest_deployment_deployment_trigger_type : sig
   type t =
     | Github_push
     | Ad_hoc
@@ -233,11 +233,11 @@ module Project_canonical_deployment_deployment_trigger_type : sig
 end
 
 (** Info about what caused the deployment. *)
-module Project_canonical_deployment_deployment_trigger : sig
+module Project_latest_deployment_deployment_trigger : sig
   type t = {
-    metadata : Project_canonical_deployment_deployment_trigger_metadata.t;
+    metadata : Project_latest_deployment_deployment_trigger_metadata.t;
         (** Additional info about the trigger. *)
-    type_ : Project_canonical_deployment_deployment_trigger_type.t;
+    type_ : Project_latest_deployment_deployment_trigger_type.t;
         (** What caused the deployment.
 
 Example: [ad_hoc]. *)
@@ -247,8 +247,8 @@ Example: [ad_hoc]. *)
   (** JSON codec. *)
 
   val make :
-    metadata:Project_canonical_deployment_deployment_trigger_metadata.t ->
-    type_:Project_canonical_deployment_deployment_trigger_type.t ->
+    metadata:Project_latest_deployment_deployment_trigger_metadata.t ->
+    type_:Project_latest_deployment_deployment_trigger_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -295,7 +295,7 @@ module Env_vars_value : sig
 end
 
 (** Type of deploy. *)
-module Project_canonical_deployment_environment : sig
+module Project_latest_deployment_environment : sig
   type t =
     | Preview
     | Production
@@ -386,7 +386,7 @@ Example: [success]. *)
 end
 
 (** Why the deployment was skipped. *)
-module Project_canonical_deployment_skip_reason : sig
+module Project_latest_deployment_skip_reason : sig
   type t =
     | Commit_message
     | Preview_deployments_disabled
@@ -437,11 +437,11 @@ Example: [["https://branchname.projectname.pages.dev"]]. *)
         (** When the deployment was created.
 
 Example: [2021-03-09T00:55:03.923456Z]. *)
-    deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
+    deployment_trigger : Project_latest_deployment_deployment_trigger.t;
         (** Info about what caused the deployment. *)
     env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
-    environment : Project_canonical_deployment_environment.t;
+    environment : Project_latest_deployment_environment.t;
         (** Type of deploy.
 
 Example: [preview]. *)
@@ -470,7 +470,7 @@ Example: [this-is-my-project-01]. *)
         (** Short Id (8 character) of the deployment.
 
 Example: [f64788e9]. *)
-    skip_reason : Project_canonical_deployment_skip_reason.t option;
+    skip_reason : Project_latest_deployment_skip_reason.t option;
         (** Why the deployment was skipped.
 
 Example: [commit_message]. *)
@@ -490,9 +490,9 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     ?aliases:string list ->
     build_config:Build_config.t ->
     ?created_on:Ptime.t ->
-    deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
+    deployment_trigger:Project_latest_deployment_deployment_trigger.t ->
     ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
-    environment:Project_canonical_deployment_environment.t ->
+    environment:Project_latest_deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->
     latest_stage:Stage.t ->
@@ -500,7 +500,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     ?project_id:string ->
     project_name:string ->
     ?short_id:string ->
-    ?skip_reason:Project_canonical_deployment_skip_reason.t ->
+    ?skip_reason:Project_latest_deployment_skip_reason.t ->
     source:Source.t ->
     ?stages:Stage.t list ->
     ?url:string ->
@@ -923,11 +923,11 @@ Example: [["https://branchname.projectname.pages.dev"]]. *)
         (** When the deployment was created.
 
 Example: [2021-03-09T00:55:03.923456Z]. *)
-    deployment_trigger : Project_canonical_deployment_deployment_trigger.t;
+    deployment_trigger : Project_latest_deployment_deployment_trigger.t;
         (** Info about what caused the deployment. *)
     env_vars : Env_vars_value.t option Cloudflare_runtime.String_map.t option;
         (** Environment variables used for builds and Pages Functions. *)
-    environment : Project_canonical_deployment_environment.t;
+    environment : Project_latest_deployment_environment.t;
         (** Type of deploy.
 
 Example: [preview]. *)
@@ -956,7 +956,7 @@ Example: [this-is-my-project-01]. *)
         (** Short Id (8 character) of the deployment.
 
 Example: [f64788e9]. *)
-    skip_reason : Project_canonical_deployment_skip_reason.t option;
+    skip_reason : Project_latest_deployment_skip_reason.t option;
         (** Why the deployment was skipped.
 
 Example: [commit_message]. *)
@@ -976,9 +976,9 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     ?aliases:string list ->
     build_config:Build_config.t ->
     ?created_on:Ptime.t ->
-    deployment_trigger:Project_canonical_deployment_deployment_trigger.t ->
+    deployment_trigger:Project_latest_deployment_deployment_trigger.t ->
     ?env_vars:Env_vars_value.t option Cloudflare_runtime.String_map.t ->
-    environment:Project_canonical_deployment_environment.t ->
+    environment:Project_latest_deployment_environment.t ->
     ?id:string ->
     ?is_skipped:bool ->
     latest_stage:Stage.t ->
@@ -986,7 +986,7 @@ Example: [https://f64788e9.ninjakittens.pages.dev]. *)
     ?project_id:string ->
     project_name:string ->
     ?short_id:string ->
-    ?skip_reason:Project_canonical_deployment_skip_reason.t ->
+    ?skip_reason:Project_latest_deployment_skip_reason.t ->
     source:Source.t ->
     ?stages:Stage.t list ->
     ?url:string ->

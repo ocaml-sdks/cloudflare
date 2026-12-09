@@ -168,7 +168,7 @@ module Preview_observability : sig
     agents : Preview_observability_agents.t option option;
         (** Agents observability settings for the Preview.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agents = Some None }]. *)
     enabled : bool option;
         (** Whether observability is enabled for the Preview. *)
     head_sampling_rate : float option;
@@ -178,7 +178,7 @@ Example: [1]. *)
     issues : Preview_observability_issues.t option option;
         (** Real-time Issues settings for the Preview.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with issues = Some None }]. *)
     logs : Preview_observability_logs.t option;
         (** Log settings for the Preview. *)
     redact_query_string : bool option;
@@ -191,10 +191,10 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Preview_observability_agents.t option ->
+    ?agents:Preview_observability_agents.t ->
     ?enabled:bool ->
     ?head_sampling_rate:float ->
-    ?issues:Preview_observability_issues.t option ->
+    ?issues:Preview_observability_issues.t ->
     ?logs:Preview_observability_logs.t ->
     ?redact_query_string:bool ->
     ?traces:Preview_observability_traces.t ->
@@ -250,7 +250,10 @@ module Preview : sig
         (** Immutable ID of the Preview.
 
 Example: [63bafce9179948688866bb22268eb1c6]. *)
-    logpush : bool;  (** Whether logpush is enabled for the Preview. *)
+    logpush : bool;
+        (** Whether logpush is enabled for the Preview.
+
+Default: [false]. *)
     name : string;
         (** Human-readable name of the Preview.
 
@@ -264,9 +267,13 @@ Example: [feature-my-branch]. *)
     tags : string list;
         (** Tags associated with the Preview.
 
-Example: [["my-team","my-preview"]]. *)
+Example: [["my-team","my-preview"]].
+
+Default: [[]]. *)
     tail_consumers : Preview_tail_consumers_item.t list;
-        (** Other Workers that should consume logs from the Preview. *)
+        (** Other Workers that should consume logs from the Preview.
+
+Default: [[]]. *)
     updated_on : Ptime.t option;
         (** When the Preview was most recently updated. *)
     urls : string list;  (** Routable URLs for the Preview. *)
@@ -279,12 +286,12 @@ Example: [["my-team","my-preview"]]. *)
     ?created_on:Ptime.t ->
     ?deployed_on:Ptime.t ->
     ?id:string ->
-    logpush:bool ->
+    ?logpush:bool ->
     name:string ->
     observability:Preview_observability.t ->
     ?slug:string ->
-    tags:string list ->
-    tail_consumers:Preview_tail_consumers_item.t list ->
+    ?tags:string list ->
+    ?tail_consumers:Preview_tail_consumers_item.t list ->
     ?updated_on:Ptime.t ->
     ?urls:string list ->
     unit ->
@@ -339,7 +346,10 @@ module Create_body : sig
         (** Immutable ID of the Preview.
 
 Example: [63bafce9179948688866bb22268eb1c6]. *)
-    logpush : bool;  (** Whether logpush is enabled for the Preview. *)
+    logpush : bool;
+        (** Whether logpush is enabled for the Preview.
+
+Default: [false]. *)
     name : string;
         (** Human-readable name of the Preview.
 
@@ -353,9 +363,13 @@ Example: [feature-my-branch]. *)
     tags : string list;
         (** Tags associated with the Preview.
 
-Example: [["my-team","my-preview"]]. *)
+Example: [["my-team","my-preview"]].
+
+Default: [[]]. *)
     tail_consumers : Preview_tail_consumers_item.t list;
-        (** Other Workers that should consume logs from the Preview. *)
+        (** Other Workers that should consume logs from the Preview.
+
+Default: [[]]. *)
     updated_on : Ptime.t option;
         (** When the Preview was most recently updated. *)
     urls : string list;  (** Routable URLs for the Preview. *)
@@ -368,12 +382,12 @@ Example: [["my-team","my-preview"]]. *)
     ?created_on:Ptime.t ->
     ?deployed_on:Ptime.t ->
     ?id:string ->
-    logpush:bool ->
+    ?logpush:bool ->
     name:string ->
     observability:Preview_observability.t ->
     ?slug:string ->
-    tags:string list ->
-    tail_consumers:Preview_tail_consumers_item.t list ->
+    ?tags:string list ->
+    ?tail_consumers:Preview_tail_consumers_item.t list ->
     ?updated_on:Ptime.t ->
     ?urls:string list ->
     unit ->
@@ -394,7 +408,10 @@ module Edit_body : sig
         (** Immutable ID of the Preview.
 
 Example: [63bafce9179948688866bb22268eb1c6]. *)
-    logpush : bool;  (** Whether logpush is enabled for the Preview. *)
+    logpush : bool;
+        (** Whether logpush is enabled for the Preview.
+
+Default: [false]. *)
     name : string;
         (** Human-readable name of the Preview.
 
@@ -408,9 +425,13 @@ Example: [feature-my-branch]. *)
     tags : string list;
         (** Tags associated with the Preview.
 
-Example: [["my-team","my-preview"]]. *)
+Example: [["my-team","my-preview"]].
+
+Default: [[]]. *)
     tail_consumers : Preview_tail_consumers_item.t list;
-        (** Other Workers that should consume logs from the Preview. *)
+        (** Other Workers that should consume logs from the Preview.
+
+Default: [[]]. *)
     updated_on : Ptime.t option;
         (** When the Preview was most recently updated. *)
     urls : string list;  (** Routable URLs for the Preview. *)
@@ -423,12 +444,12 @@ Example: [["my-team","my-preview"]]. *)
     ?created_on:Ptime.t ->
     ?deployed_on:Ptime.t ->
     ?id:string ->
-    logpush:bool ->
+    ?logpush:bool ->
     name:string ->
     observability:Preview_observability.t ->
     ?slug:string ->
-    tags:string list ->
-    tail_consumers:Preview_tail_consumers_item.t list ->
+    ?tags:string list ->
+    ?tail_consumers:Preview_tail_consumers_item.t list ->
     ?updated_on:Ptime.t ->
     ?urls:string list ->
     unit ->

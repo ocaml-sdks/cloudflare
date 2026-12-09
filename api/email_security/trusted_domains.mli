@@ -96,7 +96,7 @@ module Create_trusted_domain : sig
     comments : string option option;
         (** Example: [Trusted partner domain].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;
         (** Trusted domain identifier.
@@ -131,7 +131,7 @@ Example: [example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
     ?id:string ->
     ?is_recent:bool ->
@@ -167,7 +167,7 @@ module Bulk_apply_body_patches_item : sig
     comments : string option option;
         (** Example: [Trusted partner domain].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string;
         (** Trusted domain identifier.
@@ -202,7 +202,7 @@ Example: [example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
     id:string ->
     ?is_recent:bool ->
@@ -222,7 +222,7 @@ module Bulk_apply_body_puts_item : sig
     comments : string option option;
         (** Example: [Trusted partner domain].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string;
         (** Trusted domain identifier.
@@ -257,7 +257,7 @@ Example: [example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
     id:string ->
     ?is_recent:bool ->
@@ -341,7 +341,7 @@ module Update_trusted_domain : sig
     comments : string option option;
         (** Example: [Trusted partner domain].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     id : string option;
         (** Trusted domain identifier.
@@ -376,7 +376,7 @@ Example: [example.com]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
     ?id:string ->
     ?is_recent:bool ->

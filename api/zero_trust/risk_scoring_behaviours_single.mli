@@ -103,7 +103,7 @@ Example: [true]. *)
 
 Example: [50].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with points = Some None }]. *)
     risk_level : Risk_level.t option;
         (** Risk level of a behavior or an event. *)
   }
@@ -112,7 +112,7 @@ Example: [50].
   (** JSON codec. *)
 
   val make :
-    enabled:bool -> ?points:int option -> ?risk_level:Risk_level.t -> unit -> t
+    enabled:bool -> ?points:int -> ?risk_level:Risk_level.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

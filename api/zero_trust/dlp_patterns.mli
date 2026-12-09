@@ -14,14 +14,14 @@ If this is [null] then there is no limit on the length. Patterns can use [*] and
 
 Note that the length is specified in bytes. Since regular expressions use UTF-8 the pattern [.] can match up to 4 bytes. Hence [.{1,256}] has a maximum length of 1024 bytes.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_match_bytes = Some None }]. *)
     regex : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_match_bytes:int option -> regex:string -> unit -> t
+  val make : ?max_match_bytes:int -> regex:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

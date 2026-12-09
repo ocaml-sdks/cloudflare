@@ -71,7 +71,7 @@ Example: [@/Users/me/example.docx]. *)
 end
 
 (** Type of the [description] member of {!List_response_properties_assets_items_properties.t}. *)
-module List_response_properties_assets_items_properties_description : sig
+module Upload_response_properties_id : sig
   type t = { type_ : string  (** Example: [string]. *) }
 
   val jsont : t Jsont.t
@@ -97,7 +97,7 @@ module List_response_properties_assets_items_properties_downloadable : sig
 end
 
 (** Type of the [expiresAt] member of {!List_response_properties_assets_items_properties.t}. *)
-module List_response_properties_assets_items_properties_expires_at : sig
+module Upload_response_properties_expires_at : sig
   type t = {
     nullable : bool;  (** Example: [true]. *)
     type_ : string;  (** Example: [string]. *)
@@ -111,7 +111,7 @@ module List_response_properties_assets_items_properties_expires_at : sig
 end
 
 (** Type of the [fileSize] member of {!List_response_properties_assets_items_properties.t}. *)
-module List_response_properties_assets_items_properties_file_size : sig
+module List_response_properties_count : sig
   type t = { type_ : string  (** Example: [number]. *) }
 
   val jsont : t Jsont.t
@@ -122,7 +122,7 @@ module List_response_properties_assets_items_properties_file_size : sig
 end
 
 (** Type of the [is_cloudflare_team] member of {!List_response_properties_assets_items_properties.t}. *)
-module List_response_properties_assets_items_properties_is_cloudflare_team : sig
+module Upload_response_properties_is_cloudflare_team : sig
   type t = { description : string; type_ : string  (** Example: [boolean]. *) }
 
   val jsont : t Jsont.t
@@ -132,9 +132,8 @@ module List_response_properties_assets_items_properties_is_cloudflare_team : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [additionalProperties] member of {!List_response_properties_assets_items_properties_metadata.t}. *)
-module
-  List_response_properties_assets_items_properties_metadata_additional_properties : sig
+(** Type of the [additionalProperties] member of {!Upload_response_properties_metadata.t}. *)
+module Upload_response_properties_metadata_additional_properties : sig
   type t = { type_ : string  (** Example: [string]. *) }
 
   val jsont : t Jsont.t
@@ -145,11 +144,10 @@ module
 end
 
 (** Type of the [metadata] member of {!List_response_properties_assets_items_properties.t}. *)
-module List_response_properties_assets_items_properties_metadata : sig
+module Upload_response_properties_metadata : sig
   type t = {
     additional_properties :
-      List_response_properties_assets_items_properties_metadata_additional_properties
-      .t;
+      Upload_response_properties_metadata_additional_properties.t;
     nullable : bool;  (** Example: [true]. *)
     type_ : string;  (** Example: [object]. *)
   }
@@ -159,8 +157,7 @@ module List_response_properties_assets_items_properties_metadata : sig
 
   val make :
     additional_properties:
-      List_response_properties_assets_items_properties_metadata_additional_properties
-      .t ->
+      Upload_response_properties_metadata_additional_properties.t ->
     nullable:bool ->
     type_:string ->
     unit ->
@@ -169,7 +166,7 @@ module List_response_properties_assets_items_properties_metadata : sig
 end
 
 (** Type of the [tlp] member of {!List_response_properties_assets_items_properties.t}. *)
-module List_response_properties_assets_items_properties_tlp : sig
+module Upload_response_properties_tlp : sig
   type t = { enum : string list; type_ : string  (** Example: [string]. *) }
 
   val jsont : t Jsont.t
@@ -197,24 +194,20 @@ end
 (** Type of the [properties] member of {!List_response_properties_assets_items.t}. *)
 module List_response_properties_assets_items_properties : sig
   type t = {
-    description :
-      List_response_properties_assets_items_properties_description.t;
-    content_type :
-      List_response_properties_assets_items_properties_description.t;
+    description : Upload_response_properties_id.t;
+    content_type : Upload_response_properties_id.t;
     downloadable :
       List_response_properties_assets_items_properties_downloadable.t;
-    expires_at : List_response_properties_assets_items_properties_expires_at.t;
-    file_name : List_response_properties_assets_items_properties_description.t;
-    file_size : List_response_properties_assets_items_properties_file_size.t;
-    id : List_response_properties_assets_items_properties_description.t;
-    is_cloudflare_team :
-      List_response_properties_assets_items_properties_is_cloudflare_team.t;
-    metadata : List_response_properties_assets_items_properties_metadata.t;
-    origin : List_response_properties_assets_items_properties_description.t;
-    state : List_response_properties_assets_items_properties_description.t;
-    tlp : List_response_properties_assets_items_properties_tlp.t;
-    uploaded_at :
-      List_response_properties_assets_items_properties_description.t;
+    expires_at : Upload_response_properties_expires_at.t;
+    file_name : Upload_response_properties_id.t;
+    file_size : List_response_properties_count.t;
+    id : Upload_response_properties_id.t;
+    is_cloudflare_team : Upload_response_properties_is_cloudflare_team.t;
+    metadata : Upload_response_properties_metadata.t;
+    origin : Upload_response_properties_id.t;
+    state : Upload_response_properties_id.t;
+    tlp : Upload_response_properties_tlp.t;
+    uploaded_at : Upload_response_properties_id.t;
     uploaded_by : List_response_properties_assets_items_properties_uploaded_by.t;
   }
 
@@ -222,20 +215,19 @@ module List_response_properties_assets_items_properties : sig
   (** JSON codec. *)
 
   val make :
-    description:List_response_properties_assets_items_properties_description.t ->
-    content_type:List_response_properties_assets_items_properties_description.t ->
+    description:Upload_response_properties_id.t ->
+    content_type:Upload_response_properties_id.t ->
     downloadable:List_response_properties_assets_items_properties_downloadable.t ->
-    expires_at:List_response_properties_assets_items_properties_expires_at.t ->
-    file_name:List_response_properties_assets_items_properties_description.t ->
-    file_size:List_response_properties_assets_items_properties_file_size.t ->
-    id:List_response_properties_assets_items_properties_description.t ->
-    is_cloudflare_team:
-      List_response_properties_assets_items_properties_is_cloudflare_team.t ->
-    metadata:List_response_properties_assets_items_properties_metadata.t ->
-    origin:List_response_properties_assets_items_properties_description.t ->
-    state:List_response_properties_assets_items_properties_description.t ->
-    tlp:List_response_properties_assets_items_properties_tlp.t ->
-    uploaded_at:List_response_properties_assets_items_properties_description.t ->
+    expires_at:Upload_response_properties_expires_at.t ->
+    file_name:Upload_response_properties_id.t ->
+    file_size:List_response_properties_count.t ->
+    id:Upload_response_properties_id.t ->
+    is_cloudflare_team:Upload_response_properties_is_cloudflare_team.t ->
+    metadata:Upload_response_properties_metadata.t ->
+    origin:Upload_response_properties_id.t ->
+    state:Upload_response_properties_id.t ->
+    tlp:Upload_response_properties_tlp.t ->
+    uploaded_at:Upload_response_properties_id.t ->
     uploaded_by:List_response_properties_assets_items_properties_uploaded_by.t ->
     unit ->
     t
@@ -279,7 +271,7 @@ end
 module List_response_properties : sig
   type t = {
     assets : List_response_properties_assets.t;
-    count : List_response_properties_assets_items_properties_file_size.t;
+    count : List_response_properties_count.t;
   }
 
   val jsont : t Jsont.t
@@ -287,7 +279,7 @@ module List_response_properties : sig
 
   val make :
     assets:List_response_properties_assets.t ->
-    count:List_response_properties_assets_items_properties_file_size.t ->
+    count:List_response_properties_count.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -352,39 +344,36 @@ end
 (** Type of the [properties] member of {!Upload_response.t}. *)
 module Upload_response_properties : sig
   type t = {
-    content_type :
-      List_response_properties_assets_items_properties_description.t;
+    content_type : Upload_response_properties_id.t;
     downloadable : Upload_response_properties_downloadable.t;
-    expires_at : List_response_properties_assets_items_properties_expires_at.t;
-    file_name : List_response_properties_assets_items_properties_description.t;
-    file_size : List_response_properties_assets_items_properties_file_size.t;
-    id : List_response_properties_assets_items_properties_description.t;
-    is_cloudflare_team :
-      List_response_properties_assets_items_properties_is_cloudflare_team.t;
-    metadata : List_response_properties_assets_items_properties_metadata.t;
-    origin : List_response_properties_assets_items_properties_description.t;
-    state : List_response_properties_assets_items_properties_description.t;
-    tlp : List_response_properties_assets_items_properties_tlp.t;
-    uploaded_at : List_response_properties_assets_items_properties_description.t;
+    expires_at : Upload_response_properties_expires_at.t;
+    file_name : Upload_response_properties_id.t;
+    file_size : List_response_properties_count.t;
+    id : Upload_response_properties_id.t;
+    is_cloudflare_team : Upload_response_properties_is_cloudflare_team.t;
+    metadata : Upload_response_properties_metadata.t;
+    origin : Upload_response_properties_id.t;
+    state : Upload_response_properties_id.t;
+    tlp : Upload_response_properties_tlp.t;
+    uploaded_at : Upload_response_properties_id.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    content_type:List_response_properties_assets_items_properties_description.t ->
+    content_type:Upload_response_properties_id.t ->
     downloadable:Upload_response_properties_downloadable.t ->
-    expires_at:List_response_properties_assets_items_properties_expires_at.t ->
-    file_name:List_response_properties_assets_items_properties_description.t ->
-    file_size:List_response_properties_assets_items_properties_file_size.t ->
-    id:List_response_properties_assets_items_properties_description.t ->
-    is_cloudflare_team:
-      List_response_properties_assets_items_properties_is_cloudflare_team.t ->
-    metadata:List_response_properties_assets_items_properties_metadata.t ->
-    origin:List_response_properties_assets_items_properties_description.t ->
-    state:List_response_properties_assets_items_properties_description.t ->
-    tlp:List_response_properties_assets_items_properties_tlp.t ->
-    uploaded_at:List_response_properties_assets_items_properties_description.t ->
+    expires_at:Upload_response_properties_expires_at.t ->
+    file_name:Upload_response_properties_id.t ->
+    file_size:List_response_properties_count.t ->
+    id:Upload_response_properties_id.t ->
+    is_cloudflare_team:Upload_response_properties_is_cloudflare_team.t ->
+    metadata:Upload_response_properties_metadata.t ->
+    origin:Upload_response_properties_id.t ->
+    state:Upload_response_properties_id.t ->
+    tlp:Upload_response_properties_tlp.t ->
+    uploaded_at:Upload_response_properties_id.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

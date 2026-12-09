@@ -116,7 +116,7 @@ module New_dataset : sig
     description : string option option;
         (** The description of the dataset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     encoding_version : int option;
         (** Dataset encoding version
 
@@ -133,7 +133,7 @@ If true, the response will include a secret to use with the EDM encoder. If fals
 
   val make :
     ?case_sensitive:bool ->
-    ?description:string option ->
+    ?description:string ->
     ?encoding_version:int ->
     name:string ->
     ?secret:bool ->
@@ -179,22 +179,18 @@ Only required for custom word lists. *)
     description : string option option;
         (** The description of the dataset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string option option;
         (** The name of the dataset, must be unique.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?case_sensitive:bool ->
-    ?description:string option ->
-    ?name:string option ->
-    unit ->
-    t
+    ?case_sensitive:bool -> ?description:string -> ?name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

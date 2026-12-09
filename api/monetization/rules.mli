@@ -84,7 +84,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     scheme : string;
         (** X402 payment scheme. "origin_controlled" lets the origin server set pricing dynamically; the rule carries no price and the price field must be omitted.
 
-Example: [origin_controlled]. *)
+Example: [origin_controlled].
+
+Always ["origin_controlled"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -96,7 +98,6 @@ Example: [origin_controlled]. *)
     ?enabled:bool ->
     expression:string ->
     ?id:string ->
-    scheme:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

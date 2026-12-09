@@ -138,7 +138,7 @@ module Account_tool_call_analytics_result = Tool_call_analytics_result
 (** Response of {!val-account_tool_call_analytics}. *)
 
 (** Code Mode policy for this portal. [off]: Code Mode is unavailable; query parameters are ignored. [opt_in]: Code Mode is off by default; clients turn it on with [?codemode=search_and_execute]. [default_on]: Code Mode is on by default; clients can opt out with [?codemode=off]. [enforced]: Code Mode is always on; query parameters are ignored. Defaults to [opt_in] when omitted on create. If both [code_mode] and [allow_code_mode] are sent, they must be consistent or the request returns a 400. *)
-module List_result_item_code_mode : sig
+module Create_body_code_mode : sig
   type t =
     | Off
     | Opt_in
@@ -156,8 +156,8 @@ module List_result_item_code_mode : sig
   (** JSON codec. *)
 end
 
-(** Type of the [auth_mode] member of {!List_result_item_servers_item_auth_config_summary.t}. *)
-module List_result_item_servers_item_auth_config_summary_auth_mode : sig
+(** Type of the [auth_mode] member of {!Create_result_servers_item_auth_config_summary.t}. *)
+module Create_result_servers_item_auth_config_summary_auth_mode : sig
   type t =
     | Dcr
     | Manual
@@ -173,8 +173,8 @@ module List_result_item_servers_item_auth_config_summary_auth_mode : sig
   (** JSON codec. *)
 end
 
-(** Type of the [config] member of {!List_result_item_servers_item_auth_config_summary.t}. *)
-module List_result_item_servers_item_auth_config_summary_config : sig
+(** Type of the [config] member of {!Create_result_servers_item_auth_config_summary.t}. *)
+module Create_result_servers_item_auth_config_summary_config : sig
   type t = {
     authorization_endpoint : string option;
     issuer : string option;
@@ -197,8 +197,8 @@ module List_result_item_servers_item_auth_config_summary_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [registration_info] member of {!List_result_item_servers_item_auth_config_summary.t}. *)
-module List_result_item_servers_item_auth_config_summary_registration_info : sig
+(** Type of the [registration_info] member of {!Create_result_servers_item_auth_config_summary.t}. *)
+module Create_result_servers_item_auth_config_summary_registration_info : sig
   type t = {
     client_id : string option;
     redirect_uris : string list option;
@@ -220,35 +220,34 @@ module List_result_item_servers_item_auth_config_summary_registration_info : sig
 end
 
 (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
-module List_result_item_servers_item_auth_config_summary : sig
+module Create_result_servers_item_auth_config_summary : sig
   type t = {
     auth_mode :
-      List_result_item_servers_item_auth_config_summary_auth_mode.t option;
+      Create_result_servers_item_auth_config_summary_auth_mode.t option;
     client_secret_version : float option;
-    config : List_result_item_servers_item_auth_config_summary_config.t option;
+    config : Create_result_servers_item_auth_config_summary_config.t option;
     has_client_secret : bool option;
     registration_info :
-      List_result_item_servers_item_auth_config_summary_registration_info.t
-      option;
+      Create_result_servers_item_auth_config_summary_registration_info.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?auth_mode:List_result_item_servers_item_auth_config_summary_auth_mode.t ->
+    ?auth_mode:Create_result_servers_item_auth_config_summary_auth_mode.t ->
     ?client_secret_version:float ->
-    ?config:List_result_item_servers_item_auth_config_summary_config.t ->
+    ?config:Create_result_servers_item_auth_config_summary_config.t ->
     ?has_client_secret:bool ->
     ?registration_info:
-      List_result_item_servers_item_auth_config_summary_registration_info.t ->
+      Create_result_servers_item_auth_config_summary_registration_info.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Authentication method used to connect to the upstream MCP server. *)
-module List_result_item_servers_item_auth_type : sig
+module Create_result_servers_item_auth_type : sig
   type t =
     | Oauth
     | Bearer
@@ -266,7 +265,7 @@ module List_result_item_servers_item_auth_type : sig
 end
 
 (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
-module List_result_item_servers_item_authentication_status : sig
+module Create_result_servers_item_authentication_status : sig
   type t =
     | Not_required
     | Required
@@ -285,8 +284,8 @@ module List_result_item_servers_item_authentication_status : sig
   (** JSON codec. *)
 end
 
-(** Type of the [error_details] member of {!List_result_item_servers_item.t}. *)
-module List_result_item_servers_item_error_details : sig
+(** Type of the [error_details] member of {!Create_result_servers_item.t}. *)
+module Create_result_servers_item_error_details : sig
   type t = {
     cause : string option;  (** Underlying error message *)
     is_upstream : bool option;
@@ -312,7 +311,7 @@ module List_result_item_servers_item_error_details : sig
 end
 
 (** Current sync state of the server *)
-module List_result_item_servers_item_status : sig
+module Create_result_servers_item_status : sig
   type t =
     | Waiting
     | Ready
@@ -330,8 +329,8 @@ module List_result_item_servers_item_status : sig
   (** JSON codec. *)
 end
 
-(** Type of the [updated_prompts] member of {!List_result_item_servers_item.t}. *)
-module List_result_item_servers_item_updated_prompts_item : sig
+(** Type of the [updated_prompts] member of {!Create_result_servers_item.t}. *)
+module List_result_item_servers_item_updated_tools_item : sig
   type t = {
     enabled : bool option;
         (** Effective availability of the capability: the portal-level value when set, otherwise the server-level value. *)
@@ -366,17 +365,17 @@ module List_result_item_servers_item_updated_prompts_item : sig
 end
 
 (** Type of the [servers] member of {!List_result_item.t}. *)
-module List_result_item_servers_item : sig
+module Create_result_servers_item : sig
   type t = {
     auth_config_summary :
-      List_result_item_servers_item_auth_config_summary.t option;
+      Create_result_servers_item_auth_config_summary.t option;
         (** Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value. *)
-    auth_type : List_result_item_servers_item_auth_type.t;
+    auth_type : Create_result_servers_item_auth_type.t;
         (** Authentication method used to connect to the upstream MCP server.
 
 Example: [unauthenticated]. *)
     authentication_status :
-      List_result_item_servers_item_authentication_status.t option;
+      Create_result_servers_item_authentication_status.t option;
         (** Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow. *)
     created_at : Ptime.t option;
     created_by : string option;
@@ -387,7 +386,7 @@ Example: [unauthenticated]. *)
 
 Example: [This is one remote MCP server]. *)
     error : string option;
-    error_details : List_result_item_servers_item_error_details.t option;
+    error_details : Create_result_servers_item_error_details.t option;
     hostname : string;
         (** URL of the upstream MCP endpoint.
 
@@ -418,30 +417,30 @@ Example: [false]. *)
         (** Unique identifier for the MCP server.
 
 Example: [my-mcp-server]. *)
-    status : List_result_item_servers_item_status.t option;
+    status : Create_result_servers_item_status.t option;
         (** Current sync state of the server
 
 Example: [ready]. *)
     tools : Jsont.json list;
     updated_prompts :
-      List_result_item_servers_item_updated_prompts_item.t list option;
+      List_result_item_servers_item_updated_tools_item.t list option;
     updated_tools :
-      List_result_item_servers_item_updated_prompts_item.t list option;
+      List_result_item_servers_item_updated_tools_item.t list option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?auth_config_summary:List_result_item_servers_item_auth_config_summary.t ->
-    auth_type:List_result_item_servers_item_auth_type.t ->
-    ?authentication_status:List_result_item_servers_item_authentication_status.t ->
+    ?auth_config_summary:Create_result_servers_item_auth_config_summary.t ->
+    auth_type:Create_result_servers_item_auth_type.t ->
+    ?authentication_status:Create_result_servers_item_authentication_status.t ->
     ?created_at:Ptime.t ->
     ?created_by:string ->
     ?default_disabled:bool ->
     ?description:string ->
     ?error:string ->
-    ?error_details:List_result_item_servers_item_error_details.t ->
+    ?error_details:Create_result_servers_item_error_details.t ->
     hostname:string ->
     id:string ->
     ?is_shared_oauth_callback_enabled:bool ->
@@ -455,10 +454,10 @@ Example: [ready]. *)
     ?registered_at:Ptime.t ->
     ?secure_web_gateway:bool ->
     server_id:string ->
-    ?status:List_result_item_servers_item_status.t ->
+    ?status:Create_result_servers_item_status.t ->
     ?tools:Jsont.json list ->
-    ?updated_prompts:List_result_item_servers_item_updated_prompts_item.t list ->
-    ?updated_tools:List_result_item_servers_item_updated_prompts_item.t list ->
+    ?updated_prompts:List_result_item_servers_item_updated_tools_item.t list ->
+    ?updated_tools:List_result_item_servers_item_updated_tools_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -473,7 +472,7 @@ module List_result_item : sig
 Example: [true].
 
 {b Deprecated.} *)
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
         (** Code Mode policy for this portal. [off]: Code Mode is unavailable; query parameters are ignored. [opt_in]: Code Mode is off by default; clients turn it on with [?codemode=search_and_execute]. [default_on]: Code Mode is on by default; clients can opt out with [?codemode=off]. [enforced]: Code Mode is always on; query parameters are ignored. Defaults to [opt_in] when omitted on create. If both [code_mode] and [allow_code_mode] are sent, they must be consistent or the request returns a 400.
 
 Example: [opt_in]. *)
@@ -501,7 +500,7 @@ Example: [My MCP Portal]. *)
         (** Route outbound MCP traffic through Zero Trust Secure Web Gateway.
 
 Example: [false]. *)
-    servers : List_result_item_servers_item.t list;
+    servers : Create_result_servers_item.t list;
   }
 
   val jsont : t Jsont.t
@@ -509,7 +508,7 @@ Example: [false]. *)
 
   val make :
     ?allow_code_mode:bool ->
-    ?code_mode:List_result_item_code_mode.t ->
+    ?code_mode:Create_body_code_mode.t ->
     ?created_at:Ptime.t ->
     ?created_by:string ->
     ?description:string ->
@@ -519,14 +518,14 @@ Example: [false]. *)
     ?modified_by:string ->
     name:string ->
     ?secure_web_gateway:bool ->
-    servers:List_result_item_servers_item.t list ->
+    servers:Create_result_servers_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [updated_prompts] member of {!Create_body_servers_item.t}. *)
-module Create_body_servers_item_updated_prompts_item : sig
+module Create_body_servers_item_updated_tools_item : sig
   type t = {
     alias : string option;
         (** Custom name exposed for the capability.
@@ -563,10 +562,9 @@ module Create_body_servers_item : sig
         (** Unique identifier for the MCP server.
 
 Example: [my-mcp-server]. *)
-    updated_prompts :
-      Create_body_servers_item_updated_prompts_item.t list option;
+    updated_prompts : Create_body_servers_item_updated_tools_item.t list option;
         (** Portal-specific prompt overrides. *)
-    updated_tools : Create_body_servers_item_updated_prompts_item.t list option;
+    updated_tools : Create_body_servers_item_updated_tools_item.t list option;
         (** Portal-specific tool overrides. *)
   }
 
@@ -577,8 +575,8 @@ Example: [my-mcp-server]. *)
     ?default_disabled:bool ->
     ?on_behalf:bool ->
     server_id:string ->
-    ?updated_prompts:Create_body_servers_item_updated_prompts_item.t list ->
-    ?updated_tools:Create_body_servers_item_updated_prompts_item.t list ->
+    ?updated_prompts:Create_body_servers_item_updated_tools_item.t list ->
+    ?updated_tools:Create_body_servers_item_updated_tools_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -593,7 +591,7 @@ module Create_body : sig
 Example: [true].
 
 {b Deprecated.} *)
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
         (** Code Mode policy for this portal. [off]: Code Mode is unavailable; query parameters are ignored. [opt_in]: Code Mode is off by default; clients turn it on with [?codemode=search_and_execute]. [default_on]: Code Mode is on by default; clients can opt out with [?codemode=off]. [enforced]: Code Mode is always on; query parameters are ignored. Defaults to [opt_in] when omitted on create. If both [code_mode] and [allow_code_mode] are sent, they must be consistent or the request returns a 400.
 
 Example: [opt_in]. *)
@@ -626,7 +624,7 @@ Example: [false]. *)
 
   val make :
     ?allow_code_mode:bool ->
-    ?code_mode:List_result_item_code_mode.t ->
+    ?code_mode:Create_body_code_mode.t ->
     ?description:string ->
     hostname:string ->
     id:string ->
@@ -647,7 +645,7 @@ module Create_result : sig
 Example: [true].
 
 {b Deprecated.} *)
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
         (** Code Mode policy for this portal. [off]: Code Mode is unavailable; query parameters are ignored. [opt_in]: Code Mode is off by default; clients turn it on with [?codemode=search_and_execute]. [default_on]: Code Mode is on by default; clients can opt out with [?codemode=off]. [enforced]: Code Mode is always on; query parameters are ignored. Defaults to [opt_in] when omitted on create. If both [code_mode] and [allow_code_mode] are sent, they must be consistent or the request returns a 400.
 
 Example: [opt_in]. *)
@@ -675,7 +673,7 @@ Example: [My MCP Portal]. *)
         (** Route outbound MCP traffic through Zero Trust Secure Web Gateway.
 
 Example: [false]. *)
-    servers : List_result_item_servers_item.t list;
+    servers : Create_result_servers_item.t list;
   }
 
   val jsont : t Jsont.t
@@ -683,7 +681,7 @@ Example: [false]. *)
 
   val make :
     ?allow_code_mode:bool ->
-    ?code_mode:List_result_item_code_mode.t ->
+    ?code_mode:Create_body_code_mode.t ->
     ?created_at:Ptime.t ->
     ?created_by:string ->
     ?description:string ->
@@ -693,7 +691,7 @@ Example: [false]. *)
     ?modified_by:string ->
     name:string ->
     ?secure_web_gateway:bool ->
-    servers:List_result_item_servers_item.t list ->
+    servers:Create_result_servers_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -711,7 +709,7 @@ module Update_body : sig
 Example: [true].
 
 {b Deprecated.} *)
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
         (** Code Mode policy for this portal. [off]: Code Mode is unavailable; query parameters are ignored. [opt_in]: Code Mode is off by default; clients turn it on with [?codemode=search_and_execute]. [default_on]: Code Mode is on by default; clients can opt out with [?codemode=off]. [enforced]: Code Mode is always on; query parameters are ignored. Defaults to [opt_in] when omitted on create. If both [code_mode] and [allow_code_mode] are sent, they must be consistent or the request returns a 400.
 
 Example: [opt_in]. *)
@@ -740,7 +738,7 @@ Example: [false]. *)
 
   val make :
     ?allow_code_mode:bool ->
-    ?code_mode:List_result_item_code_mode.t ->
+    ?code_mode:Create_body_code_mode.t ->
     ?description:string ->
     ?hostname:string ->
     ?name:string ->
@@ -763,7 +761,7 @@ module Delete_result : sig
 Example: [true].
 
 {b Deprecated.} *)
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
         (** Code Mode policy for this portal. [off]: Code Mode is unavailable; query parameters are ignored. [opt_in]: Code Mode is off by default; clients turn it on with [?codemode=search_and_execute]. [default_on]: Code Mode is on by default; clients can opt out with [?codemode=off]. [enforced]: Code Mode is always on; query parameters are ignored. Defaults to [opt_in] when omitted on create. If both [code_mode] and [allow_code_mode] are sent, they must be consistent or the request returns a 400.
 
 Example: [opt_in]. *)
@@ -798,7 +796,7 @@ Example: [false]. *)
 
   val make :
     ?allow_code_mode:bool ->
-    ?code_mode:List_result_item_code_mode.t ->
+    ?code_mode:Create_body_code_mode.t ->
     ?created_at:Ptime.t ->
     ?created_by:string ->
     ?description:string ->

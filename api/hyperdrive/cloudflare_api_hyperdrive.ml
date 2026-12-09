@@ -94,13 +94,13 @@ module Hyperdrive_planet_scale_integration = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?custom_database_name ~database_branch_name ~database_name
-      ~organization_name ~provider ~scheme () =
+      ~organization_name ~scheme () =
     {
       custom_database_name;
       database_branch_name;
       database_name;
       organization_name;
-      provider;
+      provider = "planetscale";
       scheme;
     }
 end
@@ -444,7 +444,12 @@ module Hyperdrive_caching_create_disabled = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~disabled ?max_age ?stale_while_revalidate () =
-    { disabled; max_age; stale_while_revalidate }
+    {
+      disabled;
+      max_age = Stdlib.Option.map Stdlib.Option.some max_age;
+      stale_while_revalidate =
+        Stdlib.Option.map Stdlib.Option.some stale_while_revalidate;
+    }
 end
 
 module Hyperdrive_caching_create_enabled = struct
@@ -471,7 +476,12 @@ module Hyperdrive_caching_create_enabled = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?disabled ?max_age ?stale_while_revalidate () =
-    { disabled; max_age; stale_while_revalidate }
+    {
+      disabled;
+      max_age = Stdlib.Option.map Stdlib.Option.some max_age;
+      stale_while_revalidate =
+        Stdlib.Option.map Stdlib.Option.some stale_while_revalidate;
+    }
 end
 
 module Hyperdrive_caching_create = struct
@@ -544,7 +554,14 @@ module Hyperdrive_config_create_with_origin = struct
 
   let make ?caching ?mtls ~name ?origin_connection_limit ?integration ~origin ()
       =
-    { caching; mtls; name; origin_connection_limit; integration; origin }
+    {
+      caching;
+      mtls;
+      name;
+      origin_connection_limit;
+      integration = Stdlib.Option.map Stdlib.Option.some integration;
+      origin;
+    }
 end
 
 module Hyperdrive_config_create_with_integration = struct
@@ -581,7 +598,14 @@ module Hyperdrive_config_create_with_integration = struct
 
   let make ?caching ?mtls ~name ?origin_connection_limit ~integration ?origin ()
       =
-    { caching; mtls; name; origin_connection_limit; integration; origin }
+    {
+      caching;
+      mtls;
+      name;
+      origin_connection_limit;
+      integration;
+      origin = Stdlib.Option.map Stdlib.Option.some origin;
+    }
 end
 
 module Hyperdrive_config_create = struct

@@ -292,11 +292,11 @@ module Pir_organization_reference = struct
   let make ?domains ~name () = { domains; name }
 end
 
-module Pir_selections_key_suppliers_Replace = struct
+module Pir_selections_peers_Replace = struct
   type t = { value : Pir_organization_reference.t list }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pir_selections_key_suppliers_Replace" (fun value ->
+    Jsont.Object.map ~kind:"Pir_selections_peers_Replace" (fun value ->
         { value })
     |> Jsont.Object.mem "value"
          (Cloudflare_runtime.lenient []
@@ -308,10 +308,10 @@ module Pir_selections_key_suppliers_Replace = struct
   let make ~value () = { value }
 end
 
-module Pir_selections_key_suppliers = struct
+module Pir_selections_peers = struct
   type case =
     | Inherit
-    | Replace of Pir_selections_key_suppliers_Replace.t
+    | Replace of Pir_selections_peers_Replace.t
     | Other of Jsont.json
 
   type t = { mode : case }
@@ -328,7 +328,7 @@ module Pir_selections_key_suppliers = struct
     in
     let case_Replace =
       Jsont.Object.Case.map (Stdlib.Option.Some "replace")
-        Pir_selections_key_suppliers_Replace.jsont ~dec:(fun x -> Replace x)
+        Pir_selections_peers_Replace.jsont ~dec:(fun x -> Replace x)
     in
     let case_other =
       Jsont.Object.Case.map Stdlib.Option.None
@@ -337,7 +337,7 @@ module Pir_selections_key_suppliers = struct
         |> Jsont.Object.finish)
         ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
-    Jsont.Object.map ~kind:"Pir_selections_key_suppliers" (fun mode -> { mode })
+    Jsont.Object.map ~kind:"Pir_selections_peers" (fun mode -> { mode })
     |> Jsont.Object.case_mem "mode"
          (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
          ~tag_compare
@@ -792,10 +792,10 @@ module Pir_selections = struct
     countries : Pir_selections_countries.t option;
     cves : string list option;
     excluded_actors : string list option;
-    key_suppliers : Pir_selections_key_suppliers.t option;
+    key_suppliers : Pir_selections_peers.t option;
     malware_tools : string list option;
     motivations : Pir_selections_motivations.t option;
-    peers : Pir_selections_key_suppliers.t option;
+    peers : Pir_selections_peers.t option;
     sectors : Pir_selections_sectors.t option;
     targets : Pir_selections_targets.t option;
     technique_ids : string list option;
@@ -865,7 +865,7 @@ module Pir_selections = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.excluded_actors)
     |> Jsont.Object.mem "key_suppliers"
-         (Jsont.option Pir_selections_key_suppliers.jsont)
+         (Jsont.option Pir_selections_peers.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_suppliers)
     |> Jsont.Object.mem "malware_tools"
@@ -876,8 +876,7 @@ module Pir_selections = struct
          (Jsont.option Pir_selections_motivations.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.motivations)
-    |> Jsont.Object.mem "peers"
-         (Jsont.option Pir_selections_key_suppliers.jsont)
+    |> Jsont.Object.mem "peers" (Jsont.option Pir_selections_peers.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.peers)
     |> Jsont.Object.mem "sectors" (Jsont.option Pir_selections_sectors.jsont)
@@ -1679,7 +1678,7 @@ module Create_body_query_branches_item_item_3 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~field ~value () = { field; op = "containsAny"; value }
 end
 
 module Create_body_query_branches_item_item_4_op = struct
@@ -1750,7 +1749,7 @@ module Create_body_query_branches_item_item_4 = struct
            r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "killChain"; op; value }
 end
 
 module Create_body_query_branches_item_item_5 = struct
@@ -1774,7 +1773,7 @@ module Create_body_query_branches_item_item_5 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "killChain"; op; value }
 end
 
 module Create_body_query_branches_item_item_6_value = struct
@@ -1846,7 +1845,7 @@ module Create_body_query_branches_item_item_6 = struct
            r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "hasChildren"; op; value }
 end
 
 module Create_body_query_branches_item_item_7 = struct
@@ -1870,7 +1869,7 @@ module Create_body_query_branches_item_item_7 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "hasChildren"; op; value }
 end
 
 module Create_body_query_branches_item_item = struct
@@ -2400,17 +2399,17 @@ module Update_body = struct
       dataset_scope;
       definition;
       digest_interval_hours;
-      intent;
+      intent = Stdlib.Option.map Stdlib.Option.some intent;
       labels;
-      model;
+      model = Stdlib.Option.map Stdlib.Option.some model;
       notification_mode;
       priority;
-      query;
-      query_source;
+      query = Stdlib.Option.map Stdlib.Option.some query;
+      query_source = Stdlib.Option.map Stdlib.Option.some query_source;
       requirement;
       revision;
       status;
-      title;
+      title = Stdlib.Option.map Stdlib.Option.some title;
       tlp;
     }
 end

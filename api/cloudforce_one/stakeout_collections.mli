@@ -59,7 +59,7 @@ module Create_body_1_columns_item : sig
     default : Jsont.json option option;
         (** Default value for the column (type depends on column type)
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default = Some None }]. *)
     name : string;
     required : bool option;
     type_ : Create_body_1_columns_item_type.t;
@@ -69,7 +69,7 @@ module Create_body_1_columns_item : sig
   (** JSON codec. *)
 
   val make :
-    ?default:Jsont.json option ->
+    ?default:Jsont.json ->
     name:string ->
     ?required:bool ->
     type_:Create_body_1_columns_item_type.t ->

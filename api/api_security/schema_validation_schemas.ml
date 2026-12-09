@@ -61,8 +61,8 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.validation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~kind ~name ~source ~validation_enabled () =
-    { kind; name; source; validation_enabled }
+  let make ~name ~source ~validation_enabled () =
+    { kind = "openapi_v3"; name; source; validation_enabled }
 end
 
 module Set_validation_body = struct

@@ -397,8 +397,8 @@ module App_config = struct
     |> Jsont.Object.mem "tls" (Jsont.option Tls.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tls)
-    |> Jsont.Object.mem "traffic_type" Traffic_type.jsont ~enc:(fun (r : t) ->
-        r.traffic_type)
+    |> Jsont.Object.mem "traffic_type" Traffic_type.jsont
+         ~dec_absent:Traffic_type.Direct ~enc:(fun (r : t) -> r.traffic_type)
     |> Jsont.Object.mem "virtual_network_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.virtual_network_id)
@@ -407,7 +407,8 @@ module App_config = struct
   let make ?created_on ~id ?modified_on ?argo_smart_routing ~dns
       ?edge_alpn_protocols ?edge_ips ?ip_firewall ?origin_direct ?origin_dns
       ?origin_port ?origin_worker_id ?origin_worker_name ?origin_worker_status
-      ~protocol ?proxy_protocol ?tls ~traffic_type ?virtual_network_id () =
+      ~protocol ?proxy_protocol ?tls ?(traffic_type = Traffic_type.Direct)
+      ?virtual_network_id () =
     {
       created_on;
       id;

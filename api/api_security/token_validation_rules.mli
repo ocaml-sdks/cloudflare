@@ -61,19 +61,19 @@ module Selector : sig
     exclude : Selector_exclude.t list option option;
         (** Ignore operations that were otherwise included by [include].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with exclude = Some None }]. *)
     include_ : Selector_include.t list option option;
         (** Select all matching operations.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with include_ = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?exclude:Selector_exclude.t list option ->
-    ?include_:Selector_include.t list option ->
+    ?exclude:Selector_exclude.t list ->
+    ?include_:Selector_include.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

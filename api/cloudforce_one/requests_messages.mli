@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [origin] member of {!List_response_messages_item_attachments_item.t}. *)
-module List_response_messages_item_attachments_item_origin : sig
+(** Type of the [origin] member of {!Create_response_attachments_item.t}. *)
+module Create_response_attachments_item_origin : sig
   type t =
     | Cloudflare
     | Self
@@ -21,8 +21,8 @@ module List_response_messages_item_attachments_item_origin : sig
   (** JSON codec. *)
 end
 
-(** Type of the [state] member of {!List_response_messages_item_attachments_item.t}. *)
-module List_response_messages_item_attachments_item_state : sig
+(** Type of the [state] member of {!Create_response_attachments_item.t}. *)
+module Create_response_attachments_item_state : sig
   type t =
     | Active
     | Expired
@@ -40,7 +40,7 @@ module List_response_messages_item_attachments_item_state : sig
 end
 
 (** Type of the [attachments] member of {!List_response_messages_item.t}. *)
-module List_response_messages_item_attachments_item : sig
+module Create_response_attachments_item : sig
   type t = {
     content_type : string;
     downloadable : bool;
@@ -48,8 +48,8 @@ module List_response_messages_item_attachments_item : sig
     file_size : int;
     id : string;
     is_cloudflare_team : bool;
-    origin : List_response_messages_item_attachments_item_origin.t;
-    state : List_response_messages_item_attachments_item_state.t;
+    origin : Create_response_attachments_item_origin.t;
+    state : Create_response_attachments_item_state.t;
   }
 
   val jsont : t Jsont.t
@@ -62,15 +62,15 @@ module List_response_messages_item_attachments_item : sig
     file_size:int ->
     id:string ->
     is_cloudflare_team:bool ->
-    origin:List_response_messages_item_attachments_item_origin.t ->
-    state:List_response_messages_item_attachments_item_state.t ->
+    origin:Create_response_attachments_item_origin.t ->
+    state:Create_response_attachments_item_state.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [tlp] member of {!List_response_messages_item.t}. *)
-module List_response_messages_item_tlp : sig
+module Create_response_tlp : sig
   type t =
     | Clear
     | Green
@@ -92,14 +92,14 @@ end
 (** Type of the [messages] member of {!List_response.t}. *)
 module List_response_messages_item : sig
   type t = {
-    attachments : List_response_messages_item_attachments_item.t list;
+    attachments : Create_response_attachments_item.t list;
     content : string;
     created : string;
     id : int;
     is_cloudflare_team : bool;
     is_published : bool;
     published : string option;
-    tlp : List_response_messages_item_tlp.t;
+    tlp : Create_response_tlp.t;
     updated : string;
   }
 
@@ -107,14 +107,14 @@ module List_response_messages_item : sig
   (** JSON codec. *)
 
   val make :
-    attachments:List_response_messages_item_attachments_item.t list ->
+    attachments:Create_response_attachments_item.t list ->
     content:string ->
     created:string ->
     id:int ->
     is_cloudflare_team:bool ->
     is_published:bool ->
     ?published:string ->
-    tlp:List_response_messages_item_tlp.t ->
+    tlp:Create_response_tlp.t ->
     updated:string ->
     unit ->
     t
@@ -201,14 +201,14 @@ end
 (** Response of {!val-create}. *)
 module Create_response : sig
   type t = {
-    attachments : List_response_messages_item_attachments_item.t list;
+    attachments : Create_response_attachments_item.t list;
     content : string;
     created : string;
     id : int;
     is_cloudflare_team : bool;
     is_published : bool;
     published : string option;
-    tlp : List_response_messages_item_tlp.t;
+    tlp : Create_response_tlp.t;
     updated : string;
   }
 
@@ -216,14 +216,14 @@ module Create_response : sig
   (** JSON codec. *)
 
   val make :
-    attachments:List_response_messages_item_attachments_item.t list ->
+    attachments:Create_response_attachments_item.t list ->
     content:string ->
     created:string ->
     id:int ->
     is_cloudflare_team:bool ->
     is_published:bool ->
     ?published:string ->
-    tlp:List_response_messages_item_tlp.t ->
+    tlp:Create_response_tlp.t ->
     updated:string ->
     unit ->
     t

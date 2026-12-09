@@ -79,13 +79,13 @@ let create_a ~zone_id ~name ip =
 
 Record literals work as well, since OCaml finds the fields from the expected type.
 
-{b Clearing a value.} Some members may be set to [null], for example to remove a DNS record's comment. In a request, such a member is an [option option]: [Some None] sends [null], and leaving the argument out leaves the value as it is. This removes a comment:
+{b Clearing a value.} Some members may be set to [null], for example to remove a DNS record's comment. In a request, such a member is an [option option] field: [Some None] sends [null], and [None] leaves the member out, which leaves the value as it is. [make] takes the value itself, [?comment:string], so to send [null], update the record it gives. This removes a comment:
 
 {@ocaml[
 let clear_comment ~zone_id ~dns_record_id =
   Cloudflare_lwt.run client
     (Dns.edit ~zone_id ~dns_record_id
-       ~body:(Dns.Dns_record_patch.make ~comment:None ~type_:(A (Dns.A_record.make ())) ())
+       ~body:{ (Dns.Dns_record_patch.make ~type_:(A (Dns.A_record.make ())) ()) with comment = Some None }
        ())
 ]}
 

@@ -107,15 +107,18 @@ module Domain_joined_input_request : sig
     domain : string option;  (** Domain.
 
 Example: [example.com]. *)
-    operating_system : string;  (** Operating System.
+    operating_system : string;
+        (** Operating System.
 
-Example: [windows]. *)
+Example: [windows].
+
+Always ["windows"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?domain:string -> operating_system:string -> unit -> t
+  val make : ?domain:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -142,9 +145,12 @@ end
 (** An alternative of {!Input.t}. *)
 module Os_version_input_request : sig
   type t = {
-    operating_system : string;  (** Operating System.
+    operating_system : string;
+        (** Operating System.
 
-Example: [windows]. *)
+Example: [windows].
+
+Always ["windows"]: [make] sets it. *)
     operator : Os_version_input_request_operator.t;
         (** Operator.
 
@@ -170,7 +176,6 @@ Example: [13.3.0]. *)
   (** JSON codec. *)
 
   val make :
-    operating_system:string ->
     operator:Os_version_input_request_operator.t ->
     ?os_distro_name:string ->
     ?os_distro_revision:string ->
@@ -930,7 +935,7 @@ module Sentinelone_s2s_input_request_operational_state : sig
 end
 
 (** Operator. *)
-module Sentinelone_s2s_input_request_operator : sig
+module Custom_s2s_input_request_operator : sig
   type t =
     | M
     | M_2
@@ -974,7 +979,7 @@ Example: [connected]. *)
     operational_state :
       Sentinelone_s2s_input_request_operational_state.t option;
         (** Agent operational state. *)
-    operator : Sentinelone_s2s_input_request_operator.t option;
+    operator : Custom_s2s_input_request_operator.t option;
         (** Operator.
 
 Example: [>]. *)
@@ -990,7 +995,7 @@ Example: [>]. *)
     ?is_active:bool ->
     ?network_status:Sentinelone_s2s_input_request_network_status.t ->
     ?operational_state:Sentinelone_s2s_input_request_operational_state.t ->
-    ?operator:Sentinelone_s2s_input_request_operator.t ->
+    ?operator:Custom_s2s_input_request_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1003,7 +1008,7 @@ module Custom_s2s_input_request : sig
         (** Posture Integration ID.
 
 Example: [bc7cbfbb-600a-42e4-8a23-45b5e85f804f]. *)
-    operator : Sentinelone_s2s_input_request_operator.t;
+    operator : Custom_s2s_input_request_operator.t;
         (** Operator.
 
 Example: [>]. *)
@@ -1018,7 +1023,7 @@ Example: [100]. *)
 
   val make :
     connection_id:string ->
-    operator:Sentinelone_s2s_input_request_operator.t ->
+    operator:Custom_s2s_input_request_operator.t ->
     score:float ->
     unit ->
     t

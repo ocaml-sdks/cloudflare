@@ -575,7 +575,7 @@ module List_direction = struct
     Jsont.map ~kind:"List_direction" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_feature_item = struct
+module Get_feature_item = struct
   type t =
     | Thresholds
     | Parameter_schemas
@@ -598,7 +598,7 @@ module List_feature_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_feature_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Get_feature_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -746,7 +746,7 @@ let list ~zone_id ?page ?per_page ?order ?direction ?host ?method_ ?endpoint
            Cloudflare_runtime.Query.opt_list "method" Stdlib.Fun.id method_;
            Cloudflare_runtime.Query.opt "endpoint" Stdlib.Fun.id endpoint;
            Cloudflare_runtime.Query.opt_list "feature"
-             List_feature_item.to_string feature;
+             Get_feature_item.to_string feature;
          ])
     ~paging:
       {
@@ -818,7 +818,7 @@ let get ~zone_id ~operation_id ?feature ?with_schemas () =
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt_list "feature"
-             List_feature_item.to_string feature;
+             Get_feature_item.to_string feature;
            Cloudflare_runtime.Query.opt "with_schemas" Stdlib.string_of_bool
              with_schemas;
          ])

@@ -27,7 +27,8 @@ module App = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created ?modified ~name ~uid () = { created; modified; name; uid }
+  let make ?created ?modified ?(name = "") ~uid () =
+    { created; modified; name; uid }
 end
 
 module App_editable_fields = struct
@@ -72,7 +73,7 @@ module App_with_secret = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created ?modified ~name ~secret ~uid () =
+  let make ?created ?modified ?(name = "") ~secret ~uid () =
     { created; modified; name; secret; uid }
 end
 

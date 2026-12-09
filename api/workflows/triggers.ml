@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Get_result_triggers_item_filter_value = struct
+module Add_body_item_filter_value = struct
   type t =
     | String of string
     | Number of float
@@ -28,14 +28,14 @@ module Get_result_triggers_item_filter_value = struct
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
       | Other j -> j
     in
-    Jsont.map ~kind:"Get_result_triggers_item_filter_value" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Add_body_item_filter_value" ~dec ~enc Jsont.json
 end
 
-module Get_result_triggers_item_targets_item = struct
+module Add_body_item_targets_item = struct
   type t = { script_name : string; type_ : string; workflow_name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_triggers_item_targets_item"
+    Jsont.Object.map ~kind:"Add_body_item_targets_item"
       (fun script_name type_ workflow_name ->
         { script_name; type_; workflow_name })
     |> Jsont.Object.mem "script_name"
@@ -48,31 +48,29 @@ module Get_result_triggers_item_targets_item = struct
          ~enc:(fun (r : t) -> r.workflow_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~script_name ~type_ ~workflow_name () =
-    { script_name; type_; workflow_name }
+  let make ~script_name ~workflow_name () =
+    { script_name; type_ = "workflow"; workflow_name }
 end
 
-module Get_result_triggers_item = struct
+module Add_body_item = struct
   type t = {
     filter :
-      Get_result_triggers_item_filter_value.t Cloudflare_runtime.String_map.t
-      option;
-    targets : Get_result_triggers_item_targets_item.t list;
+      Add_body_item_filter_value.t Cloudflare_runtime.String_map.t option;
+    targets : Add_body_item_targets_item.t list;
     type_ : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_triggers_item"
-      (fun filter targets type_ -> { filter; targets; type_ })
+    Jsont.Object.map ~kind:"Add_body_item" (fun filter targets type_ ->
+        { filter; targets; type_ })
     |> Jsont.Object.mem "filter"
          (Jsont.option
-            (Jsont.Object.as_string_map
-               Get_result_triggers_item_filter_value.jsont))
+            (Jsont.Object.as_string_map Add_body_item_filter_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filter)
     |> Jsont.Object.mem "targets"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_triggers_item_targets_item.jsont))
+            (Jsont.list Add_body_item_targets_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -83,7 +81,7 @@ module Get_result_triggers_item = struct
 end
 
 module Get_result = struct
-  type t = { script_name : string; triggers : Get_result_triggers_item.t list }
+  type t = { script_name : string; triggers : Add_body_item.t list }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result" (fun script_name triggers ->
@@ -92,8 +90,7 @@ module Get_result = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.script_name)
     |> Jsont.Object.mem "triggers"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_triggers_item.jsont))
+         (Cloudflare_runtime.lenient [] (Jsont.list Add_body_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.triggers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -142,9 +139,7 @@ let replace ~account_id ~script_name ~body () =
            "/triggers/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id script_name);
          ])
-    ~body:
-      (Cloudflare_runtime.Json_body
-         (Jsont.list Get_result_triggers_item.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Jsont.list Add_body_item.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Replace_result.jsont))
@@ -160,9 +155,7 @@ let add ~account_id ~script_name ~body () =
            "/triggers/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id script_name);
          ])
-    ~body:
-      (Cloudflare_runtime.Json_body
-         (Jsont.list Get_result_triggers_item.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Jsont.list Add_body_item.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Add_result.jsont))

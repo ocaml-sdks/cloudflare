@@ -152,7 +152,7 @@ module Issuer : sig
   type t = {
     cloudflare_tokens : Cloudflare_jwt_token.t list;
         (** Always present (\[\] when empty). *)
-    type_ : string;
+    type_ : string;  (** Always ["cloudflare_jwt"]: [make] sets it. *)
     issuer : case;  (** The member [issuer] selects the case. *)
   }
 
@@ -160,11 +160,7 @@ module Issuer : sig
   (** JSON codec. *)
 
   val make :
-    cloudflare_tokens:Cloudflare_jwt_token.t list ->
-    type_:string ->
-    issuer:case ->
-    unit ->
-    t
+    cloudflare_tokens:Cloudflare_jwt_token.t list -> issuer:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

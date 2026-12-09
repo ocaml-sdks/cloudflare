@@ -159,7 +159,7 @@ module Create_body_public_endpoint_params : sig
     custom_domains : string list option option;
         (** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with custom_domains = Some None }]. *)
     default_domain_enabled : bool option;
         (** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true. *)
     enabled : bool option;
@@ -179,7 +179,7 @@ Example: [["docs","blog"]]. *)
     ?authorized_hosts:string list ->
     ?chat_completions_endpoint:
       List_item_public_endpoint_params_chat_completions_endpoint.t ->
-    ?custom_domains:string list option ->
+    ?custom_domains:string list ->
     ?default_domain_enabled:bool ->
     ?enabled:bool ->
     ?instances_allowed:string list ->
@@ -199,7 +199,7 @@ module Create_body : sig
 
 Example: [Production environment].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string;
     public_endpoint_params : Create_body_public_endpoint_params.t option;
   }
@@ -208,7 +208,7 @@ Example: [Production environment].
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     name:string ->
     ?public_endpoint_params:Create_body_public_endpoint_params.t ->
     unit ->
@@ -255,7 +255,7 @@ module Update_body_public_endpoint_params : sig
     custom_domains : string list option option;
         (** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with custom_domains = Some None }]. *)
     default_domain_enabled : bool option;
         (** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true. *)
     enabled : bool option;
@@ -275,7 +275,7 @@ Example: [["docs","blog"]]. *)
     ?authorized_hosts:string list ->
     ?chat_completions_endpoint:
       List_item_public_endpoint_params_chat_completions_endpoint.t ->
-    ?custom_domains:string list option ->
+    ?custom_domains:string list ->
     ?default_domain_enabled:bool ->
     ?enabled:bool ->
     ?instances_allowed:string list ->
@@ -295,17 +295,17 @@ module Update_body : sig
 
 Example: [Production environment].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     public_endpoint_params : Update_body_public_endpoint_params.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with public_endpoint_params = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
-    ?public_endpoint_params:Update_body_public_endpoint_params.t option ->
+    ?description:string ->
+    ?public_endpoint_params:Update_body_public_endpoint_params.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

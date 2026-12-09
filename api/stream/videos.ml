@@ -685,7 +685,12 @@ module Video_update_public_details = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?channel_link ?logo ?share_link ?title () =
-    { channel_link; logo; share_link; title }
+    {
+      channel_link = Stdlib.Option.map Stdlib.Option.some channel_link;
+      logo = Stdlib.Option.map Stdlib.Option.some logo;
+      share_link = Stdlib.Option.map Stdlib.Option.some share_link;
+      title = Stdlib.Option.map Stdlib.Option.some title;
+    }
 end
 
 module Video_update = struct

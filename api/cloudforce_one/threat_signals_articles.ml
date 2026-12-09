@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_result_articles_item_relevance_band = struct
+module Get_result_relevance_band = struct
   type t = Low | Medium | High | Other of string
 
   let of_string = function
@@ -18,11 +18,11 @@ module List_result_articles_item_relevance_band = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_articles_item_relevance_band" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Get_result_relevance_band" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module List_result_articles_item_relevance_pirs_item_requirement_basis = struct
+module Get_result_relevance_pirs_item_requirement_basis = struct
   type t = Current | Saved | Other of string
 
   let of_string = function
@@ -36,28 +36,26 @@ module List_result_articles_item_relevance_pirs_item_requirement_basis = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"List_result_articles_item_relevance_pirs_item_requirement_basis"
+    Jsont.map ~kind:"Get_result_relevance_pirs_item_requirement_basis"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_result_articles_item_relevance_pirs_item = struct
+module Get_result_relevance_pirs_item = struct
   type t = {
-    band : List_result_articles_item_relevance_band.t;
+    band : Get_result_relevance_band.t;
     pir_id : string;
-    requirement_basis :
-      List_result_articles_item_relevance_pirs_item_requirement_basis.t;
+    requirement_basis : Get_result_relevance_pirs_item_requirement_basis.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_articles_item_relevance_pirs_item"
+    Jsont.Object.map ~kind:"Get_result_relevance_pirs_item"
       (fun band pir_id requirement_basis -> { band; pir_id; requirement_basis })
-    |> Jsont.Object.mem "band" List_result_articles_item_relevance_band.jsont
+    |> Jsont.Object.mem "band" Get_result_relevance_band.jsont
          ~enc:(fun (r : t) -> r.band)
     |> Jsont.Object.mem "pir_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pir_id)
     |> Jsont.Object.mem "requirement_basis"
-         List_result_articles_item_relevance_pirs_item_requirement_basis.jsont
+         Get_result_relevance_pirs_item_requirement_basis.jsont
          ~enc:(fun (r : t) -> r.requirement_basis)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -65,23 +63,23 @@ module List_result_articles_item_relevance_pirs_item = struct
     { band; pir_id; requirement_basis }
 end
 
-module List_result_articles_item_relevance = struct
+module Get_result_relevance = struct
   type t = {
-    band : List_result_articles_item_relevance_band.t;
+    band : Get_result_relevance_band.t;
     pir_id : string;
-    pirs : List_result_articles_item_relevance_pirs_item.t list;
+    pirs : Get_result_relevance_pirs_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_articles_item_relevance"
-      (fun band pir_id pirs -> { band; pir_id; pirs })
-    |> Jsont.Object.mem "band" List_result_articles_item_relevance_band.jsont
+    Jsont.Object.map ~kind:"Get_result_relevance" (fun band pir_id pirs ->
+        { band; pir_id; pirs })
+    |> Jsont.Object.mem "band" Get_result_relevance_band.jsont
          ~enc:(fun (r : t) -> r.band)
     |> Jsont.Object.mem "pir_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.pir_id)
     |> Jsont.Object.mem "pirs"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_articles_item_relevance_pirs_item.jsont))
+            (Jsont.list Get_result_relevance_pirs_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.pirs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -89,7 +87,7 @@ module List_result_articles_item_relevance = struct
   let make ~band ~pir_id ~pirs () = { band; pir_id; pirs }
 end
 
-module List_result_articles_item_relevance_coverage = struct
+module Get_result_relevance_coverage = struct
   type t = Current | Stale | Pending | Unavailable | Other of string
 
   let of_string = function
@@ -107,11 +105,11 @@ module List_result_articles_item_relevance_coverage = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_articles_item_relevance_coverage"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Get_result_relevance_coverage" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module List_result_articles_item_severity = struct
+module Get_result_severity = struct
   type t = Informational | Low | Medium | High | Critical | Other of string
 
   let of_string = function
@@ -131,11 +129,11 @@ module List_result_articles_item_severity = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_articles_item_severity" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Get_result_severity" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module List_result_articles_item_tags_item_applied_by = struct
+module Get_result_tags_item_applied_by = struct
   type t = Ai | Analyst | System | Other of string
 
   let of_string = function
@@ -151,24 +149,23 @@ module List_result_articles_item_tags_item_applied_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_articles_item_tags_item_applied_by"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Get_result_tags_item_applied_by" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module List_result_articles_item_tags_item = struct
+module Get_result_tags_item = struct
   type t = {
-    applied_by : List_result_articles_item_tags_item_applied_by.t;
+    applied_by : Get_result_tags_item_applied_by.t;
     category_id : string option;
     uuid : string;
     value : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_articles_item_tags_item"
+    Jsont.Object.map ~kind:"Get_result_tags_item"
       (fun applied_by category_id uuid value ->
         { applied_by; category_id; uuid; value })
-    |> Jsont.Object.mem "applied_by"
-         List_result_articles_item_tags_item_applied_by.jsont
+    |> Jsont.Object.mem "applied_by" Get_result_tags_item_applied_by.jsont
          ~enc:(fun (r : t) -> r.applied_by)
     |> Jsont.Object.mem "categoryId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.category_id)
@@ -194,11 +191,11 @@ module List_result_articles_item = struct
     published_at : string option;
     read : bool;
     read_at : string option;
-    relevance : List_result_articles_item_relevance.t option;
-    relevance_coverage : List_result_articles_item_relevance_coverage.t option;
-    severity : List_result_articles_item_severity.t option;
+    relevance : Get_result_relevance.t option;
+    relevance_coverage : Get_result_relevance_coverage.t option;
+    severity : Get_result_severity.t option;
     summary : string option;
-    tags : List_result_articles_item_tags_item.t list;
+    tags : Get_result_tags_item.t list;
     title : string option;
   }
 
@@ -262,21 +259,18 @@ module List_result_articles_item = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.read)
     |> Jsont.Object.mem "read_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.read_at)
-    |> Jsont.Object.mem "relevance"
-         (Jsont.option List_result_articles_item_relevance.jsont)
+    |> Jsont.Object.mem "relevance" (Jsont.option Get_result_relevance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.relevance)
     |> Jsont.Object.mem "relevance_coverage"
-         (Jsont.option List_result_articles_item_relevance_coverage.jsont)
+         (Jsont.option Get_result_relevance_coverage.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.relevance_coverage)
-    |> Jsont.Object.mem "severity"
-         (Jsont.option List_result_articles_item_severity.jsont)
+    |> Jsont.Object.mem "severity" (Jsont.option Get_result_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "summary" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_articles_item_tags_item.jsont))
+         (Cloudflare_runtime.lenient [] (Jsont.list Get_result_tags_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
@@ -783,15 +777,15 @@ module Get_result = struct
     published_at : string option;
     read : bool;
     read_at : string option;
-    relevance : List_result_articles_item_relevance.t option;
-    relevance_coverage : List_result_articles_item_relevance_coverage.t option;
-    severity : List_result_articles_item_severity.t option;
+    relevance : Get_result_relevance.t option;
+    relevance_coverage : Get_result_relevance_coverage.t option;
+    severity : Get_result_severity.t option;
     skill_version : string option;
     source_count : float;
     summary : string option;
     summary_r2_key : string option;
     tag_skill_version : string option;
-    tags : List_result_articles_item_tags_item.t list;
+    tags : Get_result_tags_item.t list;
     title : string option;
   }
 
@@ -873,15 +867,13 @@ module Get_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.read)
     |> Jsont.Object.mem "read_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.read_at)
-    |> Jsont.Object.mem "relevance"
-         (Jsont.option List_result_articles_item_relevance.jsont)
+    |> Jsont.Object.mem "relevance" (Jsont.option Get_result_relevance.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.relevance)
     |> Jsont.Object.mem "relevance_coverage"
-         (Jsont.option List_result_articles_item_relevance_coverage.jsont)
+         (Jsont.option Get_result_relevance_coverage.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.relevance_coverage)
-    |> Jsont.Object.mem "severity"
-         (Jsont.option List_result_articles_item_severity.jsont)
+    |> Jsont.Object.mem "severity" (Jsont.option Get_result_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "skill_version" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -897,8 +889,7 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag_skill_version)
     |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_articles_item_tags_item.jsont))
+         (Cloudflare_runtime.lenient [] (Jsont.list Get_result_tags_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
@@ -962,13 +953,13 @@ module Mark_read_result = struct
     published_at : string option;
     read : bool;
     read_at : string option;
-    severity : List_result_articles_item_severity.t option;
+    severity : Get_result_severity.t option;
     skill_version : string option;
     source_count : float;
     summary : string option;
     summary_r2_key : string option;
     tag_skill_version : string option;
-    tags : List_result_articles_item_tags_item.t list;
+    tags : Get_result_tags_item.t list;
     title : string option;
   }
 
@@ -1046,8 +1037,7 @@ module Mark_read_result = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.read)
     |> Jsont.Object.mem "read_at" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.read_at)
-    |> Jsont.Object.mem "severity"
-         (Jsont.option List_result_articles_item_severity.jsont)
+    |> Jsont.Object.mem "severity" (Jsont.option Get_result_severity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.severity)
     |> Jsont.Object.mem "skill_version" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1063,8 +1053,7 @@ module Mark_read_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tag_skill_version)
     |> Jsont.Object.mem "tags"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_articles_item_tags_item.jsont))
+         (Cloudflare_runtime.lenient [] (Jsont.list Get_result_tags_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)

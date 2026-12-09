@@ -52,7 +52,8 @@ module Create_basic_auth_secret_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?expires_at ~password () = { expires_at; password }
+  let make ?expires_at ~password () =
+    { expires_at = Stdlib.Option.map Stdlib.Option.some expires_at; password }
 end
 
 module Deleted_result = struct

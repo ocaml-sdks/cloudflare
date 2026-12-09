@@ -128,14 +128,14 @@ module Create_blocked_sender : sig
     comments : string option option;
         (** Example: [Block sender with email test@example.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     expires_at : Ptime.t option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string option;
         (** Blocked sender pattern identifier.
 
@@ -171,9 +171,9 @@ Example: [EMAIL]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     ?id:string ->
     ?is_regex:bool ->
     ?last_modified:Ptime.t ->
@@ -207,14 +207,14 @@ module Bulk_apply_body_patches_item : sig
     comments : string option option;
         (** Example: [Block sender with email test@example.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     expires_at : Ptime.t option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string;
         (** Blocked sender pattern identifier.
 
@@ -250,9 +250,9 @@ Example: [EMAIL]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     id:string ->
     ?is_regex:bool ->
     ?last_modified:Ptime.t ->
@@ -270,14 +270,14 @@ module Bulk_apply_body_puts_item : sig
     comments : string option option;
         (** Example: [Block sender with email test@example.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     expires_at : Ptime.t option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string;
         (** Blocked sender pattern identifier.
 
@@ -313,9 +313,9 @@ Example: [EMAIL]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     id:string ->
     ?is_regex:bool ->
     ?last_modified:Ptime.t ->
@@ -397,14 +397,14 @@ module Update_blocked_sender : sig
     comments : string option option;
         (** Example: [Block sender with email test@example.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     expires_at : Ptime.t option option;
         (** Timestamp at which the pattern expires. After this time, Email Security ignores the pattern. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string option;
         (** Blocked sender pattern identifier.
 
@@ -440,9 +440,9 @@ Example: [EMAIL]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     ?id:string ->
     ?is_regex:bool ->
     ?last_modified:Ptime.t ->

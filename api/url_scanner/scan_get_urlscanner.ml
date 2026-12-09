@@ -140,12 +140,12 @@ module Scan_result_scan_certificates_item = struct
     { issuer; subject_name; valid_from; valid_to }
 end
 
-module Scan_result_scan_domains_example_com_categories_content_item = struct
+module Scan_result_scan_domains_example_com_categories_risks_item = struct
   type t = { id : int; name : string; super_category_id : int option }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Scan_result_scan_domains_example_com_categories_content_item"
+      ~kind:"Scan_result_scan_domains_example_com_categories_risks_item"
       (fun id name super_category_id -> { id; name; super_category_id })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
@@ -162,10 +162,10 @@ end
 module Scan_result_scan_domains_example_com_categories_inherited = struct
   type t = {
     content :
-      Scan_result_scan_domains_example_com_categories_content_item.t list option;
+      Scan_result_scan_domains_example_com_categories_risks_item.t list option;
     from : string option;
     risks :
-      Scan_result_scan_domains_example_com_categories_content_item.t list option;
+      Scan_result_scan_domains_example_com_categories_risks_item.t list option;
   }
 
   let jsont =
@@ -175,8 +175,7 @@ module Scan_result_scan_domains_example_com_categories_inherited = struct
     |> Jsont.Object.mem "content"
          (Jsont.option
             (Jsont.list
-               Scan_result_scan_domains_example_com_categories_content_item
-               .jsont))
+               Scan_result_scan_domains_example_com_categories_risks_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
@@ -185,8 +184,7 @@ module Scan_result_scan_domains_example_com_categories_inherited = struct
     |> Jsont.Object.mem "risks"
          (Jsont.option
             (Jsont.list
-               Scan_result_scan_domains_example_com_categories_content_item
-               .jsont))
+               Scan_result_scan_domains_example_com_categories_risks_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -197,10 +195,10 @@ end
 module Scan_result_scan_domains_example_com_categories = struct
   type t = {
     content :
-      Scan_result_scan_domains_example_com_categories_content_item.t list option;
+      Scan_result_scan_domains_example_com_categories_risks_item.t list option;
     inherited : Scan_result_scan_domains_example_com_categories_inherited.t;
     risks :
-      Scan_result_scan_domains_example_com_categories_content_item.t list option;
+      Scan_result_scan_domains_example_com_categories_risks_item.t list option;
   }
 
   let jsont =
@@ -209,8 +207,7 @@ module Scan_result_scan_domains_example_com_categories = struct
     |> Jsont.Object.mem "content"
          (Jsont.option
             (Jsont.list
-               Scan_result_scan_domains_example_com_categories_content_item
-               .jsont))
+               Scan_result_scan_domains_example_com_categories_risks_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "inherited"
@@ -219,8 +216,7 @@ module Scan_result_scan_domains_example_com_categories = struct
     |> Jsont.Object.mem "risks"
          (Jsont.option
             (Jsont.list
-               Scan_result_scan_domains_example_com_categories_content_item
-               .jsont))
+               Scan_result_scan_domains_example_com_categories_risks_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.risks)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -255,11 +251,11 @@ module Scan_result_scan_domains_example_com_dns_item = struct
     { address; dnssec_valid; name; type_ }
 end
 
-module Scan_result_scan_domains_example_com_rank = struct
+module Scan_result_scan_meta_processors_rank = struct
   type t = { bucket : string; name : string; rank : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Scan_result_scan_domains_example_com_rank"
+    Jsont.Object.map ~kind:"Scan_result_scan_meta_processors_rank"
       (fun bucket name rank -> { bucket; name; rank })
     |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
@@ -278,7 +274,7 @@ module Scan_result_scan_domains_example_com = struct
     categories : Scan_result_scan_domains_example_com_categories.t;
     dns : Scan_result_scan_domains_example_com_dns_item.t list;
     name : string;
-    rank : Scan_result_scan_domains_example_com_rank.t;
+    rank : Scan_result_scan_meta_processors_rank.t;
     type_ : string;
   }
 
@@ -296,7 +292,7 @@ module Scan_result_scan_domains_example_com = struct
          ~enc:(fun (r : t) -> r.dns)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "rank" Scan_result_scan_domains_example_com_rank.jsont
+    |> Jsont.Object.mem "rank" Scan_result_scan_meta_processors_rank.jsont
          ~enc:(fun (r : t) -> r.rank)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -745,7 +741,7 @@ module Scan_result_scan_meta_processors = struct
   type t = {
     categories : Scan_result_scan_meta_processors_categories.t;
     phishing : string list;
-    rank : Scan_result_scan_domains_example_com_rank.t;
+    rank : Scan_result_scan_meta_processors_rank.t;
     tech : Scan_result_scan_meta_processors_tech_item.t list;
   }
 
@@ -760,7 +756,7 @@ module Scan_result_scan_meta_processors = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.phishing)
-    |> Jsont.Object.mem "rank" Scan_result_scan_domains_example_com_rank.jsont
+    |> Jsont.Object.mem "rank" Scan_result_scan_meta_processors_rank.jsont
          ~enc:(fun (r : t) -> r.rank)
     |> Jsont.Object.mem "tech"
          (Cloudflare_runtime.lenient []

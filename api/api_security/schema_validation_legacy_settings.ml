@@ -107,7 +107,9 @@ module Old_zone_schema_validation_settings_put = struct
       ?validation_override_mitigation_action () =
     {
       validation_default_mitigation_action;
-      validation_override_mitigation_action;
+      validation_override_mitigation_action =
+        Stdlib.Option.map Stdlib.Option.some
+          validation_override_mitigation_action;
     }
 end
 
@@ -182,8 +184,12 @@ module Old_zone_schema_validation_settings_patch = struct
   let make ?validation_default_mitigation_action
       ?validation_override_mitigation_action () =
     {
-      validation_default_mitigation_action;
-      validation_override_mitigation_action;
+      validation_default_mitigation_action =
+        Stdlib.Option.map Stdlib.Option.some
+          validation_default_mitigation_action;
+      validation_override_mitigation_action =
+        Stdlib.Option.map Stdlib.Option.some
+          validation_override_mitigation_action;
     }
 end
 

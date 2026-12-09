@@ -93,7 +93,8 @@ module New_sensitivity_level = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ~name () = { description; name }
+  let make ?description ~name () =
+    { description = Stdlib.Option.map Stdlib.Option.some description; name }
 end
 
 module New_sensitivity_group = struct
@@ -123,7 +124,12 @@ module New_sensitivity_group = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ?levels ~name ?template_id () =
-    { description; levels; name; template_id }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      levels;
+      name;
+      template_id = Stdlib.Option.map Stdlib.Option.some template_id;
+    }
 end
 
 module Sensitivity_group_level_update = struct
@@ -147,7 +153,12 @@ module Sensitivity_group_level_update = struct
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ?name ?id () = { description; name; id }
+  let make ?description ?name ?id () =
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      id = Stdlib.Option.map Stdlib.Option.some id;
+    }
 end
 
 module Sensitivity_group_update = struct
@@ -173,7 +184,12 @@ module Sensitivity_group_update = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ?levels ?name () = { description; levels; name }
+  let make ?description ?levels ?name () =
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      levels = Stdlib.Option.map Stdlib.Option.some levels;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+    }
 end
 
 module Sensitivity_level_order = struct

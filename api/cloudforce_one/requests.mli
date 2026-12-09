@@ -466,7 +466,7 @@ Example: [We need analysis of domain patterns observed in recent security events
 
 Example: [event-456].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with event_id = Some None }]. *)
     metadata : Jsont.json option;
         (** Optional metadata fields specific to the RFI type *)
     priority : Create_body_priority.t option;
@@ -476,13 +476,13 @@ Example: [routine]. *)
     request_type : string option option;
         (** Optional request type for the request
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with request_type = Some None }]. *)
     subtype_id : string option option;
         (** Optional subtype ID
 
 Example: [subtype-123].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with subtype_id = Some None }]. *)
     title : string option;
         (** RFI title (optional). When omitted, the server generates a summary from the request type and readable ID.
 
@@ -498,11 +498,11 @@ Example: [amber]. *)
 
   val make :
     ?description:string ->
-    ?event_id:string option ->
+    ?event_id:string ->
     ?metadata:Jsont.json ->
     ?priority:Create_body_priority.t ->
-    ?request_type:string option ->
-    ?subtype_id:string option ->
+    ?request_type:string ->
+    ?subtype_id:string ->
     ?title:string ->
     ?tlp:Create_body_tlp.t ->
     unit ->

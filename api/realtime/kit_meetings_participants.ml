@@ -44,15 +44,22 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.picture)
     |> Jsont.Object.mem "preset_name"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.preset_name)
+         (Cloudflare_runtime.lenient "group_call_host" Jsont.string)
+         ~dec_absent:"group_call_host" ~enc:(fun (r : t) -> r.preset_name)
     |> Jsont.Object.mem "token" (Jsont.option Participant_token_validity.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~custom_participant_id ?name ?picture ~preset_name ?token () =
-    { custom_participant_id; name; picture; preset_name; token }
+  let make ~custom_participant_id ?name ?picture
+      ?(preset_name = "group_call_host") ?token () =
+    {
+      custom_participant_id;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      picture = Stdlib.Option.map Stdlib.Option.some picture;
+      preset_name;
+      token;
+    }
 end
 
 module Replace_body = struct
@@ -82,7 +89,12 @@ module Replace_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~custom_participant_id ?name ?picture ~preset_name () =
-    { custom_participant_id; name; picture; preset_name }
+    {
+      custom_participant_id;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      picture = Stdlib.Option.map Stdlib.Option.some picture;
+      preset_name;
+    }
 end
 
 module Edit_body = struct
@@ -106,7 +118,12 @@ module Edit_body = struct
          ~enc:(fun (r : t) -> r.preset_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name ?picture ?preset_name () = { name; picture; preset_name }
+  let make ?name ?picture ?preset_name () =
+    {
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      picture = Stdlib.Option.map Stdlib.Option.some picture;
+      preset_name = Stdlib.Option.map Stdlib.Option.some preset_name;
+    }
 end
 
 let list ~account_id ~app_id ~meeting_id ?page_no ?per_page () =

@@ -257,18 +257,19 @@ module Create_impersonation_registry = struct
       ?external_directory_node_id ?id ?is_email_regex ?last_modified
       ?modified_at ?name ?provenance () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      directory_id;
-      directory_node_id;
+      directory_id = Stdlib.Option.map Stdlib.Option.some directory_id;
+      directory_node_id = Stdlib.Option.map Stdlib.Option.some directory_node_id;
       email;
-      external_directory_node_id;
+      external_directory_node_id =
+        Stdlib.Option.map Stdlib.Option.some external_directory_node_id;
       id;
       is_email_regex;
       last_modified;
       modified_at;
       name;
-      provenance;
+      provenance = Stdlib.Option.map Stdlib.Option.some provenance;
     }
 end
 
@@ -366,18 +367,19 @@ module Update_impersonation_registry = struct
       ?external_directory_node_id ?id ?is_email_regex ?last_modified
       ?modified_at ?name ?provenance () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      directory_id;
-      directory_node_id;
+      directory_id = Stdlib.Option.map Stdlib.Option.some directory_id;
+      directory_node_id = Stdlib.Option.map Stdlib.Option.some directory_node_id;
       email;
-      external_directory_node_id;
+      external_directory_node_id =
+        Stdlib.Option.map Stdlib.Option.some external_directory_node_id;
       id;
       is_email_regex;
       last_modified;
       modified_at;
       name;
-      provenance;
+      provenance = Stdlib.Option.map Stdlib.Option.some provenance;
     }
 end
 

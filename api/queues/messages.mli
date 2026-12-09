@@ -80,7 +80,7 @@ Example: [1710950954154]. *)
 end
 
 (** Type of the [metadata] member of {!Push_result.t}. *)
-module Push_result_metadata : sig
+module Pull_result_metadata : sig
   type t = {
     metrics : Queue_metrics.t option;
         (** Best-effort metrics for the queue. Values may be approximate due to the distributed nature of queues. *)
@@ -95,12 +95,12 @@ end
 
 (** Response of {!val-push}. *)
 module Push_result : sig
-  type t = { metadata : Push_result_metadata.t option }
+  type t = { metadata : Pull_result_metadata.t option }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?metadata:Push_result_metadata.t -> unit -> t
+  val make : ?metadata:Pull_result_metadata.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -386,7 +386,7 @@ module Pull_result : sig
 
 Example: [5]. *)
     messages : Queue_pull_batch_item.t list option;
-    metadata : Push_result_metadata.t option;
+    metadata : Pull_result_metadata.t option;
   }
 
   val jsont : t Jsont.t
@@ -395,7 +395,7 @@ Example: [5]. *)
   val make :
     ?message_backlog_count:float ->
     ?messages:Queue_pull_batch_item.t list ->
-    ?metadata:Push_result_metadata.t ->
+    ?metadata:Pull_result_metadata.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

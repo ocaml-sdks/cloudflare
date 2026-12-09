@@ -231,7 +231,7 @@ module Monitor_editable = struct
       interval;
       method_;
       path;
-      port;
+      port = Stdlib.Option.map Stdlib.Option.some port;
       probe_zone;
       retries;
       timeout;

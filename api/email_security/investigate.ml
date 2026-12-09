@@ -923,7 +923,13 @@ module Move_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~destination ?expected_disposition ~ids ?postfix_ids () =
-    { destination; expected_disposition; ids; postfix_ids }
+    {
+      destination;
+      expected_disposition =
+        Stdlib.Option.map Stdlib.Option.some expected_disposition;
+      ids;
+      postfix_ids;
+    }
 end
 
 module Move_response_item = struct

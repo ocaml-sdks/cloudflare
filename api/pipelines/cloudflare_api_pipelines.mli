@@ -126,10 +126,16 @@ module Legacy_create_body_destination : sig
     batch : Legacy_create_body_destination_batch.t;
     compression : Legacy_create_body_destination_compression.t;
     credentials : Legacy_create_body_destination_credentials.t;
-    format : string;  (** Specifies the format of data to deliver. *)
+    format : string;
+        (** Specifies the format of data to deliver.
+
+Always ["json"]: [make] sets it. *)
     path : Legacy_create_body_destination_path.t;
         (** Example: [{"bucket":"bucket","prefix":"base"}]. *)
-    type_ : string;  (** Specifies the type of destination. *)
+    type_ : string;
+        (** Specifies the type of destination.
+
+Always ["r2"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -139,9 +145,7 @@ module Legacy_create_body_destination : sig
     batch:Legacy_create_body_destination_batch.t ->
     compression:Legacy_create_body_destination_compression.t ->
     credentials:Legacy_create_body_destination_credentials.t ->
-    format:string ->
     path:Legacy_create_body_destination_path.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -169,7 +173,10 @@ module Workers_pipelines_http_source : sig
     authentication : bool option;
         (** Specifies whether authentication is required to send to this pipeline via HTTP. *)
     cors : Workers_pipelines_http_source_cors.t option;
-    format : string;  (** Specifies the format of source data. *)
+    format : string;
+        (** Specifies the format of source data.
+
+Always ["json"]: [make] sets it. *)
     type_ : string;
   }
 
@@ -179,7 +186,6 @@ module Workers_pipelines_http_source : sig
   val make :
     ?authentication:bool ->
     ?cors:Workers_pipelines_http_source_cors.t ->
-    format:string ->
     type_:string ->
     unit ->
     t
@@ -189,14 +195,17 @@ end
 (** \[DEPRECATED\] Worker binding source configuration. Use the new streams API instead. *)
 module Workers_pipelines_binding_source : sig
   type t = {
-    format : string;  (** Specifies the format of source data. *)
+    format : string;
+        (** Specifies the format of source data.
+
+Always ["json"]: [make] sets it. *)
     type_ : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : format:string -> type_:string -> unit -> t
+  val make : type_:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -239,16 +248,25 @@ end
 (** Type of the [batch] member of {!Workers_pipelines_pipeline_destination.t}. *)
 module Workers_pipelines_pipeline_destination_batch : sig
   type t = {
-    max_bytes : int;  (** Specifies rough maximum size of files. *)
+    max_bytes : int;
+        (** Specifies rough maximum size of files.
+
+Default: [100000000]. *)
     max_duration_s : float;
-        (** Specifies duration to wait to aggregate batches files. *)
-    max_rows : int;  (** Specifies rough maximum number of rows per file. *)
+        (** Specifies duration to wait to aggregate batches files.
+
+Default: [300]. *)
+    max_rows : int;
+        (** Specifies rough maximum number of rows per file.
+
+Default: [10000000]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : max_bytes:int -> max_duration_s:float -> max_rows:int -> unit -> t
+  val make :
+    ?max_bytes:int -> ?max_duration_s:float -> ?max_rows:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -258,14 +276,16 @@ module Workers_pipelines_pipeline_destination_compression : sig
     type_ : Legacy_create_body_destination_compression_type.t;
         (** Specifies the desired compression algorithm and format.
 
-Example: [gzip]. *)
+Example: [gzip].
+
+Default: ["gzip"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    type_:Legacy_create_body_destination_compression_type.t -> unit -> t
+    ?type_:Legacy_create_body_destination_compression_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -274,10 +294,16 @@ module Workers_pipelines_pipeline_destination : sig
   type t = {
     batch : Workers_pipelines_pipeline_destination_batch.t;
     compression : Workers_pipelines_pipeline_destination_compression.t;
-    format : string;  (** Specifies the format of data to deliver. *)
+    format : string;
+        (** Specifies the format of data to deliver.
+
+Always ["json"]: [make] sets it. *)
     path : Legacy_create_body_destination_path.t;
         (** Example: [{"bucket":"bucket","prefix":"base"}]. *)
-    type_ : string;  (** Specifies the type of destination. *)
+    type_ : string;
+        (** Specifies the type of destination.
+
+Always ["r2"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -286,9 +312,7 @@ module Workers_pipelines_pipeline_destination : sig
   val make :
     batch:Workers_pipelines_pipeline_destination_batch.t ->
     compression:Workers_pipelines_pipeline_destination_compression.t ->
-    format:string ->
     path:Legacy_create_body_destination_path.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -635,10 +659,16 @@ module Legacy_update_body_destination : sig
     batch : Legacy_create_body_destination_batch.t;
     compression : Legacy_create_body_destination_compression.t;
     credentials : Legacy_create_body_destination_credentials.t option;
-    format : string;  (** Specifies the format of data to deliver. *)
+    format : string;
+        (** Specifies the format of data to deliver.
+
+Always ["json"]: [make] sets it. *)
     path : Legacy_create_body_destination_path.t;
         (** Example: [{"bucket":"bucket","prefix":"base"}]. *)
-    type_ : string;  (** Specifies the type of destination. *)
+    type_ : string;
+        (** Specifies the type of destination.
+
+Always ["r2"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -648,9 +678,7 @@ module Legacy_update_body_destination : sig
     batch:Legacy_create_body_destination_batch.t ->
     compression:Legacy_create_body_destination_compression.t ->
     ?credentials:Legacy_create_body_destination_credentials.t ->
-    format:string ->
     path:Legacy_create_body_destination_path.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

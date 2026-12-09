@@ -148,7 +148,10 @@ module Set_topup_config_result_with_amount_and_status_and_threshold : sig
         (** Auto top-up amount in cents from the request.
 
 Example: [5000]. *)
-    status : string;  (** Auto top-up is saved. *)
+    status : string;
+        (** Auto top-up is saved.
+
+Always ["configured"]: [make] sets it. *)
     threshold : float;
         (** Balance threshold in cents from the request.
 
@@ -158,7 +161,7 @@ Example: [500]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : amount:float -> status:string -> threshold:float -> unit -> t
+  val make : amount:float -> threshold:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -176,7 +179,9 @@ Example: [5000]. *)
 
 Example: [seti_123]. *)
     status : string;
-        (** The card must be authenticated with [client_secret] before auto top-up is saved. Then send the request again with [setup_intent_id]. *)
+        (** The card must be authenticated with [client_secret] before auto top-up is saved. Then send the request again with [setup_intent_id].
+
+Always ["requires_action"]: [make] sets it. *)
     threshold : float;
         (** Balance threshold in cents from the request.
 
@@ -190,7 +195,6 @@ Example: [500]. *)
     amount:float ->
     client_secret:string ->
     setup_intent_id:string ->
-    status:string ->
     threshold:float ->
     unit ->
     t

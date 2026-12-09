@@ -60,14 +60,14 @@ end
 module New_sensitivity_level : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string option -> name:string -> unit -> t
+  val make : ?description:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -75,22 +75,22 @@ end
 module New_sensitivity_group : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     levels : New_sensitivity_level.t list option;
         (** Levels to create with the group. Mutually exclusive with [template_id]. *)
     name : string;
     template_id : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with template_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     ?levels:New_sensitivity_level.t list ->
     name:string ->
-    ?template_id:string option ->
+    ?template_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -100,24 +100,19 @@ end
 module Sensitivity_group_level_update : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     id : string option option;
         (** If [None] (omitted), a new level will be created. Otherwise, an existing level will be updated.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?description:string option ->
-    ?name:string option ->
-    ?id:string option ->
-    unit ->
-    t
+  val make : ?description:string -> ?name:string -> ?id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -125,7 +120,7 @@ end
 module Sensitivity_group_update : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     levels : Sensitivity_group_level_update.t list option option;
         (** The desired final state of levels.
 
@@ -134,18 +129,18 @@ module Sensitivity_group_update : sig
 {- [Some([])]: delete all levels.}
 {- [Some([...])]: desired final set + order.}}
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with levels = Some None }]. *)
     name : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
-    ?levels:Sensitivity_group_level_update.t list option ->
-    ?name:string option ->
+    ?description:string ->
+    ?levels:Sensitivity_group_level_update.t list ->
+    ?name:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

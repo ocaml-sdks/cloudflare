@@ -14,7 +14,7 @@ module Get_result_flows_item_Provider = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~provider ~version () = { provider; version }
+  let make ~version () = { provider = "fastly"; version }
 end
 
 module Get_result_flows_item_Custom_transformations_item = struct

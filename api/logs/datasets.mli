@@ -29,9 +29,13 @@ module Dataset_summary : sig
     dataset : string;  (** Dataset type name (e.g. [http_requests]). *)
     dataset_id : string;  (** Unique dataset ID. *)
     deletion_protection : bool;
-        (** Whether deletion is blocked. Set to [false] before deleting the dataset. *)
+        (** Whether deletion is blocked. Set to [false] before deleting the dataset.
+
+Default: [true]. *)
     enabled : bool;
-        (** Whether log ingest is currently active for this dataset. *)
+        (** Whether log ingest is currently active for this dataset.
+
+Default: [true]. *)
     object_id : string;
         (** Public ID of the account or zone that owns this dataset. *)
     object_type : Dataset_summary_object_type.t;
@@ -47,8 +51,8 @@ module Dataset_summary : sig
     ?created_at:Ptime.t ->
     dataset:string ->
     ?dataset_id:string ->
-    deletion_protection:bool ->
-    enabled:bool ->
+    ?deletion_protection:bool ->
+    ?enabled:bool ->
     ?object_id:string ->
     object_type:Dataset_summary_object_type.t ->
     ?updated_at:Ptime.t ->
@@ -122,9 +126,13 @@ module Dataset_response : sig
     dataset : string;  (** Dataset type name (e.g. [http_requests]). *)
     dataset_id : string;  (** Unique dataset ID. *)
     deletion_protection : bool;
-        (** Whether deletion is blocked. Set to [false] before deleting the dataset. *)
+        (** Whether deletion is blocked. Set to [false] before deleting the dataset.
+
+Default: [true]. *)
     enabled : bool;
-        (** Whether log ingest is currently active for this dataset. *)
+        (** Whether log ingest is currently active for this dataset.
+
+Default: [true]. *)
     object_id : string;
         (** Public ID of the account or zone that owns this dataset. *)
     object_type : Dataset_summary_object_type.t;
@@ -145,8 +153,8 @@ module Dataset_response : sig
     ?created_at:Ptime.t ->
     dataset:string ->
     ?dataset_id:string ->
-    deletion_protection:bool ->
-    enabled:bool ->
+    ?deletion_protection:bool ->
+    ?enabled:bool ->
     ?object_id:string ->
     object_type:Dataset_summary_object_type.t ->
     ?updated_at:Ptime.t ->
@@ -232,7 +240,7 @@ module Update_dataset_request : sig
     filter : string option option;
         (** Optional Logpush filter predicate to restrict which events are ingested. If omitted, the existing filter is left unchanged. Set to an empty string ([""]) to clear the filter. Otherwise, replaces the dataset's filter entirely. See {{:https://developers.cloudflare.com/logs/reference/filters/} Logpush filters} for syntax and examples.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with filter = Some None }]. *)
     filter_attack_traffic : bool option;
         (** Whether to filter attack traffic from the Logpush job. If omitted, the existing setting is left unchanged. Supported datasets are [http_requests], [firewall_events], and [network_analytics_logs]. *)
   }
@@ -244,7 +252,7 @@ module Update_dataset_request : sig
     ?deletion_protection:bool ->
     enabled:bool ->
     ?fields:Log_field.t list ->
-    ?filter:string option ->
+    ?filter:string ->
     ?filter_attack_traffic:bool ->
     unit ->
     t

@@ -84,7 +84,8 @@ module Create_body = struct
       emerging_min_current_count;
       established_min_absolute_delta;
       established_min_prior_count;
-      established_min_relative_delta;
+      established_min_relative_delta =
+        Stdlib.Option.map Stdlib.Option.some established_min_relative_delta;
       window_days;
     }
 end

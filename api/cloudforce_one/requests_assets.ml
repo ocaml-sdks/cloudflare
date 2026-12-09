@@ -63,13 +63,12 @@ module Request_asset_edit = struct
   let make ?source () = { source }
 end
 
-module List_response_properties_assets_items_properties_description = struct
+module Upload_response_properties_id = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_response_properties_assets_items_properties_description"
-      (fun type_ -> { type_ })
+    Jsont.Object.map ~kind:"Upload_response_properties_id" (fun type_ ->
+        { type_ })
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -94,12 +93,11 @@ module List_response_properties_assets_items_properties_downloadable = struct
   let make ~description ~type_ () = { description; type_ }
 end
 
-module List_response_properties_assets_items_properties_expires_at = struct
+module Upload_response_properties_expires_at = struct
   type t = { nullable : bool; type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_response_properties_assets_items_properties_expires_at"
+    Jsont.Object.map ~kind:"Upload_response_properties_expires_at"
       (fun nullable type_ -> { nullable; type_ })
     |> Jsont.Object.mem "nullable" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.nullable)
@@ -110,13 +108,12 @@ module List_response_properties_assets_items_properties_expires_at = struct
   let make ~nullable ~type_ () = { nullable; type_ }
 end
 
-module List_response_properties_assets_items_properties_file_size = struct
+module List_response_properties_count = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_response_properties_assets_items_properties_file_size"
-      (fun type_ -> { type_ })
+    Jsont.Object.map ~kind:"List_response_properties_count" (fun type_ ->
+        { type_ })
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -124,14 +121,11 @@ module List_response_properties_assets_items_properties_file_size = struct
   let make ~type_ () = { type_ }
 end
 
-module List_response_properties_assets_items_properties_is_cloudflare_team =
-struct
+module Upload_response_properties_is_cloudflare_team = struct
   type t = { description : string; type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "List_response_properties_assets_items_properties_is_cloudflare_team"
+    Jsont.Object.map ~kind:"Upload_response_properties_is_cloudflare_team"
       (fun description type_ -> { description; type_ })
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -143,15 +137,12 @@ struct
   let make ~description ~type_ () = { description; type_ }
 end
 
-module
-  List_response_properties_assets_items_properties_metadata_additional_properties =
-struct
+module Upload_response_properties_metadata_additional_properties = struct
   type t = { type_ : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:
-        "List_response_properties_assets_items_properties_metadata_additional_properties"
+      ~kind:"Upload_response_properties_metadata_additional_properties"
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -160,23 +151,21 @@ struct
   let make ~type_ () = { type_ }
 end
 
-module List_response_properties_assets_items_properties_metadata = struct
+module Upload_response_properties_metadata = struct
   type t = {
     additional_properties :
-      List_response_properties_assets_items_properties_metadata_additional_properties
-      .t;
+      Upload_response_properties_metadata_additional_properties.t;
     nullable : bool;
     type_ : string;
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_response_properties_assets_items_properties_metadata"
+    Jsont.Object.map ~kind:"Upload_response_properties_metadata"
       (fun additional_properties nullable type_ ->
         { additional_properties; nullable; type_ })
     |> Jsont.Object.mem "additionalProperties"
-         List_response_properties_assets_items_properties_metadata_additional_properties
-         .jsont ~enc:(fun (r : t) -> r.additional_properties)
+         Upload_response_properties_metadata_additional_properties.jsont
+         ~enc:(fun (r : t) -> r.additional_properties)
     |> Jsont.Object.mem "nullable" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.nullable)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -187,13 +176,12 @@ module List_response_properties_assets_items_properties_metadata = struct
     { additional_properties; nullable; type_ }
 end
 
-module List_response_properties_assets_items_properties_tlp = struct
+module Upload_response_properties_tlp = struct
   type t = { enum : string list; type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_response_properties_assets_items_properties_tlp"
-      (fun enum type_ -> { enum; type_ })
+    Jsont.Object.map ~kind:"Upload_response_properties_tlp" (fun enum type_ ->
+        { enum; type_ })
     |> Jsont.Object.mem "enum"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -224,24 +212,20 @@ end
 
 module List_response_properties_assets_items_properties = struct
   type t = {
-    description :
-      List_response_properties_assets_items_properties_description.t;
-    content_type :
-      List_response_properties_assets_items_properties_description.t;
+    description : Upload_response_properties_id.t;
+    content_type : Upload_response_properties_id.t;
     downloadable :
       List_response_properties_assets_items_properties_downloadable.t;
-    expires_at : List_response_properties_assets_items_properties_expires_at.t;
-    file_name : List_response_properties_assets_items_properties_description.t;
-    file_size : List_response_properties_assets_items_properties_file_size.t;
-    id : List_response_properties_assets_items_properties_description.t;
-    is_cloudflare_team :
-      List_response_properties_assets_items_properties_is_cloudflare_team.t;
-    metadata : List_response_properties_assets_items_properties_metadata.t;
-    origin : List_response_properties_assets_items_properties_description.t;
-    state : List_response_properties_assets_items_properties_description.t;
-    tlp : List_response_properties_assets_items_properties_tlp.t;
-    uploaded_at :
-      List_response_properties_assets_items_properties_description.t;
+    expires_at : Upload_response_properties_expires_at.t;
+    file_name : Upload_response_properties_id.t;
+    file_size : List_response_properties_count.t;
+    id : Upload_response_properties_id.t;
+    is_cloudflare_team : Upload_response_properties_is_cloudflare_team.t;
+    metadata : Upload_response_properties_metadata.t;
+    origin : Upload_response_properties_id.t;
+    state : Upload_response_properties_id.t;
+    tlp : Upload_response_properties_tlp.t;
+    uploaded_at : Upload_response_properties_id.t;
     uploaded_by : List_response_properties_assets_items_properties_uploaded_by.t;
   }
 
@@ -279,44 +263,33 @@ module List_response_properties_assets_items_properties = struct
           uploaded_at;
           uploaded_by;
         })
-    |> Jsont.Object.mem "description"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "description" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "contentType"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "contentType" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.mem "downloadable"
          List_response_properties_assets_items_properties_downloadable.jsont
          ~enc:(fun (r : t) -> r.downloadable)
-    |> Jsont.Object.mem "expiresAt"
-         List_response_properties_assets_items_properties_expires_at.jsont
+    |> Jsont.Object.mem "expiresAt" Upload_response_properties_expires_at.jsont
          ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "fileName"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "fileName" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.file_name)
-    |> Jsont.Object.mem "fileSize"
-         List_response_properties_assets_items_properties_file_size.jsont
+    |> Jsont.Object.mem "fileSize" List_response_properties_count.jsont
          ~enc:(fun (r : t) -> r.file_size)
-    |> Jsont.Object.mem "id"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "id" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "is_cloudflare_team"
-         List_response_properties_assets_items_properties_is_cloudflare_team
-         .jsont ~enc:(fun (r : t) -> r.is_cloudflare_team)
-    |> Jsont.Object.mem "metadata"
-         List_response_properties_assets_items_properties_metadata.jsont
+         Upload_response_properties_is_cloudflare_team.jsont
+         ~enc:(fun (r : t) -> r.is_cloudflare_team)
+    |> Jsont.Object.mem "metadata" Upload_response_properties_metadata.jsont
          ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "origin"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "origin" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "state"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "state" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "tlp"
-         List_response_properties_assets_items_properties_tlp.jsont
+    |> Jsont.Object.mem "tlp" Upload_response_properties_tlp.jsont
          ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "uploadedAt"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "uploadedAt" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.uploaded_at)
     |> Jsont.Object.mem "uploadedBy"
          List_response_properties_assets_items_properties_uploaded_by.jsont
@@ -381,7 +354,7 @@ end
 module List_response_properties = struct
   type t = {
     assets : List_response_properties_assets.t;
-    count : List_response_properties_assets_items_properties_file_size.t;
+    count : List_response_properties_count.t;
   }
 
   let jsont =
@@ -389,8 +362,7 @@ module List_response_properties = struct
         { assets; count })
     |> Jsont.Object.mem "assets" List_response_properties_assets.jsont
          ~enc:(fun (r : t) -> r.assets)
-    |> Jsont.Object.mem "count"
-         List_response_properties_assets_items_properties_file_size.jsont
+    |> Jsont.Object.mem "count" List_response_properties_count.jsont
          ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -480,20 +452,18 @@ end
 
 module Upload_response_properties = struct
   type t = {
-    content_type :
-      List_response_properties_assets_items_properties_description.t;
+    content_type : Upload_response_properties_id.t;
     downloadable : Upload_response_properties_downloadable.t;
-    expires_at : List_response_properties_assets_items_properties_expires_at.t;
-    file_name : List_response_properties_assets_items_properties_description.t;
-    file_size : List_response_properties_assets_items_properties_file_size.t;
-    id : List_response_properties_assets_items_properties_description.t;
-    is_cloudflare_team :
-      List_response_properties_assets_items_properties_is_cloudflare_team.t;
-    metadata : List_response_properties_assets_items_properties_metadata.t;
-    origin : List_response_properties_assets_items_properties_description.t;
-    state : List_response_properties_assets_items_properties_description.t;
-    tlp : List_response_properties_assets_items_properties_tlp.t;
-    uploaded_at : List_response_properties_assets_items_properties_description.t;
+    expires_at : Upload_response_properties_expires_at.t;
+    file_name : Upload_response_properties_id.t;
+    file_size : List_response_properties_count.t;
+    id : Upload_response_properties_id.t;
+    is_cloudflare_team : Upload_response_properties_is_cloudflare_team.t;
+    metadata : Upload_response_properties_metadata.t;
+    origin : Upload_response_properties_id.t;
+    state : Upload_response_properties_id.t;
+    tlp : Upload_response_properties_tlp.t;
+    uploaded_at : Upload_response_properties_id.t;
   }
 
   let jsont =
@@ -526,41 +496,31 @@ module Upload_response_properties = struct
           tlp;
           uploaded_at;
         })
-    |> Jsont.Object.mem "contentType"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "contentType" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.mem "downloadable"
          Upload_response_properties_downloadable.jsont ~enc:(fun (r : t) ->
            r.downloadable)
-    |> Jsont.Object.mem "expiresAt"
-         List_response_properties_assets_items_properties_expires_at.jsont
+    |> Jsont.Object.mem "expiresAt" Upload_response_properties_expires_at.jsont
          ~enc:(fun (r : t) -> r.expires_at)
-    |> Jsont.Object.mem "fileName"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "fileName" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.file_name)
-    |> Jsont.Object.mem "fileSize"
-         List_response_properties_assets_items_properties_file_size.jsont
+    |> Jsont.Object.mem "fileSize" List_response_properties_count.jsont
          ~enc:(fun (r : t) -> r.file_size)
-    |> Jsont.Object.mem "id"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "id" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "is_cloudflare_team"
-         List_response_properties_assets_items_properties_is_cloudflare_team
-         .jsont ~enc:(fun (r : t) -> r.is_cloudflare_team)
-    |> Jsont.Object.mem "metadata"
-         List_response_properties_assets_items_properties_metadata.jsont
+         Upload_response_properties_is_cloudflare_team.jsont
+         ~enc:(fun (r : t) -> r.is_cloudflare_team)
+    |> Jsont.Object.mem "metadata" Upload_response_properties_metadata.jsont
          ~enc:(fun (r : t) -> r.metadata)
-    |> Jsont.Object.mem "origin"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "origin" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "state"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "state" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.state)
-    |> Jsont.Object.mem "tlp"
-         List_response_properties_assets_items_properties_tlp.jsont
+    |> Jsont.Object.mem "tlp" Upload_response_properties_tlp.jsont
          ~enc:(fun (r : t) -> r.tlp)
-    |> Jsont.Object.mem "uploadedAt"
-         List_response_properties_assets_items_properties_description.jsont
+    |> Jsont.Object.mem "uploadedAt" Upload_response_properties_id.jsont
          ~enc:(fun (r : t) -> r.uploaded_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

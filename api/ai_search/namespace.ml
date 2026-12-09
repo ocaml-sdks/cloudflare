@@ -314,7 +314,7 @@ module Create_body_public_endpoint_params = struct
     {
       authorized_hosts;
       chat_completions_endpoint;
-      custom_domains;
+      custom_domains = Stdlib.Option.map Stdlib.Option.some custom_domains;
       default_domain_enabled;
       enabled;
       instances_allowed;
@@ -347,7 +347,11 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ~name ?public_endpoint_params () =
-    { description; name; public_endpoint_params }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name;
+      public_endpoint_params;
+    }
 end
 
 module Create_result = struct
@@ -482,7 +486,7 @@ module Update_body_public_endpoint_params = struct
     {
       authorized_hosts;
       chat_completions_endpoint;
-      custom_domains;
+      custom_domains = Stdlib.Option.map Stdlib.Option.some custom_domains;
       default_domain_enabled;
       enabled;
       instances_allowed;
@@ -512,7 +516,11 @@ module Update_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ?public_endpoint_params () =
-    { description; public_endpoint_params }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      public_endpoint_params =
+        Stdlib.Option.map Stdlib.Option.some public_endpoint_params;
+    }
 end
 
 module Update_result = Create_result

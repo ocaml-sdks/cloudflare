@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [filterCombination] member of {!Filter_node_Group.t}. *)
-module Keys_body_filters_item_Group_filter_combination : sig
+module Filter_node_Group_filter_combination : sig
   type t =
     | And
     | Or
@@ -127,7 +127,7 @@ end
 (** Members specific to [kind = "group"] in {!Filter_node.t}. *)
 module rec Filter_node_Group : sig
   type t = {
-    filter_combination : Keys_body_filters_item_Group_filter_combination.t;
+    filter_combination : Filter_node_Group_filter_combination.t;
     filters : Filter_node.t list;
   }
 
@@ -135,7 +135,7 @@ module rec Filter_node_Group : sig
   (** JSON codec. *)
 
   val make :
-    filter_combination:Keys_body_filters_item_Group_filter_combination.t ->
+    filter_combination:Filter_node_Group_filter_combination.t ->
     filters:Filter_node.t list ->
     unit ->
     t
@@ -163,7 +163,7 @@ end
 (** Members specific to [kind = "group"] in {!Keys_body_filters_item.t}. *)
 module Keys_body_filters_item_Group : sig
   type t = {
-    filter_combination : Keys_body_filters_item_Group_filter_combination.t;
+    filter_combination : Filter_node_Group_filter_combination.t;
     filters : Filter_node.t list;
   }
 
@@ -171,7 +171,7 @@ module Keys_body_filters_item_Group : sig
   (** JSON codec. *)
 
   val make :
-    filter_combination:Keys_body_filters_item_Group_filter_combination.t ->
+    filter_combination:Filter_node_Group_filter_combination.t ->
     filters:Filter_node.t list ->
     unit ->
     t
@@ -197,7 +197,7 @@ module Keys_body_filters_item : sig
 end
 
 (** The text or pattern to search for. *)
-module Keys_body_key_needle_value : sig
+module Keys_body_needle_value : sig
   type t =
     | String of string
     | Number of float
@@ -215,8 +215,7 @@ module Keys_body_key_needle : sig
         (** When true, treats the value as a regular expression (RE2 syntax). *)
     match_case : bool option;
         (** When true, performs a case-sensitive search. Defaults to case-insensitive. *)
-    value : Keys_body_key_needle_value.t;
-        (** The text or pattern to search for. *)
+    value : Keys_body_needle_value.t;  (** The text or pattern to search for. *)
   }
 
   val jsont : t Jsont.t
@@ -225,7 +224,7 @@ module Keys_body_key_needle : sig
   val make :
     ?is_regex:bool ->
     ?match_case:bool ->
-    value:Keys_body_key_needle_value.t ->
+    value:Keys_body_needle_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -238,8 +237,7 @@ module Keys_body_needle : sig
         (** When true, treats the value as a regular expression (RE2 syntax). *)
     match_case : bool option;
         (** When true, performs a case-sensitive search. Defaults to case-insensitive. *)
-    value : Keys_body_key_needle_value.t;
-        (** The text or pattern to search for. *)
+    value : Keys_body_needle_value.t;  (** The text or pattern to search for. *)
   }
 
   val jsont : t Jsont.t
@@ -248,7 +246,7 @@ module Keys_body_needle : sig
   val make :
     ?is_regex:bool ->
     ?match_case:bool ->
-    value:Keys_body_key_needle_value.t ->
+    value:Keys_body_needle_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -288,7 +286,7 @@ module Keys_body : sig
 end
 
 (** Type of the [type] member of {!Keys_result_item.t}. *)
-module Keys_result_item_type : sig
+module Values_body_type : sig
   type t =
     | String
     | Boolean
@@ -307,21 +305,13 @@ end
 
 (** An item of the response of {!val-keys}. *)
 module Keys_result_item : sig
-  type t = {
-    key : string;
-    last_seen_at : float;
-    type_ : Keys_result_item_type.t;
-  }
+  type t = { key : string; last_seen_at : float; type_ : Values_body_type.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    key:string ->
-    last_seen_at:float ->
-    type_:Keys_result_item_type.t ->
-    unit ->
-    t
+    key:string -> last_seen_at:float -> type_:Values_body_type.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -686,8 +676,7 @@ module Query_body_parameters_needle : sig
         (** When true, treats the value as a regular expression (RE2 syntax). *)
     match_case : bool option;
         (** When true, performs a case-sensitive search. Defaults to case-insensitive. *)
-    value : Keys_body_key_needle_value.t;
-        (** The text or pattern to search for. *)
+    value : Keys_body_needle_value.t;  (** The text or pattern to search for. *)
   }
 
   val jsont : t Jsont.t
@@ -696,7 +685,7 @@ module Query_body_parameters_needle : sig
   val make :
     ?is_regex:bool ->
     ?match_case:bool ->
-    value:Keys_body_key_needle_value.t ->
+    value:Keys_body_needle_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -948,8 +937,8 @@ module Query_results_agents_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!Query_results_calculations_item_aggregates_item_groups_item.t}. *)
-module Query_results_calculations_item_aggregates_item_groups_item_value : sig
+(** Type of the [value] member of {!Query_results_compare_item_aggregates_item_groups_item.t}. *)
+module Values_result_item_value : sig
   type t =
     | String of string
     | Number of float
@@ -960,31 +949,24 @@ module Query_results_calculations_item_aggregates_item_groups_item_value : sig
   (** JSON codec. *)
 end
 
-(** Type of the [groups] member of {!Query_results_calculations_item_aggregates_item.t}. *)
-module Query_results_calculations_item_aggregates_item_groups_item : sig
-  type t = {
-    key : string;
-    value : Query_results_calculations_item_aggregates_item_groups_item_value.t;
-  }
+(** Type of the [groups] member of {!Query_results_compare_item_aggregates_item.t}. *)
+module Query_results_compare_item_aggregates_item_groups_item : sig
+  type t = { key : string; value : Values_result_item_value.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    key:string ->
-    value:Query_results_calculations_item_aggregates_item_groups_item_value.t ->
-    unit ->
-    t
+  val make : key:string -> value:Values_result_item_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [aggregates] member of {!Query_results_calculations_item.t}. *)
-module Query_results_calculations_item_aggregates_item : sig
+(** Type of the [aggregates] member of {!Query_results_compare_item.t}. *)
+module Query_results_compare_item_aggregates_item : sig
   type t = {
     count : float;
         (** Estimated number of matching events: the sum of the sample intervals of the stored events. It equals the number of stored events when sampleInterval is 1. *)
     groups :
-      Query_results_calculations_item_aggregates_item_groups_item.t list option;
+      Query_results_compare_item_aggregates_item_groups_item.t list option;
     interval : float;
         (** Deprecated alias of sampleInterval. Always has the same value; use sampleInterval instead.
 
@@ -1000,7 +982,7 @@ module Query_results_calculations_item_aggregates_item : sig
 
   val make :
     count:float ->
-    ?groups:Query_results_calculations_item_aggregates_item_groups_item.t list ->
+    ?groups:Query_results_compare_item_aggregates_item_groups_item.t list ->
     interval:float ->
     sample_interval:float ->
     value:float ->
@@ -1009,14 +991,14 @@ module Query_results_calculations_item_aggregates_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [data] member of {!Query_results_calculations_item_series_item.t}. *)
-module Query_results_calculations_item_series_item_data_item : sig
+(** Type of the [data] member of {!Query_results_compare_item_series_item.t}. *)
+module Query_results_compare_item_series_item_data_item : sig
   type t = {
     count : float;
         (** Estimated number of matching events: the sum of the sample intervals of the stored events. It equals the number of stored events when sampleInterval is 1. *)
     first_seen : string option;
     groups :
-      Query_results_calculations_item_aggregates_item_groups_item.t list option;
+      Query_results_compare_item_aggregates_item_groups_item.t list option;
     interval : float;
         (** Deprecated alias of sampleInterval. Always has the same value; use sampleInterval instead.
 
@@ -1034,7 +1016,7 @@ module Query_results_calculations_item_series_item_data_item : sig
   val make :
     count:float ->
     ?first_seen:string ->
-    ?groups:Query_results_calculations_item_aggregates_item_groups_item.t list ->
+    ?groups:Query_results_compare_item_aggregates_item_groups_item.t list ->
     interval:float ->
     ?last_seen:string ->
     sample_interval:float ->
@@ -1044,10 +1026,10 @@ module Query_results_calculations_item_series_item_data_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [series] member of {!Query_results_calculations_item.t}. *)
-module Query_results_calculations_item_series_item : sig
+(** Type of the [series] member of {!Query_results_compare_item.t}. *)
+module Query_results_compare_item_series_item : sig
   type t = {
-    data : Query_results_calculations_item_series_item_data_item.t list;
+    data : Query_results_compare_item_series_item_data_item.t list;
     time : string;
   }
 
@@ -1055,7 +1037,7 @@ module Query_results_calculations_item_series_item : sig
   (** JSON codec. *)
 
   val make :
-    data:Query_results_calculations_item_series_item_data_item.t list ->
+    data:Query_results_compare_item_series_item_data_item.t list ->
     time:string ->
     unit ->
     t
@@ -1063,22 +1045,22 @@ module Query_results_calculations_item_series_item : sig
 end
 
 (** Type of the [calculations] member of {!Query_results.t}. *)
-module Query_results_calculations_item : sig
+module Query_results_compare_item : sig
   type t = {
-    aggregates : Query_results_calculations_item_aggregates_item.t list;
+    aggregates : Query_results_compare_item_aggregates_item.t list;
     alias : string option;
     calculation : string;
-    series : Query_results_calculations_item_series_item.t list;
+    series : Query_results_compare_item_series_item.t list;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    aggregates:Query_results_calculations_item_aggregates_item.t list ->
+    aggregates:Query_results_compare_item_aggregates_item.t list ->
     ?alias:string ->
     calculation:string ->
-    series:Query_results_calculations_item_series_item.t list ->
+    series:Query_results_compare_item_series_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1551,10 +1533,7 @@ module Query_results_events_series_item_data_item : sig
     count : float;
         (** Estimated number of matching events: the sum of the sample intervals of the stored events. It equals the number of stored events when sampleInterval is 1. *)
     errors : float option;
-    groups :
-      Query_results_calculations_item_aggregates_item_groups_item_value.t
-      Cloudflare_runtime.String_map.t
-      option;
+    groups : Values_result_item_value.t Cloudflare_runtime.String_map.t option;
         (** Groups in the query results. *)
     interval : float;
         (** Deprecated alias of sampleInterval. Always has the same value; use sampleInterval instead.
@@ -1571,9 +1550,7 @@ module Query_results_events_series_item_data_item : sig
     aggregates:Query_results_events_series_item_data_item_aggregates.t ->
     count:float ->
     ?errors:float ->
-    ?groups:
-      Query_results_calculations_item_aggregates_item_groups_item_value.t
-      Cloudflare_runtime.String_map.t ->
+    ?groups:Values_result_item_value.t Cloudflare_runtime.String_map.t ->
     interval:float ->
     sample_interval:float ->
     unit ->
@@ -1626,7 +1603,7 @@ module Query_results_events : sig
 end
 
 (** Type of the [keyType] member of {!Query_run_query_parameters_calculations_item_1.t}. *)
-module Query_run_query_parameters_calculations_item_1_key_type : sig
+module Query_run_query_parameters_group_bys_item_type : sig
   type t =
     | String
     | Number
@@ -1665,7 +1642,7 @@ module Query_run_query_parameters_calculations_item_1 : sig
   type t = {
     alias : string option;
     key : string option;
-    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_run_query_parameters_group_bys_item_type.t option;
     operator : Query_run_query_parameters_calculations_item_1_operator.t;
   }
 
@@ -1675,7 +1652,7 @@ module Query_run_query_parameters_calculations_item_1 : sig
   val make :
     ?alias:string ->
     ?key:string ->
-    ?key_type:Query_run_query_parameters_calculations_item_1_key_type.t ->
+    ?key_type:Query_run_query_parameters_group_bys_item_type.t ->
     operator:Query_run_query_parameters_calculations_item_1_operator.t ->
     unit ->
     t
@@ -1738,7 +1715,7 @@ module Query_run_query_parameters_calculations_item_2 : sig
   type t = {
     alias : string option;
     key : string;
-    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_run_query_parameters_group_bys_item_type.t option;
     operator : Query_run_query_parameters_calculations_item_2_operator.t;
   }
 
@@ -1748,7 +1725,7 @@ module Query_run_query_parameters_calculations_item_2 : sig
   val make :
     ?alias:string ->
     key:string ->
-    ?key_type:Query_run_query_parameters_calculations_item_1_key_type.t ->
+    ?key_type:Query_run_query_parameters_group_bys_item_type.t ->
     operator:Query_run_query_parameters_calculations_item_2_operator.t ->
     unit ->
     t
@@ -1790,7 +1767,7 @@ end
 (** Type of the [groupBys] member of {!Query_run_query_parameters.t}. *)
 module Query_run_query_parameters_group_bys_item : sig
   type t = {
-    type_ : Query_run_query_parameters_calculations_item_1_key_type.t;
+    type_ : Query_run_query_parameters_group_bys_item_type.t;
     value : string;
   }
 
@@ -1798,7 +1775,7 @@ module Query_run_query_parameters_group_bys_item : sig
   (** JSON codec. *)
 
   val make :
-    type_:Query_run_query_parameters_calculations_item_1_key_type.t ->
+    type_:Query_run_query_parameters_group_bys_item_type.t ->
     value:string ->
     unit ->
     t
@@ -2157,9 +2134,9 @@ module Query_results : sig
   type t = {
     agents : Query_results_agents_item.t list option;
         (** Agent run summaries. Present when the query view is 'agents'. Each entry represents one trace containing at least one agent invocation. *)
-    calculations : Query_results_calculations_item.t list option;
+    calculations : Query_results_compare_item.t list option;
         (** Aggregated calculation results. Present when the query view is 'calculations'. Contains computed metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series data. *)
-    compare : Query_results_calculations_item.t list option;
+    compare : Query_results_compare_item.t list option;
         (** Comparison calculation results from the previous time period. Present when the compare option is enabled. Same structure as calculations. *)
     distribution : Distribution_result.t option;
         (** Bucketed 2D histogram of a numeric field over time. Present when chartType is 'distribution'. *)
@@ -2180,8 +2157,8 @@ module Query_results : sig
 
   val make :
     ?agents:Query_results_agents_item.t list ->
-    ?calculations:Query_results_calculations_item.t list ->
-    ?compare:Query_results_calculations_item.t list ->
+    ?calculations:Query_results_compare_item.t list ->
+    ?compare:Query_results_compare_item.t list ->
     ?distribution:Distribution_result.t ->
     ?events:Query_results_events.t ->
     ?invocations:Telemetry_event.t list Cloudflare_runtime.String_map.t ->
@@ -2200,8 +2177,7 @@ module Values_body_needle : sig
         (** When true, treats the value as a regular expression (RE2 syntax). *)
     match_case : bool option;
         (** When true, performs a case-sensitive search. Defaults to case-insensitive. *)
-    value : Keys_body_key_needle_value.t;
-        (** The text or pattern to search for. *)
+    value : Keys_body_needle_value.t;  (** The text or pattern to search for. *)
   }
 
   val jsont : t Jsont.t
@@ -2210,7 +2186,7 @@ module Values_body_needle : sig
   val make :
     ?is_regex:bool ->
     ?match_case:bool ->
-    value:Keys_body_key_needle_value.t ->
+    value:Keys_body_needle_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2238,7 +2214,7 @@ module Values_body : sig
     needle : Values_body_needle.t option;
         (** Full-text search expression to match events containing the specified text or pattern. *)
     timeframe : Values_body_timeframe.t;
-    type_ : Keys_result_item_type.t;
+    type_ : Values_body_type.t;
   }
 
   val jsont : t Jsont.t
@@ -2251,7 +2227,7 @@ module Values_body : sig
     ?limit:float ->
     ?needle:Values_body_needle.t ->
     timeframe:Values_body_timeframe.t ->
-    type_:Keys_result_item_type.t ->
+    type_:Values_body_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2262,8 +2238,8 @@ module Values_result_item : sig
   type t = {
     dataset : string;
     key : string;
-    type_ : Keys_result_item_type.t;
-    value : Query_results_calculations_item_aggregates_item_groups_item_value.t;
+    type_ : Values_body_type.t;
+    value : Values_result_item_value.t;
   }
 
   val jsont : t Jsont.t
@@ -2272,8 +2248,8 @@ module Values_result_item : sig
   val make :
     dataset:string ->
     key:string ->
-    type_:Keys_result_item_type.t ->
-    value:Query_results_calculations_item_aggregates_item_groups_item_value.t ->
+    type_:Values_body_type.t ->
+    value:Values_result_item_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

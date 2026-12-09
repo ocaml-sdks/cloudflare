@@ -215,7 +215,8 @@ module Preset_config = struct
   let make ?livestream_viewer_qualities ~max_screenshare_count
       ~max_video_streams ~media ~view_type () =
     {
-      livestream_viewer_qualities;
+      livestream_viewer_qualities =
+        Stdlib.Option.map Stdlib.Option.some livestream_viewer_qualities;
       max_screenshare_count;
       max_video_streams;
       media;
@@ -1223,7 +1224,8 @@ module Update_preset_config = struct
   let make ?livestream_viewer_qualities ?max_screenshare_count
       ?max_video_streams ?media ?view_type () =
     {
-      livestream_viewer_qualities;
+      livestream_viewer_qualities =
+        Stdlib.Option.map Stdlib.Option.some livestream_viewer_qualities;
       max_screenshare_count;
       max_video_streams;
       media;

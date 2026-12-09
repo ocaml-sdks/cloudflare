@@ -19,12 +19,11 @@ module Bulk_delete_response = struct
   let make ~deleted_count ?missing_uuids () = { deleted_count; missing_uuids }
 end
 
-module Bulk_create_body_indicators_item_related_events_item = struct
+module Create_body_related_events_item = struct
   type t = { dataset_id : string; event_id : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Bulk_create_body_indicators_item_related_events_item"
+    Jsont.Object.map ~kind:"Create_body_related_events_item"
       (fun dataset_id event_id -> { dataset_id; event_id })
     |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset_id)
@@ -35,12 +34,11 @@ module Bulk_create_body_indicators_item_related_events_item = struct
   let make ~dataset_id ~event_id () = { dataset_id; event_id }
 end
 
-module Bulk_create_body_indicators_item_tags_item_with_value = struct
+module Create_body_tags_item_with_value = struct
   type t = { category_name : string option; value : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Bulk_create_body_indicators_item_tags_item_with_value"
+    Jsont.Object.map ~kind:"Create_body_tags_item_with_value"
       (fun category_name value -> { category_name; value })
     |> Jsont.Object.mem "categoryName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -52,10 +50,10 @@ module Bulk_create_body_indicators_item_tags_item_with_value = struct
   let make ?category_name ~value () = { category_name; value }
 end
 
-module Bulk_create_body_indicators_item_tags_item = struct
+module Create_body_tags_item = struct
   type t =
     | String of string
-    | With_value of Bulk_create_body_indicators_item_tags_item_with_value.t
+    | With_value of Create_body_tags_item_with_value.t
     | Other of Jsont.json
 
   let jsont =
@@ -68,7 +66,7 @@ module Bulk_create_body_indicators_item_tags_item = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "categoryName"; "value" ], [ "value" ]))
-            Bulk_create_body_indicators_item_tags_item_with_value.jsont
+            Create_body_tags_item_with_value.jsont
             (fun x -> With_value x);
         ]
     in
@@ -76,20 +74,18 @@ module Bulk_create_body_indicators_item_tags_item = struct
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | With_value x ->
           Cloudflare_runtime.Untagged.encode
-            Bulk_create_body_indicators_item_tags_item_with_value.jsont x
+            Create_body_tags_item_with_value.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Bulk_create_body_indicators_item_tags_item" ~dec ~enc
-      Jsont.json
+    Jsont.map ~kind:"Create_body_tags_item" ~dec ~enc Jsont.json
 end
 
 module Bulk_create_body_indicators_item = struct
   type t = {
     auto_create_type : bool option;
     indicator_type : string;
-    related_events :
-      Bulk_create_body_indicators_item_related_events_item.t list option;
-    tags : Bulk_create_body_indicators_item_tags_item.t list option;
+    related_events : Create_body_related_events_item.t list option;
+    tags : Create_body_tags_item.t list option;
     tlp : string option;
     value : string;
   }
@@ -105,14 +101,11 @@ module Bulk_create_body_indicators_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "relatedEvents"
-         (Jsont.option
-            (Jsont.list
-               Bulk_create_body_indicators_item_related_events_item.jsont))
+         (Jsont.option (Jsont.list Create_body_related_events_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.related_events)
     |> Jsont.Object.mem "tags"
-         (Jsont.option
-            (Jsont.list Bulk_create_body_indicators_item_tags_item.jsont))
+         (Jsont.option (Jsont.list Create_body_tags_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
@@ -153,9 +146,8 @@ module Create_body = struct
   type t = {
     auto_create_type : bool option;
     indicator_type : string;
-    related_events :
-      Bulk_create_body_indicators_item_related_events_item.t list option;
-    tags : Bulk_create_body_indicators_item_tags_item.t list option;
+    related_events : Create_body_related_events_item.t list option;
+    tags : Create_body_tags_item.t list option;
     tlp : string option;
     value : string;
   }
@@ -171,14 +163,11 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "relatedEvents"
-         (Jsont.option
-            (Jsont.list
-               Bulk_create_body_indicators_item_related_events_item.jsont))
+         (Jsont.option (Jsont.list Create_body_related_events_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.related_events)
     |> Jsont.Object.mem "tags"
-         (Jsont.option
-            (Jsont.list Bulk_create_body_indicators_item_tags_item.jsont))
+         (Jsont.option (Jsont.list Create_body_tags_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
@@ -342,9 +331,8 @@ module Get_response = Create_response
 module Update_body = struct
   type t = {
     indicator_type : string option;
-    related_events :
-      Bulk_create_body_indicators_item_related_events_item.t list option;
-    tags : Bulk_create_body_indicators_item_tags_item.t list option;
+    related_events : Create_body_related_events_item.t list option;
+    tags : Create_body_tags_item.t list option;
     tlp : string option;
     value : string option;
   }
@@ -357,14 +345,11 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "relatedEvents"
-         (Jsont.option
-            (Jsont.list
-               Bulk_create_body_indicators_item_related_events_item.jsont))
+         (Jsont.option (Jsont.list Create_body_related_events_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.related_events)
     |> Jsont.Object.mem "tags"
-         (Jsont.option
-            (Jsont.list Bulk_create_body_indicators_item_tags_item.jsont))
+         (Jsont.option (Jsont.list Create_body_tags_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
@@ -395,14 +380,12 @@ module List_response_properties_completeness_properties_complete = struct
   let make ~type_ () = { type_ }
 end
 
-module List_response_properties_completeness_properties_failed_datasets_items =
-struct
+module List_response_properties_completeness_properties_warnings_items = struct
   type t = { type_ : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:
-        "List_response_properties_completeness_properties_failed_datasets_items"
+      ~kind:"List_response_properties_completeness_properties_warnings_items"
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -411,20 +394,19 @@ struct
   let make ~type_ () = { type_ }
 end
 
-module List_response_properties_completeness_properties_failed_datasets = struct
+module List_response_properties_completeness_properties_warnings = struct
   type t = {
-    items :
-      List_response_properties_completeness_properties_failed_datasets_items.t;
+    items : List_response_properties_completeness_properties_warnings_items.t;
     type_ : string;
   }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"List_response_properties_completeness_properties_failed_datasets"
+      ~kind:"List_response_properties_completeness_properties_warnings"
       (fun items type_ -> { items; type_ })
     |> Jsont.Object.mem "items"
-         List_response_properties_completeness_properties_failed_datasets_items
-         .jsont ~enc:(fun (r : t) -> r.items)
+         List_response_properties_completeness_properties_warnings_items.jsont
+         ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -433,14 +415,14 @@ module List_response_properties_completeness_properties_failed_datasets = struct
 end
 
 module
-  List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id =
+  List_response_properties_completeness_properties_failed_shards_items_properties_shard_id =
 struct
   type t = { type_ : string }
 
   let jsont =
     Jsont.Object.map
       ~kind:
-        "List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id"
+        "List_response_properties_completeness_properties_failed_shards_items_properties_shard_id"
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -454,10 +436,10 @@ module
 struct
   type t = {
     dataset_id :
-      List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+      List_response_properties_completeness_properties_failed_shards_items_properties_shard_id
       .t;
     shard_id :
-      List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+      List_response_properties_completeness_properties_failed_shards_items_properties_shard_id
       .t;
   }
 
@@ -467,10 +449,10 @@ struct
         "List_response_properties_completeness_properties_failed_shards_items_properties"
       (fun dataset_id shard_id -> { dataset_id; shard_id })
     |> Jsont.Object.mem "datasetId"
-         List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+         List_response_properties_completeness_properties_failed_shards_items_properties_shard_id
          .jsont ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "shardId"
-         List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+         List_response_properties_completeness_properties_failed_shards_items_properties_shard_id
          .jsont ~enc:(fun (r : t) -> r.shard_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -526,11 +508,10 @@ module List_response_properties_completeness_properties = struct
   type t = {
     complete : List_response_properties_completeness_properties_complete.t;
     failed_datasets :
-      List_response_properties_completeness_properties_failed_datasets.t;
+      List_response_properties_completeness_properties_warnings.t;
     failed_shards :
       List_response_properties_completeness_properties_failed_shards.t;
-    warnings :
-      List_response_properties_completeness_properties_failed_datasets.t;
+    warnings : List_response_properties_completeness_properties_warnings.t;
   }
 
   let jsont =
@@ -541,13 +522,13 @@ module List_response_properties_completeness_properties = struct
          List_response_properties_completeness_properties_complete.jsont
          ~enc:(fun (r : t) -> r.complete)
     |> Jsont.Object.mem "failedDatasets"
-         List_response_properties_completeness_properties_failed_datasets.jsont
+         List_response_properties_completeness_properties_warnings.jsont
          ~enc:(fun (r : t) -> r.failed_datasets)
     |> Jsont.Object.mem "failedShards"
          List_response_properties_completeness_properties_failed_shards.jsont
          ~enc:(fun (r : t) -> r.failed_shards)
     |> Jsont.Object.mem "warnings"
-         List_response_properties_completeness_properties_failed_datasets.jsont
+         List_response_properties_completeness_properties_warnings.jsont
          ~enc:(fun (r : t) -> r.warnings)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -599,8 +580,8 @@ module List_response_properties_indicators_items_sources_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.title)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~resource_id ~resource_type ~system ?title () =
-    { resource_id; resource_type; system; title }
+  let make ~resource_id ?title () =
+    { resource_id; resource_type = "article"; system = "threat-signals"; title }
 end
 
 module List_response_properties_indicators_items = struct
@@ -721,13 +702,12 @@ module List_response_properties_indicators = struct
   let make ~items ~type_ () = { items; type_ }
 end
 
-module List_response_properties_pagination_properties_count = struct
+module List_response_properties_pagination_properties_page = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_response_properties_pagination_properties_count" (fun type_ ->
-        { type_ })
+    Jsont.Object.map ~kind:"List_response_properties_pagination_properties_page"
+      (fun type_ -> { type_ })
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -811,11 +791,11 @@ end
 
 module List_response_properties_pagination_properties = struct
   type t = {
-    count : List_response_properties_pagination_properties_count.t;
+    count : List_response_properties_pagination_properties_page.t;
     cursor : List_response_properties_pagination_properties_cursor.t;
     has_more : List_response_properties_pagination_properties_has_more.t;
-    page : List_response_properties_pagination_properties_count.t;
-    per_page : List_response_properties_pagination_properties_count.t;
+    page : List_response_properties_pagination_properties_page.t;
+    per_page : List_response_properties_pagination_properties_page.t;
     total_count : List_response_properties_pagination_properties_total_count.t;
     total_count_is_exact :
       List_response_properties_pagination_properties_total_count_is_exact.t;
@@ -835,7 +815,7 @@ module List_response_properties_pagination_properties = struct
           total_count_is_exact;
         })
     |> Jsont.Object.mem "count"
-         List_response_properties_pagination_properties_count.jsont
+         List_response_properties_pagination_properties_page.jsont
          ~enc:(fun (r : t) -> r.count)
     |> Jsont.Object.mem "cursor"
          List_response_properties_pagination_properties_cursor.jsont
@@ -844,10 +824,10 @@ module List_response_properties_pagination_properties = struct
          List_response_properties_pagination_properties_has_more.jsont
          ~enc:(fun (r : t) -> r.has_more)
     |> Jsont.Object.mem "page"
-         List_response_properties_pagination_properties_count.jsont
+         List_response_properties_pagination_properties_page.jsont
          ~enc:(fun (r : t) -> r.page)
     |> Jsont.Object.mem "per_page"
-         List_response_properties_pagination_properties_count.jsont
+         List_response_properties_pagination_properties_page.jsont
          ~enc:(fun (r : t) -> r.per_page)
     |> Jsont.Object.mem "total_count"
          List_response_properties_pagination_properties_total_count.jsont

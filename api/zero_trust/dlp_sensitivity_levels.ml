@@ -49,7 +49,8 @@ module New_sensitivity_level = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ~name () = { description; name }
+  let make ?description ~name () =
+    { description = Stdlib.Option.map Stdlib.Option.some description; name }
 end
 
 module Sensitivity_level_update = struct
@@ -66,7 +67,11 @@ module Sensitivity_level_update = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ?name () = { description; name }
+  let make ?description ?name () =
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+    }
 end
 
 let list ~account_id ~sensitivity_group_id () =

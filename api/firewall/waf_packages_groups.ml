@@ -63,11 +63,12 @@ module Schemas_group = struct
          (Jsont.option (Jsont.list Mode.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_modes)
-    |> Jsont.Object.mem "mode" Mode.jsont ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.mem "mode" Mode.jsont ~dec_absent:Mode.On
+         ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ?(id = "") ?modified_rules_count ?(name = "")
-      ?package_id ?(rules_count = 0.) ?allowed_modes ~mode () =
+      ?package_id ?(rules_count = 0.) ?allowed_modes ?(mode = Mode.On) () =
     {
       description;
       id;

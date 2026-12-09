@@ -64,10 +64,10 @@ module Dataset_summary = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "deletion_protection"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
          ~enc:(fun (r : t) -> r.deletion_protection)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "object_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.object_id)
     |> Jsont.Object.mem "object_type" Dataset_summary_object_type.jsont
@@ -78,8 +78,8 @@ module Dataset_summary = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~dataset ?(dataset_id = "") ~deletion_protection ~enabled
-      ?(object_id = "") ~object_type ?updated_at () =
+  let make ?created_at ~dataset ?(dataset_id = "") ?(deletion_protection = true)
+      ?(enabled = true) ?(object_id = "") ~object_type ?updated_at () =
     {
       created_at;
       dataset;
@@ -206,10 +206,10 @@ module Dataset_response = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "deletion_protection"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
          ~enc:(fun (r : t) -> r.deletion_protection)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
-         ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient true Jsont.bool)
+         ~dec_absent:true ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "object_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.object_id)
     |> Jsont.Object.mem "object_type" Dataset_summary_object_type.jsont
@@ -230,9 +230,9 @@ module Dataset_response = struct
          ~enc:(fun (r : t) -> r.filter_attack_traffic)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~dataset ?(dataset_id = "") ~deletion_protection ~enabled
-      ?(object_id = "") ~object_type ?updated_at ~fields ?filter
-      ?filter_attack_traffic () =
+  let make ?created_at ~dataset ?(dataset_id = "") ?(deletion_protection = true)
+      ?(enabled = true) ?(object_id = "") ~object_type ?updated_at ~fields
+      ?filter ?filter_attack_traffic () =
     {
       created_at;
       dataset;
@@ -350,7 +350,13 @@ module Update_dataset_request = struct
 
   let make ?deletion_protection ~enabled ?fields ?filter ?filter_attack_traffic
       () =
-    { deletion_protection; enabled; fields; filter; filter_attack_traffic }
+    {
+      deletion_protection;
+      enabled;
+      fields;
+      filter = Stdlib.Option.map Stdlib.Option.some filter;
+      filter_attack_traffic;
+    }
 end
 
 let list ~account_or_zone ~account_or_zone_id ?include_zones () =

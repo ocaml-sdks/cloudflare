@@ -44,7 +44,7 @@ module Edit_body : sig
 
 Example: [2023-01-31T15:56:36Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with hold_after = Some None }]. *)
     include_subdomains : bool option;
         (** If [true], the zone hold will extend to block any subdomain of the given zone, as well as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostname 'example.com' and include_subdomains=true will block 'example.com', 'staging.example.com', 'api.staging.example.com', etc.
 
@@ -54,7 +54,7 @@ Example: [true]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?hold_after:string option -> ?include_subdomains:bool -> unit -> t
+  val make : ?hold_after:string -> ?include_subdomains:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

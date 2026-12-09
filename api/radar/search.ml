@@ -168,7 +168,7 @@ module Global_result = struct
   let make ~search () = { search }
 end
 
-module Global_include_item = struct
+module Global_exclude_item = struct
   type t =
     | ADM1S
     | ASNS
@@ -218,7 +218,7 @@ module Global_include_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Global_include_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Global_exclude_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -243,9 +243,9 @@ let global ?limit ?limit_per_group ~query ?include_ ?exclude ?format () =
              Cloudflare_runtime.Query.float limit_per_group;
            [ ("query", Stdlib.Fun.id query) ];
            Cloudflare_runtime.Query.opt_list "include"
-             Global_include_item.to_string include_;
+             Global_exclude_item.to_string include_;
            Cloudflare_runtime.Query.opt_list "exclude"
-             Global_include_item.to_string exclude;
+             Global_exclude_item.to_string exclude;
            Cloudflare_runtime.Query.opt "format" Global_format.to_string format;
          ])
     ~response:

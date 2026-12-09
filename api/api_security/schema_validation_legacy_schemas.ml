@@ -34,8 +34,15 @@ module Old_public_schema = struct
          ~enc:(fun (r : t) -> r.validation_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~kind ~name ~schema_id ?source ?validation_enabled () =
-    { created_at; kind; name; schema_id; source; validation_enabled }
+  let make ?created_at ~name ~schema_id ?source ?validation_enabled () =
+    {
+      created_at;
+      kind = "openapi_v3";
+      name;
+      schema_id;
+      source;
+      validation_enabled;
+    }
 end
 
 module Old_schema_upload_log_event = struct
@@ -147,8 +154,8 @@ module Create_body = struct
         [ ("file", r.file) ];
       ]
 
-  let make ~file ~kind ?name ?validation_enabled () =
-    { file; kind; name; validation_enabled }
+  let make ~file ?name ?validation_enabled () =
+    { file; kind = "openapi_v3"; name; validation_enabled }
 end
 
 let list ~zone_id ?page ?per_page ?omit_source ?validation_enabled () =

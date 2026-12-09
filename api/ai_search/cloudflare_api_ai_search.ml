@@ -206,12 +206,11 @@ module List_item_metadata = struct
     { created_from_aisearch_wizard; created_from_emdash_plugin; worker_domain }
 end
 
-module List_item_public_endpoint_params_chat_completions_endpoint = struct
+module List_item_public_endpoint_params_search_endpoint = struct
   type t = { disabled : bool option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"List_item_public_endpoint_params_chat_completions_endpoint"
+    Jsont.Object.map ~kind:"List_item_public_endpoint_params_search_endpoint"
       (fun disabled -> { disabled })
     |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -287,14 +286,13 @@ module List_item_public_endpoint_params = struct
   type t = {
     authorized_hosts : string list option;
     chat_completions_endpoint :
-      List_item_public_endpoint_params_chat_completions_endpoint.t option;
+      List_item_public_endpoint_params_search_endpoint.t option;
     custom_domains : string list option;
     default_domain_enabled : bool option;
     enabled : bool option;
     mcp : List_item_public_endpoint_params_mcp.t option;
     rate_limit : List_item_public_endpoint_params_rate_limit.t option;
-    search_endpoint :
-      List_item_public_endpoint_params_chat_completions_endpoint.t option;
+    search_endpoint : List_item_public_endpoint_params_search_endpoint.t option;
   }
 
   let jsont =
@@ -324,8 +322,7 @@ module List_item_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authorized_hosts)
     |> Jsont.Object.mem "chat_completions_endpoint"
-         (Jsont.option
-            List_item_public_endpoint_params_chat_completions_endpoint.jsont)
+         (Jsont.option List_item_public_endpoint_params_search_endpoint.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.chat_completions_endpoint)
     |> Jsont.Object.mem "custom_domains"
@@ -347,8 +344,7 @@ module List_item_public_endpoint_params = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limit)
     |> Jsont.Object.mem "search_endpoint"
-         (Jsont.option
-            List_item_public_endpoint_params_chat_completions_endpoint.jsont)
+         (Jsont.option List_item_public_endpoint_params_search_endpoint.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.search_endpoint)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1439,7 +1435,7 @@ module Create_body_public_endpoint_params = struct
     {
       authorized_hosts;
       chat_completions_endpoint;
-      custom_domains;
+      custom_domains = Stdlib.Option.map Stdlib.Option.some custom_domains;
       default_domain_enabled;
       enabled;
       mcp;
@@ -2098,8 +2094,8 @@ module Create_body = struct
       ?score_threshold ?source ?source_params ?sync_interval ?token_id ?type_ ()
       =
     {
-      ai_gateway_id;
-      ai_search_model;
+      ai_gateway_id = Stdlib.Option.map Stdlib.Option.some ai_gateway_id;
+      ai_search_model = Stdlib.Option.map Stdlib.Option.some ai_search_model;
       cache;
       cache_threshold;
       cache_ttl;
@@ -2107,26 +2103,26 @@ module Create_body = struct
       chunk_overlap;
       chunk_size;
       custom_metadata;
-      embedding_model;
+      embedding_model = Stdlib.Option.map Stdlib.Option.some embedding_model;
       fusion_method;
       hybrid_search_enabled;
       id;
       index_method;
-      indexing_options;
+      indexing_options = Stdlib.Option.map Stdlib.Option.some indexing_options;
       max_num_results;
       metadata;
       public_endpoint_params;
       reranking;
-      reranking_model;
-      retrieval_options;
-      rewrite_model;
+      reranking_model = Stdlib.Option.map Stdlib.Option.some reranking_model;
+      retrieval_options = Stdlib.Option.map Stdlib.Option.some retrieval_options;
+      rewrite_model = Stdlib.Option.map Stdlib.Option.some rewrite_model;
       rewrite_query;
       score_threshold;
-      source;
-      source_params;
+      source = Stdlib.Option.map Stdlib.Option.some source;
+      source_params = Stdlib.Option.map Stdlib.Option.some source_params;
       sync_interval;
       token_id;
-      type_;
+      type_ = Stdlib.Option.map Stdlib.Option.some type_;
     }
 end
 
@@ -2761,8 +2757,8 @@ module Update_body = struct
       ?system_prompt_ai_search ?system_prompt_index_summarization
       ?system_prompt_rewrite_query ?token_id () =
     {
-      ai_gateway_id;
-      ai_search_model;
+      ai_gateway_id = Stdlib.Option.map Stdlib.Option.some ai_gateway_id;
+      ai_search_model = Stdlib.Option.map Stdlib.Option.some ai_search_model;
       cache;
       cache_threshold;
       cache_ttl;
@@ -2770,28 +2766,32 @@ module Update_body = struct
       chunk_overlap;
       chunk_size;
       custom_metadata;
-      embedding_model;
+      embedding_model = Stdlib.Option.map Stdlib.Option.some embedding_model;
       fusion_method;
       index_method;
-      indexing_options;
+      indexing_options = Stdlib.Option.map Stdlib.Option.some indexing_options;
       max_num_results;
       metadata;
       paused;
       public_endpoint_params;
       reranking;
-      reranking_model;
-      retrieval_options;
-      rewrite_model;
+      reranking_model = Stdlib.Option.map Stdlib.Option.some reranking_model;
+      retrieval_options = Stdlib.Option.map Stdlib.Option.some retrieval_options;
+      rewrite_model = Stdlib.Option.map Stdlib.Option.some rewrite_model;
       rewrite_query;
       score_threshold;
-      source;
-      source_params;
+      source = Stdlib.Option.map Stdlib.Option.some source;
+      source_params = Stdlib.Option.map Stdlib.Option.some source_params;
       summarization;
-      summarization_model;
+      summarization_model =
+        Stdlib.Option.map Stdlib.Option.some summarization_model;
       sync_interval;
-      system_prompt_ai_search;
-      system_prompt_index_summarization;
-      system_prompt_rewrite_query;
+      system_prompt_ai_search =
+        Stdlib.Option.map Stdlib.Option.some system_prompt_ai_search;
+      system_prompt_index_summarization =
+        Stdlib.Option.map Stdlib.Option.some system_prompt_index_summarization;
+      system_prompt_rewrite_query =
+        Stdlib.Option.map Stdlib.Option.some system_prompt_rewrite_query;
       token_id;
     }
 end
@@ -2799,7 +2799,7 @@ end
 module Update_result = Create_result
 module Delete_result = Create_result
 
-module Chat_completions_body_ai_search_options_cache_cache_threshold = struct
+module Multi_search_body_ai_search_options_cache_cache_threshold = struct
   type t =
     | Super_strict_match
     | Close_enough
@@ -2822,24 +2822,23 @@ module Chat_completions_body_ai_search_options_cache_cache_threshold = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Chat_completions_body_ai_search_options_cache_cache_threshold"
+    Jsont.map ~kind:"Multi_search_body_ai_search_options_cache_cache_threshold"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Chat_completions_body_ai_search_options_cache = struct
+module Multi_search_body_ai_search_options_cache = struct
   type t = {
     cache_threshold :
-      Chat_completions_body_ai_search_options_cache_cache_threshold.t option;
+      Multi_search_body_ai_search_options_cache_cache_threshold.t option;
     enabled : bool option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chat_completions_body_ai_search_options_cache"
+    Jsont.Object.map ~kind:"Multi_search_body_ai_search_options_cache"
       (fun cache_threshold enabled -> { cache_threshold; enabled })
     |> Jsont.Object.mem "cache_threshold"
          (Jsont.option
-            Chat_completions_body_ai_search_options_cache_cache_threshold.jsont)
+            Multi_search_body_ai_search_options_cache_cache_threshold.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_threshold)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -2850,7 +2849,7 @@ module Chat_completions_body_ai_search_options_cache = struct
   let make ?cache_threshold ?enabled () = { cache_threshold; enabled }
 end
 
-module Chat_completions_body_ai_search_options_custom_metadata_value = struct
+module Multi_search_body_ai_search_options_custom_metadata_value = struct
   type t =
     | String of string
     | Number of float
@@ -2876,12 +2875,11 @@ module Chat_completions_body_ai_search_options_custom_metadata_value = struct
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
       | Other j -> j
     in
-    Jsont.map
-      ~kind:"Chat_completions_body_ai_search_options_custom_metadata_value" ~dec
-      ~enc Jsont.json
+    Jsont.map ~kind:"Multi_search_body_ai_search_options_custom_metadata_value"
+      ~dec ~enc Jsont.json
 end
 
-module Chat_completions_body_ai_search_options_query_rewrite = struct
+module Multi_search_body_ai_search_options_query_rewrite = struct
   type t = {
     enabled : bool option;
     model : string option;
@@ -2889,8 +2887,7 @@ module Chat_completions_body_ai_search_options_query_rewrite = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Chat_completions_body_ai_search_options_query_rewrite"
+    Jsont.Object.map ~kind:"Multi_search_body_ai_search_options_query_rewrite"
       (fun enabled model rewrite_prompt -> { enabled; model; rewrite_prompt })
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2907,7 +2904,7 @@ module Chat_completions_body_ai_search_options_query_rewrite = struct
     { enabled; model; rewrite_prompt }
 end
 
-module Chat_completions_body_ai_search_options_reranking = struct
+module Multi_search_body_ai_search_options_reranking = struct
   type t = {
     enabled : bool option;
     match_threshold : float option;
@@ -2915,7 +2912,7 @@ module Chat_completions_body_ai_search_options_reranking = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chat_completions_body_ai_search_options_reranking"
+    Jsont.Object.map ~kind:"Multi_search_body_ai_search_options_reranking"
       (fun enabled match_threshold model -> { enabled; match_threshold; model })
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2932,7 +2929,7 @@ module Chat_completions_body_ai_search_options_reranking = struct
     { enabled; match_threshold; model }
 end
 
-module Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction =
+module Multi_search_body_ai_search_options_retrieval_boost_by_item_direction =
 struct
   type t = Asc | Desc | Exists | Not_exists | Other of string
 
@@ -2953,26 +2950,25 @@ struct
   let jsont =
     Jsont.map
       ~kind:
-        "Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction"
+        "Multi_search_body_ai_search_options_retrieval_boost_by_item_direction"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Chat_completions_body_ai_search_options_retrieval_boost_by_item = struct
+module Multi_search_body_ai_search_options_retrieval_boost_by_item = struct
   type t = {
     direction :
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction
-      .t
+      Multi_search_body_ai_search_options_retrieval_boost_by_item_direction.t
       option;
     field : string;
   }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Chat_completions_body_ai_search_options_retrieval_boost_by_item"
+      ~kind:"Multi_search_body_ai_search_options_retrieval_boost_by_item"
       (fun direction field -> { direction; field })
     |> Jsont.Object.mem "direction"
          (Jsont.option
-            Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction
+            Multi_search_body_ai_search_options_retrieval_boost_by_item_direction
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.direction)
@@ -2983,8 +2979,7 @@ module Chat_completions_body_ai_search_options_retrieval_boost_by_item = struct
   let make ?direction ~field () = { direction; field }
 end
 
-module Chat_completions_body_ai_search_options_retrieval_keyword_match_mode =
-struct
+module Multi_search_body_ai_search_options_retrieval_keyword_match_mode = struct
   type t = And | Or | Other of string
 
   let of_string = function "and" -> And | "or" -> Or | s -> Other s
@@ -2992,12 +2987,11 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Chat_completions_body_ai_search_options_retrieval_keyword_match_mode"
+      ~kind:"Multi_search_body_ai_search_options_retrieval_keyword_match_mode"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Chat_completions_body_ai_search_options_retrieval_retrieval_type = struct
+module Multi_search_body_ai_search_options_retrieval_retrieval_type = struct
   type t = Vector | Keyword | Hybrid | Other of string
 
   let of_string = function
@@ -3014,30 +3008,28 @@ module Chat_completions_body_ai_search_options_retrieval_retrieval_type = struct
 
   let jsont =
     Jsont.map
-      ~kind:"Chat_completions_body_ai_search_options_retrieval_retrieval_type"
+      ~kind:"Multi_search_body_ai_search_options_retrieval_retrieval_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Chat_completions_body_ai_search_options_retrieval = struct
+module Search_body_ai_search_options_retrieval = struct
   type t = {
     boost_by :
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list
-      option;
+      Multi_search_body_ai_search_options_retrieval_boost_by_item.t list option;
     context_expansion : int option;
     filters : Jsont.json option;
     fusion_method : List_item_fusion_method.t option;
     keyword_match_mode :
-      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t
-      option;
+      Multi_search_body_ai_search_options_retrieval_keyword_match_mode.t option;
     match_threshold : float option;
     max_num_results : int option;
     retrieval_type :
-      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t option;
+      Multi_search_body_ai_search_options_retrieval_retrieval_type.t option;
     return_on_failure : bool option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chat_completions_body_ai_search_options_retrieval"
+    Jsont.Object.map ~kind:"Search_body_ai_search_options_retrieval"
       (fun
         boost_by
         context_expansion
@@ -3063,8 +3055,7 @@ module Chat_completions_body_ai_search_options_retrieval = struct
     |> Jsont.Object.mem "boost_by"
          (Jsont.option
             (Jsont.list
-               Chat_completions_body_ai_search_options_retrieval_boost_by_item
-               .jsont))
+               Multi_search_body_ai_search_options_retrieval_boost_by_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.boost_by)
     |> Jsont.Object.mem "context_expansion" (Jsont.option Jsont.int)
@@ -3079,7 +3070,7 @@ module Chat_completions_body_ai_search_options_retrieval = struct
          ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "keyword_match_mode"
          (Jsont.option
-            Chat_completions_body_ai_search_options_retrieval_keyword_match_mode
+            Multi_search_body_ai_search_options_retrieval_keyword_match_mode
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keyword_match_mode)
@@ -3091,8 +3082,7 @@ module Chat_completions_body_ai_search_options_retrieval = struct
          ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "retrieval_type"
          (Jsont.option
-            Chat_completions_body_ai_search_options_retrieval_retrieval_type
-            .jsont)
+            Multi_search_body_ai_search_options_retrieval_retrieval_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval_type)
     |> Jsont.Object.mem "return_on_failure" (Jsont.option Jsont.bool)
@@ -3116,45 +3106,42 @@ module Chat_completions_body_ai_search_options_retrieval = struct
     }
 end
 
-module Chat_completions_body_ai_search_options = struct
+module Search_body_ai_search_options = struct
   type t = {
-    cache : Chat_completions_body_ai_search_options_cache.t option;
+    cache : Multi_search_body_ai_search_options_cache.t option;
     custom_metadata :
-      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Multi_search_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
-    query_rewrite :
-      Chat_completions_body_ai_search_options_query_rewrite.t option;
-    reranking : Chat_completions_body_ai_search_options_reranking.t option;
-    retrieval : Chat_completions_body_ai_search_options_retrieval.t option;
+    query_rewrite : Multi_search_body_ai_search_options_query_rewrite.t option;
+    reranking : Multi_search_body_ai_search_options_reranking.t option;
+    retrieval : Search_body_ai_search_options_retrieval.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chat_completions_body_ai_search_options"
+    Jsont.Object.map ~kind:"Search_body_ai_search_options"
       (fun cache custom_metadata query_rewrite reranking retrieval ->
         { cache; custom_metadata; query_rewrite; reranking; retrieval })
     |> Jsont.Object.mem "cache"
-         (Jsont.option Chat_completions_body_ai_search_options_cache.jsont)
+         (Jsont.option Multi_search_body_ai_search_options_cache.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Chat_completions_body_ai_search_options_custom_metadata_value
-               .jsont))
+               Multi_search_body_ai_search_options_custom_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "query_rewrite"
-         (Jsont.option
-            Chat_completions_body_ai_search_options_query_rewrite.jsont)
+         (Jsont.option Multi_search_body_ai_search_options_query_rewrite.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query_rewrite)
     |> Jsont.Object.mem "reranking"
-         (Jsont.option Chat_completions_body_ai_search_options_reranking.jsont)
+         (Jsont.option Multi_search_body_ai_search_options_reranking.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "retrieval"
-         (Jsont.option Chat_completions_body_ai_search_options_retrieval.jsont)
+         (Jsont.option Search_body_ai_search_options_retrieval.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -3163,12 +3150,11 @@ module Chat_completions_body_ai_search_options = struct
     { cache; custom_metadata; query_rewrite; reranking; retrieval }
 end
 
-module Chat_completions_body_messages_item_content_2_item_Text = struct
+module Search_body_messages_item_content_2_item_Text = struct
   type t = { text : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Chat_completions_body_messages_item_content_2_item_Text"
+    Jsont.Object.map ~kind:"Search_body_messages_item_content_2_item_Text"
       (fun text -> { text })
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.text)
@@ -3177,14 +3163,12 @@ module Chat_completions_body_messages_item_content_2_item_Text = struct
   let make ~text () = { text }
 end
 
-module Chat_completions_body_messages_item_content_2_item_Image_url_image_url =
-struct
+module Search_body_messages_item_content_2_item_Image_url_image_url = struct
   type t = { url : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:
-        "Chat_completions_body_messages_item_content_2_item_Image_url_image_url"
+      ~kind:"Search_body_messages_item_content_2_item_Image_url_image_url"
       (fun url -> { url })
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
@@ -3193,25 +3177,23 @@ struct
   let make ~url () = { url }
 end
 
-module Chat_completions_body_messages_item_content_2_item_Image_url = struct
+module Search_body_messages_item_content_2_item_Image_url = struct
   type t = {
-    image_url :
-      Chat_completions_body_messages_item_content_2_item_Image_url_image_url.t;
+    image_url : Search_body_messages_item_content_2_item_Image_url_image_url.t;
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Chat_completions_body_messages_item_content_2_item_Image_url"
+    Jsont.Object.map ~kind:"Search_body_messages_item_content_2_item_Image_url"
       (fun image_url -> { image_url })
     |> Jsont.Object.mem "image_url"
-         Chat_completions_body_messages_item_content_2_item_Image_url_image_url
-         .jsont ~enc:(fun (r : t) -> r.image_url)
+         Search_body_messages_item_content_2_item_Image_url_image_url.jsont
+         ~enc:(fun (r : t) -> r.image_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~image_url () = { image_url }
 end
 
-module Chat_completions_body_messages_item_content_2_item_File_file = struct
+module Search_body_messages_item_content_2_item_File_file = struct
   type t = {
     file_data : string option;
     file_id : string option;
@@ -3219,8 +3201,7 @@ module Chat_completions_body_messages_item_content_2_item_File_file = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Chat_completions_body_messages_item_content_2_item_File_file"
+    Jsont.Object.map ~kind:"Search_body_messages_item_content_2_item_File_file"
       (fun file_data file_id filename -> { file_data; file_id; filename })
     |> Jsont.Object.mem "file_data" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3235,29 +3216,25 @@ module Chat_completions_body_messages_item_content_2_item_File_file = struct
   let make ?file_data ?file_id ~filename () = { file_data; file_id; filename }
 end
 
-module Chat_completions_body_messages_item_content_2_item_File = struct
-  type t = {
-    file : Chat_completions_body_messages_item_content_2_item_File_file.t;
-  }
+module Search_body_messages_item_content_2_item_File = struct
+  type t = { file : Search_body_messages_item_content_2_item_File_file.t }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Chat_completions_body_messages_item_content_2_item_File"
+    Jsont.Object.map ~kind:"Search_body_messages_item_content_2_item_File"
       (fun file -> { file })
     |> Jsont.Object.mem "file"
-         Chat_completions_body_messages_item_content_2_item_File_file.jsont
+         Search_body_messages_item_content_2_item_File_file.jsont
          ~enc:(fun (r : t) -> r.file)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~file () = { file }
 end
 
-module Chat_completions_body_messages_item_content_2_item = struct
+module Search_body_messages_item_content_2_item = struct
   type case =
-    | Text of Chat_completions_body_messages_item_content_2_item_Text.t
-    | Image_url of
-        Chat_completions_body_messages_item_content_2_item_Image_url.t
-    | File of Chat_completions_body_messages_item_content_2_item_File.t
+    | Text of Search_body_messages_item_content_2_item_Text.t
+    | Image_url of Search_body_messages_item_content_2_item_Image_url.t
+    | File of Search_body_messages_item_content_2_item_File.t
     | Other of Jsont.json
 
   type t = { type_ : case }
@@ -3268,18 +3245,18 @@ module Chat_completions_body_messages_item_content_2_item = struct
     let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
     let case_Text =
       Jsont.Object.Case.map (Stdlib.Option.Some "text")
-        Chat_completions_body_messages_item_content_2_item_Text.jsont
-        ~dec:(fun x -> Text x)
+        Search_body_messages_item_content_2_item_Text.jsont ~dec:(fun x ->
+          Text x)
     in
     let case_Image_url =
       Jsont.Object.Case.map (Stdlib.Option.Some "image_url")
-        Chat_completions_body_messages_item_content_2_item_Image_url.jsont
-        ~dec:(fun x -> Image_url x)
+        Search_body_messages_item_content_2_item_Image_url.jsont ~dec:(fun x ->
+          Image_url x)
     in
     let case_File =
       Jsont.Object.Case.map (Stdlib.Option.Some "file")
-        Chat_completions_body_messages_item_content_2_item_File.jsont
-        ~dec:(fun x -> File x)
+        Search_body_messages_item_content_2_item_File.jsont ~dec:(fun x ->
+          File x)
     in
     let case_other =
       Jsont.Object.Case.map Stdlib.Option.None
@@ -3288,7 +3265,7 @@ module Chat_completions_body_messages_item_content_2_item = struct
         |> Jsont.Object.finish)
         ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
-    Jsont.Object.map ~kind:"Chat_completions_body_messages_item_content_2_item"
+    Jsont.Object.map ~kind:"Search_body_messages_item_content_2_item"
       (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
          (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
@@ -3313,10 +3290,10 @@ module Chat_completions_body_messages_item_content_2_item = struct
   let make ~type_ () = { type_ }
 end
 
-module Chat_completions_body_messages_item_content = struct
+module Search_body_messages_item_content = struct
   type t =
     | String of string
-    | List of Chat_completions_body_messages_item_content_2_item.t list
+    | List of Search_body_messages_item_content_2_item.t list
     | String_2 of string
     | Other of Jsont.json
 
@@ -3328,7 +3305,7 @@ module Chat_completions_body_messages_item_content = struct
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
             Jsont.string (fun x -> String x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Chat_completions_body_messages_item_content_2_item.jsont)
+            (Jsont.list Search_body_messages_item_content_2_item.jsont)
             (fun x -> List x);
           Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
             Jsont.string (fun x -> String_2 x);
@@ -3338,16 +3315,15 @@ module Chat_completions_body_messages_item_content = struct
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | List x ->
           Cloudflare_runtime.Untagged.encode
-            (Jsont.list Chat_completions_body_messages_item_content_2_item.jsont)
+            (Jsont.list Search_body_messages_item_content_2_item.jsont)
             x
       | String_2 x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | Other j -> j
     in
-    Jsont.map ~kind:"Chat_completions_body_messages_item_content" ~dec ~enc
-      Jsont.json
+    Jsont.map ~kind:"Search_body_messages_item_content" ~dec ~enc Jsont.json
 end
 
-module Chat_completions_body_messages_item_role = struct
+module Search_body_messages_item_role = struct
   type t = System | Developer | User | Assistant | Tool | Other of string
 
   let of_string = function
@@ -3367,23 +3343,22 @@ module Chat_completions_body_messages_item_role = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Chat_completions_body_messages_item_role" ~dec:of_string
+    Jsont.map ~kind:"Search_body_messages_item_role" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Chat_completions_body_messages_item = struct
+module Search_body_messages_item = struct
   type t = {
-    content : Chat_completions_body_messages_item_content.t;
-    role : Chat_completions_body_messages_item_role.t;
+    content : Search_body_messages_item_content.t;
+    role : Search_body_messages_item_role.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chat_completions_body_messages_item"
-      (fun content role -> { content; role })
-    |> Jsont.Object.mem "content"
-         Chat_completions_body_messages_item_content.jsont ~enc:(fun (r : t) ->
-           r.content)
-    |> Jsont.Object.mem "role" Chat_completions_body_messages_item_role.jsont
+    Jsont.Object.map ~kind:"Search_body_messages_item" (fun content role ->
+        { content; role })
+    |> Jsont.Object.mem "content" Search_body_messages_item_content.jsont
+         ~enc:(fun (r : t) -> r.content)
+    |> Jsont.Object.mem "role" Search_body_messages_item_role.jsont
          ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -3392,8 +3367,8 @@ end
 
 module Chat_completions_body = struct
   type t = {
-    ai_search_options : Chat_completions_body_ai_search_options.t option;
-    messages : Chat_completions_body_messages_item.t list;
+    ai_search_options : Search_body_ai_search_options.t option;
+    messages : Search_body_messages_item.t list;
     model : string option;
     stream : bool option;
   }
@@ -3403,12 +3378,12 @@ module Chat_completions_body = struct
       (fun ai_search_options messages model stream ->
         { ai_search_options; messages; model; stream })
     |> Jsont.Object.mem "ai_search_options"
-         (Jsont.option Chat_completions_body_ai_search_options.jsont)
+         (Jsont.option Search_body_ai_search_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_search_options)
     |> Jsont.Object.mem "messages"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Chat_completions_body_messages_item.jsont))
+            (Jsont.list Search_body_messages_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
@@ -3425,17 +3400,16 @@ end
 
 module Chat_completions_response_choices_item_message = struct
   type t = {
-    content : Chat_completions_body_messages_item_content.t;
-    role : Chat_completions_body_messages_item_role.t;
+    content : Search_body_messages_item_content.t;
+    role : Search_body_messages_item_role.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Chat_completions_response_choices_item_message"
       (fun content role -> { content; role })
-    |> Jsont.Object.mem "content"
-         Chat_completions_body_messages_item_content.jsont ~enc:(fun (r : t) ->
-           r.content)
-    |> Jsont.Object.mem "role" Chat_completions_body_messages_item_role.jsont
+    |> Jsont.Object.mem "content" Search_body_messages_item_content.jsont
+         ~enc:(fun (r : t) -> r.content)
+    |> Jsont.Object.mem "role" Search_body_messages_item_role.jsont
          ~enc:(fun (r : t) -> r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -3462,7 +3436,7 @@ module Chat_completions_response_choices_item = struct
   let make ?index ~message () = { index; message }
 end
 
-module Chat_completions_response_chunks_item_item = struct
+module Search_result_chunks_item_item = struct
   type t = {
     key : string;
     metadata : Jsont.json option;
@@ -3470,7 +3444,7 @@ module Chat_completions_response_chunks_item_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chat_completions_response_chunks_item_item"
+    Jsont.Object.map ~kind:"Search_result_chunks_item_item"
       (fun key metadata timestamp -> { key; metadata; timestamp })
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
@@ -3485,25 +3459,21 @@ module Chat_completions_response_chunks_item_item = struct
   let make ~key ?metadata ?timestamp () = { key; metadata; timestamp }
 end
 
-module Chat_completions_response_chunks_item_scoring_details_fusion_method =
-struct
+module Search_result_chunks_item_scoring_details_fusion_method = struct
   type t = Rrf | Max | Other of string
 
   let of_string = function "rrf" -> Rrf | "max" -> Max | s -> Other s
   let to_string = function Rrf -> "rrf" | Max -> "max" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:
-        "Chat_completions_response_chunks_item_scoring_details_fusion_method"
+    Jsont.map ~kind:"Search_result_chunks_item_scoring_details_fusion_method"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Chat_completions_response_chunks_item_scoring_details = struct
+module Search_result_chunks_item_scoring_details = struct
   type t = {
     fusion_method :
-      Chat_completions_response_chunks_item_scoring_details_fusion_method.t
-      option;
+      Search_result_chunks_item_scoring_details_fusion_method.t option;
     keyword_rank : float option;
     keyword_score : float option;
     reranking_score : float option;
@@ -3512,8 +3482,7 @@ module Chat_completions_response_chunks_item_scoring_details = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Chat_completions_response_chunks_item_scoring_details"
+    Jsont.Object.map ~kind:"Search_result_chunks_item_scoring_details"
       (fun
         fusion_method
         keyword_rank
@@ -3532,8 +3501,7 @@ module Chat_completions_response_chunks_item_scoring_details = struct
         })
     |> Jsont.Object.mem "fusion_method"
          (Jsont.option
-            Chat_completions_response_chunks_item_scoring_details_fusion_method
-            .jsont)
+            Search_result_chunks_item_scoring_details_fusion_method.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "keyword_rank" (Jsont.option Jsont.number)
@@ -3565,34 +3533,32 @@ module Chat_completions_response_chunks_item_scoring_details = struct
     }
 end
 
-module Chat_completions_response_chunks_item_source_media_type = struct
+module Search_result_chunks_item_source_media_type = struct
   type t = Audio | Video | Other of string
 
   let of_string = function "audio" -> Audio | "video" -> Video | s -> Other s
   let to_string = function Audio -> "audio" | Video -> "video" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Chat_completions_response_chunks_item_source_media_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Search_result_chunks_item_source_media_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Chat_completions_response_chunks_item = struct
+module Search_result_chunks_item = struct
   type t = {
     id : string;
-    item : Chat_completions_response_chunks_item_item.t option;
+    item : Search_result_chunks_item_item.t option;
     media_end_ms : int option;
     media_start_ms : int option;
     score : float;
-    scoring_details :
-      Chat_completions_response_chunks_item_scoring_details.t option;
-    source_media_type :
-      Chat_completions_response_chunks_item_source_media_type.t option;
+    scoring_details : Search_result_chunks_item_scoring_details.t option;
+    source_media_type : Search_result_chunks_item_source_media_type.t option;
     text : string;
     type_ : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Chat_completions_response_chunks_item"
+    Jsont.Object.map ~kind:"Search_result_chunks_item"
       (fun
         id
         item
@@ -3618,7 +3584,7 @@ module Chat_completions_response_chunks_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "item"
-         (Jsont.option Chat_completions_response_chunks_item_item.jsont)
+         (Jsont.option Search_result_chunks_item_item.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.item)
     |> Jsont.Object.mem "media_end_ms" (Jsont.option Jsont.int)
@@ -3630,13 +3596,11 @@ module Chat_completions_response_chunks_item = struct
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.mem "scoring_details"
-         (Jsont.option
-            Chat_completions_response_chunks_item_scoring_details.jsont)
+         (Jsont.option Search_result_chunks_item_scoring_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scoring_details)
     |> Jsont.Object.mem "source_media_type"
-         (Jsont.option
-            Chat_completions_response_chunks_item_source_media_type.jsont)
+         (Jsont.option Search_result_chunks_item_source_media_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_media_type)
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -3663,7 +3627,7 @@ end
 module Chat_completions_response = struct
   type t = {
     choices : Chat_completions_response_choices_item.t list;
-    chunks : Chat_completions_response_chunks_item.t list;
+    chunks : Search_result_chunks_item.t list;
     id : string option;
     model : string option;
     object_ : string option;
@@ -3680,7 +3644,7 @@ module Chat_completions_response = struct
          ~enc:(fun (r : t) -> r.choices)
     |> Jsont.Object.mem "chunks"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Chat_completions_response_chunks_item.jsont))
+            (Jsont.list Search_result_chunks_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.chunks)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -3700,8 +3664,8 @@ end
 
 module Search_body = struct
   type t = {
-    ai_search_options : Chat_completions_body_ai_search_options.t option;
-    messages : Chat_completions_body_messages_item.t list option;
+    ai_search_options : Search_body_ai_search_options.t option;
+    messages : Search_body_messages_item.t list option;
     query : string option;
   }
 
@@ -3710,11 +3674,11 @@ module Search_body = struct
       (fun ai_search_options messages query ->
         { ai_search_options; messages; query })
     |> Jsont.Object.mem "ai_search_options"
-         (Jsont.option Chat_completions_body_ai_search_options.jsont)
+         (Jsont.option Search_body_ai_search_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_search_options)
     |> Jsont.Object.mem "messages"
-         (Jsont.option (Jsont.list Chat_completions_body_messages_item.jsont))
+         (Jsont.option (Jsont.list Search_body_messages_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
@@ -3748,7 +3712,7 @@ end
 
 module Search_result = struct
   type t = {
-    chunks : Chat_completions_response_chunks_item.t list;
+    chunks : Search_result_chunks_item.t list;
     query_kind : Search_result_query_kind.t;
     search_query : string option;
   }
@@ -3759,7 +3723,7 @@ module Search_result = struct
         { chunks; query_kind; search_query })
     |> Jsont.Object.mem "chunks"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Chat_completions_response_chunks_item.jsont))
+            (Jsont.list Search_result_chunks_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.chunks)
     |> Jsont.Object.mem "query_kind" Search_result_query_kind.jsont
@@ -3952,18 +3916,16 @@ module Delete_result_2 = Create_result
 module Multi_chat_completions_body_ai_search_options_retrieval = struct
   type t = {
     boost_by :
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list
-      option;
+      Multi_search_body_ai_search_options_retrieval_boost_by_item.t list option;
     context_expansion : int option;
     filters : Jsont.json option;
     fusion_method : List_item_fusion_method.t option;
     keyword_match_mode :
-      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t
-      option;
+      Multi_search_body_ai_search_options_retrieval_keyword_match_mode.t option;
     match_threshold : float option;
     max_num_results : int option;
     retrieval_type :
-      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t option;
+      Multi_search_body_ai_search_options_retrieval_retrieval_type.t option;
     return_on_failure : bool option;
   }
 
@@ -3995,8 +3957,7 @@ module Multi_chat_completions_body_ai_search_options_retrieval = struct
     |> Jsont.Object.mem "boost_by"
          (Jsont.option
             (Jsont.list
-               Chat_completions_body_ai_search_options_retrieval_boost_by_item
-               .jsont))
+               Multi_search_body_ai_search_options_retrieval_boost_by_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.boost_by)
     |> Jsont.Object.mem "context_expansion" (Jsont.option Jsont.int)
@@ -4011,7 +3972,7 @@ module Multi_chat_completions_body_ai_search_options_retrieval = struct
          ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "keyword_match_mode"
          (Jsont.option
-            Chat_completions_body_ai_search_options_retrieval_keyword_match_mode
+            Multi_search_body_ai_search_options_retrieval_keyword_match_mode
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keyword_match_mode)
@@ -4023,8 +3984,7 @@ module Multi_chat_completions_body_ai_search_options_retrieval = struct
          ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "retrieval_type"
          (Jsont.option
-            Chat_completions_body_ai_search_options_retrieval_retrieval_type
-            .jsont)
+            Multi_search_body_ai_search_options_retrieval_retrieval_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval_type)
     |> Jsont.Object.mem "return_on_failure" (Jsont.option Jsont.bool)
@@ -4050,15 +4010,14 @@ end
 
 module Multi_chat_completions_body_ai_search_options = struct
   type t = {
-    cache : Chat_completions_body_ai_search_options_cache.t option;
+    cache : Multi_search_body_ai_search_options_cache.t option;
     custom_metadata :
-      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Multi_search_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
     instance_ids : string list;
-    query_rewrite :
-      Chat_completions_body_ai_search_options_query_rewrite.t option;
-    reranking : Chat_completions_body_ai_search_options_reranking.t option;
+    query_rewrite : Multi_search_body_ai_search_options_query_rewrite.t option;
+    reranking : Multi_search_body_ai_search_options_reranking.t option;
     retrieval : Multi_chat_completions_body_ai_search_options_retrieval.t option;
   }
 
@@ -4075,14 +4034,13 @@ module Multi_chat_completions_body_ai_search_options = struct
           retrieval;
         })
     |> Jsont.Object.mem "cache"
-         (Jsont.option Chat_completions_body_ai_search_options_cache.jsont)
+         (Jsont.option Multi_search_body_ai_search_options_cache.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Chat_completions_body_ai_search_options_custom_metadata_value
-               .jsont))
+               Multi_search_body_ai_search_options_custom_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "instance_ids"
@@ -4090,12 +4048,11 @@ module Multi_chat_completions_body_ai_search_options = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.instance_ids)
     |> Jsont.Object.mem "query_rewrite"
-         (Jsont.option
-            Chat_completions_body_ai_search_options_query_rewrite.jsont)
+         (Jsont.option Multi_search_body_ai_search_options_query_rewrite.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query_rewrite)
     |> Jsont.Object.mem "reranking"
-         (Jsont.option Chat_completions_body_ai_search_options_reranking.jsont)
+         (Jsont.option Multi_search_body_ai_search_options_reranking.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "retrieval"
@@ -4120,7 +4077,7 @@ end
 module Multi_chat_completions_body = struct
   type t = {
     ai_search_options : Multi_chat_completions_body_ai_search_options.t;
-    messages : Chat_completions_body_messages_item.t list;
+    messages : Search_body_messages_item.t list;
     model : string option;
     stream : bool option;
   }
@@ -4134,7 +4091,7 @@ module Multi_chat_completions_body = struct
          ~enc:(fun (r : t) -> r.ai_search_options)
     |> Jsont.Object.mem "messages"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Chat_completions_body_messages_item.jsont))
+            (Jsont.list Search_body_messages_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "model" (Jsont.option Jsont.string)
@@ -4149,24 +4106,22 @@ module Multi_chat_completions_body = struct
     { ai_search_options; messages; model; stream }
 end
 
-module Multi_chat_completions_response_chunks_item = struct
+module Multi_search_result_chunks_item = struct
   type t = {
     id : string;
     instance_id : string;
-    item : Chat_completions_response_chunks_item_item.t option;
+    item : Search_result_chunks_item_item.t option;
     media_end_ms : int option;
     media_start_ms : int option;
     score : float;
-    scoring_details :
-      Chat_completions_response_chunks_item_scoring_details.t option;
-    source_media_type :
-      Chat_completions_response_chunks_item_source_media_type.t option;
+    scoring_details : Search_result_chunks_item_scoring_details.t option;
+    source_media_type : Search_result_chunks_item_source_media_type.t option;
     text : string;
     type_ : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Multi_chat_completions_response_chunks_item"
+    Jsont.Object.map ~kind:"Multi_search_result_chunks_item"
       (fun
         id
         instance_id
@@ -4197,7 +4152,7 @@ module Multi_chat_completions_response_chunks_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.instance_id)
     |> Jsont.Object.mem "item"
-         (Jsont.option Chat_completions_response_chunks_item_item.jsont)
+         (Jsont.option Search_result_chunks_item_item.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.item)
     |> Jsont.Object.mem "media_end_ms" (Jsont.option Jsont.int)
@@ -4209,13 +4164,11 @@ module Multi_chat_completions_response_chunks_item = struct
     |> Jsont.Object.mem "score" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.mem "scoring_details"
-         (Jsont.option
-            Chat_completions_response_chunks_item_scoring_details.jsont)
+         (Jsont.option Search_result_chunks_item_scoring_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scoring_details)
     |> Jsont.Object.mem "source_media_type"
-         (Jsont.option
-            Chat_completions_response_chunks_item_source_media_type.jsont)
+         (Jsont.option Search_result_chunks_item_source_media_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source_media_type)
     |> Jsont.Object.mem "text" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -4240,11 +4193,11 @@ module Multi_chat_completions_response_chunks_item = struct
     }
 end
 
-module Multi_chat_completions_response_errors_item = struct
+module Multi_search_result_errors_item = struct
   type t = { instance_id : string; message : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Multi_chat_completions_response_errors_item"
+    Jsont.Object.map ~kind:"Multi_search_result_errors_item"
       (fun instance_id message -> { instance_id; message })
     |> Jsont.Object.mem "instance_id"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -4259,8 +4212,8 @@ end
 module Multi_chat_completions_response = struct
   type t = {
     choices : Chat_completions_response_choices_item.t list;
-    chunks : Multi_chat_completions_response_chunks_item.t list;
-    errors : Multi_chat_completions_response_errors_item.t list option;
+    chunks : Multi_search_result_chunks_item.t list;
+    errors : Multi_search_result_errors_item.t list option;
     id : string option;
     model : string option;
     object_ : string option;
@@ -4277,12 +4230,11 @@ module Multi_chat_completions_response = struct
          ~enc:(fun (r : t) -> r.choices)
     |> Jsont.Object.mem "chunks"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Multi_chat_completions_response_chunks_item.jsont))
+            (Jsont.list Multi_search_result_chunks_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.chunks)
     |> Jsont.Object.mem "errors"
-         (Jsont.option
-            (Jsont.list Multi_chat_completions_response_errors_item.jsont))
+         (Jsont.option (Jsont.list Multi_search_result_errors_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
@@ -4303,18 +4255,16 @@ end
 module Multi_search_body_ai_search_options_retrieval = struct
   type t = {
     boost_by :
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list
-      option;
+      Multi_search_body_ai_search_options_retrieval_boost_by_item.t list option;
     context_expansion : int option;
     filters : Jsont.json option;
     fusion_method : List_item_fusion_method.t option;
     keyword_match_mode :
-      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t
-      option;
+      Multi_search_body_ai_search_options_retrieval_keyword_match_mode.t option;
     match_threshold : float option;
     max_num_results : int option;
     retrieval_type :
-      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t option;
+      Multi_search_body_ai_search_options_retrieval_retrieval_type.t option;
     return_on_failure : bool option;
   }
 
@@ -4345,8 +4295,7 @@ module Multi_search_body_ai_search_options_retrieval = struct
     |> Jsont.Object.mem "boost_by"
          (Jsont.option
             (Jsont.list
-               Chat_completions_body_ai_search_options_retrieval_boost_by_item
-               .jsont))
+               Multi_search_body_ai_search_options_retrieval_boost_by_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.boost_by)
     |> Jsont.Object.mem "context_expansion" (Jsont.option Jsont.int)
@@ -4361,7 +4310,7 @@ module Multi_search_body_ai_search_options_retrieval = struct
          ~enc:(fun (r : t) -> r.fusion_method)
     |> Jsont.Object.mem "keyword_match_mode"
          (Jsont.option
-            Chat_completions_body_ai_search_options_retrieval_keyword_match_mode
+            Multi_search_body_ai_search_options_retrieval_keyword_match_mode
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.keyword_match_mode)
@@ -4373,8 +4322,7 @@ module Multi_search_body_ai_search_options_retrieval = struct
          ~enc:(fun (r : t) -> r.max_num_results)
     |> Jsont.Object.mem "retrieval_type"
          (Jsont.option
-            Chat_completions_body_ai_search_options_retrieval_retrieval_type
-            .jsont)
+            Multi_search_body_ai_search_options_retrieval_retrieval_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retrieval_type)
     |> Jsont.Object.mem "return_on_failure" (Jsont.option Jsont.bool)
@@ -4400,15 +4348,14 @@ end
 
 module Multi_search_body_ai_search_options = struct
   type t = {
-    cache : Chat_completions_body_ai_search_options_cache.t option;
+    cache : Multi_search_body_ai_search_options_cache.t option;
     custom_metadata :
-      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Multi_search_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
     instance_ids : string list;
-    query_rewrite :
-      Chat_completions_body_ai_search_options_query_rewrite.t option;
-    reranking : Chat_completions_body_ai_search_options_reranking.t option;
+    query_rewrite : Multi_search_body_ai_search_options_query_rewrite.t option;
+    reranking : Multi_search_body_ai_search_options_reranking.t option;
     retrieval : Multi_search_body_ai_search_options_retrieval.t option;
   }
 
@@ -4425,14 +4372,13 @@ module Multi_search_body_ai_search_options = struct
           retrieval;
         })
     |> Jsont.Object.mem "cache"
-         (Jsont.option Chat_completions_body_ai_search_options_cache.jsont)
+         (Jsont.option Multi_search_body_ai_search_options_cache.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "custom_metadata"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Chat_completions_body_ai_search_options_custom_metadata_value
-               .jsont))
+               Multi_search_body_ai_search_options_custom_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_metadata)
     |> Jsont.Object.mem "instance_ids"
@@ -4440,12 +4386,11 @@ module Multi_search_body_ai_search_options = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.instance_ids)
     |> Jsont.Object.mem "query_rewrite"
-         (Jsont.option
-            Chat_completions_body_ai_search_options_query_rewrite.jsont)
+         (Jsont.option Multi_search_body_ai_search_options_query_rewrite.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query_rewrite)
     |> Jsont.Object.mem "reranking"
-         (Jsont.option Chat_completions_body_ai_search_options_reranking.jsont)
+         (Jsont.option Multi_search_body_ai_search_options_reranking.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "retrieval"
@@ -4469,7 +4414,7 @@ end
 module Multi_search_body = struct
   type t = {
     ai_search_options : Multi_search_body_ai_search_options.t;
-    messages : Chat_completions_body_messages_item.t list option;
+    messages : Search_body_messages_item.t list option;
     query : string option;
   }
 
@@ -4481,7 +4426,7 @@ module Multi_search_body = struct
          Multi_search_body_ai_search_options.jsont ~enc:(fun (r : t) ->
            r.ai_search_options)
     |> Jsont.Object.mem "messages"
-         (Jsont.option (Jsont.list Chat_completions_body_messages_item.jsont))
+         (Jsont.option (Jsont.list Search_body_messages_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
     |> Jsont.Object.mem "query" (Jsont.option Jsont.string)
@@ -4495,8 +4440,8 @@ end
 
 module Multi_search_result = struct
   type t = {
-    chunks : Multi_chat_completions_response_chunks_item.t list;
-    errors : Multi_chat_completions_response_errors_item.t list option;
+    chunks : Multi_search_result_chunks_item.t list;
+    errors : Multi_search_result_errors_item.t list option;
     query_kind : Search_result_query_kind.t;
     search_query : string option;
   }
@@ -4507,12 +4452,11 @@ module Multi_search_result = struct
         { chunks; errors; query_kind; search_query })
     |> Jsont.Object.mem "chunks"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Multi_chat_completions_response_chunks_item.jsont))
+            (Jsont.list Multi_search_result_chunks_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.chunks)
     |> Jsont.Object.mem "errors"
-         (Jsont.option
-            (Jsont.list Multi_chat_completions_response_errors_item.jsont))
+         (Jsont.option (Jsont.list Multi_search_result_errors_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "query_kind" Search_result_query_kind.jsont

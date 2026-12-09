@@ -7,7 +7,10 @@
 (** Type of the [overrides] member of {!End_user_destinations_item.t}. *)
 module Destination_overrides_item : sig
   type t = {
-    behavior : string;  (** The behavior to apply to matching requests. *)
+    behavior : string;
+        (** The behavior to apply to matching requests.
+
+Always ["public"]: [make] sets it. *)
     path_pattern : string;
         (** The request path pattern to match. Wildcards ([*]) are supported, but each path segment may have at most one wildcard. Unlike the [uri] in public destinations, override path patterns do not implicitly cover subpaths; to do that, use a wildcard.
 
@@ -17,7 +20,7 @@ Example: [/health/*]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : behavior:string -> path_pattern:string -> unit -> t
+  val make : path_pattern:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -89,7 +92,7 @@ module End_user_destinations_item : sig
 end
 
 (** Settings for OAuth dynamic client registration. *)
-module End_user_oauth_configuration_dynamic_client_registration : sig
+module Oauth_configuration_dynamic_client_registration : sig
   type t = {
     allow_any_on_localhost : bool option;
         (** Allows any client with redirect URIs on localhost. *)
@@ -117,7 +120,7 @@ Example: [["https://example.com/callback","com.example.app:/oauth/callback"]]. *
 end
 
 (** Settings for OAuth grant behavior. *)
-module End_user_oauth_configuration_grant : sig
+module Oauth_configuration_grant : sig
   type t = {
     access_token_lifetime : string option;
         (** The lifetime of the access token. Must be in the format [300ms] or [2h45m]. Valid time units are ns, us (or µs), ms, s, m, h.
@@ -141,11 +144,11 @@ end
 module End_user_oauth_configuration : sig
   type t = {
     dynamic_client_registration :
-      End_user_oauth_configuration_dynamic_client_registration.t option;
+      Oauth_configuration_dynamic_client_registration.t option;
         (** Settings for OAuth dynamic client registration. *)
     enabled : bool option;
         (** Managed OAuth is required for end user applications and cannot be disabled. *)
-    grant : End_user_oauth_configuration_grant.t option;
+    grant : Oauth_configuration_grant.t option;
         (** Settings for OAuth grant behavior. *)
   }
 
@@ -154,16 +157,16 @@ module End_user_oauth_configuration : sig
 
   val make :
     ?dynamic_client_registration:
-      End_user_oauth_configuration_dynamic_client_registration.t ->
+      Oauth_configuration_dynamic_client_registration.t ->
     ?enabled:bool ->
-    ?grant:End_user_oauth_configuration_grant.t ->
+    ?grant:Oauth_configuration_grant.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** The application type. *)
-module App_response_end_user_application_type : sig
+module End_user_props_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -224,7 +227,7 @@ Example: [Admin Site]. *)
 Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
 
 {b Deprecated.} *)
-    type_ : App_response_end_user_application_type.t;
+    type_ : End_user_props_type.t;
     user_populations : string list;
         (** The single user population associated with this application. *)
   }
@@ -243,7 +246,7 @@ Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
     ?name:string ->
     oauth_configuration:End_user_oauth_configuration.t ->
     ?self_hosted_domains:string list ->
-    type_:App_response_end_user_application_type.t ->
+    type_:End_user_props_type.t ->
     user_populations:string list ->
     unit ->
     t
@@ -537,11 +540,11 @@ end
 module Oauth_configuration : sig
   type t = {
     dynamic_client_registration :
-      End_user_oauth_configuration_dynamic_client_registration.t option;
+      Oauth_configuration_dynamic_client_registration.t option;
         (** Settings for OAuth dynamic client registration. *)
     enabled : bool option;
         (** Whether the OAuth configuration is enabled for this application. When set to [false], Access will not handle OAuth for this application. Defaults to [true] if omitted. *)
-    grant : End_user_oauth_configuration_grant.t option;
+    grant : Oauth_configuration_grant.t option;
         (** Settings for OAuth grant behavior. *)
   }
 
@@ -550,9 +553,9 @@ module Oauth_configuration : sig
 
   val make :
     ?dynamic_client_registration:
-      End_user_oauth_configuration_dynamic_client_registration.t ->
+      Oauth_configuration_dynamic_client_registration.t ->
     ?enabled:bool ->
-    ?grant:End_user_oauth_configuration_grant.t ->
+    ?grant:Oauth_configuration_grant.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -564,7 +567,9 @@ module Scim_config_authentication_http_basic : sig
     password : string;
         (** Password used to authenticate with the remote SCIM service. *)
     scheme : string;
-        (** The authentication scheme to use when making SCIM requests to this application. *)
+        (** The authentication scheme to use when making SCIM requests to this application.
+
+Always ["httpbasic"]: [make] sets it. *)
     user : string;
         (** User name used to authenticate with the remote SCIM service. *)
   }
@@ -572,7 +577,7 @@ module Scim_config_authentication_http_basic : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : password:string -> scheme:string -> user:string -> unit -> t
+  val make : password:string -> user:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -580,7 +585,9 @@ end
 module Scim_config_authentication_oauth_bearer_token : sig
   type t = {
     scheme : string;
-        (** The authentication scheme to use when making SCIM requests to this application. *)
+        (** The authentication scheme to use when making SCIM requests to this application.
+
+Always ["oauthbearertoken"]: [make] sets it. *)
     token : string;
         (** Token used to authenticate with the remote SCIM service. *)
   }
@@ -588,7 +595,7 @@ module Scim_config_authentication_oauth_bearer_token : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : scheme:string -> token:string -> unit -> t
+  val make : token:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -602,7 +609,9 @@ module Scim_config_authentication_oauth2 : sig
     client_secret : string;
         (** Secret used to authenticate when generating a token for authenticating with the remove SCIM service. *)
     scheme : string;
-        (** The authentication scheme to use when making SCIM requests to this application. *)
+        (** The authentication scheme to use when making SCIM requests to this application.
+
+Always ["oauth2"]: [make] sets it. *)
     scopes : string list option;
         (** The authorization scopes to request when generating the token used to authenticate with the remove SCIM service. *)
     token_url : string;
@@ -616,7 +625,6 @@ module Scim_config_authentication_oauth2 : sig
     authorization_url:string ->
     client_id:string ->
     client_secret:string ->
-    scheme:string ->
     ?scopes:string list ->
     token_url:string ->
     unit ->
@@ -632,14 +640,15 @@ module Scim_config_authentication_access_service_token : sig
     client_secret : string;
         (** Client secret of the Access service token used to authenticate with the remote service. *)
     scheme : string;
-        (** The authentication scheme to use when making SCIM requests to this application. *)
+        (** The authentication scheme to use when making SCIM requests to this application.
+
+Always ["access_service_token"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    client_id:string -> client_secret:string -> scheme:string -> unit -> t
+  val make : client_id:string -> client_secret:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -865,7 +874,7 @@ module Scim_config : sig
 end
 
 (** The application type. *)
-module App_response_self_hosted_application_type : sig
+module App_request_self_hosted_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -2039,7 +2048,7 @@ Example: [24h]. *)
 Example: [true]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_self_hosted_application_type.t;
+    type_ : App_request_self_hosted_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
         (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
 
@@ -2084,7 +2093,7 @@ Example: [false]. *)
     ?session_duration:string ->
     ?skip_interstitial:bool ->
     ?tags:string list ->
-    type_:App_response_self_hosted_application_type.t ->
+    type_:App_request_self_hosted_application_type.t ->
     ?use_clientless_isolation_app_launcher_url:bool ->
     ?policies:App_policy_response.t list ->
     unit ->
@@ -2224,7 +2233,7 @@ module Saml_saas_app_name_id_format : sig
   (** JSON codec. *)
 end
 
-(** An alternative of {!App_response_saa_s_application_saas_app.t}. *)
+(** An alternative of {!App_request_saa_s_application_saas_app.t}. *)
 module Saml_saas_app : sig
   type t = {
     auth_type : Saml_saas_app_auth_type.t option;
@@ -2458,7 +2467,7 @@ module Oidc_saas_app_scopes_item : sig
   (** JSON codec. *)
 end
 
-(** An alternative of {!App_response_saa_s_application_saas_app.t}. *)
+(** An alternative of {!App_request_saa_s_application_saas_app.t}. *)
 module Oidc_saas_app : sig
   type t = {
     access_token_lifetime : string option;
@@ -2539,7 +2548,7 @@ Example: [["openid","groups","email","profile"]]. *)
 end
 
 (** Type of the [saas_app] member of {!App_response_saa_s_application.t}. *)
-module App_response_saa_s_application_saas_app : sig
+module App_request_saa_s_application_saas_app : sig
   type t =
     | Saml_saas_app of Saml_saas_app.t  (** SAML SaaS App *)
     | Oidc_saas_app of Oidc_saas_app.t  (** OIDC SaaS App *)
@@ -2550,7 +2559,7 @@ module App_response_saa_s_application_saas_app : sig
 end
 
 (** The application type. *)
-module App_response_saa_s_application_type : sig
+module App_request_saa_s_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -2610,12 +2619,12 @@ Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg
         (** The name of the application.
 
 Example: [Admin Site]. *)
-    saas_app : App_response_saa_s_application_saas_app.t option;
+    saas_app : App_request_saa_s_application_saas_app.t option;
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_saa_s_application_type.t option;
+    type_ : App_request_saa_s_application_type.t option;
     policies : App_policy_response.t list option;
   }
 
@@ -2633,10 +2642,10 @@ Example: [Admin Site]. *)
     ?custom_pages:string list ->
     ?logo_url:string ->
     ?name:string ->
-    ?saas_app:App_response_saa_s_application_saas_app.t ->
+    ?saas_app:App_request_saa_s_application_saas_app.t ->
     ?scim_config:Scim_config.t ->
     ?tags:string list ->
-    ?type_:App_response_saa_s_application_type.t ->
+    ?type_:App_request_saa_s_application_type.t ->
     ?policies:App_policy_response.t list ->
     unit ->
     t
@@ -2644,7 +2653,7 @@ Example: [Admin Site]. *)
 end
 
 (** The application type. *)
-module App_response_browser_ssh_application_type : sig
+module App_request_browser_ssh_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -2777,7 +2786,7 @@ Example: [24h]. *)
 Example: [true]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_browser_ssh_application_type.t;
+    type_ : App_request_browser_ssh_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
         (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
 
@@ -2822,7 +2831,7 @@ Example: [false]. *)
     ?session_duration:string ->
     ?skip_interstitial:bool ->
     ?tags:string list ->
-    type_:App_response_browser_ssh_application_type.t ->
+    type_:App_request_browser_ssh_application_type.t ->
     ?use_clientless_isolation_app_launcher_url:bool ->
     ?policies:App_policy_response.t list ->
     unit ->
@@ -2831,7 +2840,7 @@ Example: [false]. *)
 end
 
 (** The application type. *)
-module App_response_browser_vnc_application_type : sig
+module App_request_browser_vnc_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -2964,7 +2973,7 @@ Example: [24h]. *)
 Example: [true]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_browser_vnc_application_type.t;
+    type_ : App_request_browser_vnc_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
         (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
 
@@ -3009,7 +3018,7 @@ Example: [false]. *)
     ?session_duration:string ->
     ?skip_interstitial:bool ->
     ?tags:string list ->
-    type_:App_response_browser_vnc_application_type.t ->
+    type_:App_request_browser_vnc_application_type.t ->
     ?use_clientless_isolation_app_launcher_url:bool ->
     ?policies:App_policy_response.t list ->
     unit ->
@@ -3018,7 +3027,7 @@ Example: [false]. *)
 end
 
 (** The application type. *)
-module App_response_app_launcher_application_type : sig
+module App_request_app_launcher_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -3135,7 +3144,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    type_ : App_response_app_launcher_application_type.t;
+    type_ : App_request_app_launcher_application_type.t;
     app_launcher_logo_url : string option;
         (** The image URL of the logo shown in the App Launcher header.
 
@@ -3177,7 +3186,7 @@ Example: [true]. *)
     ?domain:string ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_app_launcher_application_type.t ->
+    type_:App_request_app_launcher_application_type.t ->
     ?app_launcher_logo_url:string ->
     ?bg_color:string ->
     ?footer_links:Footer_links_item.t list ->
@@ -3191,7 +3200,7 @@ Example: [true]. *)
 end
 
 (** The application type. *)
-module App_response_device_enrollment_permissions_application_type : sig
+module App_request_device_enrollment_permissions_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -3250,7 +3259,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    type_ : App_response_device_enrollment_permissions_application_type.t;
+    type_ : App_request_device_enrollment_permissions_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -3270,7 +3279,7 @@ Example: [24h]. *)
     ?domain:string ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_device_enrollment_permissions_application_type.t ->
+    type_:App_request_device_enrollment_permissions_application_type.t ->
     ?policies:App_policy_response.t list ->
     unit ->
     t
@@ -3278,7 +3287,7 @@ Example: [24h]. *)
 end
 
 (** The application type. *)
-module App_response_browser_isolation_permissions_application_type : sig
+module App_request_browser_isolation_permissions_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -3337,7 +3346,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    type_ : App_response_browser_isolation_permissions_application_type.t;
+    type_ : App_request_browser_isolation_permissions_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -3357,7 +3366,7 @@ Example: [24h]. *)
     ?domain:string ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_browser_isolation_permissions_application_type.t ->
+    type_:App_request_browser_isolation_permissions_application_type.t ->
     ?policies:App_policy_response.t list ->
     unit ->
     t
@@ -3365,7 +3374,7 @@ Example: [24h]. *)
 end
 
 (** The application type. *)
-module App_response_gateway_identity_proxy_endpoint_application_type : sig
+module App_request_gateway_identity_proxy_endpoint_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -3426,7 +3435,7 @@ Example: [abcd123456.proxy.cloudflare-gateway.com]. *)
         (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    type_ : App_response_gateway_identity_proxy_endpoint_application_type.t;
+    type_ : App_request_gateway_identity_proxy_endpoint_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -3446,7 +3455,7 @@ Example: [24h]. *)
     ?domain:string ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_gateway_identity_proxy_endpoint_application_type.t ->
+    type_:App_request_gateway_identity_proxy_endpoint_application_type.t ->
     ?policies:App_policy_response.t list ->
     unit ->
     t
@@ -3454,7 +3463,7 @@ Example: [24h]. *)
 end
 
 (** The application type. *)
-module App_response_bookmark_application_type : sig
+module App_request_bookmark_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -3514,7 +3523,7 @@ Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg
 Example: [Admin Site]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_bookmark_application_type.t option;
+    type_ : App_request_bookmark_application_type.t option;
     policies : App_policy_response.t list option;
   }
 
@@ -3531,7 +3540,7 @@ Example: [Admin Site]. *)
     ?logo_url:string ->
     ?name:string ->
     ?tags:string list ->
-    ?type_:App_response_bookmark_application_type.t ->
+    ?type_:App_request_bookmark_application_type.t ->
     ?policies:App_policy_response.t list ->
     unit ->
     t
@@ -3586,7 +3595,7 @@ Example: [24h]. *)
 end
 
 (** The application type. *)
-module App_response_infrastructure_application_type : sig
+module App_request_infrastructure_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -3730,7 +3739,7 @@ Example: [Admin Site]. *)
         (** The maximum duration of a connection to this application's targets. Connections are terminated once it elapses. Must be in the format [30m] or [2h45m], in whole seconds. Valid time units are: s, m, h.
 
 Example: [8h]. *)
-    type_ : App_response_infrastructure_application_type.t;
+    type_ : App_request_infrastructure_application_type.t;
     target_criteria : Target_criteria_infra_app.t list;
     policies : Infra_policy_resp.t list option;
   }
@@ -3746,7 +3755,7 @@ Example: [8h]. *)
     ?mfa_config:Infra_mfa_config.t ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_infrastructure_application_type.t ->
+    type_:App_request_infrastructure_application_type.t ->
     target_criteria:Target_criteria_infra_app.t list ->
     ?policies:Infra_policy_resp.t list ->
     unit ->
@@ -3764,7 +3773,7 @@ module Target_criteria_self_hosted_app : sig
 end
 
 (** The application type. *)
-module App_response_browser_rdp_application_type : sig
+module App_request_browser_rdp_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -3898,7 +3907,7 @@ Example: [24h]. *)
 Example: [true]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_browser_rdp_application_type.t;
+    type_ : App_request_browser_rdp_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
         (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
 
@@ -3944,7 +3953,7 @@ Example: [false]. *)
     ?session_duration:string ->
     ?skip_interstitial:bool ->
     ?tags:string list ->
-    type_:App_response_browser_rdp_application_type.t ->
+    type_:App_request_browser_rdp_application_type.t ->
     ?use_clientless_isolation_app_launcher_url:bool ->
     ?policies:App_policy_response.t list ->
     unit ->
@@ -3953,7 +3962,7 @@ Example: [false]. *)
 end
 
 (** The application type. *)
-module App_response_mcp_server_application_type : sig
+module App_request_mcp_server_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -4043,7 +4052,7 @@ Example: [strict]. *)
 Example: [24h]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_mcp_server_application_type.t;
+    type_ : App_request_mcp_server_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -4072,7 +4081,7 @@ Example: [24h]. *)
     ?scim_config:Scim_config.t ->
     ?session_duration:string ->
     ?tags:string list ->
-    type_:App_response_mcp_server_application_type.t ->
+    type_:App_request_mcp_server_application_type.t ->
     ?policies:App_policy_response.t list ->
     unit ->
     t
@@ -4080,7 +4089,7 @@ Example: [24h]. *)
 end
 
 (** The application type. *)
-module App_response_mcp_server_portal_application_type : sig
+module App_request_mcp_server_portal_application_type : sig
   type t =
     | Self_hosted
     | End_user
@@ -4174,7 +4183,7 @@ Example: [strict]. *)
 Example: [24h]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_mcp_server_portal_application_type.t;
+    type_ : App_request_mcp_server_portal_application_type.t;
     policies : App_policy_response.t list option;
   }
 
@@ -4204,7 +4213,7 @@ Example: [24h]. *)
     ?scim_config:Scim_config.t ->
     ?session_duration:string ->
     ?tags:string list ->
-    type_:App_response_mcp_server_portal_application_type.t ->
+    type_:App_request_mcp_server_portal_application_type.t ->
     ?policies:App_policy_response.t list ->
     unit ->
     t
@@ -4291,7 +4300,7 @@ Example: [Admin Site]. *)
 Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
 
 {b Deprecated.} *)
-    type_ : App_response_end_user_application_type.t;
+    type_ : End_user_props_type.t;
     user_populations : string list;
         (** The single user population associated with this application. *)
   }
@@ -4306,7 +4315,7 @@ Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
     ?name:string ->
     oauth_configuration:End_user_oauth_configuration.t ->
     ?self_hosted_domains:string list ->
-    type_:App_response_end_user_application_type.t ->
+    type_:End_user_props_type.t ->
     user_populations:string list ->
     unit ->
     t
@@ -4336,7 +4345,7 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 end
 
 (** An application-scoped policy JSON. If the policy does not yet exist, it will be created. *)
-module App_request_self_hosted_application_policies_item_with_decision : sig
+module App_request_saa_s_application_policies_item_with_decision : sig
   type t = {
     id : string option;
         (** The UUID of the policy
@@ -4371,7 +4380,7 @@ Example: [true]. *)
 
 Example: [24h].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with session_duration = Some None }]. *)
     decision : Decision.t;
         (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
 
@@ -4379,7 +4388,9 @@ Example: [allow]. *)
     exclude : Rule.t list option;
         (** Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. *)
     include_ : Rule.t list;
-        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. *)
+        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules.
+
+Default: [[]]. *)
     name : string;
         (** The name of the Access policy.
 
@@ -4403,10 +4414,10 @@ Example: [Allow devs]. *)
     ?mfa_config:Mfa_config.t ->
     ?purpose_justification_prompt:string ->
     ?purpose_justification_required:bool ->
-    ?session_duration:string option ->
+    ?session_duration:string ->
     decision:Decision.t ->
     ?exclude:Rule.t list ->
-    include_:Rule.t list ->
+    ?include_:Rule.t list ->
     name:string ->
     ?policy_resolution_account_id:string ->
     ?require:Rule.t list ->
@@ -4416,13 +4427,13 @@ Example: [Allow devs]. *)
 end
 
 (** Type of the [policies] member of {!App_request_self_hosted_application.t}. *)
-module App_request_self_hosted_application_policies_item : sig
+module App_request_saa_s_application_policies_item : sig
   type t =
     | App_policy_link of App_policy_link.t
         (** A JSON that links a reusable policy to an application. *)
     | String of string
     | With_decision of
-        App_request_self_hosted_application_policies_item_with_decision.t
+        App_request_saa_s_application_policies_item_with_decision.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -4523,12 +4534,12 @@ Example: [24h]. *)
 Example: [true]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_self_hosted_application_type.t;
+    type_ : App_request_self_hosted_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
         (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
 
 Example: [false]. *)
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -4565,9 +4576,9 @@ Example: [false]. *)
     ?session_duration:string ->
     ?skip_interstitial:bool ->
     ?tags:string list ->
-    type_:App_response_self_hosted_application_type.t ->
+    type_:App_request_self_hosted_application_type.t ->
     ?use_clientless_isolation_app_launcher_url:bool ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -4594,13 +4605,13 @@ Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg
         (** The name of the application.
 
 Example: [Admin Site]. *)
-    saas_app : App_response_saa_s_application_saas_app.t option;
+    saas_app : App_request_saa_s_application_saas_app.t option;
     scim_config : Scim_config.t option;
         (** Configuration for provisioning to this application via SCIM. This is currently in closed beta. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_saa_s_application_type.t option;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_saa_s_application_type.t option;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -4614,11 +4625,11 @@ Example: [Admin Site]. *)
     ?custom_pages:string list ->
     ?logo_url:string ->
     ?name:string ->
-    ?saas_app:App_response_saa_s_application_saas_app.t ->
+    ?saas_app:App_request_saa_s_application_saas_app.t ->
     ?scim_config:Scim_config.t ->
     ?tags:string list ->
-    ?type_:App_response_saa_s_application_type.t ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    ?type_:App_request_saa_s_application_type.t ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -4718,12 +4729,12 @@ Example: [24h]. *)
 Example: [true]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_browser_ssh_application_type.t;
+    type_ : App_request_browser_ssh_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
         (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
 
 Example: [false]. *)
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -4760,9 +4771,9 @@ Example: [false]. *)
     ?session_duration:string ->
     ?skip_interstitial:bool ->
     ?tags:string list ->
-    type_:App_response_browser_ssh_application_type.t ->
+    type_:App_request_browser_ssh_application_type.t ->
     ?use_clientless_isolation_app_launcher_url:bool ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -4862,12 +4873,12 @@ Example: [24h]. *)
 Example: [true]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_browser_vnc_application_type.t;
+    type_ : App_request_browser_vnc_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
         (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
 
 Example: [false]. *)
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -4904,9 +4915,9 @@ Example: [false]. *)
     ?session_duration:string ->
     ?skip_interstitial:bool ->
     ?tags:string list ->
-    type_:App_response_browser_vnc_application_type.t ->
+    type_:App_request_browser_vnc_application_type.t ->
     ?use_clientless_isolation_app_launcher_url:bool ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -4931,7 +4942,7 @@ module App_request_app_launcher_application : sig
         (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    type_ : App_response_app_launcher_application_type.t;
+    type_ : App_request_app_launcher_application_type.t;
     app_launcher_logo_url : string option;
         (** The image URL of the logo shown in the App Launcher header.
 
@@ -4954,7 +4965,7 @@ Example: [#ff0000]. *)
         (** Determines when to skip the App Launcher landing page.
 
 Example: [true]. *)
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -4970,14 +4981,14 @@ Example: [true]. *)
     ?domain:string ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_app_launcher_application_type.t ->
+    type_:App_request_app_launcher_application_type.t ->
     ?app_launcher_logo_url:string ->
     ?bg_color:string ->
     ?footer_links:Footer_links_item.t list ->
     ?header_bg_color:string ->
     ?landing_page_design:Landing_page_design.t ->
     ?skip_app_launcher_login_page:bool ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5003,8 +5014,8 @@ module App_request_device_enrollment_permissions_application : sig
         (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    type_ : App_response_device_enrollment_permissions_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_device_enrollment_permissions_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -5020,8 +5031,8 @@ Example: [24h]. *)
     ?domain:string ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_device_enrollment_permissions_application_type.t ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    type_:App_request_device_enrollment_permissions_application_type.t ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5047,8 +5058,8 @@ module App_request_browser_isolation_permissions_application : sig
         (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    type_ : App_response_browser_isolation_permissions_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_browser_isolation_permissions_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -5064,8 +5075,8 @@ Example: [24h]. *)
     ?domain:string ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_browser_isolation_permissions_application_type.t ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    type_:App_request_browser_isolation_permissions_application_type.t ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5093,8 +5104,8 @@ Example: [abcd123456.proxy.cloudflare-gateway.com]. *)
         (** The amount of time that tokens issued for this application will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
 Example: [24h]. *)
-    type_ : App_response_gateway_identity_proxy_endpoint_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_gateway_identity_proxy_endpoint_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -5110,8 +5121,8 @@ Example: [24h]. *)
     ?domain:string ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_gateway_identity_proxy_endpoint_application_type.t ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    type_:App_request_gateway_identity_proxy_endpoint_application_type.t ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5138,8 +5149,8 @@ Example: [https://www.cloudflare.com/img/logo-web-badges/cf-logo-on-white-bg.svg
 Example: [Admin Site]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_bookmark_application_type.t option;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_bookmark_application_type.t option;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -5152,8 +5163,8 @@ Example: [Admin Site]. *)
     ?logo_url:string ->
     ?name:string ->
     ?tags:string list ->
-    ?type_:App_response_bookmark_application_type.t ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    ?type_:App_request_bookmark_application_type.t ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5173,7 +5184,9 @@ Example: [allow]. *)
     exclude : Rule.t list option;
         (** Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. *)
     include_ : Rule.t list;
-        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. *)
+        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules.
+
+Default: [[]]. *)
     name : string;
         (** The name of the Access policy.
 
@@ -5192,7 +5205,7 @@ Example: [Allow devs]. *)
     ?mfa_config:Infra_mfa_config.t ->
     decision:Decision.t ->
     ?exclude:Rule.t list ->
-    include_:Rule.t list ->
+    ?include_:Rule.t list ->
     name:string ->
     ?policy_resolution_account_id:string ->
     ?require:Rule.t list ->
@@ -5214,7 +5227,7 @@ Example: [Admin Site]. *)
         (** The maximum duration of a connection to this application's targets. Connections are terminated once it elapses. Must be in the format [30m] or [2h45m], in whole seconds. Valid time units are: s, m, h.
 
 Example: [8h]. *)
-    type_ : App_response_infrastructure_application_type.t;
+    type_ : App_request_infrastructure_application_type.t;
     target_criteria : Target_criteria_infra_app.t list;
     policies : Infra_policy_req.t list option;
         (** The policies that Access applies to the application. *)
@@ -5227,7 +5240,7 @@ Example: [8h]. *)
     ?mfa_config:Infra_mfa_config.t ->
     ?name:string ->
     ?session_duration:string ->
-    type_:App_response_infrastructure_application_type.t ->
+    type_:App_request_infrastructure_application_type.t ->
     target_criteria:Target_criteria_infra_app.t list ->
     ?policies:Infra_policy_req.t list ->
     unit ->
@@ -5330,12 +5343,12 @@ Example: [24h]. *)
 Example: [true]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_browser_rdp_application_type.t;
+    type_ : App_request_browser_rdp_application_type.t;
     use_clientless_isolation_app_launcher_url : bool option;
         (** Determines if users can access this application via a clientless browser isolation URL. This allows users to access private domains without connecting to Gateway. The option requires Clientless Browser Isolation to be set up with policies that allow users of this application.
 
 Example: [false]. *)
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -5373,9 +5386,9 @@ Example: [false]. *)
     ?session_duration:string ->
     ?skip_interstitial:bool ->
     ?tags:string list ->
-    type_:App_response_browser_rdp_application_type.t ->
+    type_:App_request_browser_rdp_application_type.t ->
     ?use_clientless_isolation_app_launcher_url:bool ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5432,8 +5445,8 @@ Example: [strict]. *)
 Example: [24h]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_mcp_server_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_mcp_server_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -5458,8 +5471,8 @@ Example: [24h]. *)
     ?scim_config:Scim_config.t ->
     ?session_duration:string ->
     ?tags:string list ->
-    type_:App_response_mcp_server_application_type.t ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    type_:App_request_mcp_server_application_type.t ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -5520,8 +5533,8 @@ Example: [strict]. *)
 Example: [24h]. *)
     tags : string list option;
         (** The tags you want assigned to an application. Tags are used to filter applications in the App Launcher dashboard. *)
-    type_ : App_response_mcp_server_portal_application_type.t;
-    policies : App_request_self_hosted_application_policies_item.t list option;
+    type_ : App_request_mcp_server_portal_application_type.t;
+    policies : App_request_saa_s_application_policies_item.t list option;
         (** The policies that Access applies to the application, in ascending order of precedence. Items can reference existing policies or create new policies exclusive to the application. Reusable and inline policies are mutually exclusive. *)
   }
 
@@ -5547,8 +5560,8 @@ Example: [24h]. *)
     ?scim_config:Scim_config.t ->
     ?session_duration:string ->
     ?tags:string list ->
-    type_:App_response_mcp_server_portal_application_type.t ->
-    ?policies:App_request_self_hosted_application_policies_item.t list ->
+    type_:App_request_mcp_server_portal_application_type.t ->
+    ?policies:App_request_saa_s_application_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

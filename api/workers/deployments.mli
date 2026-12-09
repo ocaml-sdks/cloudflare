@@ -28,13 +28,16 @@ end
 (** An alternative of {!Deployment_code_update_strategy.t}. *)
 module Deployment_code_update_strategy_with_mode : sig
   type t = {
-    mode : string;  (** Apply Durable Object code updates immediately. *)
+    mode : string;
+        (** Apply Durable Object code updates immediately.
+
+Always ["immediate"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -44,15 +47,17 @@ module Deployment_code_update_strategy_with_max_delay : sig
     max_delay : float option option;
         (** Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_delay = Some None }]. *)
     mode : string;
-        (** Allow active Durable Objects to hibernate before updating their code. *)
+        (** Allow active Durable Objects to hibernate before updating their code.
+
+Always ["deferred"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?max_delay:float option -> mode:string -> unit -> t
+  val make : ?max_delay:float -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -97,7 +102,9 @@ module Deployment : sig
     id : string;
     source : string;  (** Example: [api]. *)
     strategy : string;
-        (** Strategy for routing traffic across the listed versions. [percentage] splits traffic according to each version's [percentage]. *)
+        (** Strategy for routing traffic across the listed versions. [percentage] splits traffic according to each version's [percentage].
+
+Always ["percentage"]: [make] sets it. *)
     versions : Deployment_versions_item.t list;
         (** Worker versions included in this deployment. Each object must contain a [version_id] UUID and a [percentage]; percentages across all objects must total 100. In the [cf] CLI, pass the entire array as one JSON value to [--versions], either inline, for example [--versions '[{"version_id":"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f","percentage":100}]'], or from a JSON file with [--versions @versions.json].
 
@@ -114,7 +121,6 @@ Example: [[{"percentage":100,"version_id":"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f"
     ?created_on:Ptime.t ->
     ?id:string ->
     ?source:string ->
-    strategy:string ->
     versions:Deployment_versions_item.t list ->
     unit ->
     t

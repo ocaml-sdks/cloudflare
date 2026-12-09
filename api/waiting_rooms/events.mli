@@ -123,7 +123,7 @@ module Query_event : sig
     custom_page_html : string option option;
         (** If set, the event will override the waiting room's [custom_page_html] property while it is active. If null, the event will inherit it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with custom_page_html = Some None }]. *)
     description : string option;
         (** A note that you can use to add more details about the event.
 
@@ -131,7 +131,7 @@ Example: [Production event - DO NOT MODIFY]. *)
     disable_session_renewal : bool option option;
         (** If set, the event will override the waiting room's [disable_session_renewal] property while it is active. If null, the event will inherit it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with disable_session_renewal = Some None }]. *)
     event_end_time : string;
         (** An ISO 8601 timestamp that marks the end of the event.
 
@@ -147,23 +147,23 @@ Example: [production_webinar_event]. *)
     new_users_per_minute : int64 option option;
         (** If set, the event will override the waiting room's [new_users_per_minute] property while it is active. If null, the event will inherit it. This can only be set if the event's [total_active_users] property is also set.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with new_users_per_minute = Some None }]. *)
     prequeue_start_time : string option option;
         (** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before [event_start_time].
 
 Example: [2021-09-28T15:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with prequeue_start_time = Some None }]. *)
     queueing_method : string option option;
         (** If set, the event will override the waiting room's [queueing_method] property while it is active. If null, the event will inherit it.
 
 Example: [random].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with queueing_method = Some None }]. *)
     session_duration : int option option;
         (** If set, the event will override the waiting room's [session_duration] property while it is active. If null, the event will inherit it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with session_duration = Some None }]. *)
     shuffle_at_event_start : bool option;
         (** If enabled, users in the prequeue will be shuffled randomly at the [event_start_time]. Requires that [prequeue_start_time] is not null. This is useful for situations when many users will join the event prequeue at the same time and you want to shuffle them to ensure fairness. Naturally, it makes the most sense to enable this feature when the [queueing_method] during the event respects ordering such as {b fifo}, or else the shuffling may be unnecessary. *)
     suspended : bool option;
@@ -171,36 +171,36 @@ Example: [random].
     total_active_users : int64 option option;
         (** If set, the event will override the waiting room's [total_active_users] property while it is active. If null, the event will inherit it. This can only be set if the event's [new_users_per_minute] property is also set.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with total_active_users = Some None }]. *)
     turnstile_action : Event_turnstile_action.t option option;
         (** If set, the event will override the waiting room's [turnstile_action] property while it is active. If null, the event will inherit it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with turnstile_action = Some None }]. *)
     turnstile_mode : Event_turnstile_mode.t option option;
         (** If set, the event will override the waiting room's [turnstile_mode] property while it is active. If null, the event will inherit it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with turnstile_mode = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?custom_page_html:string option ->
+    ?custom_page_html:string ->
     ?description:string ->
-    ?disable_session_renewal:bool option ->
+    ?disable_session_renewal:bool ->
     event_end_time:string ->
     event_start_time:string ->
     name:string ->
-    ?new_users_per_minute:int64 option ->
-    ?prequeue_start_time:string option ->
-    ?queueing_method:string option ->
-    ?session_duration:int option ->
+    ?new_users_per_minute:int64 ->
+    ?prequeue_start_time:string ->
+    ?queueing_method:string ->
+    ?session_duration:int ->
     ?shuffle_at_event_start:bool ->
     ?suspended:bool ->
-    ?total_active_users:int64 option ->
-    ?turnstile_action:Event_turnstile_action.t option ->
-    ?turnstile_mode:Event_turnstile_mode.t option ->
+    ?total_active_users:int64 ->
+    ?turnstile_action:Event_turnstile_action.t ->
+    ?turnstile_mode:Event_turnstile_mode.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

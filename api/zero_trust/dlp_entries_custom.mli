@@ -22,7 +22,7 @@ end
 module Custom_entry_update : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string;
     pattern : Pattern.t;
     validator_ids : string list option;
@@ -36,7 +36,7 @@ Optional, unlike the rest of this body: omitting it leaves the current attachmen
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     name:string ->
     pattern:Pattern.t ->
     ?validator_ids:string list ->

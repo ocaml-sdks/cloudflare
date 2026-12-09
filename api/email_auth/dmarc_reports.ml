@@ -357,7 +357,11 @@ module Configure_dmarc_reports_request = struct
          ~enc:(fun (r : t) -> r.skip_wizard)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled ?skip_wizard () = { enabled; skip_wizard }
+  let make ?enabled ?skip_wizard () =
+    {
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+      skip_wizard = Stdlib.Option.map Stdlib.Option.some skip_wizard;
+    }
 end
 
 let get ~zone_id () =

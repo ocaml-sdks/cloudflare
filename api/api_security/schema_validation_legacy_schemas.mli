@@ -8,9 +8,12 @@
 module Old_public_schema : sig
   type t = {
     created_at : Ptime.t option;
-    kind : string;  (** Kind of schema
+    kind : string;
+        (** Kind of schema
 
-Example: [openapi_v3]. *)
+Example: [openapi_v3].
+
+Always ["openapi_v3"]: [make] sets it. *)
     name : string;  (** Name of the schema
 
 Example: [petstore schema]. *)
@@ -28,7 +31,6 @@ Example: [<schema file bytes>]. *)
 
   val make :
     ?created_at:Ptime.t ->
-    kind:string ->
     name:string ->
     schema_id:string ->
     ?source:string ->
@@ -134,7 +136,9 @@ Schema file bytes *)
 
 Kind of schema
 
-Example: [openapi_v3]. *)
+Example: [openapi_v3].
+
+Always ["openapi_v3"]: [make] sets it. *)
     name : string option;
         (** Text part [name].
 
@@ -152,7 +156,6 @@ Flag whether schema is enabled for validation. *)
 
   val make :
     file:Cloudflare_runtime.Multipart.file ->
-    kind:string ->
     ?name:string ->
     ?validation_enabled:Create_body_validation_enabled.t ->
     unit ->

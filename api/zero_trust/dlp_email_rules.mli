@@ -14,14 +14,14 @@ module Email_rule_action : sig
 
   type t = {
     message : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with message = Some None }]. *)
     action : case;  (** The member [action] selects the case. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?message:string option -> action:case -> unit -> t
+  val make : ?message:string -> action:case -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -133,7 +133,7 @@ module Create_email_rule : sig
     conditions : Email_rule_condition.t list;
         (** Triggered if all conditions match. *)
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool;
     name : string;
   }
@@ -144,7 +144,7 @@ module Create_email_rule : sig
   val make :
     action:Email_rule_action.t ->
     conditions:Email_rule_condition.t list ->
-    ?description:string option ->
+    ?description:string ->
     enabled:bool ->
     name:string ->
     unit ->

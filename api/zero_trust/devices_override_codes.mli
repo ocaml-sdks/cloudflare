@@ -30,7 +30,10 @@ module Override_code_create_request : sig
         (** Number of hours for which the override code should remain valid. *)
     scope : Override_code_create_request_scope.t;
         (** Whether the code applies to every device in the account or one physical device. *)
-    type_ : string;  (** The feature that the override code applies to. *)
+    type_ : string;
+        (** The feature that the override code applies to.
+
+Always ["uninstall_protection"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -40,7 +43,6 @@ module Override_code_create_request : sig
     ?device_id:string ->
     duration_hours:int ->
     scope:Override_code_create_request_scope.t ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

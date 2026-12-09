@@ -90,7 +90,7 @@ module Dns_secondary_secondary_zone = struct
       (fun auto_refresh_seconds id name peers ->
         { auto_refresh_seconds; id; name; peers })
     |> Jsont.Object.mem "auto_refresh_seconds"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         (Cloudflare_runtime.lenient 86400. Jsont.number) ~dec_absent:86400.
          ~enc:(fun (r : t) -> r.auto_refresh_seconds)
     |> Jsont.Object.mem "id"
          (Cloudflare_runtime.lenient "" Jsont.string)
@@ -105,7 +105,7 @@ module Dns_secondary_secondary_zone = struct
          ~enc:(fun (r : t) -> r.peers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~auto_refresh_seconds ?(id = "") ~name ~peers () =
+  let make ?(auto_refresh_seconds = 86400.) ?(id = "") ~name ~peers () =
     { auto_refresh_seconds; id; name; peers }
 end
 

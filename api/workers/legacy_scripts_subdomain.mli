@@ -10,7 +10,9 @@ module Subdomain : sig
     enabled : bool;
         (** Whether the Worker is available on the workers.dev subdomain.
 
-Example: [false]. *)
+Example: [false].
+
+Default: [false]. *)
     previews_enabled : bool;
         (** Whether the Worker's Preview URLs are available on the workers.dev subdomain.
 
@@ -20,7 +22,7 @@ Example: [false]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : enabled:bool -> previews_enabled:bool -> unit -> t
+  val make : ?enabled:bool -> previews_enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

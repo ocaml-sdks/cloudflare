@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Who defines the asset class: [system] for built-in asset classes, [cloudflare] for asset types provided by Cloudflare, and [custom] for the account's own asset types. *)
-module Asset_schema_summary_origin : sig
+module Asset_schema_detail_origin : sig
   type t =
     | System
     | Cloudflare
@@ -37,7 +37,7 @@ Example: [Custom file]. *)
         (** Unique identifier. Present for [cloudflare] and [custom] asset types.
 
 Example: [3f1c2d6e-8b4a-4f7e-9c1d-2a5b6c7d8e9f]. *)
-    origin : Asset_schema_summary_origin.t;
+    origin : Asset_schema_detail_origin.t;
         (** Who defines the asset class: [system] for built-in asset classes, [cloudflare] for asset types provided by Cloudflare, and [custom] for the account's own asset types.
 
 Example: [system]. *)
@@ -54,7 +54,7 @@ Example: [3]. *)
     asset_class:string ->
     ?display_name:string ->
     ?id:string ->
-    origin:Asset_schema_summary_origin.t ->
+    origin:Asset_schema_detail_origin.t ->
     ?version:int64 ->
     unit ->
     t
@@ -129,7 +129,7 @@ Example: [Custom file]. *)
         (** Unique identifier. Present for [cloudflare] and [custom] asset types.
 
 Example: [3f1c2d6e-8b4a-4f7e-9c1d-2a5b6c7d8e9f]. *)
-    origin : Asset_schema_summary_origin.t;
+    origin : Asset_schema_detail_origin.t;
         (** Who defines the asset class: [system] for built-in asset classes, [cloudflare] for asset types provided by Cloudflare, and [custom] for the account's own asset types.
 
 Example: [system]. *)
@@ -149,7 +149,7 @@ Example: [3]. *)
     ?content_schema:Jsont.json ->
     ?display_name:string ->
     ?id:string ->
-    origin:Asset_schema_summary_origin.t ->
+    origin:Asset_schema_detail_origin.t ->
     schema:Jsont.json ->
     ?version:int64 ->
     unit ->

@@ -258,7 +258,10 @@ module Prefix_delete_job : sig
     end_time : Ptime.t option;
         (** When the job finished. Absent while the job is still [ENQUEUED] or [RUNNING]. *)
     id : string;  (** Unique identifier used to poll the job. *)
-    job_type : string;  (** The job kind. *)
+    job_type : string;
+        (** The job kind.
+
+Always ["prefixDelete"]: [make] sets it. *)
     prefix_delete : Prefix_delete_job_prefix_delete.t;
         (** Details specific to the prefix-delete job. *)
     start_time : Ptime.t option;  (** When the job was created. *)
@@ -272,7 +275,6 @@ module Prefix_delete_job : sig
   val make :
     ?end_time:Ptime.t ->
     id:string ->
-    job_type:string ->
     prefix_delete:Prefix_delete_job_prefix_delete.t ->
     ?start_time:Ptime.t ->
     status:R2_bucket_job_status.t ->

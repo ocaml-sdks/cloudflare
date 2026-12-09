@@ -10,7 +10,9 @@ module Auth_criteria : sig
     kind : string;
         (** The type of criterion. Currently only [status_code] is supported.
 
-Example: [status_code]. *)
+Example: [status_code].
+
+Always ["status_code"]: [make] sets it. *)
     status_codes : int list option;
         (** HTTP status codes to match against the origin response.
 
@@ -27,7 +29,7 @@ Example: [[200,201]]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : kind:string -> ?status_codes:int list -> unit -> t
+  val make : ?status_codes:int list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

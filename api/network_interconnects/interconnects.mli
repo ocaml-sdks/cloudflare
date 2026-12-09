@@ -128,7 +128,7 @@ module Interconnect_create_physical_body : sig
     type_ : string;
     slot_id : string;
     speed : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with speed = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -138,7 +138,7 @@ module Interconnect_create_physical_body : sig
     account:string ->
     type_:string ->
     slot_id:string ->
-    ?speed:string option ->
+    ?speed:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

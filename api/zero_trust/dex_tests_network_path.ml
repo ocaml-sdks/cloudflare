@@ -15,7 +15,7 @@ module Traceroute_test_network_path_response_network_path_sampling = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~unit ~value () = { unit; value }
+  let make ~value () = { unit = "hours"; value }
 end
 
 module Traceroute_test_network_path_response_network_path_slots_item = struct

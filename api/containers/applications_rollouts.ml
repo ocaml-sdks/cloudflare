@@ -20,11 +20,11 @@ module Containers_create_application_rollout_request_kind = struct
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Rollout_step_request_step_size = struct
+module Rollout_step_step_size = struct
   type t = { percentage : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Rollout_step_request_step_size" (fun percentage ->
+    Jsont.Object.map ~kind:"Rollout_step_step_size" (fun percentage ->
         { percentage })
     |> Jsont.Object.mem "percentage" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.percentage)
@@ -34,10 +34,7 @@ module Rollout_step_request_step_size = struct
 end
 
 module Rollout_step_request = struct
-  type t = {
-    description : string;
-    step_size : Rollout_step_request_step_size.t;
-  }
+  type t = { description : string; step_size : Rollout_step_step_size.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Rollout_step_request" (fun description step_size ->
@@ -45,7 +42,7 @@ module Rollout_step_request = struct
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
-    |> Jsont.Object.mem "step_size" Rollout_step_request_step_size.jsont
+    |> Jsont.Object.mem "step_size" Rollout_step_step_size.jsont
          ~enc:(fun (r : t) -> r.step_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -687,7 +684,7 @@ module Rollout_step = struct
     reason : string option;
     started_at : string option;
     status : Rollout_step_status.t;
-    step_size : Rollout_step_request_step_size.t;
+    step_size : Rollout_step_step_size.t;
   }
 
   let jsont =
@@ -710,7 +707,7 @@ module Rollout_step = struct
          ~enc:(fun (r : t) -> r.started_at)
     |> Jsont.Object.mem "status" Rollout_step_status.jsont ~enc:(fun (r : t) ->
         r.status)
-    |> Jsont.Object.mem "step_size" Rollout_step_request_step_size.jsont
+    |> Jsont.Object.mem "step_size" Rollout_step_step_size.jsont
          ~enc:(fun (r : t) -> r.step_size)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

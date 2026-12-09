@@ -119,7 +119,7 @@ module Sourcingkit_connectivity_precheck_request : sig
     region : string option option;
         (** The region hint for the bucket (S3 only).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with region = Some None }]. *)
     secret : Jsont.json;  (** Storage credentials for accessing the bucket. *)
     vendor : Sourcingkit_vendor.t;
         (** The cloud storage vendor of the source bucket.
@@ -133,7 +133,7 @@ Example: [s3]. *)
   val make :
     ?account:string ->
     bucket:string ->
-    ?region:string option ->
+    ?region:string ->
     secret:Jsont.json ->
     vendor:Sourcingkit_vendor.t ->
     unit ->

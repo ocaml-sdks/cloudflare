@@ -31,7 +31,9 @@ module Credentials_jwt_key_rsa : sig
     kid : string;  (** Key ID *)
     alg : Credentials_jwt_key_rsa_alg.t;  (** Algorithm *)
     e : string;  (** RSA exponent *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["RSA"]: [make] sets it. *)
     n : string;  (** RSA modulus *)
   }
 
@@ -42,7 +44,6 @@ module Credentials_jwt_key_rsa : sig
     kid:string ->
     alg:Credentials_jwt_key_rsa_alg.t ->
     e:string ->
-    kty:string ->
     n:string ->
     unit ->
     t
@@ -53,25 +54,23 @@ end
 module Credentials_jwt_key_ec_es256 : sig
   type t = {
     kid : string;  (** Key ID *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["EC"]: [make] sets it. *)
     x : string;  (** X EC coordinate *)
     y : string;  (** Y EC coordinate *)
-    alg : string;  (** Algorithm *)
-    crv : string;  (** Curve *)
+    alg : string;  (** Algorithm
+
+Always ["ES256"]: [make] sets it. *)
+    crv : string;  (** Curve
+
+Always ["P-256"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    kid:string ->
-    kty:string ->
-    x:string ->
-    y:string ->
-    alg:string ->
-    crv:string ->
-    unit ->
-    t
+  val make : kid:string -> x:string -> y:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -79,25 +78,23 @@ end
 module Credentials_jwt_key_ec_es384 : sig
   type t = {
     kid : string;  (** Key ID *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["EC"]: [make] sets it. *)
     x : string;  (** X EC coordinate *)
     y : string;  (** Y EC coordinate *)
-    alg : string;  (** Algorithm *)
-    crv : string;  (** Curve *)
+    alg : string;  (** Algorithm
+
+Always ["ES384"]: [make] sets it. *)
+    crv : string;  (** Curve
+
+Always ["P-384"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    kid:string ->
-    kty:string ->
-    x:string ->
-    y:string ->
-    alg:string ->
-    crv:string ->
-    unit ->
-    t
+  val make : kid:string -> x:string -> y:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -126,7 +123,9 @@ module Credentials_jwt_key_oct_request : sig
     alg : Credentials_jwt_key_oct_request_alg.t;  (** Algorithm *)
     k : string;
         (** Symmetric key material. Required for create and PUT update requests. *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["oct"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -136,7 +135,6 @@ module Credentials_jwt_key_oct_request : sig
     kid:string ->
     alg:Credentials_jwt_key_oct_request_alg.t ->
     k:string ->
-    kty:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -175,18 +173,16 @@ module Credentials_jwt_key_oct_response : sig
   type t = {
     kid : string;  (** Key ID *)
     alg : Credentials_jwt_key_oct_request_alg.t;  (** Algorithm *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["oct"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    kid:string ->
-    alg:Credentials_jwt_key_oct_request_alg.t ->
-    kty:string ->
-    unit ->
-    t
+    kid:string -> alg:Credentials_jwt_key_oct_request_alg.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -225,7 +221,9 @@ module Credentials_jwt_key_oct_patch_request : sig
     alg : Credentials_jwt_key_oct_request_alg.t;  (** Algorithm *)
     k : string option;
         (** Symmetric key material. Optional for PATCH: omit to preserve existing secret for matching [{alg,kid}]; send a string to rotate. [k: null] is invalid. *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["oct"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -235,7 +233,6 @@ module Credentials_jwt_key_oct_patch_request : sig
     kid:string ->
     alg:Credentials_jwt_key_oct_request_alg.t ->
     ?k:string ->
-    kty:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -51,8 +51,8 @@ module Status_result = struct
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ?modified_on ?end_ts ?start_ts ~state () =
-    { id; modified_on; end_ts; start_ts; state }
+  let make ?modified_on ?end_ts ?start_ts ~state () =
+    { id = "cache_reserve_clear"; modified_on; end_ts; start_ts; state }
 end
 
 module Clear_result = Status_result

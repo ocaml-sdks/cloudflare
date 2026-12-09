@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Ai_search_body_filters_with_key_type = struct
+module Search_body_filters_with_key_type = struct
   type t = Eq | Ne | Gt | Gte | Lt | Lte | Other of string
 
   let of_string = function
@@ -24,11 +24,11 @@ module Ai_search_body_filters_with_key_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ai_search_body_filters_with_key_type" ~dec:of_string
+    Jsont.map ~kind:"Search_body_filters_with_key_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Ai_search_body_filters_with_key_value = struct
+module Search_body_filters_with_key_value = struct
   type t =
     | String of string
     | Number of float
@@ -54,66 +54,66 @@ module Ai_search_body_filters_with_key_value = struct
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
       | Other j -> j
     in
-    Jsont.map ~kind:"Ai_search_body_filters_with_key_value" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Search_body_filters_with_key_value" ~dec ~enc Jsont.json
 end
 
-module Ai_search_body_filters_with_key = struct
+module Search_body_filters_with_key = struct
   type t = {
     key : string;
-    type_ : Ai_search_body_filters_with_key_type.t;
-    value : Ai_search_body_filters_with_key_value.t;
+    type_ : Search_body_filters_with_key_type.t;
+    value : Search_body_filters_with_key_value.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ai_search_body_filters_with_key"
+    Jsont.Object.map ~kind:"Search_body_filters_with_key"
       (fun key type_ value -> { key; type_; value })
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
-    |> Jsont.Object.mem "type" Ai_search_body_filters_with_key_type.jsont
+    |> Jsont.Object.mem "type" Search_body_filters_with_key_type.jsont
          ~enc:(fun (r : t) -> r.type_)
-    |> Jsont.Object.mem "value" Ai_search_body_filters_with_key_value.jsont
+    |> Jsont.Object.mem "value" Search_body_filters_with_key_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~key ~type_ ~value () = { key; type_; value }
 end
 
-module Ai_search_body_filters_with_filters_type = struct
+module Search_body_filters_with_filters_type = struct
   type t = And | Or | Other of string
 
   let of_string = function "and" -> And | "or" -> Or | s -> Other s
   let to_string = function And -> "and" | Or -> "or" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Ai_search_body_filters_with_filters_type" ~dec:of_string
+    Jsont.map ~kind:"Search_body_filters_with_filters_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Ai_search_body_filters_with_filters = struct
+module Search_body_filters_with_filters = struct
   type t = {
-    filters : Ai_search_body_filters_with_key.t list;
-    type_ : Ai_search_body_filters_with_filters_type.t;
+    filters : Search_body_filters_with_key.t list;
+    type_ : Search_body_filters_with_filters_type.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ai_search_body_filters_with_filters"
+    Jsont.Object.map ~kind:"Search_body_filters_with_filters"
       (fun filters type_ -> { filters; type_ })
     |> Jsont.Object.mem "filters"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Ai_search_body_filters_with_key.jsont))
+            (Jsont.list Search_body_filters_with_key.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.filters)
-    |> Jsont.Object.mem "type" Ai_search_body_filters_with_filters_type.jsont
+    |> Jsont.Object.mem "type" Search_body_filters_with_filters_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~filters ~type_ () = { filters; type_ }
 end
 
-module Ai_search_body_filters = struct
+module Search_body_filters = struct
   type t =
-    | With_key of Ai_search_body_filters_with_key.t
-    | With_filters of Ai_search_body_filters_with_filters.t
+    | With_key of Search_body_filters_with_key.t
+    | With_filters of Search_body_filters_with_filters.t
     | Other of Jsont.json
 
   let jsont =
@@ -124,32 +124,32 @@ module Ai_search_body_filters = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "key"; "type"; "value" ], [ "key"; "type"; "value" ]))
-            Ai_search_body_filters_with_key.jsont
+            Search_body_filters_with_key.jsont
             (fun x -> With_key x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "filters"; "type" ], [ "type"; "filters" ]))
-            Ai_search_body_filters_with_filters.jsont
+            Search_body_filters_with_filters.jsont
             (fun x -> With_filters x);
         ]
     in
     let enc = function
       | With_key x ->
-          Cloudflare_runtime.Untagged.encode
-            Ai_search_body_filters_with_key.jsont x
+          Cloudflare_runtime.Untagged.encode Search_body_filters_with_key.jsont
+            x
       | With_filters x ->
           Cloudflare_runtime.Untagged.encode
-            Ai_search_body_filters_with_filters.jsont x
+            Search_body_filters_with_filters.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Ai_search_body_filters" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Search_body_filters" ~dec ~enc Jsont.json
 end
 
-module Ai_search_body_ranking_options = struct
+module Search_body_ranking_options = struct
   type t = { ranker : string option; score_threshold : float option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ai_search_body_ranking_options"
+    Jsont.Object.map ~kind:"Search_body_ranking_options"
       (fun ranker score_threshold -> { ranker; score_threshold })
     |> Jsont.Object.mem "ranker" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -162,11 +162,11 @@ module Ai_search_body_ranking_options = struct
   let make ?ranker ?score_threshold () = { ranker; score_threshold }
 end
 
-module Ai_search_body_reranking = struct
+module Search_body_reranking = struct
   type t = { enabled : bool option; model : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ai_search_body_reranking" (fun enabled model ->
+    Jsont.Object.map ~kind:"Search_body_reranking" (fun enabled model ->
         { enabled; model })
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -181,12 +181,12 @@ end
 
 module Ai_search_body = struct
   type t = {
-    filters : Ai_search_body_filters.t option;
+    filters : Search_body_filters.t option;
     max_num_results : int option;
     model : string option;
     query : string;
-    ranking_options : Ai_search_body_ranking_options.t option;
-    reranking : Ai_search_body_reranking.t option;
+    ranking_options : Search_body_ranking_options.t option;
+    reranking : Search_body_reranking.t option;
     rewrite_query : bool option;
     stream : bool option;
     system_prompt : string option;
@@ -216,7 +216,7 @@ module Ai_search_body = struct
           stream;
           system_prompt;
         })
-    |> Jsont.Object.mem "filters" (Jsont.option Ai_search_body_filters.jsont)
+    |> Jsont.Object.mem "filters" (Jsont.option Search_body_filters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
@@ -228,11 +228,10 @@ module Ai_search_body = struct
     |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "ranking_options"
-         (Jsont.option Ai_search_body_ranking_options.jsont)
+         (Jsont.option Search_body_ranking_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ranking_options)
-    |> Jsont.Object.mem "reranking"
-         (Jsont.option Ai_search_body_reranking.jsont)
+    |> Jsont.Object.mem "reranking" (Jsont.option Search_body_reranking.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "rewrite_query" (Jsont.option Jsont.bool)
@@ -261,11 +260,11 @@ module Ai_search_body = struct
     }
 end
 
-module Ai_search_result_data_item_content_item = struct
+module Search_result_data_item_content_item = struct
   type t = { text : string option; type_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ai_search_result_data_item_content_item"
+    Jsont.Object.map ~kind:"Search_result_data_item_content_item"
       (fun text type_ -> { text; type_ })
     |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -278,25 +277,24 @@ module Ai_search_result_data_item_content_item = struct
   let make ?text ?type_ () = { text; type_ }
 end
 
-module Ai_search_result_data_item = struct
+module Search_result_data_item = struct
   type t = {
     attributes : Jsont.json option;
-    content : Ai_search_result_data_item_content_item.t list option;
+    content : Search_result_data_item_content_item.t list option;
     file_id : string option;
     filename : string option;
     score : float;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ai_search_result_data_item"
+    Jsont.Object.map ~kind:"Search_result_data_item"
       (fun attributes content file_id filename score ->
         { attributes; content; file_id; filename; score })
     |> Jsont.Object.mem "attributes" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attributes)
     |> Jsont.Object.mem "content"
-         (Jsont.option
-            (Jsont.list Ai_search_result_data_item_content_item.jsont))
+         (Jsont.option (Jsont.list Search_result_data_item_content_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "file_id" (Jsont.option Jsont.string)
@@ -315,7 +313,7 @@ end
 
 module Ai_search_result = struct
   type t = {
-    data : Ai_search_result_data_item.t list option;
+    data : Search_result_data_item.t list option;
     has_more : bool option;
     next_page : string option;
     object_ : string option;
@@ -328,7 +326,7 @@ module Ai_search_result = struct
       (fun data has_more next_page object_ response search_query ->
         { data; has_more; next_page; object_; response; search_query })
     |> Jsont.Object.mem "data"
-         (Jsont.option (Jsont.list Ai_search_result_data_item.jsont))
+         (Jsont.option (Jsont.list Search_result_data_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "has_more" (Jsont.option Jsont.bool)
@@ -388,11 +386,11 @@ end
 
 module Search_body = struct
   type t = {
-    filters : Ai_search_body_filters.t option;
+    filters : Search_body_filters.t option;
     max_num_results : int option;
     query : string;
-    ranking_options : Ai_search_body_ranking_options.t option;
-    reranking : Ai_search_body_reranking.t option;
+    ranking_options : Search_body_ranking_options.t option;
+    reranking : Search_body_reranking.t option;
     rewrite_query : bool option;
   }
 
@@ -408,7 +406,7 @@ module Search_body = struct
           reranking;
           rewrite_query;
         })
-    |> Jsont.Object.mem "filters" (Jsont.option Ai_search_body_filters.jsont)
+    |> Jsont.Object.mem "filters" (Jsont.option Search_body_filters.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.filters)
     |> Jsont.Object.mem "max_num_results" (Jsont.option Jsont.int)
@@ -417,11 +415,10 @@ module Search_body = struct
     |> Jsont.Object.mem "query" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.query)
     |> Jsont.Object.mem "ranking_options"
-         (Jsont.option Ai_search_body_ranking_options.jsont)
+         (Jsont.option Search_body_ranking_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ranking_options)
-    |> Jsont.Object.mem "reranking"
-         (Jsont.option Ai_search_body_reranking.jsont)
+    |> Jsont.Object.mem "reranking" (Jsont.option Search_body_reranking.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.reranking)
     |> Jsont.Object.mem "rewrite_query" (Jsont.option Jsont.bool)
@@ -443,7 +440,7 @@ end
 
 module Search_result = struct
   type t = {
-    data : Ai_search_result_data_item.t list option;
+    data : Search_result_data_item.t list option;
     has_more : bool option;
     next_page : string option;
     object_ : string option;
@@ -455,7 +452,7 @@ module Search_result = struct
       (fun data has_more next_page object_ search_query ->
         { data; has_more; next_page; object_; search_query })
     |> Jsont.Object.mem "data"
-         (Jsont.option (Jsont.list Ai_search_result_data_item.jsont))
+         (Jsont.option (Jsont.list Search_result_data_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "has_more" (Jsont.option Jsont.bool)

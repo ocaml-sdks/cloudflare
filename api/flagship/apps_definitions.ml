@@ -112,21 +112,21 @@ module Base_condition = struct
   let make ~attribute ~operator ~value () = { attribute; operator; value }
 end
 
-module Logical_condition4_logical_operator = struct
+module Logical_condition_logical_operator = struct
   type t = AND | OR | Other of string
 
   let of_string = function "AND" -> AND | "OR" -> OR | s -> Other s
   let to_string = function AND -> "AND" | OR -> "OR" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Logical_condition4_logical_operator" ~dec:of_string
+    Jsont.map ~kind:"Logical_condition_logical_operator" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
 module Logical_condition4 = struct
   type t = {
     clauses : Base_condition.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -137,7 +137,7 @@ module Logical_condition4 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -182,7 +182,7 @@ end
 module Logical_condition3 = struct
   type t = {
     clauses : Condition4.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -193,7 +193,7 @@ module Logical_condition3 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -238,7 +238,7 @@ end
 module Logical_condition2 = struct
   type t = {
     clauses : Condition3.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -249,7 +249,7 @@ module Logical_condition2 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -294,7 +294,7 @@ end
 module Logical_condition1 = struct
   type t = {
     clauses : Condition2.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -305,7 +305,7 @@ module Logical_condition1 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -350,7 +350,7 @@ end
 module Logical_condition = struct
   type t = {
     clauses : Condition1.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -361,7 +361,7 @@ module Logical_condition = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

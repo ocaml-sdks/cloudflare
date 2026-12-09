@@ -40,7 +40,9 @@ Example: [["*.md"]]. *)
     path_includes : string list;
         (** Path patterns that can start builds.
 
-Example: [["*"]]. *)
+Example: [["*"]].
+
+Default: [["*"]]. *)
     repo_connection_uuid : string;  (** Repository connection UUID. *)
     root_directory : string;
         (** Repository directory in which build and deploy commands run.
@@ -64,7 +66,7 @@ Example: [Production Deploy]. *)
     deploy_command:string ->
     external_script_id:string ->
     path_excludes:string list ->
-    path_includes:string list ->
+    ?path_includes:string list ->
     repo_connection_uuid:string ->
     root_directory:string ->
     trigger_name:string ->

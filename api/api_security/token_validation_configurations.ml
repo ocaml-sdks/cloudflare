@@ -52,7 +52,7 @@ module Credentials_jwt_key_rsa = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.n)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~kid ~alg ~e ~kty ~n () = { kid; alg; e; kty; n }
+  let make ~kid ~alg ~e ~n () = { kid; alg; e; kty = "RSA"; n }
 end
 
 module Credentials_jwt_key_ec_es256 = struct
@@ -82,7 +82,8 @@ module Credentials_jwt_key_ec_es256 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~kid ~kty ~x ~y ~alg ~crv () = { kid; kty; x; y; alg; crv }
+  let make ~kid ~x ~y () =
+    { kid; kty = "EC"; x; y; alg = "ES256"; crv = "P-256" }
 end
 
 module Credentials_jwt_key_ec_es384 = struct
@@ -112,10 +113,11 @@ module Credentials_jwt_key_ec_es384 = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.crv)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~kid ~kty ~x ~y ~alg ~crv () = { kid; kty; x; y; alg; crv }
+  let make ~kid ~x ~y () =
+    { kid; kty = "EC"; x; y; alg = "ES384"; crv = "P-384" }
 end
 
-module Credentials_jwt_key_oct_response_alg = struct
+module Credentials_jwt_key_oct_request_alg = struct
   type t = HS256 | HS384 | HS512 | Other of string
 
   let of_string = function
@@ -131,14 +133,14 @@ module Credentials_jwt_key_oct_response_alg = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Credentials_jwt_key_oct_response_alg" ~dec:of_string
+    Jsont.map ~kind:"Credentials_jwt_key_oct_request_alg" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
 module Credentials_jwt_key_oct_response = struct
   type t = {
     kid : string;
-    alg : Credentials_jwt_key_oct_response_alg.t;
+    alg : Credentials_jwt_key_oct_request_alg.t;
     kty : string;
   }
 
@@ -147,13 +149,13 @@ module Credentials_jwt_key_oct_response = struct
       (fun kid alg kty -> { kid; alg; kty })
     |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
-    |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_response_alg.jsont
+    |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_request_alg.jsont
          ~enc:(fun (r : t) -> r.alg)
     |> Jsont.Object.mem "kty" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~kid ~alg ~kty () = { kid; alg; kty }
+  let make ~kid ~alg () = { kid; alg; kty = "oct" }
 end
 
 module Credentials_jwt_key_response = struct
@@ -287,7 +289,7 @@ module Token_configuration = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?created_at ~credentials ~description ~id ?last_updated ~title
-      ~token_sources ~token_type () =
+      ~token_sources () =
     {
       created_at;
       credentials;
@@ -296,14 +298,14 @@ module Token_configuration = struct
       last_updated;
       title;
       token_sources;
-      token_type;
+      token_type = "JWT";
     }
 end
 
 module Credentials_jwt_key_oct_request = struct
   type t = {
     kid : string;
-    alg : Credentials_jwt_key_oct_response_alg.t;
+    alg : Credentials_jwt_key_oct_request_alg.t;
     k : string;
     kty : string;
   }
@@ -313,7 +315,7 @@ module Credentials_jwt_key_oct_request = struct
       (fun kid alg k kty -> { kid; alg; k; kty })
     |> Jsont.Object.mem "kid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kid)
-    |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_response_alg.jsont
+    |> Jsont.Object.mem "alg" Credentials_jwt_key_oct_request_alg.jsont
          ~enc:(fun (r : t) -> r.alg)
     |> Jsont.Object.mem "k" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.k)
@@ -321,7 +323,7 @@ module Credentials_jwt_key_oct_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.kty)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~kid ~alg ~k ~kty () = { kid; alg; k; kty }
+  let make ~kid ~alg ~k () = { kid; alg; k; kty = "oct" }
 end
 
 module Credentials_jwt_key_request = struct
@@ -423,8 +425,8 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.token_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~credentials ~description ~title ~token_sources ~token_type () =
-    { credentials; description; title; token_sources; token_type }
+  let make ~credentials ~description ~title ~token_sources () =
+    { credentials; description; title; token_sources; token_type = "JWT" }
 end
 
 module Edit_body = struct

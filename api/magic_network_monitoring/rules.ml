@@ -296,11 +296,12 @@ module Mnm_rule_create = struct
       duration;
       name;
       packet_threshold;
-      prefix_match;
+      prefix_match = Stdlib.Option.map Stdlib.Option.some prefix_match;
       prefixes;
       type_;
-      zscore_sensitivity;
-      zscore_target;
+      zscore_sensitivity =
+        Stdlib.Option.map Stdlib.Option.some zscore_sensitivity;
+      zscore_target = Stdlib.Option.map Stdlib.Option.some zscore_target;
     }
 end
 

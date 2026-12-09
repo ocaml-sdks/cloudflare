@@ -555,7 +555,7 @@ module Start_body = struct
       meeting_id;
       realtimekit_bucket_config;
       rtmp_out_config;
-      storage_config;
+      storage_config = Stdlib.Option.map Stdlib.Option.some storage_config;
       url;
       video_config;
     }

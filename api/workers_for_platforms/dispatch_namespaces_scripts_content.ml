@@ -15,7 +15,8 @@ module Cache_options = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cross_version_cache ~enabled () = { cross_version_cache; enabled }
+  let make ?cross_version_cache ?(enabled = false) () =
+    { cross_version_cache; enabled }
 end
 
 module Entrypoint_cache_options = struct
@@ -51,7 +52,7 @@ module Worker_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache ?state ~type_ () = { cache; state; type_ }
+  let make ?cache ?state () = { cache; state; type_ = "worker" }
 end
 
 module Export_storage = struct
@@ -95,8 +96,8 @@ module Durable_object_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?container ?state ~storage ~type_ () =
-    { container; state; storage; type_ }
+  let make ?container ?state ~storage () =
+    { container; state; storage; type_ = "durable-object" }
 end
 
 module Durable_object_deleted_export = struct
@@ -111,7 +112,7 @@ module Durable_object_deleted_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~state ~type_ () = { state; type_ }
+  let make () = { state = "deleted"; type_ = "durable-object" }
 end
 
 module Durable_object_renamed_export = struct
@@ -129,7 +130,8 @@ module Durable_object_renamed_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~renamed_to ~state ~type_ () = { renamed_to; state; type_ }
+  let make ~renamed_to () =
+    { renamed_to; state = "renamed"; type_ = "durable-object" }
 end
 
 module Durable_object_transferred_export = struct
@@ -147,7 +149,8 @@ module Durable_object_transferred_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~state ~transferred_to ~type_ () = { state; transferred_to; type_ }
+  let make ~transferred_to () =
+    { state = "transferred"; transferred_to; type_ = "durable-object" }
 end
 
 module Durable_object_expecting_transfer_export = struct
@@ -177,8 +180,14 @@ module Durable_object_expecting_transfer_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?container ~state ~storage ~transfer_from ~type_ () =
-    { container; state; storage; transfer_from; type_ }
+  let make ?container ~storage ~transfer_from () =
+    {
+      container;
+      state = "expecting-transfer";
+      storage;
+      transfer_from;
+      type_ = "durable-object";
+    }
 end
 
 module Export_config = struct
@@ -483,7 +492,7 @@ module Placement_info_with_mode = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode () = { mode }
+  let make () = { mode = "smart" }
 end
 
 module Placement_info_with_region = struct
@@ -536,7 +545,7 @@ module Placement_info_with_mode_and_region = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode ~region () = { mode; region }
+  let make ~region () = { mode = "targeted"; region }
 end
 
 module Placement_info_with_hostname_and_mode = struct
@@ -551,7 +560,7 @@ module Placement_info_with_hostname_and_mode = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~hostname ~mode () = { hostname; mode }
+  let make ~hostname () = { hostname; mode = "targeted" }
 end
 
 module Placement_info_with_host_and_mode = struct
@@ -566,7 +575,7 @@ module Placement_info_with_host_and_mode = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~host ~mode () = { host; mode }
+  let make ~host () = { host; mode = "targeted" }
 end
 
 module Placement_target_with_region = struct
@@ -661,7 +670,7 @@ module Placement_info_with_target = struct
          ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode ~target () = { mode; target }
+  let make ~target () = { mode = "targeted"; target }
 end
 
 module Placement_info = struct

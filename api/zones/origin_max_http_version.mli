@@ -28,7 +28,9 @@ module Get_result : sig
     id : string;
         (** Value of the zone setting.
 
-Example: [origin_max_http_version]. *)
+Example: [origin_max_http_version].
+
+Always ["origin_max_http_version"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
@@ -42,7 +44,6 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     editable:bool ->
-    id:string ->
     ?modified_on:Ptime.t ->
     value:Origin_max_http_version_value.t ->
     unit ->

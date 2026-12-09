@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_result_skills_item_source = struct
+module Create_result_source = struct
   type t = Default | Custom | Other of string
 
   let of_string = function
@@ -16,8 +16,8 @@ module List_result_skills_item_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_skills_item_source" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_result_source" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module List_result_skills_item = struct
@@ -29,7 +29,7 @@ module List_result_skills_item = struct
     name : string;
     output_schema : string option;
     prompt : string;
-    source : List_result_skills_item_source.t;
+    source : Create_result_source.t;
     type_ : string;
     updated_at : string;
   }
@@ -75,8 +75,8 @@ module List_result_skills_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_schema)
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "source" List_result_skills_item_source.jsont
-         ~enc:(fun (r : t) -> r.source)
+    |> Jsont.Object.mem "source" Create_result_source.jsont ~enc:(fun (r : t) ->
+        r.source)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "updated_at"
@@ -191,7 +191,7 @@ module Create_result = struct
     name : string;
     output_schema : string option;
     prompt : string;
-    source : List_result_skills_item_source.t;
+    source : Create_result_source.t;
     type_ : string;
     updated_at : string;
   }
@@ -237,8 +237,8 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.output_schema)
     |> Jsont.Object.mem "prompt" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "source" List_result_skills_item_source.jsont
-         ~enc:(fun (r : t) -> r.source)
+    |> Jsont.Object.mem "source" Create_result_source.jsont ~enc:(fun (r : t) ->
+        r.source)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "updated_at"

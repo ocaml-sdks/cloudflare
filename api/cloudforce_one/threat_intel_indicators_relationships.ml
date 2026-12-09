@@ -333,7 +333,12 @@ module Update_body = struct
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?confidence ?metadata ?type_ () = { confidence; metadata; type_ }
+  let make ?confidence ?metadata ?type_ () =
+    {
+      confidence = Stdlib.Option.map Stdlib.Option.some confidence;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      type_;
+    }
 end
 
 module Delete_result = struct

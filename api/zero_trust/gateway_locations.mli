@@ -30,7 +30,7 @@ Example: [true]. *)
     networks : Ip_network.t list option option;
         (** Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with networks = Some None }]. *)
     require_token : bool option;
         (** Specify whether the DOH endpoint requires user identity authentication.
 
@@ -42,7 +42,7 @@ Example: [true]. *)
 
   val make :
     ?enabled:bool ->
-    ?networks:Ip_network.t list option ->
+    ?networks:Ip_network.t list ->
     ?require_token:bool ->
     unit ->
     t
@@ -59,13 +59,13 @@ Example: [true]. *)
     networks : Ip_network.t list option option;
         (** Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with networks = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> ?networks:Ip_network.t list option -> unit -> t
+  val make : ?enabled:bool -> ?networks:Ip_network.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -111,13 +111,13 @@ Example: [true]. *)
     networks : Ipv6_network.t list option option;
         (** Specify the list of allowed source IPv6 network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with networks = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool -> ?networks:Ipv6_network.t list option -> unit -> t
+  val make : ?enabled:bool -> ?networks:Ipv6_network.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -173,13 +173,13 @@ Example: [override]. *)
 
 Example: [3600].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ttl_secs = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:Max_ttl_mode.t -> ?ttl_secs:int option -> unit -> t
+  val make : mode:Max_ttl_mode.t -> ?ttl_secs:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -335,11 +335,11 @@ Example: [false]. *)
     endpoints : Endpoints.t option option;
         (** Configure the destination endpoints for this location.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with endpoints = Some None }]. *)
     max_ttl : Max_ttl.t option option;
         (** Controls how DNS response TTLs are capped for this location relative to the account [max_ttl_secs] setting. Omitting [max_ttl] on update resets it to [inherit].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_ttl = Some None }]. *)
     name : string;
         (** Specify the location name.
 
@@ -347,7 +347,7 @@ Example: [Austin Office Location]. *)
     networks : Ipv4_network.t list option option;
         (** Specify the list of network ranges from which requests at this location originate. The list takes effect only if it is non-empty and the IPv4 endpoint is enabled for this location.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with networks = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -358,10 +358,10 @@ Example: [Austin Office Location]. *)
     ?dns64_enabled:bool ->
     ?dns_destination_ips_id:string ->
     ?ecs_support:bool ->
-    ?endpoints:Endpoints.t option ->
-    ?max_ttl:Max_ttl.t option ->
+    ?endpoints:Endpoints.t ->
+    ?max_ttl:Max_ttl.t ->
     name:string ->
-    ?networks:Ipv4_network.t list option ->
+    ?networks:Ipv4_network.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

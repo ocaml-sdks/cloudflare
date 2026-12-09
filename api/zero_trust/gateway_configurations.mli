@@ -12,13 +12,13 @@ module Activity_log_settings : sig
 
 Example: [true].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool option -> unit -> t
+  val make : ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -55,33 +55,33 @@ module Anti_virus_settings : sig
 
 Example: [false].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled_download_phase = Some None }]. *)
     enabled_upload_phase : bool option option;
         (** Specify whether to enable anti-virus scanning on uploads.
 
 Example: [false].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled_upload_phase = Some None }]. *)
     fail_closed : bool option option;
         (** Specify whether to block requests for unscannable files.
 
 Example: [false].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with fail_closed = Some None }]. *)
     notification_settings : Notification_settings.t option option;
         (** Configure the message the user's device shows during an antivirus scan.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with notification_settings = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?enabled_download_phase:bool option ->
-    ?enabled_upload_phase:bool option ->
-    ?fail_closed:bool option ->
-    ?notification_settings:Notification_settings.t option ->
+    ?enabled_download_phase:bool ->
+    ?enabled_upload_phase:bool ->
+    ?fail_closed:bool ->
+    ?notification_settings:Notification_settings.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -115,7 +115,7 @@ module Block_page_settings : sig
 
 Example: [true].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     footer_text : string option;
         (** Specify the block page footer text when the mode is customized_block_page.
 
@@ -165,7 +165,7 @@ Example: [1]. *)
 
   val make :
     ?background_color:string ->
-    ?enabled:bool option ->
+    ?enabled:bool ->
     ?footer_text:string ->
     ?header_text:string ->
     ?include_context:bool ->
@@ -297,7 +297,7 @@ module Extended_email_matching : sig
 
 Example: [true].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     read_only : bool option;
         (** Indicate that this setting was shared via the Orgs API and read only for the current account. *)
     source_account : string option;
@@ -312,7 +312,7 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool option ->
+    ?enabled:bool ->
     ?read_only:bool ->
     ?source_account:string ->
     ?version:int ->
@@ -345,13 +345,13 @@ module Host_selector_settings : sig
 
 Example: [false].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool option -> unit -> t
+  val make : ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -396,13 +396,13 @@ module Protocol_detection : sig
 
 Example: [true].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool option -> unit -> t
+  val make : ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -428,7 +428,7 @@ module Region_setting : sig
     certificate : Certificate_settings.t option option;
         (** Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with certificate = Some None }]. *)
     tls_decrypt : Tls_settings.t option;
         (** Specify whether to inspect encrypted HTTP traffic. *)
   }
@@ -437,7 +437,7 @@ module Region_setting : sig
   (** JSON codec. *)
 
   val make :
-    ?certificate:Certificate_settings.t option ->
+    ?certificate:Certificate_settings.t ->
     ?tls_decrypt:Tls_settings.t ->
     unit ->
     t
@@ -469,7 +469,7 @@ module Sandbox : sig
 
 Example: [true].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     fallback_action : Sandbox_fallback_action.t option;
         (** Specify the action to take when the system cannot scan the file. *)
   }
@@ -478,10 +478,7 @@ Example: [true].
   (** JSON codec. *)
 
   val make :
-    ?enabled:bool option ->
-    ?fallback_action:Sandbox_fallback_action.t ->
-    unit ->
-    t
+    ?enabled:bool -> ?fallback_action:Sandbox_fallback_action.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -491,95 +488,95 @@ module Get_result_settings : sig
     activity_log : Activity_log_settings.t option option;
         (** Specify activity log settings.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with activity_log = Some None }]. *)
     antivirus : Anti_virus_settings.t option option;
         (** Specify anti-virus settings.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with antivirus = Some None }]. *)
     block_page : Block_page_settings.t option option;
         (** Specify block page layout settings.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with block_page = Some None }]. *)
     body_scanning : Body_scanning_settings.t option option;
         (** Specify the DLP inspection mode.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with body_scanning = Some None }]. *)
     browser_isolation : Browser_isolation_settings.t option option;
         (** Specify Clientless Browser Isolation settings.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with browser_isolation = Some None }]. *)
     certificate : Certificate_settings.t option option;
         (** Specify certificate settings for Gateway TLS interception. If unset, the Cloudflare Root CA handles interception.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with certificate = Some None }]. *)
     custom_certificate : Custom_certificate_settings.t option option;
         (** Specify custom certificate settings for BYO-PKI. This field is deprecated; use [certificate] instead.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with custom_certificate = Some None }].
 
 {b Deprecated.} *)
     extended_email_matching : Extended_email_matching.t option option;
         (** Configures user email settings for firewall policies. When you enable this, the system standardizes email addresses in the identity portion of the rule to match extended email variants in firewall policies. When you disable this setting, the system matches email addresses exactly as you provide them. Enable this setting if your email uses [.] or [+] modifiers.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with extended_email_matching = Some None }]. *)
     fips : Fips_settings.t option option;
         (** Specify FIPS settings.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with fips = Some None }]. *)
     host_selector : Host_selector_settings.t option option;
         (** Enable host selection in egress policies.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with host_selector = Some None }]. *)
     inspection : Inspection_settings.t option option;
         (** Define the proxy inspection mode.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inspection = Some None }]. *)
     max_ttl_secs : int option option;
         (** Account-level cap on DNS response TTLs, in seconds. Gateway rewrites DNS responses so returned record TTLs do not exceed this value. Null means no cap. Each DNS location can inherit, override, or disable it through the location [max_ttl] setting.
 
 Example: [3600].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with max_ttl_secs = Some None }]. *)
     protocol_detection : Protocol_detection.t option option;
         (** Specify whether to detect protocols from the initial bytes of client traffic.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with protocol_detection = Some None }]. *)
     regions : Region_setting.t Cloudflare_runtime.String_map.t option option;
         (** Specify per-region TLS interception and certificate settings for Gateway, keyed by Data Localization Suite region key. Relies on the Zero Trust account region setting  ([GET]/[PUT /accounts/{account_id}/zerotrust/region]) - the account must select a region before Gateway applies these settings for it.
 
 Example: [{"wnam":{"certificate":{"id":"d1b364c5-1311-466e-a194-f0e943e0799f"},"tls_decrypt":{"enabled":true}}}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with regions = Some None }]. *)
     sandbox : Sandbox.t option option;
         (** Specify whether to enable the sandbox.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with sandbox = Some None }]. *)
     tls_decrypt : Tls_settings.t option option;
         (** Specify whether to inspect encrypted HTTP traffic.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tls_decrypt = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?activity_log:Activity_log_settings.t option ->
-    ?antivirus:Anti_virus_settings.t option ->
-    ?block_page:Block_page_settings.t option ->
-    ?body_scanning:Body_scanning_settings.t option ->
-    ?browser_isolation:Browser_isolation_settings.t option ->
-    ?certificate:Certificate_settings.t option ->
-    ?custom_certificate:Custom_certificate_settings.t option ->
-    ?extended_email_matching:Extended_email_matching.t option ->
-    ?fips:Fips_settings.t option ->
-    ?host_selector:Host_selector_settings.t option ->
-    ?inspection:Inspection_settings.t option ->
-    ?max_ttl_secs:int option ->
-    ?protocol_detection:Protocol_detection.t option ->
-    ?regions:Region_setting.t Cloudflare_runtime.String_map.t option ->
-    ?sandbox:Sandbox.t option ->
-    ?tls_decrypt:Tls_settings.t option ->
+    ?activity_log:Activity_log_settings.t ->
+    ?antivirus:Anti_virus_settings.t ->
+    ?block_page:Block_page_settings.t ->
+    ?body_scanning:Body_scanning_settings.t ->
+    ?browser_isolation:Browser_isolation_settings.t ->
+    ?certificate:Certificate_settings.t ->
+    ?custom_certificate:Custom_certificate_settings.t ->
+    ?extended_email_matching:Extended_email_matching.t ->
+    ?fips:Fips_settings.t ->
+    ?host_selector:Host_selector_settings.t ->
+    ?inspection:Inspection_settings.t ->
+    ?max_ttl_secs:int ->
+    ?protocol_detection:Protocol_detection.t ->
+    ?regions:Region_setting.t Cloudflare_runtime.String_map.t ->
+    ?sandbox:Sandbox.t ->
+    ?tls_decrypt:Tls_settings.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

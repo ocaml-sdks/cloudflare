@@ -147,8 +147,8 @@ module Legacy_create_body_destination = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~batch ~compression ~credentials ~format ~path ~type_ () =
-    { batch; compression; credentials; format; path; type_ }
+  let make ~batch ~compression ~credentials ~path () =
+    { batch; compression; credentials; format = "json"; path; type_ = "r2" }
 end
 
 module Workers_pipelines_http_source_cors = struct
@@ -191,8 +191,8 @@ module Workers_pipelines_http_source = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?authentication ?cors ~format ~type_ () =
-    { authentication; cors; format; type_ }
+  let make ?authentication ?cors ~type_ () =
+    { authentication; cors; format = "json"; type_ }
 end
 
 module Workers_pipelines_binding_source = struct
@@ -207,7 +207,7 @@ module Workers_pipelines_binding_source = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~format ~type_ () = { format; type_ }
+  let make ~type_ () = { format = "json"; type_ }
 end
 
 module Legacy_create_body_source_item = struct
@@ -277,16 +277,19 @@ module Workers_pipelines_pipeline_destination_batch = struct
     Jsont.Object.map ~kind:"Workers_pipelines_pipeline_destination_batch"
       (fun max_bytes max_duration_s max_rows ->
         { max_bytes; max_duration_s; max_rows })
-    |> Jsont.Object.mem "max_bytes" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.max_bytes)
+    |> Jsont.Object.mem "max_bytes"
+         (Cloudflare_runtime.lenient 100000000 Jsont.int) ~dec_absent:100000000
+         ~enc:(fun (r : t) -> r.max_bytes)
     |> Jsont.Object.mem "max_duration_s"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         (Cloudflare_runtime.lenient 300. Jsont.number) ~dec_absent:300.
          ~enc:(fun (r : t) -> r.max_duration_s)
-    |> Jsont.Object.mem "max_rows" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.max_rows)
+    |> Jsont.Object.mem "max_rows"
+         (Cloudflare_runtime.lenient 10000000 Jsont.int) ~dec_absent:10000000
+         ~enc:(fun (r : t) -> r.max_rows)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~max_bytes ~max_duration_s ~max_rows () =
+  let make ?(max_bytes = 100000000) ?(max_duration_s = 300.)
+      ?(max_rows = 10000000) () =
     { max_bytes; max_duration_s; max_rows }
 end
 
@@ -298,10 +301,12 @@ module Workers_pipelines_pipeline_destination_compression = struct
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type"
          Legacy_create_body_destination_compression_type.jsont
+         ~dec_absent:Legacy_create_body_destination_compression_type.Gzip
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make ?(type_ = Legacy_create_body_destination_compression_type.Gzip) () =
+    { type_ }
 end
 
 module Workers_pipelines_pipeline_destination = struct
@@ -331,8 +336,8 @@ module Workers_pipelines_pipeline_destination = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~batch ~compression ~format ~path ~type_ () =
-    { batch; compression; format; path; type_ }
+  let make ~batch ~compression ~path () =
+    { batch; compression; format = "json"; path; type_ = "r2" }
 end
 
 module Workers_pipelines_pipeline = struct
@@ -730,8 +735,8 @@ module Legacy_update_body_destination = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~batch ~compression ?credentials ~format ~path ~type_ () =
-    { batch; compression; credentials; format; path; type_ }
+  let make ~batch ~compression ?credentials ~path () =
+    { batch; compression; credentials; format = "json"; path; type_ = "r2" }
 end
 
 module Legacy_update_body = struct

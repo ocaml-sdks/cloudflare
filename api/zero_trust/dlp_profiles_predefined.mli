@@ -52,9 +52,9 @@ module New_predefined_profile : sig
     allowed_match_count : int option option;
         (** Example: [5].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_match_count = Some None }]. *)
     confidence_threshold : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with confidence_threshold = Some None }]. *)
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
 
@@ -70,8 +70,8 @@ module New_predefined_profile : sig
 
   val make :
     ?ai_context_enabled:bool ->
-    ?allowed_match_count:int option ->
-    ?confidence_threshold:string option ->
+    ?allowed_match_count:int ->
+    ?confidence_threshold:string ->
     ?context_awareness:Context_awareness.t ->
     ?entries:Predefined_profile_entry_update.t list ->
     ?ocr_enabled:bool ->
@@ -415,7 +415,9 @@ module Profile_Custom : sig
     allowed_match_count : int;
         (** Related DLP policies will trigger when the match count exceeds the number set.
 
-Example: [5]. *)
+Example: [5].
+
+Default: [0]. *)
     confidence_threshold : Confidence.t option;
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
@@ -430,7 +432,7 @@ Example: [5]. *)
     entries : Entry.t list option;  (** {b Deprecated.} *)
     id : string;  (** The id of the profile (uuid). *)
     name : string;  (** The name of the profile. *)
-    ocr_enabled : bool;
+    ocr_enabled : bool;  (** Default: [false]. *)
     sensitivity_levels : Sensitivity_level_ref.t list option;
         (** Sensitivity levels associated with this profile. *)
     shared_entries : Entry.t list option;
@@ -442,7 +444,7 @@ Example: [5]. *)
 
   val make :
     ?ai_context_enabled:bool ->
-    allowed_match_count:int ->
+    ?allowed_match_count:int ->
     ?confidence_threshold:Confidence.t ->
     ?context_awareness:Context_awareness.t ->
     ?created_at:Ptime.t ->
@@ -452,7 +454,7 @@ Example: [5]. *)
     ?entries:Entry.t list ->
     id:string ->
     name:string ->
-    ocr_enabled:bool ->
+    ?ocr_enabled:bool ->
     ?sensitivity_levels:Sensitivity_level_ref.t list ->
     ?shared_entries:Entry.t list ->
     ?updated_at:Ptime.t ->
@@ -553,9 +555,9 @@ module Predefined_profile_update : sig
     allowed_match_count : int option option;
         (** Example: [5].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with allowed_match_count = Some None }]. *)
     confidence_threshold : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with confidence_threshold = Some None }]. *)
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
 
@@ -570,8 +572,8 @@ module Predefined_profile_update : sig
 
   val make :
     ?ai_context_enabled:bool ->
-    ?allowed_match_count:int option ->
-    ?confidence_threshold:string option ->
+    ?allowed_match_count:int ->
+    ?confidence_threshold:string ->
     ?context_awareness:Context_awareness.t ->
     ?entries:Predefined_profile_entry_update.t list ->
     ?ocr_enabled:bool ->

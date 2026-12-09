@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Http_method_result_meta_confidence_info_annotations_item_data_source =
+module Industry_result_meta_confidence_info_annotations_item_data_source =
 struct
   type t =
     | ALL
@@ -90,13 +90,11 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Http_method_result_meta_confidence_info_annotations_item_data_source"
+      ~kind:"Industry_result_meta_confidence_info_annotations_item_data_source"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Http_method_result_meta_confidence_info_annotations_item_event_type =
-struct
+module Industry_result_meta_confidence_info_annotations_item_event_type = struct
   type t =
     | GENERAL
     | OUTAGE
@@ -123,19 +121,18 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Http_method_result_meta_confidence_info_annotations_item_event_type"
+      ~kind:"Industry_result_meta_confidence_info_annotations_item_event_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Http_method_result_meta_confidence_info_annotations_item = struct
+module Industry_result_meta_confidence_info_annotations_item = struct
   type t = {
     data_source :
-      Http_method_result_meta_confidence_info_annotations_item_data_source.t;
+      Industry_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
     end_date : Ptime.t option;
     event_type :
-      Http_method_result_meta_confidence_info_annotations_item_event_type.t;
+      Industry_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
     start_date : Ptime.t option;
@@ -144,7 +141,7 @@ module Http_method_result_meta_confidence_info_annotations_item = struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Http_method_result_meta_confidence_info_annotations_item"
+      ~kind:"Industry_result_meta_confidence_info_annotations_item"
       (fun
         data_source
         description
@@ -166,8 +163,8 @@ module Http_method_result_meta_confidence_info_annotations_item = struct
           tags;
         })
     |> Jsont.Object.mem "dataSource"
-         Http_method_result_meta_confidence_info_annotations_item_data_source
-         .jsont ~enc:(fun (r : t) -> r.data_source)
+         Industry_result_meta_confidence_info_annotations_item_data_source.jsont
+         ~enc:(fun (r : t) -> r.data_source)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
@@ -176,8 +173,8 @@ module Http_method_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
-         Http_method_result_meta_confidence_info_annotations_item_event_type
-         .jsont ~enc:(fun (r : t) -> r.event_type)
+         Industry_result_meta_confidence_info_annotations_item_event_type.jsont
+         ~enc:(fun (r : t) -> r.event_type)
     |> Jsont.Object.mem "isInstantaneous"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_instantaneous)
@@ -207,20 +204,19 @@ module Http_method_result_meta_confidence_info_annotations_item = struct
     }
 end
 
-module Http_method_result_meta_confidence_info = struct
+module Industry_result_meta_confidence_info = struct
   type t = {
-    annotations :
-      Http_method_result_meta_confidence_info_annotations_item.t list;
+    annotations : Industry_result_meta_confidence_info_annotations_item.t list;
     level : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_method_result_meta_confidence_info"
+    Jsont.Object.map ~kind:"Industry_result_meta_confidence_info"
       (fun annotations level -> { annotations; level })
     |> Jsont.Object.mem "annotations"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Http_method_result_meta_confidence_info_annotations_item.jsont))
+               Industry_result_meta_confidence_info_annotations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -230,11 +226,11 @@ module Http_method_result_meta_confidence_info = struct
   let make ~annotations ~level () = { annotations; level }
 end
 
-module Http_method_result_meta_date_range_item = struct
+module Industry_result_meta_date_range_item = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_method_result_meta_date_range_item"
+    Jsont.Object.map ~kind:"Industry_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
     |> Jsont.Object.mem "endTime"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -249,7 +245,7 @@ module Http_method_result_meta_date_range_item = struct
   let make ?end_time ?start_time () = { end_time; start_time }
 end
 
-module Http_method_result_meta_normalization = struct
+module Industry_result_meta_normalization = struct
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -284,16 +280,16 @@ module Http_method_result_meta_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Http_method_result_meta_normalization" ~dec:of_string
+    Jsont.map ~kind:"Industry_result_meta_normalization" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Http_method_result_meta_units_item = struct
+module Industry_result_meta_units_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_method_result_meta_units_item"
-      (fun name value -> { name; value })
+    Jsont.Object.map ~kind:"Industry_result_meta_units_item" (fun name value ->
+        { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -303,37 +299,36 @@ module Http_method_result_meta_units_item = struct
   let make ~name ~value () = { name; value }
 end
 
-module Http_method_result_meta = struct
+module Industry_result_meta = struct
   type t = {
-    confidence_info : Http_method_result_meta_confidence_info.t;
-    date_range : Http_method_result_meta_date_range_item.t list;
+    confidence_info : Industry_result_meta_confidence_info.t;
+    date_range : Industry_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Http_method_result_meta_normalization.t;
-    units : Http_method_result_meta_units_item.t list;
+    normalization : Industry_result_meta_normalization.t;
+    units : Industry_result_meta_units_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Http_method_result_meta"
+    Jsont.Object.map ~kind:"Industry_result_meta"
       (fun confidence_info date_range last_updated normalization units ->
         { confidence_info; date_range; last_updated; normalization; units })
     |> Jsont.Object.mem "confidenceInfo"
-         Http_method_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
+         Industry_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
            r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Http_method_result_meta_date_range_item.jsont))
+            (Jsont.list Industry_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization"
-         Http_method_result_meta_normalization.jsont ~enc:(fun (r : t) ->
-           r.normalization)
+    |> Jsont.Object.mem "normalization" Industry_result_meta_normalization.jsont
+         ~enc:(fun (r : t) -> r.normalization)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Http_method_result_meta_units_item.jsont))
+            (Jsont.list Industry_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -344,15 +339,15 @@ end
 
 module Http_method_result = struct
   type t = {
-    meta : Http_method_result_meta.t;
+    meta : Industry_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Http_method_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Http_method_result_meta.jsont
-         ~enc:(fun (r : t) -> r.meta)
+    |> Jsont.Object.mem "meta" Industry_result_meta.jsont ~enc:(fun (r : t) ->
+        r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -363,18 +358,18 @@ module Http_method_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Http_method_ip_version_item = struct
+module Industry_ip_version_item = struct
   type t = Ipv4 | Ipv6 | Other of string
 
   let of_string = function "IPv4" -> Ipv4 | "IPv6" -> Ipv6 | s -> Other s
   let to_string = function Ipv4 -> "IPv4" | Ipv6 -> "IPv6" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Http_method_ip_version_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Industry_ip_version_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Http_method_http_version_item = struct
+module Industry_http_version_item = struct
   type t = Httpv1 | Httpv2 | Httpv3 | Other of string
 
   let of_string = function
@@ -390,11 +385,11 @@ module Http_method_http_version_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Http_method_http_version_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Industry_http_version_item" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module Http_method_mitigation_product_item = struct
+module Industry_mitigation_product_item = struct
   type t =
     | DDOS
     | WAF
@@ -426,7 +421,7 @@ module Http_method_mitigation_product_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Http_method_mitigation_product_item" ~dec:of_string
+    Jsont.map ~kind:"Industry_mitigation_product_item" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -459,15 +454,15 @@ end
 
 module Http_version_result = struct
   type t = {
-    meta : Http_method_result_meta.t;
+    meta : Industry_result_meta.t;
     summary_0 : Http_version_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Http_version_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Http_method_result_meta.jsont
-         ~enc:(fun (r : t) -> r.meta)
+    |> Jsont.Object.mem "meta" Industry_result_meta.jsont ~enc:(fun (r : t) ->
+        r.meta)
     |> Jsont.Object.mem "summary_0" Http_version_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -475,7 +470,7 @@ module Http_version_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Http_version_http_method_item = struct
+module Industry_http_method_item = struct
   type t =
     | GET
     | POST
@@ -624,21 +619,21 @@ module Http_version_http_method_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Http_version_http_method_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Industry_http_method_item" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Industry_result = struct
   type t = {
-    meta : Http_method_result_meta.t;
+    meta : Industry_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Industry_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Http_method_result_meta.jsont
-         ~enc:(fun (r : t) -> r.meta)
+    |> Jsont.Object.mem "meta" Industry_result_meta.jsont ~enc:(fun (r : t) ->
+        r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -666,15 +661,15 @@ end
 
 module Ip_version_result = struct
   type t = {
-    meta : Http_method_result_meta.t;
+    meta : Industry_result_meta.t;
     summary_0 : Ip_version_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Ip_version_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Http_method_result_meta.jsont
-         ~enc:(fun (r : t) -> r.meta)
+    |> Jsont.Object.mem "meta" Industry_result_meta.jsont ~enc:(fun (r : t) ->
+        r.meta)
     |> Jsont.Object.mem "summary_0" Ip_version_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -684,15 +679,15 @@ end
 
 module Managed_rules_result = struct
   type t = {
-    meta : Http_method_result_meta.t;
+    meta : Industry_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Managed_rules_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Http_method_result_meta.jsont
-         ~enc:(fun (r : t) -> r.meta)
+    |> Jsont.Object.mem "meta" Industry_result_meta.jsont ~enc:(fun (r : t) ->
+        r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -705,15 +700,15 @@ end
 
 module Mitigation_product_result = struct
   type t = {
-    meta : Http_method_result_meta.t;
+    meta : Industry_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Mitigation_product_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Http_method_result_meta.jsont
-         ~enc:(fun (r : t) -> r.meta)
+    |> Jsont.Object.mem "meta" Industry_result_meta.jsont ~enc:(fun (r : t) ->
+        r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -726,15 +721,15 @@ end
 
 module Vertical_result = struct
   type t = {
-    meta : Http_method_result_meta.t;
+    meta : Industry_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Vertical_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Http_method_result_meta.jsont
-         ~enc:(fun (r : t) -> r.meta)
+    |> Jsont.Object.mem "meta" Industry_result_meta.jsont ~enc:(fun (r : t) ->
+        r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Jsont.string))
@@ -765,11 +760,11 @@ let http_method ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Http_method_ip_version_item.to_string ip_version;
+             Industry_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Http_method_http_version_item.to_string http_version;
+             Industry_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
-             Http_method_mitigation_product_item.to_string mitigation_product;
+             Industry_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -798,11 +793,11 @@ let http_version ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Http_method_ip_version_item.to_string ip_version;
+             Industry_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "httpMethod"
-             Http_version_http_method_item.to_string http_method;
+             Industry_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
-             Http_method_mitigation_product_item.to_string mitigation_product;
+             Industry_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -829,13 +824,13 @@ let industry ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Http_method_ip_version_item.to_string ip_version;
+             Industry_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Http_method_http_version_item.to_string http_version;
+             Industry_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "httpMethod"
-             Http_version_http_method_item.to_string http_method;
+             Industry_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
-             Http_method_mitigation_product_item.to_string mitigation_product;
+             Industry_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -864,11 +859,11 @@ let ip_version ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Http_method_http_version_item.to_string http_version;
+             Industry_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "httpMethod"
-             Http_version_http_method_item.to_string http_method;
+             Industry_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
-             Http_method_mitigation_product_item.to_string mitigation_product;
+             Industry_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -897,13 +892,13 @@ let managed_rules ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Http_method_ip_version_item.to_string ip_version;
+             Industry_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Http_method_http_version_item.to_string http_version;
+             Industry_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "httpMethod"
-             Http_version_http_method_item.to_string http_method;
+             Industry_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
-             Http_method_mitigation_product_item.to_string mitigation_product;
+             Industry_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -934,11 +929,11 @@ let mitigation_product ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Http_method_ip_version_item.to_string ip_version;
+             Industry_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Http_method_http_version_item.to_string http_version;
+             Industry_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "httpMethod"
-             Http_version_http_method_item.to_string http_method;
+             Industry_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -967,13 +962,13 @@ let vertical ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Http_method_ip_version_item.to_string ip_version;
+             Industry_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Http_method_http_version_item.to_string http_version;
+             Industry_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "httpMethod"
-             Http_version_http_method_item.to_string http_method;
+             Industry_http_method_item.to_string http_method;
            Cloudflare_runtime.Query.opt_list "mitigationProduct"
-             Http_method_mitigation_product_item.to_string mitigation_product;
+             Industry_mitigation_product_item.to_string mitigation_product;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;

@@ -117,7 +117,7 @@ let () =
        ());
   (* Clear its comment: null, not left out *)
   show "dns clear comment"
-    (Dns.edit ~zone_id:"z" ~dns_record_id:"r" ~body:(Dns.Dns_record_patch.make ~comment:None ~type_:(A (Dns.A_record.make ())) ()) ());
+    (Dns.edit ~zone_id:"z" ~dns_record_id:"r" ~body:{ (Dns.Dns_record_patch.make ~type_:(A (Dns.A_record.make ())) ()) with comment = Some None } ());
   show "zone setting"
     (Settings.edit ~zone_id:"z" ~setting_id:"always_online"
        ~body:(With_value (Settings.Zone_settings_single_request_with_value.make ~value:(Always_online_value On) ()))

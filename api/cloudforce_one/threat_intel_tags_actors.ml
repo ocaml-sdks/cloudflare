@@ -30,7 +30,7 @@ module List_response_pagination = struct
     { page; page_size; total_count; total_pages }
 end
 
-module List_response_tags_item_active_duration_annotated_tlp = struct
+module List_response_tags_item_priority_annotated_tlp = struct
   type t =
     | Red
     | Amber
@@ -62,13 +62,13 @@ module List_response_tags_item_active_duration_annotated_tlp = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_response_tags_item_active_duration_annotated_tlp"
+    Jsont.map ~kind:"List_response_tags_item_priority_annotated_tlp"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_response_tags_item_active_duration_annotated = struct
   type t = {
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : string;
   }
 
@@ -76,8 +76,7 @@ module List_response_tags_item_active_duration_annotated = struct
     Jsont.Object.map ~kind:"List_response_tags_item_active_duration_annotated"
       (fun tlp value -> { tlp; value })
     |> Jsont.Object.mem "tlp"
-         (Jsont.option
-            List_response_tags_item_active_duration_annotated_tlp.jsont)
+         (Jsont.option List_response_tags_item_priority_annotated_tlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -87,22 +86,21 @@ module List_response_tags_item_active_duration_annotated = struct
   let make ?tlp ~value () = { tlp; value }
 end
 
-module List_response_tags_item_actor_category_annotated = struct
+module List_response_tags_item_motive_annotated = struct
   type t = {
     confidence : float option;
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_response_tags_item_actor_category_annotated"
+    Jsont.Object.map ~kind:"List_response_tags_item_motive_annotated"
       (fun confidence tlp value -> { confidence; tlp; value })
     |> Jsont.Object.mem "confidence" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confidence)
     |> Jsont.Object.mem "tlp"
-         (Jsont.option
-            List_response_tags_item_active_duration_annotated_tlp.jsont)
+         (Jsont.option List_response_tags_item_priority_annotated_tlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -190,7 +188,7 @@ end
 
 module List_response_tags_item_external_references_annotated_item = struct
   type t = {
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : string;
   }
 
@@ -199,8 +197,7 @@ module List_response_tags_item_external_references_annotated_item = struct
       ~kind:"List_response_tags_item_external_references_annotated_item"
       (fun tlp value -> { tlp; value })
     |> Jsont.Object.mem "tlp"
-         (Jsont.option
-            List_response_tags_item_active_duration_annotated_tlp.jsont)
+         (Jsont.option List_response_tags_item_priority_annotated_tlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -213,7 +210,7 @@ end
 module List_response_tags_item_origin_country_iso_annotated = struct
   type t = {
     confidence : float option;
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : string option;
   }
 
@@ -225,8 +222,7 @@ module List_response_tags_item_origin_country_iso_annotated = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.confidence)
     |> Jsont.Object.mem "tlp"
-         (Jsont.option
-            List_response_tags_item_active_duration_annotated_tlp.jsont)
+         (Jsont.option List_response_tags_item_priority_annotated_tlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
@@ -238,7 +234,7 @@ end
 
 module List_response_tags_item_priority_annotated = struct
   type t = {
-    tlp : List_response_tags_item_active_duration_annotated_tlp.t option;
+    tlp : List_response_tags_item_priority_annotated_tlp.t option;
     value : float;
   }
 
@@ -246,8 +242,7 @@ module List_response_tags_item_priority_annotated = struct
     Jsont.Object.map ~kind:"List_response_tags_item_priority_annotated"
       (fun tlp value -> { tlp; value })
     |> Jsont.Object.mem "tlp"
-         (Jsont.option
-            List_response_tags_item_active_duration_annotated_tlp.jsont)
+         (Jsont.option List_response_tags_item_priority_annotated_tlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -300,13 +295,13 @@ module List_response_tags_item = struct
       List_response_tags_item_active_duration_annotated.t option;
     actor_category : string option;
     actor_category_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+      List_response_tags_item_motive_annotated.t option;
     alias_group_names : string list option;
     alias_group_names_internal : string list option;
     aliases : List_response_tags_item_aliases_item.t list option;
     attribution_organization : string option;
     attribution_organization_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+      List_response_tags_item_motive_annotated.t option;
     category_name : string option;
     category_uuid : string option;
     confidence : int option;
@@ -322,11 +317,9 @@ module List_response_tags_item = struct
     internal_description : string option;
     last_seen : string option;
     motive : string option;
-    motive_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+    motive_annotated : List_response_tags_item_motive_annotated.t option;
     opsec_level : string option;
-    opsec_level_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+    opsec_level_annotated : List_response_tags_item_motive_annotated.t option;
     origin_country_iso : string option;
     origin_country_iso_annotated :
       List_response_tags_item_origin_country_iso_annotated.t option;
@@ -335,7 +328,7 @@ module List_response_tags_item = struct
     properties : Jsont.json option;
     sophistication_level : string option;
     sophistication_level_annotated :
-      List_response_tags_item_actor_category_annotated.t option;
+      List_response_tags_item_motive_annotated.t option;
     tlp : List_response_tags_item_tlp.t option;
     updated_at : string option;
     uuid : string;
@@ -434,7 +427,7 @@ module List_response_tags_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.actor_category)
     |> Jsont.Object.mem "actorCategory_annotated"
-         (Jsont.option List_response_tags_item_actor_category_annotated.jsont)
+         (Jsont.option List_response_tags_item_motive_annotated.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.actor_category_annotated)
     |> Jsont.Object.mem "aliasGroupNames"
@@ -453,7 +446,7 @@ module List_response_tags_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attribution_organization)
     |> Jsont.Object.mem "attributionOrganization_annotated"
-         (Jsont.option List_response_tags_item_actor_category_annotated.jsont)
+         (Jsont.option List_response_tags_item_motive_annotated.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attribution_organization_annotated)
     |> Jsont.Object.mem "categoryName" (Jsont.option Jsont.string)
@@ -503,14 +496,14 @@ module List_response_tags_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.motive)
     |> Jsont.Object.mem "motive_annotated"
-         (Jsont.option List_response_tags_item_actor_category_annotated.jsont)
+         (Jsont.option List_response_tags_item_motive_annotated.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.motive_annotated)
     |> Jsont.Object.mem "opsecLevel" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.opsec_level)
     |> Jsont.Object.mem "opsecLevel_annotated"
-         (Jsont.option List_response_tags_item_actor_category_annotated.jsont)
+         (Jsont.option List_response_tags_item_motive_annotated.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.opsec_level_annotated)
     |> Jsont.Object.mem "originCountryISO" (Jsont.option Jsont.string)
@@ -535,7 +528,7 @@ module List_response_tags_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sophistication_level)
     |> Jsont.Object.mem "sophisticationLevel_annotated"
-         (Jsont.option List_response_tags_item_actor_category_annotated.jsont)
+         (Jsont.option List_response_tags_item_motive_annotated.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.sophistication_level_annotated)
     |> Jsont.Object.mem "tlp" (Jsont.option List_response_tags_item_tlp.jsont)

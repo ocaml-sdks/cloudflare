@@ -45,15 +45,15 @@ module Get_response_matches_item_ai_verdict = struct
       ~enc:to_string Jsont.string
 end
 
-module Get_response_matches_item_match_details_item_quality = struct
+module Get_response_matches_item_quality = struct
   type t = High | Low | Other of string
 
   let of_string = function "high" -> High | "low" -> Low | s -> Other s
   let to_string = function High -> "high" | Low -> "low" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_response_matches_item_match_details_item_quality"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Get_response_matches_item_quality" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Get_response_matches_item_match_details_item = struct
@@ -63,7 +63,7 @@ module Get_response_matches_item_match_details_item = struct
     edit_distance : int option;
     match_category : string option;
     match_id : int;
-    quality : Get_response_matches_item_match_details_item_quality.t;
+    quality : Get_response_matches_item_quality.t;
     query_id : int;
     query_tag : string option;
   }
@@ -102,8 +102,7 @@ module Get_response_matches_item_match_details_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_category)
     |> Jsont.Object.mem "match_id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "quality"
-         Get_response_matches_item_match_details_item_quality.jsont
+    |> Jsont.Object.mem "quality" Get_response_matches_item_quality.jsont
          ~enc:(fun (r : t) -> r.quality)
     |> Jsont.Object.mem "query_id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.query_id)
@@ -150,7 +149,7 @@ module Get_response_matches_item = struct
     match_category : string option;
     match_details : Get_response_matches_item_match_details_item.t list option;
     public_scans : Get_response_matches_item_public_scans.t option;
-    quality : Get_response_matches_item_match_details_item_quality.t;
+    quality : Get_response_matches_item_quality.t;
     registrar : string option;
     scan_status : string;
     scan_submission_id : int option;
@@ -217,8 +216,7 @@ module Get_response_matches_item = struct
     |> Jsont.Object.mem "public_scans"
          (Jsont.option Get_response_matches_item_public_scans.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.public_scans)
-    |> Jsont.Object.mem "quality"
-         Get_response_matches_item_match_details_item_quality.jsont
+    |> Jsont.Object.mem "quality" Get_response_matches_item_quality.jsont
          ~enc:(fun (r : t) -> r.quality)
     |> Jsont.Object.mem "registrar" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.registrar)

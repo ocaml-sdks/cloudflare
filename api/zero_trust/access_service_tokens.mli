@@ -171,7 +171,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
 Example: [{"environment":"production"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -183,7 +183,7 @@ Example: [{"environment":"production"}].
     ?enabled:bool ->
     name:string ->
     ?previous_client_secret_expires_at:Ptime.t ->
-    ?tags:string Cloudflare_runtime.String_map.t option ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -216,7 +216,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
 Example: [{"environment":"production"}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -228,7 +228,7 @@ Example: [{"environment":"production"}].
     ?enabled:bool ->
     ?name:string ->
     ?previous_client_secret_expires_at:Ptime.t ->
-    ?tags:string Cloudflare_runtime.String_map.t option ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

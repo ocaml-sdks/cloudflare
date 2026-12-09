@@ -194,7 +194,7 @@ module Set_topup_config_result_with_amount_and_status_and_threshold = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~amount ~status ~threshold () = { amount; status; threshold }
+  let make ~amount ~threshold () = { amount; status = "configured"; threshold }
 end
 
 module Set_topup_config_result_with_client_secret = struct
@@ -224,8 +224,14 @@ module Set_topup_config_result_with_client_secret = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~amount ~client_secret ~setup_intent_id ~status ~threshold () =
-    { amount; client_secret; setup_intent_id; status; threshold }
+  let make ~amount ~client_secret ~setup_intent_id ~threshold () =
+    {
+      amount;
+      client_secret;
+      setup_intent_id;
+      status = "requires_action";
+      threshold;
+    }
 end
 
 module Set_topup_config_result = struct

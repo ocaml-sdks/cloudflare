@@ -20,13 +20,15 @@ module Query_preview : sig
 
 To view the full list of variables, look at the [cfWaitingRoom] object described under the [json_response_enabled] property in other Waiting Room API calls.
 
-Example: [{{#waitTimeKnown}} {{waitTime}} mins {{/waitTimeKnown}} {{^waitTimeKnown}} Queue all enabled {{/waitTimeKnown}}]. *)
+Example: [{{#waitTimeKnown}} {{waitTime}} mins {{/waitTimeKnown}} {{^waitTimeKnown}} Queue all enabled {{/waitTimeKnown}}].
+
+Default: [""]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : custom_html:string -> unit -> t
+  val make : ?custom_html:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

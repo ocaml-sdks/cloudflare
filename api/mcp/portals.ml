@@ -161,7 +161,7 @@ end
 
 module Account_tool_call_analytics_result = Tool_call_analytics_result
 
-module List_result_item_code_mode = struct
+module Create_body_code_mode = struct
   type t = Off | Opt_in | Default_on | Enforced | Other of string
 
   let of_string = function
@@ -179,23 +179,22 @@ module List_result_item_code_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_code_mode" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Create_body_code_mode" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module List_result_item_servers_item_auth_config_summary_auth_mode = struct
+module Create_result_servers_item_auth_config_summary_auth_mode = struct
   type t = Dcr | Manual | Other of string
 
   let of_string = function "dcr" -> Dcr | "manual" -> Manual | s -> Other s
   let to_string = function Dcr -> "dcr" | Manual -> "manual" | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"List_result_item_servers_item_auth_config_summary_auth_mode"
+    Jsont.map ~kind:"Create_result_servers_item_auth_config_summary_auth_mode"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_result_item_servers_item_auth_config_summary_config = struct
+module Create_result_servers_item_auth_config_summary_config = struct
   type t = {
     authorization_endpoint : string option;
     issuer : string option;
@@ -206,7 +205,7 @@ module List_result_item_servers_item_auth_config_summary_config = struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:"List_result_item_servers_item_auth_config_summary_config"
+      ~kind:"Create_result_servers_item_auth_config_summary_config"
       (fun
         authorization_endpoint
         issuer
@@ -249,8 +248,7 @@ module List_result_item_servers_item_auth_config_summary_config = struct
     }
 end
 
-module List_result_item_servers_item_auth_config_summary_registration_info =
-struct
+module Create_result_servers_item_auth_config_summary_registration_info = struct
   type t = {
     client_id : string option;
     redirect_uris : string list option;
@@ -260,8 +258,7 @@ struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:
-        "List_result_item_servers_item_auth_config_summary_registration_info"
+      ~kind:"Create_result_servers_item_auth_config_summary_registration_info"
       (fun client_id redirect_uris scope token_endpoint_auth_method ->
         { client_id; redirect_uris; scope; token_endpoint_auth_method })
     |> Jsont.Object.mem "client_id" (Jsont.option Jsont.string)
@@ -283,20 +280,19 @@ struct
     { client_id; redirect_uris; scope; token_endpoint_auth_method }
 end
 
-module List_result_item_servers_item_auth_config_summary = struct
+module Create_result_servers_item_auth_config_summary = struct
   type t = {
     auth_mode :
-      List_result_item_servers_item_auth_config_summary_auth_mode.t option;
+      Create_result_servers_item_auth_config_summary_auth_mode.t option;
     client_secret_version : float option;
-    config : List_result_item_servers_item_auth_config_summary_config.t option;
+    config : Create_result_servers_item_auth_config_summary_config.t option;
     has_client_secret : bool option;
     registration_info :
-      List_result_item_servers_item_auth_config_summary_registration_info.t
-      option;
+      Create_result_servers_item_auth_config_summary_registration_info.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_servers_item_auth_config_summary"
+    Jsont.Object.map ~kind:"Create_result_servers_item_auth_config_summary"
       (fun
         auth_mode
         client_secret_version
@@ -313,7 +309,7 @@ module List_result_item_servers_item_auth_config_summary = struct
         })
     |> Jsont.Object.mem "auth_mode"
          (Jsont.option
-            List_result_item_servers_item_auth_config_summary_auth_mode.jsont)
+            Create_result_servers_item_auth_config_summary_auth_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auth_mode)
     |> Jsont.Object.mem "client_secret_version" (Jsont.option Jsont.number)
@@ -321,7 +317,7 @@ module List_result_item_servers_item_auth_config_summary = struct
          ~enc:(fun (r : t) -> r.client_secret_version)
     |> Jsont.Object.mem "config"
          (Jsont.option
-            List_result_item_servers_item_auth_config_summary_config.jsont)
+            Create_result_servers_item_auth_config_summary_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "has_client_secret" (Jsont.option Jsont.bool)
@@ -329,7 +325,7 @@ module List_result_item_servers_item_auth_config_summary = struct
          ~enc:(fun (r : t) -> r.has_client_secret)
     |> Jsont.Object.mem "registration_info"
          (Jsont.option
-            List_result_item_servers_item_auth_config_summary_registration_info
+            Create_result_servers_item_auth_config_summary_registration_info
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.registration_info)
@@ -346,7 +342,7 @@ module List_result_item_servers_item_auth_config_summary = struct
     }
 end
 
-module List_result_item_servers_item_auth_type = struct
+module Create_result_servers_item_auth_type = struct
   type t = Oauth | Bearer | Unauthenticated | Other of string
 
   let of_string = function
@@ -362,11 +358,11 @@ module List_result_item_servers_item_auth_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_servers_item_auth_type" ~dec:of_string
+    Jsont.map ~kind:"Create_result_servers_item_auth_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_result_item_servers_item_authentication_status = struct
+module Create_result_servers_item_authentication_status = struct
   type t =
     | Not_required
     | Required
@@ -392,11 +388,11 @@ module List_result_item_servers_item_authentication_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_servers_item_authentication_status"
+    Jsont.map ~kind:"Create_result_servers_item_authentication_status"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_result_item_servers_item_error_details = struct
+module Create_result_servers_item_error_details = struct
   type t = {
     cause : string option;
     is_upstream : bool option;
@@ -406,7 +402,7 @@ module List_result_item_servers_item_error_details = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_servers_item_error_details"
+    Jsont.Object.map ~kind:"Create_result_servers_item_error_details"
       (fun cause is_upstream mcp_code retryable status_code ->
         { cause; is_upstream; mcp_code; retryable; status_code })
     |> Jsont.Object.mem "cause" (Jsont.option Jsont.string)
@@ -430,7 +426,7 @@ module List_result_item_servers_item_error_details = struct
     { cause; is_upstream; mcp_code; retryable; status_code }
 end
 
-module List_result_item_servers_item_status = struct
+module Create_result_servers_item_status = struct
   type t = Waiting | Ready | Stale | Error | Other of string
 
   let of_string = function
@@ -448,11 +444,11 @@ module List_result_item_servers_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_servers_item_status" ~dec:of_string
+    Jsont.map ~kind:"Create_result_servers_item_status" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_result_item_servers_item_updated_prompts_item = struct
+module List_result_item_servers_item_updated_tools_item = struct
   type t = {
     enabled : bool option;
     name : string;
@@ -465,7 +461,7 @@ module List_result_item_servers_item_updated_prompts_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_servers_item_updated_prompts_item"
+    Jsont.Object.map ~kind:"List_result_item_servers_item_updated_tools_item"
       (fun
         enabled
         name
@@ -525,19 +521,19 @@ module List_result_item_servers_item_updated_prompts_item = struct
     }
 end
 
-module List_result_item_servers_item = struct
+module Create_result_servers_item = struct
   type t = {
     auth_config_summary :
-      List_result_item_servers_item_auth_config_summary.t option;
-    auth_type : List_result_item_servers_item_auth_type.t;
+      Create_result_servers_item_auth_config_summary.t option;
+    auth_type : Create_result_servers_item_auth_type.t;
     authentication_status :
-      List_result_item_servers_item_authentication_status.t option;
+      Create_result_servers_item_authentication_status.t option;
     created_at : Ptime.t option;
     created_by : string option;
     default_disabled : bool option;
     description : string option;
     error : string option;
-    error_details : List_result_item_servers_item_error_details.t option;
+    error_details : Create_result_servers_item_error_details.t option;
     hostname : string;
     id : string;
     is_shared_oauth_callback_enabled : bool option;
@@ -551,16 +547,16 @@ module List_result_item_servers_item = struct
     registered_at : Ptime.t option;
     secure_web_gateway : bool option;
     server_id : string;
-    status : List_result_item_servers_item_status.t option;
+    status : Create_result_servers_item_status.t option;
     tools : Jsont.json list;
     updated_prompts :
-      List_result_item_servers_item_updated_prompts_item.t list option;
+      List_result_item_servers_item_updated_tools_item.t list option;
     updated_tools :
-      List_result_item_servers_item_updated_prompts_item.t list option;
+      List_result_item_servers_item_updated_tools_item.t list option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_servers_item"
+    Jsont.Object.map ~kind:"Create_result_servers_item"
       (fun
         auth_config_summary
         auth_type
@@ -618,14 +614,13 @@ module List_result_item_servers_item = struct
           updated_tools;
         })
     |> Jsont.Object.mem "auth_config_summary"
-         (Jsont.option List_result_item_servers_item_auth_config_summary.jsont)
+         (Jsont.option Create_result_servers_item_auth_config_summary.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auth_config_summary)
-    |> Jsont.Object.mem "auth_type"
-         List_result_item_servers_item_auth_type.jsont ~enc:(fun (r : t) ->
-           r.auth_type)
+    |> Jsont.Object.mem "auth_type" Create_result_servers_item_auth_type.jsont
+         ~enc:(fun (r : t) -> r.auth_type)
     |> Jsont.Object.mem "authentication_status"
-         (Jsont.option List_result_item_servers_item_authentication_status.jsont)
+         (Jsont.option Create_result_servers_item_authentication_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authentication_status)
     |> Jsont.Object.mem "created_at"
@@ -645,7 +640,7 @@ module List_result_item_servers_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error)
     |> Jsont.Object.mem "error_details"
-         (Jsont.option List_result_item_servers_item_error_details.jsont)
+         (Jsont.option Create_result_servers_item_error_details.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.error_details)
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -690,7 +685,7 @@ module List_result_item_servers_item = struct
     |> Jsont.Object.mem "server_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.server_id)
     |> Jsont.Object.mem "status"
-         (Jsont.option List_result_item_servers_item_status.jsont)
+         (Jsont.option Create_result_servers_item_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "tools"
@@ -699,12 +694,12 @@ module List_result_item_servers_item = struct
          ~enc:(fun (r : t) -> r.tools)
     |> Jsont.Object.mem "updated_prompts"
          (Jsont.option
-            (Jsont.list List_result_item_servers_item_updated_prompts_item.jsont))
+            (Jsont.list List_result_item_servers_item_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_prompts)
     |> Jsont.Object.mem "updated_tools"
          (Jsont.option
-            (Jsont.list List_result_item_servers_item_updated_prompts_item.jsont))
+            (Jsont.list List_result_item_servers_item_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -748,7 +743,7 @@ end
 module List_result_item = struct
   type t = {
     allow_code_mode : bool option;
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
     created_at : Ptime.t option;
     created_by : string option;
     description : string option;
@@ -758,7 +753,7 @@ module List_result_item = struct
     modified_by : string option;
     name : string;
     secure_web_gateway : bool option;
-    servers : List_result_item_servers_item.t list;
+    servers : Create_result_servers_item.t list;
   }
 
   let jsont =
@@ -794,8 +789,7 @@ module List_result_item = struct
     |> Jsont.Object.mem "allow_code_mode" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_code_mode)
-    |> Jsont.Object.mem "code_mode"
-         (Jsont.option List_result_item_code_mode.jsont)
+    |> Jsont.Object.mem "code_mode" (Jsont.option Create_body_code_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_mode)
     |> Jsont.Object.mem "created_at"
@@ -826,7 +820,7 @@ module List_result_item = struct
          ~enc:(fun (r : t) -> r.secure_web_gateway)
     |> Jsont.Object.mem "servers"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_item_servers_item.jsont))
+            (Jsont.list Create_result_servers_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.servers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -850,7 +844,7 @@ module List_result_item = struct
     }
 end
 
-module Create_body_servers_item_updated_prompts_item = struct
+module Create_body_servers_item_updated_tools_item = struct
   type t = {
     alias : string option;
     description : string option;
@@ -859,7 +853,7 @@ module Create_body_servers_item_updated_prompts_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_servers_item_updated_prompts_item"
+    Jsont.Object.map ~kind:"Create_body_servers_item_updated_tools_item"
       (fun alias description enabled name ->
         { alias; description; enabled; name })
     |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
@@ -884,9 +878,8 @@ module Create_body_servers_item = struct
     default_disabled : bool option;
     on_behalf : bool option;
     server_id : string;
-    updated_prompts :
-      Create_body_servers_item_updated_prompts_item.t list option;
-    updated_tools : Create_body_servers_item_updated_prompts_item.t list option;
+    updated_prompts : Create_body_servers_item_updated_tools_item.t list option;
+    updated_tools : Create_body_servers_item_updated_tools_item.t list option;
   }
 
   let jsont =
@@ -909,12 +902,12 @@ module Create_body_servers_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.server_id)
     |> Jsont.Object.mem "updated_prompts"
          (Jsont.option
-            (Jsont.list Create_body_servers_item_updated_prompts_item.jsont))
+            (Jsont.list Create_body_servers_item_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_prompts)
     |> Jsont.Object.mem "updated_tools"
          (Jsont.option
-            (Jsont.list Create_body_servers_item_updated_prompts_item.jsont))
+            (Jsont.list Create_body_servers_item_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -927,7 +920,7 @@ end
 module Create_body = struct
   type t = {
     allow_code_mode : bool option;
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
     description : string option;
     hostname : string;
     id : string;
@@ -961,8 +954,7 @@ module Create_body = struct
     |> Jsont.Object.mem "allow_code_mode" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_code_mode)
-    |> Jsont.Object.mem "code_mode"
-         (Jsont.option List_result_item_code_mode.jsont)
+    |> Jsont.Object.mem "code_mode" (Jsont.option Create_body_code_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_mode)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1000,7 +992,7 @@ end
 module Create_result = struct
   type t = {
     allow_code_mode : bool option;
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
     created_at : Ptime.t option;
     created_by : string option;
     description : string option;
@@ -1010,7 +1002,7 @@ module Create_result = struct
     modified_by : string option;
     name : string;
     secure_web_gateway : bool option;
-    servers : List_result_item_servers_item.t list;
+    servers : Create_result_servers_item.t list;
   }
 
   let jsont =
@@ -1046,8 +1038,7 @@ module Create_result = struct
     |> Jsont.Object.mem "allow_code_mode" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_code_mode)
-    |> Jsont.Object.mem "code_mode"
-         (Jsont.option List_result_item_code_mode.jsont)
+    |> Jsont.Object.mem "code_mode" (Jsont.option Create_body_code_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_mode)
     |> Jsont.Object.mem "created_at"
@@ -1078,7 +1069,7 @@ module Create_result = struct
          ~enc:(fun (r : t) -> r.secure_web_gateway)
     |> Jsont.Object.mem "servers"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_item_servers_item.jsont))
+            (Jsont.list Create_result_servers_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.servers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1107,7 +1098,7 @@ module Read_result = Create_result
 module Update_body = struct
   type t = {
     allow_code_mode : bool option;
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
     description : string option;
     hostname : string option;
     name : string option;
@@ -1138,8 +1129,7 @@ module Update_body = struct
     |> Jsont.Object.mem "allow_code_mode" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_code_mode)
-    |> Jsont.Object.mem "code_mode"
-         (Jsont.option List_result_item_code_mode.jsont)
+    |> Jsont.Object.mem "code_mode" (Jsont.option Create_body_code_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_mode)
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -1178,7 +1168,7 @@ module Update_result = Create_result
 module Delete_result = struct
   type t = {
     allow_code_mode : bool option;
-    code_mode : List_result_item_code_mode.t option;
+    code_mode : Create_body_code_mode.t option;
     created_at : Ptime.t option;
     created_by : string option;
     description : string option;
@@ -1221,8 +1211,7 @@ module Delete_result = struct
     |> Jsont.Object.mem "allow_code_mode" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_code_mode)
-    |> Jsont.Object.mem "code_mode"
-         (Jsont.option List_result_item_code_mode.jsont)
+    |> Jsont.Object.mem "code_mode" (Jsont.option Create_body_code_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_mode)
     |> Jsont.Object.mem "created_at"

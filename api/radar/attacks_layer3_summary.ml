@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Bitrate_result_meta_confidence_info_annotations_item_data_source = struct
+module Vector_result_meta_confidence_info_annotations_item_data_source = struct
   type t =
     | ALL
     | AI_BOTS
@@ -89,11 +89,11 @@ module Bitrate_result_meta_confidence_info_annotations_item_data_source = struct
 
   let jsont =
     Jsont.map
-      ~kind:"Bitrate_result_meta_confidence_info_annotations_item_data_source"
+      ~kind:"Vector_result_meta_confidence_info_annotations_item_data_source"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Bitrate_result_meta_confidence_info_annotations_item_event_type = struct
+module Vector_result_meta_confidence_info_annotations_item_event_type = struct
   type t =
     | GENERAL
     | OUTAGE
@@ -120,18 +120,18 @@ module Bitrate_result_meta_confidence_info_annotations_item_event_type = struct
 
   let jsont =
     Jsont.map
-      ~kind:"Bitrate_result_meta_confidence_info_annotations_item_event_type"
+      ~kind:"Vector_result_meta_confidence_info_annotations_item_event_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Bitrate_result_meta_confidence_info_annotations_item = struct
+module Vector_result_meta_confidence_info_annotations_item = struct
   type t = {
     data_source :
-      Bitrate_result_meta_confidence_info_annotations_item_data_source.t;
+      Vector_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
     end_date : Ptime.t option;
     event_type :
-      Bitrate_result_meta_confidence_info_annotations_item_event_type.t;
+      Vector_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
     start_date : Ptime.t option;
@@ -139,8 +139,7 @@ module Bitrate_result_meta_confidence_info_annotations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Bitrate_result_meta_confidence_info_annotations_item"
+    Jsont.Object.map ~kind:"Vector_result_meta_confidence_info_annotations_item"
       (fun
         data_source
         description
@@ -162,7 +161,7 @@ module Bitrate_result_meta_confidence_info_annotations_item = struct
           tags;
         })
     |> Jsont.Object.mem "dataSource"
-         Bitrate_result_meta_confidence_info_annotations_item_data_source.jsont
+         Vector_result_meta_confidence_info_annotations_item_data_source.jsont
          ~enc:(fun (r : t) -> r.data_source)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -172,7 +171,7 @@ module Bitrate_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
-         Bitrate_result_meta_confidence_info_annotations_item_event_type.jsont
+         Vector_result_meta_confidence_info_annotations_item_event_type.jsont
          ~enc:(fun (r : t) -> r.event_type)
     |> Jsont.Object.mem "isInstantaneous"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -203,19 +202,19 @@ module Bitrate_result_meta_confidence_info_annotations_item = struct
     }
 end
 
-module Bitrate_result_meta_confidence_info = struct
+module Vector_result_meta_confidence_info = struct
   type t = {
-    annotations : Bitrate_result_meta_confidence_info_annotations_item.t list;
+    annotations : Vector_result_meta_confidence_info_annotations_item.t list;
     level : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bitrate_result_meta_confidence_info"
+    Jsont.Object.map ~kind:"Vector_result_meta_confidence_info"
       (fun annotations level -> { annotations; level })
     |> Jsont.Object.mem "annotations"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Bitrate_result_meta_confidence_info_annotations_item.jsont))
+               Vector_result_meta_confidence_info_annotations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -225,11 +224,11 @@ module Bitrate_result_meta_confidence_info = struct
   let make ~annotations ~level () = { annotations; level }
 end
 
-module Bitrate_result_meta_date_range_item = struct
+module Vector_result_meta_date_range_item = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bitrate_result_meta_date_range_item"
+    Jsont.Object.map ~kind:"Vector_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
     |> Jsont.Object.mem "endTime"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -244,7 +243,7 @@ module Bitrate_result_meta_date_range_item = struct
   let make ?end_time ?start_time () = { end_time; start_time }
 end
 
-module Bitrate_result_meta_normalization = struct
+module Vector_result_meta_normalization = struct
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -279,15 +278,15 @@ module Bitrate_result_meta_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bitrate_result_meta_normalization" ~dec:of_string
+    Jsont.map ~kind:"Vector_result_meta_normalization" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Bitrate_result_meta_units_item = struct
+module Vector_result_meta_units_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bitrate_result_meta_units_item" (fun name value ->
+    Jsont.Object.map ~kind:"Vector_result_meta_units_item" (fun name value ->
         { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -298,36 +297,36 @@ module Bitrate_result_meta_units_item = struct
   let make ~name ~value () = { name; value }
 end
 
-module Bitrate_result_meta = struct
+module Vector_result_meta = struct
   type t = {
-    confidence_info : Bitrate_result_meta_confidence_info.t;
-    date_range : Bitrate_result_meta_date_range_item.t list;
+    confidence_info : Vector_result_meta_confidence_info.t;
+    date_range : Vector_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Bitrate_result_meta_normalization.t;
-    units : Bitrate_result_meta_units_item.t list;
+    normalization : Vector_result_meta_normalization.t;
+    units : Vector_result_meta_units_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bitrate_result_meta"
+    Jsont.Object.map ~kind:"Vector_result_meta"
       (fun confidence_info date_range last_updated normalization units ->
         { confidence_info; date_range; last_updated; normalization; units })
     |> Jsont.Object.mem "confidenceInfo"
-         Bitrate_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
+         Vector_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
            r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Bitrate_result_meta_date_range_item.jsont))
+            (Jsont.list Vector_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization" Bitrate_result_meta_normalization.jsont
+    |> Jsont.Object.mem "normalization" Vector_result_meta_normalization.jsont
          ~enc:(fun (r : t) -> r.normalization)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Bitrate_result_meta_units_item.jsont))
+            (Jsont.list Vector_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -391,14 +390,14 @@ end
 
 module Bitrate_result = struct
   type t = {
-    meta : Bitrate_result_meta.t;
+    meta : Vector_result_meta.t;
     summary_0 : Bitrate_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Bitrate_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bitrate_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Vector_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Bitrate_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -407,18 +406,18 @@ module Bitrate_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Bitrate_ip_version_item = struct
+module Vector_ip_version_item = struct
   type t = Ipv4 | Ipv6 | Other of string
 
   let of_string = function "IPv4" -> Ipv4 | "IPv6" -> Ipv6 | s -> Other s
   let to_string = function Ipv4 -> "IPv4" | Ipv6 -> "IPv6" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bitrate_ip_version_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Vector_ip_version_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Bitrate_protocol_item = struct
+module Vector_protocol_item = struct
   type t = UDP | TCP | ICMP | GRE | Other of string
 
   let of_string = function
@@ -436,7 +435,7 @@ module Bitrate_protocol_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bitrate_protocol_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Vector_protocol_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -529,14 +528,14 @@ end
 
 module Duration_result = struct
   type t = {
-    meta : Bitrate_result_meta.t;
+    meta : Vector_result_meta.t;
     summary_0 : Duration_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Duration_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bitrate_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Vector_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Duration_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -547,14 +546,14 @@ end
 
 module Industry_result = struct
   type t = {
-    meta : Bitrate_result_meta.t;
+    meta : Vector_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Industry_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bitrate_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Vector_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
@@ -583,14 +582,14 @@ end
 
 module Ip_version_result = struct
   type t = {
-    meta : Bitrate_result_meta.t;
+    meta : Vector_result_meta.t;
     summary_0 : Ip_version_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Ip_version_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bitrate_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Vector_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Ip_version_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -620,14 +619,14 @@ end
 
 module Protocol_result = struct
   type t = {
-    meta : Bitrate_result_meta.t;
+    meta : Vector_result_meta.t;
     summary_0 : Protocol_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Protocol_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bitrate_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Vector_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Protocol_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -638,14 +637,14 @@ end
 
 module Vector_result = struct
   type t = {
-    meta : Bitrate_result_meta.t;
+    meta : Vector_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Vector_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bitrate_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Vector_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
@@ -659,14 +658,14 @@ end
 
 module Vertical_result = struct
   type t = {
-    meta : Bitrate_result_meta.t;
+    meta : Vector_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Vertical_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bitrate_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Vector_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
@@ -695,9 +694,9 @@ let bitrate ?name ?date_range ?date_start ?date_end ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bitrate_ip_version_item.to_string ip_version;
+             Vector_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Bitrate_protocol_item.to_string protocol;
+             Vector_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -724,9 +723,9 @@ let duration ?name ?date_range ?date_start ?date_end ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bitrate_ip_version_item.to_string ip_version;
+             Vector_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Bitrate_protocol_item.to_string protocol;
+             Vector_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -753,9 +752,9 @@ let industry ?name ?date_range ?date_start ?date_end ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bitrate_ip_version_item.to_string ip_version;
+             Vector_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Bitrate_protocol_item.to_string protocol;
+             Vector_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
@@ -785,7 +784,7 @@ let ip_version ?name ?date_range ?date_start ?date_end ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Bitrate_protocol_item.to_string protocol;
+             Vector_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -812,7 +811,7 @@ let protocol ?name ?date_range ?date_start ?date_end ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bitrate_ip_version_item.to_string ip_version;
+             Vector_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -839,9 +838,9 @@ let vector ?name ?date_range ?date_start ?date_end ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bitrate_ip_version_item.to_string ip_version;
+             Vector_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Bitrate_protocol_item.to_string protocol;
+             Vector_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
@@ -870,9 +869,9 @@ let vertical ?name ?date_range ?date_start ?date_end ?location ?continent
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bitrate_ip_version_item.to_string ip_version;
+             Vector_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Bitrate_protocol_item.to_string protocol;
+             Vector_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "direction" Direction.to_string
              direction;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int

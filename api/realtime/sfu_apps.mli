@@ -18,7 +18,9 @@ Example: [2014-01-02T02:20:00Z]. *)
     name : string;
         (** A short description of a Realtime SFU app, not shown to end users.
 
-Example: [production-realtime-app]. *)
+Example: [production-realtime-app].
+
+Default: [""]. *)
     uid : string;
         (** A Cloudflare-generated unique identifier for a item.
 
@@ -31,7 +33,7 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
   val make :
     ?created:Ptime.t ->
     ?modified:Ptime.t ->
-    name:string ->
+    ?name:string ->
     uid:string ->
     unit ->
     t
@@ -68,7 +70,9 @@ Example: [2014-01-02T02:20:00Z]. *)
     name : string;
         (** A short description of a Realtime SFU app, not shown to end users.
 
-Example: [production-realtime-app]. *)
+Example: [production-realtime-app].
+
+Default: [""]. *)
     secret : string;
         (** Bearer token
 
@@ -85,7 +89,7 @@ Example: [2a95132c15732412d22c1476fa83f27a]. *)
   val make :
     ?created:Ptime.t ->
     ?modified:Ptime.t ->
-    name:string ->
+    ?name:string ->
     secret:string ->
     uid:string ->
     unit ->

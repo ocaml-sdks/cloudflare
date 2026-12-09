@@ -110,12 +110,11 @@ module Create_result_elements_item_Conditional = struct
   let make ~outputs ~properties () = { outputs; properties }
 end
 
-module Create_result_elements_item_Percentage_outputs_value = struct
+module Create_result_elements_item_End_outputs_value = struct
   type t = { element_id : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Create_result_elements_item_Percentage_outputs_value"
+    Jsont.Object.map ~kind:"Create_result_elements_item_End_outputs_value"
       (fun element_id -> { element_id })
     |> Jsont.Object.mem "elementId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.element_id)
@@ -127,7 +126,7 @@ end
 module Create_result_elements_item_Percentage = struct
   type t = {
     outputs :
-      Create_result_elements_item_Percentage_outputs_value.t
+      Create_result_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t;
   }
 
@@ -137,7 +136,7 @@ module Create_result_elements_item_Percentage = struct
     |> Jsont.Object.mem "outputs"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map
-               Create_result_elements_item_Percentage_outputs_value.jsont))
+               Create_result_elements_item_End_outputs_value.jsont))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.outputs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -269,7 +268,7 @@ end
 module Create_result_elements_item_End = struct
   type t = {
     outputs :
-      Create_result_elements_item_Percentage_outputs_value.t
+      Create_result_elements_item_End_outputs_value.t
       Cloudflare_runtime.String_map.t;
   }
 
@@ -279,7 +278,7 @@ module Create_result_elements_item_End = struct
     |> Jsont.Object.mem "outputs"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map
-               Create_result_elements_item_Percentage_outputs_value.jsont))
+               Create_result_elements_item_End_outputs_value.jsont))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.outputs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

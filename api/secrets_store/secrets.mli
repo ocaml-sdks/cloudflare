@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [scopes] parameter of {!val-list}. *)
-module Inheritable_scopes_item : sig
+module Scopes_item : sig
   type t =
     | Workers
     | Ai_gateway
@@ -65,7 +65,7 @@ Example: [2023-09-21T18:56:32.624632Z]. *)
     name : string;  (** The name of the secret.
 
 Example: [MY_API_KEY]. *)
-    scopes : Inheritable_scopes_item.t list option;
+    scopes : Scopes_item.t list option;
         (** The list of services that can use this secret, or null when the secret inherits its store's scopes. Set it to null in a patch to inherit again. An empty list lets no service use the secret.
 
 Example: [["workers","ai_gateway","dex","access","websearch"]]. *)
@@ -85,7 +85,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     ?id:string ->
     ?modified:Ptime.t ->
     name:string ->
-    ?scopes:Inheritable_scopes_item.t list ->
+    ?scopes:Scopes_item.t list ->
     status:Secret_status.t ->
     ?store_id:string ->
     unit ->
@@ -140,7 +140,7 @@ Example: [info about my secret]. *)
     name : string;  (** The name of the secret.
 
 Example: [MY_API_KEY]. *)
-    scopes : Inheritable_scopes_item.t list option;
+    scopes : Scopes_item.t list option;
         (** The list of services that can use this secret. Omit it on create or duplicate to inherit the store's scopes. An empty list lets no service use the secret.
 
 Example: [["workers","ai_gateway","dex","access","websearch"]]. *)
@@ -156,7 +156,7 @@ Example: [api-token-secret-123]. *)
   val make :
     ?comment:string ->
     name:string ->
-    ?scopes:Inheritable_scopes_item.t list ->
+    ?scopes:Scopes_item.t list ->
     value:string ->
     unit ->
     t
@@ -186,12 +186,12 @@ module Patch_secret_object : sig
         (** Freeform text describing the secret.
 
 Example: [info about my secret]. *)
-    scopes : Inheritable_scopes_item.t list option option;
+    scopes : Scopes_item.t list option option;
         (** The list of services that can use this secret, or null when the secret inherits its store's scopes. Set it to null in a patch to inherit again. An empty list lets no service use the secret.
 
 Example: [["workers","ai_gateway","dex","access","websearch"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with scopes = Some None }]. *)
     value : string option;
         (** The value of the secret. Maximum 64 KiB (65,536 bytes). Note that this is 'write only' - the API never returns this value; it exists only to create or modify secrets.
 
@@ -202,11 +202,7 @@ Example: [api-token-secret-123]. *)
   (** JSON codec. *)
 
   val make :
-    ?comment:string ->
-    ?scopes:Inheritable_scopes_item.t list option ->
-    ?value:string ->
-    unit ->
-    t
+    ?comment:string -> ?scopes:Scopes_item.t list -> ?value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -220,7 +216,7 @@ Example: [info about my secret]. *)
     name : string;  (** The name of the secret.
 
 Example: [MY_API_KEY]. *)
-    scopes : Inheritable_scopes_item.t list option;
+    scopes : Scopes_item.t list option;
         (** The list of services that can use this secret. Omit it on create or duplicate to inherit the store's scopes. An empty list lets no service use the secret.
 
 Example: [["workers","ai_gateway","dex","access","websearch"]]. *)
@@ -230,11 +226,7 @@ Example: [["workers","ai_gateway","dex","access","websearch"]]. *)
   (** JSON codec. *)
 
   val make :
-    ?comment:string ->
-    name:string ->
-    ?scopes:Inheritable_scopes_item.t list ->
-    unit ->
-    t
+    ?comment:string -> name:string -> ?scopes:Scopes_item.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -250,7 +242,7 @@ val list :
   ?per_page:int ->
   ?search:string ->
   ?order:List_order.t ->
-  ?scopes:Inheritable_scopes_item.t list ->
+  ?scopes:Scopes_item.t list ->
   unit ->
   Secret_object.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List store secrets.

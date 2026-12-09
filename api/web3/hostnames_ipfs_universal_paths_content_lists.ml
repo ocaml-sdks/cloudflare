@@ -87,7 +87,7 @@ module Content_list_update_request = struct
          ~enc:(fun (r : t) -> r.entries)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~entries () = { action; entries }
+  let make ~entries () = { action = "block"; entries }
 end
 
 let get ~zone_id ~identifier () =

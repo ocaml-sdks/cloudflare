@@ -27,8 +27,8 @@ end
 module List_response_indicators_item_sources_item : sig
   type t = {
     resource_id : string;
-    resource_type : string;
-    system : string;
+    resource_type : string;  (** Always ["article"]: [make] sets it. *)
+    system : string;  (** Always ["threat-signals"]: [make] sets it. *)
     title : string option;
         (** Threat Signals article title; null for historical provenance without a stored title. *)
   }
@@ -36,13 +36,7 @@ module List_response_indicators_item_sources_item : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    resource_id:string ->
-    resource_type:string ->
-    system:string ->
-    ?title:string ->
-    unit ->
-    t
+  val make : resource_id:string -> ?title:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

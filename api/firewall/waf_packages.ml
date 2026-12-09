@@ -223,14 +223,15 @@ module Anomaly_package = struct
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
-    |> Jsont.Object.mem "action_mode" Action_mode.jsont ~enc:(fun (r : t) ->
-        r.action_mode)
-    |> Jsont.Object.mem "sensitivity" Sensitivity.jsont ~enc:(fun (r : t) ->
-        r.sensitivity)
+    |> Jsont.Object.mem "action_mode" Action_mode.jsont
+         ~dec_absent:Action_mode.Challenge ~enc:(fun (r : t) -> r.action_mode)
+    |> Jsont.Object.mem "sensitivity" Sensitivity.jsont
+         ~dec_absent:Sensitivity.High ~enc:(fun (r : t) -> r.sensitivity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(description = "") ?(detection_mode = "") ?(id = "") ?(name = "")
-      ?status ?(zone_id = "") ~action_mode ~sensitivity () =
+      ?status ?(zone_id = "") ?(action_mode = Action_mode.Challenge)
+      ?(sensitivity = Sensitivity.High) () =
     {
       description;
       detection_mode;

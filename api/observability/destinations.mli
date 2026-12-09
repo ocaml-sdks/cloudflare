@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [jobStatus] member of {!List_result_item_configuration.t}. *)
-module List_result_item_configuration_job_status : sig
+(** Type of the [jobStatus] member of {!Create_result_configuration.t}. *)
+module Create_result_configuration_job_status : sig
   type t = {
     error_message : string;
     last_complete : string;
@@ -25,12 +25,12 @@ module List_result_item_configuration_job_status : sig
 end
 
 (** Type of the [configuration] member of {!List_result_item.t}. *)
-module List_result_item_configuration : sig
+module Create_result_configuration : sig
   type t = {
     headers : string option Cloudflare_runtime.String_map.t;
-    job_status : List_result_item_configuration_job_status.t;
+    job_status : Create_result_configuration_job_status.t;
     logpush_dataset : string;
-    type_ : string;
+    type_ : string;  (** Always ["logpush"]: [make] sets it. *)
     url : string;
   }
 
@@ -39,9 +39,8 @@ module List_result_item_configuration : sig
 
   val make :
     headers:string option Cloudflare_runtime.String_map.t ->
-    job_status:List_result_item_configuration_job_status.t ->
+    job_status:Create_result_configuration_job_status.t ->
     logpush_dataset:string ->
-    type_:string ->
     url:string ->
     unit ->
     t
@@ -51,7 +50,7 @@ end
 (** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
-    configuration : List_result_item_configuration.t;
+    configuration : Create_result_configuration.t;
     enabled : bool;
     name : string;
     scripts : string list;
@@ -62,7 +61,7 @@ module List_result_item : sig
   (** JSON codec. *)
 
   val make :
-    configuration:List_result_item_configuration.t ->
+    configuration:Create_result_configuration.t ->
     enabled:bool ->
     name:string ->
     scripts:string list ->
@@ -111,7 +110,7 @@ module Create_body_configuration : sig
   type t = {
     headers : string Cloudflare_runtime.String_map.t;
     logpush_dataset : string;
-    type_ : string;
+    type_ : string;  (** Always ["logpush"]: [make] sets it. *)
     url : string;
   }
 
@@ -121,7 +120,6 @@ module Create_body_configuration : sig
   val make :
     headers:string Cloudflare_runtime.String_map.t ->
     logpush_dataset:string ->
-    type_:string ->
     url:string ->
     unit ->
     t
@@ -153,7 +151,7 @@ end
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
-    configuration : List_result_item_configuration.t;
+    configuration : Create_result_configuration.t;
     enabled : bool;
     name : string;
     scripts : string list;
@@ -164,7 +162,7 @@ module Create_result : sig
   (** JSON codec. *)
 
   val make :
-    configuration:List_result_item_configuration.t ->
+    configuration:Create_result_configuration.t ->
     enabled:bool ->
     name:string ->
     scripts:string list ->
@@ -182,7 +180,7 @@ module Update_body_configuration : sig
   type t = {
     headers : string option Cloudflare_runtime.String_map.t;
     replace_headers : bool option;
-    type_ : string;
+    type_ : string;  (** Always ["logpush"]: [make] sets it. *)
     url : string;
   }
 
@@ -192,7 +190,6 @@ module Update_body_configuration : sig
   val make :
     headers:string option Cloudflare_runtime.String_map.t ->
     ?replace_headers:bool ->
-    type_:string ->
     url:string ->
     unit ->
     t

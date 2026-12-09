@@ -32,12 +32,12 @@ module Get_result = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "value" Cache_reserve_value.jsont ~enc:(fun (r : t) ->
-        r.value)
+    |> Jsont.Object.mem "value" Cache_reserve_value.jsont
+         ~dec_absent:Cache_reserve_value.Off ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ?(value = Cache_reserve_value.Off) () =
+    { editable; id = "cache_reserve"; modified_on; value }
 end
 
 module Edit_body = struct
@@ -45,11 +45,11 @@ module Edit_body = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
-    |> Jsont.Object.mem "value" Cache_reserve_value.jsont ~enc:(fun (r : t) ->
-        r.value)
+    |> Jsont.Object.mem "value" Cache_reserve_value.jsont
+         ~dec_absent:Cache_reserve_value.Off ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~value () = { value }
+  let make ?(value = Cache_reserve_value.Off) () = { value }
 end
 
 module Edit_result = Get_result
@@ -103,8 +103,8 @@ module Status_result = struct
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ?modified_on ?end_ts ?start_ts ~state () =
-    { id; modified_on; end_ts; start_ts; state }
+  let make ?modified_on ?end_ts ?start_ts ~state () =
+    { id = "cache_reserve_clear"; modified_on; end_ts; start_ts; state }
 end
 
 module Clear_result = Status_result

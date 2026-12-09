@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [items] member of {!Get_response_properties_result_properties_priority.t}. *)
-module Get_response_properties_result_properties_priority_items : sig
+(** Type of the [items] member of {!Get_response_properties_result_properties_tlp.t}. *)
+module Get_response_properties_result_properties_tlp_items : sig
   type t = { type_ : string  (** Example: [string]. *) }
 
   val jsont : t Jsont.t
@@ -16,9 +16,9 @@ module Get_response_properties_result_properties_priority_items : sig
 end
 
 (** Type of the [priority] member of {!Get_response_properties_result_properties.t}. *)
-module Get_response_properties_result_properties_priority : sig
+module Get_response_properties_result_properties_tlp : sig
   type t = {
-    items : Get_response_properties_result_properties_priority_items.t;
+    items : Get_response_properties_result_properties_tlp_items.t;
     type_ : string;  (** Example: [array]. *)
   }
 
@@ -26,7 +26,7 @@ module Get_response_properties_result_properties_priority : sig
   (** JSON codec. *)
 
   val make :
-    items:Get_response_properties_result_properties_priority_items.t ->
+    items:Get_response_properties_result_properties_tlp_items.t ->
     type_:string ->
     unit ->
     t
@@ -70,22 +70,22 @@ end
 (** Type of the [properties] member of {!Get_response_properties_result.t}. *)
 module Get_response_properties_result_properties : sig
   type t = {
-    priority : Get_response_properties_result_properties_priority.t;
+    priority : Get_response_properties_result_properties_tlp.t;
     priority_token_surcharge :
       Get_response_properties_result_properties_priority_token_surcharge.t;
-    status : Get_response_properties_result_properties_priority.t;
-    tlp : Get_response_properties_result_properties_priority.t;
+    status : Get_response_properties_result_properties_tlp.t;
+    tlp : Get_response_properties_result_properties_tlp.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    priority:Get_response_properties_result_properties_priority.t ->
+    priority:Get_response_properties_result_properties_tlp.t ->
     priority_token_surcharge:
       Get_response_properties_result_properties_priority_token_surcharge.t ->
-    status:Get_response_properties_result_properties_priority.t ->
-    tlp:Get_response_properties_result_properties_priority.t ->
+    status:Get_response_properties_result_properties_tlp.t ->
+    tlp:Get_response_properties_result_properties_tlp.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

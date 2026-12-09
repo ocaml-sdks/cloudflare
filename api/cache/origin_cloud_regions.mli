@@ -59,7 +59,10 @@ module Origin_cloud_regions_list_result : sig
   type t = {
     editable : bool;
         (** Whether the setting can be modified by the current user. *)
-    id : string;  (** Example: [origin_public_cloud_region]. *)
+    id : string;
+        (** Example: [origin_public_cloud_region].
+
+Always ["origin_public_cloud_region"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Time the mapping set was last modified. Null when no mappings exist. *)
     value : Origin_cloud_region_entry.t list;
@@ -70,7 +73,6 @@ module Origin_cloud_regions_list_result : sig
 
   val make :
     editable:bool ->
-    id:string ->
     ?modified_on:Ptime.t ->
     value:Origin_cloud_region_entry.t list ->
     unit ->
@@ -131,7 +133,10 @@ module Origin_cloud_region_single_result : sig
   type t = {
     editable : bool;
         (** Whether the setting can be modified by the current user. *)
-    id : string;  (** Example: [origin_public_cloud_region]. *)
+    id : string;
+        (** Example: [origin_public_cloud_region].
+
+Always ["origin_public_cloud_region"]: [make] sets it. *)
     modified_on : Ptime.t option;  (** Time the mapping was last modified. *)
     value : Origin_cloud_region_entry.t;
         (** A single origin IP-to-cloud-region mapping. *)
@@ -142,7 +147,6 @@ module Origin_cloud_region_single_result : sig
 
   val make :
     editable:bool ->
-    id:string ->
     ?modified_on:Ptime.t ->
     value:Origin_cloud_region_entry.t ->
     unit ->
@@ -207,7 +211,10 @@ module Origin_cloud_region_batch_result : sig
   type t = {
     editable : bool;
         (** Whether the setting can be modified by the current user. *)
-    id : string;  (** Example: [origin_public_cloud_region]. *)
+    id : string;
+        (** Example: [origin_public_cloud_region].
+
+Always ["origin_public_cloud_region"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Time the mapping set was last modified. Null when no items were successfully applied. *)
     value : Origin_cloud_region_batch_result_value.t;
@@ -218,7 +225,6 @@ module Origin_cloud_region_batch_result : sig
 
   val make :
     editable:bool ->
-    id:string ->
     ?modified_on:Ptime.t ->
     value:Origin_cloud_region_batch_result_value.t ->
     unit ->

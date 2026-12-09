@@ -160,7 +160,8 @@ module Webhook_header_input = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~key ?value () = { key; value }
+  let make ~key ?value () =
+    { key; value = Stdlib.Option.map Stdlib.Option.some value }
 end
 
 module Create_webhook_request_status = struct

@@ -42,11 +42,13 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Origin_post_quantum_encryption_value.jsont
+         ~dec_absent:Origin_post_quantum_encryption_value.Supported
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on
+      ?(value = Origin_post_quantum_encryption_value.Supported) () =
+    { editable; id = "origin_pqe"; modified_on; value }
 end
 
 module Update_body = struct
@@ -55,10 +57,12 @@ module Update_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Update_body" (fun value -> { value })
     |> Jsont.Object.mem "value" Origin_post_quantum_encryption_value.jsont
+         ~dec_absent:Origin_post_quantum_encryption_value.Supported
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~value () = { value }
+  let make ?(value = Origin_post_quantum_encryption_value.Supported) () =
+    { value }
 end
 
 module Update_result = Get_result

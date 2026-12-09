@@ -523,7 +523,7 @@ module Delete_result = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.success)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~status ?success () = { status; success }
+  let make ?success () = { status = "ok"; success }
 end
 
 let list ~account_id ?per_page ?page ?search () =

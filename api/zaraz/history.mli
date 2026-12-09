@@ -298,7 +298,7 @@ module Load_rule_op : sig
   (** JSON codec. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Load_rule : sig
   type t = { id : string; match_ : string; op : Load_rule_op.t; value : string }
 
@@ -347,10 +347,10 @@ module Click_listener_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Click_listener_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["clickListener"]: [make] sets it. *)
     id : string;
     settings : Click_listener_rule_settings.t;
   }
@@ -358,12 +358,7 @@ module Click_listener_rule : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string ->
-    id:string ->
-    settings:Click_listener_rule_settings.t ->
-    unit ->
-    t
+  val make : id:string -> settings:Click_listener_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -378,15 +373,18 @@ module Timer_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Timer_rule : sig
-  type t = { action : string; id : string; settings : Timer_rule_settings.t }
+  type t = {
+    action : string;  (** Always ["timer"]: [make] sets it. *)
+    id : string;
+    settings : Timer_rule_settings.t;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string -> id:string -> settings:Timer_rule_settings.t -> unit -> t
+  val make : id:string -> settings:Timer_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -401,10 +399,10 @@ module Form_submission_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Form_submission_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["formSubmission"]: [make] sets it. *)
     id : string;
     settings : Form_submission_rule_settings.t;
   }
@@ -412,12 +410,7 @@ module Form_submission_rule : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string ->
-    id:string ->
-    settings:Form_submission_rule_settings.t ->
-    unit ->
-    t
+  val make : id:string -> settings:Form_submission_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -432,10 +425,10 @@ module Variable_match_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Variable_match_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["variableMatch"]: [make] sets it. *)
     id : string;
     settings : Variable_match_rule_settings.t;
   }
@@ -443,12 +436,7 @@ module Variable_match_rule : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string ->
-    id:string ->
-    settings:Variable_match_rule_settings.t ->
-    unit ->
-    t
+  val make : id:string -> settings:Variable_match_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -463,10 +451,10 @@ module Scroll_depth_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Scroll_depth_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["scrollDepth"]: [make] sets it. *)
     id : string;
     settings : Scroll_depth_rule_settings.t;
   }
@@ -474,12 +462,7 @@ module Scroll_depth_rule : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string ->
-    id:string ->
-    settings:Scroll_depth_rule_settings.t ->
-    unit ->
-    t
+  val make : id:string -> settings:Scroll_depth_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -494,10 +477,10 @@ module Element_visibility_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Element_visibility_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["elementVisibility"]: [make] sets it. *)
     id : string;
     settings : Element_visibility_rule_settings.t;
   }
@@ -506,16 +489,12 @@ module Element_visibility_rule : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
-    id:string ->
-    settings:Element_visibility_rule_settings.t ->
-    unit ->
-    t
+    id:string -> settings:Element_visibility_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [excludeRules] member of {!Zaraz_config_return_triggers_value.t}. *)
-module Zaraz_config_return_triggers_value_exclude_rules_item : sig
+module Zaraz_config_return_triggers_value_load_rules_item : sig
   type t =
     | Load_rule of Load_rule.t
     | Click_listener_rule of Click_listener_rule.t
@@ -534,10 +513,9 @@ end
 module Zaraz_config_return_triggers_value : sig
   type t = {
     description : string option;  (** Trigger description. *)
-    exclude_rules :
-      Zaraz_config_return_triggers_value_exclude_rules_item.t list;
+    exclude_rules : Zaraz_config_return_triggers_value_load_rules_item.t list;
         (** Rules defining when the trigger is not fired. *)
-    load_rules : Zaraz_config_return_triggers_value_exclude_rules_item.t list;
+    load_rules : Zaraz_config_return_triggers_value_load_rules_item.t list;
         (** Rules defining when the trigger is fired. *)
     name : string;  (** Trigger name. *)
     system : string option;
@@ -548,8 +526,8 @@ module Zaraz_config_return_triggers_value : sig
 
   val make :
     ?description:string ->
-    exclude_rules:Zaraz_config_return_triggers_value_exclude_rules_item.t list ->
-    load_rules:Zaraz_config_return_triggers_value_exclude_rules_item.t list ->
+    exclude_rules:Zaraz_config_return_triggers_value_load_rules_item.t list ->
+    load_rules:Zaraz_config_return_triggers_value_load_rules_item.t list ->
     name:string ->
     ?system:string ->
     unit ->
@@ -624,7 +602,7 @@ module Zaraz_config_return_variables_value : sig
 end
 
 (** Type of the [defaultFields] member of {!Zaraz_config_return_tools_value.t}. *)
-module Zaraz_config_return_tools_value_default_fields_value : sig
+module Zaraz_config_return_tools_value_settings_value : sig
   type t =
     | String of string
     | Bool of bool
@@ -703,7 +681,7 @@ module Zaraz_config_return_tools_value : sig
   type t = {
     blocking_triggers : string list;  (** List of blocking trigger IDs. *)
     default_fields :
-      Zaraz_config_return_tools_value_default_fields_value.t
+      Zaraz_config_return_tools_value_settings_value.t
       Cloudflare_runtime.String_map.t;
         (** Default fields for tool's actions. *)
     default_purpose : string option;  (** Default consent purpose ID. *)
@@ -727,7 +705,7 @@ module Zaraz_config_return_tools_value : sig
     permissions : string list;
         (** List of permissions granted to the component. *)
     settings :
-      Zaraz_config_return_tools_value_default_fields_value.t
+      Zaraz_config_return_tools_value_settings_value.t
       Cloudflare_runtime.String_map.t;
         (** Tool's settings. *)
     type_ : case;  (** The member [type] selects the case. *)
@@ -739,7 +717,7 @@ module Zaraz_config_return_tools_value : sig
   val make :
     blocking_triggers:string list ->
     default_fields:
-      Zaraz_config_return_tools_value_default_fields_value.t
+      Zaraz_config_return_tools_value_settings_value.t
       Cloudflare_runtime.String_map.t ->
     ?default_purpose:string ->
     enabled:bool ->
@@ -753,7 +731,7 @@ module Zaraz_config_return_tools_value : sig
     ?neo_events:Zaraz_config_return_tools_value_actions_value.t list ->
     permissions:string list ->
     settings:
-      Zaraz_config_return_tools_value_default_fields_value.t
+      Zaraz_config_return_tools_value_settings_value.t
       Cloudflare_runtime.String_map.t ->
     type_:case ->
     unit ->

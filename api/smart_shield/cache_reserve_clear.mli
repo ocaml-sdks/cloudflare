@@ -27,7 +27,9 @@ module Status_result : sig
     id : string;
         (** ID of the zone setting.
 
-Example: [cache_reserve_clear]. *)
+Example: [cache_reserve_clear].
+
+Always ["cache_reserve_clear"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
@@ -50,7 +52,6 @@ Example: [In-progress]. *)
   (** JSON codec. *)
 
   val make :
-    id:string ->
     ?modified_on:Ptime.t ->
     ?end_ts:Ptime.t ->
     ?start_ts:Ptime.t ->

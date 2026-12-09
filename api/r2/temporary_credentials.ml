@@ -152,12 +152,12 @@ module Temp_access_creds_request = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prefixes)
     |> Jsont.Object.mem "ttlSeconds"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         (Cloudflare_runtime.lenient 900. Jsont.number) ~dec_absent:900.
          ~enc:(fun (r : t) -> r.ttl_seconds)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?actions ~bucket ?objects ~parent_access_key_id ?permission ?prefixes
-      ~ttl_seconds () =
+      ?(ttl_seconds = 900.) () =
     {
       actions;
       bucket;

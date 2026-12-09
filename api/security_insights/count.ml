@@ -2,11 +2,11 @@
 
 [@@@warning "-30"]
 
-module By_class_result_item = struct
+module By_type_result_item = struct
   type t = { count : int option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"By_class_result_item" (fun count value ->
+    Jsont.Object.map ~kind:"By_type_result_item" (fun count value ->
         { count; value })
     |> Jsont.Object.mem "count" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -159,7 +159,7 @@ let by_class ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:[]
-            (Jsont.list By_class_result_item.jsont)))
+            (Jsont.list By_type_result_item.jsont)))
     ()
 
 let by_partner ~account_or_zone ~account_or_zone_id ~source () =
@@ -222,7 +222,7 @@ let by_severity ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:[]
-            (Jsont.list By_class_result_item.jsont)))
+            (Jsont.list By_type_result_item.jsont)))
     ()
 
 let by_type ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
@@ -267,5 +267,5 @@ let by_type ~account_or_zone ~account_or_zone_id ?dismissed ?issue_class
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:[]
-            (Jsont.list By_class_result_item.jsont)))
+            (Jsont.list By_type_result_item.jsont)))
     ()

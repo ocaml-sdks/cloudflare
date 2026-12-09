@@ -223,19 +223,14 @@ end
 module List_search_item_3 : sig
   type t = {
     field : List_search_item_3_field.t;
-    op : string;
+    op : string;  (** Always ["containsAny"]: [make] sets it. *)
     value : string list;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    field:List_search_item_3_field.t ->
-    op:string ->
-    value:string list ->
-    unit ->
-    t
+  val make : field:List_search_item_3_field.t -> value:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -274,7 +269,7 @@ end
 (** An alternative of {!List_search_item.t}. *)
 module List_search_item_4 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["killChain"]: [make] sets it. *)
     op : List_search_item_4_op.t;
     value : List_search_item_4_value.t;
   }
@@ -283,18 +278,14 @@ module List_search_item_4 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
-    op:List_search_item_4_op.t ->
-    value:List_search_item_4_value.t ->
-    unit ->
-    t
+    op:List_search_item_4_op.t -> value:List_search_item_4_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_search_item.t}. *)
 module List_search_item_5 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["killChain"]: [make] sets it. *)
     op : List_search_item_2_op.t;
     value : List_search_item_4_value.t list;
   }
@@ -303,7 +294,6 @@ module List_search_item_5 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:List_search_item_2_op.t ->
     value:List_search_item_4_value.t list ->
     unit ->
@@ -330,7 +320,7 @@ end
 (** An alternative of {!List_search_item.t}. *)
 module List_search_item_6 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["hasChildren"]: [make] sets it. *)
     op : List_search_item_4_op.t;
     value : List_search_item_6_value.t;
   }
@@ -339,18 +329,14 @@ module List_search_item_6 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
-    op:List_search_item_4_op.t ->
-    value:List_search_item_6_value.t ->
-    unit ->
-    t
+    op:List_search_item_4_op.t -> value:List_search_item_6_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!List_search_item.t}. *)
 module List_search_item_7 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["hasChildren"]: [make] sets it. *)
     op : List_search_item_2_op.t;
     value : List_search_item_6_value.t list;
   }
@@ -359,7 +345,6 @@ module List_search_item_7 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:List_search_item_2_op.t ->
     value:List_search_item_6_value.t list ->
     unit ->
@@ -560,24 +545,18 @@ end
 module Create_body_source : sig
   type t = {
     resource_id : string;
-    resource_type : string;
-    system : string;
+    resource_type : string;  (** Always ["article"]: [make] sets it. *)
+    system : string;  (** Always ["threat-signals"]: [make] sets it. *)
     title : string option option;
         (** Threat Signals article title; null for historical provenance without a stored title.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    resource_id:string ->
-    resource_type:string ->
-    system:string ->
-    ?title:string option ->
-    unit ->
-    t
+  val make : resource_id:string -> ?title:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -588,7 +567,7 @@ module Create_body : sig
     attacker : string option option;
         (** Example: [Flying Yeti].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attacker = Some None }]. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
@@ -615,7 +594,7 @@ module Create_body : sig
 
   val make :
     ?account_id:float ->
-    ?attacker:string option ->
+    ?attacker:string ->
     ?attacker_country:string ->
     category:string ->
     ?dataset_id:string ->
@@ -716,7 +695,7 @@ module Bulk_create_body_data_item : sig
     attacker : string option option;
         (** Example: [Flying Yeti].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attacker = Some None }]. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
@@ -741,7 +720,7 @@ module Bulk_create_body_data_item : sig
 
   val make :
     ?account_id:float ->
-    ?attacker:string option ->
+    ?attacker:string ->
     ?attacker_country:string ->
     category:string ->
     ?dataset_id:string ->
@@ -970,10 +949,10 @@ module Graphql_response : sig
 end
 
 (** Type of the [raw] member of {!Bulk_update_body_updates.t}. *)
-module Bulk_update_body_updates_raw : sig
+module Replace_body_raw : sig
   type t = {
     data : Jsont.json option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with data = Some None }]. *)
     source : string option;  (** Example: [example.com]. *)
     tlp : string option;  (** Example: [amber]. *)
   }
@@ -981,8 +960,7 @@ module Bulk_update_body_updates_raw : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?data:Jsont.json option -> ?source:string -> ?tlp:string -> unit -> t
+  val make : ?data:Jsont.json -> ?source:string -> ?tlp:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -992,7 +970,7 @@ module Bulk_update_body_updates : sig
     attacker : string option option;
         (** Example: [Flying Yeti].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attacker = Some None }]. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string option;  (** Example: [Domain Resolution]. *)
     created_at : Ptime.t option;  (** Example: [2025-12-19T00:00:00Z]. *)
@@ -1002,7 +980,7 @@ module Bulk_update_body_updates : sig
     indicator_type : string option;  (** Example: [domain]. *)
     insight : string option;
         (** Example: [This event indicates a potential phishing campaign]. *)
-    raw : Bulk_update_body_updates_raw.t option;
+    raw : Replace_body_raw.t option;
     target_country : string option;  (** Example: [US]. *)
     target_industry : string option;  (** Example: [Insurance]. *)
     tlp : string option;  (** Example: [amber]. *)
@@ -1012,7 +990,7 @@ module Bulk_update_body_updates : sig
   (** JSON codec. *)
 
   val make :
-    ?attacker:string option ->
+    ?attacker:string ->
     ?attacker_country:string ->
     ?category:string ->
     ?created_at:Ptime.t ->
@@ -1020,7 +998,7 @@ module Bulk_update_body_updates : sig
     ?indicator:string ->
     ?indicator_type:string ->
     ?insight:string ->
-    ?raw:Bulk_update_body_updates_raw.t ->
+    ?raw:Replace_body_raw.t ->
     ?target_country:string ->
     ?target_industry:string ->
     ?tlp:string ->
@@ -1097,7 +1075,7 @@ module Replace_body : sig
     attacker : string option option;
         (** Example: [Flying Yeti].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attacker = Some None }]. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string option;  (** Example: [Domain Resolution]. *)
     created_at : Ptime.t option;  (** Example: [2025-12-19T00:00:00Z]. *)
@@ -1111,7 +1089,7 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
     indicator : string option;  (** Example: [domain2.com]. *)
     indicator_type : string option;  (** Example: [domain]. *)
     insight : string option;  (** Example: [new insight]. *)
-    raw : Bulk_update_body_updates_raw.t option;
+    raw : Replace_body_raw.t option;
     target_country : string option;  (** Example: [US]. *)
     target_industry : string option;  (** Example: [Insurance]. *)
     tlp : string option;  (** Example: [amber]. *)
@@ -1121,7 +1099,7 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
   (** JSON codec. *)
 
   val make :
-    ?attacker:string option ->
+    ?attacker:string ->
     ?attacker_country:string ->
     ?category:string ->
     ?created_at:Ptime.t ->
@@ -1131,7 +1109,7 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
     ?indicator:string ->
     ?indicator_type:string ->
     ?insight:string ->
-    ?raw:Bulk_update_body_updates_raw.t ->
+    ?raw:Replace_body_raw.t ->
     ?target_country:string ->
     ?target_industry:string ->
     ?tlp:string ->

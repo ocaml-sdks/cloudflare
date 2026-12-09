@@ -1294,7 +1294,8 @@ module Cache_options = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cross_version_cache ~enabled () = { cross_version_cache; enabled }
+  let make ?cross_version_cache ?(enabled = false) () =
+    { cross_version_cache; enabled }
 end
 
 module Entrypoint_cache_options = struct
@@ -1330,7 +1331,7 @@ module Worker_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache ?state ~type_ () = { cache; state; type_ }
+  let make ?cache ?state () = { cache; state; type_ = "worker" }
 end
 
 module Export_storage = struct
@@ -1374,8 +1375,8 @@ module Durable_object_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?container ?state ~storage ~type_ () =
-    { container; state; storage; type_ }
+  let make ?container ?state ~storage () =
+    { container; state; storage; type_ = "durable-object" }
 end
 
 module Durable_object_deleted_export = struct
@@ -1390,7 +1391,7 @@ module Durable_object_deleted_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~state ~type_ () = { state; type_ }
+  let make () = { state = "deleted"; type_ = "durable-object" }
 end
 
 module Durable_object_renamed_export = struct
@@ -1408,7 +1409,8 @@ module Durable_object_renamed_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~renamed_to ~state ~type_ () = { renamed_to; state; type_ }
+  let make ~renamed_to () =
+    { renamed_to; state = "renamed"; type_ = "durable-object" }
 end
 
 module Durable_object_transferred_export = struct
@@ -1426,7 +1428,8 @@ module Durable_object_transferred_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~state ~transferred_to ~type_ () = { state; transferred_to; type_ }
+  let make ~transferred_to () =
+    { state = "transferred"; transferred_to; type_ = "durable-object" }
 end
 
 module Durable_object_expecting_transfer_export = struct
@@ -1456,8 +1459,14 @@ module Durable_object_expecting_transfer_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?container ~state ~storage ~transfer_from ~type_ () =
-    { container; state; storage; transfer_from; type_ }
+  let make ?container ~storage ~transfer_from () =
+    {
+      container;
+      state = "expecting-transfer";
+      storage;
+      transfer_from;
+      type_ = "durable-object";
+    }
 end
 
 module Export_config = struct
@@ -1748,7 +1757,7 @@ module Exports_reconciliation_transfer = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~class_ ~phase ~to_ () = { class_; phase; to_ }
+  let make ~class_ ~to_ () = { class_; phase = "committed"; to_ }
 end
 
 module Exports_reconciliation_warning = struct
@@ -1890,11 +1899,11 @@ module Limits = struct
   let make ?cpu_ms ?subrequests () = { cpu_ms; subrequests }
 end
 
-module Single_step_migrations_renamed_classes_item = struct
+module Migration_step_renamed_classes_item = struct
   type t = { from : string option; to_ : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Single_step_migrations_renamed_classes_item"
+    Jsont.Object.map ~kind:"Migration_step_renamed_classes_item"
       (fun from to_ -> { from; to_ })
     |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1907,7 +1916,7 @@ module Single_step_migrations_renamed_classes_item = struct
   let make ?from ?to_ () = { from; to_ }
 end
 
-module Single_step_migrations_transferred_classes_item = struct
+module Migration_step_transferred_classes_item = struct
   type t = {
     from : string option;
     from_script : string option;
@@ -1915,7 +1924,7 @@ module Single_step_migrations_transferred_classes_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Single_step_migrations_transferred_classes_item"
+    Jsont.Object.map ~kind:"Migration_step_transferred_classes_item"
       (fun from from_script to_ -> { from; from_script; to_ })
     |> Jsont.Object.mem "from" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1938,9 +1947,8 @@ module Single_step_migrations = struct
     deleted_classes : string list option;
     new_classes : string list option;
     new_sqlite_classes : string list option;
-    renamed_classes : Single_step_migrations_renamed_classes_item.t list option;
-    transferred_classes :
-      Single_step_migrations_transferred_classes_item.t list option;
+    renamed_classes : Migration_step_renamed_classes_item.t list option;
+    transferred_classes : Migration_step_transferred_classes_item.t list option;
   }
 
   let jsont =
@@ -1982,13 +1990,12 @@ module Single_step_migrations = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.new_sqlite_classes)
     |> Jsont.Object.mem "renamed_classes"
-         (Jsont.option
-            (Jsont.list Single_step_migrations_renamed_classes_item.jsont))
+         (Jsont.option (Jsont.list Migration_step_renamed_classes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.renamed_classes)
     |> Jsont.Object.mem "transferred_classes"
          (Jsont.option
-            (Jsont.list Single_step_migrations_transferred_classes_item.jsont))
+            (Jsont.list Migration_step_transferred_classes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transferred_classes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2011,9 +2018,8 @@ module Migration_step = struct
     deleted_classes : string list option;
     new_classes : string list option;
     new_sqlite_classes : string list option;
-    renamed_classes : Single_step_migrations_renamed_classes_item.t list option;
-    transferred_classes :
-      Single_step_migrations_transferred_classes_item.t list option;
+    renamed_classes : Migration_step_renamed_classes_item.t list option;
+    transferred_classes : Migration_step_transferred_classes_item.t list option;
   }
 
   let jsont =
@@ -2045,13 +2051,12 @@ module Migration_step = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.new_sqlite_classes)
     |> Jsont.Object.mem "renamed_classes"
-         (Jsont.option
-            (Jsont.list Single_step_migrations_renamed_classes_item.jsont))
+         (Jsont.option (Jsont.list Migration_step_renamed_classes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.renamed_classes)
     |> Jsont.Object.mem "transferred_classes"
          (Jsont.option
-            (Jsont.list Single_step_migrations_transferred_classes_item.jsont))
+            (Jsont.list Migration_step_transferred_classes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.transferred_classes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2159,7 +2164,12 @@ module Observability_2_agents = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled ?head_sampling_rate ?persist () =
-    { enabled; head_sampling_rate; persist }
+    {
+      enabled;
+      head_sampling_rate =
+        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
+      persist;
+    }
 end
 
 module Observability_2_issues = struct
@@ -2208,7 +2218,14 @@ module Observability_2_logs = struct
 
   let make ?destinations ~enabled ?head_sampling_rate ~invocation_logs ?persist
       () =
-    { destinations; enabled; head_sampling_rate; invocation_logs; persist }
+    {
+      destinations;
+      enabled;
+      head_sampling_rate =
+        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
+      invocation_logs;
+      persist;
+    }
 end
 
 module Observability_2_traces_propagation_policy = struct
@@ -2272,7 +2289,15 @@ module Observability_2_traces = struct
 
   let make ?destinations ?enabled ?head_sampling_rate ?persist
       ?propagation_policy () =
-    { destinations; enabled; head_sampling_rate; persist; propagation_policy }
+    {
+      destinations;
+      enabled;
+      head_sampling_rate =
+        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
+      persist;
+      propagation_policy =
+        Stdlib.Option.map Stdlib.Option.some propagation_policy;
+    }
 end
 
 module Observability_2 = struct
@@ -2336,13 +2361,14 @@ module Observability_2 = struct
   let make ?agents ~enabled ?head_sampling_rate ?issues ?logs
       ?redact_query_string ?traces () =
     {
-      agents;
+      agents = Stdlib.Option.map Stdlib.Option.some agents;
       enabled;
-      head_sampling_rate;
-      issues;
-      logs;
+      head_sampling_rate =
+        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
+      issues = Stdlib.Option.map Stdlib.Option.some issues;
+      logs = Stdlib.Option.map Stdlib.Option.some logs;
       redact_query_string;
-      traces;
+      traces = Stdlib.Option.map Stdlib.Option.some traces;
     }
 end
 
@@ -2357,7 +2383,7 @@ module Namespace_script_and_version_settings_item_placement_with_mode = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode () = { mode }
+  let make () = { mode = "smart" }
 end
 
 module Namespace_script_and_version_settings_item_placement_with_region = struct
@@ -2418,7 +2444,7 @@ struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode ~region () = { mode; region }
+  let make ~region () = { mode = "targeted"; region }
 end
 
 module
@@ -2437,7 +2463,7 @@ struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~hostname ~mode () = { hostname; mode }
+  let make ~hostname () = { hostname; mode = "targeted" }
 end
 
 module Namespace_script_and_version_settings_item_placement_with_host_and_mode =
@@ -2455,7 +2481,7 @@ struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~host ~mode () = { host; mode }
+  let make ~host () = { host; mode = "targeted" }
 end
 
 module Placement_target_with_region = struct
@@ -2551,7 +2577,7 @@ module Namespace_script_and_version_settings_item_placement_with_target = struct
          ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode ~target () = { mode; target }
+  let make ~target () = { mode = "targeted"; target }
 end
 
 module Namespace_script_and_version_settings_item_placement = struct

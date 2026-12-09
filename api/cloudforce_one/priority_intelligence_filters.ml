@@ -255,7 +255,7 @@ module Generate_result_branches_item_item_3 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~field ~value () = { field; op = "containsAny"; value }
 end
 
 module Generate_result_branches_item_item_4_op = struct
@@ -325,7 +325,7 @@ module Generate_result_branches_item_item_4 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "killChain"; op; value }
 end
 
 module Generate_result_branches_item_item_5 = struct
@@ -349,7 +349,7 @@ module Generate_result_branches_item_item_5 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "killChain"; op; value }
 end
 
 module Generate_result_branches_item_item_6_value = struct
@@ -420,7 +420,7 @@ module Generate_result_branches_item_item_6 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "hasChildren"; op; value }
 end
 
 module Generate_result_branches_item_item_7 = struct
@@ -444,7 +444,7 @@ module Generate_result_branches_item_item_7 = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~field ~op ~value () = { field; op; value }
+  let make ~op ~value () = { field = "hasChildren"; op; value }
 end
 
 module Generate_result_branches_item_item = struct

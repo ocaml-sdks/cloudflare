@@ -2,28 +2,28 @@
 
 [@@@warning "-30"]
 
-module List_result_item_dlp_with_action_action = struct
+module Create_body_dlp_with_action_action = struct
   type t = BLOCK | FLAG | Other of string
 
   let of_string = function "BLOCK" -> BLOCK | "FLAG" -> FLAG | s -> Other s
   let to_string = function BLOCK -> "BLOCK" | FLAG -> "FLAG" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_dlp_with_action_action" ~dec:of_string
+    Jsont.map ~kind:"Create_body_dlp_with_action_action" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_result_item_dlp_with_action = struct
+module Create_body_dlp_with_action = struct
   type t = {
-    action : List_result_item_dlp_with_action_action.t;
+    action : Create_body_dlp_with_action_action.t;
     enabled : bool;
     profiles : string list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_dlp_with_action"
+    Jsont.Object.map ~kind:"Create_body_dlp_with_action"
       (fun action enabled profiles -> { action; enabled; profiles })
-    |> Jsont.Object.mem "action" List_result_item_dlp_with_action_action.jsont
+    |> Jsont.Object.mem "action" Create_body_dlp_with_action_action.jsont
          ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
@@ -36,18 +36,18 @@ module List_result_item_dlp_with_action = struct
   let make ~action ~enabled ~profiles () = { action; enabled; profiles }
 end
 
-module List_result_item_dlp_with_policies_policies_item_action = struct
+module List_result_item_guardrails_prompt_p1 = struct
   type t = FLAG | BLOCK | Other of string
 
   let of_string = function "FLAG" -> FLAG | "BLOCK" -> BLOCK | s -> Other s
   let to_string = function FLAG -> "FLAG" | BLOCK -> "BLOCK" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_dlp_with_policies_policies_item_action"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"List_result_item_guardrails_prompt_p1" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module List_result_item_dlp_with_policies_policies_item_check_item = struct
+module Create_body_dlp_with_policies_policies_item_check_item = struct
   type t = REQUEST | RESPONSE | Other of string
 
   let of_string = function
@@ -61,31 +61,29 @@ module List_result_item_dlp_with_policies_policies_item_check_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"List_result_item_dlp_with_policies_policies_item_check_item"
+    Jsont.map ~kind:"Create_body_dlp_with_policies_policies_item_check_item"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_result_item_dlp_with_policies_policies_item = struct
+module Create_body_dlp_with_policies_policies_item = struct
   type t = {
-    action : List_result_item_dlp_with_policies_policies_item_action.t;
-    check : List_result_item_dlp_with_policies_policies_item_check_item.t list;
+    action : List_result_item_guardrails_prompt_p1.t;
+    check : Create_body_dlp_with_policies_policies_item_check_item.t list;
     enabled : bool;
     id : string;
     profiles : string list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_dlp_with_policies_policies_item"
+    Jsont.Object.map ~kind:"Create_body_dlp_with_policies_policies_item"
       (fun action check enabled id profiles ->
         { action; check; enabled; id; profiles })
-    |> Jsont.Object.mem "action"
-         List_result_item_dlp_with_policies_policies_item_action.jsont
+    |> Jsont.Object.mem "action" List_result_item_guardrails_prompt_p1.jsont
          ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "check"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               List_result_item_dlp_with_policies_policies_item_check_item.jsont))
+               Create_body_dlp_with_policies_policies_item_check_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.check)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
@@ -102,20 +100,20 @@ module List_result_item_dlp_with_policies_policies_item = struct
     { action; check; enabled; id; profiles }
 end
 
-module List_result_item_dlp_with_policies = struct
+module Create_body_dlp_with_policies = struct
   type t = {
     enabled : bool;
-    policies : List_result_item_dlp_with_policies_policies_item.t list;
+    policies : Create_body_dlp_with_policies_policies_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_dlp_with_policies"
+    Jsont.Object.map ~kind:"Create_body_dlp_with_policies"
       (fun enabled policies -> { enabled; policies })
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "policies"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_item_dlp_with_policies_policies_item.jsont))
+            (Jsont.list Create_body_dlp_with_policies_policies_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -123,10 +121,10 @@ module List_result_item_dlp_with_policies = struct
   let make ~enabled ~policies () = { enabled; policies }
 end
 
-module List_result_item_dlp = struct
+module Create_body_dlp = struct
   type t =
-    | With_action of List_result_item_dlp_with_action.t
-    | With_policies of List_result_item_dlp_with_policies.t
+    | With_action of Create_body_dlp_with_action.t
+    | With_policies of Create_body_dlp_with_policies.t
     | Other of Jsont.json
 
   let jsont =
@@ -138,28 +136,27 @@ module List_result_item_dlp = struct
             (Cloudflare_runtime.Untagged.Object
                ( [ "action"; "enabled"; "profiles" ],
                  [ "profiles"; "enabled"; "action" ] ))
-            List_result_item_dlp_with_action.jsont
+            Create_body_dlp_with_action.jsont
             (fun x -> With_action x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "enabled"; "policies" ], [ "enabled"; "policies" ]))
-            List_result_item_dlp_with_policies.jsont
+            Create_body_dlp_with_policies.jsont
             (fun x -> With_policies x);
         ]
     in
     let enc = function
       | With_action x ->
-          Cloudflare_runtime.Untagged.encode
-            List_result_item_dlp_with_action.jsont x
+          Cloudflare_runtime.Untagged.encode Create_body_dlp_with_action.jsont x
       | With_policies x ->
-          Cloudflare_runtime.Untagged.encode
-            List_result_item_dlp_with_policies.jsont x
+          Cloudflare_runtime.Untagged.encode Create_body_dlp_with_policies.jsont
+            x
       | Other j -> j
     in
-    Jsont.map ~kind:"List_result_item_dlp" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Create_body_dlp" ~dec ~enc Jsont.json
 end
 
-module List_result_item_fedramp_level = struct
+module Create_result_fedramp_level = struct
   type t = Fedramp_medium | Fedramp_high | Other of string
 
   let of_string = function
@@ -173,11 +170,11 @@ module List_result_item_fedramp_level = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_fedramp_level" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_result_fedramp_level" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module List_result_item_fedramp_mode = struct
+module Create_result_fedramp_mode = struct
   type t = Prefer | Require | Other of string
 
   let of_string = function
@@ -191,106 +188,91 @@ module List_result_item_fedramp_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_fedramp_mode" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_result_fedramp_mode" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module List_result_item_guardrails_prompt = struct
+module Create_body_guardrails_prompt = struct
   type t = {
-    p1 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s1 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s10 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s11 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s12 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s13 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s14 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s2 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s3 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s4 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s5 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s6 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s7 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s8 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s9 : List_result_item_dlp_with_policies_policies_item_action.t option;
+    p1 : List_result_item_guardrails_prompt_p1.t option;
+    s1 : List_result_item_guardrails_prompt_p1.t option;
+    s10 : List_result_item_guardrails_prompt_p1.t option;
+    s11 : List_result_item_guardrails_prompt_p1.t option;
+    s12 : List_result_item_guardrails_prompt_p1.t option;
+    s13 : List_result_item_guardrails_prompt_p1.t option;
+    s14 : List_result_item_guardrails_prompt_p1.t option;
+    s2 : List_result_item_guardrails_prompt_p1.t option;
+    s3 : List_result_item_guardrails_prompt_p1.t option;
+    s4 : List_result_item_guardrails_prompt_p1.t option;
+    s5 : List_result_item_guardrails_prompt_p1.t option;
+    s6 : List_result_item_guardrails_prompt_p1.t option;
+    s7 : List_result_item_guardrails_prompt_p1.t option;
+    s8 : List_result_item_guardrails_prompt_p1.t option;
+    s9 : List_result_item_guardrails_prompt_p1.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_guardrails_prompt"
+    Jsont.Object.map ~kind:"Create_body_guardrails_prompt"
       (fun p1 s1 s10 s11 s12 s13 s14 s2 s3 s4 s5 s6 s7 s8 s9 ->
         { p1; s1; s10; s11; s12; s13; s14; s2; s3; s4; s5; s6; s7; s8; s9 })
     |> Jsont.Object.mem "P1"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.p1)
     |> Jsont.Object.mem "S1"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s1)
     |> Jsont.Object.mem "S10"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s10)
     |> Jsont.Object.mem "S11"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s11)
     |> Jsont.Object.mem "S12"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s12)
     |> Jsont.Object.mem "S13"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s13)
     |> Jsont.Object.mem "S14"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s14)
     |> Jsont.Object.mem "S2"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s2)
     |> Jsont.Object.mem "S3"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s3)
     |> Jsont.Object.mem "S4"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s4)
     |> Jsont.Object.mem "S5"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s5)
     |> Jsont.Object.mem "S6"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s6)
     |> Jsont.Object.mem "S7"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s7)
     |> Jsont.Object.mem "S8"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s8)
     |> Jsont.Object.mem "S9"
-         (Jsont.option
-            List_result_item_dlp_with_policies_policies_item_action.jsont)
+         (Jsont.option List_result_item_guardrails_prompt_p1.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.s9)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -299,25 +281,25 @@ module List_result_item_guardrails_prompt = struct
     { p1; s1; s10; s11; s12; s13; s14; s2; s3; s4; s5; s6; s7; s8; s9 }
 end
 
-module List_result_item_guardrails = struct
+module Create_body_guardrails = struct
   type t = {
-    prompt : List_result_item_guardrails_prompt.t;
-    response : List_result_item_guardrails_prompt.t;
+    prompt : Create_body_guardrails_prompt.t;
+    response : Create_body_guardrails_prompt.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_guardrails" (fun prompt response ->
+    Jsont.Object.map ~kind:"Create_body_guardrails" (fun prompt response ->
         { prompt; response })
-    |> Jsont.Object.mem "prompt" List_result_item_guardrails_prompt.jsont
+    |> Jsont.Object.mem "prompt" Create_body_guardrails_prompt.jsont
          ~enc:(fun (r : t) -> r.prompt)
-    |> Jsont.Object.mem "response" List_result_item_guardrails_prompt.jsont
+    |> Jsont.Object.mem "response" Create_body_guardrails_prompt.jsont
          ~enc:(fun (r : t) -> r.response)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~prompt ~response () = { prompt; response }
 end
 
-module List_result_item_log_management_strategy = struct
+module Create_body_log_management_strategy = struct
   type t = STOP_INSERTING | DELETE_OLDEST | Other of string
 
   let of_string = function
@@ -331,11 +313,11 @@ module List_result_item_log_management_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_log_management_strategy" ~dec:of_string
+    Jsont.map ~kind:"Create_body_log_management_strategy" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_result_item_otel_item_content_type = struct
+module Create_body_otel_item_content_type = struct
   type t = Json | Protobuf | Other of string
 
   let of_string = function
@@ -349,27 +331,27 @@ module List_result_item_otel_item_content_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_otel_item_content_type" ~dec:of_string
+    Jsont.map ~kind:"Create_body_otel_item_content_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_result_item_otel_item = struct
+module Create_body_otel_item = struct
   type t = {
     authorization : string option;
-    content_type : List_result_item_otel_item_content_type.t option;
+    content_type : Create_body_otel_item_content_type.t option;
     headers : string Cloudflare_runtime.String_map.t;
     url : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_otel_item"
+    Jsont.Object.map ~kind:"Create_body_otel_item"
       (fun authorization content_type headers url ->
         { authorization; content_type; headers; url })
     |> Jsont.Object.mem "authorization" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authorization)
     |> Jsont.Object.mem "content_type"
-         (Jsont.option List_result_item_otel_item_content_type.jsont)
+         (Jsont.option Create_body_otel_item_content_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content_type)
     |> Jsont.Object.mem "headers"
@@ -385,7 +367,7 @@ module List_result_item_otel_item = struct
     { authorization; content_type; headers; url }
 end
 
-module List_result_item_rate_limiting_technique = struct
+module Create_body_rate_limiting_technique = struct
   type t = Fixed | Sliding | Other of string
 
   let of_string = function
@@ -399,11 +381,11 @@ module List_result_item_rate_limiting_technique = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_rate_limiting_technique" ~dec:of_string
+    Jsont.map ~kind:"Create_body_rate_limiting_technique" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_result_item_retry_backoff = struct
+module Create_body_retry_backoff = struct
   type t = Constant | Linear | Exponential | Other of string
 
   let of_string = function
@@ -419,16 +401,16 @@ module List_result_item_retry_backoff = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_retry_backoff" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_body_retry_backoff" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module List_result_item_spend_limits_rules_item_metadata_value_Filter = struct
+module Create_body_spend_limits_rules_item_metadata_value_Filter = struct
   type t = { values : string list }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"List_result_item_spend_limits_rules_item_metadata_value_Filter"
+      ~kind:"Create_body_spend_limits_rules_item_metadata_value_Filter"
       (fun values -> { values })
     |> Jsont.Object.mem "values"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
@@ -439,10 +421,10 @@ module List_result_item_spend_limits_rules_item_metadata_value_Filter = struct
   let make ~values () = { values }
 end
 
-module List_result_item_spend_limits_rules_item_metadata_value = struct
+module Create_body_spend_limits_rules_item_metadata_value = struct
   type case =
     | Partition
-    | Filter of List_result_item_spend_limits_rules_item_metadata_value_Filter.t
+    | Filter of Create_body_spend_limits_rules_item_metadata_value_Filter.t
     | Other of Jsont.json
 
   type t = { mode : case }
@@ -459,7 +441,7 @@ module List_result_item_spend_limits_rules_item_metadata_value = struct
     in
     let case_Filter =
       Jsont.Object.Case.map (Stdlib.Option.Some "filter")
-        List_result_item_spend_limits_rules_item_metadata_value_Filter.jsont
+        Create_body_spend_limits_rules_item_metadata_value_Filter.jsont
         ~dec:(fun x -> Filter x)
     in
     let case_other =
@@ -469,8 +451,7 @@ module List_result_item_spend_limits_rules_item_metadata_value = struct
         |> Jsont.Object.finish)
         ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
-    Jsont.Object.map
-      ~kind:"List_result_item_spend_limits_rules_item_metadata_value"
+    Jsont.Object.map ~kind:"Create_body_spend_limits_rules_item_metadata_value"
       (fun mode -> { mode })
     |> Jsont.Object.case_mem "mode"
          (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
@@ -489,11 +470,11 @@ module List_result_item_spend_limits_rules_item_metadata_value = struct
   let make ~mode () = { mode }
 end
 
-module List_result_item_spend_limits_rules_item_model = struct
+module Create_body_spend_limits_rules_item_model = struct
   type t = { mode : string; values : string list }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_spend_limits_rules_item_model"
+    Jsont.Object.map ~kind:"Create_body_spend_limits_rules_item_model"
       (fun mode values -> { mode; values })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
@@ -503,10 +484,10 @@ module List_result_item_spend_limits_rules_item_model = struct
          ~enc:(fun (r : t) -> r.values)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode ~values () = { mode; values }
+  let make ~values () = { mode = "filter"; values }
 end
 
-module List_result_item_spend_limits_rules_item_technique = struct
+module Create_body_spend_limits_rules_item_technique = struct
   type t = Fixed | Sliding | Other of string
 
   let of_string = function
@@ -520,28 +501,28 @@ module List_result_item_spend_limits_rules_item_technique = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_spend_limits_rules_item_technique"
+    Jsont.map ~kind:"Create_body_spend_limits_rules_item_technique"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module List_result_item_spend_limits_rules_item = struct
+module Create_body_spend_limits_rules_item = struct
   type t = {
     enabled : bool option;
     id : string option;
     limit : float;
     limit_type : string;
     metadata :
-      List_result_item_spend_limits_rules_item_metadata_value.t
+      Create_body_spend_limits_rules_item_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
-    model : List_result_item_spend_limits_rules_item_model.t option;
-    provider : List_result_item_spend_limits_rules_item_model.t option;
-    technique : List_result_item_spend_limits_rules_item_technique.t option;
+    model : Create_body_spend_limits_rules_item_model.t option;
+    provider : Create_body_spend_limits_rules_item_model.t option;
+    technique : Create_body_spend_limits_rules_item_technique.t option;
     window : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_spend_limits_rules_item"
+    Jsont.Object.map ~kind:"Create_body_spend_limits_rules_item"
       (fun
         enabled id limit limit_type metadata model provider technique window ->
         {
@@ -568,32 +549,32 @@ module List_result_item_spend_limits_rules_item = struct
     |> Jsont.Object.mem "metadata"
          (Jsont.option
             (Jsont.Object.as_string_map
-               List_result_item_spend_limits_rules_item_metadata_value.jsont))
+               Create_body_spend_limits_rules_item_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "model"
-         (Jsont.option List_result_item_spend_limits_rules_item_model.jsont)
+         (Jsont.option Create_body_spend_limits_rules_item_model.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.model)
     |> Jsont.Object.mem "provider"
-         (Jsont.option List_result_item_spend_limits_rules_item_model.jsont)
+         (Jsont.option Create_body_spend_limits_rules_item_model.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provider)
     |> Jsont.Object.mem "technique"
-         (Jsont.option List_result_item_spend_limits_rules_item_technique.jsont)
+         (Jsont.option Create_body_spend_limits_rules_item_technique.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technique)
     |> Jsont.Object.mem "window" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.window)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?enabled ?id ~limit ~limit_type ?metadata ?model ?provider ?technique
-      ~window () =
+  let make ?enabled ?id ~limit ?metadata ?model ?provider ?technique ~window ()
+      =
     {
       enabled;
       id;
       limit;
-      limit_type;
+      limit_type = "cost";
       metadata;
       model;
       provider;
@@ -602,21 +583,20 @@ module List_result_item_spend_limits_rules_item = struct
     }
 end
 
-module List_result_item_spend_limits = struct
+module Create_body_spend_limits = struct
   type t = {
     enabled : bool option;
-    rules : List_result_item_spend_limits_rules_item.t list option;
+    rules : Create_body_spend_limits_rules_item.t list option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_spend_limits" (fun enabled rules ->
+    Jsont.Object.map ~kind:"Create_body_spend_limits" (fun enabled rules ->
         { enabled; rules })
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "rules"
-         (Jsont.option
-            (Jsont.list List_result_item_spend_limits_rules_item.jsont))
+         (Jsont.option (Jsont.list Create_body_spend_limits_rules_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rules)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -624,11 +604,11 @@ module List_result_item_spend_limits = struct
   let make ?enabled ?rules () = { enabled; rules }
 end
 
-module List_result_item_stripe_usage_events_item = struct
+module Create_body_stripe_usage_events_item = struct
   type t = { payload : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_stripe_usage_events_item"
+    Jsont.Object.map ~kind:"Create_body_stripe_usage_events_item"
       (fun payload -> { payload })
     |> Jsont.Object.mem "payload" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.payload)
@@ -637,21 +617,21 @@ module List_result_item_stripe_usage_events_item = struct
   let make ~payload () = { payload }
 end
 
-module List_result_item_stripe = struct
+module Create_body_stripe = struct
   type t = {
     authorization : string;
-    usage_events : List_result_item_stripe_usage_events_item.t list;
+    usage_events : Create_body_stripe_usage_events_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_item_stripe"
+    Jsont.Object.map ~kind:"Create_body_stripe"
       (fun authorization usage_events -> { authorization; usage_events })
     |> Jsont.Object.mem "authorization"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.authorization)
     |> Jsont.Object.mem "usage_events"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_item_stripe_usage_events_item.jsont))
+            (Jsont.list Create_body_stripe_usage_events_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.usage_events)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -659,7 +639,7 @@ module List_result_item_stripe = struct
   let make ~authorization ~usage_events () = { authorization; usage_events }
 end
 
-module List_result_item_workers_ai_billing_mode = struct
+module Create_body_workers_ai_billing_mode = struct
   type t = Postpaid | Unified | Other of string
 
   let of_string = function
@@ -673,7 +653,7 @@ module List_result_item_workers_ai_billing_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_workers_ai_billing_mode" ~dec:of_string
+    Jsont.map ~kind:"Create_body_workers_ai_billing_mode" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -685,31 +665,31 @@ module List_result_item = struct
     cache_ttl : int option;
     collect_logs : bool;
     created_at : Ptime.t option;
-    dlp : List_result_item_dlp.t option;
-    fedramp_level : List_result_item_fedramp_level.t option;
-    fedramp_mode : List_result_item_fedramp_mode.t option;
-    guardrails : List_result_item_guardrails.t option;
+    dlp : Create_body_dlp.t option;
+    fedramp_level : Create_result_fedramp_level.t option;
+    fedramp_mode : Create_result_fedramp_mode.t option;
+    guardrails : Create_body_guardrails.t option;
     id : string;
     internal_id : string;
     is_default : bool option;
     log_classification : bool option;
     log_management : int option;
-    log_management_strategy : List_result_item_log_management_strategy.t option;
+    log_management_strategy : Create_body_log_management_strategy.t option;
     logpush : bool option;
     logpush_public_key : string option;
     modified_at : Ptime.t option;
     multiprovider_enabled : bool option;
-    otel : List_result_item_otel_item.t list option;
+    otel : Create_body_otel_item.t list option;
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
-    rate_limiting_technique : List_result_item_rate_limiting_technique.t option;
-    retry_backoff : List_result_item_retry_backoff.t option;
+    rate_limiting_technique : Create_body_rate_limiting_technique.t option;
+    retry_backoff : Create_body_retry_backoff.t option;
     retry_delay : int option;
     retry_max_attempts : int option;
-    spend_limits : List_result_item_spend_limits.t option;
+    spend_limits : Create_body_spend_limits.t option;
     store_id : string option;
-    stripe : List_result_item_stripe.t option;
-    workers_ai_billing_mode : List_result_item_workers_ai_billing_mode.t option;
+    stripe : Create_body_stripe.t option;
+    workers_ai_billing_mode : Create_body_workers_ai_billing_mode.t option;
     zdr : bool option;
   }
 
@@ -801,19 +781,18 @@ module List_result_item = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dlp" (Jsont.option List_result_item_dlp.jsont)
+    |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dlp)
     |> Jsont.Object.mem "fedramp_level"
-         (Jsont.option List_result_item_fedramp_level.jsont)
+         (Jsont.option Create_result_fedramp_level.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fedramp_level)
     |> Jsont.Object.mem "fedramp_mode"
-         (Jsont.option List_result_item_fedramp_mode.jsont)
+         (Jsont.option Create_result_fedramp_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fedramp_mode)
-    |> Jsont.Object.mem "guardrails"
-         (Jsont.option List_result_item_guardrails.jsont)
+    |> Jsont.Object.mem "guardrails" (Jsont.option Create_body_guardrails.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -831,7 +810,7 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management)
     |> Jsont.Object.mem "log_management_strategy"
-         (Jsont.option List_result_item_log_management_strategy.jsont)
+         (Jsont.option Create_body_log_management_strategy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management_strategy)
     |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
@@ -848,7 +827,7 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiprovider_enabled)
     |> Jsont.Object.mem "otel"
-         (Jsont.option (Jsont.list List_result_item_otel_item.jsont))
+         (Jsont.option (Jsont.list Create_body_otel_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.otel)
     |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
@@ -858,11 +837,11 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.rate_limiting_limit)
     |> Jsont.Object.mem "rate_limiting_technique"
-         (Jsont.option List_result_item_rate_limiting_technique.jsont)
+         (Jsont.option Create_body_rate_limiting_technique.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limiting_technique)
     |> Jsont.Object.mem "retry_backoff"
-         (Jsont.option List_result_item_retry_backoff.jsont)
+         (Jsont.option Create_body_retry_backoff.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_backoff)
     |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.int)
@@ -872,17 +851,17 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_max_attempts)
     |> Jsont.Object.mem "spend_limits"
-         (Jsont.option List_result_item_spend_limits.jsont)
+         (Jsont.option Create_body_spend_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spend_limits)
     |> Jsont.Object.mem "store_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.mem "stripe" (Jsont.option List_result_item_stripe.jsont)
+    |> Jsont.Object.mem "stripe" (Jsont.option Create_body_stripe.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stripe)
     |> Jsont.Object.mem "workers_ai_billing_mode"
-         (Jsont.option List_result_item_workers_ai_billing_mode.jsont)
+         (Jsont.option Create_body_workers_ai_billing_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
     |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
@@ -940,28 +919,28 @@ module Create_body = struct
     cache_invalidate_on_update : bool;
     cache_ttl : int option;
     collect_logs : bool;
-    dlp : List_result_item_dlp.t option;
-    guardrails : List_result_item_guardrails.t option option;
+    dlp : Create_body_dlp.t option;
+    guardrails : Create_body_guardrails.t option option;
     id : string;
     log_classification : bool option;
     log_management : int option option;
     log_management_strategy :
-      List_result_item_log_management_strategy.t option option;
+      Create_body_log_management_strategy.t option option;
     logpush : bool option;
     logpush_public_key : string option option;
     multiprovider_enabled : bool option;
-    otel : List_result_item_otel_item.t list option option;
+    otel : Create_body_otel_item.t list option option;
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
     rate_limiting_technique :
-      List_result_item_rate_limiting_technique.t option option;
-    retry_backoff : List_result_item_retry_backoff.t option option;
+      Create_body_rate_limiting_technique.t option option;
+    retry_backoff : Create_body_retry_backoff.t option option;
     retry_delay : int option option;
     retry_max_attempts : int option option;
-    spend_limits : List_result_item_spend_limits.t option option;
+    spend_limits : Create_body_spend_limits.t option option;
     store_id : string option option;
-    stripe : List_result_item_stripe.t option option;
-    workers_ai_billing_mode : List_result_item_workers_ai_billing_mode.t option;
+    stripe : Create_body_stripe.t option option;
+    workers_ai_billing_mode : Create_body_workers_ai_billing_mode.t option;
     zdr : bool option;
   }
 
@@ -1037,11 +1016,11 @@ module Create_body = struct
     |> Jsont.Object.mem "collect_logs"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.collect_logs)
-    |> Jsont.Object.mem "dlp" (Jsont.option List_result_item_dlp.jsont)
+    |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dlp)
     |> Jsont.Object.mem "guardrails"
-         (Cloudflare_runtime.nullable List_result_item_guardrails.jsont)
+         (Cloudflare_runtime.nullable Create_body_guardrails.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1053,8 +1032,7 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management)
     |> Jsont.Object.mem "log_management_strategy"
-         (Cloudflare_runtime.nullable
-            List_result_item_log_management_strategy.jsont)
+         (Cloudflare_runtime.nullable Create_body_log_management_strategy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management_strategy)
     |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
@@ -1068,8 +1046,7 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiprovider_enabled)
     |> Jsont.Object.mem "otel"
-         (Cloudflare_runtime.nullable
-            (Jsont.list List_result_item_otel_item.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Create_body_otel_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.otel)
     |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
@@ -1079,12 +1056,11 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.rate_limiting_limit)
     |> Jsont.Object.mem "rate_limiting_technique"
-         (Cloudflare_runtime.nullable
-            List_result_item_rate_limiting_technique.jsont)
+         (Cloudflare_runtime.nullable Create_body_rate_limiting_technique.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limiting_technique)
     |> Jsont.Object.mem "retry_backoff"
-         (Cloudflare_runtime.nullable List_result_item_retry_backoff.jsont)
+         (Cloudflare_runtime.nullable Create_body_retry_backoff.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_backoff)
     |> Jsont.Object.mem "retry_delay" (Cloudflare_runtime.nullable Jsont.int)
@@ -1095,18 +1071,18 @@ module Create_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_max_attempts)
     |> Jsont.Object.mem "spend_limits"
-         (Cloudflare_runtime.nullable List_result_item_spend_limits.jsont)
+         (Cloudflare_runtime.nullable Create_body_spend_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spend_limits)
     |> Jsont.Object.mem "store_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.store_id)
     |> Jsont.Object.mem "stripe"
-         (Cloudflare_runtime.nullable List_result_item_stripe.jsont)
+         (Cloudflare_runtime.nullable Create_body_stripe.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stripe)
     |> Jsont.Object.mem "workers_ai_billing_mode"
-         (Jsont.option List_result_item_workers_ai_billing_mode.jsont)
+         (Jsont.option Create_body_workers_ai_billing_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
     |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
@@ -1127,24 +1103,28 @@ module Create_body = struct
       cache_ttl;
       collect_logs;
       dlp;
-      guardrails;
+      guardrails = Stdlib.Option.map Stdlib.Option.some guardrails;
       id;
       log_classification;
-      log_management;
-      log_management_strategy;
+      log_management = Stdlib.Option.map Stdlib.Option.some log_management;
+      log_management_strategy =
+        Stdlib.Option.map Stdlib.Option.some log_management_strategy;
       logpush;
-      logpush_public_key;
+      logpush_public_key =
+        Stdlib.Option.map Stdlib.Option.some logpush_public_key;
       multiprovider_enabled;
-      otel;
+      otel = Stdlib.Option.map Stdlib.Option.some otel;
       rate_limiting_interval;
       rate_limiting_limit;
-      rate_limiting_technique;
-      retry_backoff;
-      retry_delay;
-      retry_max_attempts;
-      spend_limits;
-      store_id;
-      stripe;
+      rate_limiting_technique =
+        Stdlib.Option.map Stdlib.Option.some rate_limiting_technique;
+      retry_backoff = Stdlib.Option.map Stdlib.Option.some retry_backoff;
+      retry_delay = Stdlib.Option.map Stdlib.Option.some retry_delay;
+      retry_max_attempts =
+        Stdlib.Option.map Stdlib.Option.some retry_max_attempts;
+      spend_limits = Stdlib.Option.map Stdlib.Option.some spend_limits;
+      store_id = Stdlib.Option.map Stdlib.Option.some store_id;
+      stripe = Stdlib.Option.map Stdlib.Option.some stripe;
       workers_ai_billing_mode;
       zdr;
     }
@@ -1158,31 +1138,31 @@ module Create_result = struct
     cache_ttl : int option;
     collect_logs : bool;
     created_at : Ptime.t option;
-    dlp : List_result_item_dlp.t option;
-    fedramp_level : List_result_item_fedramp_level.t option;
-    fedramp_mode : List_result_item_fedramp_mode.t option;
-    guardrails : List_result_item_guardrails.t option;
+    dlp : Create_body_dlp.t option;
+    fedramp_level : Create_result_fedramp_level.t option;
+    fedramp_mode : Create_result_fedramp_mode.t option;
+    guardrails : Create_body_guardrails.t option;
     id : string;
     internal_id : string;
     is_default : bool option;
     log_classification : bool option;
     log_management : int option;
-    log_management_strategy : List_result_item_log_management_strategy.t option;
+    log_management_strategy : Create_body_log_management_strategy.t option;
     logpush : bool option;
     logpush_public_key : string option;
     modified_at : Ptime.t option;
     multiprovider_enabled : bool option;
-    otel : List_result_item_otel_item.t list option;
+    otel : Create_body_otel_item.t list option;
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
-    rate_limiting_technique : List_result_item_rate_limiting_technique.t option;
-    retry_backoff : List_result_item_retry_backoff.t option;
+    rate_limiting_technique : Create_body_rate_limiting_technique.t option;
+    retry_backoff : Create_body_retry_backoff.t option;
     retry_delay : int option;
     retry_max_attempts : int option;
-    spend_limits : List_result_item_spend_limits.t option;
+    spend_limits : Create_body_spend_limits.t option;
     store_id : string option;
-    stripe : List_result_item_stripe.t option;
-    workers_ai_billing_mode : List_result_item_workers_ai_billing_mode.t option;
+    stripe : Create_body_stripe.t option;
+    workers_ai_billing_mode : Create_body_workers_ai_billing_mode.t option;
     zdr : bool option;
   }
 
@@ -1274,19 +1254,18 @@ module Create_result = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
-    |> Jsont.Object.mem "dlp" (Jsont.option List_result_item_dlp.jsont)
+    |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dlp)
     |> Jsont.Object.mem "fedramp_level"
-         (Jsont.option List_result_item_fedramp_level.jsont)
+         (Jsont.option Create_result_fedramp_level.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fedramp_level)
     |> Jsont.Object.mem "fedramp_mode"
-         (Jsont.option List_result_item_fedramp_mode.jsont)
+         (Jsont.option Create_result_fedramp_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.fedramp_mode)
-    |> Jsont.Object.mem "guardrails"
-         (Jsont.option List_result_item_guardrails.jsont)
+    |> Jsont.Object.mem "guardrails" (Jsont.option Create_body_guardrails.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1304,7 +1283,7 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management)
     |> Jsont.Object.mem "log_management_strategy"
-         (Jsont.option List_result_item_log_management_strategy.jsont)
+         (Jsont.option Create_body_log_management_strategy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management_strategy)
     |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
@@ -1321,7 +1300,7 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiprovider_enabled)
     |> Jsont.Object.mem "otel"
-         (Jsont.option (Jsont.list List_result_item_otel_item.jsont))
+         (Jsont.option (Jsont.list Create_body_otel_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.otel)
     |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
@@ -1331,11 +1310,11 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.rate_limiting_limit)
     |> Jsont.Object.mem "rate_limiting_technique"
-         (Jsont.option List_result_item_rate_limiting_technique.jsont)
+         (Jsont.option Create_body_rate_limiting_technique.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limiting_technique)
     |> Jsont.Object.mem "retry_backoff"
-         (Jsont.option List_result_item_retry_backoff.jsont)
+         (Jsont.option Create_body_retry_backoff.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_backoff)
     |> Jsont.Object.mem "retry_delay" (Jsont.option Jsont.int)
@@ -1345,17 +1324,17 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_max_attempts)
     |> Jsont.Object.mem "spend_limits"
-         (Jsont.option List_result_item_spend_limits.jsont)
+         (Jsont.option Create_body_spend_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spend_limits)
     |> Jsont.Object.mem "store_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.store_id)
-    |> Jsont.Object.mem "stripe" (Jsont.option List_result_item_stripe.jsont)
+    |> Jsont.Object.mem "stripe" (Jsont.option Create_body_stripe.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stripe)
     |> Jsont.Object.mem "workers_ai_billing_mode"
-         (Jsont.option List_result_item_workers_ai_billing_mode.jsont)
+         (Jsont.option Create_body_workers_ai_billing_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.workers_ai_billing_mode)
     |> Jsont.Object.mem "zdr" (Jsont.option Jsont.bool)
@@ -1433,26 +1412,26 @@ module Update_body = struct
     cache_invalidate_on_update : bool;
     cache_ttl : int option;
     collect_logs : bool;
-    dlp : List_result_item_dlp.t option;
-    guardrails : List_result_item_guardrails.t option option;
+    dlp : Create_body_dlp.t option;
+    guardrails : Create_body_guardrails.t option option;
     log_classification : bool option;
     log_management : int option option;
     log_management_strategy :
-      List_result_item_log_management_strategy.t option option;
+      Create_body_log_management_strategy.t option option;
     logpush : bool option;
     logpush_public_key : string option option;
     multiprovider_enabled : bool option;
-    otel : List_result_item_otel_item.t list option option;
+    otel : Create_body_otel_item.t list option option;
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
     rate_limiting_technique :
-      List_result_item_rate_limiting_technique.t option option;
-    retry_backoff : List_result_item_retry_backoff.t option option;
+      Create_body_rate_limiting_technique.t option option;
+    retry_backoff : Create_body_retry_backoff.t option option;
     retry_delay : int option option;
     retry_max_attempts : int option option;
-    spend_limits : List_result_item_spend_limits.t option option;
+    spend_limits : Create_body_spend_limits.t option option;
     store_id : string option option;
-    stripe : List_result_item_stripe.t option option;
+    stripe : Create_body_stripe.t option option;
     workers_ai_billing_mode : Update_body_workers_ai_billing_mode.t option;
     zdr : bool option;
   }
@@ -1527,11 +1506,11 @@ module Update_body = struct
     |> Jsont.Object.mem "collect_logs"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.collect_logs)
-    |> Jsont.Object.mem "dlp" (Jsont.option List_result_item_dlp.jsont)
+    |> Jsont.Object.mem "dlp" (Jsont.option Create_body_dlp.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dlp)
     |> Jsont.Object.mem "guardrails"
-         (Cloudflare_runtime.nullable List_result_item_guardrails.jsont)
+         (Cloudflare_runtime.nullable Create_body_guardrails.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
     |> Jsont.Object.mem "log_classification" (Jsont.option Jsont.bool)
@@ -1541,8 +1520,7 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management)
     |> Jsont.Object.mem "log_management_strategy"
-         (Cloudflare_runtime.nullable
-            List_result_item_log_management_strategy.jsont)
+         (Cloudflare_runtime.nullable Create_body_log_management_strategy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.log_management_strategy)
     |> Jsont.Object.mem "logpush" (Jsont.option Jsont.bool)
@@ -1556,8 +1534,7 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.multiprovider_enabled)
     |> Jsont.Object.mem "otel"
-         (Cloudflare_runtime.nullable
-            (Jsont.list List_result_item_otel_item.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Create_body_otel_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.otel)
     |> Jsont.Object.mem "rate_limiting_interval" (Jsont.option Jsont.int)
@@ -1567,12 +1544,11 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.rate_limiting_limit)
     |> Jsont.Object.mem "rate_limiting_technique"
-         (Cloudflare_runtime.nullable
-            List_result_item_rate_limiting_technique.jsont)
+         (Cloudflare_runtime.nullable Create_body_rate_limiting_technique.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.rate_limiting_technique)
     |> Jsont.Object.mem "retry_backoff"
-         (Cloudflare_runtime.nullable List_result_item_retry_backoff.jsont)
+         (Cloudflare_runtime.nullable Create_body_retry_backoff.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_backoff)
     |> Jsont.Object.mem "retry_delay" (Cloudflare_runtime.nullable Jsont.int)
@@ -1583,14 +1559,14 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_max_attempts)
     |> Jsont.Object.mem "spend_limits"
-         (Cloudflare_runtime.nullable List_result_item_spend_limits.jsont)
+         (Cloudflare_runtime.nullable Create_body_spend_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.spend_limits)
     |> Jsont.Object.mem "store_id" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.store_id)
     |> Jsont.Object.mem "stripe"
-         (Cloudflare_runtime.nullable List_result_item_stripe.jsont)
+         (Cloudflare_runtime.nullable Create_body_stripe.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.stripe)
     |> Jsont.Object.mem "workers_ai_billing_mode"
@@ -1615,23 +1591,27 @@ module Update_body = struct
       cache_ttl;
       collect_logs;
       dlp;
-      guardrails;
+      guardrails = Stdlib.Option.map Stdlib.Option.some guardrails;
       log_classification;
-      log_management;
-      log_management_strategy;
+      log_management = Stdlib.Option.map Stdlib.Option.some log_management;
+      log_management_strategy =
+        Stdlib.Option.map Stdlib.Option.some log_management_strategy;
       logpush;
-      logpush_public_key;
+      logpush_public_key =
+        Stdlib.Option.map Stdlib.Option.some logpush_public_key;
       multiprovider_enabled;
-      otel;
+      otel = Stdlib.Option.map Stdlib.Option.some otel;
       rate_limiting_interval;
       rate_limiting_limit;
-      rate_limiting_technique;
-      retry_backoff;
-      retry_delay;
-      retry_max_attempts;
-      spend_limits;
-      store_id;
-      stripe;
+      rate_limiting_technique =
+        Stdlib.Option.map Stdlib.Option.some rate_limiting_technique;
+      retry_backoff = Stdlib.Option.map Stdlib.Option.some retry_backoff;
+      retry_delay = Stdlib.Option.map Stdlib.Option.some retry_delay;
+      retry_max_attempts =
+        Stdlib.Option.map Stdlib.Option.some retry_max_attempts;
+      spend_limits = Stdlib.Option.map Stdlib.Option.some spend_limits;
+      store_id = Stdlib.Option.map Stdlib.Option.some store_id;
+      stripe = Stdlib.Option.map Stdlib.Option.some stripe;
       workers_ai_billing_mode;
       zdr;
     }

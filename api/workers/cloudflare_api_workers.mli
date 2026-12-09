@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Agents observability settings for the Worker. *)
-module Worker_observability_agents : sig
+module Observability_agents : sig
   type t = {
     enabled : bool option;
         (** Whether Agents observability is enabled for the Worker. *)
@@ -43,7 +43,7 @@ Example: [1]. *)
 end
 
 (** Real-time Issues settings for the Worker. *)
-module Worker_observability_issues : sig
+module Observability_issues : sig
   type t = {
     enabled : bool option;
         (** Whether real-time Issues are enabled for the Worker. *)
@@ -69,7 +69,7 @@ module Worker_observability_issues : sig
 end
 
 (** Log settings for the Worker. *)
-module Worker_observability_logs : sig
+module Observability_logs : sig
   type t = {
     destinations : string list option;
         (** A list of destinations where logs will be exported to. *)
@@ -118,7 +118,7 @@ Example: [1]. *)
 end
 
 (** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account. *)
-module Worker_observability_traces_propagation_policy : sig
+module Observability_traces_propagation_policy : sig
   type t =
     | Authenticated
     | Accept
@@ -135,7 +135,7 @@ module Worker_observability_traces_propagation_policy : sig
 end
 
 (** Trace settings for the Worker. *)
-module Worker_observability_traces : sig
+module Observability_traces : sig
   type t = {
     destinations : string list option;
         (** A list of destinations where traces will be exported to. *)
@@ -146,11 +146,10 @@ module Worker_observability_traces : sig
 Example: [1]. *)
     persist : bool option;
         (** Whether trace persistence is enabled for the Worker. *)
-    propagation_policy :
-      Worker_observability_traces_propagation_policy.t option option;
+    propagation_policy : Observability_traces_propagation_policy.t option option;
         (** Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with propagation_policy = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -161,7 +160,7 @@ Example: [1]. *)
     ?enabled:bool ->
     ?head_sampling_rate:float ->
     ?persist:bool ->
-    ?propagation_policy:Worker_observability_traces_propagation_policy.t option ->
+    ?propagation_policy:Observability_traces_propagation_policy.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -177,7 +176,7 @@ Example: [1]. *)
     ?enabled:bool option ->
     ?head_sampling_rate:float option ->
     ?persist:bool option ->
-    ?propagation_policy:Worker_observability_traces_propagation_policy.t option ->
+    ?propagation_policy:Observability_traces_propagation_policy.t option ->
     unit ->
     patch
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. A nested patch is sent even when empty: [{}] creates the member if it is absent. [patch_of] on the outer record leaves out the nested records that have not changed. *)
@@ -189,25 +188,24 @@ end
 (** Observability settings for the Worker. *)
 module Worker_observability : sig
   type t = {
-    agents : Worker_observability_agents.t option option;
+    agents : Observability_agents.t option option;
         (** Agents observability settings for the Worker.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agents = Some None }]. *)
     enabled : bool option;
         (** Whether observability is enabled for the Worker. *)
     head_sampling_rate : float option;
         (** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
 
 Example: [1]. *)
-    issues : Worker_observability_issues.t option option;
+    issues : Observability_issues.t option option;
         (** Real-time Issues settings for the Worker.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    logs : Worker_observability_logs.t option;
-        (** Log settings for the Worker. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with issues = Some None }]. *)
+    logs : Observability_logs.t option;  (** Log settings for the Worker. *)
     redact_query_string : bool option;
         (** Whether query strings are removed from request URLs in logs and traces. *)
-    traces : Worker_observability_traces.t option;
+    traces : Observability_traces.t option;
         (** Trace settings for the Worker. *)
   }
 
@@ -215,13 +213,13 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Worker_observability_agents.t option ->
+    ?agents:Observability_agents.t ->
     ?enabled:bool ->
     ?head_sampling_rate:float ->
-    ?issues:Worker_observability_issues.t option ->
-    ?logs:Worker_observability_logs.t ->
+    ?issues:Observability_issues.t ->
+    ?logs:Observability_logs.t ->
     ?redact_query_string:bool ->
-    ?traces:Worker_observability_traces.t ->
+    ?traces:Observability_traces.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -233,13 +231,13 @@ Example: [1]. *)
   (** JSON codec of patches. *)
 
   val patch :
-    ?agents:Worker_observability_agents.patch option ->
+    ?agents:Observability_agents.patch option ->
     ?enabled:bool option ->
     ?head_sampling_rate:float option ->
-    ?issues:Worker_observability_issues.patch option ->
-    ?logs:Worker_observability_logs.patch option ->
+    ?issues:Observability_issues.patch option ->
+    ?logs:Observability_logs.patch option ->
     ?redact_query_string:bool option ->
-    ?traces:Worker_observability_traces.patch option ->
+    ?traces:Observability_traces.patch option ->
     unit ->
     patch
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. A nested patch is sent even when empty: [{}] creates the member if it is absent. [patch_of] on the outer record leaves out the nested records that have not changed. *)
@@ -258,13 +256,15 @@ Example: [true]. *)
     enabled : bool;
         (** Whether caching is enabled for this Worker.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [false]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?cross_version_cache:bool -> enabled:bool -> unit -> t
+  val make : ?cross_version_cache:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 
   type patch = private Jsont.json
@@ -332,25 +332,24 @@ end
 (** Observability settings for the Worker. *)
 module Observability : sig
   type t = {
-    agents : Worker_observability_agents.t option option;
+    agents : Observability_agents.t option option;
         (** Agents observability settings for the Worker.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agents = Some None }]. *)
     enabled : bool option;
         (** Whether observability is enabled for the Worker. *)
     head_sampling_rate : float option;
         (** The sampling rate for observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
 
 Example: [1]. *)
-    issues : Worker_observability_issues.t option option;
+    issues : Observability_issues.t option option;
         (** Real-time Issues settings for the Worker.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    logs : Worker_observability_logs.t option;
-        (** Log settings for the Worker. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with issues = Some None }]. *)
+    logs : Observability_logs.t option;  (** Log settings for the Worker. *)
     redact_query_string : bool option;
         (** Whether query strings are removed from request URLs in logs and traces. *)
-    traces : Worker_observability_traces.t option;
+    traces : Observability_traces.t option;
         (** Trace settings for the Worker. *)
   }
 
@@ -358,13 +357,13 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Worker_observability_agents.t option ->
+    ?agents:Observability_agents.t ->
     ?enabled:bool ->
     ?head_sampling_rate:float ->
-    ?issues:Worker_observability_issues.t option ->
-    ?logs:Worker_observability_logs.t ->
+    ?issues:Observability_issues.t ->
+    ?logs:Observability_logs.t ->
     ?redact_query_string:bool ->
-    ?traces:Worker_observability_traces.t ->
+    ?traces:Observability_traces.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -376,13 +375,13 @@ Example: [1]. *)
   (** JSON codec of patches. *)
 
   val patch :
-    ?agents:Worker_observability_agents.patch option ->
+    ?agents:Observability_agents.patch option ->
     ?enabled:bool option ->
     ?head_sampling_rate:float option ->
-    ?issues:Worker_observability_issues.patch option ->
-    ?logs:Worker_observability_logs.patch option ->
+    ?issues:Observability_issues.patch option ->
+    ?logs:Observability_logs.patch option ->
     ?redact_query_string:bool option ->
-    ?traces:Worker_observability_traces.patch option ->
+    ?traces:Observability_traces.patch option ->
     unit ->
     patch
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. A nested patch is sent even when empty: [{}] creates the member if it is absent. [patch_of] on the outer record leaves out the nested records that have not changed. *)
@@ -395,13 +394,15 @@ end
 module Placement_info_no_status_with_mode : sig
   type t = {
     mode : string;
-        (** Enables {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. *)
+        (** Enables {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}.
+
+Always ["smart"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -456,7 +457,10 @@ end
 (** An alternative of {!Placement_info_no_status.t}. *)
 module Placement_info_no_status_with_mode_and_region : sig
   type t = {
-    mode : string;  (** Targeted placement mode. *)
+    mode : string;
+        (** Targeted placement mode.
+
+Always ["targeted"]: [make] sets it. *)
     region : string;
         (** Cloud region for targeted placement in format 'provider:region'.
 
@@ -466,7 +470,7 @@ Example: [aws:us-east-1]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> region:string -> unit -> t
+  val make : region:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -477,13 +481,16 @@ module Placement_info_no_status_with_hostname_and_mode : sig
         (** HTTP hostname for targeted placement.
 
 Example: [api.example.com]. *)
-    mode : string;  (** Targeted placement mode. *)
+    mode : string;
+        (** Targeted placement mode.
+
+Always ["targeted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : hostname:string -> mode:string -> unit -> t
+  val make : hostname:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -494,13 +501,16 @@ module Placement_info_no_status_with_host_and_mode : sig
         (** TCP host and port for targeted placement.
 
 Example: [db.example.com:5432]. *)
-    mode : string;  (** Targeted placement mode. *)
+    mode : string;
+        (** Targeted placement mode.
+
+Always ["targeted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : host:string -> mode:string -> unit -> t
+  val make : host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -567,7 +577,10 @@ end
 (** An alternative of {!Placement_info_no_status.t}. *)
 module Placement_info_no_status_with_target : sig
   type t = {
-    mode : string;  (** Targeted placement mode. *)
+    mode : string;
+        (** Targeted placement mode.
+
+Always ["targeted"]: [make] sets it. *)
     target : Placement_target.t list;
         (** Array of placement targets (currently limited to single target). *)
   }
@@ -575,7 +588,7 @@ module Placement_info_no_status_with_target : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> target:Placement_target.t list -> unit -> t
+  val make : target:Placement_target.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -598,7 +611,7 @@ module Placement_info_no_status : sig
 end
 
 (** Type of the [tail_consumers] member of {!Previews_base_config.t}. *)
-module Previews_base_config_tail_consumers_item : sig
+module Worker_tail_consumers_item : sig
   type t = {
     name : string;
         (** Name of the consumer Worker.
@@ -630,7 +643,7 @@ Example: [{"MY_ENV_VAR":{"text":"my_data","type":"plain_text"}}]. *)
         (** Observability settings used when creating new Previews. *)
     placement : Placement_info_no_status.t option;
         (** Placement configuration used when creating new Previews. *)
-    tail_consumers : Previews_base_config_tail_consumers_item.t list option;
+    tail_consumers : Worker_tail_consumers_item.t list option;
         (** Other Workers that should consume logs from newly created Previews. *)
   }
 
@@ -644,7 +657,7 @@ Example: [{"MY_ENV_VAR":{"text":"my_data","type":"plain_text"}}]. *)
     ?logpush:bool ->
     ?observability:Observability.t ->
     ?placement:Placement_info_no_status.t ->
-    ?tail_consumers:Previews_base_config_tail_consumers_item.t list ->
+    ?tail_consumers:Worker_tail_consumers_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -662,7 +675,7 @@ Example: [{"MY_ENV_VAR":{"text":"my_data","type":"plain_text"}}]. *)
     ?logpush:bool option ->
     ?observability:Observability.patch option ->
     ?placement:Placement_info_no_status.t option ->
-    ?tail_consumers:Previews_base_config_tail_consumers_item.t list option ->
+    ?tail_consumers:Worker_tail_consumers_item.t list option ->
     unit ->
     patch
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. A nested patch is sent even when empty: [{}] creates the member if it is absent. [patch_of] on the outer record leaves out the nested records that have not changed. *)
@@ -906,7 +919,10 @@ module Worker : sig
         (** Immutable ID of the Worker.
 
 Example: [e8f70fdbc8b1fb0b8ddb1af166186758]. *)
-    logpush : bool;  (** Whether logpush is enabled for the Worker. *)
+    logpush : bool;
+        (** Whether logpush is enabled for the Worker.
+
+Default: [false]. *)
     name : string;  (** Name of the Worker.
 
 Example: [my-worker]. *)
@@ -920,9 +936,13 @@ Example: [my-worker]. *)
     tags : string list;
         (** Tags associated with the Worker.
 
-Example: [["my-team","my-public-api"]]. *)
-    tail_consumers : Previews_base_config_tail_consumers_item.t list;
-        (** Other Workers that should consume logs from the Worker. *)
+Example: [["my-team","my-public-api"]].
+
+Default: [[]]. *)
+    tail_consumers : Worker_tail_consumers_item.t list;
+        (** Other Workers that should consume logs from the Worker.
+
+Default: [[]]. *)
     updated_on : Ptime.t option;
         (** When the Worker was most recently updated. *)
   }
@@ -934,14 +954,14 @@ Example: [["my-team","my-public-api"]]. *)
     ?created_on:Ptime.t ->
     ?deployed_on:Ptime.t ->
     ?id:string ->
-    logpush:bool ->
+    ?logpush:bool ->
     name:string ->
     observability:Worker_observability.t ->
     ?previews_base_config:Previews_base_config.t ->
     references:Worker_references.t ->
     subdomain:Worker_subdomain.t ->
-    tags:string list ->
-    tail_consumers:Previews_base_config_tail_consumers_item.t list ->
+    ?tags:string list ->
+    ?tail_consumers:Worker_tail_consumers_item.t list ->
     ?updated_on:Ptime.t ->
     unit ->
     t
@@ -994,7 +1014,10 @@ module Create_body : sig
         (** Immutable ID of the Worker.
 
 Example: [e8f70fdbc8b1fb0b8ddb1af166186758]. *)
-    logpush : bool;  (** Whether logpush is enabled for the Worker. *)
+    logpush : bool;
+        (** Whether logpush is enabled for the Worker.
+
+Default: [false]. *)
     name : string;  (** Name of the Worker.
 
 Example: [my-worker]. *)
@@ -1008,9 +1031,13 @@ Example: [my-worker]. *)
     tags : string list;
         (** Tags associated with the Worker.
 
-Example: [["my-team","my-public-api"]]. *)
-    tail_consumers : Previews_base_config_tail_consumers_item.t list;
-        (** Other Workers that should consume logs from the Worker. *)
+Example: [["my-team","my-public-api"]].
+
+Default: [[]]. *)
+    tail_consumers : Worker_tail_consumers_item.t list;
+        (** Other Workers that should consume logs from the Worker.
+
+Default: [[]]. *)
     updated_on : Ptime.t option;
         (** When the Worker was most recently updated. *)
   }
@@ -1022,14 +1049,14 @@ Example: [["my-team","my-public-api"]]. *)
     ?created_on:Ptime.t ->
     ?deployed_on:Ptime.t ->
     ?id:string ->
-    logpush:bool ->
+    ?logpush:bool ->
     name:string ->
     observability:Worker_observability.t ->
     ?previews_base_config:Previews_base_config.t ->
     references:Worker_references.t ->
     subdomain:Worker_subdomain.t ->
-    tags:string list ->
-    tail_consumers:Previews_base_config_tail_consumers_item.t list ->
+    ?tags:string list ->
+    ?tail_consumers:Worker_tail_consumers_item.t list ->
     ?updated_on:Ptime.t ->
     unit ->
     t
@@ -1049,7 +1076,10 @@ module Edit_body : sig
         (** Immutable ID of the Worker.
 
 Example: [e8f70fdbc8b1fb0b8ddb1af166186758]. *)
-    logpush : bool;  (** Whether logpush is enabled for the Worker. *)
+    logpush : bool;
+        (** Whether logpush is enabled for the Worker.
+
+Default: [false]. *)
     name : string;  (** Name of the Worker.
 
 Example: [my-worker]. *)
@@ -1063,9 +1093,13 @@ Example: [my-worker]. *)
     tags : string list;
         (** Tags associated with the Worker.
 
-Example: [["my-team","my-public-api"]]. *)
-    tail_consumers : Previews_base_config_tail_consumers_item.t list;
-        (** Other Workers that should consume logs from the Worker. *)
+Example: [["my-team","my-public-api"]].
+
+Default: [[]]. *)
+    tail_consumers : Worker_tail_consumers_item.t list;
+        (** Other Workers that should consume logs from the Worker.
+
+Default: [[]]. *)
     updated_on : Ptime.t option;
         (** When the Worker was most recently updated. *)
   }
@@ -1077,14 +1111,14 @@ Example: [["my-team","my-public-api"]]. *)
     ?created_on:Ptime.t ->
     ?deployed_on:Ptime.t ->
     ?id:string ->
-    logpush:bool ->
+    ?logpush:bool ->
     name:string ->
     observability:Worker_observability.t ->
     ?previews_base_config:Previews_base_config.t ->
     references:Worker_references.t ->
     subdomain:Worker_subdomain.t ->
-    tags:string list ->
-    tail_consumers:Previews_base_config_tail_consumers_item.t list ->
+    ?tags:string list ->
+    ?tail_consumers:Worker_tail_consumers_item.t list ->
     ?updated_on:Ptime.t ->
     unit ->
     t
@@ -1103,7 +1137,7 @@ Example: [["my-team","my-public-api"]]. *)
     ?previews_base_config:Previews_base_config.patch option ->
     ?subdomain:Worker_subdomain.patch option ->
     ?tags:string list option ->
-    ?tail_consumers:Previews_base_config_tail_consumers_item.t list option ->
+    ?tail_consumers:Worker_tail_consumers_item.t list option ->
     unit ->
     patch
   (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. A nested patch is sent even when empty: [{}] creates the member if it is absent. [patch_of] on the outer record leaves out the nested records that have not changed. *)

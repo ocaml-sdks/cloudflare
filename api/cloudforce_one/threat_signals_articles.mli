@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Beta. How relevant the article is to a Priority Intelligence Requirement: high, medium, or low. Cloudflare may change the scores behind each band as relevance scoring is calibrated. *)
-module List_result_articles_item_relevance_band : sig
+module Get_result_relevance_band : sig
   type t =
     | Low
     | Medium
@@ -23,7 +23,7 @@ module List_result_articles_item_relevance_band : sig
 end
 
 (** Beta. current: scored against the PIR's current requirement. saved: the PIR's structured definition no longer generates a valid requirement, for example because its topic was retired, so the requirement from its last save was scored instead. *)
-module List_result_articles_item_relevance_pirs_item_requirement_basis : sig
+module Get_result_relevance_pirs_item_requirement_basis : sig
   type t =
     | Current
     | Saved
@@ -39,14 +39,13 @@ module List_result_articles_item_relevance_pirs_item_requirement_basis : sig
   (** JSON codec. *)
 end
 
-(** Type of the [pirs] member of {!List_result_articles_item_relevance.t}. *)
-module List_result_articles_item_relevance_pirs_item : sig
+(** Type of the [pirs] member of {!Get_result_relevance.t}. *)
+module Get_result_relevance_pirs_item : sig
   type t = {
-    band : List_result_articles_item_relevance_band.t;
+    band : Get_result_relevance_band.t;
         (** Beta. How relevant the article is to a Priority Intelligence Requirement: high, medium, or low. Cloudflare may change the scores behind each band as relevance scoring is calibrated. *)
     pir_id : string;
-    requirement_basis :
-      List_result_articles_item_relevance_pirs_item_requirement_basis.t;
+    requirement_basis : Get_result_relevance_pirs_item_requirement_basis.t;
         (** Beta. current: scored against the PIR's current requirement. saved: the PIR's structured definition no longer generates a valid requirement, for example because its topic was retired, so the requirement from its last save was scored instead. *)
   }
 
@@ -54,23 +53,22 @@ module List_result_articles_item_relevance_pirs_item : sig
   (** JSON codec. *)
 
   val make :
-    band:List_result_articles_item_relevance_band.t ->
+    band:Get_result_relevance_band.t ->
     pir_id:string ->
-    requirement_basis:
-      List_result_articles_item_relevance_pirs_item_requirement_basis.t ->
+    requirement_basis:Get_result_relevance_pirs_item_requirement_basis.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Beta. The article's relevance to the account's active Priority Intelligence Requirements. Null when the article has not been scored against them, including when the account has no active PIRs, or has not been scored against the requested pir_id. *)
-module List_result_articles_item_relevance : sig
+module Get_result_relevance : sig
   type t = {
-    band : List_result_articles_item_relevance_band.t;
+    band : Get_result_relevance_band.t;
         (** Beta. How relevant the article is to a Priority Intelligence Requirement: high, medium, or low. Cloudflare may change the scores behind each band as relevance scoring is calibrated. *)
     pir_id : string;
         (** Beta. The pir_id requested from the article list, or otherwise the account's most relevant active PIR for this article. *)
-    pirs : List_result_articles_item_relevance_pirs_item.t list;
+    pirs : Get_result_relevance_pirs_item.t list;
         (** Beta. Every active PIR the article was scored against, most relevant first. Draft and deleted PIRs are excluded. *)
   }
 
@@ -78,16 +76,16 @@ module List_result_articles_item_relevance : sig
   (** JSON codec. *)
 
   val make :
-    band:List_result_articles_item_relevance_band.t ->
+    band:Get_result_relevance_band.t ->
     pir_id:string ->
-    pirs:List_result_articles_item_relevance_pirs_item.t list ->
+    pirs:Get_result_relevance_pirs_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Beta. Whether relevance and severity reflect the account's current Priority Intelligence Requirements, organization profile, and the article's current content. current: they do. stale: they were scored before a change; articles fetched in the last 7 days are being rescored, older articles keep these scores. pending: not scored yet, fetched in the last 7 days. unavailable: not scored, and will not be scored automatically, because it was fetched more than 7 days ago or processing failed. Updates to managed topics can take up to a day to mark scores stale. Null when the account has no active PIRs or none of its articles has been scored yet. *)
-module List_result_articles_item_relevance_coverage : sig
+module Get_result_relevance_coverage : sig
   type t =
     | Current
     | Stale
@@ -106,7 +104,7 @@ module List_result_articles_item_relevance_coverage : sig
 end
 
 (** Beta. Intrinsic article severity band, from informational to critical, independent of any organisation or Priority Intelligence Requirement. Null when the account has no active Priority Intelligence Requirements, scoring has not completed, or a historic article has not entered an automatic rescore window. *)
-module List_result_articles_item_severity : sig
+module Get_result_severity : sig
   type t =
     | Informational
     | Low
@@ -125,8 +123,8 @@ module List_result_articles_item_severity : sig
   (** JSON codec. *)
 end
 
-(** Type of the [applied_by] member of {!List_result_articles_item_tags_item.t}. *)
-module List_result_articles_item_tags_item_applied_by : sig
+(** Type of the [applied_by] member of {!Get_result_tags_item.t}. *)
+module Get_result_tags_item_applied_by : sig
   type t =
     | Ai
     | Analyst
@@ -144,9 +142,9 @@ module List_result_articles_item_tags_item_applied_by : sig
 end
 
 (** Type of the [tags] member of {!List_result_articles_item.t}. *)
-module List_result_articles_item_tags_item : sig
+module Get_result_tags_item : sig
   type t = {
-    applied_by : List_result_articles_item_tags_item_applied_by.t;
+    applied_by : Get_result_tags_item_applied_by.t;
     category_id : string option;
     uuid : string;
     value : string;
@@ -156,7 +154,7 @@ module List_result_articles_item_tags_item : sig
   (** JSON codec. *)
 
   val make :
-    applied_by:List_result_articles_item_tags_item_applied_by.t ->
+    applied_by:Get_result_tags_item_applied_by.t ->
     ?category_id:string ->
     uuid:string ->
     value:string ->
@@ -180,15 +178,15 @@ module List_result_articles_item : sig
     published_at : string option;
     read : bool;
     read_at : string option;
-    relevance : List_result_articles_item_relevance.t option;
+    relevance : Get_result_relevance.t option;
         (** Beta. The article's relevance to the account's active Priority Intelligence Requirements. Null when the article has not been scored against them, including when the account has no active PIRs, or has not been scored against the requested pir_id. *)
-    relevance_coverage : List_result_articles_item_relevance_coverage.t option;
+    relevance_coverage : Get_result_relevance_coverage.t option;
         (** Beta. Whether relevance and severity reflect the account's current Priority Intelligence Requirements, organization profile, and the article's current content. current: they do. stale: they were scored before a change; articles fetched in the last 7 days are being rescored, older articles keep these scores. pending: not scored yet, fetched in the last 7 days. unavailable: not scored, and will not be scored automatically, because it was fetched more than 7 days ago or processing failed. Updates to managed topics can take up to a day to mark scores stale. Null when the account has no active PIRs or none of its articles has been scored yet. *)
-    severity : List_result_articles_item_severity.t option;
+    severity : Get_result_severity.t option;
         (** Beta. Intrinsic article severity band, from informational to critical, independent of any organisation or Priority Intelligence Requirement. Null when the account has no active Priority Intelligence Requirements, scoring has not completed, or a historic article has not entered an automatic rescore window. *)
     summary : string option;
         (** Persisted enrichment summary. Null until enrichment produces a summary. *)
-    tags : List_result_articles_item_tags_item.t list;
+    tags : Get_result_tags_item.t list;
     title : string option;
   }
 
@@ -206,11 +204,11 @@ module List_result_articles_item : sig
     ?published_at:string ->
     read:bool ->
     ?read_at:string ->
-    ?relevance:List_result_articles_item_relevance.t ->
-    ?relevance_coverage:List_result_articles_item_relevance_coverage.t ->
-    ?severity:List_result_articles_item_severity.t ->
+    ?relevance:Get_result_relevance.t ->
+    ?relevance_coverage:Get_result_relevance_coverage.t ->
+    ?severity:Get_result_severity.t ->
     ?summary:string ->
-    tags:List_result_articles_item_tags_item.t list ->
+    tags:Get_result_tags_item.t list ->
     ?title:string ->
     unit ->
     t
@@ -597,11 +595,11 @@ module Get_result : sig
     published_at : string option;
     read : bool;
     read_at : string option;
-    relevance : List_result_articles_item_relevance.t option;
+    relevance : Get_result_relevance.t option;
         (** Beta. The article's relevance to the account's active Priority Intelligence Requirements. Null when the article has not been scored against them, including when the account has no active PIRs, or has not been scored against the requested pir_id. *)
-    relevance_coverage : List_result_articles_item_relevance_coverage.t option;
+    relevance_coverage : Get_result_relevance_coverage.t option;
         (** Beta. Whether relevance and severity reflect the account's current Priority Intelligence Requirements, organization profile, and the article's current content. current: they do. stale: they were scored before a change; articles fetched in the last 7 days are being rescored, older articles keep these scores. pending: not scored yet, fetched in the last 7 days. unavailable: not scored, and will not be scored automatically, because it was fetched more than 7 days ago or processing failed. Updates to managed topics can take up to a day to mark scores stale. Null when the account has no active PIRs or none of its articles has been scored yet. *)
-    severity : List_result_articles_item_severity.t option;
+    severity : Get_result_severity.t option;
         (** Beta. Intrinsic article severity band, from informational to critical, independent of any organisation or Priority Intelligence Requirement. Null when the account has no active Priority Intelligence Requirements, scoring has not completed, or a historic article has not entered an automatic rescore window. *)
     skill_version : string option;
     source_count : float;
@@ -609,7 +607,7 @@ module Get_result : sig
         (** Persisted enrichment summary. Null until enrichment produces a summary. *)
     summary_r2_key : string option;
     tag_skill_version : string option;
-    tags : List_result_articles_item_tags_item.t list;
+    tags : Get_result_tags_item.t list;
     title : string option;
   }
 
@@ -629,15 +627,15 @@ module Get_result : sig
     ?published_at:string ->
     read:bool ->
     ?read_at:string ->
-    ?relevance:List_result_articles_item_relevance.t ->
-    ?relevance_coverage:List_result_articles_item_relevance_coverage.t ->
-    ?severity:List_result_articles_item_severity.t ->
+    ?relevance:Get_result_relevance.t ->
+    ?relevance_coverage:Get_result_relevance_coverage.t ->
+    ?severity:Get_result_severity.t ->
     ?skill_version:string ->
     source_count:float ->
     ?summary:string ->
     ?summary_r2_key:string ->
     ?tag_skill_version:string ->
-    tags:List_result_articles_item_tags_item.t list ->
+    tags:Get_result_tags_item.t list ->
     ?title:string ->
     unit ->
     t
@@ -673,7 +671,7 @@ module Mark_read_result : sig
     published_at : string option;
     read : bool;
     read_at : string option;
-    severity : List_result_articles_item_severity.t option;
+    severity : Get_result_severity.t option;
         (** Beta. Intrinsic article severity band, from informational to critical, independent of any organisation or Priority Intelligence Requirement. Null when the account has no active Priority Intelligence Requirements, scoring has not completed, or a historic article has not entered an automatic rescore window. *)
     skill_version : string option;
     source_count : float;
@@ -681,7 +679,7 @@ module Mark_read_result : sig
         (** Persisted enrichment summary. Null until enrichment produces a summary. *)
     summary_r2_key : string option;
     tag_skill_version : string option;
-    tags : List_result_articles_item_tags_item.t list;
+    tags : Get_result_tags_item.t list;
     title : string option;
   }
 
@@ -701,13 +699,13 @@ module Mark_read_result : sig
     ?published_at:string ->
     read:bool ->
     ?read_at:string ->
-    ?severity:List_result_articles_item_severity.t ->
+    ?severity:Get_result_severity.t ->
     ?skill_version:string ->
     source_count:float ->
     ?summary:string ->
     ?summary_r2_key:string ->
     ?tag_skill_version:string ->
-    tags:List_result_articles_item_tags_item.t list ->
+    tags:Get_result_tags_item.t list ->
     ?title:string ->
     unit ->
     t

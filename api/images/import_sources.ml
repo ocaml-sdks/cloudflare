@@ -127,7 +127,13 @@ module Sourcingkit_connectivity_precheck_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?account ~bucket ?region ~secret ~vendor () =
-    { account; bucket; region; secret; vendor }
+    {
+      account;
+      bucket;
+      region = Stdlib.Option.map Stdlib.Option.some region;
+      secret;
+      vendor;
+    }
 end
 
 module Pre_check_result_connectivity_status = struct

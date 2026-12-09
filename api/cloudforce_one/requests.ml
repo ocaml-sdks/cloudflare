@@ -747,11 +747,11 @@ module Create_body = struct
       ?title ?tlp () =
     {
       description;
-      event_id;
+      event_id = Stdlib.Option.map Stdlib.Option.some event_id;
       metadata;
       priority;
-      request_type;
-      subtype_id;
+      request_type = Stdlib.Option.map Stdlib.Option.some request_type;
+      subtype_id = Stdlib.Option.map Stdlib.Option.some subtype_id;
       title;
       tlp;
     }

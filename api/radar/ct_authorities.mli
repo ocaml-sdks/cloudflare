@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Specifies the type of certificate in the trust chain. *)
-module List_result_certificate_authorities_item_certificate_record_type : sig
+module Get_result_certificate_authority_certificate_record_type : sig
   type t =
     | ROOT_CERTIFICATE
     | INTERMEDIATE_CERTIFICATE
@@ -22,7 +22,7 @@ module List_result_certificate_authorities_item_certificate_record_type : sig
 end
 
 (** The current revocation status of a Certificate Authority (CA) certificate. *)
-module List_result_certificate_authorities_item_revocation_status : sig
+module Get_result_certificate_authority_revocation_status : sig
   type t =
     | NOT_REVOKED
     | REVOKED
@@ -43,7 +43,7 @@ end
 module List_result_certificate_authorities_item : sig
   type t = {
     certificate_record_type :
-      List_result_certificate_authorities_item_certificate_record_type.t;
+      Get_result_certificate_authority_certificate_record_type.t;
         (** Specifies the type of certificate in the trust chain. *)
     country : string;
         (** The two-letter ISO country code where the CA organization is based.
@@ -69,8 +69,7 @@ Example: [MULTICERT Root Certification Authority 01]. *)
         (** The SHA-256 fingerprint of the parent certificate.
 
 Example: [24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3]. *)
-    revocation_status :
-      List_result_certificate_authorities_item_revocation_status.t;
+    revocation_status : Get_result_certificate_authority_revocation_status.t;
         (** The current revocation status of a Certificate Authority (CA) certificate. *)
     sha256_fingerprint : string;
         (** The SHA-256 fingerprint of the intermediate certificate.
@@ -83,15 +82,14 @@ Example: [24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3]. *)
 
   val make :
     certificate_record_type:
-      List_result_certificate_authorities_item_certificate_record_type.t ->
+      Get_result_certificate_authority_certificate_record_type.t ->
     country:string ->
     country_name:string ->
     name:string ->
     owner:string ->
     parent_name:string ->
     parent_sha256_fingerprint:string ->
-    revocation_status:
-      List_result_certificate_authorities_item_revocation_status.t ->
+    revocation_status:Get_result_certificate_authority_revocation_status.t ->
     sha256_fingerprint:string ->
     unit ->
     t
@@ -157,14 +155,13 @@ end
 module Get_result_certificate_authority_related_item : sig
   type t = {
     certificate_record_type :
-      List_result_certificate_authorities_item_certificate_record_type.t;
+      Get_result_certificate_authority_certificate_record_type.t;
         (** Specifies the type of certificate in the trust chain. *)
     name : string;
         (** The full name of the certificate authority (CA).
 
 Example: [MULTICERT Advanced Certification Authority 005]. *)
-    revocation_status :
-      List_result_certificate_authorities_item_revocation_status.t;
+    revocation_status : Get_result_certificate_authority_revocation_status.t;
         (** The current revocation status of a Certificate Authority (CA) certificate. *)
     sha256_fingerprint : string;
         (** The SHA-256 fingerprint of the intermediate certificate.
@@ -177,10 +174,9 @@ Example: [24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3]. *)
 
   val make :
     certificate_record_type:
-      List_result_certificate_authorities_item_certificate_record_type.t ->
+      Get_result_certificate_authority_certificate_record_type.t ->
     name:string ->
-    revocation_status:
-      List_result_certificate_authorities_item_revocation_status.t ->
+    revocation_status:Get_result_certificate_authority_revocation_status.t ->
     sha256_fingerprint:string ->
     unit ->
     t
@@ -197,7 +193,7 @@ module Get_result_certificate_authority : sig
 
 Example: [1TkcnFtvBKqilUzvIN0pdKTFRXE]. *)
     certificate_record_type :
-      List_result_certificate_authorities_item_certificate_record_type.t;
+      Get_result_certificate_authority_certificate_record_type.t;
         (** Specifies the type of certificate in the trust chain. *)
     chrome_status : Get_result_certificate_authority_apple_status.t;
         (** The inclusion status of a Certificate Authority (CA) in the trust store. *)
@@ -231,8 +227,7 @@ Example: [MULTICERT Root Certification Authority 01]. *)
 Example: [604D32D036895AED3BFEFAEB727C009EC0F2B3CDFA42A1C71730E6A72C3BE9D4]. *)
     related : Get_result_certificate_authority_related_item.t list;
         (** CAs from the same owner. *)
-    revocation_status :
-      List_result_certificate_authorities_item_revocation_status.t;
+    revocation_status : Get_result_certificate_authority_revocation_status.t;
         (** The current revocation status of a Certificate Authority (CA) certificate. *)
     sha256_fingerprint : string;
         (** The SHA-256 fingerprint of the intermediate certificate.
@@ -259,7 +254,7 @@ Example: [2032-06-08]. *)
     apple_status:Get_result_certificate_authority_apple_status.t ->
     authority_key_identifier:string ->
     certificate_record_type:
-      List_result_certificate_authorities_item_certificate_record_type.t ->
+      Get_result_certificate_authority_certificate_record_type.t ->
     chrome_status:Get_result_certificate_authority_apple_status.t ->
     country:string ->
     country_name:string ->
@@ -270,8 +265,7 @@ Example: [2032-06-08]. *)
     parent_name:string ->
     parent_sha256_fingerprint:string ->
     related:Get_result_certificate_authority_related_item.t list ->
-    revocation_status:
-      List_result_certificate_authorities_item_revocation_status.t ->
+    revocation_status:Get_result_certificate_authority_revocation_status.t ->
     sha256_fingerprint:string ->
     subject_key_identifier:string ->
     ?valid_from:Ptime.date ->

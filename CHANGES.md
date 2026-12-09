@@ -18,7 +18,8 @@ Workers written in OCaml.
   `gen/overrides.json` corrects the specification where the live API
   differs from it.
 - To clear a member, such as a DNS record's comment, `Some None` sends
-  `null`.
+  `null`: `make` takes the value, and a record update sends `null`,
+  `{ (make ...) with comment = Some None }`.
 
 ### Running requests
 

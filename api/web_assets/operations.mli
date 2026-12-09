@@ -434,7 +434,7 @@ module List_direction : sig
 end
 
 (** Type of the [feature] parameter of {!val-list} and {!val-get}. *)
-module List_feature_item : sig
+module Get_feature_item : sig
   type t =
     | Thresholds
     | Parameter_schemas
@@ -576,7 +576,7 @@ val list :
   ?host:string list ->
   ?method_:string list ->
   ?endpoint:string ->
-  ?feature:List_feature_item.t list ->
+  ?feature:Get_feature_item.t list ->
   unit ->
   Operation.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List web and API operations.
@@ -645,7 +645,7 @@ Creates one web or API operation. The host, method, and path are normalized; an 
 val get :
   zone_id:string ->
   operation_id:string ->
-  ?feature:List_feature_item.t list ->
+  ?feature:Get_feature_item.t list ->
   ?with_schemas:bool ->
   unit ->
   Get_result.t Cloudflare_runtime.op

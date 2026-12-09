@@ -48,7 +48,7 @@ module Rule_catchall_matcher = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~type_ () = { type_ }
+  let make () = { type_ = "all" }
 end
 
 module Rule_source = struct

@@ -176,10 +176,11 @@ module Ingest_body = struct
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~messages ?session_id () = { messages; session_id }
+  let make ~messages ?session_id () =
+    { messages; session_id = Stdlib.Option.map Stdlib.Option.some session_id }
 end
 
-module List_memories_item_type = struct
+module Get_memory_result_type = struct
   type t = Fact | Event | Instruction | Task | Other of string
 
   let of_string = function
@@ -197,7 +198,7 @@ module List_memories_item_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_memories_item_type" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Get_memory_result_type" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -207,7 +208,7 @@ module List_memories_item = struct
     id : string;
     session_id : string option;
     summary : string;
-    type_ : List_memories_item_type.t;
+    type_ : Get_memory_result_type.t;
     updated_at : Ptime.t option;
   }
 
@@ -225,8 +226,8 @@ module List_memories_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.mem "type" List_memories_item_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Get_memory_result_type.jsont ~enc:(fun (r : t) ->
+        r.type_)
     |> Jsont.Object.mem "updatedAt"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -266,7 +267,7 @@ module Get_memory_result = struct
     id : string;
     session_id : string option;
     summary : string;
-    type_ : List_memories_item_type.t;
+    type_ : Get_memory_result_type.t;
     updated_at : Ptime.t option;
   }
 
@@ -286,8 +287,8 @@ module Get_memory_result = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.mem "summary" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
-    |> Jsont.Object.mem "type" List_memories_item_type.jsont
-         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "type" Get_memory_result_type.jsont ~enc:(fun (r : t) ->
+        r.type_)
     |> Jsont.Object.mem "updatedAt"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -434,7 +435,8 @@ module Remember_body = struct
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~content ?session_id () = { content; session_id }
+  let make ~content ?session_id () =
+    { content; session_id = Stdlib.Option.map Stdlib.Option.some session_id }
 end
 
 module Remember_result = Get_memory_result
@@ -449,7 +451,8 @@ module Summary_body = struct
          ~enc:(fun (r : t) -> r.session_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?session_id () = { session_id }
+  let make ?session_id () =
+    { session_id = Stdlib.Option.map Stdlib.Option.some session_id }
 end
 
 module Summary_result = struct

@@ -325,13 +325,13 @@ module Create_body = struct
   let make ?category_id ?curated_feed_id ?display_name ?enabled ?poll_interval_s
       ?tagging_enabled ?title ?url () =
     {
-      category_id;
+      category_id = Stdlib.Option.map Stdlib.Option.some category_id;
       curated_feed_id;
-      display_name;
+      display_name = Stdlib.Option.map Stdlib.Option.some display_name;
       enabled;
       poll_interval_s;
       tagging_enabled;
-      title;
+      title = Stdlib.Option.map Stdlib.Option.some title;
       url;
     }
 end
@@ -579,12 +579,12 @@ module Update_body = struct
   let make ?category_id ?display_name ?enabled ?poll_interval_s ?tagging_enabled
       ?title () =
     {
-      category_id;
-      display_name;
+      category_id = Stdlib.Option.map Stdlib.Option.some category_id;
+      display_name = Stdlib.Option.map Stdlib.Option.some display_name;
       enabled;
       poll_interval_s;
       tagging_enabled;
-      title;
+      title = Stdlib.Option.map Stdlib.Option.some title;
     }
 end
 

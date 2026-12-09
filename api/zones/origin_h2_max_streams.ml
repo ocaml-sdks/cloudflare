@@ -19,7 +19,8 @@ module Origin_h2_max_streams = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~id ?modified_on ?value () = { id; modified_on; value }
+  let make ?modified_on ?value () =
+    { id = "origin_h2_max_streams"; modified_on; value }
 end
 
 module Edit_body = struct

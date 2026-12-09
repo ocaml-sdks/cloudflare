@@ -1036,7 +1036,7 @@ Example: [true]. *)
 
 Example: [24h].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with session_duration = Some None }]. *)
     decision : Decision.t;
         (** The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
 
@@ -1044,7 +1044,9 @@ Example: [allow]. *)
     exclude : Rule.t list option;
         (** Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules. *)
     include_ : Rule.t list;
-        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules. *)
+        (** Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules.
+
+Default: [[]]. *)
     name : string;
         (** The name of the Access policy.
 
@@ -1066,10 +1068,10 @@ Example: [Allow devs]. *)
     ?mfa_config:Mfa_config.t ->
     ?purpose_justification_prompt:string ->
     ?purpose_justification_required:bool ->
-    ?session_duration:string option ->
+    ?session_duration:string ->
     decision:Decision.t ->
     ?exclude:Rule.t list ->
-    include_:Rule.t list ->
+    ?include_:Rule.t list ->
     name:string ->
     ?policy_resolution_account_id:string ->
     ?require:Rule.t list ->

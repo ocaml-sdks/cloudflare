@@ -93,7 +93,8 @@ module New_data_tag = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ~name () = { description; name }
+  let make ?description ~name () =
+    { description = Stdlib.Option.map Stdlib.Option.some description; name }
 end
 
 module New_data_tag_category = struct
@@ -123,7 +124,12 @@ module New_data_tag_category = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ~name ?tags ?template_id () =
-    { description; name; tags; template_id }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name;
+      tags;
+      template_id = Stdlib.Option.map Stdlib.Option.some template_id;
+    }
 end
 
 module Data_tag_category_tag_update = struct
@@ -147,7 +153,12 @@ module Data_tag_category_tag_update = struct
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ?name ?id () = { description; name; id }
+  let make ?description ?name ?id () =
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      id = Stdlib.Option.map Stdlib.Option.some id;
+    }
 end
 
 module Data_tag_category_update = struct
@@ -173,7 +184,12 @@ module Data_tag_category_update = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ?name ?tags () = { description; name; tags }
+  let make ?description ?name ?tags () =
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+      tags = Stdlib.Option.map Stdlib.Option.some tags;
+    }
 end
 
 let list ~account_id () =

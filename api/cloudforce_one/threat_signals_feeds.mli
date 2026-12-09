@@ -136,13 +136,13 @@ module Create_body : sig
     category_id : Create_body_category_id.t option option;
         (** One of the predefined Threat Signals feed categories; see GET /:account_id/v2/threat-signals/categories.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with category_id = Some None }]. *)
     curated_feed_id : string option;
         (** UUID of a curated feed to subscribe to. Provide exactly one of url or curated_feed_id. The account must have feed creation entitlement and not exceed feed allowance. *)
     display_name : string option option;
         (** Override the feed's display name. Null clears it; omit to keep existing or derived value.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     enabled : bool option;
         (** Whether to actively poll the feed. Default true. *)
     poll_interval_s : int option;
@@ -152,7 +152,7 @@ module Create_body : sig
     title : string option option;
         (** Override the feed's title. Null clears it; omit to keep existing or derived value.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
     url : string option;
         (** HTTPS RSS feed URL. Provide exactly one of url or curated_feed_id. The account must have feed creation entitlement and not exceed feed allowance. *)
   }
@@ -161,13 +161,13 @@ module Create_body : sig
   (** JSON codec. *)
 
   val make :
-    ?category_id:Create_body_category_id.t option ->
+    ?category_id:Create_body_category_id.t ->
     ?curated_feed_id:string ->
-    ?display_name:string option ->
+    ?display_name:string ->
     ?enabled:bool ->
     ?poll_interval_s:int ->
     ?tagging_enabled:bool ->
-    ?title:string option ->
+    ?title:string ->
     ?url:string ->
     unit ->
     t
@@ -295,11 +295,11 @@ module Update_body : sig
     category_id : Create_body_category_id.t option option;
         (** One of the predefined Threat Signals feed categories; see GET /:account_id/v2/threat-signals/categories.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with category_id = Some None }]. *)
     display_name : string option option;
         (** Override the feed's display name. Null clears it; omit to keep existing or derived value.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_name = Some None }]. *)
     enabled : bool option;
         (** Whether to actively poll the feed. Omit to keep current value. *)
     poll_interval_s : int option;
@@ -309,19 +309,19 @@ module Update_body : sig
     title : string option option;
         (** Override the feed's title. Null clears it; omit to keep existing or derived value.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?category_id:Create_body_category_id.t option ->
-    ?display_name:string option ->
+    ?category_id:Create_body_category_id.t ->
+    ?display_name:string ->
     ?enabled:bool ->
     ?poll_interval_s:int ->
     ?tagging_enabled:bool ->
-    ?title:string option ->
+    ?title:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

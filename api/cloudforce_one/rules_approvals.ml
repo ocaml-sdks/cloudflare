@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Rule_approvals_list_response_approvals_item_change_type = struct
+module Rule_approval_detail_response_approval_change_type = struct
   type t = Create | Update | Delete | Unresolved | Other of string
 
   let of_string = function
@@ -20,7 +20,7 @@ module Rule_approvals_list_response_approvals_item_change_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_approvals_list_response_approvals_item_change_type"
+    Jsont.map ~kind:"Rule_approval_detail_response_approval_change_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -263,7 +263,7 @@ module Approval_proposed_changes = struct
     { name; sync_message; sync_source; type_ }
 end
 
-module Rule_approvals_list_response_approvals_item_reviewer_scope = struct
+module Rule_approval_detail_response_approval_reviewer_scope = struct
   type t = Default | Email | Unresolved | Other of string
 
   let of_string = function
@@ -279,11 +279,11 @@ module Rule_approvals_list_response_approvals_item_reviewer_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_approvals_list_response_approvals_item_reviewer_scope"
+    Jsont.map ~kind:"Rule_approval_detail_response_approval_reviewer_scope"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Rule_approvals_list_response_approvals_item_status = struct
+module Rule_approval_detail_response_approval_status = struct
   type t = Pending | Approved | Rejected | Cancelled | Other of string
 
   let of_string = function
@@ -301,7 +301,7 @@ module Rule_approvals_list_response_approvals_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Rule_approvals_list_response_approvals_item_status"
+    Jsont.map ~kind:"Rule_approval_detail_response_approval_status"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -312,7 +312,7 @@ module Rule_approvals_list_response_approvals_item = struct
     cancelled_at : float option;
     cancelled_by : string option;
     change_description : string;
-    change_type : Rule_approvals_list_response_approvals_item_change_type.t;
+    change_type : Rule_approval_detail_response_approval_change_type.t;
     commit_message : string option;
     id : float;
     proposed_changes : Approval_proposed_changes.t option;
@@ -320,12 +320,11 @@ module Rule_approvals_list_response_approvals_item = struct
     requested_at : float;
     requested_by : string;
     reviewed_at : float option;
-    reviewer_scope :
-      Rule_approvals_list_response_approvals_item_reviewer_scope.t;
+    reviewer_scope : Rule_approval_detail_response_approval_reviewer_scope.t;
     revision_number : int;
     rule_id : string;
     rule_name : string;
-    status : Rule_approvals_list_response_approvals_item_status.t;
+    status : Rule_approval_detail_response_approval_status.t;
     superseded_by_approval_id : float option;
     supersedes_approval_id : float option;
   }
@@ -390,7 +389,7 @@ module Rule_approvals_list_response_approvals_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.change_description)
     |> Jsont.Object.mem "change_type"
-         Rule_approvals_list_response_approvals_item_change_type.jsont
+         Rule_approval_detail_response_approval_change_type.jsont
          ~enc:(fun (r : t) -> r.change_type)
     |> Jsont.Object.mem "commit_message" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_message)
@@ -410,7 +409,7 @@ module Rule_approvals_list_response_approvals_item = struct
     |> Jsont.Object.mem "reviewed_at" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reviewed_at)
     |> Jsont.Object.mem "reviewer_scope"
-         Rule_approvals_list_response_approvals_item_reviewer_scope.jsont
+         Rule_approval_detail_response_approval_reviewer_scope.jsont
          ~enc:(fun (r : t) -> r.reviewer_scope)
     |> Jsont.Object.mem "revision_number"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
@@ -420,7 +419,7 @@ module Rule_approvals_list_response_approvals_item = struct
     |> Jsont.Object.mem "rule_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.rule_name)
     |> Jsont.Object.mem "status"
-         Rule_approvals_list_response_approvals_item_status.jsont
+         Rule_approval_detail_response_approval_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "superseded_by_approval_id" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
@@ -941,7 +940,7 @@ module Rule_approval_detail_response_approval = struct
     cancelled_at : float option;
     cancelled_by : string option;
     change_description : string;
-    change_type : Rule_approvals_list_response_approvals_item_change_type.t;
+    change_type : Rule_approval_detail_response_approval_change_type.t;
     commit_message : string option;
     compiler_warnings : Compiler_warning.t list option;
     current_rule : Rule_preview.t option;
@@ -951,12 +950,11 @@ module Rule_approval_detail_response_approval = struct
     requested_at : float;
     requested_by : string;
     reviewed_at : float option;
-    reviewer_scope :
-      Rule_approvals_list_response_approvals_item_reviewer_scope.t;
+    reviewer_scope : Rule_approval_detail_response_approval_reviewer_scope.t;
     revision_number : int;
     rule_id : string;
     rule_name : string;
-    status : Rule_approvals_list_response_approvals_item_status.t;
+    status : Rule_approval_detail_response_approval_status.t;
     superseded_by_approval_id : float option;
     supersedes_approval_id : float option;
   }
@@ -1030,7 +1028,7 @@ module Rule_approval_detail_response_approval = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.change_description)
     |> Jsont.Object.mem "change_type"
-         Rule_approvals_list_response_approvals_item_change_type.jsont
+         Rule_approval_detail_response_approval_change_type.jsont
          ~enc:(fun (r : t) -> r.change_type)
     |> Jsont.Object.mem "commit_message" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.commit_message)
@@ -1056,7 +1054,7 @@ module Rule_approval_detail_response_approval = struct
     |> Jsont.Object.mem "reviewed_at" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.reviewed_at)
     |> Jsont.Object.mem "reviewer_scope"
-         Rule_approvals_list_response_approvals_item_reviewer_scope.jsont
+         Rule_approval_detail_response_approval_reviewer_scope.jsont
          ~enc:(fun (r : t) -> r.reviewer_scope)
     |> Jsont.Object.mem "revision_number"
          (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
@@ -1066,7 +1064,7 @@ module Rule_approval_detail_response_approval = struct
     |> Jsont.Object.mem "rule_name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.rule_name)
     |> Jsont.Object.mem "status"
-         Rule_approvals_list_response_approvals_item_status.jsont
+         Rule_approval_detail_response_approval_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "superseded_by_approval_id" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->

@@ -304,9 +304,9 @@ module Create_allow_policy = struct
       ?is_trusted_sender ?last_modified ?modified_at ?pattern ?pattern_type
       ?verify_sender () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       is_acceptable_sender;
       is_exempt_recipient;
@@ -451,9 +451,9 @@ module Bulk_apply_body_patches_item = struct
       ?is_trusted_sender ?last_modified ?modified_at ?pattern ?pattern_type
       ?verify_sender () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       is_acceptable_sender;
       is_exempt_recipient;
@@ -586,9 +586,9 @@ module Bulk_apply_body_puts_item = struct
       ?is_trusted_sender ?last_modified ?modified_at ?pattern ?pattern_type
       ?verify_sender () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       is_acceptable_sender;
       is_exempt_recipient;
@@ -803,9 +803,9 @@ module Update_allow_policy = struct
       ?is_trusted_sender ?last_modified ?modified_at ?pattern ?pattern_type
       ?verify_sender () =
     {
-      comments;
+      comments = Stdlib.Option.map Stdlib.Option.some comments;
       created_at;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       is_acceptable_sender;
       is_exempt_recipient;

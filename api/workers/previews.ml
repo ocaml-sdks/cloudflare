@@ -231,10 +231,10 @@ module Preview_observability = struct
   let make ?agents ?enabled ?head_sampling_rate ?issues ?logs
       ?redact_query_string ?traces () =
     {
-      agents;
+      agents = Stdlib.Option.map Stdlib.Option.some agents;
       enabled;
       head_sampling_rate;
-      issues;
+      issues = Stdlib.Option.map Stdlib.Option.some issues;
       logs;
       redact_query_string;
       traces;
@@ -358,8 +358,9 @@ module Preview = struct
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_on ?deployed_on ?(id = "") ~logpush ~name ~observability
-      ?(slug = "") ~tags ~tail_consumers ?updated_on ?(urls = []) () =
+  let make ?created_on ?deployed_on ?(id = "") ?(logpush = false) ~name
+      ~observability ?(slug = "") ?(tags = []) ?(tail_consumers = [])
+      ?updated_on ?(urls = []) () =
     {
       created_on;
       deployed_on;
@@ -501,8 +502,9 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_on ?deployed_on ?(id = "") ~logpush ~name ~observability
-      ?(slug = "") ~tags ~tail_consumers ?updated_on ?(urls = []) () =
+  let make ?created_on ?deployed_on ?(id = "") ?(logpush = false) ~name
+      ~observability ?(slug = "") ?(tags = []) ?(tail_consumers = [])
+      ?updated_on ?(urls = []) () =
     {
       created_on;
       deployed_on;
@@ -607,8 +609,9 @@ module Edit_body = struct
          ~enc:(fun (r : t) -> r.urls)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_on ?deployed_on ?(id = "") ~logpush ~name ~observability
-      ?(slug = "") ~tags ~tail_consumers ?updated_on ?(urls = []) () =
+  let make ?created_on ?deployed_on ?(id = "") ?(logpush = false) ~name
+      ~observability ?(slug = "") ?(tags = []) ?(tail_consumers = [])
+      ?updated_on ?(urls = []) () =
     {
       created_on;
       deployed_on;

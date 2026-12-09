@@ -370,9 +370,12 @@ Example: [false]. *)
         (** Comma separated list of valid host names for the certificate packs. Must contain the zone apex, may not contain more than 50 hosts, and may not be empty.
 
 Example: [["example.com","*.example.com","www.example.com"]]. *)
-    type_ : string;  (** Type of certificate pack.
+    type_ : string;
+        (** Type of certificate pack.
 
-Example: [advanced]. *)
+Example: [advanced].
+
+Always ["advanced"]: [make] sets it. *)
     validation_method : Validation_method.t;
         (** Validation Method selected for the order.
 
@@ -387,7 +390,6 @@ Example: [txt]. *)
     certificate_authority:Certificate_authority_2.t ->
     ?cloudflare_branding:bool ->
     hosts:string list ->
-    type_:string ->
     validation_method:Validation_method.t ->
     validity_days:int ->
     unit ->

@@ -114,7 +114,7 @@ Example: [2026-05-07T19:16:19.821162Z]. *)
     previous_certificate : Jsont.json option option;
         (** The previous certificate, maintained during rotation to ensure continuity. Null if no rotation has occurred. Mirrors the structure of [saml_certificate].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with previous_certificate = Some None }]. *)
     uid : string;
         (** Unique identifier for the certificate set
 
@@ -131,7 +131,7 @@ Example: [2026-05-07T19:16:19.821162Z]. *)
   val make :
     ?created_at:Ptime.t ->
     ?current_certificate:Saml_certificate.t ->
-    ?previous_certificate:Jsont.json option ->
+    ?previous_certificate:Jsont.json ->
     uid:string ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -140,7 +140,7 @@ Example: [2026-05-07T19:16:19.821162Z]. *)
 end
 
 (** Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate. *)
-module Azure_ad_scim_config_identity_update_behavior : sig
+module Duo_scim_config_identity_update_behavior : sig
   type t =
     | Automatic
     | Reauth
@@ -158,12 +158,12 @@ module Azure_ad_scim_config_identity_update_behavior : sig
 end
 
 (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-module Azure_ad_scim_config : sig
+module Duo_scim_config : sig
   type t = {
     enabled : bool option;
         (** A flag to enable or disable SCIM for the identity provider. *)
     identity_update_behavior :
-      Azure_ad_scim_config_identity_update_behavior.t option;
+      Duo_scim_config_identity_update_behavior.t option;
         (** Indicates how a SCIM event updates a user identity used for policy evaluation. Use "automatic" to automatically update a user's identity and augment it with fields from the SCIM user resource. Use "reauth" to force re-authentication on group membership updates, user identity update will only occur after successful re-authentication. With "reauth" identities will not contain fields from the SCIM user resource. With "no_action" identities will not be changed by SCIM updates in any way and users will not be prompted to reauthenticate. *)
     scim_base_url : string option;
         (** The base URL of Cloudflare's SCIM V2.0 API endpoint. *)
@@ -180,7 +180,7 @@ module Azure_ad_scim_config : sig
 
   val make :
     ?enabled:bool ->
-    ?identity_update_behavior:Azure_ad_scim_config_identity_update_behavior.t ->
+    ?identity_update_behavior:Duo_scim_config_identity_update_behavior.t ->
     ?scim_base_url:string ->
     ?seat_deprovision:bool ->
     ?secret:string ->
@@ -191,7 +191,7 @@ module Azure_ad_scim_config : sig
 end
 
 (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}. *)
-module Azure_ad_type : sig
+module Oidc_type : sig
   type t =
     | Onetimepin
     | Azure_ad
@@ -244,9 +244,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -262,8 +262,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -335,9 +335,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -353,8 +353,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -402,9 +402,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -420,8 +420,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -449,9 +449,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -467,8 +467,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -530,9 +530,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -548,8 +548,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -644,9 +644,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -662,8 +662,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -691,9 +691,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -709,8 +709,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -795,9 +795,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -813,8 +813,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -871,9 +871,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : string;
+    type_ : string;  (** Always ["duo"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -886,8 +886,7 @@ Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:string ->
+    ?scim_config:Duo_scim_config.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -959,9 +958,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -977,8 +976,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1045,9 +1044,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -1063,8 +1062,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1131,9 +1130,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -1149,8 +1148,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1261,9 +1260,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -1279,8 +1278,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1308,9 +1307,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : Azure_ad_type.t;
+    type_ : Oidc_type.t;
         (** The type of identity provider. To determine the value for a specific provider, refer to our {{:https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/} developer documentation}.
 
 Example: [onetimepin]. *)
@@ -1326,8 +1325,8 @@ Example: [onetimepin]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:Azure_ad_type.t ->
+    ?scim_config:Duo_scim_config.t ->
+    type_:Oidc_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1366,9 +1365,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : string;
+    type_ : string;  (** Always ["onetimepin"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1381,8 +1380,7 @@ Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:string ->
+    ?scim_config:Duo_scim_config.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1426,9 +1424,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : string;
+    type_ : string;  (** Always ["cloudflare"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1441,8 +1439,7 @@ Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:string ->
+    ?scim_config:Duo_scim_config.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1485,9 +1482,9 @@ Example: [true]. *)
         (** The UID of the SAML encryption certificate set assigned to this Identity Provider. Only present for SAML identity providers with encryption configured. Create a certificate set via POST to [/identity_providers/{id}/saml_certificate].
 
 Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
-    scim_config : Azure_ad_scim_config.t option;
+    scim_config : Duo_scim_config.t option;
         (** The configuration settings for enabling a System for Cross-Domain Identity Management (SCIM) with the identity provider. *)
-    type_ : string;
+    type_ : string;  (** Always ["passkeys"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1500,8 +1497,7 @@ Example: [c409ef44-e72c-41c8-8c0b-278c8a6f4fd8]. *)
     ?read_only:bool ->
     ?saml_certificate_set:Saml_certificate_set.t ->
     ?saml_certificate_set_id:string ->
-    ?scim_config:Azure_ad_scim_config.t ->
-    type_:string ->
+    ?scim_config:Duo_scim_config.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

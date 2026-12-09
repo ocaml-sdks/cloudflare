@@ -12,7 +12,7 @@ module Query_preview = struct
          ~enc:(fun (r : t) -> r.custom_html)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~custom_html () = { custom_html }
+  let make ?(custom_html = "") () = { custom_html }
 end
 
 module Preview_result = struct

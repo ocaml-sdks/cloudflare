@@ -246,7 +246,7 @@ end
 module Upsert_body : sig
   type t = {
     key : string;  (** Item key / filename. Must not exceed 128 characters. *)
-    next_action : string;
+    next_action : string;  (** Always ["INDEX"]: [make] sets it. *)
     wait_for_completion : bool option;
         (** Wait for indexing before responding. After processing, vector-indexed instances use any time remaining in a 25s wait budget to confirm Vectorize ingestion. Processing itself continues uninterrupted and can exceed that budget. If confirmation times out, the response returns the current item state and background indexing continues. Defaults to false. *)
   }
@@ -254,8 +254,7 @@ module Upsert_body : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    key:string -> next_action:string -> ?wait_for_completion:bool -> unit -> t
+  val make : key:string -> ?wait_for_completion:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -308,7 +307,7 @@ module Get_result = Upsert_result
 (** Request body of {!val-sync}. *)
 module Sync_body : sig
   type t = {
-    next_action : string;
+    next_action : string;  (** Always ["INDEX"]: [make] sets it. *)
     wait_for_completion : bool option;
         (** Wait for indexing before responding. After processing, vector-indexed instances use any time remaining in a 25s wait budget to confirm Vectorize ingestion. Processing itself continues uninterrupted and can exceed that budget. If confirmation times out, the response returns the current item state and background indexing continues. Defaults to false. *)
   }
@@ -316,7 +315,7 @@ module Sync_body : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : next_action:string -> ?wait_for_completion:bool -> unit -> t
+  val make : ?wait_for_completion:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

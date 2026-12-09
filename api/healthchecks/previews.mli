@@ -64,7 +64,7 @@ Example: [success]. *)
 
 Example: [["2xx","302"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expected_codes = Some None }]. *)
     follow_redirects : bool option;
         (** Follow redirects if the origin returns a 3xx status code. *)
     header : string list Cloudflare_runtime.String_map.t option option;
@@ -72,7 +72,7 @@ Example: [["2xx","302"]].
 
 Example: [{"Host":["example.com"],"X-App-ID":["abc123"]}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with header = Some None }]. *)
     method_ : Http_config_method.t option;
         (** The HTTP method to use for the health check. *)
     path : string option;
@@ -89,9 +89,9 @@ Example: [/health]. *)
   val make :
     ?allow_insecure:bool ->
     ?expected_body:string ->
-    ?expected_codes:string list option ->
+    ?expected_codes:string list ->
     ?follow_redirects:bool ->
-    ?header:string list Cloudflare_runtime.String_map.t option ->
+    ?header:string list Cloudflare_runtime.String_map.t ->
     ?method_:Http_config_method.t ->
     ?path:string ->
     ?port:int ->
@@ -128,7 +128,7 @@ Example: [www.example.com]. *)
 
 Example: [["WEU","ENAM"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with check_regions = Some None }]. *)
     consecutive_fails : int option;
         (** The number of consecutive fails required from a health check before changing the health to unhealthy. *)
     consecutive_successes : int option;
@@ -140,7 +140,7 @@ Example: [Health check for www.example.com]. *)
     http_config : Http_config.t option option;
         (** Parameters specific to an HTTP or HTTPS health check.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with http_config = Some None }]. *)
     interval : int option;
         (** The interval between each health check. Shorter intervals may give quicker notifications if the origin status changes, but will increase load on the origin as we check from multiple locations. *)
     name : string;
@@ -154,7 +154,7 @@ Example: [server-1]. *)
     tcp_config : Tcp_config.t option option;
         (** Parameters specific to TCP health check.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tcp_config = Some None }]. *)
     timeout : int option;
         (** The timeout (in seconds) before marking the health check as failed. *)
     type_ : string option;
@@ -168,16 +168,16 @@ Example: [HTTPS]. *)
 
   val make :
     address:string ->
-    ?check_regions:Check_regions_item.t list option ->
+    ?check_regions:Check_regions_item.t list ->
     ?consecutive_fails:int ->
     ?consecutive_successes:int ->
     ?description:string ->
-    ?http_config:Http_config.t option ->
+    ?http_config:Http_config.t ->
     ?interval:int ->
     name:string ->
     ?retries:int ->
     ?suspended:bool ->
-    ?tcp_config:Tcp_config.t option ->
+    ?tcp_config:Tcp_config.t ->
     ?timeout:int ->
     ?type_:string ->
     unit ->

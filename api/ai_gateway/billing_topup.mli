@@ -184,7 +184,9 @@ module Get_topup_eligibility_v2_result_manual_topup_limits : sig
     currency : string;
         (** Currency of the amounts. Always [USD].
 
-Example: [USD]. *)
+Example: [USD].
+
+Always ["USD"]: [make] sets it. *)
     max_cents : int;  (** Maximum top-up amount in cents.
 
 Example: [100000]. *)
@@ -196,7 +198,7 @@ Example: [1000]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : currency:string -> max_cents:int -> min_cents:int -> unit -> t
+  val make : max_cents:int -> min_cents:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

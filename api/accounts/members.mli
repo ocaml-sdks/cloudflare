@@ -304,7 +304,7 @@ Example: [user@example.com]. *)
 
 Example: [John].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with first_name = Some None }]. *)
     id : string option;
         (** Identifier
 
@@ -314,7 +314,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [Appleseed].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with last_name = Some None }]. *)
     two_factor_authentication_enabled : bool option;
         (** Indicates whether two-factor authentication is enabled for the user account. Does not apply to API authentication. *)
   }
@@ -324,9 +324,9 @@ Example: [Appleseed].
 
   val make :
     email:string ->
-    ?first_name:string option ->
+    ?first_name:string ->
     ?id:string ->
-    ?last_name:string option ->
+    ?last_name:string ->
     ?two_factor_authentication_enabled:bool ->
     unit ->
     t

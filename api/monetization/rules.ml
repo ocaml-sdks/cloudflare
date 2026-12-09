@@ -85,8 +85,15 @@ module Monetization_rule_input_origin_controlled = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.scheme)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~address ?description ?enabled ~expression ?id ~scheme () =
-    { address; description; enabled; expression; id; scheme }
+  let make ~address ?description ?enabled ~expression ?id () =
+    {
+      address;
+      description;
+      enabled;
+      expression;
+      id;
+      scheme = "origin_controlled";
+    }
 end
 
 module Monetization_rule = struct

@@ -401,13 +401,13 @@ Example: [192.0.2.0/24]. *)
 
 Example: [Exclude testing domains from the tunnel].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : address:string -> ?description:string option -> unit -> t
+  val make : address:string -> ?description:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -419,7 +419,7 @@ module Exclude_split_tunnel_with_host_request : sig
 
 Example: [Exclude testing domains from the tunnel].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     host : string;
         (** The domain name to exclude from the tunnel. If [host] is present, [address] must not be present.
 
@@ -429,7 +429,7 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string option -> host:string -> unit -> t
+  val make : ?description:string -> host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -458,13 +458,13 @@ Example: [192.0.2.0/24]. *)
 
 Example: [Include testing domains in the tunnel].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : address:string -> ?description:string option -> unit -> t
+  val make : address:string -> ?description:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -476,7 +476,7 @@ module Include_split_tunnel_with_host_request : sig
 
 Example: [Include testing domains in the tunnel].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     host : string;
         (** The domain name to include in the tunnel. If [host] is present, [address] must not be present.
 
@@ -486,7 +486,7 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string option -> host:string -> unit -> t
+  val make : ?description:string -> host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -549,7 +549,7 @@ Example: [true]. *)
     global_acceleration : Global_acceleration.t option option;
         (** Global Acceleration settings for China. When configured, WARP clients connect to the Global Accelerator addresses instead of the default ones. Please contact your account representative to enable this feature on your account. See https://developers.cloudflare.com/china-network/concepts/global-acceleration/.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with global_acceleration = Some None }]. *)
     include_ : Split_tunnel_include_request.t list option;
         (** List of routes included in the WARP client's tunnel. Both 'exclude' and 'include' cannot be set in the same request. *)
     lan_allow_minutes : float option option;
@@ -557,13 +557,13 @@ Example: [true]. *)
 
 Example: [30].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with lan_allow_minutes = Some None }]. *)
     lan_allow_subnet_size : float option option;
         (** The size of the subnet for the local access network. Set to null to unset.
 
 Example: [24].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with lan_allow_subnet_size = Some None }]. *)
     register_interface_ip_with_dns : bool option;
         (** Determines if the operating system will register WARP's local interface IP with your on-premises DNS server.
 
@@ -592,7 +592,7 @@ Example: [false]. *)
     virtual_networks : Virtual_networks.t option option;
         (** Virtual network access settings for the device.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with virtual_networks = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -610,10 +610,10 @@ Example: [false]. *)
     ?enable_netbt:bool ->
     ?exclude:Split_tunnel_request.t list ->
     ?exclude_office_ips:bool ->
-    ?global_acceleration:Global_acceleration.t option ->
+    ?global_acceleration:Global_acceleration.t ->
     ?include_:Split_tunnel_include_request.t list ->
-    ?lan_allow_minutes:float option ->
-    ?lan_allow_subnet_size:float option ->
+    ?lan_allow_minutes:float ->
+    ?lan_allow_subnet_size:float ->
     ?register_interface_ip_with_dns:bool ->
     ?sccm_vpn_boundary_support:bool ->
     ?service_mode_v2:Service_mode_v2.t ->
@@ -621,7 +621,7 @@ Example: [false]. *)
     ?switch_locked:bool ->
     ?tunnel_protocol:string ->
     ?uninstall_protection:bool ->
-    ?virtual_networks:Virtual_networks.t option ->
+    ?virtual_networks:Virtual_networks.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

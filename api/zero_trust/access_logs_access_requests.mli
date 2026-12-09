@@ -75,7 +75,7 @@ module List_direction : sig
 end
 
 (** Type of the [allowedOp] parameter of {!val-list}. *)
-module List_allowed_op : sig
+module List_idp_op : sig
   type t =
     | Eq
     | Neq
@@ -124,15 +124,15 @@ val list :
   ?email:string ->
   ?email_exact:bool ->
   ?user_id:string ->
-  ?allowed_op:List_allowed_op.t ->
-  ?country_code_op:List_allowed_op.t ->
-  ?app_type_op:List_allowed_op.t ->
-  ?app_uid_op:List_allowed_op.t ->
-  ?ray_id_op:List_allowed_op.t ->
+  ?allowed_op:List_idp_op.t ->
+  ?country_code_op:List_idp_op.t ->
+  ?app_type_op:List_idp_op.t ->
+  ?app_uid_op:List_idp_op.t ->
+  ?ray_id_op:List_idp_op.t ->
   ?email_op:List_email_op.t ->
-  ?idp_op:List_allowed_op.t ->
-  ?non_identity_op:List_allowed_op.t ->
-  ?user_id_op:List_allowed_op.t ->
+  ?idp_op:List_idp_op.t ->
+  ?non_identity_op:List_idp_op.t ->
+  ?user_id_op:List_idp_op.t ->
   ?fields:string ->
   unit ->
   Access_requests.t list Cloudflare_runtime.op

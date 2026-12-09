@@ -1236,7 +1236,7 @@ module Policy_req = struct
   let make ?approval_groups ?approval_required ?connection_rules
       ?isolation_required ?mfa_config ?purpose_justification_prompt
       ?purpose_justification_required ?session_duration ~decision ?exclude
-      ~include_ ~name ?policy_resolution_account_id ?require () =
+      ?(include_ = []) ~name ?policy_resolution_account_id ?require () =
     {
       approval_groups;
       approval_required;
@@ -1245,7 +1245,7 @@ module Policy_req = struct
       mfa_config;
       purpose_justification_prompt;
       purpose_justification_required;
-      session_duration;
+      session_duration = Stdlib.Option.map Stdlib.Option.some session_duration;
       decision;
       exclude;
       include_;

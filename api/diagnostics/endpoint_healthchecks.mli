@@ -7,9 +7,12 @@
 (** An item of the response of {!val-list}. *)
 module Endpoint_health_check_response : sig
   type t = {
-    check_type : string;  (** type of check to perform
+    check_type : string;
+        (** type of check to perform
 
-Example: [icmp]. *)
+Example: [icmp].
+
+Always ["icmp"]: [make] sets it. *)
     endpoint : string;
         (** the IP address of the host to perform checks against
 
@@ -26,22 +29,19 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    check_type:string ->
-    endpoint:string ->
-    ?name:string ->
-    id:string ->
-    unit ->
-    t
+  val make : endpoint:string -> ?name:string -> id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Request body of {!val-create}. *)
 module Endpoint_health_check : sig
   type t = {
-    check_type : string;  (** type of check to perform
+    check_type : string;
+        (** type of check to perform
 
-Example: [icmp]. *)
+Example: [icmp].
+
+Always ["icmp"]: [make] sets it. *)
     endpoint : string;
         (** the IP address of the host to perform checks against
 
@@ -55,7 +55,7 @@ Example: [My Endpoint]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : check_type:string -> endpoint:string -> ?name:string -> unit -> t
+  val make : endpoint:string -> ?name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

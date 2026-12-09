@@ -142,7 +142,7 @@ module Cancel_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action () = { action }
+  let make () = { action = "cancel" }
 end
 
 module Cancel_result = Create_result

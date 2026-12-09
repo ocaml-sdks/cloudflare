@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_result_certificate_logs_item_api = struct
+module Get_result_certificate_log_api = struct
   type t = RFC6962 | STATIC | Other of string
 
   let of_string = function
@@ -16,11 +16,11 @@ module List_result_certificate_logs_item_api = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_certificate_logs_item_api" ~dec:of_string
+    Jsont.map ~kind:"Get_result_certificate_log_api" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_result_certificate_logs_item_state = struct
+module Get_result_certificate_log_state = struct
   type t =
     | USABLE
     | PENDING
@@ -49,19 +49,19 @@ module List_result_certificate_logs_item_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_certificate_logs_item_state" ~dec:of_string
+    Jsont.map ~kind:"Get_result_certificate_log_state" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
 module List_result_certificate_logs_item = struct
   type t = {
-    api : List_result_certificate_logs_item_api.t;
+    api : Get_result_certificate_log_api.t;
     description : string;
     end_exclusive : Ptime.t option;
     operator : string;
     slug : string;
     start_inclusive : Ptime.t option;
-    state : List_result_certificate_logs_item_state.t;
+    state : Get_result_certificate_log_state.t;
     state_timestamp : Ptime.t option;
     url : string;
   }
@@ -90,7 +90,7 @@ module List_result_certificate_logs_item = struct
           state_timestamp;
           url;
         })
-    |> Jsont.Object.mem "api" List_result_certificate_logs_item_api.jsont
+    |> Jsont.Object.mem "api" Get_result_certificate_log_api.jsont
          ~enc:(fun (r : t) -> r.api)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -107,7 +107,7 @@ module List_result_certificate_logs_item = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_inclusive)
-    |> Jsont.Object.mem "state" List_result_certificate_logs_item_state.jsont
+    |> Jsont.Object.mem "state" Get_result_certificate_log_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "stateTimestamp"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -254,7 +254,7 @@ module Get_result_certificate_log_related_item = struct
     end_exclusive : Ptime.t option;
     slug : string;
     start_inclusive : Ptime.t option;
-    state : List_result_certificate_logs_item_state.t;
+    state : Get_result_certificate_log_state.t;
   }
 
   let jsont =
@@ -274,7 +274,7 @@ module Get_result_certificate_log_related_item = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_inclusive)
-    |> Jsont.Object.mem "state" List_result_certificate_logs_item_state.jsont
+    |> Jsont.Object.mem "state" Get_result_certificate_log_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -284,7 +284,7 @@ end
 
 module Get_result_certificate_log = struct
   type t = {
-    api : List_result_certificate_logs_item_api.t;
+    api : Get_result_certificate_log_api.t;
     avg_throughput : float;
     description : string;
     end_exclusive : Ptime.t option;
@@ -294,7 +294,7 @@ module Get_result_certificate_log = struct
     related : Get_result_certificate_log_related_item.t list;
     slug : string;
     start_inclusive : Ptime.t option;
-    state : List_result_certificate_logs_item_state.t;
+    state : Get_result_certificate_log_state.t;
     state_timestamp : Ptime.t option;
     submittable_cert_count : string option;
     submitted_cert_count : string option;
@@ -337,7 +337,7 @@ module Get_result_certificate_log = struct
           submitted_cert_count;
           url;
         })
-    |> Jsont.Object.mem "api" List_result_certificate_logs_item_api.jsont
+    |> Jsont.Object.mem "api" Get_result_certificate_log_api.jsont
          ~enc:(fun (r : t) -> r.api)
     |> Jsont.Object.mem "avgThroughput"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -369,7 +369,7 @@ module Get_result_certificate_log = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.start_inclusive)
-    |> Jsont.Object.mem "state" List_result_certificate_logs_item_state.jsont
+    |> Jsont.Object.mem "state" Get_result_certificate_log_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "stateTimestamp"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)

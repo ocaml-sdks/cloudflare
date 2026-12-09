@@ -240,7 +240,12 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~email ?expires_at ?note ?scope () =
-    { email; expires_at; note; scope }
+    {
+      email;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
+      note;
+      scope;
+    }
 end
 
 module Create_result = struct
@@ -284,7 +289,12 @@ module Import_body_items_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~email ?expires_at ?note ?scope () =
-    { email; expires_at; note; scope }
+    {
+      email;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
+      note;
+      scope;
+    }
 end
 
 module Import_body = struct
@@ -466,7 +476,12 @@ module Edit_body = struct
          ~enc:(fun (r : t) -> r.scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?expires_at ?note ?scope () = { expires_at; note; scope }
+  let make ?expires_at ?note ?scope () =
+    {
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
+      note;
+      scope;
+    }
 end
 
 module Edit_result = Get_result

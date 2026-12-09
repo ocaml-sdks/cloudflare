@@ -550,14 +550,16 @@ module Create_domain = struct
       allowed_delivery_modes;
       domain;
       drop_dispositions;
-      folder;
-      integration_id;
+      folder = Stdlib.Option.map Stdlib.Option.some folder;
+      integration_id = Stdlib.Option.map Stdlib.Option.some integration_id;
       ip_restrictions;
-      lookback_hops;
+      lookback_hops = Stdlib.Option.map Stdlib.Option.some lookback_hops;
       regions;
-      require_tls_inbound;
-      require_tls_outbound;
-      transport;
+      require_tls_inbound =
+        Stdlib.Option.map Stdlib.Option.some require_tls_inbound;
+      require_tls_outbound =
+        Stdlib.Option.map Stdlib.Option.some require_tls_outbound;
+      transport = Stdlib.Option.map Stdlib.Option.some transport;
     }
 end
 
@@ -674,8 +676,8 @@ module Bulk_apply_body_patches_item = struct
     {
       allowed_delivery_modes;
       drop_dispositions;
-      folder;
-      integration_id;
+      folder = Stdlib.Option.map Stdlib.Option.some folder;
+      integration_id = Stdlib.Option.map Stdlib.Option.some integration_id;
       ip_restrictions;
       lookback_hops;
       regions;
@@ -777,14 +779,16 @@ module Bulk_apply_body_puts_item = struct
     {
       allowed_delivery_modes;
       drop_dispositions;
-      folder;
-      integration_id;
+      folder = Stdlib.Option.map Stdlib.Option.some folder;
+      integration_id = Stdlib.Option.map Stdlib.Option.some integration_id;
       ip_restrictions;
-      lookback_hops;
+      lookback_hops = Stdlib.Option.map Stdlib.Option.some lookback_hops;
       regions;
-      require_tls_inbound;
-      require_tls_outbound;
-      transport;
+      require_tls_inbound =
+        Stdlib.Option.map Stdlib.Option.some require_tls_inbound;
+      require_tls_outbound =
+        Stdlib.Option.map Stdlib.Option.some require_tls_outbound;
+      transport = Stdlib.Option.map Stdlib.Option.some transport;
       id;
     }
 end
@@ -942,14 +946,16 @@ module Replace_domain = struct
     {
       allowed_delivery_modes;
       drop_dispositions;
-      folder;
-      integration_id;
+      folder = Stdlib.Option.map Stdlib.Option.some folder;
+      integration_id = Stdlib.Option.map Stdlib.Option.some integration_id;
       ip_restrictions;
-      lookback_hops;
+      lookback_hops = Stdlib.Option.map Stdlib.Option.some lookback_hops;
       regions;
-      require_tls_inbound;
-      require_tls_outbound;
-      transport;
+      require_tls_inbound =
+        Stdlib.Option.map Stdlib.Option.some require_tls_inbound;
+      require_tls_outbound =
+        Stdlib.Option.map Stdlib.Option.some require_tls_outbound;
+      transport = Stdlib.Option.map Stdlib.Option.some transport;
     }
 end
 
@@ -1037,8 +1043,8 @@ module Update_domain = struct
     {
       allowed_delivery_modes;
       drop_dispositions;
-      folder;
-      integration_id;
+      folder = Stdlib.Option.map Stdlib.Option.some folder;
+      integration_id = Stdlib.Option.map Stdlib.Option.some integration_id;
       ip_restrictions;
       lookback_hops;
       regions;

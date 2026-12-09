@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [status] parameter of {!val-list}. *)
-module List_result_item_status : sig
+module List_status : sig
   type t =
     | Initializing
     | Pending_dcv
@@ -42,7 +42,7 @@ Example: [ai.acme.com]. *)
 
 Example: [1717459200000]. *)
     ssl_hostname_id : string option;
-    status : List_result_item_status.t;
+    status : List_status.t;
   }
 
   val jsont : t Jsont.t
@@ -54,7 +54,7 @@ Example: [1717459200000]. *)
     hostname:string ->
     modified_at:int ->
     ?ssl_hostname_id:string ->
-    status:List_result_item_status.t ->
+    status:List_status.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -173,7 +173,7 @@ Example: [ai.acme.com]. *)
 
 Example: [1717459200000]. *)
     ssl_hostname_id : string option;
-    status : List_result_item_status.t;
+    status : List_status.t;
   }
 
   val jsont : t Jsont.t
@@ -185,7 +185,7 @@ Example: [1717459200000]. *)
     hostname:string ->
     modified_at:int ->
     ?ssl_hostname_id:string ->
-    status:List_result_item_status.t ->
+    status:List_status.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -203,7 +203,7 @@ val list :
   gateway_id:string ->
   ?page:int64 ->
   ?per_page:int ->
-  ?status:List_result_item_status.t ->
+  ?status:List_status.t ->
   ?search:string ->
   unit ->
   List_result_item.t list Cloudflare_runtime.op

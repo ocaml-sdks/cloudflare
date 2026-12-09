@@ -2,12 +2,11 @@
 
 [@@@warning "-30"]
 
-module Subscription_v2_app = struct
+module Subscription_app = struct
   type t = { install_id : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Subscription_v2_app" (fun install_id ->
-        { install_id })
+    Jsont.Object.map ~kind:"Subscription_app" (fun install_id -> { install_id })
     |> Jsont.Object.mem "install_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.install_id)
@@ -199,7 +198,7 @@ end
 
 module Subscription_v2 = struct
   type t = {
-    app : Subscription_v2_app.t option;
+    app : Subscription_app.t option;
     component_values : Component_value.t list option;
     currency : string option;
     current_period_end : Ptime.t option;
@@ -240,7 +239,7 @@ module Subscription_v2 = struct
           state;
           zone;
         })
-    |> Jsont.Object.mem "app" (Jsont.option Subscription_v2_app.jsont)
+    |> Jsont.Object.mem "app" (Jsont.option Subscription_app.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app)
     |> Jsont.Object.mem "component_values"
@@ -329,7 +328,7 @@ end
 
 module Subscription = struct
   type t = {
-    app : Subscription_v2_app.t option;
+    app : Subscription_app.t option;
     component_values : Component_value.t list option;
     currency : string option;
     current_period_end : Ptime.t option;
@@ -370,7 +369,7 @@ module Subscription = struct
           state;
           zone;
         })
-    |> Jsont.Object.mem "app" (Jsont.option Subscription_v2_app.jsont)
+    |> Jsont.Object.mem "app" (Jsont.option Subscription_app.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app)
     |> Jsont.Object.mem "component_values"

@@ -168,11 +168,11 @@ module List_result_item = struct
     }
 end
 
-module Application_security_report_v1_input_time_range = struct
+module Application_security_report_v1_data_time_range = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Application_security_report_v1_input_time_range"
+    Jsont.Object.map ~kind:"Application_security_report_v1_data_time_range"
       (fun end_time start_time -> { end_time; start_time })
     |> Jsont.Object.mem "end_time"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -188,28 +188,27 @@ module Application_security_report_v1_input_time_range = struct
 end
 
 module Application_security_report_v1_input = struct
-  type t = { time_range : Application_security_report_v1_input_time_range.t }
+  type t = { time_range : Application_security_report_v1_data_time_range.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Application_security_report_v1_input"
       (fun time_range -> { time_range })
     |> Jsont.Object.mem "time_range"
-         Application_security_report_v1_input_time_range.jsont
+         Application_security_report_v1_data_time_range.jsont
          ~enc:(fun (r : t) -> r.time_range)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~time_range () = { time_range }
 end
 
-module
-  Application_security_report_v1_data_top_countries_by_mitigated_requests_item =
+module Application_security_report_v1_data_top_countries_by_served_requests_item =
 struct
   type t = { count : int; country_alpha2 : string }
 
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Application_security_report_v1_data_top_countries_by_mitigated_requests_item"
+        "Application_security_report_v1_data_top_countries_by_served_requests_item"
       (fun count country_alpha2 -> { count; country_alpha2 })
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
@@ -299,13 +298,13 @@ module Application_security_report_v1_data = struct
     account_name : string;
     industry : string;
     industry_percentile : float option;
-    time_range : Application_security_report_v1_input_time_range.t;
+    time_range : Application_security_report_v1_data_time_range.t;
     top_countries_by_mitigated_requests :
-      Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+      Application_security_report_v1_data_top_countries_by_served_requests_item
       .t
       list;
     top_countries_by_served_requests :
-      Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+      Application_security_report_v1_data_top_countries_by_served_requests_item
       .t
       list;
     top_hostnames_by_mitigated_requests :
@@ -370,19 +369,19 @@ module Application_security_report_v1_data = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.industry_percentile)
     |> Jsont.Object.mem "time_range"
-         Application_security_report_v1_input_time_range.jsont
+         Application_security_report_v1_data_time_range.jsont
          ~enc:(fun (r : t) -> r.time_range)
     |> Jsont.Object.mem "top_countries_by_mitigated_requests"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+               Application_security_report_v1_data_top_countries_by_served_requests_item
                .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.top_countries_by_mitigated_requests)
     |> Jsont.Object.mem "top_countries_by_served_requests"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Application_security_report_v1_data_top_countries_by_mitigated_requests_item
+               Application_security_report_v1_data_top_countries_by_served_requests_item
                .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.top_countries_by_served_requests)

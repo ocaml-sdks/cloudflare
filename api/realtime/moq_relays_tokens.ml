@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Cloudflare_jwt_token_operations_item = struct
+module Create_body_operations_item = struct
   type t = Publish | Subscribe | Other of string
 
   let of_string = function
@@ -16,8 +16,8 @@ module Cloudflare_jwt_token_operations_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cloudflare_jwt_token_operations_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_body_operations_item" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Cloudflare_jwt_token = struct
@@ -26,7 +26,7 @@ module Cloudflare_jwt_token = struct
     expires : Ptime.t option;
     jti : string;
     label : string option;
-    operations : Cloudflare_jwt_token_operations_item.t list;
+    operations : Create_body_operations_item.t list;
     secret : string option;
   }
 
@@ -49,7 +49,7 @@ module Cloudflare_jwt_token = struct
          ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "operations"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Cloudflare_jwt_token_operations_item.jsont))
+            (Jsont.list Create_body_operations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.operations)
     |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
@@ -107,8 +107,8 @@ module Issuer = struct
          Jsont.Object.Case.[ make case_Cloudflare; make case_other ]
     |> Jsont.Object.finish
 
-  let make ~cloudflare_tokens ~type_ ~issuer () =
-    { cloudflare_tokens; type_; issuer }
+  let make ~cloudflare_tokens ~issuer () =
+    { cloudflare_tokens; type_ = "cloudflare_jwt"; issuer }
 end
 
 module Tokens_envelope = struct
@@ -129,7 +129,7 @@ module Create_body = struct
   type t = {
     expires : Ptime.t option;
     label : string option;
-    operations : Cloudflare_jwt_token_operations_item.t list;
+    operations : Create_body_operations_item.t list;
   }
 
   let jsont =
@@ -144,7 +144,7 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "operations"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Cloudflare_jwt_token_operations_item.jsont))
+            (Jsont.list Create_body_operations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.operations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

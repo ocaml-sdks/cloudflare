@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Version_item_short_metadata_source = struct
+module Version_item_full_metadata_source = struct
   type t =
     | Unknown
     | Api
@@ -46,22 +46,22 @@ module Version_item_short_metadata_source = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Version_item_short_metadata_source" ~dec:of_string
+    Jsont.map ~kind:"Version_item_full_metadata_source" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Version_item_short_metadata = struct
+module Version_item_full_metadata = struct
   type t = {
     author_email : string option;
     author_id : string option;
     created_on : string option;
     has_preview : bool option;
     modified_on : string option;
-    source : Version_item_short_metadata_source.t option;
+    source : Version_item_full_metadata_source.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Version_item_short_metadata"
+    Jsont.Object.map ~kind:"Version_item_full_metadata"
       (fun author_email author_id created_on has_preview modified_on source ->
         {
           author_email;
@@ -87,7 +87,7 @@ module Version_item_short_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "source"
-         (Jsont.option Version_item_short_metadata_source.jsont)
+         (Jsont.option Version_item_full_metadata_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -100,7 +100,7 @@ end
 module Version_item_short = struct
   type t = {
     id : string option;
-    metadata : Version_item_short_metadata.t option;
+    metadata : Version_item_full_metadata.t option;
     number : float option;
   }
 
@@ -111,7 +111,7 @@ module Version_item_short = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "metadata"
-         (Jsont.option Version_item_short_metadata.jsont)
+         (Jsont.option Version_item_full_metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "number" (Jsont.option Jsont.number)
@@ -1415,12 +1415,12 @@ module Binding_item = struct
   let make ~type_ () = { type_ }
 end
 
-module Version_item_uploaded_resources_script_named_handlers_item = struct
+module Version_item_full_resources_script_named_handlers_item = struct
   type t = { handlers : string list option; name : string option }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Version_item_uploaded_resources_script_named_handlers_item"
+      ~kind:"Version_item_full_resources_script_named_handlers_item"
       (fun handlers name -> { handlers; name })
     |> Jsont.Object.mem "handlers"
          (Jsont.option (Jsont.list Jsont.string))
@@ -1434,17 +1434,17 @@ module Version_item_uploaded_resources_script_named_handlers_item = struct
   let make ?handlers ?name () = { handlers; name }
 end
 
-module Version_item_uploaded_resources_script = struct
+module Version_item_full_resources_script = struct
   type t = {
     etag : string option;
     handlers : string list option;
     last_deployed_from : string option;
     named_handlers :
-      Version_item_uploaded_resources_script_named_handlers_item.t list option;
+      Version_item_full_resources_script_named_handlers_item.t list option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Version_item_uploaded_resources_script"
+    Jsont.Object.map ~kind:"Version_item_full_resources_script"
       (fun etag handlers last_deployed_from named_handlers ->
         { etag; handlers; last_deployed_from; named_handlers })
     |> Jsont.Object.mem "etag" (Jsont.option Jsont.string)
@@ -1460,7 +1460,7 @@ module Version_item_uploaded_resources_script = struct
     |> Jsont.Object.mem "named_handlers"
          (Jsont.option
             (Jsont.list
-               Version_item_uploaded_resources_script_named_handlers_item.jsont))
+               Version_item_full_resources_script_named_handlers_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.named_handlers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1502,7 +1502,7 @@ module Worker_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cache ?state ~type_ () = { cache; state; type_ }
+  let make ?cache ?state () = { cache; state; type_ = "worker" }
 end
 
 module Export_storage = struct
@@ -1546,8 +1546,8 @@ module Durable_object_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?container ?state ~storage ~type_ () =
-    { container; state; storage; type_ }
+  let make ?container ?state ~storage () =
+    { container; state; storage; type_ = "durable-object" }
 end
 
 module Durable_object_deleted_export = struct
@@ -1562,7 +1562,7 @@ module Durable_object_deleted_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~state ~type_ () = { state; type_ }
+  let make () = { state = "deleted"; type_ = "durable-object" }
 end
 
 module Durable_object_renamed_export = struct
@@ -1580,7 +1580,8 @@ module Durable_object_renamed_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~renamed_to ~state ~type_ () = { renamed_to; state; type_ }
+  let make ~renamed_to () =
+    { renamed_to; state = "renamed"; type_ = "durable-object" }
 end
 
 module Durable_object_transferred_export = struct
@@ -1598,7 +1599,8 @@ module Durable_object_transferred_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~state ~transferred_to ~type_ () = { state; transferred_to; type_ }
+  let make ~transferred_to () =
+    { state = "transferred"; transferred_to; type_ = "durable-object" }
 end
 
 module Durable_object_expecting_transfer_export = struct
@@ -1628,8 +1630,14 @@ module Durable_object_expecting_transfer_export = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?container ~state ~storage ~transfer_from ~type_ () =
-    { container; state; storage; transfer_from; type_ }
+  let make ?container ~storage ~transfer_from () =
+    {
+      container;
+      state = "expecting-transfer";
+      storage;
+      transfer_from;
+      type_ = "durable-object";
+    }
 end
 
 module Export_config = struct
@@ -1706,12 +1714,11 @@ module Export_config = struct
     Jsont.map ~kind:"Export_config" ~dec ~enc Jsont.json
 end
 
-module Version_item_uploaded_resources_script_runtime_limits = struct
+module Version_item_full_resources_script_runtime_limits = struct
   type t = { cpu_ms : int option; subrequests : int option }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Version_item_uploaded_resources_script_runtime_limits"
+    Jsont.Object.map ~kind:"Version_item_full_resources_script_runtime_limits"
       (fun cpu_ms subrequests -> { cpu_ms; subrequests })
     |> Jsont.Object.mem "cpu_ms" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1724,7 +1731,7 @@ module Version_item_uploaded_resources_script_runtime_limits = struct
   let make ?cpu_ms ?subrequests () = { cpu_ms; subrequests }
 end
 
-module Version_item_uploaded_resources_script_runtime_usage_model = struct
+module Version_item_full_resources_script_runtime_usage_model = struct
   type t = Bundled | Unbound | Standard | Other of string
 
   let of_string = function
@@ -1740,23 +1747,23 @@ module Version_item_uploaded_resources_script_runtime_usage_model = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Version_item_uploaded_resources_script_runtime_usage_model"
+    Jsont.map ~kind:"Version_item_full_resources_script_runtime_usage_model"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Version_item_uploaded_resources_script_runtime = struct
+module Version_item_full_resources_script_runtime = struct
   type t = {
     compatibility_date : string option;
     compatibility_flags : string list option;
     exports : Export_config.t Cloudflare_runtime.String_map.t option;
-    limits : Version_item_uploaded_resources_script_runtime_limits.t option;
+    limits : Version_item_full_resources_script_runtime_limits.t option;
     migration_tag : string option;
     usage_model :
-      Version_item_uploaded_resources_script_runtime_usage_model.t option;
+      Version_item_full_resources_script_runtime_usage_model.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Version_item_uploaded_resources_script_runtime"
+    Jsont.Object.map ~kind:"Version_item_full_resources_script_runtime"
       (fun
         compatibility_date
         compatibility_flags
@@ -1785,8 +1792,7 @@ module Version_item_uploaded_resources_script_runtime = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.exports)
     |> Jsont.Object.mem "limits"
-         (Jsont.option
-            Version_item_uploaded_resources_script_runtime_limits.jsont)
+         (Jsont.option Version_item_full_resources_script_runtime_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.limits)
     |> Jsont.Object.mem "migration_tag" (Jsont.option Jsont.string)
@@ -1794,7 +1800,7 @@ module Version_item_uploaded_resources_script_runtime = struct
          ~enc:(fun (r : t) -> r.migration_tag)
     |> Jsont.Object.mem "usage_model"
          (Jsont.option
-            Version_item_uploaded_resources_script_runtime_usage_model.jsont)
+            Version_item_full_resources_script_runtime_usage_model.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.usage_model)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1811,15 +1817,15 @@ module Version_item_uploaded_resources_script_runtime = struct
     }
 end
 
-module Version_item_uploaded_resources = struct
+module Version_item_full_resources = struct
   type t = {
     bindings : Binding_item.t list option;
-    script : Version_item_uploaded_resources_script.t option;
-    script_runtime : Version_item_uploaded_resources_script_runtime.t option;
+    script : Version_item_full_resources_script.t option;
+    script_runtime : Version_item_full_resources_script_runtime.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Version_item_uploaded_resources"
+    Jsont.Object.map ~kind:"Version_item_full_resources"
       (fun bindings script script_runtime ->
         { bindings; script; script_runtime })
     |> Jsont.Object.mem "bindings"
@@ -1827,11 +1833,11 @@ module Version_item_uploaded_resources = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.bindings)
     |> Jsont.Object.mem "script"
-         (Jsont.option Version_item_uploaded_resources_script.jsont)
+         (Jsont.option Version_item_full_resources_script.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.script)
     |> Jsont.Object.mem "script_runtime"
-         (Jsont.option Version_item_uploaded_resources_script_runtime.jsont)
+         (Jsont.option Version_item_full_resources_script_runtime.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.script_runtime)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2054,7 +2060,7 @@ module Exports_reconciliation_transfer = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.to_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~class_ ~phase ~to_ () = { class_; phase; to_ }
+  let make ~class_ ~to_ () = { class_; phase = "committed"; to_ }
 end
 
 module Exports_reconciliation_warning = struct
@@ -2182,9 +2188,9 @@ end
 module Version_item_uploaded = struct
   type t = {
     id : string option;
-    metadata : Version_item_short_metadata.t option;
+    metadata : Version_item_full_metadata.t option;
     number : float option;
-    resources : Version_item_uploaded_resources.t;
+    resources : Version_item_full_resources.t;
     exports_reconciliation : Exports_reconciliation_result.t option;
     startup_time_ms : int option;
   }
@@ -2205,13 +2211,13 @@ module Version_item_uploaded = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "metadata"
-         (Jsont.option Version_item_short_metadata.jsont)
+         (Jsont.option Version_item_full_metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "number" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "resources" Version_item_uploaded_resources.jsont
+    |> Jsont.Object.mem "resources" Version_item_full_resources.jsont
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.mem "exports_reconciliation"
          (Jsont.option Exports_reconciliation_result.jsont)
@@ -2230,9 +2236,9 @@ end
 module Version_item_full = struct
   type t = {
     id : string option;
-    metadata : Version_item_short_metadata.t option;
+    metadata : Version_item_full_metadata.t option;
     number : float option;
-    resources : Version_item_uploaded_resources.t;
+    resources : Version_item_full_resources.t;
   }
 
   let jsont =
@@ -2242,13 +2248,13 @@ module Version_item_full = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "metadata"
-         (Jsont.option Version_item_short_metadata.jsont)
+         (Jsont.option Version_item_full_metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "number" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.number)
-    |> Jsont.Object.mem "resources" Version_item_uploaded_resources.jsont
+    |> Jsont.Object.mem "resources" Version_item_full_resources.jsont
          ~enc:(fun (r : t) -> r.resources)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -2345,7 +2351,8 @@ module Cache_options = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cross_version_cache ~enabled () = { cross_version_cache; enabled }
+  let make ?cross_version_cache ?(enabled = false) () =
+    { cross_version_cache; enabled }
 end
 
 module Create_body_metadata_package_dependencies_item = struct

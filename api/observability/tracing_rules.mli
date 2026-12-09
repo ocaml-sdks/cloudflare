@@ -21,7 +21,7 @@ end
 (** Type of the [rules] member of {!Get_result.t}. *)
 module Get_result_rules_item : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["set_trace_settings"]: [make] sets it. *)
     action_parameters : Get_result_rules_item_action_parameters.t;
     description : string;
     enabled : bool;
@@ -33,7 +33,6 @@ module Get_result_rules_item : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
     action_parameters:Get_result_rules_item_action_parameters.t ->
     description:string ->
     enabled:bool ->

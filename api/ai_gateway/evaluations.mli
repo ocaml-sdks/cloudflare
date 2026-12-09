@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [key] member of {!List_result_item_datasets_item_filters_item.t}. *)
-module List_result_item_datasets_item_filters_item_key : sig
+(** Type of the [key] member of {!Create_result_datasets_item_filters_item.t}. *)
+module Create_result_datasets_item_filters_item_key : sig
   type t =
     | Created_at
     | Request_content_type
@@ -32,8 +32,8 @@ module List_result_item_datasets_item_filters_item_key : sig
   (** JSON codec. *)
 end
 
-(** Type of the [operator] member of {!List_result_item_datasets_item_filters_item.t}. *)
-module List_result_item_datasets_item_filters_item_operator : sig
+(** Type of the [operator] member of {!Create_result_datasets_item_filters_item.t}. *)
+module Create_result_datasets_item_filters_item_operator : sig
   type t =
     | Eq
     | Contains
@@ -51,8 +51,8 @@ module List_result_item_datasets_item_filters_item_operator : sig
   (** JSON codec. *)
 end
 
-(** Type of the [value] member of {!List_result_item_datasets_item_filters_item.t}. *)
-module List_result_item_datasets_item_filters_item_value_item : sig
+(** Type of the [value] member of {!Create_result_datasets_item_filters_item.t}. *)
+module Create_result_datasets_item_filters_item_value_item : sig
   type t =
     | String of string
     | Number of float
@@ -63,34 +63,34 @@ module List_result_item_datasets_item_filters_item_value_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [filters] member of {!List_result_item_datasets_item.t}. *)
-module List_result_item_datasets_item_filters_item : sig
+(** Type of the [filters] member of {!Create_result_datasets_item.t}. *)
+module Create_result_datasets_item_filters_item : sig
   type t = {
-    key : List_result_item_datasets_item_filters_item_key.t;
-    operator : List_result_item_datasets_item_filters_item_operator.t;
-    value : List_result_item_datasets_item_filters_item_value_item.t list;
+    key : Create_result_datasets_item_filters_item_key.t;
+    operator : Create_result_datasets_item_filters_item_operator.t;
+    value : Create_result_datasets_item_filters_item_value_item.t list;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    key:List_result_item_datasets_item_filters_item_key.t ->
-    operator:List_result_item_datasets_item_filters_item_operator.t ->
-    value:List_result_item_datasets_item_filters_item_value_item.t list ->
+    key:Create_result_datasets_item_filters_item_key.t ->
+    operator:Create_result_datasets_item_filters_item_operator.t ->
+    value:Create_result_datasets_item_filters_item_value_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [datasets] member of {!List_result_item.t}. *)
-module List_result_item_datasets_item : sig
+module Create_result_datasets_item : sig
   type t = {
     account_id : string;
     account_tag : string;
     created_at : Ptime.t option;
     enable : bool;
-    filters : List_result_item_datasets_item_filters_item.t list;
+    filters : Create_result_datasets_item_filters_item.t list;
     gateway_id : string;
         (** Unique identifier of the AI Gateway within the account.
 
@@ -108,7 +108,7 @@ Example: [my-gateway]. *)
     account_tag:string ->
     ?created_at:Ptime.t ->
     enable:bool ->
-    filters:List_result_item_datasets_item_filters_item.t list ->
+    filters:Create_result_datasets_item_filters_item.t list ->
     gateway_id:string ->
     id:string ->
     ?modified_at:Ptime.t ->
@@ -119,7 +119,7 @@ Example: [my-gateway]. *)
 end
 
 (** Type of the [results] member of {!List_result_item.t}. *)
-module List_result_item_results_item : sig
+module Create_result_results_item : sig
   type t = {
     created_at : Ptime.t option;
     evaluation_id : string;
@@ -154,7 +154,7 @@ end
 module List_result_item : sig
   type t = {
     created_at : Ptime.t option;
-    datasets : List_result_item_datasets_item.t list;
+    datasets : Create_result_datasets_item.t list;
     gateway_id : string;
         (** Unique identifier of the AI Gateway within the account.
 
@@ -163,7 +163,7 @@ Example: [my-gateway]. *)
     modified_at : Ptime.t option;
     name : string;
     processed : bool;
-    results : List_result_item_results_item.t list;
+    results : Create_result_results_item.t list;
     total_logs : float;
   }
 
@@ -172,13 +172,13 @@ Example: [my-gateway]. *)
 
   val make :
     ?created_at:Ptime.t ->
-    datasets:List_result_item_datasets_item.t list ->
+    datasets:Create_result_datasets_item.t list ->
     gateway_id:string ->
     id:string ->
     ?modified_at:Ptime.t ->
     name:string ->
     processed:bool ->
-    results:List_result_item_results_item.t list ->
+    results:Create_result_results_item.t list ->
     total_logs:float ->
     unit ->
     t
@@ -209,7 +209,7 @@ end
 module Create_result : sig
   type t = {
     created_at : Ptime.t option;
-    datasets : List_result_item_datasets_item.t list;
+    datasets : Create_result_datasets_item.t list;
     gateway_id : string;
         (** Unique identifier of the AI Gateway within the account.
 
@@ -218,7 +218,7 @@ Example: [my-gateway]. *)
     modified_at : Ptime.t option;
     name : string;
     processed : bool;
-    results : List_result_item_results_item.t list;
+    results : Create_result_results_item.t list;
     total_logs : float;
   }
 
@@ -227,13 +227,13 @@ Example: [my-gateway]. *)
 
   val make :
     ?created_at:Ptime.t ->
-    datasets:List_result_item_datasets_item.t list ->
+    datasets:Create_result_datasets_item.t list ->
     gateway_id:string ->
     id:string ->
     ?modified_at:Ptime.t ->
     name:string ->
     processed:bool ->
-    results:List_result_item_results_item.t list ->
+    results:Create_result_results_item.t list ->
     total_logs:float ->
     unit ->
     t

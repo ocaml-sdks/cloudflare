@@ -140,7 +140,7 @@ module Pir_selections_countries : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!Pir_selections_key_suppliers_Replace.t}. *)
+(** Type of the [value] member of {!Pir_selections_peers_Replace.t}. *)
 module Pir_organization_reference : sig
   type t = { domains : string list option; name : string }
 
@@ -151,8 +151,8 @@ module Pir_organization_reference : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [mode = "replace"] in {!Pir_selections_key_suppliers.t}. *)
-module Pir_selections_key_suppliers_Replace : sig
+(** Members specific to [mode = "replace"] in {!Pir_selections_peers.t}. *)
+module Pir_selections_peers_Replace : sig
   type t = { value : Pir_organization_reference.t list }
 
   val jsont : t Jsont.t
@@ -163,10 +163,10 @@ module Pir_selections_key_suppliers_Replace : sig
 end
 
 (** Type of the [key_suppliers] member of {!Pir_selections.t}. *)
-module Pir_selections_key_suppliers : sig
+module Pir_selections_peers : sig
   type case =
     | Inherit
-    | Replace of Pir_selections_key_suppliers_Replace.t
+    | Replace of Pir_selections_peers_Replace.t
     | Other of Jsont.json
         (** A [mode] that was not known when these bindings were generated: the
             object's members other than the common ones, [mode] included. *)
@@ -396,10 +396,10 @@ module Pir_selections : sig
     countries : Pir_selections_countries.t option;
     cves : string list option;
     excluded_actors : string list option;
-    key_suppliers : Pir_selections_key_suppliers.t option;
+    key_suppliers : Pir_selections_peers.t option;
     malware_tools : string list option;
     motivations : Pir_selections_motivations.t option;
-    peers : Pir_selections_key_suppliers.t option;
+    peers : Pir_selections_peers.t option;
     sectors : Pir_selections_sectors.t option;
     targets : Pir_selections_targets.t option;
     technique_ids : string list option;
@@ -417,10 +417,10 @@ module Pir_selections : sig
     ?countries:Pir_selections_countries.t ->
     ?cves:string list ->
     ?excluded_actors:string list ->
-    ?key_suppliers:Pir_selections_key_suppliers.t ->
+    ?key_suppliers:Pir_selections_peers.t ->
     ?malware_tools:string list ->
     ?motivations:Pir_selections_motivations.t ->
-    ?peers:Pir_selections_key_suppliers.t ->
+    ?peers:Pir_selections_peers.t ->
     ?sectors:Pir_selections_sectors.t ->
     ?targets:Pir_selections_targets.t ->
     ?technique_ids:string list ->
@@ -846,7 +846,7 @@ end
 module Create_body_query_branches_item_item_3 : sig
   type t = {
     field : Create_body_query_branches_item_item_3_field.t;
-    op : string;
+    op : string;  (** Always ["containsAny"]: [make] sets it. *)
     value : string list;
   }
 
@@ -855,7 +855,6 @@ module Create_body_query_branches_item_item_3 : sig
 
   val make :
     field:Create_body_query_branches_item_item_3_field.t ->
-    op:string ->
     value:string list ->
     unit ->
     t
@@ -897,7 +896,7 @@ end
 (** An alternative of {!Create_body_query_branches_item_item.t}. *)
 module Create_body_query_branches_item_item_4 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["killChain"]: [make] sets it. *)
     op : Create_body_query_branches_item_item_4_op.t;
     value : Create_body_query_branches_item_item_4_value.t;
   }
@@ -906,7 +905,6 @@ module Create_body_query_branches_item_item_4 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:Create_body_query_branches_item_item_4_op.t ->
     value:Create_body_query_branches_item_item_4_value.t ->
     unit ->
@@ -917,7 +915,7 @@ end
 (** An alternative of {!Create_body_query_branches_item_item.t}. *)
 module Create_body_query_branches_item_item_5 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["killChain"]: [make] sets it. *)
     op : Create_body_query_branches_item_item_2_op.t;
     value : Create_body_query_branches_item_item_4_value.t list;
   }
@@ -926,7 +924,6 @@ module Create_body_query_branches_item_item_5 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:Create_body_query_branches_item_item_2_op.t ->
     value:Create_body_query_branches_item_item_4_value.t list ->
     unit ->
@@ -953,7 +950,7 @@ end
 (** An alternative of {!Create_body_query_branches_item_item.t}. *)
 module Create_body_query_branches_item_item_6 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["hasChildren"]: [make] sets it. *)
     op : Create_body_query_branches_item_item_4_op.t;
     value : Create_body_query_branches_item_item_6_value.t;
   }
@@ -962,7 +959,6 @@ module Create_body_query_branches_item_item_6 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:Create_body_query_branches_item_item_4_op.t ->
     value:Create_body_query_branches_item_item_6_value.t ->
     unit ->
@@ -973,7 +969,7 @@ end
 (** An alternative of {!Create_body_query_branches_item_item.t}. *)
 module Create_body_query_branches_item_item_7 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["hasChildren"]: [make] sets it. *)
     op : Create_body_query_branches_item_item_2_op.t;
     value : Create_body_query_branches_item_item_6_value.t list;
   }
@@ -982,7 +978,6 @@ module Create_body_query_branches_item_item_7 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:Create_body_query_branches_item_item_2_op.t ->
     value:Create_body_query_branches_item_item_6_value.t list ->
     unit ->
@@ -1240,24 +1235,24 @@ module Update_body : sig
     digest_interval_hours : int option;
         (** Hours between digests: 6, 12, or 24. Used only when [notification_mode] is [digest]. *)
     intent : Update_body_intent.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with intent = Some None }]. *)
     labels : string list option;
     model : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with model = Some None }]. *)
     notification_mode : Update_body_notification_mode.t option;
         (** [none] or [digest]. Notifications are opt-in. [immediate] is reserved and currently rejected. *)
     priority : int option;
     query : Update_body_query.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with query = Some None }]. *)
     query_source : Update_body_query_source.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with query_source = Some None }]. *)
     requirement : string option;
     revision : int option;
         (** The [revision] the change is based on. Required for structured PIRs and when sending a [definition]; a different stored revision returns 409. *)
     status : Update_body_status.t option;
         (** [draft]: not monitored. [active]: monitored, unless [pause_reason] is set. Setting [active] on a PIR with a [pause_reason] resumes it. Moving a PIR back to [draft] and activating it again starts matching afresh with a 30-day backfill. *)
     title : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
     tlp : string option;
   }
 
@@ -1270,17 +1265,17 @@ module Update_body : sig
     ?dataset_scope:Create_body_dataset_scope.t ->
     ?definition:Pir_definition.t ->
     ?digest_interval_hours:int ->
-    ?intent:Update_body_intent.t option ->
+    ?intent:Update_body_intent.t ->
     ?labels:string list ->
-    ?model:string option ->
+    ?model:string ->
     ?notification_mode:Update_body_notification_mode.t ->
     ?priority:int ->
-    ?query:Update_body_query.t option ->
-    ?query_source:Update_body_query_source.t option ->
+    ?query:Update_body_query.t ->
+    ?query_source:Update_body_query_source.t ->
     ?requirement:string ->
     ?revision:int ->
     ?status:Update_body_status.t ->
-    ?title:string option ->
+    ?title:string ->
     ?tlp:string ->
     unit ->
     t

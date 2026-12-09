@@ -104,8 +104,8 @@ module Document_fingerprint = struct
          ~enc:(fun (r : t) -> r.version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~description ~entry_id ?file_name ~id ~match_percent
-      ~name ~status ?updated_at ?version () =
+  let make ?created_at ?(description = "") ~entry_id ?file_name ~id
+      ~match_percent ~name ~status ?updated_at ?version () =
     {
       created_at;
       description;
@@ -163,7 +163,11 @@ module Update_document_fingerprint = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ?match_percent ?name () =
-    { description; match_percent; name }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      match_percent = Stdlib.Option.map Stdlib.Option.some match_percent;
+      name = Stdlib.Option.map Stdlib.Option.some name;
+    }
 end
 
 module Document_fingerprint_upload = struct

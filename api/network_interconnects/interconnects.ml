@@ -268,7 +268,12 @@ module Interconnect_create_physical_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~account ~type_ ~slot_id ?speed () =
-    { account; type_; slot_id; speed }
+    {
+      account;
+      type_;
+      slot_id;
+      speed = Stdlib.Option.map Stdlib.Option.some speed;
+    }
 end
 
 module Interconnect_create_gcp_partner_body = struct

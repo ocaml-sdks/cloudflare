@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module R2_table_public_file_naming_strategy = struct
+module R2_table_file_naming_strategy = struct
   type t = Serial | Uuid | Uuid_v7 | Ulid | Other of string
 
   let of_string = function
@@ -20,25 +20,25 @@ module R2_table_public_file_naming_strategy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"R2_table_public_file_naming_strategy" ~dec:of_string
+    Jsont.map ~kind:"R2_table_file_naming_strategy" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module R2_table_public_file_naming = struct
+module R2_table_file_naming = struct
   type t = {
     prefix : string option;
-    strategy : R2_table_public_file_naming_strategy.t option;
+    strategy : R2_table_file_naming_strategy.t option;
     suffix : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_table_public_file_naming"
-      (fun prefix strategy suffix -> { prefix; strategy; suffix })
+    Jsont.Object.map ~kind:"R2_table_file_naming" (fun prefix strategy suffix ->
+        { prefix; strategy; suffix })
     |> Jsont.Object.mem "prefix" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prefix)
     |> Jsont.Object.mem "strategy"
-         (Jsont.option R2_table_public_file_naming_strategy.jsont)
+         (Jsont.option R2_table_file_naming_strategy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.strategy)
     |> Jsont.Object.mem "suffix" (Jsont.option Jsont.string)
@@ -49,11 +49,11 @@ module R2_table_public_file_naming = struct
   let make ?prefix ?strategy ?suffix () = { prefix; strategy; suffix }
 end
 
-module R2_table_public_partitioning = struct
+module R2_table_partitioning = struct
   type t = { time_pattern : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"R2_table_public_partitioning" (fun time_pattern ->
+    Jsont.Object.map ~kind:"R2_table_partitioning" (fun time_pattern ->
         { time_pattern })
     |> Jsont.Object.mem "time_pattern" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -96,9 +96,9 @@ module R2_table_public = struct
   type t = {
     account_id : string;
     bucket : string;
-    file_naming : R2_table_public_file_naming.t option;
+    file_naming : R2_table_file_naming.t option;
     jurisdiction : string option;
-    partitioning : R2_table_public_partitioning.t option;
+    partitioning : R2_table_partitioning.t option;
     path : string option;
     rolling_policy : Sink_rolling_policy.t option;
   }
@@ -128,15 +128,14 @@ module R2_table_public = struct
          ~enc:(fun (r : t) -> r.account_id)
     |> Jsont.Object.mem "bucket" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
-    |> Jsont.Object.mem "file_naming"
-         (Jsont.option R2_table_public_file_naming.jsont)
+    |> Jsont.Object.mem "file_naming" (Jsont.option R2_table_file_naming.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.file_naming)
     |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "partitioning"
-         (Jsont.option R2_table_public_partitioning.jsont)
+         (Jsont.option R2_table_partitioning.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.partitioning)
     |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
@@ -195,7 +194,7 @@ module R2_data_catalog_table_public = struct
     { account_id; bucket; namespace; rolling_policy; table_name }
 end
 
-module List_item_config = struct
+module Sink_config = struct
   type t =
     | R2_table_public of R2_table_public.t
     | R2_data_catalog_table_public of R2_data_catalog_table_public.t
@@ -242,7 +241,7 @@ module List_item_config = struct
             x
       | Other j -> j
     in
-    Jsont.map ~kind:"List_item_config" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Sink_config" ~dec ~enc Jsont.json
 end
 
 module Decimal_encoding = struct
@@ -373,7 +372,11 @@ module Sink_parquet_format = struct
          ~enc:(fun (r : t) -> r.row_group_bytes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?compression ?row_group_bytes () = { compression; row_group_bytes }
+  let make ?compression ?row_group_bytes () =
+    {
+      compression;
+      row_group_bytes = Stdlib.Option.map Stdlib.Option.some row_group_bytes;
+    }
 end
 
 module Sink_format = struct
@@ -694,7 +697,13 @@ module Source_field = struct
   let jsont = Stdlib.Lazy.force self
 
   let make ?metadata_key ~name ?required ?sql_name ~type_ () =
-    { metadata_key; name; required; sql_name; type_ }
+    {
+      metadata_key = Stdlib.Option.map Stdlib.Option.some metadata_key;
+      name;
+      required;
+      sql_name;
+      type_;
+    }
 end
 
 module Connection_schema = struct
@@ -715,10 +724,11 @@ module Connection_schema = struct
          ~enc:(fun (r : t) -> r.inferred)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?fields ?inferred () = { fields; inferred }
+  let make ?fields ?inferred () =
+    { fields; inferred = Stdlib.Option.map Stdlib.Option.some inferred }
 end
 
-module List_item_type = struct
+module Sink_type = struct
   type t = R2 | R2_data_catalog | Basin_catalog | Other of string
 
   let of_string = function
@@ -734,26 +744,26 @@ module List_item_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_type" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Sink_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_item = struct
   type t = {
-    config : List_item_config.t option;
+    config : Sink_config.t option;
     created_at : Ptime.t option;
     format : Sink_format.t option;
     id : string;
     modified_at : Ptime.t option;
     name : string;
     schema : Connection_schema.t option;
-    type_ : List_item_type.t;
+    type_ : Sink_type.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"List_item"
       (fun config created_at format id modified_at name schema type_ ->
         { config; created_at; format; id; modified_at; name; schema; type_ })
-    |> Jsont.Object.mem "config" (Jsont.option List_item_config.jsont)
+    |> Jsont.Object.mem "config" (Jsont.option Sink_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "created_at"
@@ -774,8 +784,7 @@ module List_item = struct
     |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "type" List_item_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
+    |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?config ?created_at ?format ~id ?modified_at ~name ?schema ~type_ ()
@@ -834,9 +843,9 @@ module R2_table = struct
     account_id : string;
     bucket : string;
     credentials : R2_table_credentials.t;
-    file_naming : R2_table_public_file_naming.t option;
+    file_naming : R2_table_file_naming.t option;
     jurisdiction : string option;
-    partitioning : R2_table_public_partitioning.t option;
+    partitioning : R2_table_partitioning.t option;
     path : string option;
     rolling_policy : Sink_rolling_policy.t option;
   }
@@ -870,15 +879,14 @@ module R2_table = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bucket)
     |> Jsont.Object.mem "credentials" R2_table_credentials.jsont
          ~enc:(fun (r : t) -> r.credentials)
-    |> Jsont.Object.mem "file_naming"
-         (Jsont.option R2_table_public_file_naming.jsont)
+    |> Jsont.Object.mem "file_naming" (Jsont.option R2_table_file_naming.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.file_naming)
     |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "partitioning"
-         (Jsont.option R2_table_public_partitioning.jsont)
+         (Jsont.option R2_table_partitioning.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.partitioning)
     |> Jsont.Object.mem "path" (Jsont.option Jsont.string)
@@ -998,7 +1006,7 @@ module Create_body = struct
     format : Sink_format.t option;
     name : string;
     schema : Connection_schema.t option;
-    type_ : List_item_type.t;
+    type_ : Sink_type.t;
   }
 
   let jsont =
@@ -1015,8 +1023,7 @@ module Create_body = struct
     |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "type" List_item_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
+    |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?config ?format ~name ?schema ~type_ () =
@@ -1082,7 +1089,7 @@ module Create_result = struct
     modified_at : Ptime.t option;
     name : string;
     schema : Connection_schema.t option;
-    type_ : List_item_type.t;
+    type_ : Sink_type.t;
   }
 
   let jsont =
@@ -1110,8 +1117,7 @@ module Create_result = struct
     |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "type" List_item_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
+    |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?config ?created_at ?format ~id ?modified_at ~name ?schema ~type_ ()
@@ -1133,12 +1139,12 @@ module Sink_used_by_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~href ~id ~type_ () = { href; id; type_ }
+  let make ~href ~id () = { href; id; type_ = "pipeline" }
 end
 
 module Sink = struct
   type t = {
-    config : List_item_config.t option;
+    config : Sink_config.t option;
     created_at : Ptime.t option;
     format : Sink_format.t option;
     id : string;
@@ -1146,7 +1152,7 @@ module Sink = struct
     modified_at : Ptime.t option;
     name : string;
     schema : Connection_schema.t option;
-    type_ : List_item_type.t;
+    type_ : Sink_type.t;
     used_by : Sink_used_by_item.t list option;
     version : int;
   }
@@ -1179,7 +1185,7 @@ module Sink = struct
           used_by;
           version;
         })
-    |> Jsont.Object.mem "config" (Jsont.option List_item_config.jsont)
+    |> Jsont.Object.mem "config" (Jsont.option Sink_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "created_at"
@@ -1202,8 +1208,7 @@ module Sink = struct
     |> Jsont.Object.mem "schema" (Jsont.option Connection_schema.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.schema)
-    |> Jsont.Object.mem "type" List_item_type.jsont ~enc:(fun (r : t) ->
-        r.type_)
+    |> Jsont.Object.mem "type" Sink_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "used_by"
          (Jsont.option (Jsont.list Sink_used_by_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

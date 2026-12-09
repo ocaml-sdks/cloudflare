@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [keyType] member of {!Query_parameters_calculations_item_1.t}. *)
-module Query_parameters_calculations_item_1_key_type : sig
+module Query_parameters_group_bys_item_type : sig
   type t =
     | String
     | Number
@@ -44,7 +44,7 @@ module Query_parameters_calculations_item_1 : sig
   type t = {
     alias : string option;
     key : string option;
-    key_type : Query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_parameters_group_bys_item_type.t option;
     operator : Query_parameters_calculations_item_1_operator.t;
   }
 
@@ -54,7 +54,7 @@ module Query_parameters_calculations_item_1 : sig
   val make :
     ?alias:string ->
     ?key:string ->
-    ?key_type:Query_parameters_calculations_item_1_key_type.t ->
+    ?key_type:Query_parameters_group_bys_item_type.t ->
     operator:Query_parameters_calculations_item_1_operator.t ->
     unit ->
     t
@@ -117,7 +117,7 @@ module Query_parameters_calculations_item_2 : sig
   type t = {
     alias : string option;
     key : string;
-    key_type : Query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_parameters_group_bys_item_type.t option;
     operator : Query_parameters_calculations_item_2_operator.t;
   }
 
@@ -127,7 +127,7 @@ module Query_parameters_calculations_item_2 : sig
   val make :
     ?alias:string ->
     key:string ->
-    ?key_type:Query_parameters_calculations_item_1_key_type.t ->
+    ?key_type:Query_parameters_group_bys_item_type.t ->
     operator:Query_parameters_calculations_item_2_operator.t ->
     unit ->
     t
@@ -324,19 +324,13 @@ end
 
 (** Type of the [groupBys] member of {!Query_parameters.t}. *)
 module Query_parameters_group_bys_item : sig
-  type t = {
-    type_ : Query_parameters_calculations_item_1_key_type.t;
-    value : string;
-  }
+  type t = { type_ : Query_parameters_group_bys_item_type.t; value : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    type_:Query_parameters_calculations_item_1_key_type.t ->
-    value:string ->
-    unit ->
-    t
+    type_:Query_parameters_group_bys_item_type.t -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

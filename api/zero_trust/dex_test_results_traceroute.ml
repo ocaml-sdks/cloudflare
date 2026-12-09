@@ -278,12 +278,12 @@ module Traceroute_details_response = struct
          ~enc:(fun (r : t) -> r.traceroute_stats_by_colo)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~host ~interval ~kind ~name ?target_policies ?targeted
-      ?traceroute_stats ?traceroute_stats_by_colo () =
+  let make ~host ~interval ~name ?target_policies ?targeted ?traceroute_stats
+      ?traceroute_stats_by_colo () =
     {
       host;
       interval;
-      kind;
+      kind = "traceroute";
       name;
       target_policies;
       targeted;

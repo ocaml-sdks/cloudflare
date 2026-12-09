@@ -31,7 +31,9 @@ module Credentials_jwt_key_rsa : sig
     kid : string;  (** Key ID *)
     alg : Credentials_jwt_key_rsa_alg.t;  (** Algorithm *)
     e : string;  (** RSA exponent *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["RSA"]: [make] sets it. *)
     n : string;  (** RSA modulus *)
   }
 
@@ -42,7 +44,6 @@ module Credentials_jwt_key_rsa : sig
     kid:string ->
     alg:Credentials_jwt_key_rsa_alg.t ->
     e:string ->
-    kty:string ->
     n:string ->
     unit ->
     t
@@ -53,25 +54,23 @@ end
 module Credentials_jwt_key_ec_es256 : sig
   type t = {
     kid : string;  (** Key ID *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["EC"]: [make] sets it. *)
     x : string;  (** X EC coordinate *)
     y : string;  (** Y EC coordinate *)
-    alg : string;  (** Algorithm *)
-    crv : string;  (** Curve *)
+    alg : string;  (** Algorithm
+
+Always ["ES256"]: [make] sets it. *)
+    crv : string;  (** Curve
+
+Always ["P-256"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    kid:string ->
-    kty:string ->
-    x:string ->
-    y:string ->
-    alg:string ->
-    crv:string ->
-    unit ->
-    t
+  val make : kid:string -> x:string -> y:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -79,30 +78,28 @@ end
 module Credentials_jwt_key_ec_es384 : sig
   type t = {
     kid : string;  (** Key ID *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["EC"]: [make] sets it. *)
     x : string;  (** X EC coordinate *)
     y : string;  (** Y EC coordinate *)
-    alg : string;  (** Algorithm *)
-    crv : string;  (** Curve *)
+    alg : string;  (** Algorithm
+
+Always ["ES384"]: [make] sets it. *)
+    crv : string;  (** Curve
+
+Always ["P-384"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    kid:string ->
-    kty:string ->
-    x:string ->
-    y:string ->
-    alg:string ->
-    crv:string ->
-    unit ->
-    t
+  val make : kid:string -> x:string -> y:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Algorithm *)
-module Credentials_jwt_key_oct_response_alg : sig
+module Credentials_jwt_key_oct_request_alg : sig
   type t =
     | HS256
     | HS384
@@ -123,19 +120,17 @@ end
 module Credentials_jwt_key_oct_response : sig
   type t = {
     kid : string;  (** Key ID *)
-    alg : Credentials_jwt_key_oct_response_alg.t;  (** Algorithm *)
-    kty : string;  (** Key Type *)
+    alg : Credentials_jwt_key_oct_request_alg.t;  (** Algorithm *)
+    kty : string;  (** Key Type
+
+Always ["oct"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    kid:string ->
-    alg:Credentials_jwt_key_oct_response_alg.t ->
-    kty:string ->
-    unit ->
-    t
+    kid:string -> alg:Credentials_jwt_key_oct_request_alg.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -179,7 +174,9 @@ module Token_configuration : sig
     title : string;  (** Example: [Example Token Validation Configuration]. *)
     token_sources : string list;
         (** Example: [["http.request.headers[\"x-auth\"][0]","http.request.cookies[\"Authorization\"][0]"]]. *)
-    token_type : string;  (** Example: [JWT]. *)
+    token_type : string;  (** Example: [JWT].
+
+Always ["JWT"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -193,7 +190,6 @@ module Token_configuration : sig
     ?last_updated:Ptime.t ->
     title:string ->
     token_sources:string list ->
-    token_type:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -203,10 +199,12 @@ end
 module Credentials_jwt_key_oct_request : sig
   type t = {
     kid : string;  (** Key ID *)
-    alg : Credentials_jwt_key_oct_response_alg.t;  (** Algorithm *)
+    alg : Credentials_jwt_key_oct_request_alg.t;  (** Algorithm *)
     k : string;
         (** Symmetric key material. Required for create and PUT update requests. *)
-    kty : string;  (** Key Type *)
+    kty : string;  (** Key Type
+
+Always ["oct"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -214,9 +212,8 @@ module Credentials_jwt_key_oct_request : sig
 
   val make :
     kid:string ->
-    alg:Credentials_jwt_key_oct_response_alg.t ->
+    alg:Credentials_jwt_key_oct_request_alg.t ->
     k:string ->
-    kty:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -260,7 +257,9 @@ module Create_body : sig
     title : string;  (** Example: [Example Token Validation Configuration]. *)
     token_sources : string list;
         (** Example: [["http.request.headers[\"x-auth\"][0]","http.request.cookies[\"Authorization\"][0]"]]. *)
-    token_type : string;  (** Example: [JWT]. *)
+    token_type : string;  (** Example: [JWT].
+
+Always ["JWT"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -271,7 +270,6 @@ module Create_body : sig
     description:string ->
     title:string ->
     token_sources:string list ->
-    token_type:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

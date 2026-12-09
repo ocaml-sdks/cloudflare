@@ -28,7 +28,7 @@ module Evaluate_body = struct
   let make ?context ~flag_key () = { context; flag_key }
 end
 
-module Evaluation_result_metadata_value = struct
+module Flag_metadata_value = struct
   type t =
     | Bool of bool
     | String of string
@@ -54,7 +54,7 @@ module Evaluation_result_metadata_value = struct
       | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
       | Other j -> j
     in
-    Jsont.map ~kind:"Evaluation_result_metadata_value" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Flag_metadata_value" ~dec ~enc Jsont.json
 end
 
 module Evaluation_result_reason = struct
@@ -90,8 +90,7 @@ end
 module Evaluation_result = struct
   type t = {
     flag_key : string;
-    metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option;
+    metadata : Flag_metadata_value.t Cloudflare_runtime.String_map.t option;
     reason : Evaluation_result_reason.t;
     value : Json_value.t option;
     variant : string;
@@ -104,8 +103,7 @@ module Evaluation_result = struct
     |> Jsont.Object.mem "flagKey" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.flag_key)
     |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            (Jsont.Object.as_string_map Evaluation_result_metadata_value.jsont))
+         (Jsont.option (Jsont.Object.as_string_map Flag_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "reason" Evaluation_result_reason.jsont
@@ -195,21 +193,21 @@ module Base_condition = struct
   let make ~attribute ~operator ~value () = { attribute; operator; value }
 end
 
-module Logical_condition4_logical_operator = struct
+module Logical_condition_logical_operator = struct
   type t = AND | OR | Other of string
 
   let of_string = function "AND" -> AND | "OR" -> OR | s -> Other s
   let to_string = function AND -> "AND" | OR -> "OR" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Logical_condition4_logical_operator" ~dec:of_string
+    Jsont.map ~kind:"Logical_condition_logical_operator" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
 module Logical_condition4 = struct
   type t = {
     clauses : Base_condition.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -220,7 +218,7 @@ module Logical_condition4 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -265,7 +263,7 @@ end
 module Logical_condition3 = struct
   type t = {
     clauses : Condition4.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -276,7 +274,7 @@ module Logical_condition3 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -321,7 +319,7 @@ end
 module Logical_condition2 = struct
   type t = {
     clauses : Condition3.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -332,7 +330,7 @@ module Logical_condition2 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -377,7 +375,7 @@ end
 module Logical_condition1 = struct
   type t = {
     clauses : Condition2.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -388,7 +386,7 @@ module Logical_condition1 = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -433,7 +431,7 @@ end
 module Logical_condition = struct
   type t = {
     clauses : Condition1.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   let jsont =
@@ -444,7 +442,7 @@ module Logical_condition = struct
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.clauses)
     |> Jsont.Object.mem "logical_operator"
-         Logical_condition4_logical_operator.jsont ~enc:(fun (r : t) ->
+         Logical_condition_logical_operator.jsont ~enc:(fun (r : t) ->
            r.logical_operator)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -560,8 +558,7 @@ module Flag = struct
     description : string option;
     enabled : bool;
     key : string;
-    metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option;
+    metadata : Flag_metadata_value.t Cloudflare_runtime.String_map.t option;
     rules : Rule.t list;
     type_ : Flag_type.t;
     updated_at : string option;
@@ -606,8 +603,7 @@ module Flag = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "metadata"
-         (Jsont.option
-            (Jsont.Object.as_string_map Evaluation_result_metadata_value.jsont))
+         (Jsont.option (Jsont.Object.as_string_map Flag_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "rules"
@@ -673,8 +669,7 @@ module Create_body = struct
     enabled : bool;
     key : string;
     metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option
-      option;
+      Flag_metadata_value.t Cloudflare_runtime.String_map.t option option;
     rules : Rule.t list;
     type_ : Create_body_type.t option;
     variations : Json_value.t Cloudflare_runtime.String_map.t;
@@ -714,7 +709,7 @@ module Create_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "metadata"
          (Cloudflare_runtime.nullable
-            (Jsont.Object.as_string_map Evaluation_result_metadata_value.jsont))
+            (Jsont.Object.as_string_map Flag_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "rules"
@@ -735,10 +730,10 @@ module Create_body = struct
       ~variations () =
     {
       default_variation;
-      description;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       enabled;
       key;
-      metadata;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
       rules;
       type_;
       variations;
@@ -753,8 +748,7 @@ module Patch_body = struct
     description : string option option;
     enabled : bool option;
     metadata :
-      Evaluation_result_metadata_value.t Cloudflare_runtime.String_map.t option
-      option;
+      Flag_metadata_value.t Cloudflare_runtime.String_map.t option option;
   }
 
   let jsont =
@@ -772,13 +766,18 @@ module Patch_body = struct
          ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "metadata"
          (Cloudflare_runtime.nullable
-            (Jsont.Object.as_string_map Evaluation_result_metadata_value.jsont))
+            (Jsont.Object.as_string_map Flag_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?default_variation ?description ?enabled ?metadata () =
-    { default_variation; description; enabled; metadata }
+    {
+      default_variation;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      enabled;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+    }
 end
 
 module Delete_flag_result = struct

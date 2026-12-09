@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Email_rule_scalar_condition_operator = struct
+module Email_rule_header_condition_operator = struct
   type t =
     | M
     | M_2
@@ -37,7 +37,7 @@ module Email_rule_scalar_condition_operator = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Email_rule_scalar_condition_operator" ~dec:of_string
+    Jsont.map ~kind:"Email_rule_header_condition_operator" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -73,7 +73,7 @@ end
 module Email_rule_scalar_condition = struct
   type t = {
     field : string;
-    operator : Email_rule_scalar_condition_operator.t;
+    operator : Email_rule_header_condition_operator.t;
     value : Email_rule_scalar_condition_value.t;
   }
 
@@ -82,7 +82,7 @@ module Email_rule_scalar_condition = struct
       (fun field operator value -> { field; operator; value })
     |> Jsont.Object.mem "field" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.field)
-    |> Jsont.Object.mem "operator" Email_rule_scalar_condition_operator.jsont
+    |> Jsont.Object.mem "operator" Email_rule_header_condition_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "value" Email_rule_scalar_condition_value.jsont
          ~enc:(fun (r : t) -> r.value)
@@ -93,7 +93,7 @@ end
 
 module Email_rule_array_condition_conditions_item = struct
   type t = {
-    operator : Email_rule_scalar_condition_operator.t;
+    operator : Email_rule_header_condition_operator.t;
     subfield : string;
     value : Email_rule_scalar_condition_value.t;
   }
@@ -101,7 +101,7 @@ module Email_rule_array_condition_conditions_item = struct
   let jsont =
     Jsont.Object.map ~kind:"Email_rule_array_condition_conditions_item"
       (fun operator subfield value -> { operator; subfield; value })
-    |> Jsont.Object.mem "operator" Email_rule_scalar_condition_operator.jsont
+    |> Jsont.Object.mem "operator" Email_rule_header_condition_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "subfield" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subfield)
@@ -199,7 +199,7 @@ module Email_rule_header_condition = struct
   type t = {
     header_name : string;
     match_type : Email_rule_header_condition_match_type.t;
-    operator : Email_rule_scalar_condition_operator.t;
+    operator : Email_rule_header_condition_operator.t;
     value : Email_rule_header_condition_value.t;
   }
 
@@ -213,7 +213,7 @@ module Email_rule_header_condition = struct
     |> Jsont.Object.mem "match_type"
          Email_rule_header_condition_match_type.jsont ~enc:(fun (r : t) ->
            r.match_type)
-    |> Jsont.Object.mem "operator" Email_rule_scalar_condition_operator.jsont
+    |> Jsont.Object.mem "operator" Email_rule_header_condition_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "value" Email_rule_header_condition_value.jsont
          ~enc:(fun (r : t) -> r.value)
@@ -223,28 +223,28 @@ module Email_rule_header_condition = struct
     { header_name; match_type; operator; value }
 end
 
-module Email_rule_condition_group_2_operator = struct
+module Email_rule_condition_group_operator = struct
   type t = And | Or | Other of string
 
   let of_string = function "and" -> And | "or" -> Or | s -> Other s
   let to_string = function And -> "and" | Or -> "or" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Email_rule_condition_group_2_operator" ~dec:of_string
+    Jsont.map ~kind:"Email_rule_condition_group_operator" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
 module rec Email_rule_condition_group_2_rec : sig
   type t = {
     conditions : Email_rule_condition_rec.t list;
-    operator : Email_rule_condition_group_2_operator.t;
+    operator : Email_rule_condition_group_operator.t;
   }
 
   val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
     conditions : Email_rule_condition_rec.t list;
-    operator : Email_rule_condition_group_2_operator.t;
+    operator : Email_rule_condition_group_operator.t;
   }
 
   let self =
@@ -256,7 +256,7 @@ end = struct
               (Jsont.list (Jsont.rec' Email_rule_condition_rec.self)))
            ~dec_absent:[]
            ~enc:(fun (r : t) -> r.conditions)
-      |> Jsont.Object.mem "operator" Email_rule_condition_group_2_operator.jsont
+      |> Jsont.Object.mem "operator" Email_rule_condition_group_operator.jsont
            ~enc:(fun (r : t) -> r.operator)
       |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
 end
@@ -352,7 +352,7 @@ end
 module Email_rule_condition_group = struct
   type t = {
     conditions : Email_rule_condition.t list;
-    operator : Email_rule_condition_group_2_operator.t;
+    operator : Email_rule_condition_group_operator.t;
     type_ : string;
   }
 
@@ -363,13 +363,13 @@ module Email_rule_condition_group = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Email_rule_condition.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.conditions)
-    |> Jsont.Object.mem "operator" Email_rule_condition_group_2_operator.jsont
+    |> Jsont.Object.mem "operator" Email_rule_condition_group_operator.jsont
          ~enc:(fun (r : t) -> r.operator)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~conditions ~operator ~type_ () = { conditions; operator; type_ }
+  let make ~conditions ~operator () = { conditions; operator; type_ = "group" }
 end
 
 module Meta_input_entry_value = struct
@@ -506,8 +506,8 @@ module Replace_body_strings_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~identifier ?match_type ?modifiers ~type_ ~value () =
-    { identifier; match_type; modifiers; type_; value }
+  let make ~identifier ?match_type ?modifiers ~value () =
+    { identifier; match_type; modifiers; type_ = "string_match"; value }
 end
 
 module Replace_body = struct

@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Cloudflare Monitoring settings. *)
-module Zaraz_config_return_analytics : sig
+module Zaraz_config_body_analytics : sig
   type t = {
     default_purpose : string option;
         (** Consent purpose assigned to Monitoring. *)
@@ -26,8 +26,8 @@ module Zaraz_config_return_analytics : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [buttonTextTranslations] member of {!Zaraz_config_return_consent.t}. *)
-module Zaraz_config_return_consent_button_text_translations : sig
+(** Type of the [buttonTextTranslations] member of {!Zaraz_config_body_consent.t}. *)
+module Zaraz_config_body_consent_button_text_translations : sig
   type t = {
     accept_all : string Cloudflare_runtime.String_map.t;
         (** Object where keys are language codes. *)
@@ -49,8 +49,8 @@ module Zaraz_config_return_consent_button_text_translations : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [purposes] member of {!Zaraz_config_return_consent.t}. *)
-module Zaraz_config_return_consent_purposes_value : sig
+(** Type of the [purposes] member of {!Zaraz_config_body_consent.t}. *)
+module Zaraz_config_body_consent_purposes_value : sig
   type t = { description : string; name : string }
 
   val jsont : t Jsont.t
@@ -60,8 +60,8 @@ module Zaraz_config_return_consent_purposes_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [purposesWithTranslations] member of {!Zaraz_config_return_consent.t}. *)
-module Zaraz_config_return_consent_purposes_with_translations_value : sig
+(** Type of the [purposesWithTranslations] member of {!Zaraz_config_body_consent.t}. *)
+module Zaraz_config_body_consent_purposes_with_translations_value : sig
   type t = {
     description : string Cloudflare_runtime.String_map.t;
         (** Object where keys are language codes. *)
@@ -83,10 +83,10 @@ module Zaraz_config_return_consent_purposes_with_translations_value : sig
 end
 
 (** Consent management configuration. *)
-module Zaraz_config_return_consent : sig
+module Zaraz_config_body_consent : sig
   type t = {
     button_text_translations :
-      Zaraz_config_return_consent_button_text_translations.t option;
+      Zaraz_config_body_consent_button_text_translations.t option;
     company_email : string option;
     company_name : string option;
     company_street_address : string option;
@@ -101,12 +101,11 @@ module Zaraz_config_return_consent : sig
     enabled : bool;
     hide_modal : bool option;
     purposes :
-      Zaraz_config_return_consent_purposes_value.t
-      Cloudflare_runtime.String_map.t
+      Zaraz_config_body_consent_purposes_value.t Cloudflare_runtime.String_map.t
       option;
         (** Object where keys are purpose alpha-numeric IDs. *)
     purposes_with_translations :
-      Zaraz_config_return_consent_purposes_with_translations_value.t
+      Zaraz_config_body_consent_purposes_with_translations_value.t
       Cloudflare_runtime.String_map.t
       option;
         (** Object where keys are purpose alpha-numeric IDs. *)
@@ -118,7 +117,7 @@ module Zaraz_config_return_consent : sig
 
   val make :
     ?button_text_translations:
-      Zaraz_config_return_consent_button_text_translations.t ->
+      Zaraz_config_body_consent_button_text_translations.t ->
     ?company_email:string ->
     ?company_name:string ->
     ?company_street_address:string ->
@@ -132,10 +131,9 @@ module Zaraz_config_return_consent : sig
     enabled:bool ->
     ?hide_modal:bool ->
     ?purposes:
-      Zaraz_config_return_consent_purposes_value.t
-      Cloudflare_runtime.String_map.t ->
+      Zaraz_config_body_consent_purposes_value.t Cloudflare_runtime.String_map.t ->
     ?purposes_with_translations:
-      Zaraz_config_return_consent_purposes_with_translations_value.t
+      Zaraz_config_body_consent_purposes_with_translations_value.t
       Cloudflare_runtime.String_map.t ->
     ?tcf_compliant:bool ->
     unit ->
@@ -144,7 +142,7 @@ module Zaraz_config_return_consent : sig
 end
 
 (** Details of the worker that receives and edits Zaraz Context object. *)
-module Zaraz_config_return_settings_context_enricher : sig
+module Zaraz_config_body_settings_context_enricher : sig
   type t = { escaped_worker_name : string; worker_tag : string }
 
   val jsont : t Jsont.t
@@ -155,13 +153,13 @@ module Zaraz_config_return_settings_context_enricher : sig
 end
 
 (** General Zaraz settings. *)
-module Zaraz_config_return_settings : sig
+module Zaraz_config_body_settings : sig
   type t = {
     auto_inject_script : bool;
         (** Automatic injection of Zaraz scripts enabled. *)
     bot_score_threshold : int64 option;
         (** Minimum bot score required to load Zaraz. *)
-    context_enricher : Zaraz_config_return_settings_context_enricher.t option;
+    context_enricher : Zaraz_config_body_settings_context_enricher.t option;
         (** Details of the worker that receives and edits Zaraz Context object. *)
     cookie_domain : string option;
         (** The domain Zaraz will use for writing and reading its cookies. *)
@@ -190,7 +188,7 @@ module Zaraz_config_return_settings : sig
   val make :
     auto_inject_script:bool ->
     ?bot_score_threshold:int64 ->
-    ?context_enricher:Zaraz_config_return_settings_context_enricher.t ->
+    ?context_enricher:Zaraz_config_body_settings_context_enricher.t ->
     ?cookie_domain:string ->
     ?ecommerce:bool ->
     ?events_api_path:string ->
@@ -233,7 +231,7 @@ module Load_rule_op : sig
   (** JSON codec. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Load_rule : sig
   type t = { id : string; match_ : string; op : Load_rule_op.t; value : string }
 
@@ -282,10 +280,10 @@ module Click_listener_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Click_listener_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["clickListener"]: [make] sets it. *)
     id : string;
     settings : Click_listener_rule_settings.t;
   }
@@ -293,12 +291,7 @@ module Click_listener_rule : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string ->
-    id:string ->
-    settings:Click_listener_rule_settings.t ->
-    unit ->
-    t
+  val make : id:string -> settings:Click_listener_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -313,15 +306,18 @@ module Timer_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Timer_rule : sig
-  type t = { action : string; id : string; settings : Timer_rule_settings.t }
+  type t = {
+    action : string;  (** Always ["timer"]: [make] sets it. *)
+    id : string;
+    settings : Timer_rule_settings.t;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string -> id:string -> settings:Timer_rule_settings.t -> unit -> t
+  val make : id:string -> settings:Timer_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -336,10 +332,10 @@ module Form_submission_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Form_submission_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["formSubmission"]: [make] sets it. *)
     id : string;
     settings : Form_submission_rule_settings.t;
   }
@@ -347,12 +343,7 @@ module Form_submission_rule : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string ->
-    id:string ->
-    settings:Form_submission_rule_settings.t ->
-    unit ->
-    t
+  val make : id:string -> settings:Form_submission_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -367,10 +358,10 @@ module Variable_match_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Variable_match_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["variableMatch"]: [make] sets it. *)
     id : string;
     settings : Variable_match_rule_settings.t;
   }
@@ -378,12 +369,7 @@ module Variable_match_rule : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string ->
-    id:string ->
-    settings:Variable_match_rule_settings.t ->
-    unit ->
-    t
+  val make : id:string -> settings:Variable_match_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -398,10 +384,10 @@ module Scroll_depth_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Scroll_depth_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["scrollDepth"]: [make] sets it. *)
     id : string;
     settings : Scroll_depth_rule_settings.t;
   }
@@ -409,12 +395,7 @@ module Scroll_depth_rule : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    action:string ->
-    id:string ->
-    settings:Scroll_depth_rule_settings.t ->
-    unit ->
-    t
+  val make : id:string -> settings:Scroll_depth_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -429,10 +410,10 @@ module Element_visibility_rule_settings : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Zaraz_config_return_triggers_value_exclude_rules_item.t}. *)
+(** An alternative of {!Zaraz_config_return_triggers_value_load_rules_item.t}. *)
 module Element_visibility_rule : sig
   type t = {
-    action : string;
+    action : string;  (** Always ["elementVisibility"]: [make] sets it. *)
     id : string;
     settings : Element_visibility_rule_settings.t;
   }
@@ -441,16 +422,12 @@ module Element_visibility_rule : sig
   (** JSON codec. *)
 
   val make :
-    action:string ->
-    id:string ->
-    settings:Element_visibility_rule_settings.t ->
-    unit ->
-    t
+    id:string -> settings:Element_visibility_rule_settings.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [excludeRules] member of {!Zaraz_config_return_triggers_value.t}. *)
-module Zaraz_config_return_triggers_value_exclude_rules_item : sig
+(** Type of the [excludeRules] member of {!Zaraz_config_body_triggers_value.t}. *)
+module Zaraz_config_return_triggers_value_load_rules_item : sig
   type t =
     | Load_rule of Load_rule.t
     | Click_listener_rule of Click_listener_rule.t
@@ -466,13 +443,12 @@ module Zaraz_config_return_triggers_value_exclude_rules_item : sig
 end
 
 (** Type of the [triggers] member of {!Zaraz_config_return.t}. *)
-module Zaraz_config_return_triggers_value : sig
+module Zaraz_config_body_triggers_value : sig
   type t = {
     description : string option;  (** Trigger description. *)
-    exclude_rules :
-      Zaraz_config_return_triggers_value_exclude_rules_item.t list;
+    exclude_rules : Zaraz_config_return_triggers_value_load_rules_item.t list;
         (** Rules defining when the trigger is not fired. *)
-    load_rules : Zaraz_config_return_triggers_value_exclude_rules_item.t list;
+    load_rules : Zaraz_config_return_triggers_value_load_rules_item.t list;
         (** Rules defining when the trigger is fired. *)
     name : string;  (** Trigger name. *)
     system : string option;
@@ -483,8 +459,8 @@ module Zaraz_config_return_triggers_value : sig
 
   val make :
     ?description:string ->
-    exclude_rules:Zaraz_config_return_triggers_value_exclude_rules_item.t list ->
-    load_rules:Zaraz_config_return_triggers_value_exclude_rules_item.t list ->
+    exclude_rules:Zaraz_config_return_triggers_value_load_rules_item.t list ->
+    load_rules:Zaraz_config_return_triggers_value_load_rules_item.t list ->
     name:string ->
     ?system:string ->
     unit ->
@@ -492,7 +468,7 @@ module Zaraz_config_return_triggers_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "string"] in {!Zaraz_config_return_variables_value.t}. *)
+(** Members specific to [type = "string"] in {!Zaraz_config_body_variables_value.t}. *)
 module String_variable : sig
   type t = { value : string }
 
@@ -503,7 +479,7 @@ module String_variable : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "secret"] in {!Zaraz_config_return_variables_value.t}. *)
+(** Members specific to [type = "secret"] in {!Zaraz_config_body_variables_value.t}. *)
 module Secret_variable : sig
   type t = { value : string }
 
@@ -525,7 +501,7 @@ module Worker_variable_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "worker"] in {!Zaraz_config_return_variables_value.t}. *)
+(** Members specific to [type = "worker"] in {!Zaraz_config_body_variables_value.t}. *)
 module Worker_variable : sig
   type t = { value : Worker_variable_value.t }
 
@@ -537,7 +513,7 @@ module Worker_variable : sig
 end
 
 (** Type of the [variables] member of {!Zaraz_config_return.t}. *)
-module Zaraz_config_return_variables_value : sig
+module Zaraz_config_body_variables_value : sig
   type case =
     | String of String_variable.t
     | Secret of Secret_variable.t
@@ -558,8 +534,8 @@ module Zaraz_config_return_variables_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [defaultFields] member of {!Zaraz_config_return_tools_value.t}. *)
-module Zaraz_config_return_tools_value_default_fields_value : sig
+(** Type of the [defaultFields] member of {!Zaraz_config_body_tools_value.t}. *)
+module Zaraz_config_return_tools_value_settings_value : sig
   type t =
     | String of string
     | Bool of bool
@@ -569,8 +545,8 @@ module Zaraz_config_return_tools_value_default_fields_value : sig
   (** JSON codec. *)
 end
 
-(** Type of the [actions] member of {!Zaraz_config_return_tools_value.t}. *)
-module Zaraz_config_return_tools_value_actions_value : sig
+(** Type of the [actions] member of {!Zaraz_config_body_tools_value.t}. *)
+module Zaraz_config_body_tools_value_actions_value : sig
   type t = {
     action_type : string;  (** Tool event type. *)
     blocking_triggers : string list;  (** List of blocking triggers IDs. *)
@@ -612,7 +588,7 @@ module Custom_managed_component_worker : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "custom-mc"] in {!Zaraz_config_return_tools_value.t}. *)
+(** Members specific to [type = "custom-mc"] in {!Zaraz_config_body_tools_value.t}. *)
 module Custom_managed_component : sig
   type t = {
     worker : Custom_managed_component_worker.t;
@@ -627,7 +603,7 @@ module Custom_managed_component : sig
 end
 
 (** Type of the [tools] member of {!Zaraz_config_return.t}. *)
-module Zaraz_config_return_tools_value : sig
+module Zaraz_config_body_tools_value : sig
   type case =
     | Component
     | Custom_mc of Custom_managed_component.t
@@ -638,7 +614,7 @@ module Zaraz_config_return_tools_value : sig
   type t = {
     blocking_triggers : string list;  (** List of blocking trigger IDs. *)
     default_fields :
-      Zaraz_config_return_tools_value_default_fields_value.t
+      Zaraz_config_return_tools_value_settings_value.t
       Cloudflare_runtime.String_map.t;
         (** Default fields for tool's actions. *)
     default_purpose : string option;  (** Default consent purpose ID. *)
@@ -649,20 +625,20 @@ module Zaraz_config_return_tools_value : sig
     vendor_policy_url : string option;
         (** Vendor's Privacy Policy URL for TCF compliant consent modal, required for Custom Managed Components and Custom HTML tool with a defaultPurpose assigned. *)
     actions :
-      Zaraz_config_return_tools_value_actions_value.t
+      Zaraz_config_body_tools_value_actions_value.t
       Cloudflare_runtime.String_map.t
       option;
         (** Actions configured on a tool. Either this or neoEvents field is required. *)
     component : string;
         (** Name of the Managed Component the tool runs, for example [google-analytics_v4]. *)
-    neo_events : Zaraz_config_return_tools_value_actions_value.t list option;
+    neo_events : Zaraz_config_body_tools_value_actions_value.t list option;
         (** DEPRECATED - List of actions configured on a tool. Either this or actions field is required. If both are present, actions field will take precedence.
 
 {b Deprecated.} *)
     permissions : string list;
         (** List of permissions granted to the component. *)
     settings :
-      Zaraz_config_return_tools_value_default_fields_value.t
+      Zaraz_config_return_tools_value_settings_value.t
       Cloudflare_runtime.String_map.t;
         (** Tool's settings. *)
     type_ : case;  (** The member [type] selects the case. *)
@@ -674,7 +650,7 @@ module Zaraz_config_return_tools_value : sig
   val make :
     blocking_triggers:string list ->
     default_fields:
-      Zaraz_config_return_tools_value_default_fields_value.t
+      Zaraz_config_return_tools_value_settings_value.t
       Cloudflare_runtime.String_map.t ->
     ?default_purpose:string ->
     enabled:bool ->
@@ -682,13 +658,13 @@ module Zaraz_config_return_tools_value : sig
     ?vendor_name:string ->
     ?vendor_policy_url:string ->
     ?actions:
-      Zaraz_config_return_tools_value_actions_value.t
+      Zaraz_config_body_tools_value_actions_value.t
       Cloudflare_runtime.String_map.t ->
     component:string ->
-    ?neo_events:Zaraz_config_return_tools_value_actions_value.t list ->
+    ?neo_events:Zaraz_config_body_tools_value_actions_value.t list ->
     permissions:string list ->
     settings:
-      Zaraz_config_return_tools_value_default_fields_value.t
+      Zaraz_config_return_tools_value_settings_value.t
       Cloudflare_runtime.String_map.t ->
     type_:case ->
     unit ->
@@ -699,23 +675,23 @@ end
 (** Zaraz configuration. *)
 module Zaraz_config_return : sig
   type t = {
-    analytics : Zaraz_config_return_analytics.t option;
+    analytics : Zaraz_config_body_analytics.t option;
         (** Cloudflare Monitoring settings. *)
-    consent : Zaraz_config_return_consent.t option;
+    consent : Zaraz_config_body_consent.t option;
         (** Consent management configuration. *)
     data_layer : bool;  (** Data layer compatibility mode enabled. *)
     debug_key : string;  (** The key for Zaraz debug mode. *)
     history_change : bool option;
         (** Single Page Application support enabled. *)
-    settings : Zaraz_config_return_settings.t;  (** General Zaraz settings. *)
+    settings : Zaraz_config_body_settings.t;  (** General Zaraz settings. *)
     triggers :
-      Zaraz_config_return_triggers_value.t Cloudflare_runtime.String_map.t;
+      Zaraz_config_body_triggers_value.t Cloudflare_runtime.String_map.t;
         (** Triggers set up under Zaraz configuration, where key is the trigger alpha-numeric ID and value is the trigger configuration. *)
     variables :
-      Zaraz_config_return_variables_value.t Cloudflare_runtime.String_map.t;
+      Zaraz_config_body_variables_value.t Cloudflare_runtime.String_map.t;
         (** Variables set up under Zaraz configuration, where key is the variable alpha-numeric ID and value is the variable configuration. Values of variables of type secret are not included. *)
     zaraz_version : int;  (** Zaraz internal version of the config. *)
-    tools : Zaraz_config_return_tools_value.t Cloudflare_runtime.String_map.t;
+    tools : Zaraz_config_body_tools_value.t Cloudflare_runtime.String_map.t;
         (** Tools set up under Zaraz configuration, where key is the alpha-numeric tool ID and value is the tool configuration object. *)
   }
 
@@ -723,18 +699,17 @@ module Zaraz_config_return : sig
   (** JSON codec. *)
 
   val make :
-    ?analytics:Zaraz_config_return_analytics.t ->
-    ?consent:Zaraz_config_return_consent.t ->
+    ?analytics:Zaraz_config_body_analytics.t ->
+    ?consent:Zaraz_config_body_consent.t ->
     data_layer:bool ->
     debug_key:string ->
     ?history_change:bool ->
-    settings:Zaraz_config_return_settings.t ->
-    triggers:
-      Zaraz_config_return_triggers_value.t Cloudflare_runtime.String_map.t ->
+    settings:Zaraz_config_body_settings.t ->
+    triggers:Zaraz_config_body_triggers_value.t Cloudflare_runtime.String_map.t ->
     variables:
-      Zaraz_config_return_variables_value.t Cloudflare_runtime.String_map.t ->
+      Zaraz_config_body_variables_value.t Cloudflare_runtime.String_map.t ->
     zaraz_version:int ->
-    tools:Zaraz_config_return_tools_value.t Cloudflare_runtime.String_map.t ->
+    tools:Zaraz_config_body_tools_value.t Cloudflare_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -743,23 +718,23 @@ end
 (** Zaraz configuration. *)
 module Zaraz_config_body : sig
   type t = {
-    analytics : Zaraz_config_return_analytics.t option;
+    analytics : Zaraz_config_body_analytics.t option;
         (** Cloudflare Monitoring settings. *)
-    consent : Zaraz_config_return_consent.t option;
+    consent : Zaraz_config_body_consent.t option;
         (** Consent management configuration. *)
     data_layer : bool;  (** Data layer compatibility mode enabled. *)
     debug_key : string;  (** The key for Zaraz debug mode. *)
     history_change : bool option;
         (** Single Page Application support enabled. *)
-    settings : Zaraz_config_return_settings.t;  (** General Zaraz settings. *)
+    settings : Zaraz_config_body_settings.t;  (** General Zaraz settings. *)
     triggers :
-      Zaraz_config_return_triggers_value.t Cloudflare_runtime.String_map.t;
+      Zaraz_config_body_triggers_value.t Cloudflare_runtime.String_map.t;
         (** Triggers set up under Zaraz configuration, where key is the trigger alpha-numeric ID and value is the trigger configuration. *)
     variables :
-      Zaraz_config_return_variables_value.t Cloudflare_runtime.String_map.t;
+      Zaraz_config_body_variables_value.t Cloudflare_runtime.String_map.t;
         (** Variables set up under Zaraz configuration, where key is the variable alpha-numeric ID and value is the variable configuration. Values of variables of type secret are not included. *)
     zaraz_version : int;  (** Zaraz internal version of the config. *)
-    tools : Zaraz_config_return_tools_value.t Cloudflare_runtime.String_map.t;
+    tools : Zaraz_config_body_tools_value.t Cloudflare_runtime.String_map.t;
         (** Tools set up under Zaraz configuration, where key is the alpha-numeric tool ID and value is the tool configuration object. *)
   }
 
@@ -767,18 +742,17 @@ module Zaraz_config_body : sig
   (** JSON codec. *)
 
   val make :
-    ?analytics:Zaraz_config_return_analytics.t ->
-    ?consent:Zaraz_config_return_consent.t ->
+    ?analytics:Zaraz_config_body_analytics.t ->
+    ?consent:Zaraz_config_body_consent.t ->
     data_layer:bool ->
     debug_key:string ->
     ?history_change:bool ->
-    settings:Zaraz_config_return_settings.t ->
-    triggers:
-      Zaraz_config_return_triggers_value.t Cloudflare_runtime.String_map.t ->
+    settings:Zaraz_config_body_settings.t ->
+    triggers:Zaraz_config_body_triggers_value.t Cloudflare_runtime.String_map.t ->
     variables:
-      Zaraz_config_return_variables_value.t Cloudflare_runtime.String_map.t ->
+      Zaraz_config_body_variables_value.t Cloudflare_runtime.String_map.t ->
     zaraz_version:int ->
-    tools:Zaraz_config_return_tools_value.t Cloudflare_runtime.String_map.t ->
+    tools:Zaraz_config_body_tools_value.t Cloudflare_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

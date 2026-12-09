@@ -2,18 +2,18 @@
 
 [@@@warning "-30"]
 
-module List_response_item_role = struct
+module Create_body_role = struct
   type t = Read | Write | Other of string
 
   let of_string = function "read" -> Read | "write" -> Write | s -> Other s
   let to_string = function Read -> "read" | Write -> "write" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_response_item_role" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Create_body_role" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module List_response_item_subject_type = struct
+module Create_body_subject_type = struct
   type t = Account | Group | Other of string
 
   let of_string = function
@@ -27,8 +27,8 @@ module List_response_item_subject_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_response_item_subject_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_body_subject_type" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module List_response_item = struct
@@ -36,9 +36,9 @@ module List_response_item = struct
     created_at : Ptime.t option;
     resource_id : string option;
     resource_type : string;
-    role : List_response_item_role.t;
+    role : Create_body_role.t;
     subject_id : string;
-    subject_type : List_response_item_subject_type.t;
+    subject_type : Create_body_subject_type.t;
     updated_at : Ptime.t option;
     uuid : string;
   }
@@ -75,11 +75,11 @@ module List_response_item = struct
     |> Jsont.Object.mem "resourceType"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.mem "role" List_response_item_role.jsont
-         ~enc:(fun (r : t) -> r.role)
+    |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
+        r.role)
     |> Jsont.Object.mem "subjectId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subject_id)
-    |> Jsont.Object.mem "subjectType" List_response_item_subject_type.jsont
+    |> Jsont.Object.mem "subjectType" Create_body_subject_type.jsont
          ~enc:(fun (r : t) -> r.subject_type)
     |> Jsont.Object.mem "updatedAt"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -89,12 +89,12 @@ module List_response_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ?resource_id ~resource_type ~role ~subject_id
-      ~subject_type ?updated_at ~uuid () =
+  let make ?created_at ?resource_id ~role ~subject_id ~subject_type ?updated_at
+      ~uuid () =
     {
       created_at;
       resource_id;
-      resource_type;
+      resource_type = "dataset";
       role;
       subject_id;
       subject_type;
@@ -105,19 +105,19 @@ end
 
 module Create_body = struct
   type t = {
-    role : List_response_item_role.t;
+    role : Create_body_role.t;
     subject_id : string;
-    subject_type : List_response_item_subject_type.t;
+    subject_type : Create_body_subject_type.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_body" (fun role subject_id subject_type ->
         { role; subject_id; subject_type })
-    |> Jsont.Object.mem "role" List_response_item_role.jsont
-         ~enc:(fun (r : t) -> r.role)
+    |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
+        r.role)
     |> Jsont.Object.mem "subjectId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subject_id)
-    |> Jsont.Object.mem "subjectType" List_response_item_subject_type.jsont
+    |> Jsont.Object.mem "subjectType" Create_body_subject_type.jsont
          ~enc:(fun (r : t) -> r.subject_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -130,9 +130,9 @@ module Create_response = struct
     created_at : Ptime.t option;
     resource_id : string option;
     resource_type : string;
-    role : List_response_item_role.t;
+    role : Create_body_role.t;
     subject_id : string;
-    subject_type : List_response_item_subject_type.t;
+    subject_type : Create_body_subject_type.t;
     updated_at : Ptime.t option;
     uuid : string;
   }
@@ -169,11 +169,11 @@ module Create_response = struct
     |> Jsont.Object.mem "resourceType"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.resource_type)
-    |> Jsont.Object.mem "role" List_response_item_role.jsont
-         ~enc:(fun (r : t) -> r.role)
+    |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
+        r.role)
     |> Jsont.Object.mem "subjectId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.subject_id)
-    |> Jsont.Object.mem "subjectType" List_response_item_subject_type.jsont
+    |> Jsont.Object.mem "subjectType" Create_body_subject_type.jsont
          ~enc:(fun (r : t) -> r.subject_type)
     |> Jsont.Object.mem "updatedAt"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -183,12 +183,12 @@ module Create_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ?resource_id ~resource_type ~role ~subject_id
-      ~subject_type ?updated_at ~uuid () =
+  let make ?created_at ?resource_id ~role ~subject_id ~subject_type ?updated_at
+      ~uuid () =
     {
       created_at;
       resource_id;
-      resource_type;
+      resource_type = "dataset";
       role;
       subject_id;
       subject_type;
@@ -198,12 +198,12 @@ module Create_response = struct
 end
 
 module Update_body = struct
-  type t = { role : List_response_item_role.t }
+  type t = { role : Create_body_role.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body" (fun role -> { role })
-    |> Jsont.Object.mem "role" List_response_item_role.jsont
-         ~enc:(fun (r : t) -> r.role)
+    |> Jsont.Object.mem "role" Create_body_role.jsont ~enc:(fun (r : t) ->
+        r.role)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~role () = { role }

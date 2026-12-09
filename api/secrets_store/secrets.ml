@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Inheritable_scopes_item = struct
+module Scopes_item = struct
   type t =
     | Workers
     | Ai_gateway
@@ -31,8 +31,7 @@ module Inheritable_scopes_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Inheritable_scopes_item" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Scopes_item" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Secret_status = struct
@@ -61,7 +60,7 @@ module Secret_object = struct
     id : string;
     modified : Ptime.t option;
     name : string;
-    scopes : Inheritable_scopes_item.t list option;
+    scopes : Scopes_item.t list option;
     status : Secret_status.t;
     store_id : string;
   }
@@ -86,7 +85,7 @@ module Secret_object = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Inheritable_scopes_item.jsont))
+         (Jsont.option (Jsont.list Scopes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.mem "status" Secret_status.jsont ~enc:(fun (r : t) ->
@@ -137,7 +136,7 @@ module Create_secret_object = struct
   type t = {
     comment : string option;
     name : string;
-    scopes : Inheritable_scopes_item.t list option;
+    scopes : Scopes_item.t list option;
     value : string;
   }
 
@@ -150,7 +149,7 @@ module Create_secret_object = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Inheritable_scopes_item.jsont))
+         (Jsont.option (Jsont.list Scopes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -177,7 +176,7 @@ end
 module Patch_secret_object = struct
   type t = {
     comment : string option;
-    scopes : Inheritable_scopes_item.t list option option;
+    scopes : Scopes_item.t list option option;
     value : string option;
   }
 
@@ -188,8 +187,7 @@ module Patch_secret_object = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "scopes"
-         (Cloudflare_runtime.nullable
-            (Jsont.list Inheritable_scopes_item.jsont))
+         (Cloudflare_runtime.nullable (Jsont.list Scopes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
@@ -197,14 +195,15 @@ module Patch_secret_object = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?comment ?scopes ?value () = { comment; scopes; value }
+  let make ?comment ?scopes ?value () =
+    { comment; scopes = Stdlib.Option.map Stdlib.Option.some scopes; value }
 end
 
 module Duplicate_secret_object = struct
   type t = {
     comment : string option;
     name : string;
-    scopes : Inheritable_scopes_item.t list option;
+    scopes : Scopes_item.t list option;
   }
 
   let jsont =
@@ -216,7 +215,7 @@ module Duplicate_secret_object = struct
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "scopes"
-         (Jsont.option (Jsont.list Inheritable_scopes_item.jsont))
+         (Jsont.option (Jsont.list Scopes_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scopes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -245,8 +244,8 @@ let list ~account_id ~store_id ?direction ?page ?per_page ?search ?order ?scopes
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
-           Cloudflare_runtime.Query.opt_csv "scopes"
-             Inheritable_scopes_item.to_string scopes;
+           Cloudflare_runtime.Query.opt_csv "scopes" Scopes_item.to_string
+             scopes;
          ])
     ~paging:
       {

@@ -190,8 +190,8 @@ module Issuer = struct
          Jsont.Object.Case.[ make case_Cloudflare; make case_other ]
     |> Jsont.Object.finish
 
-  let make ~cloudflare_tokens ~type_ ~issuer () =
-    { cloudflare_tokens; type_; issuer }
+  let make ~cloudflare_tokens ~issuer () =
+    { cloudflare_tokens; type_ = "cloudflare_jwt"; issuer }
 end
 
 module Relay_create_response = struct

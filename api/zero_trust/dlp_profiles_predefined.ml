@@ -105,8 +105,10 @@ module New_predefined_profile = struct
       ?context_awareness ?entries ?ocr_enabled ~profile_id () =
     {
       ai_context_enabled;
-      allowed_match_count;
-      confidence_threshold;
+      allowed_match_count =
+        Stdlib.Option.map Stdlib.Option.some allowed_match_count;
+      confidence_threshold =
+        Stdlib.Option.map Stdlib.Option.some confidence_threshold;
       context_awareness;
       entries;
       ocr_enabled;
@@ -754,10 +756,10 @@ module Profile_Custom = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ai_context_enabled ~allowed_match_count ?confidence_threshold
+  let make ?ai_context_enabled ?(allowed_match_count = 0) ?confidence_threshold
       ?context_awareness ?created_at ?data_classes ?data_tags ?description
-      ?entries ~id ~name ~ocr_enabled ?sensitivity_levels ?shared_entries
-      ?updated_at () =
+      ?entries ~id ~name ?(ocr_enabled = false) ?sensitivity_levels
+      ?shared_entries ?updated_at () =
     {
       ai_context_enabled;
       allowed_match_count;
@@ -1046,8 +1048,10 @@ module Predefined_profile_update = struct
       ?context_awareness ?entries ?ocr_enabled () =
     {
       ai_context_enabled;
-      allowed_match_count;
-      confidence_threshold;
+      allowed_match_count =
+        Stdlib.Option.map Stdlib.Option.some allowed_match_count;
+      confidence_threshold =
+        Stdlib.Option.map Stdlib.Option.some confidence_threshold;
       context_awareness;
       entries;
       ocr_enabled;

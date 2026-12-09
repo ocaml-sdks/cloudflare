@@ -50,10 +50,10 @@ module Edit_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
     |> Jsont.Object.mem "value" Cloudflare_fonts_value.jsont
-         ~enc:(fun (r : t) -> r.value)
+         ~dec_absent:Cloudflare_fonts_value.Off ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~value () = { value }
+  let make ?(value = Cloudflare_fonts_value.Off) () = { value }
 end
 
 let get ~zone_id () =

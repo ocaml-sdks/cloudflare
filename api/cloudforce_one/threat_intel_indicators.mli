@@ -20,7 +20,7 @@ module Bulk_delete_response : sig
 end
 
 (** Type of the [relatedEvents] member of {!Bulk_create_body_indicators_item.t}. *)
-module Bulk_create_body_indicators_item_related_events_item : sig
+module Create_body_related_events_item : sig
   type t = {
     dataset_id : string;  (** Example: [dataset-uuid-123]. *)
     event_id : string;  (** Example: [event-uuid-456]. *)
@@ -33,8 +33,8 @@ module Bulk_create_body_indicators_item_related_events_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Bulk_create_body_indicators_item_tags_item.t}. *)
-module Bulk_create_body_indicators_item_tags_item_with_value : sig
+(** An alternative of {!Create_body_tags_item.t}. *)
+module Create_body_tags_item_with_value : sig
   type t = { category_name : string option; value : string }
 
   val jsont : t Jsont.t
@@ -45,10 +45,10 @@ module Bulk_create_body_indicators_item_tags_item_with_value : sig
 end
 
 (** Type of the [tags] member of {!Bulk_create_body_indicators_item.t}. *)
-module Bulk_create_body_indicators_item_tags_item : sig
+module Create_body_tags_item : sig
   type t =
     | String of string
-    | With_value of Bulk_create_body_indicators_item_tags_item_with_value.t
+    | With_value of Create_body_tags_item_with_value.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -61,9 +61,8 @@ module Bulk_create_body_indicators_item : sig
     auto_create_type : bool option;
         (** If true, automatically create the indicator type if it doesn't exist. If false (default), reject an indicator type the dataset has not registered, unless the type is pre-approved (the same list event create accepts, such as BITCOIN or ERC-20), in which case it is registered on first use. Direct create applies this check to analytics datasets too. Bulk create skips it for analytics datasets. *)
     indicator_type : string;  (** Example: [domain]. *)
-    related_events :
-      Bulk_create_body_indicators_item_related_events_item.t list option;
-    tags : Bulk_create_body_indicators_item_tags_item.t list option;
+    related_events : Create_body_related_events_item.t list option;
+    tags : Create_body_tags_item.t list option;
     tlp : string option;
         (** Traffic Light Protocol designation. Case-insensitive on input, stored and returned as UPPERCASE. Allowed values: clear, green, amber, amber-strict, red, purple.
 
@@ -77,8 +76,8 @@ Example: [AMBER]. *)
   val make :
     ?auto_create_type:bool ->
     indicator_type:string ->
-    ?related_events:Bulk_create_body_indicators_item_related_events_item.t list ->
-    ?tags:Bulk_create_body_indicators_item_tags_item.t list ->
+    ?related_events:Create_body_related_events_item.t list ->
+    ?tags:Create_body_tags_item.t list ->
     ?tlp:string ->
     value:string ->
     unit ->
@@ -111,9 +110,8 @@ module Create_body : sig
     auto_create_type : bool option;
         (** If true, automatically create the indicator type if it doesn't exist. If false (default), reject an indicator type the dataset has not registered, unless the type is pre-approved (the same list event create accepts, such as BITCOIN or ERC-20), in which case it is registered on first use. Direct create applies this check to analytics datasets too. Bulk create skips it for analytics datasets. *)
     indicator_type : string;  (** Example: [domain]. *)
-    related_events :
-      Bulk_create_body_indicators_item_related_events_item.t list option;
-    tags : Bulk_create_body_indicators_item_tags_item.t list option;
+    related_events : Create_body_related_events_item.t list option;
+    tags : Create_body_tags_item.t list option;
     tlp : string option;
         (** Traffic Light Protocol designation. Case-insensitive on input, stored and returned as UPPERCASE. Allowed values: clear, green, amber, amber-strict, red, purple.
 
@@ -127,8 +125,8 @@ Example: [AMBER]. *)
   val make :
     ?auto_create_type:bool ->
     indicator_type:string ->
-    ?related_events:Bulk_create_body_indicators_item_related_events_item.t list ->
-    ?tags:Bulk_create_body_indicators_item_tags_item.t list ->
+    ?related_events:Create_body_related_events_item.t list ->
+    ?tags:Create_body_tags_item.t list ->
     ?tlp:string ->
     value:string ->
     unit ->
@@ -227,9 +225,8 @@ module Get_response = Create_response
 module Update_body : sig
   type t = {
     indicator_type : string option;  (** Example: [domain]. *)
-    related_events :
-      Bulk_create_body_indicators_item_related_events_item.t list option;
-    tags : Bulk_create_body_indicators_item_tags_item.t list option;
+    related_events : Create_body_related_events_item.t list option;
+    tags : Create_body_tags_item.t list option;
     tlp : string option;
         (** Traffic Light Protocol designation. Case-insensitive on input, stored and returned as UPPERCASE. Allowed values: clear, green, amber, amber-strict, red, purple.
 
@@ -242,8 +239,8 @@ Example: [RED]. *)
 
   val make :
     ?indicator_type:string ->
-    ?related_events:Bulk_create_body_indicators_item_related_events_item.t list ->
-    ?tags:Bulk_create_body_indicators_item_tags_item.t list ->
+    ?related_events:Create_body_related_events_item.t list ->
+    ?tags:Create_body_tags_item.t list ->
     ?tlp:string ->
     ?value:string ->
     unit ->
@@ -265,8 +262,8 @@ module List_response_properties_completeness_properties_complete : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [items] member of {!List_response_properties_completeness_properties_failed_datasets.t}. *)
-module List_response_properties_completeness_properties_failed_datasets_items : sig
+(** Type of the [items] member of {!List_response_properties_completeness_properties_warnings.t}. *)
+module List_response_properties_completeness_properties_warnings_items : sig
   type t = { type_ : string  (** Example: [string]. *) }
 
   val jsont : t Jsont.t
@@ -277,10 +274,9 @@ module List_response_properties_completeness_properties_failed_datasets_items : 
 end
 
 (** Type of the [failedDatasets] member of {!List_response_properties_completeness_properties.t}. *)
-module List_response_properties_completeness_properties_failed_datasets : sig
+module List_response_properties_completeness_properties_warnings : sig
   type t = {
-    items :
-      List_response_properties_completeness_properties_failed_datasets_items.t;
+    items : List_response_properties_completeness_properties_warnings_items.t;
     type_ : string;  (** Example: [array]. *)
   }
 
@@ -288,8 +284,7 @@ module List_response_properties_completeness_properties_failed_datasets : sig
   (** JSON codec. *)
 
   val make :
-    items:
-      List_response_properties_completeness_properties_failed_datasets_items.t ->
+    items:List_response_properties_completeness_properties_warnings_items.t ->
     type_:string ->
     unit ->
     t
@@ -298,7 +293,7 @@ end
 
 (** Type of the [datasetId] member of {!List_response_properties_completeness_properties_failed_shards_items_properties.t}. *)
 module
-  List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id : sig
+  List_response_properties_completeness_properties_failed_shards_items_properties_shard_id : sig
   type t = { type_ : string  (** Example: [string]. *) }
 
   val jsont : t Jsont.t
@@ -313,10 +308,10 @@ module
   List_response_properties_completeness_properties_failed_shards_items_properties : sig
   type t = {
     dataset_id :
-      List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+      List_response_properties_completeness_properties_failed_shards_items_properties_shard_id
       .t;
     shard_id :
-      List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+      List_response_properties_completeness_properties_failed_shards_items_properties_shard_id
       .t;
   }
 
@@ -325,10 +320,10 @@ module
 
   val make :
     dataset_id:
-      List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+      List_response_properties_completeness_properties_failed_shards_items_properties_shard_id
       .t ->
     shard_id:
-      List_response_properties_completeness_properties_failed_shards_items_properties_dataset_id
+      List_response_properties_completeness_properties_failed_shards_items_properties_shard_id
       .t ->
     unit ->
     t
@@ -381,11 +376,10 @@ module List_response_properties_completeness_properties : sig
   type t = {
     complete : List_response_properties_completeness_properties_complete.t;
     failed_datasets :
-      List_response_properties_completeness_properties_failed_datasets.t;
+      List_response_properties_completeness_properties_warnings.t;
     failed_shards :
       List_response_properties_completeness_properties_failed_shards.t;
-    warnings :
-      List_response_properties_completeness_properties_failed_datasets.t;
+    warnings : List_response_properties_completeness_properties_warnings.t;
   }
 
   val jsont : t Jsont.t
@@ -393,11 +387,10 @@ module List_response_properties_completeness_properties : sig
 
   val make :
     complete:List_response_properties_completeness_properties_complete.t ->
-    failed_datasets:
-      List_response_properties_completeness_properties_failed_datasets.t ->
+    failed_datasets:List_response_properties_completeness_properties_warnings.t ->
     failed_shards:
       List_response_properties_completeness_properties_failed_shards.t ->
-    warnings:List_response_properties_completeness_properties_failed_datasets.t ->
+    warnings:List_response_properties_completeness_properties_warnings.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -425,8 +418,8 @@ end
 module List_response_properties_indicators_items_sources_item : sig
   type t = {
     resource_id : string;
-    resource_type : string;
-    system : string;
+    resource_type : string;  (** Always ["article"]: [make] sets it. *)
+    system : string;  (** Always ["threat-signals"]: [make] sets it. *)
     title : string option;
         (** Threat Signals article title; null for historical provenance without a stored title. *)
   }
@@ -434,13 +427,7 @@ module List_response_properties_indicators_items_sources_item : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    resource_id:string ->
-    resource_type:string ->
-    system:string ->
-    ?title:string ->
-    unit ->
-    t
+  val make : resource_id:string -> ?title:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -508,7 +495,7 @@ module List_response_properties_indicators : sig
 end
 
 (** Type of the [count] member of {!List_response_properties_pagination_properties.t}. *)
-module List_response_properties_pagination_properties_count : sig
+module List_response_properties_pagination_properties_page : sig
   type t = { type_ : string  (** Example: [number]. *) }
 
   val jsont : t Jsont.t
@@ -582,11 +569,11 @@ end
 (** Type of the [properties] member of {!List_response_properties_pagination.t}. *)
 module List_response_properties_pagination_properties : sig
   type t = {
-    count : List_response_properties_pagination_properties_count.t;
+    count : List_response_properties_pagination_properties_page.t;
     cursor : List_response_properties_pagination_properties_cursor.t;
     has_more : List_response_properties_pagination_properties_has_more.t;
-    page : List_response_properties_pagination_properties_count.t;
-    per_page : List_response_properties_pagination_properties_count.t;
+    page : List_response_properties_pagination_properties_page.t;
+    per_page : List_response_properties_pagination_properties_page.t;
     total_count : List_response_properties_pagination_properties_total_count.t;
     total_count_is_exact :
       List_response_properties_pagination_properties_total_count_is_exact.t;
@@ -596,11 +583,11 @@ module List_response_properties_pagination_properties : sig
   (** JSON codec. *)
 
   val make :
-    count:List_response_properties_pagination_properties_count.t ->
+    count:List_response_properties_pagination_properties_page.t ->
     cursor:List_response_properties_pagination_properties_cursor.t ->
     has_more:List_response_properties_pagination_properties_has_more.t ->
-    page:List_response_properties_pagination_properties_count.t ->
-    per_page:List_response_properties_pagination_properties_count.t ->
+    page:List_response_properties_pagination_properties_page.t ->
+    per_page:List_response_properties_pagination_properties_page.t ->
     total_count:List_response_properties_pagination_properties_total_count.t ->
     total_count_is_exact:
       List_response_properties_pagination_properties_total_count_is_exact.t ->

@@ -32,9 +32,7 @@ module Timeseries_groups_result_meta_agg_interval = struct
       ~enc:to_string Jsont.string
 end
 
-module
-  Timeseries_groups_result_meta_confidence_info_annotations_item_data_source =
-struct
+module Top_result_meta_confidence_info_annotations_item_data_source = struct
   type t =
     | ALL
     | AI_BOTS
@@ -121,13 +119,11 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Timeseries_groups_result_meta_confidence_info_annotations_item_data_source"
+      ~kind:"Top_result_meta_confidence_info_annotations_item_data_source"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Timeseries_groups_result_meta_confidence_info_annotations_item_event_type =
-struct
+module Top_result_meta_confidence_info_annotations_item_event_type = struct
   type t =
     | GENERAL
     | OUTAGE
@@ -154,21 +150,17 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:
-        "Timeseries_groups_result_meta_confidence_info_annotations_item_event_type"
+      ~kind:"Top_result_meta_confidence_info_annotations_item_event_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Timeseries_groups_result_meta_confidence_info_annotations_item = struct
+module Top_result_meta_confidence_info_annotations_item = struct
   type t = {
     data_source :
-      Timeseries_groups_result_meta_confidence_info_annotations_item_data_source
-      .t;
+      Top_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
     end_date : Ptime.t option;
-    event_type :
-      Timeseries_groups_result_meta_confidence_info_annotations_item_event_type
-      .t;
+    event_type : Top_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
     start_date : Ptime.t option;
@@ -176,8 +168,7 @@ module Timeseries_groups_result_meta_confidence_info_annotations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Timeseries_groups_result_meta_confidence_info_annotations_item"
+    Jsont.Object.map ~kind:"Top_result_meta_confidence_info_annotations_item"
       (fun
         data_source
         description
@@ -199,8 +190,8 @@ module Timeseries_groups_result_meta_confidence_info_annotations_item = struct
           tags;
         })
     |> Jsont.Object.mem "dataSource"
-         Timeseries_groups_result_meta_confidence_info_annotations_item_data_source
-         .jsont ~enc:(fun (r : t) -> r.data_source)
+         Top_result_meta_confidence_info_annotations_item_data_source.jsont
+         ~enc:(fun (r : t) -> r.data_source)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
@@ -209,8 +200,8 @@ module Timeseries_groups_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
-         Timeseries_groups_result_meta_confidence_info_annotations_item_event_type
-         .jsont ~enc:(fun (r : t) -> r.event_type)
+         Top_result_meta_confidence_info_annotations_item_event_type.jsont
+         ~enc:(fun (r : t) -> r.event_type)
     |> Jsont.Object.mem "isInstantaneous"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_instantaneous)
@@ -242,8 +233,7 @@ end
 
 module Timeseries_groups_result_meta_confidence_info = struct
   type t = {
-    annotations :
-      Timeseries_groups_result_meta_confidence_info_annotations_item.t list;
+    annotations : Top_result_meta_confidence_info_annotations_item.t list;
     level : int;
   }
 
@@ -252,9 +242,7 @@ module Timeseries_groups_result_meta_confidence_info = struct
       (fun annotations level -> { annotations; level })
     |> Jsont.Object.mem "annotations"
          (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Timeseries_groups_result_meta_confidence_info_annotations_item
-               .jsont))
+            (Jsont.list Top_result_meta_confidence_info_annotations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -264,11 +252,11 @@ module Timeseries_groups_result_meta_confidence_info = struct
   let make ~annotations ~level () = { annotations; level }
 end
 
-module Timeseries_groups_result_meta_date_range_item = struct
+module Top_result_meta_date_range_item = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_groups_result_meta_date_range_item"
+    Jsont.Object.map ~kind:"Top_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
     |> Jsont.Object.mem "endTime"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -283,7 +271,7 @@ module Timeseries_groups_result_meta_date_range_item = struct
   let make ?end_time ?start_time () = { end_time; start_time }
 end
 
-module Timeseries_groups_result_meta_normalization = struct
+module Top_result_meta_normalization = struct
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -318,16 +306,16 @@ module Timeseries_groups_result_meta_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Timeseries_groups_result_meta_normalization" ~dec:of_string
+    Jsont.map ~kind:"Top_result_meta_normalization" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Timeseries_groups_result_meta_units_item = struct
+module Top_result_meta_units_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Timeseries_groups_result_meta_units_item"
-      (fun name value -> { name; value })
+    Jsont.Object.map ~kind:"Top_result_meta_units_item" (fun name value ->
+        { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -341,10 +329,10 @@ module Timeseries_groups_result_meta = struct
   type t = {
     agg_interval : Timeseries_groups_result_meta_agg_interval.t;
     confidence_info : Timeseries_groups_result_meta_confidence_info.t;
-    date_range : Timeseries_groups_result_meta_date_range_item.t list;
+    date_range : Top_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Timeseries_groups_result_meta_normalization.t;
-    units : Timeseries_groups_result_meta_units_item.t list;
+    normalization : Top_result_meta_normalization.t;
+    units : Top_result_meta_units_item.t list;
   }
 
   let jsont =
@@ -373,19 +361,18 @@ module Timeseries_groups_result_meta = struct
          ~enc:(fun (r : t) -> r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Timeseries_groups_result_meta_date_range_item.jsont))
+            (Jsont.list Top_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization"
-         Timeseries_groups_result_meta_normalization.jsont ~enc:(fun (r : t) ->
-           r.normalization)
+    |> Jsont.Object.mem "normalization" Top_result_meta_normalization.jsont
+         ~enc:(fun (r : t) -> r.normalization)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Timeseries_groups_result_meta_units_item.jsont))
+            (Jsont.list Top_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -466,8 +453,7 @@ end
 
 module Top_result_meta_confidence_info = struct
   type t = {
-    annotations :
-      Timeseries_groups_result_meta_confidence_info_annotations_item.t list;
+    annotations : Top_result_meta_confidence_info_annotations_item.t list;
     level : int;
   }
 
@@ -476,9 +462,7 @@ module Top_result_meta_confidence_info = struct
       (fun annotations level -> { annotations; level })
     |> Jsont.Object.mem "annotations"
          (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Timeseries_groups_result_meta_confidence_info_annotations_item
-               .jsont))
+            (Jsont.list Top_result_meta_confidence_info_annotations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -505,11 +489,11 @@ end
 module Top_result_meta = struct
   type t = {
     confidence_info : Top_result_meta_confidence_info.t option;
-    date_range : Timeseries_groups_result_meta_date_range_item.t list;
+    date_range : Top_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Timeseries_groups_result_meta_normalization.t;
+    normalization : Top_result_meta_normalization.t;
     top_0 : Top_result_meta_top_0.t;
-    units : Timeseries_groups_result_meta_units_item.t list;
+    units : Top_result_meta_units_item.t list;
   }
 
   let jsont =
@@ -528,21 +512,20 @@ module Top_result_meta = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Timeseries_groups_result_meta_date_range_item.jsont))
+            (Jsont.list Top_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization"
-         Timeseries_groups_result_meta_normalization.jsont ~enc:(fun (r : t) ->
-           r.normalization)
+    |> Jsont.Object.mem "normalization" Top_result_meta_normalization.jsont
+         ~enc:(fun (r : t) -> r.normalization)
     |> Jsont.Object.mem "top_0" Top_result_meta_top_0.jsont ~enc:(fun (r : t) ->
         r.top_0)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Timeseries_groups_result_meta_units_item.jsont))
+            (Jsont.list Top_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

@@ -475,7 +475,10 @@ module Feedback_receipt : sig
         (** Fields that were not stored as sent. *)
     notices : string list option;
         (** Something the client should tell the user, such as a credential having been redacted. *)
-    status : string;  (** The feedback was stored. *)
+    status : string;
+        (** The feedback was stored.
+
+Always ["accepted"]: [make] sets it. *)
     submission_id : string;  (** The ID to share with the user. *)
   }
 
@@ -485,7 +488,6 @@ module Feedback_receipt : sig
   val make :
     ?ignored:Feedback_receipt_ignored_item.t list ->
     ?notices:string list ->
-    status:string ->
     submission_id:string ->
     unit ->
     t

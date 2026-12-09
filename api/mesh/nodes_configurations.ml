@@ -211,7 +211,8 @@ module Mesh_configuration_request_body = struct
         r.ha_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?config ~ha_mode () = { config; ha_mode }
+  let make ?config ~ha_mode () =
+    { config = Stdlib.Option.map Stdlib.Option.some config; ha_mode }
 end
 
 let get ~account_id ~tunnel_id () =

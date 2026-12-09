@@ -146,7 +146,7 @@ module Bulk_job_action_params = struct
   let make ~type_ () = { type_ }
 end
 
-module Bulk_job_detail_action_type = struct
+module List_action_type = struct
   type t = MOVE | RELEASE | Other of string
 
   let of_string = function
@@ -160,7 +160,7 @@ module Bulk_job_detail_action_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bulk_job_detail_action_type" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"List_action_type" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -355,22 +355,22 @@ module Bulk_search_params = struct
       ?query ?recipient ?sender ?smtp_helo_ip ?start ?subject ?submissions () =
     {
       action_log;
-      alert_id;
-      delivery_status;
+      alert_id = Stdlib.Option.map Stdlib.Option.some alert_id;
+      delivery_status = Stdlib.Option.map Stdlib.Option.some delivery_status;
       detections_only;
-      domain;
+      domain = Stdlib.Option.map Stdlib.Option.some domain;
       end_;
-      exact_subject;
-      final_disposition;
-      message_action;
-      message_id;
-      metric;
-      query;
-      recipient;
-      sender;
-      smtp_helo_ip;
+      exact_subject = Stdlib.Option.map Stdlib.Option.some exact_subject;
+      final_disposition = Stdlib.Option.map Stdlib.Option.some final_disposition;
+      message_action = Stdlib.Option.map Stdlib.Option.some message_action;
+      message_id = Stdlib.Option.map Stdlib.Option.some message_id;
+      metric = Stdlib.Option.map Stdlib.Option.some metric;
+      query = Stdlib.Option.map Stdlib.Option.some query;
+      recipient = Stdlib.Option.map Stdlib.Option.some recipient;
+      sender = Stdlib.Option.map Stdlib.Option.some sender;
+      smtp_helo_ip = Stdlib.Option.map Stdlib.Option.some smtp_helo_ip;
       start;
-      subject;
+      subject = Stdlib.Option.map Stdlib.Option.some subject;
       submissions;
     }
 end
@@ -410,7 +410,7 @@ end
 module Bulk_job_detail = struct
   type t = {
     action_params : Bulk_job_action_params.t;
-    action_type : Bulk_job_detail_action_type.t;
+    action_type : List_action_type.t;
     comment : string option;
     completed_at : Ptime.t option;
     created_at : Ptime.t option;
@@ -467,7 +467,7 @@ module Bulk_job_detail = struct
         })
     |> Jsont.Object.mem "action_params" Bulk_job_action_params.jsont
          ~enc:(fun (r : t) -> r.action_params)
-    |> Jsont.Object.mem "action_type" Bulk_job_detail_action_type.jsont
+    |> Jsont.Object.mem "action_type" List_action_type.jsont
          ~enc:(fun (r : t) -> r.action_type)
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -586,7 +586,14 @@ module Bulk_action_request = struct
 
   let make ~action ?comment ?destination ?expected_disposition ~search_params ()
       =
-    { action; comment; destination; expected_disposition; search_params }
+    {
+      action;
+      comment = Stdlib.Option.map Stdlib.Option.some comment;
+      destination;
+      expected_disposition =
+        Stdlib.Option.map Stdlib.Option.some expected_disposition;
+      search_params;
+    }
 end
 
 module Delete_result = struct
@@ -615,8 +622,8 @@ let list ~account_id ?page ?per_page ?action_type ?status () =
          [
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Cloudflare_runtime.Query.opt "action_type"
-             Bulk_job_detail_action_type.to_string action_type;
+           Cloudflare_runtime.Query.opt "action_type" List_action_type.to_string
+             action_type;
            Cloudflare_runtime.Query.opt "status" Bulk_job_status.to_string
              status;
          ])

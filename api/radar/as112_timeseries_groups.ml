@@ -445,7 +445,7 @@ module Agg_interval = struct
     Jsont.map ~kind:"Agg_interval" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Dnssec_query_type_item = struct
+module Edns_query_type_item = struct
   type t =
     | A
     | AAAA
@@ -720,11 +720,11 @@ module Dnssec_query_type_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dnssec_query_type_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Edns_query_type_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Dnssec_protocol_item = struct
+module Edns_protocol_item = struct
   type t = UDP | TCP | HTTPS | TLS | Other of string
 
   let of_string = function
@@ -742,11 +742,11 @@ module Dnssec_protocol_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dnssec_protocol_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Edns_protocol_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Dnssec_response_code_item = struct
+module Edns_response_code_item = struct
   type t =
     | NOERROR
     | FORMERR
@@ -814,7 +814,7 @@ module Dnssec_response_code_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dnssec_response_code_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Edns_response_code_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -1000,12 +1000,12 @@ let dnssec ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Dnssec_query_type_item.jsont))
+                (Jsont.option Edns_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Dnssec_protocol_item.to_string protocol;
+             Edns_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Dnssec_response_code_item.to_string response_code;
+             Edns_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -1033,12 +1033,12 @@ let edns ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Dnssec_query_type_item.jsont))
+                (Jsont.option Edns_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Dnssec_protocol_item.to_string protocol;
+             Edns_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Dnssec_response_code_item.to_string response_code;
+             Edns_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -1067,12 +1067,12 @@ let ip_version ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Dnssec_query_type_item.jsont))
+                (Jsont.option Edns_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Dnssec_protocol_item.to_string protocol;
+             Edns_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Dnssec_response_code_item.to_string response_code;
+             Edns_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -1101,10 +1101,10 @@ let protocol ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Dnssec_query_type_item.jsont))
+                (Jsont.option Edns_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Dnssec_response_code_item.to_string response_code;
+             Edns_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -1132,9 +1132,9 @@ let query_type ?agg_interval ?name ?date_range ?date_start ?date_end ?location
            Cloudflare_runtime.Query.opt_list "location" Stdlib.Fun.id location;
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Dnssec_protocol_item.to_string protocol;
+             Edns_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Dnssec_response_code_item.to_string response_code;
+             Edns_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -1166,10 +1166,10 @@ let response_codes ?agg_interval ?name ?date_range ?date_start ?date_end
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Dnssec_query_type_item.jsont))
+                (Jsont.option Edns_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Dnssec_protocol_item.to_string protocol;
+             Edns_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
              limit_per_group;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;

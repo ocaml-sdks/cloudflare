@@ -2,12 +2,11 @@
 
 [@@@warning "-30"]
 
-module Get_response_properties_result_properties_priority_items = struct
+module Get_response_properties_result_properties_tlp_items = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Get_response_properties_result_properties_priority_items"
+    Jsont.Object.map ~kind:"Get_response_properties_result_properties_tlp_items"
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -16,17 +15,17 @@ module Get_response_properties_result_properties_priority_items = struct
   let make ~type_ () = { type_ }
 end
 
-module Get_response_properties_result_properties_priority = struct
+module Get_response_properties_result_properties_tlp = struct
   type t = {
-    items : Get_response_properties_result_properties_priority_items.t;
+    items : Get_response_properties_result_properties_tlp_items.t;
     type_ : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_properties_result_properties_priority"
+    Jsont.Object.map ~kind:"Get_response_properties_result_properties_tlp"
       (fun items type_ -> { items; type_ })
     |> Jsont.Object.mem "items"
-         Get_response_properties_result_properties_priority_items.jsont
+         Get_response_properties_result_properties_tlp_items.jsont
          ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -77,11 +76,11 @@ end
 
 module Get_response_properties_result_properties = struct
   type t = {
-    priority : Get_response_properties_result_properties_priority.t;
+    priority : Get_response_properties_result_properties_tlp.t;
     priority_token_surcharge :
       Get_response_properties_result_properties_priority_token_surcharge.t;
-    status : Get_response_properties_result_properties_priority.t;
-    tlp : Get_response_properties_result_properties_priority.t;
+    status : Get_response_properties_result_properties_tlp.t;
+    tlp : Get_response_properties_result_properties_tlp.t;
   }
 
   let jsont =
@@ -89,16 +88,16 @@ module Get_response_properties_result_properties = struct
       (fun priority priority_token_surcharge status tlp ->
         { priority; priority_token_surcharge; status; tlp })
     |> Jsont.Object.mem "priority"
-         Get_response_properties_result_properties_priority.jsont
+         Get_response_properties_result_properties_tlp.jsont
          ~enc:(fun (r : t) -> r.priority)
     |> Jsont.Object.mem "priority_token_surcharge"
          Get_response_properties_result_properties_priority_token_surcharge
          .jsont ~enc:(fun (r : t) -> r.priority_token_surcharge)
     |> Jsont.Object.mem "status"
-         Get_response_properties_result_properties_priority.jsont
+         Get_response_properties_result_properties_tlp.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "tlp"
-         Get_response_properties_result_properties_priority.jsont
+         Get_response_properties_result_properties_tlp.jsont
          ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

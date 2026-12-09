@@ -565,13 +565,13 @@ module Create_body = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.validity_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~certificate_authority ?cloudflare_branding ~hosts ~type_
-      ~validation_method ~validity_days () =
+  let make ~certificate_authority ?cloudflare_branding ~hosts ~validation_method
+      ~validity_days () =
     {
       certificate_authority;
       cloudflare_branding;
       hosts;
-      type_;
+      type_ = "advanced";
       validation_method;
       validity_days;
     }

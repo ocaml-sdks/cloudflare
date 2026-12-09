@@ -144,7 +144,7 @@ Example: [infra-access-target]. *)
     tags : string Cloudflare_runtime.String_map.t option option;
         (** Optional tags to associate with the target. Keys and values are user-defined strings.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -153,7 +153,7 @@ Example: [infra-access-target]. *)
   val make :
     hostname:string ->
     ip:Ip_info.t ->
-    ?tags:string Cloudflare_runtime.String_map.t option ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -171,7 +171,7 @@ Example: [infra-access-target]. *)
     tags : string Cloudflare_runtime.String_map.t option option;
         (** Optional tags to associate with the target. Keys and values are user-defined strings.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -180,7 +180,7 @@ Example: [infra-access-target]. *)
   val make :
     hostname:string ->
     ip:Ip_info.t ->
-    ?tags:string Cloudflare_runtime.String_map.t option ->
+    ?tags:string Cloudflare_runtime.String_map.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

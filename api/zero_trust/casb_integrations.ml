@@ -359,7 +359,7 @@ module Integration_v2_create_request = struct
       ?permissions ~use_cases () =
     {
       application;
-      auth_method;
+      auth_method = Stdlib.Option.map Stdlib.Option.some auth_method;
       credentials;
       dlp_profiles;
       name;

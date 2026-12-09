@@ -102,11 +102,11 @@ module Queue_metrics = struct
     { backlog_bytes; backlog_count; oldest_message_timestamp_ms }
 end
 
-module Push_result_metadata = struct
+module Pull_result_metadata = struct
   type t = { metrics : Queue_metrics.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Push_result_metadata" (fun metrics -> { metrics })
+    Jsont.Object.map ~kind:"Pull_result_metadata" (fun metrics -> { metrics })
     |> Jsont.Object.mem "metrics" (Jsont.option Queue_metrics.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metrics)
@@ -116,11 +116,11 @@ module Push_result_metadata = struct
 end
 
 module Push_result = struct
-  type t = { metadata : Push_result_metadata.t option }
+  type t = { metadata : Pull_result_metadata.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Push_result" (fun metadata -> { metadata })
-    |> Jsont.Object.mem "metadata" (Jsont.option Push_result_metadata.jsont)
+    |> Jsont.Object.mem "metadata" (Jsont.option Pull_result_metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -427,7 +427,7 @@ module Pull_result = struct
   type t = {
     message_backlog_count : float option;
     messages : Queue_pull_batch_item.t list option;
-    metadata : Push_result_metadata.t option;
+    metadata : Pull_result_metadata.t option;
   }
 
   let jsont =
@@ -441,7 +441,7 @@ module Pull_result = struct
          (Jsont.option (Jsont.list Queue_pull_batch_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.messages)
-    |> Jsont.Object.mem "metadata" (Jsont.option Push_result_metadata.jsont)
+    |> Jsont.Object.mem "metadata" (Jsont.option Pull_result_metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

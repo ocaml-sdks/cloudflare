@@ -28,7 +28,9 @@ module Bgp_filter_profile : sig
     description : string;
         (** Description of the filter profile
 
-Example: [Allowed corporate subnets from on-premises]. *)
+Example: [Allowed corporate subnets from on-premises].
+
+Default: [""]. *)
     id : string;
         (** Identifier
 
@@ -51,7 +53,7 @@ Example: [Allowed On-Prem Imports]. *)
 
   val make :
     ?created_on:Ptime.t ->
-    description:string ->
+    ?description:string ->
     ?id:string ->
     match_action:Bgp_filter_match_action.t ->
     ?modified_on:Ptime.t ->

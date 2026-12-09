@@ -140,15 +140,12 @@ module Populate_response_properties_account_id = struct
   let make ~type_ () = { type_ }
 end
 
-module
-  Populate_response_properties_datasets_items_properties_attackers_properties_created =
-struct
+module Populate_response_properties_summary_properties_total_datasets = struct
   type t = { type_ : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:
-        "Populate_response_properties_datasets_items_properties_attackers_properties_created"
+      ~kind:"Populate_response_properties_summary_properties_total_datasets"
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -157,15 +154,11 @@ struct
   let make ~type_ () = { type_ }
 end
 
-module
-  Populate_response_properties_datasets_items_properties_attackers_properties_errors_items =
-struct
+module Populate_response_properties_errors_items = struct
   type t = { type_ : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Populate_response_properties_datasets_items_properties_attackers_properties_errors_items"
+    Jsont.Object.map ~kind:"Populate_response_properties_errors_items"
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
@@ -174,24 +167,17 @@ struct
   let make ~type_ () = { type_ }
 end
 
-module
-  Populate_response_properties_datasets_items_properties_attackers_properties_errors =
-struct
+module Populate_response_properties_errors = struct
   type t = {
-    items :
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors_items
-      .t;
+    items : Populate_response_properties_errors_items.t;
     type_ : string;
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Populate_response_properties_datasets_items_properties_attackers_properties_errors"
+    Jsont.Object.map ~kind:"Populate_response_properties_errors"
       (fun items type_ -> { items; type_ })
-    |> Jsont.Object.mem "items"
-         Populate_response_properties_datasets_items_properties_attackers_properties_errors_items
-         .jsont ~enc:(fun (r : t) -> r.items)
+    |> Jsont.Object.mem "items" Populate_response_properties_errors_items.jsont
+         ~enc:(fun (r : t) -> r.items)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -203,15 +189,9 @@ module
   Populate_response_properties_datasets_items_properties_attackers_properties =
 struct
   type t = {
-    created :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
-    errors :
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors
-      .t;
-    found :
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors
-      .t;
+    created : Populate_response_properties_summary_properties_total_datasets.t;
+    errors : Populate_response_properties_errors.t;
+    found : Populate_response_properties_errors.t;
   }
 
   let jsont =
@@ -220,14 +200,12 @@ struct
         "Populate_response_properties_datasets_items_properties_attackers_properties"
       (fun created errors found -> { created; errors; found })
     |> Jsont.Object.mem "created"
-         Populate_response_properties_datasets_items_properties_attackers_properties_created
-         .jsont ~enc:(fun (r : t) -> r.created)
-    |> Jsont.Object.mem "errors"
-         Populate_response_properties_datasets_items_properties_attackers_properties_errors
-         .jsont ~enc:(fun (r : t) -> r.errors)
-    |> Jsont.Object.mem "found"
-         Populate_response_properties_datasets_items_properties_attackers_properties_errors
-         .jsont ~enc:(fun (r : t) -> r.found)
+         Populate_response_properties_summary_properties_total_datasets.jsont
+         ~enc:(fun (r : t) -> r.created)
+    |> Jsont.Object.mem "errors" Populate_response_properties_errors.jsont
+         ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "found" Populate_response_properties_errors.jsont
+         ~enc:(fun (r : t) -> r.found)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~created ~errors ~found () = { created; errors; found }
@@ -265,13 +243,11 @@ module Populate_response_properties_datasets_items_properties = struct
     indicator_types :
       Populate_response_properties_datasets_items_properties_attackers.t;
     processing_time_ms :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     target_industries :
       Populate_response_properties_datasets_items_properties_attackers.t;
     total_processed :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
   }
 
   let jsont =
@@ -308,14 +284,14 @@ module Populate_response_properties_datasets_items_properties = struct
          Populate_response_properties_datasets_items_properties_attackers.jsont
          ~enc:(fun (r : t) -> r.indicator_types)
     |> Jsont.Object.mem "processingTimeMs"
-         Populate_response_properties_datasets_items_properties_attackers_properties_created
-         .jsont ~enc:(fun (r : t) -> r.processing_time_ms)
+         Populate_response_properties_summary_properties_total_datasets.jsont
+         ~enc:(fun (r : t) -> r.processing_time_ms)
     |> Jsont.Object.mem "targetIndustries"
          Populate_response_properties_datasets_items_properties_attackers.jsont
          ~enc:(fun (r : t) -> r.target_industries)
     |> Jsont.Object.mem "totalProcessed"
-         Populate_response_properties_datasets_items_properties_attackers_properties_created
-         .jsont ~enc:(fun (r : t) -> r.total_processed)
+         Populate_response_properties_summary_properties_total_datasets.jsont
+         ~enc:(fun (r : t) -> r.total_processed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~attackers ~categories ~dataset_id ~indicator_types
@@ -372,20 +348,15 @@ end
 module Populate_response_properties_summary_properties = struct
   type t = {
     failed_datasets :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     successful_datasets :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     total_datasets :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     total_indicator_types :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     total_processing_time_ms :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
   }
 
   let jsont =
@@ -405,20 +376,20 @@ module Populate_response_properties_summary_properties = struct
           total_processing_time_ms;
         })
     |> Jsont.Object.mem "failedDatasets"
-         Populate_response_properties_datasets_items_properties_attackers_properties_created
-         .jsont ~enc:(fun (r : t) -> r.failed_datasets)
+         Populate_response_properties_summary_properties_total_datasets.jsont
+         ~enc:(fun (r : t) -> r.failed_datasets)
     |> Jsont.Object.mem "successfulDatasets"
-         Populate_response_properties_datasets_items_properties_attackers_properties_created
-         .jsont ~enc:(fun (r : t) -> r.successful_datasets)
+         Populate_response_properties_summary_properties_total_datasets.jsont
+         ~enc:(fun (r : t) -> r.successful_datasets)
     |> Jsont.Object.mem "totalDatasets"
-         Populate_response_properties_datasets_items_properties_attackers_properties_created
-         .jsont ~enc:(fun (r : t) -> r.total_datasets)
+         Populate_response_properties_summary_properties_total_datasets.jsont
+         ~enc:(fun (r : t) -> r.total_datasets)
     |> Jsont.Object.mem "totalIndicatorTypes"
-         Populate_response_properties_datasets_items_properties_attackers_properties_created
-         .jsont ~enc:(fun (r : t) -> r.total_indicator_types)
+         Populate_response_properties_summary_properties_total_datasets.jsont
+         ~enc:(fun (r : t) -> r.total_indicator_types)
     |> Jsont.Object.mem "totalProcessingTimeMs"
-         Populate_response_properties_datasets_items_properties_attackers_properties_created
-         .jsont ~enc:(fun (r : t) -> r.total_processing_time_ms)
+         Populate_response_properties_summary_properties_total_datasets.jsont
+         ~enc:(fun (r : t) -> r.total_processing_time_ms)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~failed_datasets ~successful_datasets ~total_datasets
@@ -455,9 +426,7 @@ module Populate_response_properties = struct
   type t = {
     account_id : Populate_response_properties_account_id.t;
     datasets : Populate_response_properties_datasets.t;
-    errors :
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors
-      .t;
+    errors : Populate_response_properties_errors.t;
     summary : Populate_response_properties_summary.t;
   }
 
@@ -470,9 +439,8 @@ module Populate_response_properties = struct
            r.account_id)
     |> Jsont.Object.mem "datasets" Populate_response_properties_datasets.jsont
          ~enc:(fun (r : t) -> r.datasets)
-    |> Jsont.Object.mem "errors"
-         Populate_response_properties_datasets_items_properties_attackers_properties_errors
-         .jsont ~enc:(fun (r : t) -> r.errors)
+    |> Jsont.Object.mem "errors" Populate_response_properties_errors.jsont
+         ~enc:(fun (r : t) -> r.errors)
     |> Jsont.Object.mem "summary" Populate_response_properties_summary.jsont
          ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

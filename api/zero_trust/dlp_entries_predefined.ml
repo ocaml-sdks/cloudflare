@@ -21,7 +21,12 @@ module New_predefined_entry = struct
          ~enc:(fun (r : t) -> r.profile_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~enabled ~entry_id ?profile_id () = { enabled; entry_id; profile_id }
+  let make ~enabled ~entry_id ?profile_id () =
+    {
+      enabled;
+      entry_id;
+      profile_id = Stdlib.Option.map Stdlib.Option.some profile_id;
+    }
 end
 
 module Entry_confidence = struct

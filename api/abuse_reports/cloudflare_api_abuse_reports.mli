@@ -467,11 +467,15 @@ module Dmca_report : sig
     country : string;
         (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
     host_notification : string;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.
+
+Always ["send"]: [make] sets it. *)
     original_work : string;
         (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
     owner_notification : string;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.
+
+Always ["send"]: [make] sets it. *)
     signature : string;
         (** Required for DMCA reports, should be same as Name. An affirmation that all information in the report is true and accurate while agreeing to the policies of Cloudflare's abuse reports *)
     state : string;
@@ -487,9 +491,7 @@ module Dmca_report : sig
     agree:int ->
     city:string ->
     country:string ->
-    host_notification:string ->
     original_work:string ->
-    owner_notification:string ->
     signature:string ->
     state:string ->
     unit ->
@@ -501,11 +503,15 @@ end
 module Trademark_report : sig
   type t = {
     host_notification : string;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.
+
+Always ["send"]: [make] sets it. *)
     justification : string;
         (** A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters. *)
     owner_notification : string;
-        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
+        (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous.
+
+Always ["send"]: [make] sets it. *)
     trademark_number : string;  (** Text not exceeding 1000 characters *)
     trademark_office : string;  (** Text not exceeding 1000 characters *)
     trademark_symbol : string;  (** Text not exceeding 1000 characters *)
@@ -515,9 +521,7 @@ module Trademark_report : sig
   (** JSON codec. *)
 
   val make :
-    host_notification:string ->
     justification:string ->
-    owner_notification:string ->
     trademark_number:string ->
     trademark_office:string ->
     trademark_symbol:string ->
@@ -527,7 +531,7 @@ module Trademark_report : sig
 end
 
 (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
-module General_report_host_notification : sig
+module Csam_report_host_notification : sig
   type t =
     | Send
     | Send_anon
@@ -548,11 +552,11 @@ module General_report : sig
   type t = {
     destination_ips : string option;
         (** A list of IP addresses separated by ‘\n’ (new line character). The list of destination IPs should not exceed 30 IP addresses. Each one of the IP addresses ought to be unique. *)
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
     justification : string;
         (** A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters. *)
-    owner_notification : General_report_host_notification.t;
+    owner_notification : Csam_report_host_notification.t;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
     ports_protocols : string option;
         (** A comma separated list of ports and protocols e.g. 80/TCP, 22/UDP. The total size of the field should not exceed 2000 characters. Each individual port/protocol should not exceed 100 characters. The list should not have more than 30 unique ports and protocols. *)
@@ -565,9 +569,9 @@ module General_report : sig
 
   val make :
     ?destination_ips:string ->
-    host_notification:General_report_host_notification.t ->
+    host_notification:Csam_report_host_notification.t ->
     justification:string ->
-    owner_notification:General_report_host_notification.t ->
+    owner_notification:Csam_report_host_notification.t ->
     ?ports_protocols:string ->
     ?source_ips:string ->
     unit ->
@@ -578,13 +582,13 @@ end
 (** Members specific to [act = "abuse_phishing"] in {!Submit_report_request.t}. *)
 module Phishing_report : sig
   type t = {
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
     justification : string;
         (** A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters. *)
     original_work : string option;
         (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
-    owner_notification : General_report_host_notification.t;
+    owner_notification : Csam_report_host_notification.t;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
   }
 
@@ -592,10 +596,10 @@ module Phishing_report : sig
   (** JSON codec. *)
 
   val make :
-    host_notification:General_report_host_notification.t ->
+    host_notification:Csam_report_host_notification.t ->
     justification:string ->
     ?original_work:string ->
-    owner_notification:General_report_host_notification.t ->
+    owner_notification:Csam_report_host_notification.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -641,7 +645,7 @@ module Csam_report : sig
   type t = {
     country : string option;
         (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
     justification : string;
         (** A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters. *)
@@ -656,7 +660,7 @@ module Csam_report : sig
 
   val make :
     ?country:string ->
-    host_notification:General_report_host_notification.t ->
+    host_notification:Csam_report_host_notification.t ->
     justification:string ->
     ncmec_notification:Csam_report_ncmec_notification.t ->
     owner_notification:Csam_report_owner_notification.t ->
@@ -668,11 +672,11 @@ end
 (** Members specific to [act = "abuse_threat"] in {!Submit_report_request.t}. *)
 module Threat_report : sig
   type t = {
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
     justification : string;
         (** A detailed description of the infringement, including any necessary access details and the exact steps needed to view the content, not exceeding 5000 characters. *)
-    owner_notification : General_report_host_notification.t;
+    owner_notification : Csam_report_host_notification.t;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
   }
 
@@ -680,9 +684,9 @@ module Threat_report : sig
   (** JSON codec. *)
 
   val make :
-    host_notification:General_report_host_notification.t ->
+    host_notification:Csam_report_host_notification.t ->
     justification:string ->
-    owner_notification:General_report_host_notification.t ->
+    owner_notification:Csam_report_host_notification.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -713,7 +717,7 @@ module Ncsei_report : sig
   type t = {
     country : string option;
         (** Text not exceeding 255 characters. This field may be released by Cloudflare to third parties such as the Lumen Database (https://lumendatabase.org/). *)
-    host_notification : General_report_host_notification.t;
+    host_notification : Csam_report_host_notification.t;
         (** Notification type based on the abuse type. For delegated reports, the report—including contact information and comments—will be forwarded to the customer in full regardless of this value. NOTE: Copyright (DMCA) and Trademark reports cannot be anonymous. *)
     ncsei_subject_representation : bool;
         (** If the submitter is the target of NCSEI in the URLs of the abuse report. *)
@@ -726,7 +730,7 @@ module Ncsei_report : sig
 
   val make :
     ?country:string ->
-    host_notification:General_report_host_notification.t ->
+    host_notification:Csam_report_host_notification.t ->
     ncsei_subject_representation:bool ->
     owner_notification:Csam_report_owner_notification.t ->
     unit ->

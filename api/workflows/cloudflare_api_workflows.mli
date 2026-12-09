@@ -263,12 +263,15 @@ end
 
 (** Response of {!val-delete}. *)
 module Delete_result : sig
-  type t = { status : string; success : bool option }
+  type t = {
+    status : string;  (** Always ["ok"]: [make] sets it. *)
+    success : bool option;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : status:string -> ?success:bool -> unit -> t
+  val make : ?success:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

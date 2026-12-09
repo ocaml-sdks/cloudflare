@@ -84,17 +84,14 @@ module Format_Parquet : sig
   type t = {
     compression : Parquet_compression.t option;
     row_group_bytes : int64 option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with row_group_bytes = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?compression:Parquet_compression.t ->
-    ?row_group_bytes:int64 option ->
-    unit ->
-    t
+    ?compression:Parquet_compression.t -> ?row_group_bytes:int64 -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -228,7 +225,7 @@ and Source_field : sig
 
   type t = {
     metadata_key : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata_key = Some None }]. *)
     name : string;
     required : bool option;
     sql_name : string option;
@@ -239,7 +236,7 @@ and Source_field : sig
   (** JSON codec. *)
 
   val make :
-    ?metadata_key:string option ->
+    ?metadata_key:string ->
     name:string ->
     ?required:bool ->
     ?sql_name:string ->
@@ -254,13 +251,13 @@ module Connection_schema : sig
   type t = {
     fields : Source_field.t list option;
     inferred : bool option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with inferred = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?fields:Source_field.t list -> ?inferred:bool option -> unit -> t
+  val make : ?fields:Source_field.t list -> ?inferred:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

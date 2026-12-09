@@ -78,16 +78,19 @@ end
 (** Request body of {!val-update}. *)
 module Content_list_update_request : sig
   type t = {
-    action : string;  (** Behavior of the content list.
+    action : string;
+        (** Behavior of the content list.
 
-Example: [block]. *)
+Example: [block].
+
+Always ["block"]: [make] sets it. *)
     entries : Content_list_entry.t list;  (** Provides content list entries. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : action:string -> entries:Content_list_entry.t list -> unit -> t
+  val make : entries:Content_list_entry.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

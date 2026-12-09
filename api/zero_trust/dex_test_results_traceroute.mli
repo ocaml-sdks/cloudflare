@@ -161,7 +161,7 @@ Example: [1.1.1.1]. *)
         (** The interval at which the Traceroute synthetic application test is set to run.
 
 Example: [0h5m0s]. *)
-    kind : string;
+    kind : string;  (** Always ["traceroute"]: [make] sets it. *)
     name : string;
         (** The name of the Traceroute synthetic application test.
 
@@ -180,7 +180,6 @@ Example: [Atlassian Sign In Page]. *)
   val make :
     host:string ->
     interval:string ->
-    kind:string ->
     name:string ->
     ?target_policies:Traceroute_details_response_target_policies_item.t list ->
     ?targeted:bool ->

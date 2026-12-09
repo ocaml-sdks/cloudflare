@@ -411,7 +411,13 @@ module Member_with_policies_user = struct
 
   let make ~email ?first_name ?id ?last_name ?two_factor_authentication_enabled
       () =
-    { email; first_name; id; last_name; two_factor_authentication_enabled }
+    {
+      email;
+      first_name = Stdlib.Option.map Stdlib.Option.some first_name;
+      id;
+      last_name = Stdlib.Option.map Stdlib.Option.some last_name;
+      two_factor_authentication_enabled;
+    }
 end
 
 module Member_with_policies = struct

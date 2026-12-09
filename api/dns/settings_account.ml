@@ -70,7 +70,7 @@ module Zone_mode = struct
     Jsont.map ~kind:"Zone_mode" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Dns_settings_account_response_nameservers_type = struct
+module Dns_settings_account_patch_nameservers_type = struct
   type t =
     | Cloudflare_standard
     | Cloudflare_advanced
@@ -96,18 +96,17 @@ module Dns_settings_account_response_nameservers_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Dns_settings_account_response_nameservers_type"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Dns_settings_account_patch_nameservers_type" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Dns_settings_account_response_nameservers = struct
-  type t = { type_ : Dns_settings_account_response_nameservers_type.t }
+  type t = { type_ : Dns_settings_account_patch_nameservers_type.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Dns_settings_account_response_nameservers"
       (fun type_ -> { type_ })
-    |> Jsont.Object.mem "type"
-         Dns_settings_account_response_nameservers_type.jsont
+    |> Jsont.Object.mem "type" Dns_settings_account_patch_nameservers_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -276,17 +275,25 @@ module Soa_base = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?expire ?min_ttl ?mname ?refresh ?retry ?rname ?ttl () =
-    { expire; min_ttl; mname; refresh; retry; rname; ttl }
+    {
+      expire;
+      min_ttl;
+      mname = Stdlib.Option.map Stdlib.Option.some mname;
+      refresh;
+      retry;
+      rname;
+      ttl;
+    }
 end
 
 module Dns_settings_account_patch_nameservers = struct
-  type t = { type_ : Dns_settings_account_response_nameservers_type.t option }
+  type t = { type_ : Dns_settings_account_patch_nameservers_type.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Dns_settings_account_patch_nameservers"
       (fun type_ -> { type_ })
     |> Jsont.Object.mem "type"
-         (Jsont.option Dns_settings_account_response_nameservers_type.jsont)
+         (Jsont.option Dns_settings_account_patch_nameservers_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

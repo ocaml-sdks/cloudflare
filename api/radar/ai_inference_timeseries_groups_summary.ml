@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Model_result_meta_agg_interval = struct
+module Task_result_meta_agg_interval = struct
   type t =
     | FIFTEEN_MINUTES
     | ONE_HOUR
@@ -28,11 +28,11 @@ module Model_result_meta_agg_interval = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Model_result_meta_agg_interval" ~dec:of_string
+    Jsont.map ~kind:"Task_result_meta_agg_interval" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Model_result_meta_confidence_info_annotations_item_data_source = struct
+module Task_result_meta_confidence_info_annotations_item_data_source = struct
   type t =
     | ALL
     | AI_BOTS
@@ -119,11 +119,11 @@ module Model_result_meta_confidence_info_annotations_item_data_source = struct
 
   let jsont =
     Jsont.map
-      ~kind:"Model_result_meta_confidence_info_annotations_item_data_source"
+      ~kind:"Task_result_meta_confidence_info_annotations_item_data_source"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Model_result_meta_confidence_info_annotations_item_event_type = struct
+module Task_result_meta_confidence_info_annotations_item_event_type = struct
   type t =
     | GENERAL
     | OUTAGE
@@ -150,18 +150,17 @@ module Model_result_meta_confidence_info_annotations_item_event_type = struct
 
   let jsont =
     Jsont.map
-      ~kind:"Model_result_meta_confidence_info_annotations_item_event_type"
+      ~kind:"Task_result_meta_confidence_info_annotations_item_event_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Model_result_meta_confidence_info_annotations_item = struct
+module Task_result_meta_confidence_info_annotations_item = struct
   type t = {
     data_source :
-      Model_result_meta_confidence_info_annotations_item_data_source.t;
+      Task_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
     end_date : Ptime.t option;
-    event_type :
-      Model_result_meta_confidence_info_annotations_item_event_type.t;
+    event_type : Task_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
     start_date : Ptime.t option;
@@ -169,7 +168,7 @@ module Model_result_meta_confidence_info_annotations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_result_meta_confidence_info_annotations_item"
+    Jsont.Object.map ~kind:"Task_result_meta_confidence_info_annotations_item"
       (fun
         data_source
         description
@@ -191,7 +190,7 @@ module Model_result_meta_confidence_info_annotations_item = struct
           tags;
         })
     |> Jsont.Object.mem "dataSource"
-         Model_result_meta_confidence_info_annotations_item_data_source.jsont
+         Task_result_meta_confidence_info_annotations_item_data_source.jsont
          ~enc:(fun (r : t) -> r.data_source)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -201,7 +200,7 @@ module Model_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
-         Model_result_meta_confidence_info_annotations_item_event_type.jsont
+         Task_result_meta_confidence_info_annotations_item_event_type.jsont
          ~enc:(fun (r : t) -> r.event_type)
     |> Jsont.Object.mem "isInstantaneous"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -232,18 +231,18 @@ module Model_result_meta_confidence_info_annotations_item = struct
     }
 end
 
-module Model_result_meta_confidence_info = struct
+module Task_result_meta_confidence_info = struct
   type t = {
-    annotations : Model_result_meta_confidence_info_annotations_item.t list;
+    annotations : Task_result_meta_confidence_info_annotations_item.t list;
     level : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_result_meta_confidence_info"
+    Jsont.Object.map ~kind:"Task_result_meta_confidence_info"
       (fun annotations level -> { annotations; level })
     |> Jsont.Object.mem "annotations"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Model_result_meta_confidence_info_annotations_item.jsont))
+            (Jsont.list Task_result_meta_confidence_info_annotations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -253,11 +252,11 @@ module Model_result_meta_confidence_info = struct
   let make ~annotations ~level () = { annotations; level }
 end
 
-module Model_result_meta_date_range_item = struct
+module Task_result_meta_date_range_item = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_result_meta_date_range_item"
+    Jsont.Object.map ~kind:"Task_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
     |> Jsont.Object.mem "endTime"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -272,7 +271,7 @@ module Model_result_meta_date_range_item = struct
   let make ?end_time ?start_time () = { end_time; start_time }
 end
 
-module Model_result_meta_normalization = struct
+module Task_result_meta_normalization = struct
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -307,15 +306,15 @@ module Model_result_meta_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Model_result_meta_normalization" ~dec:of_string
+    Jsont.map ~kind:"Task_result_meta_normalization" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Model_result_meta_units_item = struct
+module Task_result_meta_units_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_result_meta_units_item" (fun name value ->
+    Jsont.Object.map ~kind:"Task_result_meta_units_item" (fun name value ->
         { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -326,18 +325,18 @@ module Model_result_meta_units_item = struct
   let make ~name ~value () = { name; value }
 end
 
-module Model_result_meta = struct
+module Task_result_meta = struct
   type t = {
-    agg_interval : Model_result_meta_agg_interval.t;
-    confidence_info : Model_result_meta_confidence_info.t;
-    date_range : Model_result_meta_date_range_item.t list;
+    agg_interval : Task_result_meta_agg_interval.t;
+    confidence_info : Task_result_meta_confidence_info.t;
+    date_range : Task_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Model_result_meta_normalization.t;
-    units : Model_result_meta_units_item.t list;
+    normalization : Task_result_meta_normalization.t;
+    units : Task_result_meta_units_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Model_result_meta"
+    Jsont.Object.map ~kind:"Task_result_meta"
       (fun
         agg_interval
         confidence_info
@@ -354,24 +353,24 @@ module Model_result_meta = struct
           normalization;
           units;
         })
-    |> Jsont.Object.mem "aggInterval" Model_result_meta_agg_interval.jsont
+    |> Jsont.Object.mem "aggInterval" Task_result_meta_agg_interval.jsont
          ~enc:(fun (r : t) -> r.agg_interval)
-    |> Jsont.Object.mem "confidenceInfo" Model_result_meta_confidence_info.jsont
+    |> Jsont.Object.mem "confidenceInfo" Task_result_meta_confidence_info.jsont
          ~enc:(fun (r : t) -> r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Model_result_meta_date_range_item.jsont))
+            (Jsont.list Task_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization" Model_result_meta_normalization.jsont
+    |> Jsont.Object.mem "normalization" Task_result_meta_normalization.jsont
          ~enc:(fun (r : t) -> r.normalization)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Model_result_meta_units_item.jsont))
+            (Jsont.list Task_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -404,12 +403,12 @@ module Model_result_serie_0 = struct
 end
 
 module Model_result = struct
-  type t = { meta : Model_result_meta.t; serie_0 : Model_result_serie_0.t }
+  type t = { meta : Task_result_meta.t; serie_0 : Model_result_serie_0.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Model_result" (fun meta serie_0 ->
         { meta; serie_0 })
-    |> Jsont.Object.mem "meta" Model_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Task_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "serie_0" Model_result_serie_0.jsont
          ~enc:(fun (r : t) -> r.serie_0)
@@ -465,11 +464,11 @@ module Task_result_serie_0 = struct
 end
 
 module Task_result = struct
-  type t = { meta : Model_result_meta.t; serie_0 : Task_result_serie_0.t }
+  type t = { meta : Task_result_meta.t; serie_0 : Task_result_serie_0.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Task_result" (fun meta serie_0 -> { meta; serie_0 })
-    |> Jsont.Object.mem "meta" Model_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Task_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "serie_0" Task_result_serie_0.jsont ~enc:(fun (r : t) ->
         r.serie_0)

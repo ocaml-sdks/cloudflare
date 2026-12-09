@@ -6,12 +6,15 @@
 
 (** Response of {!val-get}. *)
 module Get_result : sig
-  type t = { category_uuids : string list; skill_id : string }
+  type t = {
+    category_uuids : string list;
+    skill_id : string;  (** Always ["default-tagging-skill"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : category_uuids:string list -> skill_id:string -> unit -> t
+  val make : category_uuids:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

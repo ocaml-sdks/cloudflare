@@ -677,7 +677,12 @@ module Update_body = struct
          ~enc:(fun (r : t) -> r.score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?feedback ?metadata ?score () = { feedback; metadata; score }
+  let make ?feedback ?metadata ?score () =
+    {
+      feedback = Stdlib.Option.map Stdlib.Option.some feedback;
+      metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      score = Stdlib.Option.map Stdlib.Option.some score;
+    }
 end
 
 let list ~account_id ~gateway_id ?search ?page ?per_page ?order_by

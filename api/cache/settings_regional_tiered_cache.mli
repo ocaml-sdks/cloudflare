@@ -25,15 +25,20 @@ end
 module Get_result : sig
   type t = {
     editable : bool;  (** Whether the setting is editable. *)
-    id : string;  (** ID of the zone setting.
+    id : string;
+        (** ID of the zone setting.
 
-Example: [tc_regional]. *)
+Example: [tc_regional].
+
+Always ["tc_regional"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : Regional_tiered_cache_value.t;
-        (** Value of the Regional Tiered Cache zone setting. *)
+        (** Value of the Regional Tiered Cache zone setting.
+
+Default: ["off"]. *)
   }
 
   val jsont : t Jsont.t
@@ -41,9 +46,8 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     editable:bool ->
-    id:string ->
     ?modified_on:Ptime.t ->
-    value:Regional_tiered_cache_value.t ->
+    ?value:Regional_tiered_cache_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -53,13 +57,15 @@ end
 module Edit_body : sig
   type t = {
     value : Regional_tiered_cache_value.t;
-        (** Value of the Regional Tiered Cache zone setting. *)
+        (** Value of the Regional Tiered Cache zone setting.
+
+Default: ["off"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:Regional_tiered_cache_value.t -> unit -> t
+  val make : ?value:Regional_tiered_cache_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

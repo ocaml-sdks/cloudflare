@@ -60,14 +60,14 @@ end
 module New_data_tag : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string option -> name:string -> unit -> t
+  val make : ?description:string -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -75,22 +75,22 @@ end
 module New_data_tag_category : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string;
     tags : New_data_tag.t list option;
         (** Tags to create with the category. Mutually exclusive with [template_id]. *)
     template_id : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with template_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     name:string ->
     ?tags:New_data_tag.t list ->
-    ?template_id:string option ->
+    ?template_id:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -100,24 +100,19 @@ end
 module Data_tag_category_tag_update : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     id : string option option;
         (** If [None] (omitted), a new tag will be created. Otherwise, an existing tag will be updated.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?description:string option ->
-    ?name:string option ->
-    ?id:string option ->
-    unit ->
-    t
+  val make : ?description:string -> ?name:string -> ?id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -125,9 +120,9 @@ end
 module Data_tag_category_update : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with name = Some None }]. *)
     tags : Data_tag_category_tag_update.t list option option;
         (** The desired final state of tags.
 
@@ -136,16 +131,16 @@ module Data_tag_category_update : sig
 {- [Some([])]: delete all tags.}
 {- [Some([...])]: desired final set + order.}}
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tags = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
-    ?name:string option ->
-    ?tags:Data_tag_category_tag_update.t list option ->
+    ?description:string ->
+    ?name:string ->
+    ?tags:Data_tag_category_tag_update.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

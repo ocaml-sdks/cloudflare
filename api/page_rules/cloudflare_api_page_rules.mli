@@ -1110,7 +1110,9 @@ end
 module Target_constraint : sig
   type t = {
     operator : Target_constraint_operator.t;
-        (** The matches operator can use asterisks and pipes as wildcard and 'or' operators. *)
+        (** The matches operator can use asterisks and pipes as wildcard and 'or' operators.
+
+Default: ["contains"]. *)
     value : string;
         (** The URL pattern to match against the current request. The pattern may contain up to four asterisks ('*') as placeholders.
 
@@ -1120,7 +1122,7 @@ Example: [*example.com/images/*]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : operator:Target_constraint_operator.t -> value:string -> unit -> t
+  val make : ?operator:Target_constraint_operator.t -> value:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1164,10 +1166,15 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     priority : int;
-        (** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: [/images/*]) but want a more specific Page Rule to take precedence (rule B: [/images/special/*]), specify a higher priority for rule B so it overrides rule A. *)
-    status : Status.t;  (** The status of the Page Rule.
+        (** The priority of the rule, used to define which Page Rule is processed over another. A higher number indicates a higher priority. For example, if you have a catch-all Page Rule (rule A: [/images/*]) but want a more specific Page Rule to take precedence (rule B: [/images/special/*]), specify a higher priority for rule B so it overrides rule A.
 
-Example: [active]. *)
+Default: [1]. *)
+    status : Status.t;
+        (** The status of the Page Rule.
+
+Example: [active].
+
+Default: ["disabled"]. *)
     targets : Target.t list;
         (** The rule targets to evaluate on each request.
 
@@ -1182,8 +1189,8 @@ Example: [[{"constraint":{"operator":"matches","value":"*example.com/images/*"},
     ?created_on:Ptime.t ->
     id:string ->
     ?modified_on:Ptime.t ->
-    priority:int ->
-    status:Status.t ->
+    ?priority:int ->
+    ?status:Status.t ->
     targets:Target.t list ->
     unit ->
     t

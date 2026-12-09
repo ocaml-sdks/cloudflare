@@ -96,7 +96,11 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~destination ?expected_disposition () =
-    { destination; expected_disposition }
+    {
+      destination;
+      expected_disposition =
+        Stdlib.Option.map Stdlib.Option.some expected_disposition;
+    }
 end
 
 module Move_response_item = struct

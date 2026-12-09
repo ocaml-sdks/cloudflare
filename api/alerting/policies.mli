@@ -357,7 +357,7 @@ module Mechanisms_email_item : sig
 end
 
 (** Type of the [pagerduty] member of {!Mechanisms.t}. *)
-module Mechanisms_pagerduty_item : sig
+module Mechanisms_webhooks_item : sig
   type t = {
     id : string option;
         (** UUID
@@ -376,8 +376,8 @@ end
 module Mechanisms : sig
   type t = {
     email : Mechanisms_email_item.t list option;
-    pagerduty : Mechanisms_pagerduty_item.t list option;
-    webhooks : Mechanisms_pagerduty_item.t list option;
+    pagerduty : Mechanisms_webhooks_item.t list option;
+    webhooks : Mechanisms_webhooks_item.t list option;
   }
 
   val jsont : t Jsont.t
@@ -385,8 +385,8 @@ module Mechanisms : sig
 
   val make :
     ?email:Mechanisms_email_item.t list ->
-    ?pagerduty:Mechanisms_pagerduty_item.t list ->
-    ?webhooks:Mechanisms_pagerduty_item.t list ->
+    ?pagerduty:Mechanisms_webhooks_item.t list ->
+    ?webhooks:Mechanisms_webhooks_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -466,7 +466,9 @@ Example: [Something describing the policy.]. *)
     enabled : bool;
         (** Whether or not the Notification policy is enabled.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [true]. *)
     filters : Filters.t option;
         (** Optional filters that allow you to be alerted only on a subset of events for that alert type based on some criteria. This is only available for select alert types. See alert type documentation for more details.
 
@@ -486,7 +488,7 @@ Example: [SSL Notification Event Policy]. *)
     ?alert_interval:string ->
     alert_type:Alert_type.t ->
     ?description:string ->
-    enabled:bool ->
+    ?enabled:bool ->
     ?filters:Filters.t ->
     mechanisms:Mechanisms.t ->
     name:string ->

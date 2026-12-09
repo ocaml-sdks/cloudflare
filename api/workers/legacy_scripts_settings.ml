@@ -26,7 +26,12 @@ module Script_settings_item_observability_agents = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?enabled ?head_sampling_rate ?persist () =
-    { enabled; head_sampling_rate; persist }
+    {
+      enabled;
+      head_sampling_rate =
+        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
+      persist;
+    }
 end
 
 module Script_settings_item_observability_issues = struct
@@ -76,7 +81,14 @@ module Script_settings_item_observability_logs = struct
 
   let make ?destinations ~enabled ?head_sampling_rate ~invocation_logs ?persist
       () =
-    { destinations; enabled; head_sampling_rate; invocation_logs; persist }
+    {
+      destinations;
+      enabled;
+      head_sampling_rate =
+        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
+      invocation_logs;
+      persist;
+    }
 end
 
 module Script_settings_item_observability_traces_propagation_policy = struct
@@ -142,7 +154,15 @@ module Script_settings_item_observability_traces = struct
 
   let make ?destinations ?enabled ?head_sampling_rate ?persist
       ?propagation_policy () =
-    { destinations; enabled; head_sampling_rate; persist; propagation_policy }
+    {
+      destinations;
+      enabled;
+      head_sampling_rate =
+        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
+      persist;
+      propagation_policy =
+        Stdlib.Option.map Stdlib.Option.some propagation_policy;
+    }
 end
 
 module Script_settings_item_observability = struct
@@ -210,13 +230,14 @@ module Script_settings_item_observability = struct
   let make ?agents ~enabled ?head_sampling_rate ?issues ?logs
       ?redact_query_string ?traces () =
     {
-      agents;
+      agents = Stdlib.Option.map Stdlib.Option.some agents;
       enabled;
-      head_sampling_rate;
-      issues;
-      logs;
+      head_sampling_rate =
+        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
+      issues = Stdlib.Option.map Stdlib.Option.some issues;
+      logs = Stdlib.Option.map Stdlib.Option.some logs;
       redact_query_string;
-      traces;
+      traces = Stdlib.Option.map Stdlib.Option.some traces;
     }
 end
 
@@ -274,7 +295,12 @@ module Script_settings_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?logpush ?observability ?tags ?tail_consumers () =
-    { logpush; observability; tags; tail_consumers }
+    {
+      logpush;
+      observability;
+      tags;
+      tail_consumers = Stdlib.Option.map Stdlib.Option.some tail_consumers;
+    }
 end
 
 let get ~account_id ~script_name () =

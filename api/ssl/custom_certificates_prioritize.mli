@@ -157,7 +157,9 @@ Example: [["#ssl:read","#ssl:edit"]]. *)
     port : float;
         (** The keyless SSL port used to communicate between Cloudflare and the client's Keyless SSL server.
 
-Example: [24008]. *)
+Example: [24008].
+
+Default: [24008]. *)
     status : Status_2.t;  (** Status of the Keyless SSL.
 
 Example: [active]. *)
@@ -176,7 +178,7 @@ Example: [active]. *)
     ?modified_on:Ptime.t ->
     ?name:string ->
     ?permissions:string list ->
-    port:float ->
+    ?port:float ->
     status:Status_2.t ->
     ?tunnel:Keyless_tunnel.t ->
     unit ->

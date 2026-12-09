@@ -368,7 +368,9 @@ module Profile_Custom : sig
     allowed_match_count : int;
         (** Related DLP policies will trigger when the match count exceeds the number set.
 
-Example: [5]. *)
+Example: [5].
+
+Default: [0]. *)
     confidence_threshold : Confidence.t option;
     context_awareness : Context_awareness.t option;
         (** Scan the context of predefined entries to only return matches surrounded by keywords.
@@ -383,7 +385,7 @@ Example: [5]. *)
     entries : Entry.t list option;  (** {b Deprecated.} *)
     id : string;  (** The id of the profile (uuid). *)
     name : string;  (** The name of the profile. *)
-    ocr_enabled : bool;
+    ocr_enabled : bool;  (** Default: [false]. *)
     sensitivity_levels : Sensitivity_level_ref.t list option;
         (** Sensitivity levels associated with this profile. *)
     shared_entries : Entry.t list option;
@@ -395,7 +397,7 @@ Example: [5]. *)
 
   val make :
     ?ai_context_enabled:bool ->
-    allowed_match_count:int ->
+    ?allowed_match_count:int ->
     ?confidence_threshold:Confidence.t ->
     ?context_awareness:Context_awareness.t ->
     ?created_at:Ptime.t ->
@@ -405,7 +407,7 @@ Example: [5]. *)
     ?entries:Entry.t list ->
     id:string ->
     name:string ->
-    ocr_enabled:bool ->
+    ?ocr_enabled:bool ->
     ?sensitivity_levels:Sensitivity_level_ref.t list ->
     ?shared_entries:Entry.t list ->
     ?updated_at:Ptime.t ->

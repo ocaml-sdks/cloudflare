@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_result_item_status = struct
+module List_status = struct
   type t =
     | Initializing
     | Pending_dcv
@@ -28,8 +28,7 @@ module List_result_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_result_item_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_result_item = struct
@@ -39,7 +38,7 @@ module List_result_item = struct
     hostname : string;
     modified_at : int;
     ssl_hostname_id : string option;
-    status : List_result_item_status.t;
+    status : List_status.t;
   }
 
   let jsont =
@@ -64,8 +63,8 @@ module List_result_item = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "ssl_hostname_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ssl_hostname_id)
-    |> Jsont.Object.mem "status" List_result_item_status.jsont
-         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
+        r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~created_at ~gateway_id ~hostname ~modified_at ?ssl_hostname_id
@@ -189,7 +188,7 @@ module Get_result = struct
     hostname : string;
     modified_at : int;
     ssl_hostname_id : string option;
-    status : List_result_item_status.t;
+    status : List_status.t;
   }
 
   let jsont =
@@ -214,8 +213,8 @@ module Get_result = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.modified_at)
     |> Jsont.Object.mem "ssl_hostname_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ssl_hostname_id)
-    |> Jsont.Object.mem "status" List_result_item_status.jsont
-         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
+        r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~created_at ~gateway_id ~hostname ~modified_at ?ssl_hostname_id
@@ -241,8 +240,7 @@ let list ~account_id ~gateway_id ?page ?per_page ?status ?search () =
          [
            Cloudflare_runtime.Query.opt "page" Stdlib.Int64.to_string page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
-           Cloudflare_runtime.Query.opt "status"
-             List_result_item_status.to_string status;
+           Cloudflare_runtime.Query.opt "status" List_status.to_string status;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
          ])
     ~response:

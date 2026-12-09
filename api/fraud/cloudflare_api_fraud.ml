@@ -16,7 +16,7 @@ module Auth_criteria = struct
          ~enc:(fun (r : t) -> r.status_codes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~kind ?status_codes () = { kind; status_codes }
+  let make ?status_codes () = { kind = "status_code"; status_codes }
 end
 
 module Authentication_settings = struct

@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified. *)
-module List_result_asns_item_category : sig
+module Ip_result_asn_category : sig
   type t =
     | ACCESS_ISP
     | HOSTING_CLOUD_CONTENT
@@ -43,7 +43,7 @@ module List_result_asns_item : sig
   type t = {
     aka : string option;
     asn : int;  (** Example: [714]. *)
-    category : List_result_asns_item_category.t option;
+    category : Ip_result_asn_category.t option;
         (** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified.
 
 Example: [ACCESS_ISP]. *)
@@ -62,7 +62,7 @@ Example: [ACCESS_ISP]. *)
   val make :
     ?aka:string ->
     asn:int ->
-    ?category:List_result_asns_item_category.t ->
+    ?category:Ip_result_asn_category.t ->
     country:string ->
     country_name:string ->
     estimated_users:List_result_asns_item_estimated_users.t ->
@@ -259,7 +259,7 @@ module Ip_result_asn_related_item : sig
   type t = {
     aka : string option;
     asn : int;
-    category : List_result_asns_item_category.t option;
+    category : Ip_result_asn_category.t option;
         (** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified.
 
 Example: [ACCESS_ISP]. *)
@@ -276,7 +276,7 @@ Example: [65345]. *)
   val make :
     ?aka:string ->
     asn:int ->
-    ?category:List_result_asns_item_category.t ->
+    ?category:Ip_result_asn_category.t ->
     ?estimated_users:int ->
     name:string ->
     unit ->
@@ -289,7 +289,7 @@ module Ip_result_asn : sig
   type t = {
     aka : string option;
     asn : int;  (** Example: [714]. *)
-    category : List_result_asns_item_category.t option;
+    category : Ip_result_asn_category.t option;
         (** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified.
 
 Example: [ACCESS_ISP]. *)
@@ -312,7 +312,7 @@ Example: [RIPE]. *)
   val make :
     ?aka:string ->
     asn:int ->
-    ?category:List_result_asns_item_category.t ->
+    ?category:Ip_result_asn_category.t ->
     country:string ->
     country_name:string ->
     estimated_users:Ip_result_asn_estimated_users.t ->
@@ -342,7 +342,7 @@ module Get_result_asn_related_item : sig
   type t = {
     aka : string option;
     asn : int;  (** Example: [174]. *)
-    category : List_result_asns_item_category.t option;
+    category : Ip_result_asn_category.t option;
         (** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified.
 
 Example: [ACCESS_ISP]. *)
@@ -359,7 +359,7 @@ Example: [65345]. *)
   val make :
     ?aka:string ->
     asn:int ->
-    ?category:List_result_asns_item_category.t ->
+    ?category:Ip_result_asn_category.t ->
     ?estimated_users:int ->
     name:string ->
     unit ->
@@ -372,7 +372,7 @@ module Get_result_asn : sig
   type t = {
     aka : string option;
     asn : int;  (** Example: [714]. *)
-    category : List_result_asns_item_category.t option;
+    category : Ip_result_asn_category.t option;
         (** Inferred network type of the AS: [ACCESS_ISP] (networks connecting end users, plus transit), [HOSTING_CLOUD_CONTENT] (hosting providers, clouds and CDNs) or [ORGANIZATION] (enterprises, universities, governments, banks and IXP route servers). [null] when the AS is not classified.
 
 Example: [ACCESS_ISP]. *)
@@ -399,7 +399,7 @@ Example: [RIPE]. *)
   val make :
     ?aka:string ->
     asn:int ->
-    ?category:List_result_asns_item_category.t ->
+    ?category:Ip_result_asn_category.t ->
     ?confidence_level:int ->
     country:string ->
     country_name:string ->

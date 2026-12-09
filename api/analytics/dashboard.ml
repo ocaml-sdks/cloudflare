@@ -19,7 +19,7 @@ module Bandwidth_ssl = struct
   let make ?encrypted ?unencrypted () = { encrypted; unencrypted }
 end
 
-module Bandwidth_ssl_protocols = struct
+module Requests_ssl_protocols = struct
   type t = {
     tlsv1 : int option;
     tlsv1_1 : int option;
@@ -29,7 +29,7 @@ module Bandwidth_ssl_protocols = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bandwidth_ssl_protocols"
+    Jsont.Object.map ~kind:"Requests_ssl_protocols"
       (fun tlsv1 tlsv1_1 tlsv1_2 tlsv1_3 none ->
         { tlsv1; tlsv1_1; tlsv1_2; tlsv1_3; none })
     |> Jsont.Object.mem "TLSv1" (Jsont.option Jsont.int)
@@ -60,7 +60,7 @@ module Bandwidth = struct
     content_type : Jsont.json option;
     country : Jsont.json option;
     ssl : Bandwidth_ssl.t option;
-    ssl_protocols : Bandwidth_ssl_protocols.t option;
+    ssl_protocols : Requests_ssl_protocols.t option;
     uncached : int option;
   }
 
@@ -84,7 +84,7 @@ module Bandwidth = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ssl)
     |> Jsont.Object.mem "ssl_protocols"
-         (Jsont.option Bandwidth_ssl_protocols.jsont)
+         (Jsont.option Requests_ssl_protocols.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ssl_protocols)
     |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int)
@@ -139,7 +139,7 @@ module Requests = struct
     country : Jsont.json option;
     http_status : Jsont.json option;
     ssl : Requests_ssl.t option;
-    ssl_protocols : Bandwidth_ssl_protocols.t option;
+    ssl_protocols : Requests_ssl_protocols.t option;
     uncached : int option;
   }
 
@@ -184,7 +184,7 @@ module Requests = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ssl)
     |> Jsont.Object.mem "ssl_protocols"
-         (Jsont.option Bandwidth_ssl_protocols.jsont)
+         (Jsont.option Requests_ssl_protocols.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ssl_protocols)
     |> Jsont.Object.mem "uncached" (Jsont.option Jsont.int)

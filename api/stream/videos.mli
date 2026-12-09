@@ -462,23 +462,23 @@ end
 module Video_update_public_details : sig
   type t = {
     channel_link : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with channel_link = Some None }]. *)
     logo : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with logo = Some None }]. *)
     share_link : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with share_link = Some None }]. *)
     title : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with title = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?channel_link:string option ->
-    ?logo:string option ->
-    ?share_link:string option ->
-    ?title:string option ->
+    ?channel_link:string ->
+    ?logo:string ->
+    ?share_link:string ->
+    ?title:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -407,7 +407,9 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     resource_type : string;
         (** Enum for worker_version resource type.
 
-Example: [worker_version]. *)
+Example: [worker_version].
+
+Always ["worker_version"]: [make] sets it. *)
     worker_id : string;
         (** Worker ID is required only for worker_version resources
 
@@ -423,7 +425,6 @@ Example: [{"environment":"production","team":"engineering"}]. *)
 
   val make :
     resource_id:string ->
-    resource_type:string ->
     worker_id:string ->
     ?tags:string Cloudflare_runtime.String_map.t ->
     unit ->

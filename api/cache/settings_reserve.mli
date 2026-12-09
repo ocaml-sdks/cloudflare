@@ -25,15 +25,20 @@ end
 module Get_result : sig
   type t = {
     editable : bool;  (** Whether the setting is editable. *)
-    id : string;  (** ID of the zone setting.
+    id : string;
+        (** ID of the zone setting.
 
-Example: [cache_reserve]. *)
+Example: [cache_reserve].
+
+Always ["cache_reserve"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : Cache_reserve_value.t;
-        (** Value of the Cache Reserve zone setting. *)
+        (** Value of the Cache Reserve zone setting.
+
+Default: ["off"]. *)
   }
 
   val jsont : t Jsont.t
@@ -41,9 +46,8 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     editable:bool ->
-    id:string ->
     ?modified_on:Ptime.t ->
-    value:Cache_reserve_value.t ->
+    ?value:Cache_reserve_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -53,13 +57,15 @@ end
 module Edit_body : sig
   type t = {
     value : Cache_reserve_value.t;
-        (** Value of the Cache Reserve zone setting. *)
+        (** Value of the Cache Reserve zone setting.
+
+Default: ["off"]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:Cache_reserve_value.t -> unit -> t
+  val make : ?value:Cache_reserve_value.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -89,7 +95,9 @@ module Status_result : sig
     id : string;
         (** ID of the zone setting.
 
-Example: [cache_reserve_clear]. *)
+Example: [cache_reserve_clear].
+
+Always ["cache_reserve_clear"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
@@ -112,7 +120,6 @@ Example: [In-progress]. *)
   (** JSON codec. *)
 
   val make :
-    id:string ->
     ?modified_on:Ptime.t ->
     ?end_ts:Ptime.t ->
     ?start_ts:Ptime.t ->

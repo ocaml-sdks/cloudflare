@@ -773,8 +773,8 @@ module Feedback_receipt = struct
          ~enc:(fun (r : t) -> r.submission_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ignored ?notices ~status ~submission_id () =
-    { ignored; notices; status; submission_id }
+  let make ?ignored ?notices ~submission_id () =
+    { ignored; notices; status = "accepted"; submission_id }
 end
 
 let diagnose () =

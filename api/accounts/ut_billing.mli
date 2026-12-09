@@ -38,13 +38,15 @@ end
 module Edit_body : sig
   type t = {
     value : string;
-        (** Enables Unique Transformations billing for the account. Note: once enabled, this setting cannot be set back to "off". *)
+        (** Enables Unique Transformations billing for the account. Note: once enabled, this setting cannot be set back to "off".
+
+Always ["on"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : value:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

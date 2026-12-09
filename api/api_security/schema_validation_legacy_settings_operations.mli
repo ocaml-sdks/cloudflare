@@ -42,14 +42,13 @@ module Old_operation_schema_validation_settings_multiple_request_entry : sig
 
 Example: [block].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mitigation_action = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?mitigation_action:Old_operation_mitigation_action.t option -> unit -> t
+  val make : ?mitigation_action:Old_operation_mitigation_action.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -94,14 +93,13 @@ module Old_operation_schema_validation_settings_modify_request : sig
 
 Example: [block].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with mitigation_action = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?mitigation_action:Old_operation_mitigation_action.t option -> unit -> t
+  val make : ?mitigation_action:Old_operation_mitigation_action.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -46,7 +46,13 @@ module Custom_entry_update = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ~name ~pattern ?validator_ids ~enabled () =
-    { description; name; pattern; validator_ids; enabled }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name;
+      pattern;
+      validator_ids;
+      enabled;
+    }
 end
 
 module Custom_entry = struct

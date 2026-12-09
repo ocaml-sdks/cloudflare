@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [type] member of {!Ai_search_body_filters_with_key.t}. *)
-module Ai_search_body_filters_with_key_type : sig
+(** Type of the [type] member of {!Search_body_filters_with_key.t}. *)
+module Search_body_filters_with_key_type : sig
   type t =
     | Eq
     | Ne
@@ -25,8 +25,8 @@ module Ai_search_body_filters_with_key_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [value] member of {!Ai_search_body_filters_with_key.t}. *)
-module Ai_search_body_filters_with_key_value : sig
+(** Type of the [value] member of {!Search_body_filters_with_key.t}. *)
+module Search_body_filters_with_key_value : sig
   type t =
     | String of string
     | Number of float
@@ -37,12 +37,12 @@ module Ai_search_body_filters_with_key_value : sig
   (** JSON codec. *)
 end
 
-(** Type of the [filters] member of {!Ai_search_body_filters_with_filters.t}. *)
-module Ai_search_body_filters_with_key : sig
+(** Type of the [filters] member of {!Search_body_filters_with_filters.t}. *)
+module Search_body_filters_with_key : sig
   type t = {
     key : string;
-    type_ : Ai_search_body_filters_with_key_type.t;
-    value : Ai_search_body_filters_with_key_value.t;
+    type_ : Search_body_filters_with_key_type.t;
+    value : Search_body_filters_with_key_value.t;
   }
 
   val jsont : t Jsont.t
@@ -50,15 +50,15 @@ module Ai_search_body_filters_with_key : sig
 
   val make :
     key:string ->
-    type_:Ai_search_body_filters_with_key_type.t ->
-    value:Ai_search_body_filters_with_key_value.t ->
+    type_:Search_body_filters_with_key_type.t ->
+    value:Search_body_filters_with_key_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [type] member of {!Ai_search_body_filters_with_filters.t}. *)
-module Ai_search_body_filters_with_filters_type : sig
+(** Type of the [type] member of {!Search_body_filters_with_filters.t}. *)
+module Search_body_filters_with_filters_type : sig
   type t =
     | And
     | Or
@@ -74,29 +74,29 @@ module Ai_search_body_filters_with_filters_type : sig
   (** JSON codec. *)
 end
 
-(** An alternative of {!Ai_search_body_filters.t}. *)
-module Ai_search_body_filters_with_filters : sig
+(** An alternative of {!Search_body_filters.t}. *)
+module Search_body_filters_with_filters : sig
   type t = {
-    filters : Ai_search_body_filters_with_key.t list;
-    type_ : Ai_search_body_filters_with_filters_type.t;
+    filters : Search_body_filters_with_key.t list;
+    type_ : Search_body_filters_with_filters_type.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    filters:Ai_search_body_filters_with_key.t list ->
-    type_:Ai_search_body_filters_with_filters_type.t ->
+    filters:Search_body_filters_with_key.t list ->
+    type_:Search_body_filters_with_filters_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [filters] member of {!Ai_search_body.t}. *)
-module Ai_search_body_filters : sig
+module Search_body_filters : sig
   type t =
-    | With_key of Ai_search_body_filters_with_key.t
-    | With_filters of Ai_search_body_filters_with_filters.t
+    | With_key of Search_body_filters_with_key.t
+    | With_filters of Search_body_filters_with_filters.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -104,7 +104,7 @@ module Ai_search_body_filters : sig
 end
 
 (** Type of the [ranking_options] member of {!Ai_search_body.t}. *)
-module Ai_search_body_ranking_options : sig
+module Search_body_ranking_options : sig
   type t = { ranker : string option; score_threshold : float option }
 
   val jsont : t Jsont.t
@@ -115,7 +115,7 @@ module Ai_search_body_ranking_options : sig
 end
 
 (** Type of the [reranking] member of {!Ai_search_body.t}. *)
-module Ai_search_body_reranking : sig
+module Search_body_reranking : sig
   type t = { enabled : bool option; model : string option }
 
   val jsont : t Jsont.t
@@ -128,12 +128,12 @@ end
 (** Request body of {!val-ai_search}. *)
 module Ai_search_body : sig
   type t = {
-    filters : Ai_search_body_filters.t option;
+    filters : Search_body_filters.t option;
     max_num_results : int option;
     model : string option;
     query : string;
-    ranking_options : Ai_search_body_ranking_options.t option;
-    reranking : Ai_search_body_reranking.t option;
+    ranking_options : Search_body_ranking_options.t option;
+    reranking : Search_body_reranking.t option;
     rewrite_query : bool option;
     stream : bool option;
     system_prompt : string option;
@@ -143,12 +143,12 @@ module Ai_search_body : sig
   (** JSON codec. *)
 
   val make :
-    ?filters:Ai_search_body_filters.t ->
+    ?filters:Search_body_filters.t ->
     ?max_num_results:int ->
     ?model:string ->
     query:string ->
-    ?ranking_options:Ai_search_body_ranking_options.t ->
-    ?reranking:Ai_search_body_reranking.t ->
+    ?ranking_options:Search_body_ranking_options.t ->
+    ?reranking:Search_body_reranking.t ->
     ?rewrite_query:bool ->
     ?stream:bool ->
     ?system_prompt:string ->
@@ -157,8 +157,8 @@ module Ai_search_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [content] member of {!Ai_search_result_data_item.t}. *)
-module Ai_search_result_data_item_content_item : sig
+(** Type of the [content] member of {!Search_result_data_item.t}. *)
+module Search_result_data_item_content_item : sig
   type t = { text : string option; type_ : string option }
 
   val jsont : t Jsont.t
@@ -169,10 +169,10 @@ module Ai_search_result_data_item_content_item : sig
 end
 
 (** Type of the [data] member of {!Ai_search_result.t}. *)
-module Ai_search_result_data_item : sig
+module Search_result_data_item : sig
   type t = {
     attributes : Jsont.json option;
-    content : Ai_search_result_data_item_content_item.t list option;
+    content : Search_result_data_item_content_item.t list option;
     file_id : string option;
     filename : string option;
     score : float;
@@ -183,7 +183,7 @@ module Ai_search_result_data_item : sig
 
   val make :
     ?attributes:Jsont.json ->
-    ?content:Ai_search_result_data_item_content_item.t list ->
+    ?content:Search_result_data_item_content_item.t list ->
     ?file_id:string ->
     ?filename:string ->
     score:float ->
@@ -195,7 +195,7 @@ end
 (** Response of {!val-ai_search}. *)
 module Ai_search_result : sig
   type t = {
-    data : Ai_search_result_data_item.t list option;
+    data : Search_result_data_item.t list option;
     has_more : bool option;
     next_page : string option;
     object_ : string option;
@@ -207,7 +207,7 @@ module Ai_search_result : sig
   (** JSON codec. *)
 
   val make :
-    ?data:Ai_search_result_data_item.t list ->
+    ?data:Search_result_data_item.t list ->
     ?has_more:bool ->
     ?next_page:string ->
     ?object_:string ->
@@ -251,11 +251,11 @@ end
 (** Request body of {!val-search}. *)
 module Search_body : sig
   type t = {
-    filters : Ai_search_body_filters.t option;
+    filters : Search_body_filters.t option;
     max_num_results : int option;
     query : string;
-    ranking_options : Ai_search_body_ranking_options.t option;
-    reranking : Ai_search_body_reranking.t option;
+    ranking_options : Search_body_ranking_options.t option;
+    reranking : Search_body_reranking.t option;
     rewrite_query : bool option;
   }
 
@@ -263,11 +263,11 @@ module Search_body : sig
   (** JSON codec. *)
 
   val make :
-    ?filters:Ai_search_body_filters.t ->
+    ?filters:Search_body_filters.t ->
     ?max_num_results:int ->
     query:string ->
-    ?ranking_options:Ai_search_body_ranking_options.t ->
-    ?reranking:Ai_search_body_reranking.t ->
+    ?ranking_options:Search_body_ranking_options.t ->
+    ?reranking:Search_body_reranking.t ->
     ?rewrite_query:bool ->
     unit ->
     t
@@ -277,7 +277,7 @@ end
 (** Response of {!val-search}. *)
 module Search_result : sig
   type t = {
-    data : Ai_search_result_data_item.t list option;
+    data : Search_result_data_item.t list option;
     has_more : bool option;
     next_page : string option;
     object_ : string option;
@@ -288,7 +288,7 @@ module Search_result : sig
   (** JSON codec. *)
 
   val make :
-    ?data:Ai_search_result_data_item.t list ->
+    ?data:Search_result_data_item.t list ->
     ?has_more:bool ->
     ?next_page:string ->
     ?object_:string ->

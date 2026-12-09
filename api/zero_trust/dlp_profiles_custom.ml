@@ -668,10 +668,10 @@ module Custom_profile = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ai_context_enabled ~allowed_match_count ?confidence_threshold
+  let make ?ai_context_enabled ?(allowed_match_count = 0) ?confidence_threshold
       ?context_awareness ?created_at ?data_classes ?data_tags ?description
-      ?entries ~id ~name ~ocr_enabled ?sensitivity_levels ?shared_entries
-      ?updated_at () =
+      ?entries ~id ~name ?(ocr_enabled = false) ?sensitivity_levels
+      ?shared_entries ?updated_at () =
     {
       ai_context_enabled;
       allowed_match_count;
@@ -714,7 +714,12 @@ module New_custom_entry = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ~enabled ~name ~pattern () =
-    { description; enabled; name; pattern }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      enabled;
+      name;
+      pattern;
+    }
 end
 
 module New_word_list_entry = struct
@@ -881,11 +886,12 @@ module New_custom_profile = struct
     {
       ai_context_enabled;
       allowed_match_count;
-      confidence_threshold;
+      confidence_threshold =
+        Stdlib.Option.map Stdlib.Option.some confidence_threshold;
       context_awareness;
       data_classes;
       data_tags;
-      description;
+      description = Stdlib.Option.map Stdlib.Option.some description;
       entries;
       name;
       ocr_enabled;
@@ -1002,10 +1008,10 @@ module Profile_Custom = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ai_context_enabled ~allowed_match_count ?confidence_threshold
+  let make ?ai_context_enabled ?(allowed_match_count = 0) ?confidence_threshold
       ?context_awareness ?created_at ?data_classes ?data_tags ?description
-      ?entries ~id ~name ~ocr_enabled ?sensitivity_levels ?shared_entries
-      ?updated_at () =
+      ?entries ~id ~name ?(ocr_enabled = false) ?sensitivity_levels
+      ?shared_entries ?updated_at () =
     {
       ai_context_enabled;
       allowed_match_count;
@@ -1264,7 +1270,13 @@ module New_custom_entry_with_id = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ~enabled ~name ~pattern ~entry_id () =
-    { description; enabled; name; pattern; entry_id }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      enabled;
+      name;
+      pattern;
+      entry_id;
+    }
 end
 
 module Profile_entry_update = struct
@@ -1413,16 +1425,19 @@ module Custom_profile_update = struct
       ?ocr_enabled ?sensitivity_levels ?shared_entries () =
     {
       ai_context_enabled;
-      allowed_match_count;
-      confidence_threshold;
+      allowed_match_count =
+        Stdlib.Option.map Stdlib.Option.some allowed_match_count;
+      confidence_threshold =
+        Stdlib.Option.map Stdlib.Option.some confidence_threshold;
       context_awareness;
-      data_classes;
-      data_tags;
-      description;
-      entries;
+      data_classes = Stdlib.Option.map Stdlib.Option.some data_classes;
+      data_tags = Stdlib.Option.map Stdlib.Option.some data_tags;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      entries = Stdlib.Option.map Stdlib.Option.some entries;
       name;
       ocr_enabled;
-      sensitivity_levels;
+      sensitivity_levels =
+        Stdlib.Option.map Stdlib.Option.some sensitivity_levels;
       shared_entries;
     }
 end

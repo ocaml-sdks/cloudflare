@@ -59,8 +59,8 @@ module Bgp_filter_profile = struct
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_on ~description ?(id = "") ~match_action ?modified_on ~name
-      ~targets () =
+  let make ?created_on ?(description = "") ?(id = "") ~match_action ?modified_on
+      ~name ~targets () =
     { created_on; description; id; match_action; modified_on; name; targets }
 end
 

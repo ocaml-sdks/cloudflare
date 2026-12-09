@@ -153,7 +153,7 @@ module Global_result : sig
 end
 
 (** Type of the [include] parameter of {!val-global}. *)
-module Global_include_item : sig
+module Global_exclude_item : sig
   type t =
     | ADM1S
     | ASNS
@@ -205,8 +205,8 @@ val global :
   ?limit:int ->
   ?limit_per_group:float ->
   query:string ->
-  ?include_:Global_include_item.t list ->
-  ?exclude:Global_include_item.t list ->
+  ?include_:Global_exclude_item.t list ->
+  ?exclude:Global_exclude_item.t list ->
   ?format:Global_format.t ->
   unit ->
   Global_result.t Cloudflare_runtime.op

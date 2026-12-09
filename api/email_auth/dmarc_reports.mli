@@ -266,19 +266,19 @@ module Configure_dmarc_reports_request : sig
 
 Example: [true].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     skip_wizard : bool option option;
         (** Skip the DMARC setup wizard
 
 Example: [false].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with skip_wizard = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?enabled:bool option -> ?skip_wizard:bool option -> unit -> t
+  val make : ?enabled:bool -> ?skip_wizard:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

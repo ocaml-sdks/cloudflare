@@ -42,9 +42,12 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    kind : string;  (** The kind of the schema
+    kind : string;
+        (** The kind of the schema
 
-Example: [openapi_v3]. *)
+Example: [openapi_v3].
+
+Always ["openapi_v3"]: [make] sets it. *)
     name : string;
         (** A human-readable name for the schema
 
@@ -60,12 +63,7 @@ Example: [<schema file contents>]. *)
   (** JSON codec. *)
 
   val make :
-    kind:string ->
-    name:string ->
-    source:string ->
-    validation_enabled:bool ->
-    unit ->
-    t
+    name:string -> source:string -> validation_enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -2,15 +2,15 @@
 
 [@@@warning "-30"]
 
-module List_response_templates_item_source = struct
+module Create_response_source = struct
   type t = System | User | Other of string
 
   let of_string = function "system" -> System | "user" -> User | s -> Other s
   let to_string = function System -> "system" | User -> "user" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_response_templates_item_source" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_response_source" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module List_response_templates_item = struct
@@ -20,7 +20,7 @@ module List_response_templates_item = struct
     description : string option;
     id : string;
     name : string;
-    source : List_response_templates_item_source.t;
+    source : Create_response_source.t;
     updated_at : string option;
   }
 
@@ -38,7 +38,7 @@ module List_response_templates_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source" List_response_templates_item_source.jsont
+    |> Jsont.Object.mem "source" Create_response_source.jsont
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
@@ -97,7 +97,7 @@ module Create_response = struct
     description : string option;
     id : string;
     name : string;
-    source : List_response_templates_item_source.t;
+    source : Create_response_source.t;
     updated_at : string option;
   }
 
@@ -126,7 +126,7 @@ module Create_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source" List_response_templates_item_source.jsont
+    |> Jsont.Object.mem "source" Create_response_source.jsont
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
@@ -145,7 +145,7 @@ module Examples_response_templates_item = struct
     description : string option;
     id : string;
     name : string;
-    source : List_response_templates_item_source.t;
+    source : Create_response_source.t;
     updated_at : string option;
   }
 
@@ -174,7 +174,7 @@ module Examples_response_templates_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "source" List_response_templates_item_source.jsont
+    |> Jsont.Object.mem "source" Create_response_source.jsont
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
@@ -228,7 +228,12 @@ module Update_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?body ?category ?description ?name () =
-    { body; category; description; name }
+    {
+      body;
+      category;
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      name;
+    }
 end
 
 module Update_response = Create_response

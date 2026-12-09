@@ -41,7 +41,12 @@ module S3_source_schema = struct
         r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?endpoint ?region ~secret () = { endpoint; region; secret }
+  let make ?endpoint ?region ~secret () =
+    {
+      endpoint = Stdlib.Option.map Stdlib.Option.some endpoint;
+      region = Stdlib.Option.map Stdlib.Option.some region;
+      secret;
+    }
 end
 
 module Gcs_like_creds_schema = struct
@@ -111,7 +116,8 @@ module R2_source_schema = struct
         r.secret)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?jurisdiction ~secret () = { jurisdiction; secret }
+  let make ?jurisdiction ~secret () =
+    { jurisdiction = Stdlib.Option.map Stdlib.Option.some jurisdiction; secret }
 end
 
 module Source_job_schema = struct
@@ -179,7 +185,12 @@ module Source_job_schema = struct
     |> Jsont.Object.finish
 
   let make ~bucket ?keys ?path_prefix ~vendor () =
-    { bucket; keys; path_prefix; vendor }
+    {
+      bucket;
+      keys = Stdlib.Option.map Stdlib.Option.some keys;
+      path_prefix = Stdlib.Option.map Stdlib.Option.some path_prefix;
+      vendor;
+    }
 end
 
 module Connectivity_response_connectivity_status = struct
@@ -241,8 +252,13 @@ module R2_target_schema = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.vendor)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~bucket ?jurisdiction ~secret ~vendor () =
-    { bucket; jurisdiction; secret; vendor }
+  let make ~bucket ?jurisdiction ~secret () =
+    {
+      bucket;
+      jurisdiction = Stdlib.Option.map Stdlib.Option.some jurisdiction;
+      secret;
+      vendor = "r2";
+    }
 end
 
 let source ~account_id ~body () =

@@ -14,7 +14,7 @@ module Lifecycle_age_condition = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~max_age ~type_ () = { max_age; type_ }
+  let make ~max_age () = { max_age; type_ = "Age" }
 end
 
 module Lifecycle_rule_abort_multipart_uploads_transition = struct
@@ -71,7 +71,7 @@ module Lifecycle_date_condition = struct
   let make ?date () = { date }
 end
 
-module Lifecycle_rule_delete_objects_transition_condition = struct
+module Lifecycle_storage_transition_condition = struct
   type case =
     | Age of Lifecycle_age_condition_2.t
     | Date of Lifecycle_date_condition.t
@@ -98,7 +98,7 @@ module Lifecycle_rule_delete_objects_transition_condition = struct
         |> Jsont.Object.finish)
         ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
-    Jsont.Object.map ~kind:"Lifecycle_rule_delete_objects_transition_condition"
+    Jsont.Object.map ~kind:"Lifecycle_storage_transition_condition"
       (fun type_ -> { type_ })
     |> Jsont.Object.case_mem "type"
          (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
@@ -117,15 +117,13 @@ module Lifecycle_rule_delete_objects_transition_condition = struct
 end
 
 module Lifecycle_rule_delete_objects_transition = struct
-  type t = {
-    condition : Lifecycle_rule_delete_objects_transition_condition.t option;
-  }
+  type t = { condition : Lifecycle_storage_transition_condition.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Lifecycle_rule_delete_objects_transition"
       (fun condition -> { condition })
     |> Jsont.Object.mem "condition"
-         (Jsont.option Lifecycle_rule_delete_objects_transition_condition.jsont)
+         (Jsont.option Lifecycle_storage_transition_condition.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.condition)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -135,22 +133,21 @@ end
 
 module Lifecycle_storage_transition = struct
   type t = {
-    condition : Lifecycle_rule_delete_objects_transition_condition.t;
+    condition : Lifecycle_storage_transition_condition.t;
     storage_class : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Lifecycle_storage_transition"
       (fun condition storage_class -> { condition; storage_class })
-    |> Jsont.Object.mem "condition"
-         Lifecycle_rule_delete_objects_transition_condition.jsont
+    |> Jsont.Object.mem "condition" Lifecycle_storage_transition_condition.jsont
          ~enc:(fun (r : t) -> r.condition)
     |> Jsont.Object.mem "storageClass"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.storage_class)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~condition ~storage_class () = { condition; storage_class }
+  let make ~condition () = { condition; storage_class = "InfrequentAccess" }
 end
 
 module Lifecycle_rule = struct

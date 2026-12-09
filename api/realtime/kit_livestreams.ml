@@ -68,7 +68,8 @@ module Start_body = struct
          ~enc:(fun (r : t) -> r.video_config)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?name ?video_config () = { name; video_config }
+  let make ?name ?video_config () =
+    { name = Stdlib.Option.map Stdlib.Option.some name; video_config }
 end
 
 let list ~account_id ~app_id ?exclude_meetings ?per_page ?page_no ?status

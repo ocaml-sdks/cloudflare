@@ -82,7 +82,8 @@ module Exclude_split_tunnel_with_address_request = struct
          ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~address ?description () = { address; description }
+  let make ~address ?description () =
+    { address; description = Stdlib.Option.map Stdlib.Option.some description }
 end
 
 module Exclude_split_tunnel_with_host_request = struct
@@ -98,7 +99,8 @@ module Exclude_split_tunnel_with_host_request = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.host)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?description ~host () = { description; host }
+  let make ?description ~host () =
+    { description = Stdlib.Option.map Stdlib.Option.some description; host }
 end
 
 module Split_tunnel_request = struct

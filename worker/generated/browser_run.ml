@@ -1885,32 +1885,27 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder = struct
          ~enc:(fun (r : t) -> r.cert_chain_rfc9440_too_large)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~cert_verified ~cert_revoked ~cert_issuer_dn ~cert_subject_dn
-      ~cert_issuer_dnrfc2253 ~cert_subject_dnrfc2253 ~cert_issuer_dn_legacy
-      ~cert_subject_dn_legacy ~cert_serial ~cert_issuer_serial ~cert_ski
-      ~cert_issuer_ski ~cert_fingerprint_sha1 ~cert_fingerprint_sha256
-      ~cert_not_before ~cert_not_after ~cert_rfc9440 ~cert_rfc9440_too_large
-      ~cert_chain_rfc9440 ~cert_chain_rfc9440_too_large () =
+  let make ~cert_rfc9440_too_large ~cert_chain_rfc9440_too_large () =
     {
-      cert_verified;
-      cert_revoked;
-      cert_issuer_dn;
-      cert_subject_dn;
-      cert_issuer_dnrfc2253;
-      cert_subject_dnrfc2253;
-      cert_issuer_dn_legacy;
-      cert_subject_dn_legacy;
-      cert_serial;
-      cert_issuer_serial;
-      cert_ski;
-      cert_issuer_ski;
-      cert_fingerprint_sha1;
-      cert_fingerprint_sha256;
-      cert_not_before;
-      cert_not_after;
-      cert_rfc9440;
+      cert_verified = "NONE";
+      cert_revoked = "0";
+      cert_issuer_dn = "";
+      cert_subject_dn = "";
+      cert_issuer_dnrfc2253 = "";
+      cert_subject_dnrfc2253 = "";
+      cert_issuer_dn_legacy = "";
+      cert_subject_dn_legacy = "";
+      cert_serial = "";
+      cert_issuer_serial = "";
+      cert_ski = "";
+      cert_issuer_ski = "";
+      cert_fingerprint_sha1 = "";
+      cert_fingerprint_sha256 = "";
+      cert_not_before = "";
+      cert_not_after = "";
+      cert_rfc9440 = "";
       cert_rfc9440_too_large;
-      cert_chain_rfc9440;
+      cert_chain_rfc9440 = "";
       cert_chain_rfc9440_too_large;
     }
 end
@@ -5438,7 +5433,7 @@ module Connection_guardrails = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode () = { mode }
+  let make () = { mode = "readonly" }
 end
 
 module Live_view_options = struct

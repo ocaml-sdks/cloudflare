@@ -1322,12 +1322,14 @@ module Target_constraint = struct
     Jsont.Object.map ~kind:"Target_constraint" (fun operator value ->
         { operator; value })
     |> Jsont.Object.mem "operator" Target_constraint_operator.jsont
-         ~enc:(fun (r : t) -> r.operator)
+         ~dec_absent:Target_constraint_operator.Contains ~enc:(fun (r : t) ->
+           r.operator)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~operator ~value () = { operator; value }
+  let make ?(operator = Target_constraint_operator.Contains) ~value () =
+    { operator; value }
 end
 
 module Target = struct
@@ -1399,16 +1401,18 @@ module Page_rule = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
-    |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient 0 Jsont.int)
-         ~dec_absent:0 ~enc:(fun (r : t) -> r.priority)
-    |> Jsont.Object.mem "status" Status.jsont ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "priority" (Cloudflare_runtime.lenient 1 Jsont.int)
+         ~dec_absent:1 ~enc:(fun (r : t) -> r.priority)
+    |> Jsont.Object.mem "status" Status.jsont ~dec_absent:Status.Disabled
+         ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "targets"
          (Cloudflare_runtime.lenient [] (Jsont.list Target.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.targets)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~actions ?created_on ~id ?modified_on ~priority ~status ~targets () =
+  let make ~actions ?created_on ~id ?modified_on ?(priority = 1)
+      ?(status = Status.Disabled) ~targets () =
     { actions; created_on; id; modified_on; priority; status; targets }
 end
 

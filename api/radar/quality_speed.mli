@@ -25,7 +25,7 @@ module Histogram_result_histogram_0 : sig
 end
 
 (** Data source for annotations. *)
-module Histogram_result_meta_confidence_info_annotations_item_data_source : sig
+module Summary_result_meta_confidence_info_annotations_item_data_source : sig
   type t =
     | ALL
     | AI_BOTS
@@ -65,7 +65,7 @@ module Histogram_result_meta_confidence_info_annotations_item_data_source : sig
 end
 
 (** Event type for annotations. *)
-module Histogram_result_meta_confidence_info_annotations_item_event_type : sig
+module Summary_result_meta_confidence_info_annotations_item_event_type : sig
   type t =
     | GENERAL
     | OUTAGE
@@ -85,15 +85,15 @@ module Histogram_result_meta_confidence_info_annotations_item_event_type : sig
 end
 
 (** Annotation associated with the result (e.g. outage or other type of event). *)
-module Histogram_result_meta_confidence_info_annotations_item : sig
+module Summary_result_meta_confidence_info_annotations_item : sig
   type t = {
     data_source :
-      Histogram_result_meta_confidence_info_annotations_item_data_source.t;
+      Summary_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
     end_date : Ptime.t option;
     event_type :
-      Histogram_result_meta_confidence_info_annotations_item_event_type.t;
+      Summary_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
@@ -107,11 +107,10 @@ module Histogram_result_meta_confidence_info_annotations_item : sig
 
   val make :
     data_source:
-      Histogram_result_meta_confidence_info_annotations_item_data_source.t ->
+      Summary_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
     ?end_date:Ptime.t ->
-    event_type:
-      Histogram_result_meta_confidence_info_annotations_item_event_type.t ->
+    event_type:Summary_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
     ?start_date:Ptime.t ->
@@ -122,9 +121,9 @@ module Histogram_result_meta_confidence_info_annotations_item : sig
 end
 
 (** Type of the [confidenceInfo] member of {!Histogram_result_meta.t}. *)
-module Histogram_result_meta_confidence_info : sig
+module Summary_result_meta_confidence_info : sig
   type t = {
-    annotations : Histogram_result_meta_confidence_info_annotations_item.t list;
+    annotations : Summary_result_meta_confidence_info_annotations_item.t list;
     level : int;
         (** Provides an indication of how much confidence Cloudflare has in the data. *)
   }
@@ -133,7 +132,7 @@ module Histogram_result_meta_confidence_info : sig
   (** JSON codec. *)
 
   val make :
-    annotations:Histogram_result_meta_confidence_info_annotations_item.t list ->
+    annotations:Summary_result_meta_confidence_info_annotations_item.t list ->
     level:int ->
     unit ->
     t
@@ -141,7 +140,7 @@ module Histogram_result_meta_confidence_info : sig
 end
 
 (** Type of the [dateRange] member of {!Histogram_result_meta.t}. *)
-module Histogram_result_meta_date_range_item : sig
+module Summary_result_meta_date_range_item : sig
   type t = {
     end_time : Ptime.t option;
         (** Adjusted end of date range.
@@ -161,7 +160,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-module Histogram_result_meta_normalization : sig
+module Summary_result_meta_normalization : sig
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -184,7 +183,7 @@ module Histogram_result_meta_normalization : sig
 end
 
 (** Type of the [units] member of {!Histogram_result_meta.t}. *)
-module Histogram_result_meta_units_item : sig
+module Summary_result_meta_units_item : sig
   type t = {
     name : string;  (** Example: [*]. *)
     value : string;  (** Example: [requests]. *)
@@ -201,13 +200,13 @@ end
 module Histogram_result_meta : sig
   type t = {
     bucket_size : int;  (** The width for every bucket in the histogram. *)
-    confidence_info : Histogram_result_meta_confidence_info.t;
-    date_range : Histogram_result_meta_date_range_item.t list;
+    confidence_info : Summary_result_meta_confidence_info.t;
+    date_range : Summary_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
-    normalization : Histogram_result_meta_normalization.t;
+    normalization : Summary_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     total_tests : int list;
-    units : Histogram_result_meta_units_item.t list;
+    units : Summary_result_meta_units_item.t list;
         (** Measurement units for the results. *)
   }
 
@@ -216,12 +215,12 @@ module Histogram_result_meta : sig
 
   val make :
     bucket_size:int ->
-    confidence_info:Histogram_result_meta_confidence_info.t ->
-    date_range:Histogram_result_meta_date_range_item.t list ->
+    confidence_info:Summary_result_meta_confidence_info.t ->
+    date_range:Summary_result_meta_date_range_item.t list ->
     ?last_updated:Ptime.t ->
-    normalization:Histogram_result_meta_normalization.t ->
+    normalization:Summary_result_meta_normalization.t ->
     total_tests:int list ->
-    units:Histogram_result_meta_units_item.t list ->
+    units:Summary_result_meta_units_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -283,12 +282,12 @@ end
 (** Metadata for the results. *)
 module Summary_result_meta : sig
   type t = {
-    confidence_info : Histogram_result_meta_confidence_info.t;
-    date_range : Histogram_result_meta_date_range_item.t list;
+    confidence_info : Summary_result_meta_confidence_info.t;
+    date_range : Summary_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
-    normalization : Histogram_result_meta_normalization.t;
+    normalization : Summary_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-    units : Histogram_result_meta_units_item.t list;
+    units : Summary_result_meta_units_item.t list;
         (** Measurement units for the results. *)
   }
 
@@ -296,11 +295,11 @@ module Summary_result_meta : sig
   (** JSON codec. *)
 
   val make :
-    confidence_info:Histogram_result_meta_confidence_info.t ->
-    date_range:Histogram_result_meta_date_range_item.t list ->
+    confidence_info:Summary_result_meta_confidence_info.t ->
+    date_range:Summary_result_meta_date_range_item.t list ->
     ?last_updated:Ptime.t ->
-    normalization:Histogram_result_meta_normalization.t ->
-    units:Histogram_result_meta_units_item.t list ->
+    normalization:Summary_result_meta_normalization.t ->
+    units:Summary_result_meta_units_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

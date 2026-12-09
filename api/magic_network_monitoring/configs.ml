@@ -32,7 +32,7 @@ module Mnm_config = struct
       (fun default_sampling name router_ips warp_devices ->
         { default_sampling; name; router_ips; warp_devices })
     |> Jsont.Object.mem "default_sampling"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         (Cloudflare_runtime.lenient 1. Jsont.number) ~dec_absent:1.
          ~enc:(fun (r : t) -> r.default_sampling)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -47,7 +47,7 @@ module Mnm_config = struct
          ~enc:(fun (r : t) -> r.warp_devices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~default_sampling ~name ~router_ips ~warp_devices () =
+  let make ?(default_sampling = 1.) ~name ~router_ips ~warp_devices () =
     { default_sampling; name; router_ips; warp_devices }
 end
 
@@ -64,7 +64,7 @@ module Create_body = struct
       (fun default_sampling name router_ips warp_devices ->
         { default_sampling; name; router_ips; warp_devices })
     |> Jsont.Object.mem "default_sampling"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         (Cloudflare_runtime.lenient 1. Jsont.number) ~dec_absent:1.
          ~enc:(fun (r : t) -> r.default_sampling)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -78,7 +78,7 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.warp_devices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~default_sampling ~name ?router_ips ?warp_devices () =
+  let make ?(default_sampling = 1.) ~name ?router_ips ?warp_devices () =
     { default_sampling; name; router_ips; warp_devices }
 end
 

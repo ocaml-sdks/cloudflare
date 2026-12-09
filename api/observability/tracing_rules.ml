@@ -44,8 +44,14 @@ module Get_result_rules_item = struct
          ~enc:(fun (r : t) -> r.expression)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~action ~action_parameters ~description ~enabled ~expression () =
-    { action; action_parameters; description; enabled; expression }
+  let make ~action_parameters ~description ~enabled ~expression () =
+    {
+      action = "set_trace_settings";
+      action_parameters;
+      description;
+      enabled;
+      expression;
+    }
 end
 
 module Get_result = struct

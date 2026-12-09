@@ -495,8 +495,8 @@ module Export_body = struct
          ~enc:(fun (r : t) -> r.output_format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?current_bookmark ?dump_options ~output_format () =
-    { current_bookmark; dump_options; output_format }
+  let make ?current_bookmark ?dump_options () =
+    { current_bookmark; dump_options; output_format = "polling" }
 end
 
 module Export_result_result = struct

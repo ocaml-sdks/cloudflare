@@ -13,7 +13,10 @@ module Ppu_agreement : sig
     publisher_id : string;
         (** Identifier of the publisher the offer is made to. *)
     publisher_name : string;  (** Display name of the publisher. *)
-    status : string;  (** Open offers are proposed. *)
+    status : string;
+        (** Open offers are proposed.
+
+Always ["proposed"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -24,7 +27,6 @@ module Ppu_agreement : sig
     ?price_usd_microcents:int64 ->
     publisher_id:string ->
     publisher_name:string ->
-    status:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -47,7 +49,7 @@ module Ppu_agreement_request : sig
     price_usd_microcents : int64 option option;
         (** Offered price per use in USD microcents. Omit it or send null when no price is agreed yet.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with price_usd_microcents = Some None }]. *)
     publisher_id : string;
         (** Identifier of the publisher the offer is made to. *)
   }
@@ -55,8 +57,7 @@ module Ppu_agreement_request : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?price_usd_microcents:int64 option -> publisher_id:string -> unit -> t
+  val make : ?price_usd_microcents:int64 -> publisher_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

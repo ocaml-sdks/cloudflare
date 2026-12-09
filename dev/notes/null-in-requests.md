@@ -43,9 +43,11 @@ the other way: `null` and an absent member both decode to `None`.
 
 Option 2, restricted: in any type reachable from a request body, a member
 that is optional, nullable and not set by the server (`readOnly`) is
-`'a option option` (`Cloudflare_runtime.nullable`); `make` takes
-`?x:'a option` (`~x:(Some v)` sets it, `~x:None` sends `null`, leaving it
-out omits it). Response-only types keep `'a option`.
+`'a option option` (`Cloudflare_runtime.nullable`). `make` first took
+`?x:'a option` (`~x:(Some v)` set it, `~x:None` sent `null`); since
+openapi-gen 4719370 it takes `?x:'a`, the common case, and `null` is sent
+by updating the record, `{ (make ...) with x = Some None }`.
+Response-only types keep `'a option`.
 
 Measured on the generator's types (with overrides): 491 such members in
 request-only types, 191 in types also received (81 types, about 57

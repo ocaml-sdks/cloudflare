@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Bulk_create_body_item_screenshots_resolutions_item = struct
+module Create_body_screenshots_resolutions_item = struct
   type t = Desktop | Mobile | Tablet | Other of string
 
   let of_string = function
@@ -18,11 +18,11 @@ module Bulk_create_body_item_screenshots_resolutions_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bulk_create_body_item_screenshots_resolutions_item"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_body_screenshots_resolutions_item" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Bulk_create_body_item_visibility = struct
+module Create_body_visibility = struct
   type t = Public | Unlisted | Other of string
 
   let of_string = function
@@ -36,8 +36,8 @@ module Bulk_create_body_item_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bulk_create_body_item_visibility" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_body_visibility" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Bulk_create_body_item = struct
@@ -47,9 +47,9 @@ module Bulk_create_body_item = struct
     customagent : string option;
     referer : string option;
     screenshots_resolutions :
-      Bulk_create_body_item_screenshots_resolutions_item.t list option;
+      Create_body_screenshots_resolutions_item.t list option;
     url : string;
-    visibility : Bulk_create_body_item_visibility.t option;
+    visibility : Create_body_visibility.t option;
   }
 
   let jsont =
@@ -87,13 +87,12 @@ module Bulk_create_body_item = struct
          ~enc:(fun (r : t) -> r.referer)
     |> Jsont.Object.mem "screenshotsResolutions"
          (Jsont.option
-            (Jsont.list Bulk_create_body_item_screenshots_resolutions_item.jsont))
+            (Jsont.list Create_body_screenshots_resolutions_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.screenshots_resolutions)
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "visibility"
-         (Jsont.option Bulk_create_body_item_visibility.jsont)
+    |> Jsont.Object.mem "visibility" (Jsont.option Create_body_visibility.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -111,11 +110,11 @@ module Bulk_create_body_item = struct
     }
 end
 
-module Bulk_create_response_item_options = struct
+module Create_response_options = struct
   type t = { useragent : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_create_response_item_options" (fun useragent ->
+    Jsont.Object.map ~kind:"Create_response_options" (fun useragent ->
         { useragent })
     |> Jsont.Object.mem "useragent" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -125,7 +124,7 @@ module Bulk_create_response_item_options = struct
   let make ?useragent () = { useragent }
 end
 
-module Bulk_create_response_item_visibility = struct
+module Create_response_visibility = struct
   type t = Public | Unlisted | Other of string
 
   let of_string = function
@@ -139,18 +138,18 @@ module Bulk_create_response_item_visibility = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bulk_create_response_item_visibility" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Create_response_visibility" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Bulk_create_response_item = struct
   type t = {
     api : string;
-    options : Bulk_create_response_item_options.t option;
+    options : Create_response_options.t option;
     result : string;
     url : string;
     uuid : string;
-    visibility : Bulk_create_response_item_visibility.t;
+    visibility : Create_response_visibility.t;
   }
 
   let jsont =
@@ -159,8 +158,7 @@ module Bulk_create_response_item = struct
         { api; options; result; url; uuid; visibility })
     |> Jsont.Object.mem "api" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.api)
-    |> Jsont.Object.mem "options"
-         (Jsont.option Bulk_create_response_item_options.jsont)
+    |> Jsont.Object.mem "options" (Jsont.option Create_response_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.mem "result" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -169,7 +167,7 @@ module Bulk_create_response_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.mem "visibility" Bulk_create_response_item_visibility.jsont
+    |> Jsont.Object.mem "visibility" Create_response_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -762,15 +760,14 @@ module Get_response_data_requests_item_request_initiator = struct
   let make ~host ~type_ ~url () = { host; type_; url }
 end
 
-module
-  Get_response_data_requests_item_request_redirect_response_security_headers_item =
+module Get_response_data_requests_item_response_response_security_headers_item =
 struct
   type t = { name : string; value : string }
 
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Get_response_data_requests_item_request_redirect_response_security_headers_item"
+        "Get_response_data_requests_item_response_response_security_headers_item"
       (fun name value -> { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -790,8 +787,7 @@ module Get_response_data_requests_item_request_redirect_response = struct
     remote_ip_address : string;
     remote_port : float;
     security_headers :
-      Get_response_data_requests_item_request_redirect_response_security_headers_item
-      .t
+      Get_response_data_requests_item_response_response_security_headers_item.t
       list;
     security_state : string;
     status : float;
@@ -846,7 +842,7 @@ module Get_response_data_requests_item_request_redirect_response = struct
     |> Jsont.Object.mem "securityHeaders"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Get_response_data_requests_item_request_redirect_response_security_headers_item
+               Get_response_data_requests_item_response_response_security_headers_item
                .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.security_headers)
@@ -1225,7 +1221,7 @@ module Get_response_data_requests_item_requests_item = struct
     }
 end
 
-module Get_response_data_requests_item_response_asn = struct
+module Get_response_stats_ip_stats_item_asn = struct
   type t = {
     asn : string;
     country : string;
@@ -1236,7 +1232,7 @@ module Get_response_data_requests_item_response_asn = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_data_requests_item_response_asn"
+    Jsont.Object.map ~kind:"Get_response_stats_ip_stats_item_asn"
       (fun asn country description ip name org ->
         { asn; country; description; ip; name; org })
     |> Jsont.Object.mem "asn" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1413,8 +1409,7 @@ module Get_response_data_requests_item_response_response = struct
     security_details :
       Get_response_data_requests_item_response_response_security_details.t;
     security_headers :
-      Get_response_data_requests_item_request_redirect_response_security_headers_item
-      .t
+      Get_response_data_requests_item_response_response_security_headers_item.t
       list;
     security_state : string;
     status : float;
@@ -1473,7 +1468,7 @@ module Get_response_data_requests_item_response_response = struct
     |> Jsont.Object.mem "securityHeaders"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Get_response_data_requests_item_request_redirect_response_security_headers_item
+               Get_response_data_requests_item_response_response_security_headers_item
                .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.security_headers)
@@ -1510,7 +1505,7 @@ end
 
 module Get_response_data_requests_item_response = struct
   type t = {
-    asn : Get_response_data_requests_item_response_asn.t;
+    asn : Get_response_stats_ip_stats_item_asn.t;
     content_available : bool option;
     data_length : float;
     encoded_data_length : float;
@@ -1551,7 +1546,7 @@ module Get_response_data_requests_item_response = struct
           size;
           type_;
         })
-    |> Jsont.Object.mem "asn" Get_response_data_requests_item_response_asn.jsont
+    |> Jsont.Object.mem "asn" Get_response_stats_ip_stats_item_asn.jsont
          ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "contentAvailable" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1801,14 +1796,14 @@ module Get_response_lists = struct
 end
 
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_finding =
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_finding =
 struct
   type t = { outcome : string; summary : string }
 
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_finding"
+        "Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_finding"
       (fun outcome summary -> { outcome; summary })
     |> Jsont.Object.mem "outcome" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.outcome)
@@ -1820,14 +1815,14 @@ struct
 end
 
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_request =
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_request =
 struct
   type t = { headers : Jsont.json option; method_ : string; url : string }
 
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_request"
+        "Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_request"
       (fun headers method_ url -> { headers; method_; url })
     |> Jsont.Object.mem "headers" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1842,7 +1837,7 @@ struct
 end
 
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_response =
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_response =
 struct
   type t = {
     body_preview : string option;
@@ -1856,7 +1851,7 @@ struct
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_response"
+        "Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_response"
       (fun body_preview body_size headers redirected_to status status_text ->
         { body_preview; body_size; headers; redirected_to; status; status_text })
     |> Jsont.Object.mem "bodyPreview" (Jsont.option Jsont.string)
@@ -1884,21 +1879,21 @@ struct
 end
 
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item =
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item =
 struct
   type t = {
     action : string;
     finding :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_finding
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_finding
       .t
       option;
     label : string;
     request :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_request
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_request
       .t
       option;
     response :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_response
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_response
       .t
       option;
   }
@@ -1906,14 +1901,14 @@ struct
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item"
+        "Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item"
       (fun action finding label request response ->
         { action; finding; label; request; response })
     |> Jsont.Object.mem "action" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "finding"
          (Jsont.option
-            Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_finding
+            Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_finding
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.finding)
@@ -1921,13 +1916,13 @@ struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.label)
     |> Jsont.Object.mem "request"
          (Jsont.option
-            Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_request
+            Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_request
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.request)
     |> Jsont.Object.mem "response"
          (Jsont.option
-            Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_response
+            Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_response
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response)
@@ -1938,14 +1933,14 @@ struct
 end
 
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref =
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref =
 struct
   type t = { code : string; params : Jsont.json option }
 
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref"
+        "Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref"
       (fun code params -> { code; params })
     |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
@@ -1958,19 +1953,19 @@ struct
 end
 
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals =
+  Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap =
 struct
   type t = {
     details : Jsont.json option;
     duration_ms : float option;
     evidence :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
       .t
       list
       option;
     message : string option;
     message_ref :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
       .t
       option;
     status : string;
@@ -1979,7 +1974,7 @@ struct
   let jsont =
     Jsont.Object.map
       ~kind:
-        "Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals"
+        "Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap"
       (fun details duration_ms evidence message message_ref status ->
         { details; duration_ms; evidence; message; message_ref; status })
     |> Jsont.Object.mem "details" (Jsont.option Jsont.json)
@@ -1991,7 +1986,7 @@ struct
     |> Jsont.Object.mem "evidence"
          (Jsont.option
             (Jsont.list
-               Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+               Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
                .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.evidence)
@@ -2000,7 +1995,7 @@ struct
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "messageRef"
          (Jsont.option
-            Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+            Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_ref)
@@ -2012,20 +2007,18 @@ struct
     { details; duration_ms; evidence; message; message_ref; status }
 end
 
-module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth =
-struct
+module Get_response_meta_processors_agent_readiness_checks_commerce_acp = struct
   type t = {
     details : Jsont.json option;
     duration_ms : float option;
     evidence :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
       .t
       list
       option;
     message : string option;
     message_ref :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
       .t
       option;
     status : string;
@@ -2033,8 +2026,7 @@ struct
 
   let jsont =
     Jsont.Object.map
-      ~kind:
-        "Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth"
+      ~kind:"Get_response_meta_processors_agent_readiness_checks_commerce_acp"
       (fun details duration_ms evidence message message_ref status ->
         { details; duration_ms; evidence; message; message_ref; status })
     |> Jsont.Object.mem "details" (Jsont.option Jsont.json)
@@ -2046,7 +2038,7 @@ struct
     |> Jsont.Object.mem "evidence"
          (Jsont.option
             (Jsont.list
-               Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+               Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
                .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.evidence)
@@ -2055,7 +2047,7 @@ struct
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "messageRef"
          (Jsont.option
-            Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+            Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_ref)
@@ -2071,14 +2063,13 @@ module Get_response_meta_processors_agent_readiness_checks_bot_access_control =
 struct
   type t = {
     content_signals :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t;
     robots_txt_ai_rules :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t;
     web_bot_auth :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
   }
 
   let jsont =
@@ -2088,14 +2079,14 @@ struct
       (fun content_signals robots_txt_ai_rules web_bot_auth ->
         { content_signals; robots_txt_ai_rules; web_bot_auth })
     |> Jsont.Object.mem "contentSignals"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+         Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
          .jsont ~enc:(fun (r : t) -> r.content_signals)
     |> Jsont.Object.mem "robotsTxtAiRules"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+         Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
          .jsont ~enc:(fun (r : t) -> r.robots_txt_ai_rules)
     |> Jsont.Object.mem "webBotAuth"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.web_bot_auth)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.web_bot_auth)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~content_signals ~robots_txt_ai_rules ~web_bot_auth () =
@@ -2104,21 +2095,11 @@ end
 
 module Get_response_meta_processors_agent_readiness_checks_commerce = struct
   type t = {
-    acp :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    ap2 :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    mpp :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    ucp :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    x402 :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+    acp : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    ap2 : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    mpp : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    ucp : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    x402 : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
   }
 
   let jsont =
@@ -2126,20 +2107,20 @@ module Get_response_meta_processors_agent_readiness_checks_commerce = struct
       ~kind:"Get_response_meta_processors_agent_readiness_checks_commerce"
       (fun acp ap2 mpp ucp x402 -> { acp; ap2; mpp; ucp; x402 })
     |> Jsont.Object.mem "acp"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.acp)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.acp)
     |> Jsont.Object.mem "ap2"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.ap2)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.ap2)
     |> Jsont.Object.mem "mpp"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.mpp)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.mpp)
     |> Jsont.Object.mem "ucp"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.ucp)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.ucp)
     |> Jsont.Object.mem "x402"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.x402)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.x402)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~acp ~ap2 ~mpp ~ucp ~x402 () = { acp; ap2; mpp; ucp; x402 }
@@ -2149,8 +2130,7 @@ module Get_response_meta_processors_agent_readiness_checks_content_accessibility
 struct
   type t = {
     markdown_negotiation :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
   }
 
   let jsont =
@@ -2159,8 +2139,8 @@ struct
         "Get_response_meta_processors_agent_readiness_checks_content_accessibility"
       (fun markdown_negotiation -> { markdown_negotiation })
     |> Jsont.Object.mem "markdownNegotiation"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.markdown_negotiation)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.markdown_negotiation)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~markdown_negotiation () = { markdown_negotiation }
@@ -2170,16 +2150,14 @@ module Get_response_meta_processors_agent_readiness_checks_discoverability =
 struct
   type t = {
     dns_aid :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     link_headers :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     robots_txt :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t;
     sitemap :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t;
   }
 
@@ -2190,16 +2168,16 @@ struct
       (fun dns_aid link_headers robots_txt sitemap ->
         { dns_aid; link_headers; robots_txt; sitemap })
     |> Jsont.Object.mem "dnsAid"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.dns_aid)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.dns_aid)
     |> Jsont.Object.mem "linkHeaders"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.link_headers)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.link_headers)
     |> Jsont.Object.mem "robotsTxt"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+         Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
          .jsont ~enc:(fun (r : t) -> r.robots_txt)
     |> Jsont.Object.mem "sitemap"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+         Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
          .jsont ~enc:(fun (r : t) -> r.sitemap)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -2213,13 +2191,13 @@ struct
     details : Jsont.json option;
     duration_ms : float option;
     evidence :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
       .t
       list
       option;
     message : string option;
     message_ref :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
       .t
       option;
     status : string;
@@ -2240,7 +2218,7 @@ struct
     |> Jsont.Object.mem "evidence"
          (Jsont.option
             (Jsont.list
-               Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+               Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
                .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.evidence)
@@ -2249,7 +2227,7 @@ struct
          ~enc:(fun (r : t) -> r.message)
     |> Jsont.Object.mem "messageRef"
          (Jsont.option
-            Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+            Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
             .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_ref)
@@ -2264,32 +2242,22 @@ end
 module Get_response_meta_processors_agent_readiness_checks_discovery = struct
   type t = {
     a2a_agent_card :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     agent_skills :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     api_catalog :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    ard :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    ard : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     auth_md :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     mcp_server_card :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     oauth_discovery :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     oauth_protected_resource :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     personal_agent_protocol :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     web_mcp :
       Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp.t;
   }
@@ -2322,32 +2290,32 @@ module Get_response_meta_processors_agent_readiness_checks_discovery = struct
           web_mcp;
         })
     |> Jsont.Object.mem "a2aAgentCard"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.a2a_agent_card)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.a2a_agent_card)
     |> Jsont.Object.mem "agentSkills"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.agent_skills)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.agent_skills)
     |> Jsont.Object.mem "apiCatalog"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.api_catalog)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.api_catalog)
     |> Jsont.Object.mem "ard"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.ard)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.ard)
     |> Jsont.Object.mem "authMd"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.auth_md)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.auth_md)
     |> Jsont.Object.mem "mcpServerCard"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.mcp_server_card)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.mcp_server_card)
     |> Jsont.Object.mem "oauthDiscovery"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.oauth_discovery)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.oauth_discovery)
     |> Jsont.Object.mem "oauthProtectedResource"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.oauth_protected_resource)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.oauth_protected_resource)
     |> Jsont.Object.mem "personalAgentProtocol"
-         Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-         .jsont ~enc:(fun (r : t) -> r.personal_agent_protocol)
+         Get_response_meta_processors_agent_readiness_checks_commerce_acp.jsont
+         ~enc:(fun (r : t) -> r.personal_agent_protocol)
     |> Jsont.Object.mem "webMcp"
          Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp
          .jsont ~enc:(fun (r : t) -> r.web_mcp)
@@ -2659,7 +2627,7 @@ module Get_response_meta_processors_domain_categories = struct
   let make ~data () = { data }
 end
 
-module Get_response_meta_processors_geoip_data_item_geoip = struct
+module Get_response_stats_ip_stats_item_geoip = struct
   type t = {
     city : string;
     country : string;
@@ -2669,7 +2637,7 @@ module Get_response_meta_processors_geoip_data_item_geoip = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response_meta_processors_geoip_data_item_geoip"
+    Jsont.Object.map ~kind:"Get_response_stats_ip_stats_item_geoip"
       (fun city country country_name ll region ->
         { city; country; country_name; ll; region })
     |> Jsont.Object.mem "city" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -2692,16 +2660,12 @@ module Get_response_meta_processors_geoip_data_item_geoip = struct
 end
 
 module Get_response_meta_processors_geoip_data_item = struct
-  type t = {
-    geoip : Get_response_meta_processors_geoip_data_item_geoip.t;
-    ip : string;
-  }
+  type t = { geoip : Get_response_stats_ip_stats_item_geoip.t; ip : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_response_meta_processors_geoip_data_item"
       (fun geoip ip -> { geoip; ip })
-    |> Jsont.Object.mem "geoip"
-         Get_response_meta_processors_geoip_data_item_geoip.jsont
+    |> Jsont.Object.mem "geoip" Get_response_stats_ip_stats_item_geoip.jsont
          ~enc:(fun (r : t) -> r.geoip)
     |> Jsont.Object.mem "ip" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.ip)
@@ -2889,13 +2853,12 @@ module Get_response_meta_processors_robots_txt = struct
   let make ~data () = { data }
 end
 
-module Get_response_meta_processors_url_categories_data_item_content_item =
-struct
+module Get_response_meta_processors_url_categories_data_item_risks_item = struct
   type t = { id : float; name : string; super_category_id : float }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Get_response_meta_processors_url_categories_data_item_content_item"
+      ~kind:"Get_response_meta_processors_url_categories_data_item_risks_item"
       (fun id name super_category_id -> { id; name; super_category_id })
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
@@ -2912,10 +2875,10 @@ end
 module Get_response_meta_processors_url_categories_data_item_inherited = struct
   type t = {
     content :
-      Get_response_meta_processors_url_categories_data_item_content_item.t list;
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list;
     from : string;
     risks :
-      Get_response_meta_processors_url_categories_data_item_content_item.t list;
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list;
   }
 
   let jsont =
@@ -2925,7 +2888,7 @@ module Get_response_meta_processors_url_categories_data_item_inherited = struct
     |> Jsont.Object.mem "content"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Get_response_meta_processors_url_categories_data_item_content_item
+               Get_response_meta_processors_url_categories_data_item_risks_item
                .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.content)
@@ -2934,7 +2897,7 @@ module Get_response_meta_processors_url_categories_data_item_inherited = struct
     |> Jsont.Object.mem "risks"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Get_response_meta_processors_url_categories_data_item_content_item
+               Get_response_meta_processors_url_categories_data_item_risks_item
                .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.risks)
@@ -2946,12 +2909,12 @@ end
 module Get_response_meta_processors_url_categories_data_item = struct
   type t = {
     content :
-      Get_response_meta_processors_url_categories_data_item_content_item.t list;
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list;
     inherited :
       Get_response_meta_processors_url_categories_data_item_inherited.t;
     name : string;
     risks :
-      Get_response_meta_processors_url_categories_data_item_content_item.t list;
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list;
   }
 
   let jsont =
@@ -2961,7 +2924,7 @@ module Get_response_meta_processors_url_categories_data_item = struct
     |> Jsont.Object.mem "content"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Get_response_meta_processors_url_categories_data_item_content_item
+               Get_response_meta_processors_url_categories_data_item_risks_item
                .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.content)
@@ -2973,7 +2936,7 @@ module Get_response_meta_processors_url_categories_data_item = struct
     |> Jsont.Object.mem "risks"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Get_response_meta_processors_url_categories_data_item_content_item
+               Get_response_meta_processors_url_categories_data_item_risks_item
                .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.risks)
@@ -3457,12 +3420,12 @@ end
 
 module Get_response_stats_ip_stats_item = struct
   type t = {
-    asn : Get_response_data_requests_item_response_asn.t;
+    asn : Get_response_stats_ip_stats_item_asn.t;
     count : float option;
     countries : string list;
     domains : string list;
     encoded_size : float;
-    geoip : Get_response_meta_processors_geoip_data_item_geoip.t;
+    geoip : Get_response_stats_ip_stats_item_geoip.t;
     index : float;
     ip : string;
     ipv6 : bool;
@@ -3501,7 +3464,7 @@ module Get_response_stats_ip_stats_item = struct
           requests;
           size;
         })
-    |> Jsont.Object.mem "asn" Get_response_data_requests_item_response_asn.jsont
+    |> Jsont.Object.mem "asn" Get_response_stats_ip_stats_item_asn.jsont
          ~enc:(fun (r : t) -> r.asn)
     |> Jsont.Object.mem "count" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -3517,8 +3480,7 @@ module Get_response_stats_ip_stats_item = struct
     |> Jsont.Object.mem "encodedSize"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.encoded_size)
-    |> Jsont.Object.mem "geoip"
-         Get_response_meta_processors_geoip_data_item_geoip.jsont
+    |> Jsont.Object.mem "geoip" Get_response_stats_ip_stats_item_geoip.jsont
          ~enc:(fun (r : t) -> r.geoip)
     |> Jsont.Object.mem "index" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.index)
@@ -4481,9 +4443,9 @@ module Create_body = struct
     customagent : string option;
     referer : string option;
     screenshots_resolutions :
-      Bulk_create_body_item_screenshots_resolutions_item.t list option;
+      Create_body_screenshots_resolutions_item.t list option;
     url : string;
-    visibility : Bulk_create_body_item_visibility.t option;
+    visibility : Create_body_visibility.t option;
   }
 
   let jsont =
@@ -4526,13 +4488,12 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.referer)
     |> Jsont.Object.mem "screenshotsResolutions"
          (Jsont.option
-            (Jsont.list Bulk_create_body_item_screenshots_resolutions_item.jsont))
+            (Jsont.list Create_body_screenshots_resolutions_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.screenshots_resolutions)
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
-    |> Jsont.Object.mem "visibility"
-         (Jsont.option Bulk_create_body_item_visibility.jsont)
+    |> Jsont.Object.mem "visibility" (Jsont.option Create_body_visibility.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -4555,11 +4516,11 @@ module Create_response = struct
   type t = {
     api : string;
     message : string;
-    options : Bulk_create_response_item_options.t option;
+    options : Create_response_options.t option;
     result : string;
     url : string;
     uuid : string;
-    visibility : Bulk_create_response_item_visibility.t;
+    visibility : Create_response_visibility.t;
   }
 
   let jsont =
@@ -4570,8 +4531,7 @@ module Create_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.api)
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.message)
-    |> Jsont.Object.mem "options"
-         (Jsont.option Bulk_create_response_item_options.jsont)
+    |> Jsont.Object.mem "options" (Jsont.option Create_response_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.mem "result" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -4580,7 +4540,7 @@ module Create_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "uuid" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.uuid)
-    |> Jsont.Object.mem "visibility" Bulk_create_response_item_visibility.jsont
+    |> Jsont.Object.mem "visibility" Create_response_visibility.jsont
          ~enc:(fun (r : t) -> r.visibility)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 

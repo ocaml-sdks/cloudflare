@@ -15,7 +15,8 @@ module Subdomain = struct
          ~enc:(fun (r : t) -> r.previews_enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~enabled ~previews_enabled () = { enabled; previews_enabled }
+  let make ?(enabled = false) ~previews_enabled () =
+    { enabled; previews_enabled }
 end
 
 module Create_body = struct

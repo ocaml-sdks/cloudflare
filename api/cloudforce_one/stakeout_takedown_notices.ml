@@ -2,18 +2,18 @@
 
 [@@@warning "-30"]
 
-module List_response_notices_item_match_type = struct
+module Update_body_match_type = struct
   type t = Logo | Domain | Other of string
 
   let of_string = function "logo" -> Logo | "domain" -> Domain | s -> Other s
   let to_string = function Logo -> "logo" | Domain -> "domain" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_response_notices_item_match_type" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Update_body_match_type" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module List_response_notices_item_status = struct
+module Update_body_status = struct
   type t = Draft | Sent | Resolved | Expired | Other of string
 
   let of_string = function
@@ -31,8 +31,8 @@ module List_response_notices_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_response_notices_item_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Update_body_status" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module List_response_notices_item = struct
@@ -41,9 +41,9 @@ module List_response_notices_item = struct
     domain : string;
     id : float;
     match_id : float option;
-    match_type : List_response_notices_item_match_type.t option;
+    match_type : Update_body_match_type.t option;
     query_id : float option;
-    status : List_response_notices_item_status.t;
+    status : Update_body_status.t;
     updated_at : string option;
   }
 
@@ -69,13 +69,12 @@ module List_response_notices_item = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "matchType"
-         (Jsont.option List_response_notices_item_match_type.jsont)
+    |> Jsont.Object.mem "matchType" (Jsont.option Update_body_match_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
     |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status" List_response_notices_item_status.jsont
-         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "status" Update_body_status.jsont ~enc:(fun (r : t) ->
+        r.status)
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -181,9 +180,9 @@ module Create_response = struct
     domain : string;
     id : float;
     match_id : float option;
-    match_type : List_response_notices_item_match_type.t option;
+    match_type : Update_body_match_type.t option;
     query_id : float option;
-    status : List_response_notices_item_status.t;
+    status : Update_body_status.t;
     updated_at : string option;
   }
 
@@ -209,13 +208,12 @@ module Create_response = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "matchType"
-         (Jsont.option List_response_notices_item_match_type.jsont)
+    |> Jsont.Object.mem "matchType" (Jsont.option Update_body_match_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
     |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status" List_response_notices_item_status.jsont
-         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "status" Update_body_status.jsont ~enc:(fun (r : t) ->
+        r.status)
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -266,9 +264,9 @@ module Lookup_response_notices_item_notice = struct
     domain : string;
     id : float;
     match_id : float option;
-    match_type : List_response_notices_item_match_type.t option;
+    match_type : Update_body_match_type.t option;
     query_id : float option;
-    status : List_response_notices_item_status.t;
+    status : Update_body_status.t;
     updated_at : string option;
   }
 
@@ -294,13 +292,12 @@ module Lookup_response_notices_item_notice = struct
          ~dec_absent:0. ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "matchId" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_id)
-    |> Jsont.Object.mem "matchType"
-         (Jsont.option List_response_notices_item_match_type.jsont)
+    |> Jsont.Object.mem "matchType" (Jsont.option Update_body_match_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.match_type)
     |> Jsont.Object.mem "queryId" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status" List_response_notices_item_status.jsont
-         ~enc:(fun (r : t) -> r.status)
+    |> Jsont.Object.mem "status" Update_body_status.jsont ~enc:(fun (r : t) ->
+        r.status)
     |> Jsont.Object.mem "updatedAt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -362,9 +359,9 @@ module Update_body = struct
   type t = {
     domain : string option;
     match_id : int option option;
-    match_type : List_response_notices_item_match_type.t option option;
+    match_type : Update_body_match_type.t option option;
     query_id : int option option;
-    status : List_response_notices_item_status.t option;
+    status : Update_body_status.t option;
   }
 
   let jsont =
@@ -378,21 +375,25 @@ module Update_body = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_id)
     |> Jsont.Object.mem "matchType"
-         (Cloudflare_runtime.nullable
-            List_response_notices_item_match_type.jsont)
+         (Cloudflare_runtime.nullable Update_body_match_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.match_type)
     |> Jsont.Object.mem "queryId" (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.query_id)
-    |> Jsont.Object.mem "status"
-         (Jsont.option List_response_notices_item_status.jsont)
+    |> Jsont.Object.mem "status" (Jsont.option Update_body_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?domain ?match_id ?match_type ?query_id ?status () =
-    { domain; match_id; match_type; query_id; status }
+    {
+      domain;
+      match_id = Stdlib.Option.map Stdlib.Option.some match_id;
+      match_type = Stdlib.Option.map Stdlib.Option.some match_type;
+      query_id = Stdlib.Option.map Stdlib.Option.some query_id;
+      status;
+    }
 end
 
 module Update_response = Create_response

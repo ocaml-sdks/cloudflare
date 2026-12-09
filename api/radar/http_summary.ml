@@ -2,8 +2,7 @@
 
 [@@@warning "-30"]
 
-module Bot_class_result_meta_confidence_info_annotations_item_data_source =
-struct
+module Os_result_meta_confidence_info_annotations_item_data_source = struct
   type t =
     | ALL
     | AI_BOTS
@@ -90,12 +89,11 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:"Bot_class_result_meta_confidence_info_annotations_item_data_source"
+      ~kind:"Os_result_meta_confidence_info_annotations_item_data_source"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Bot_class_result_meta_confidence_info_annotations_item_event_type =
-struct
+module Os_result_meta_confidence_info_annotations_item_event_type = struct
   type t =
     | GENERAL
     | OUTAGE
@@ -121,19 +119,16 @@ struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Bot_class_result_meta_confidence_info_annotations_item_event_type"
+    Jsont.map ~kind:"Os_result_meta_confidence_info_annotations_item_event_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Bot_class_result_meta_confidence_info_annotations_item = struct
+module Os_result_meta_confidence_info_annotations_item = struct
   type t = {
-    data_source :
-      Bot_class_result_meta_confidence_info_annotations_item_data_source.t;
+    data_source : Os_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
     end_date : Ptime.t option;
-    event_type :
-      Bot_class_result_meta_confidence_info_annotations_item_event_type.t;
+    event_type : Os_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
     start_date : Ptime.t option;
@@ -141,8 +136,7 @@ module Bot_class_result_meta_confidence_info_annotations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Bot_class_result_meta_confidence_info_annotations_item"
+    Jsont.Object.map ~kind:"Os_result_meta_confidence_info_annotations_item"
       (fun
         data_source
         description
@@ -164,8 +158,8 @@ module Bot_class_result_meta_confidence_info_annotations_item = struct
           tags;
         })
     |> Jsont.Object.mem "dataSource"
-         Bot_class_result_meta_confidence_info_annotations_item_data_source
-         .jsont ~enc:(fun (r : t) -> r.data_source)
+         Os_result_meta_confidence_info_annotations_item_data_source.jsont
+         ~enc:(fun (r : t) -> r.data_source)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
@@ -174,7 +168,7 @@ module Bot_class_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
-         Bot_class_result_meta_confidence_info_annotations_item_event_type.jsont
+         Os_result_meta_confidence_info_annotations_item_event_type.jsont
          ~enc:(fun (r : t) -> r.event_type)
     |> Jsont.Object.mem "isInstantaneous"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -205,19 +199,18 @@ module Bot_class_result_meta_confidence_info_annotations_item = struct
     }
 end
 
-module Bot_class_result_meta_confidence_info = struct
+module Os_result_meta_confidence_info = struct
   type t = {
-    annotations : Bot_class_result_meta_confidence_info_annotations_item.t list;
+    annotations : Os_result_meta_confidence_info_annotations_item.t list;
     level : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bot_class_result_meta_confidence_info"
+    Jsont.Object.map ~kind:"Os_result_meta_confidence_info"
       (fun annotations level -> { annotations; level })
     |> Jsont.Object.mem "annotations"
          (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Bot_class_result_meta_confidence_info_annotations_item.jsont))
+            (Jsont.list Os_result_meta_confidence_info_annotations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -227,11 +220,11 @@ module Bot_class_result_meta_confidence_info = struct
   let make ~annotations ~level () = { annotations; level }
 end
 
-module Bot_class_result_meta_date_range_item = struct
+module Os_result_meta_date_range_item = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bot_class_result_meta_date_range_item"
+    Jsont.Object.map ~kind:"Os_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
     |> Jsont.Object.mem "endTime"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -246,7 +239,7 @@ module Bot_class_result_meta_date_range_item = struct
   let make ?end_time ?start_time () = { end_time; start_time }
 end
 
-module Bot_class_result_meta_normalization = struct
+module Os_result_meta_normalization = struct
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -281,15 +274,15 @@ module Bot_class_result_meta_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_result_meta_normalization" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Os_result_meta_normalization" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module Bot_class_result_meta_units_item = struct
+module Os_result_meta_units_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bot_class_result_meta_units_item" (fun name value ->
+    Jsont.Object.map ~kind:"Os_result_meta_units_item" (fun name value ->
         { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -300,37 +293,35 @@ module Bot_class_result_meta_units_item = struct
   let make ~name ~value () = { name; value }
 end
 
-module Bot_class_result_meta = struct
+module Os_result_meta = struct
   type t = {
-    confidence_info : Bot_class_result_meta_confidence_info.t;
-    date_range : Bot_class_result_meta_date_range_item.t list;
+    confidence_info : Os_result_meta_confidence_info.t;
+    date_range : Os_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Bot_class_result_meta_normalization.t;
-    units : Bot_class_result_meta_units_item.t list;
+    normalization : Os_result_meta_normalization.t;
+    units : Os_result_meta_units_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bot_class_result_meta"
+    Jsont.Object.map ~kind:"Os_result_meta"
       (fun confidence_info date_range last_updated normalization units ->
         { confidence_info; date_range; last_updated; normalization; units })
-    |> Jsont.Object.mem "confidenceInfo"
-         Bot_class_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
-           r.confidence_info)
+    |> Jsont.Object.mem "confidenceInfo" Os_result_meta_confidence_info.jsont
+         ~enc:(fun (r : t) -> r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Bot_class_result_meta_date_range_item.jsont))
+            (Jsont.list Os_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization"
-         Bot_class_result_meta_normalization.jsont ~enc:(fun (r : t) ->
-           r.normalization)
+    |> Jsont.Object.mem "normalization" Os_result_meta_normalization.jsont
+         ~enc:(fun (r : t) -> r.normalization)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Bot_class_result_meta_units_item.jsont))
+            (Jsont.list Os_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -355,16 +346,12 @@ module Bot_class_result_summary_0 = struct
 end
 
 module Bot_class_result = struct
-  type t = {
-    meta : Bot_class_result_meta.t;
-    summary_0 : Bot_class_result_summary_0.t;
-  }
+  type t = { meta : Os_result_meta.t; summary_0 : Bot_class_result_summary_0.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Bot_class_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bot_class_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
+    |> Jsont.Object.mem "meta" Os_result_meta.jsont ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "summary_0" Bot_class_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -372,7 +359,7 @@ module Bot_class_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Bot_class_device_type_item = struct
+module Os_device_type_item = struct
   type t = DESKTOP | MOBILE | OTHER | Other of string
 
   let of_string = function
@@ -388,22 +375,22 @@ module Bot_class_device_type_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_device_type_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Os_device_type_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Bot_class_http_protocol_item = struct
+module Os_http_protocol_item = struct
   type t = HTTP | HTTPS | Other of string
 
   let of_string = function "HTTP" -> HTTP | "HTTPS" -> HTTPS | s -> Other s
   let to_string = function HTTP -> "HTTP" | HTTPS -> "HTTPS" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_http_protocol_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Os_http_protocol_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Bot_class_http_version_item = struct
+module Os_http_version_item = struct
   type t = Httpv1 | Httpv2 | Httpv3 | Other of string
 
   let of_string = function
@@ -419,18 +406,18 @@ module Bot_class_http_version_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_http_version_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Os_http_version_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Bot_class_ip_version_item = struct
+module Os_ip_version_item = struct
   type t = Ipv4 | Ipv6 | Other of string
 
   let of_string = function "IPv4" -> Ipv4 | "IPv6" -> Ipv6 | s -> Other s
   let to_string = function Ipv4 -> "IPv4" | Ipv6 -> "IPv6" | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_ip_version_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Os_ip_version_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -470,7 +457,7 @@ module Bot_class_os_item = struct
       Jsont.string
 end
 
-module Bot_class_tls_version_item = struct
+module Os_tls_version_item = struct
   type t = Tlsv1_0 | Tlsv1_1 | Tlsv1_2 | Tlsv1_3 | Tlsv_quic | Other of string
 
   let of_string = function
@@ -490,11 +477,11 @@ module Bot_class_tls_version_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_tls_version_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Os_tls_version_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Bot_class_browser_family_item = struct
+module Os_browser_family_item = struct
   type t = CHROME | EDGE | FIREFOX | SAFARI | Other of string
 
   let of_string = function
@@ -512,8 +499,8 @@ module Bot_class_browser_family_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Bot_class_browser_family_item" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Os_browser_family_item" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Format = struct
@@ -545,15 +532,14 @@ end
 
 module Device_type_result = struct
   type t = {
-    meta : Bot_class_result_meta.t;
+    meta : Os_result_meta.t;
     summary_0 : Device_type_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Device_type_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bot_class_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
+    |> Jsont.Object.mem "meta" Os_result_meta.jsont ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "summary_0" Device_type_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -561,7 +547,7 @@ module Device_type_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Device_type_bot_class_item = struct
+module Os_bot_class_item = struct
   type t = LIKELY_AUTOMATED | LIKELY_HUMAN | Other of string
 
   let of_string = function
@@ -575,7 +561,7 @@ module Device_type_bot_class_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Device_type_bot_class_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Os_bot_class_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -596,15 +582,14 @@ end
 
 module Http_protocol_result = struct
   type t = {
-    meta : Bot_class_result_meta.t;
+    meta : Os_result_meta.t;
     summary_0 : Http_protocol_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Http_protocol_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bot_class_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
+    |> Jsont.Object.mem "meta" Os_result_meta.jsont ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "summary_0" Http_protocol_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -631,15 +616,14 @@ end
 
 module Http_version_result = struct
   type t = {
-    meta : Bot_class_result_meta.t;
+    meta : Os_result_meta.t;
     summary_0 : Http_version_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Http_version_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bot_class_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
+    |> Jsont.Object.mem "meta" Os_result_meta.jsont ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "summary_0" Http_version_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -664,15 +648,14 @@ end
 
 module Ip_version_result = struct
   type t = {
-    meta : Bot_class_result_meta.t;
+    meta : Os_result_meta.t;
     summary_0 : Ip_version_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Ip_version_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bot_class_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
+    |> Jsont.Object.mem "meta" Os_result_meta.jsont ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "summary_0" Ip_version_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -696,13 +679,12 @@ module Os_result_summary_0 = struct
 end
 
 module Os_result = struct
-  type t = { meta : Bot_class_result_meta.t; summary_0 : Os_result_summary_0.t }
+  type t = { meta : Os_result_meta.t; summary_0 : Os_result_summary_0.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Os_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bot_class_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
+    |> Jsont.Object.mem "meta" Os_result_meta.jsont ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "summary_0" Os_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -728,15 +710,14 @@ end
 
 module Post_quantum_result = struct
   type t = {
-    meta : Bot_class_result_meta.t;
+    meta : Os_result_meta.t;
     summary_0 : Post_quantum_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Post_quantum_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bot_class_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
+    |> Jsont.Object.mem "meta" Os_result_meta.jsont ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "summary_0" Post_quantum_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -775,15 +756,14 @@ end
 
 module Tls_version_result = struct
   type t = {
-    meta : Bot_class_result_meta.t;
+    meta : Os_result_meta.t;
     summary_0 : Tls_version_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Tls_version_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Bot_class_result_meta.jsont ~enc:(fun (r : t) ->
-        r.meta)
+    |> Jsont.Object.mem "meta" Os_result_meta.jsont ~enc:(fun (r : t) -> r.meta)
     |> Jsont.Object.mem "summary_0" Tls_version_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -811,18 +791,18 @@ let bot_class ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "deviceType"
-             Bot_class_device_type_item.to_string device_type;
+             Os_device_type_item.to_string device_type;
            Cloudflare_runtime.Query.opt_list "httpProtocol"
-             Bot_class_http_protocol_item.to_string http_protocol;
+             Os_http_protocol_item.to_string http_protocol;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Bot_class_http_version_item.to_string http_version;
+             Os_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bot_class_ip_version_item.to_string ip_version;
+             Os_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "tlsVersion"
-             Bot_class_tls_version_item.to_string tls_version;
+             Os_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
-             Bot_class_browser_family_item.to_string browser_family;
+             Os_browser_family_item.to_string browser_family;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -850,18 +830,18 @@ let device_type ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "botClass"
-             Device_type_bot_class_item.to_string bot_class;
+             Os_bot_class_item.to_string bot_class;
            Cloudflare_runtime.Query.opt_list "httpProtocol"
-             Bot_class_http_protocol_item.to_string http_protocol;
+             Os_http_protocol_item.to_string http_protocol;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Bot_class_http_version_item.to_string http_version;
+             Os_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bot_class_ip_version_item.to_string ip_version;
+             Os_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "tlsVersion"
-             Bot_class_tls_version_item.to_string tls_version;
+             Os_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
-             Bot_class_browser_family_item.to_string browser_family;
+             Os_browser_family_item.to_string browser_family;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -889,18 +869,18 @@ let http_protocol ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "botClass"
-             Device_type_bot_class_item.to_string bot_class;
+             Os_bot_class_item.to_string bot_class;
            Cloudflare_runtime.Query.opt_list "deviceType"
-             Bot_class_device_type_item.to_string device_type;
+             Os_device_type_item.to_string device_type;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Bot_class_http_version_item.to_string http_version;
+             Os_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bot_class_ip_version_item.to_string ip_version;
+             Os_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "tlsVersion"
-             Bot_class_tls_version_item.to_string tls_version;
+             Os_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
-             Bot_class_browser_family_item.to_string browser_family;
+             Os_browser_family_item.to_string browser_family;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -928,18 +908,18 @@ let http_version ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "botClass"
-             Device_type_bot_class_item.to_string bot_class;
+             Os_bot_class_item.to_string bot_class;
            Cloudflare_runtime.Query.opt_list "deviceType"
-             Bot_class_device_type_item.to_string device_type;
+             Os_device_type_item.to_string device_type;
            Cloudflare_runtime.Query.opt_list "httpProtocol"
-             Bot_class_http_protocol_item.to_string http_protocol;
+             Os_http_protocol_item.to_string http_protocol;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bot_class_ip_version_item.to_string ip_version;
+             Os_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "tlsVersion"
-             Bot_class_tls_version_item.to_string tls_version;
+             Os_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
-             Bot_class_browser_family_item.to_string browser_family;
+             Os_browser_family_item.to_string browser_family;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -967,18 +947,18 @@ let ip_version ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "botClass"
-             Device_type_bot_class_item.to_string bot_class;
+             Os_bot_class_item.to_string bot_class;
            Cloudflare_runtime.Query.opt_list "deviceType"
-             Bot_class_device_type_item.to_string device_type;
+             Os_device_type_item.to_string device_type;
            Cloudflare_runtime.Query.opt_list "httpProtocol"
-             Bot_class_http_protocol_item.to_string http_protocol;
+             Os_http_protocol_item.to_string http_protocol;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Bot_class_http_version_item.to_string http_version;
+             Os_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "tlsVersion"
-             Bot_class_tls_version_item.to_string tls_version;
+             Os_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
-             Bot_class_browser_family_item.to_string browser_family;
+             Os_browser_family_item.to_string browser_family;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -1006,19 +986,19 @@ let os ?name ?date_range ?date_start ?date_end ?asn ?location ?continent ?geo_id
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "botClass"
-             Device_type_bot_class_item.to_string bot_class;
+             Os_bot_class_item.to_string bot_class;
            Cloudflare_runtime.Query.opt_list "deviceType"
-             Bot_class_device_type_item.to_string device_type;
+             Os_device_type_item.to_string device_type;
            Cloudflare_runtime.Query.opt_list "httpProtocol"
-             Bot_class_http_protocol_item.to_string http_protocol;
+             Os_http_protocol_item.to_string http_protocol;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Bot_class_http_version_item.to_string http_version;
+             Os_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bot_class_ip_version_item.to_string ip_version;
+             Os_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "tlsVersion"
-             Bot_class_tls_version_item.to_string tls_version;
+             Os_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
-             Bot_class_browser_family_item.to_string browser_family;
+             Os_browser_family_item.to_string browser_family;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -1045,20 +1025,20 @@ let post_quantum ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "botClass"
-             Device_type_bot_class_item.to_string bot_class;
+             Os_bot_class_item.to_string bot_class;
            Cloudflare_runtime.Query.opt_list "deviceType"
-             Bot_class_device_type_item.to_string device_type;
+             Os_device_type_item.to_string device_type;
            Cloudflare_runtime.Query.opt_list "httpProtocol"
-             Bot_class_http_protocol_item.to_string http_protocol;
+             Os_http_protocol_item.to_string http_protocol;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Bot_class_http_version_item.to_string http_version;
+             Os_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bot_class_ip_version_item.to_string ip_version;
+             Os_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "tlsVersion"
-             Bot_class_tls_version_item.to_string tls_version;
+             Os_tls_version_item.to_string tls_version;
            Cloudflare_runtime.Query.opt_list "browserFamily"
-             Bot_class_browser_family_item.to_string browser_family;
+             Os_browser_family_item.to_string browser_family;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:
@@ -1086,18 +1066,18 @@ let tls_version ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "geoId" Stdlib.Fun.id geo_id;
            Cloudflare_runtime.Query.opt_list "botClass"
-             Device_type_bot_class_item.to_string bot_class;
+             Os_bot_class_item.to_string bot_class;
            Cloudflare_runtime.Query.opt_list "deviceType"
-             Bot_class_device_type_item.to_string device_type;
+             Os_device_type_item.to_string device_type;
            Cloudflare_runtime.Query.opt_list "httpProtocol"
-             Bot_class_http_protocol_item.to_string http_protocol;
+             Os_http_protocol_item.to_string http_protocol;
            Cloudflare_runtime.Query.opt_list "httpVersion"
-             Bot_class_http_version_item.to_string http_version;
+             Os_http_version_item.to_string http_version;
            Cloudflare_runtime.Query.opt_list "ipVersion"
-             Bot_class_ip_version_item.to_string ip_version;
+             Os_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "os" Bot_class_os_item.to_string os;
            Cloudflare_runtime.Query.opt_list "browserFamily"
-             Bot_class_browser_family_item.to_string browser_family;
+             Os_browser_family_item.to_string browser_family;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
          ])
     ~response:

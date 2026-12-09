@@ -207,11 +207,11 @@ module Create_content_policy = struct
     {
       created_at;
       enabled;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       modified_at;
       name;
-      notes;
+      notes = Stdlib.Option.map Stdlib.Option.some notes;
       pattern;
       targets;
     }
@@ -303,11 +303,11 @@ module Bulk_apply_body_patches_item = struct
     {
       created_at;
       enabled;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       modified_at;
       name;
-      notes;
+      notes = Stdlib.Option.map Stdlib.Option.some notes;
       pattern;
       targets;
     }
@@ -387,11 +387,11 @@ module Bulk_apply_body_puts_item = struct
     {
       created_at;
       enabled;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       modified_at;
       name;
-      notes;
+      notes = Stdlib.Option.map Stdlib.Option.some notes;
       pattern;
       targets;
     }
@@ -552,11 +552,11 @@ module Update_content_policy = struct
     {
       created_at;
       enabled;
-      expires_at;
+      expires_at = Stdlib.Option.map Stdlib.Option.some expires_at;
       id;
       modified_at;
       name;
-      notes;
+      notes = Stdlib.Option.map Stdlib.Option.some notes;
       pattern;
       targets;
     }

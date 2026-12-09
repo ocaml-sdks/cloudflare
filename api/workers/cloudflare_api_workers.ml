@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Worker_observability_agents = struct
+module Observability_agents = struct
   type t = {
     enabled : bool option;
     head_sampling_rate : float option;
@@ -10,7 +10,7 @@ module Worker_observability_agents = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_observability_agents"
+    Jsont.Object.map ~kind:"Observability_agents"
       (fun enabled head_sampling_rate persist ->
         { enabled; head_sampling_rate; persist })
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -43,12 +43,11 @@ module Worker_observability_agents = struct
   let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
-module Worker_observability_issues = struct
+module Observability_issues = struct
   type t = { enabled : bool option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_observability_issues" (fun enabled ->
-        { enabled })
+    Jsont.Object.map ~kind:"Observability_issues" (fun enabled -> { enabled })
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
@@ -67,7 +66,7 @@ module Worker_observability_issues = struct
   let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
-module Worker_observability_logs = struct
+module Observability_logs = struct
   type t = {
     destinations : string list option;
     enabled : bool option;
@@ -77,7 +76,7 @@ module Worker_observability_logs = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_observability_logs"
+    Jsont.Object.map ~kind:"Observability_logs"
       (fun destinations enabled head_sampling_rate invocation_logs persist ->
         { destinations; enabled; head_sampling_rate; invocation_logs; persist })
     |> Jsont.Object.mem "destinations"
@@ -123,7 +122,7 @@ module Worker_observability_logs = struct
   let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
 end
 
-module Worker_observability_traces_propagation_policy = struct
+module Observability_traces_propagation_policy = struct
   type t = Authenticated | Accept | Other of string
 
   let of_string = function
@@ -137,22 +136,21 @@ module Worker_observability_traces_propagation_policy = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Worker_observability_traces_propagation_policy"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Observability_traces_propagation_policy" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
-module Worker_observability_traces = struct
+module Observability_traces = struct
   type t = {
     destinations : string list option;
     enabled : bool option;
     head_sampling_rate : float option;
     persist : bool option;
-    propagation_policy :
-      Worker_observability_traces_propagation_policy.t option option;
+    propagation_policy : Observability_traces_propagation_policy.t option option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Worker_observability_traces"
+    Jsont.Object.map ~kind:"Observability_traces"
       (fun destinations enabled head_sampling_rate persist propagation_policy ->
         {
           destinations;
@@ -176,14 +174,21 @@ module Worker_observability_traces = struct
          ~enc:(fun (r : t) -> r.persist)
     |> Jsont.Object.mem "propagation_policy"
          (Cloudflare_runtime.nullable
-            Worker_observability_traces_propagation_policy.jsont)
+            Observability_traces_propagation_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.propagation_policy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?destinations ?enabled ?head_sampling_rate ?persist
       ?propagation_policy () =
-    { destinations; enabled; head_sampling_rate; persist; propagation_policy }
+    {
+      destinations;
+      enabled;
+      head_sampling_rate;
+      persist;
+      propagation_policy =
+        Stdlib.Option.map Stdlib.Option.some propagation_policy;
+    }
 
   type patch = Jsont.json
 
@@ -200,8 +205,7 @@ module Worker_observability_traces = struct
           head_sampling_rate;
         Cloudflare_runtime.Patch.value "persist" Jsont.bool persist;
         Cloudflare_runtime.Patch.value "propagation_policy"
-          Worker_observability_traces_propagation_policy.jsont
-          propagation_policy;
+          Observability_traces_propagation_policy.jsont propagation_policy;
       ]
 
   let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
@@ -209,13 +213,13 @@ end
 
 module Worker_observability = struct
   type t = {
-    agents : Worker_observability_agents.t option option;
+    agents : Observability_agents.t option option;
     enabled : bool option;
     head_sampling_rate : float option;
-    issues : Worker_observability_issues.t option option;
-    logs : Worker_observability_logs.t option;
+    issues : Observability_issues.t option option;
+    logs : Observability_logs.t option;
     redact_query_string : bool option;
-    traces : Worker_observability_traces.t option;
+    traces : Observability_traces.t option;
   }
 
   let jsont =
@@ -239,7 +243,7 @@ module Worker_observability = struct
           traces;
         })
     |> Jsont.Object.mem "agents"
-         (Cloudflare_runtime.nullable Worker_observability_agents.jsont)
+         (Cloudflare_runtime.nullable Observability_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -249,17 +253,16 @@ module Worker_observability = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "issues"
-         (Cloudflare_runtime.nullable Worker_observability_issues.jsont)
+         (Cloudflare_runtime.nullable Observability_issues.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issues)
-    |> Jsont.Object.mem "logs" (Jsont.option Worker_observability_logs.jsont)
+    |> Jsont.Object.mem "logs" (Jsont.option Observability_logs.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.mem "redact_query_string" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.redact_query_string)
-    |> Jsont.Object.mem "traces"
-         (Jsont.option Worker_observability_traces.jsont)
+    |> Jsont.Object.mem "traces" (Jsont.option Observability_traces.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -267,10 +270,10 @@ module Worker_observability = struct
   let make ?agents ?enabled ?head_sampling_rate ?issues ?logs
       ?redact_query_string ?traces () =
     {
-      agents;
+      agents = Stdlib.Option.map Stdlib.Option.some agents;
       enabled;
       head_sampling_rate;
-      issues;
+      issues = Stdlib.Option.map Stdlib.Option.some issues;
       logs;
       redact_query_string;
       traces;
@@ -284,19 +287,19 @@ module Worker_observability = struct
       ?redact_query_string ?traces () =
     Cloudflare_runtime.Patch.make
       [
-        Cloudflare_runtime.Patch.value "agents"
-          Worker_observability_agents.patch_jsont agents;
+        Cloudflare_runtime.Patch.value "agents" Observability_agents.patch_jsont
+          agents;
         Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
         Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
           head_sampling_rate;
-        Cloudflare_runtime.Patch.value "issues"
-          Worker_observability_issues.patch_jsont issues;
-        Cloudflare_runtime.Patch.value "logs"
-          Worker_observability_logs.patch_jsont logs;
+        Cloudflare_runtime.Patch.value "issues" Observability_issues.patch_jsont
+          issues;
+        Cloudflare_runtime.Patch.value "logs" Observability_logs.patch_jsont
+          logs;
         Cloudflare_runtime.Patch.value "redact_query_string" Jsont.bool
           redact_query_string;
-        Cloudflare_runtime.Patch.value "traces"
-          Worker_observability_traces.patch_jsont traces;
+        Cloudflare_runtime.Patch.value "traces" Observability_traces.patch_jsont
+          traces;
       ]
 
   let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
@@ -315,7 +318,8 @@ module Cache_options = struct
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cross_version_cache ~enabled () = { cross_version_cache; enabled }
+  let make ?cross_version_cache ?(enabled = false) () =
+    { cross_version_cache; enabled }
 
   type patch = Jsont.json
 
@@ -376,13 +380,13 @@ end
 
 module Observability = struct
   type t = {
-    agents : Worker_observability_agents.t option option;
+    agents : Observability_agents.t option option;
     enabled : bool option;
     head_sampling_rate : float option;
-    issues : Worker_observability_issues.t option option;
-    logs : Worker_observability_logs.t option;
+    issues : Observability_issues.t option option;
+    logs : Observability_logs.t option;
     redact_query_string : bool option;
-    traces : Worker_observability_traces.t option;
+    traces : Observability_traces.t option;
   }
 
   let jsont =
@@ -406,7 +410,7 @@ module Observability = struct
           traces;
         })
     |> Jsont.Object.mem "agents"
-         (Cloudflare_runtime.nullable Worker_observability_agents.jsont)
+         (Cloudflare_runtime.nullable Observability_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -416,17 +420,16 @@ module Observability = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.head_sampling_rate)
     |> Jsont.Object.mem "issues"
-         (Cloudflare_runtime.nullable Worker_observability_issues.jsont)
+         (Cloudflare_runtime.nullable Observability_issues.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issues)
-    |> Jsont.Object.mem "logs" (Jsont.option Worker_observability_logs.jsont)
+    |> Jsont.Object.mem "logs" (Jsont.option Observability_logs.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.logs)
     |> Jsont.Object.mem "redact_query_string" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.redact_query_string)
-    |> Jsont.Object.mem "traces"
-         (Jsont.option Worker_observability_traces.jsont)
+    |> Jsont.Object.mem "traces" (Jsont.option Observability_traces.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -434,10 +437,10 @@ module Observability = struct
   let make ?agents ?enabled ?head_sampling_rate ?issues ?logs
       ?redact_query_string ?traces () =
     {
-      agents;
+      agents = Stdlib.Option.map Stdlib.Option.some agents;
       enabled;
       head_sampling_rate;
-      issues;
+      issues = Stdlib.Option.map Stdlib.Option.some issues;
       logs;
       redact_query_string;
       traces;
@@ -451,19 +454,19 @@ module Observability = struct
       ?redact_query_string ?traces () =
     Cloudflare_runtime.Patch.make
       [
-        Cloudflare_runtime.Patch.value "agents"
-          Worker_observability_agents.patch_jsont agents;
+        Cloudflare_runtime.Patch.value "agents" Observability_agents.patch_jsont
+          agents;
         Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
         Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
           head_sampling_rate;
-        Cloudflare_runtime.Patch.value "issues"
-          Worker_observability_issues.patch_jsont issues;
-        Cloudflare_runtime.Patch.value "logs"
-          Worker_observability_logs.patch_jsont logs;
+        Cloudflare_runtime.Patch.value "issues" Observability_issues.patch_jsont
+          issues;
+        Cloudflare_runtime.Patch.value "logs" Observability_logs.patch_jsont
+          logs;
         Cloudflare_runtime.Patch.value "redact_query_string" Jsont.bool
           redact_query_string;
-        Cloudflare_runtime.Patch.value "traces"
-          Worker_observability_traces.patch_jsont traces;
+        Cloudflare_runtime.Patch.value "traces" Observability_traces.patch_jsont
+          traces;
       ]
 
   let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
@@ -479,7 +482,7 @@ module Placement_info_no_status_with_mode = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode () = { mode }
+  let make () = { mode = "smart" }
 end
 
 module Placement_info_no_status_with_region = struct
@@ -533,7 +536,7 @@ module Placement_info_no_status_with_mode_and_region = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode ~region () = { mode; region }
+  let make ~region () = { mode = "targeted"; region }
 end
 
 module Placement_info_no_status_with_hostname_and_mode = struct
@@ -548,7 +551,7 @@ module Placement_info_no_status_with_hostname_and_mode = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~hostname ~mode () = { hostname; mode }
+  let make ~hostname () = { hostname; mode = "targeted" }
 end
 
 module Placement_info_no_status_with_host_and_mode = struct
@@ -563,7 +566,7 @@ module Placement_info_no_status_with_host_and_mode = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~host ~mode () = { host; mode }
+  let make ~host () = { host; mode = "targeted" }
 end
 
 module Placement_target_with_region = struct
@@ -658,7 +661,7 @@ module Placement_info_no_status_with_target = struct
          ~enc:(fun (r : t) -> r.target)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode ~target () = { mode; target }
+  let make ~target () = { mode = "targeted"; target }
 end
 
 module Placement_info_no_status = struct
@@ -747,12 +750,11 @@ module Placement_info_no_status = struct
     Jsont.map ~kind:"Placement_info_no_status" ~dec ~enc Jsont.json
 end
 
-module Previews_base_config_tail_consumers_item = struct
+module Worker_tail_consumers_item = struct
   type t = { name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Previews_base_config_tail_consumers_item"
-      (fun name -> { name })
+    Jsont.Object.map ~kind:"Worker_tail_consumers_item" (fun name -> { name })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -768,7 +770,7 @@ module Previews_base_config = struct
     logpush : bool option;
     observability : Observability.t option;
     placement : Placement_info_no_status.t option;
-    tail_consumers : Previews_base_config_tail_consumers_item.t list option;
+    tail_consumers : Worker_tail_consumers_item.t list option;
   }
 
   let jsont =
@@ -812,8 +814,7 @@ module Previews_base_config = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.placement)
     |> Jsont.Object.mem "tail_consumers"
-         (Jsont.option
-            (Jsont.list Previews_base_config_tail_consumers_item.jsont))
+         (Jsont.option (Jsont.list Worker_tail_consumers_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -848,7 +849,7 @@ module Previews_base_config = struct
         Cloudflare_runtime.Patch.value "placement"
           Placement_info_no_status.jsont placement;
         Cloudflare_runtime.Patch.value "tail_consumers"
-          (Jsont.list Previews_base_config_tail_consumers_item.jsont)
+          (Jsont.list Worker_tail_consumers_item.jsont)
           tail_consumers;
       ]
 
@@ -1096,7 +1097,7 @@ module Worker = struct
     references : Worker_references.t;
     subdomain : Worker_subdomain.t;
     tags : string list;
-    tail_consumers : Previews_base_config_tail_consumers_item.t list;
+    tail_consumers : Worker_tail_consumers_item.t list;
     updated_on : Ptime.t option;
   }
 
@@ -1160,7 +1161,7 @@ module Worker = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tail_consumers"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Previews_base_config_tail_consumers_item.jsont))
+            (Jsont.list Worker_tail_consumers_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.mem "updated_on"
@@ -1169,9 +1170,9 @@ module Worker = struct
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_on ?deployed_on ?(id = "") ~logpush ~name ~observability
-      ?previews_base_config ~references ~subdomain ~tags ~tail_consumers
-      ?updated_on () =
+  let make ?created_on ?deployed_on ?(id = "") ?(logpush = false) ~name
+      ~observability ?previews_base_config ~references ~subdomain ?(tags = [])
+      ?(tail_consumers = []) ?updated_on () =
     {
       created_on;
       deployed_on;
@@ -1231,7 +1232,7 @@ module Create_body = struct
     references : Worker_references.t;
     subdomain : Worker_subdomain.t;
     tags : string list;
-    tail_consumers : Previews_base_config_tail_consumers_item.t list;
+    tail_consumers : Worker_tail_consumers_item.t list;
     updated_on : Ptime.t option;
   }
 
@@ -1298,7 +1299,7 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tail_consumers"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Previews_base_config_tail_consumers_item.jsont))
+            (Jsont.list Worker_tail_consumers_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.mem "updated_on"
@@ -1307,9 +1308,9 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_on ?deployed_on ?(id = "") ~logpush ~name ~observability
-      ?previews_base_config ~references ~subdomain ~tags ~tail_consumers
-      ?updated_on () =
+  let make ?created_on ?deployed_on ?(id = "") ?(logpush = false) ~name
+      ~observability ?previews_base_config ~references ~subdomain ?(tags = [])
+      ?(tail_consumers = []) ?updated_on () =
     {
       created_on;
       deployed_on;
@@ -1340,7 +1341,7 @@ module Edit_body = struct
     references : Worker_references.t;
     subdomain : Worker_subdomain.t;
     tags : string list;
-    tail_consumers : Previews_base_config_tail_consumers_item.t list;
+    tail_consumers : Worker_tail_consumers_item.t list;
     updated_on : Ptime.t option;
   }
 
@@ -1407,7 +1408,7 @@ module Edit_body = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tail_consumers"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Previews_base_config_tail_consumers_item.jsont))
+            (Jsont.list Worker_tail_consumers_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.tail_consumers)
     |> Jsont.Object.mem "updated_on"
@@ -1416,9 +1417,9 @@ module Edit_body = struct
          ~enc:(fun (r : t) -> r.updated_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_on ?deployed_on ?(id = "") ~logpush ~name ~observability
-      ?previews_base_config ~references ~subdomain ~tags ~tail_consumers
-      ?updated_on () =
+  let make ?created_on ?deployed_on ?(id = "") ?(logpush = false) ~name
+      ~observability ?previews_base_config ~references ~subdomain ?(tags = [])
+      ?(tail_consumers = []) ?updated_on () =
     {
       created_on;
       deployed_on;
@@ -1452,7 +1453,7 @@ module Edit_body = struct
           subdomain;
         Cloudflare_runtime.Patch.value "tags" (Jsont.list Jsont.string) tags;
         Cloudflare_runtime.Patch.value "tail_consumers"
-          (Jsont.list Previews_base_config_tail_consumers_item.jsont)
+          (Jsont.list Worker_tail_consumers_item.jsont)
           tail_consumers;
       ]
 

@@ -34,7 +34,7 @@ module Deployment_code_update_strategy_with_mode = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~mode () = { mode }
+  let make () = { mode = "immediate" }
 end
 
 module Deployment_code_update_strategy_with_max_delay = struct
@@ -50,7 +50,11 @@ module Deployment_code_update_strategy_with_max_delay = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?max_delay ~mode () = { max_delay; mode }
+  let make ?max_delay () =
+    {
+      max_delay = Stdlib.Option.map Stdlib.Option.some max_delay;
+      mode = "deferred";
+    }
 end
 
 module Deployment_code_update_strategy = struct
@@ -177,7 +181,7 @@ module Deployment = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?annotations ?author_email ?code_update_strategy ?created_on
-      ?(id = "") ?(source = "") ~strategy ~versions () =
+      ?(id = "") ?(source = "") ~versions () =
     {
       annotations;
       author_email;
@@ -185,7 +189,7 @@ module Deployment = struct
       created_on;
       id;
       source;
-      strategy;
+      strategy = "percentage";
       versions;
     }
 end

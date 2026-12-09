@@ -96,7 +96,7 @@ module Version_assets_config : sig
 
 Example: [/docs/].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with base_path = Some None }]. *)
     html_handling : Version_assets_config_html_handling.t option;
         (** Determines the redirects and rewrites of requests for HTML content.
 
@@ -112,7 +112,7 @@ Example: [404-page]. *)
   (** JSON codec. *)
 
   val make :
-    ?base_path:string option ->
+    ?base_path:string ->
     ?html_handling:Version_assets_config_html_handling.t ->
     ?not_found_handling:Version_assets_config_not_found_handling.t ->
     ?run_worker_first:Version_assets_config_run_worker_first.t ->
@@ -1220,13 +1220,15 @@ Example: [true]. *)
     enabled : bool;
         (** Whether caching is enabled for this Worker.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [false]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?cross_version_cache:bool -> enabled:bool -> unit -> t
+  val make : ?cross_version_cache:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1283,18 +1285,16 @@ module Worker_export : sig
         (** Cache override for this entrypoint. Overrides the Worker's global [cache_options.enabled] for this entrypoint only. *)
     state : string option;
         (** Live export. May be omitted; defaults to [created]. *)
-    type_ : string;  (** Marks this entry as a Worker entrypoint export. *)
+    type_ : string;
+        (** Marks this entry as a Worker entrypoint export.
+
+Always ["worker"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?cache:Entrypoint_cache_options.t ->
-    ?state:string ->
-    type_:string ->
-    unit ->
-    t
+  val make : ?cache:Entrypoint_cache_options.t -> ?state:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1326,33 +1326,37 @@ Example: [my-container]. *)
         (** Live export. May be omitted; defaults to [created]. *)
     storage : Export_storage.t;
         (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?container:string ->
-    ?state:string ->
-    storage:Export_storage.t ->
-    type_:string ->
-    unit ->
-    t
+    ?container:string -> ?state:string -> storage:Export_storage.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
 module Durable_object_deleted_export : sig
   type t = {
-    state : string;  (** Tombstone that deletes the namespace. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    state : string;
+        (** Tombstone that deletes the namespace.
+
+Always ["deleted"]: [make] sets it. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : state:string -> type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1363,14 +1367,20 @@ module Durable_object_renamed_export : sig
         (** The destination class name. Must differ from the source class (the map key) and must be declared as a live ([created]) entry in the same [exports] map. Write-only: never present in GET responses.
 
 Example: [NewName]. *)
-    state : string;  (** Tombstone that renames the namespace's class. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    state : string;
+        (** Tombstone that renames the namespace's class.
+
+Always ["renamed"]: [make] sets it. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : renamed_to:string -> state:string -> type_:string -> unit -> t
+  val make : renamed_to:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1378,18 +1388,23 @@ end
 module Durable_object_transferred_export : sig
   type t = {
     state : string;
-        (** Tombstone that transfers the namespace to another script. *)
+        (** Tombstone that transfers the namespace to another script.
+
+Always ["transferred"]: [make] sets it. *)
     transferred_to : string;
         (** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses.
 
 Example: [target-worker]. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : state:string -> transferred_to:string -> type_:string -> unit -> t
+  val make : transferred_to:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1400,14 +1415,20 @@ module Durable_object_expecting_transfer_export : sig
         (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object once the transfer settles. Valid only on live entries.
 
 Example: [my-container]. *)
-    state : string;  (** Target side of a two-phase transfer. *)
+    state : string;
+        (** Target side of a two-phase transfer.
+
+Always ["expecting-transfer"]: [make] sets it. *)
     storage : Export_storage.t;
         (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
     transfer_from : string;
         (** The source script name to receive the namespace from. Must be in the same account and dispatch-namespace context. Present on reads for [expecting-transfer] entries.
 
 Example: [source-worker]. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1415,10 +1436,8 @@ Example: [source-worker]. *)
 
   val make :
     ?container:string ->
-    state:string ->
     storage:Export_storage.t ->
     transfer_from:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1557,14 +1576,16 @@ module Exports_reconciliation_transfer : sig
     phase : string;
         (** The transfer phase. Currently always [committed].
 
-Example: [committed]. *)
+Example: [committed].
+
+Always ["committed"]: [make] sets it. *)
     to_ : string;  (** The destination script that now owns the namespace. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : class_:string -> phase:string -> to_:string -> unit -> t
+  val make : class_:string -> to_:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1653,7 +1674,7 @@ Example: [1000]. *)
 end
 
 (** Type of the [renamed_classes] member of {!Single_step_migrations.t}. *)
-module Single_step_migrations_renamed_classes_item : sig
+module Migration_step_renamed_classes_item : sig
   type t = { from : string option; to_ : string option }
 
   val jsont : t Jsont.t
@@ -1664,7 +1685,7 @@ module Single_step_migrations_renamed_classes_item : sig
 end
 
 (** Type of the [transferred_classes] member of {!Single_step_migrations.t}. *)
-module Single_step_migrations_transferred_classes_item : sig
+module Migration_step_transferred_classes_item : sig
   type t = {
     from : string option;
     from_script : string option;
@@ -1695,10 +1716,9 @@ Example: [v1]. *)
         (** A list of classes to create Durable Object namespaces from. *)
     new_sqlite_classes : string list option;
         (** A list of classes to create Durable Object namespaces with SQLite from. *)
-    renamed_classes : Single_step_migrations_renamed_classes_item.t list option;
+    renamed_classes : Migration_step_renamed_classes_item.t list option;
         (** A list of classes with Durable Object namespaces that were renamed. *)
-    transferred_classes :
-      Single_step_migrations_transferred_classes_item.t list option;
+    transferred_classes : Migration_step_transferred_classes_item.t list option;
         (** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. *)
   }
 
@@ -1711,8 +1731,8 @@ Example: [v1]. *)
     ?deleted_classes:string list ->
     ?new_classes:string list ->
     ?new_sqlite_classes:string list ->
-    ?renamed_classes:Single_step_migrations_renamed_classes_item.t list ->
-    ?transferred_classes:Single_step_migrations_transferred_classes_item.t list ->
+    ?renamed_classes:Migration_step_renamed_classes_item.t list ->
+    ?transferred_classes:Migration_step_transferred_classes_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1727,10 +1747,9 @@ module Migration_step : sig
         (** A list of classes to create Durable Object namespaces from. *)
     new_sqlite_classes : string list option;
         (** A list of classes to create Durable Object namespaces with SQLite from. *)
-    renamed_classes : Single_step_migrations_renamed_classes_item.t list option;
+    renamed_classes : Migration_step_renamed_classes_item.t list option;
         (** A list of classes with Durable Object namespaces that were renamed. *)
-    transferred_classes :
-      Single_step_migrations_transferred_classes_item.t list option;
+    transferred_classes : Migration_step_transferred_classes_item.t list option;
         (** A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker. *)
   }
 
@@ -1741,8 +1760,8 @@ module Migration_step : sig
     ?deleted_classes:string list ->
     ?new_classes:string list ->
     ?new_sqlite_classes:string list ->
-    ?renamed_classes:Single_step_migrations_renamed_classes_item.t list ->
-    ?transferred_classes:Single_step_migrations_transferred_classes_item.t list ->
+    ?renamed_classes:Migration_step_renamed_classes_item.t list ->
+    ?transferred_classes:Migration_step_transferred_classes_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1839,13 +1858,15 @@ end
 module Placement_info_no_status_with_mode : sig
   type t = {
     mode : string;
-        (** Enables {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}. *)
+        (** Enables {{:https://developers.cloudflare.com/workers/configuration/smart-placement} Smart Placement}.
+
+Always ["smart"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1900,7 +1921,10 @@ end
 (** An alternative of {!Placement_info_no_status.t}. *)
 module Placement_info_no_status_with_mode_and_region : sig
   type t = {
-    mode : string;  (** Targeted placement mode. *)
+    mode : string;
+        (** Targeted placement mode.
+
+Always ["targeted"]: [make] sets it. *)
     region : string;
         (** Cloud region for targeted placement in format 'provider:region'.
 
@@ -1910,7 +1934,7 @@ Example: [aws:us-east-1]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> region:string -> unit -> t
+  val make : region:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1921,13 +1945,16 @@ module Placement_info_no_status_with_hostname_and_mode : sig
         (** HTTP hostname for targeted placement.
 
 Example: [api.example.com]. *)
-    mode : string;  (** Targeted placement mode. *)
+    mode : string;
+        (** Targeted placement mode.
+
+Always ["targeted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : hostname:string -> mode:string -> unit -> t
+  val make : hostname:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1938,13 +1965,16 @@ module Placement_info_no_status_with_host_and_mode : sig
         (** TCP host and port for targeted placement.
 
 Example: [db.example.com:5432]. *)
-    mode : string;  (** Targeted placement mode. *)
+    mode : string;
+        (** Targeted placement mode.
+
+Always ["targeted"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : host:string -> mode:string -> unit -> t
+  val make : host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2011,7 +2041,10 @@ end
 (** An alternative of {!Placement_info_no_status.t}. *)
 module Placement_info_no_status_with_target : sig
   type t = {
-    mode : string;  (** Targeted placement mode. *)
+    mode : string;
+        (** Targeted placement mode.
+
+Always ["targeted"]: [make] sets it. *)
     target : Placement_target.t list;
         (** Array of placement targets (currently limited to single target). *)
   }
@@ -2019,7 +2052,7 @@ module Placement_info_no_status_with_target : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> target:Placement_target.t list -> unit -> t
+  val make : target:Placement_target.t list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

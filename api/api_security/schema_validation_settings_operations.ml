@@ -79,10 +79,13 @@ module Bulk_edit_body_value = struct
          ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?mitigation_action () = { mitigation_action }
+  let make ?mitigation_action () =
+    {
+      mitigation_action = Stdlib.Option.map Stdlib.Option.some mitigation_action;
+    }
 end
 
-module Per_operation_setting_change_base_mitigation_action = struct
+module Update_body_mitigation_action = struct
   type t = Log | Block | None | Other of string
 
   let of_string = function
@@ -98,21 +101,18 @@ module Per_operation_setting_change_base_mitigation_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Per_operation_setting_change_base_mitigation_action"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Update_body_mitigation_action" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Per_operation_setting_change_base = struct
-  type t = {
-    mitigation_action :
-      Per_operation_setting_change_base_mitigation_action.t option;
-  }
+  type t = { mitigation_action : Update_body_mitigation_action.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Per_operation_setting_change_base"
       (fun mitigation_action -> { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
-         (Jsont.option Per_operation_setting_change_base_mitigation_action.jsont)
+         (Jsont.option Update_body_mitigation_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -121,16 +121,13 @@ module Per_operation_setting_change_base = struct
 end
 
 module Update_body = struct
-  type t = {
-    mitigation_action :
-      Per_operation_setting_change_base_mitigation_action.t option;
-  }
+  type t = { mitigation_action : Update_body_mitigation_action.t option }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body" (fun mitigation_action ->
         { mitigation_action })
     |> Jsont.Object.mem "mitigation_action"
-         (Jsont.option Per_operation_setting_change_base_mitigation_action.jsont)
+         (Jsont.option Update_body_mitigation_action.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.mitigation_action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish

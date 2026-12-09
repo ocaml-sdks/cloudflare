@@ -25,8 +25,7 @@ module Timeseries_groups_result_meta_agg_interval : sig
 end
 
 (** Data source for annotations. *)
-module
-  Timeseries_groups_result_meta_confidence_info_annotations_item_data_source : sig
+module Top_result_meta_confidence_info_annotations_item_data_source : sig
   type t =
     | ALL
     | AI_BOTS
@@ -66,7 +65,7 @@ module
 end
 
 (** Event type for annotations. *)
-module Timeseries_groups_result_meta_confidence_info_annotations_item_event_type : sig
+module Top_result_meta_confidence_info_annotations_item_event_type : sig
   type t =
     | GENERAL
     | OUTAGE
@@ -86,17 +85,14 @@ module Timeseries_groups_result_meta_confidence_info_annotations_item_event_type
 end
 
 (** Annotation associated with the result (e.g. outage or other type of event). *)
-module Timeseries_groups_result_meta_confidence_info_annotations_item : sig
+module Top_result_meta_confidence_info_annotations_item : sig
   type t = {
     data_source :
-      Timeseries_groups_result_meta_confidence_info_annotations_item_data_source
-      .t;
+      Top_result_meta_confidence_info_annotations_item_data_source.t;
         (** Data source for annotations. *)
     description : string;  (** Example: [Cable cut in Tonga]. *)
     end_date : Ptime.t option;
-    event_type :
-      Timeseries_groups_result_meta_confidence_info_annotations_item_event_type
-      .t;
+    event_type : Top_result_meta_confidence_info_annotations_item_event_type.t;
         (** Event type for annotations. *)
     is_instantaneous : bool;
         (** Whether event is a single point in time or a time range. *)
@@ -109,14 +105,10 @@ module Timeseries_groups_result_meta_confidence_info_annotations_item : sig
   (** JSON codec. *)
 
   val make :
-    data_source:
-      Timeseries_groups_result_meta_confidence_info_annotations_item_data_source
-      .t ->
+    data_source:Top_result_meta_confidence_info_annotations_item_data_source.t ->
     description:string ->
     ?end_date:Ptime.t ->
-    event_type:
-      Timeseries_groups_result_meta_confidence_info_annotations_item_event_type
-      .t ->
+    event_type:Top_result_meta_confidence_info_annotations_item_event_type.t ->
     is_instantaneous:bool ->
     linked_url:string ->
     ?start_date:Ptime.t ->
@@ -129,8 +121,7 @@ end
 (** Type of the [confidenceInfo] member of {!Timeseries_groups_result_meta.t}. *)
 module Timeseries_groups_result_meta_confidence_info : sig
   type t = {
-    annotations :
-      Timeseries_groups_result_meta_confidence_info_annotations_item.t list;
+    annotations : Top_result_meta_confidence_info_annotations_item.t list;
     level : int;
         (** Provides an indication of how much confidence Cloudflare has in the data. *)
   }
@@ -139,8 +130,7 @@ module Timeseries_groups_result_meta_confidence_info : sig
   (** JSON codec. *)
 
   val make :
-    annotations:
-      Timeseries_groups_result_meta_confidence_info_annotations_item.t list ->
+    annotations:Top_result_meta_confidence_info_annotations_item.t list ->
     level:int ->
     unit ->
     t
@@ -148,7 +138,7 @@ module Timeseries_groups_result_meta_confidence_info : sig
 end
 
 (** Type of the [dateRange] member of {!Timeseries_groups_result_meta.t}. *)
-module Timeseries_groups_result_meta_date_range_item : sig
+module Top_result_meta_date_range_item : sig
   type t = {
     end_time : Ptime.t option;
         (** Adjusted end of date range.
@@ -168,7 +158,7 @@ Example: [2022-09-16T10:22:57.555Z]. *)
 end
 
 (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-module Timeseries_groups_result_meta_normalization : sig
+module Top_result_meta_normalization : sig
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -191,7 +181,7 @@ module Timeseries_groups_result_meta_normalization : sig
 end
 
 (** Type of the [units] member of {!Timeseries_groups_result_meta.t}. *)
-module Timeseries_groups_result_meta_units_item : sig
+module Top_result_meta_units_item : sig
   type t = {
     name : string;  (** Example: [*]. *)
     value : string;  (** Example: [requests]. *)
@@ -210,11 +200,11 @@ module Timeseries_groups_result_meta : sig
     agg_interval : Timeseries_groups_result_meta_agg_interval.t;
         (** Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to {{:https://developers.cloudflare.com/radar/concepts/aggregation-intervals/} Aggregation intervals}. *)
     confidence_info : Timeseries_groups_result_meta_confidence_info.t;
-    date_range : Timeseries_groups_result_meta_date_range_item.t list;
+    date_range : Top_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
-    normalization : Timeseries_groups_result_meta_normalization.t;
+    normalization : Top_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
-    units : Timeseries_groups_result_meta_units_item.t list;
+    units : Top_result_meta_units_item.t list;
         (** Measurement units for the results. *)
   }
 
@@ -224,10 +214,10 @@ module Timeseries_groups_result_meta : sig
   val make :
     agg_interval:Timeseries_groups_result_meta_agg_interval.t ->
     confidence_info:Timeseries_groups_result_meta_confidence_info.t ->
-    date_range:Timeseries_groups_result_meta_date_range_item.t list ->
+    date_range:Top_result_meta_date_range_item.t list ->
     ?last_updated:Ptime.t ->
-    normalization:Timeseries_groups_result_meta_normalization.t ->
-    units:Timeseries_groups_result_meta_units_item.t list ->
+    normalization:Top_result_meta_normalization.t ->
+    units:Top_result_meta_units_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -301,8 +291,7 @@ end
 (** Type of the [confidenceInfo] member of {!Top_result_meta.t}. *)
 module Top_result_meta_confidence_info : sig
   type t = {
-    annotations :
-      Timeseries_groups_result_meta_confidence_info_annotations_item.t list;
+    annotations : Top_result_meta_confidence_info_annotations_item.t list;
     level : int;
         (** Provides an indication of how much confidence Cloudflare has in the data. *)
   }
@@ -311,8 +300,7 @@ module Top_result_meta_confidence_info : sig
   (** JSON codec. *)
 
   val make :
-    annotations:
-      Timeseries_groups_result_meta_confidence_info_annotations_item.t list ->
+    annotations:Top_result_meta_confidence_info_annotations_item.t list ->
     level:int ->
     unit ->
     t
@@ -334,12 +322,12 @@ end
 module Top_result_meta : sig
   type t = {
     confidence_info : Top_result_meta_confidence_info.t option;
-    date_range : Timeseries_groups_result_meta_date_range_item.t list;
+    date_range : Top_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;  (** Timestamp of the last dataset update. *)
-    normalization : Timeseries_groups_result_meta_normalization.t;
+    normalization : Top_result_meta_normalization.t;
         (** Normalization method applied to the results. Refer to {{:https://developers.cloudflare.com/radar/concepts/normalization/} Normalization methods}. *)
     top_0 : Top_result_meta_top_0.t;
-    units : Timeseries_groups_result_meta_units_item.t list;
+    units : Top_result_meta_units_item.t list;
         (** Measurement units for the results. *)
   }
 
@@ -348,11 +336,11 @@ module Top_result_meta : sig
 
   val make :
     ?confidence_info:Top_result_meta_confidence_info.t ->
-    date_range:Timeseries_groups_result_meta_date_range_item.t list ->
+    date_range:Top_result_meta_date_range_item.t list ->
     ?last_updated:Ptime.t ->
-    normalization:Timeseries_groups_result_meta_normalization.t ->
+    normalization:Top_result_meta_normalization.t ->
     top_0:Top_result_meta_top_0.t ->
-    units:Timeseries_groups_result_meta_units_item.t list ->
+    units:Top_result_meta_units_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

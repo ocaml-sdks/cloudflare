@@ -130,8 +130,7 @@ module Populate_response_properties_account_id : sig
 end
 
 (** Type of the [created] member of {!Populate_response_properties_datasets_items_properties_attackers_properties.t}. *)
-module
-  Populate_response_properties_datasets_items_properties_attackers_properties_created : sig
+module Populate_response_properties_summary_properties_total_datasets : sig
   type t = { type_ : string  (** Example: [number]. *) }
 
   val jsont : t Jsont.t
@@ -141,9 +140,8 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [items] member of {!Populate_response_properties_datasets_items_properties_attackers_properties_errors.t}. *)
-module
-  Populate_response_properties_datasets_items_properties_attackers_properties_errors_items : sig
+(** Type of the [items] member of {!Populate_response_properties_errors.t}. *)
+module Populate_response_properties_errors_items : sig
   type t = { type_ : string  (** Example: [string]. *) }
 
   val jsont : t Jsont.t
@@ -154,12 +152,9 @@ module
 end
 
 (** Type of the [errors] member of {!Populate_response_properties_datasets_items_properties_attackers_properties.t}. *)
-module
-  Populate_response_properties_datasets_items_properties_attackers_properties_errors : sig
+module Populate_response_properties_errors : sig
   type t = {
-    items :
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors_items
-      .t;
+    items : Populate_response_properties_errors_items.t;
     type_ : string;  (** Example: [array]. *)
   }
 
@@ -167,9 +162,7 @@ module
   (** JSON codec. *)
 
   val make :
-    items:
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors_items
-      .t ->
+    items:Populate_response_properties_errors_items.t ->
     type_:string ->
     unit ->
     t
@@ -180,30 +173,18 @@ end
 module
   Populate_response_properties_datasets_items_properties_attackers_properties : sig
   type t = {
-    created :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
-    errors :
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors
-      .t;
-    found :
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors
-      .t;
+    created : Populate_response_properties_summary_properties_total_datasets.t;
+    errors : Populate_response_properties_errors.t;
+    found : Populate_response_properties_errors.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    created:
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t ->
-    errors:
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors
-      .t ->
-    found:
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors
-      .t ->
+    created:Populate_response_properties_summary_properties_total_datasets.t ->
+    errors:Populate_response_properties_errors.t ->
+    found:Populate_response_properties_errors.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -242,13 +223,11 @@ module Populate_response_properties_datasets_items_properties : sig
     indicator_types :
       Populate_response_properties_datasets_items_properties_attackers.t;
     processing_time_ms :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     target_industries :
       Populate_response_properties_datasets_items_properties_attackers.t;
     total_processed :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
   }
 
   val jsont : t Jsont.t
@@ -262,13 +241,11 @@ module Populate_response_properties_datasets_items_properties : sig
     indicator_types:
       Populate_response_properties_datasets_items_properties_attackers.t ->
     processing_time_ms:
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t ->
+      Populate_response_properties_summary_properties_total_datasets.t ->
     target_industries:
       Populate_response_properties_datasets_items_properties_attackers.t ->
     total_processed:
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t ->
+      Populate_response_properties_summary_properties_total_datasets.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -314,20 +291,15 @@ end
 module Populate_response_properties_summary_properties : sig
   type t = {
     failed_datasets :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     successful_datasets :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     total_datasets :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     total_indicator_types :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
     total_processing_time_ms :
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t;
+      Populate_response_properties_summary_properties_total_datasets.t;
   }
 
   val jsont : t Jsont.t
@@ -335,20 +307,15 @@ module Populate_response_properties_summary_properties : sig
 
   val make :
     failed_datasets:
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t ->
+      Populate_response_properties_summary_properties_total_datasets.t ->
     successful_datasets:
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t ->
+      Populate_response_properties_summary_properties_total_datasets.t ->
     total_datasets:
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t ->
+      Populate_response_properties_summary_properties_total_datasets.t ->
     total_indicator_types:
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t ->
+      Populate_response_properties_summary_properties_total_datasets.t ->
     total_processing_time_ms:
-      Populate_response_properties_datasets_items_properties_attackers_properties_created
-      .t ->
+      Populate_response_properties_summary_properties_total_datasets.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -377,9 +344,7 @@ module Populate_response_properties : sig
   type t = {
     account_id : Populate_response_properties_account_id.t;
     datasets : Populate_response_properties_datasets.t;
-    errors :
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors
-      .t;
+    errors : Populate_response_properties_errors.t;
     summary : Populate_response_properties_summary.t;
   }
 
@@ -389,9 +354,7 @@ module Populate_response_properties : sig
   val make :
     account_id:Populate_response_properties_account_id.t ->
     datasets:Populate_response_properties_datasets.t ->
-    errors:
-      Populate_response_properties_datasets_items_properties_attackers_properties_errors
-      .t ->
+    errors:Populate_response_properties_errors.t ->
     summary:Populate_response_properties_summary.t ->
     unit ->
     t

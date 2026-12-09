@@ -208,11 +208,11 @@ module Update_body : sig
     confidence : int option option;
         (** Updated confidence. null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with confidence = Some None }]. *)
     metadata : Jsont.json option option;
         (** Updated metadata. null clears it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
     type_ : string option;  (** Updated relationship type. *)
   }
 
@@ -220,11 +220,7 @@ module Update_body : sig
   (** JSON codec. *)
 
   val make :
-    ?confidence:int option ->
-    ?metadata:Jsont.json option ->
-    ?type_:string ->
-    unit ->
-    t
+    ?confidence:int -> ?metadata:Jsont.json -> ?type_:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

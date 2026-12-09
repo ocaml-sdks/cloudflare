@@ -48,7 +48,12 @@ module Create_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?default ~name ?required ~type_ () =
-    { default; name; required; type_ }
+    {
+      default = Stdlib.Option.map Stdlib.Option.some default;
+      name;
+      required;
+      type_;
+    }
 end
 
 module Create_result = struct

@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [source] member of {!List_response_templates_item.t}. *)
-module List_response_templates_item_source : sig
+module Create_response_source : sig
   type t =
     | System
     | User
@@ -29,7 +29,7 @@ module List_response_templates_item : sig
     description : string option;
     id : string;
     name : string;
-    source : List_response_templates_item_source.t;
+    source : Create_response_source.t;
     updated_at : string option;
   }
 
@@ -42,7 +42,7 @@ module List_response_templates_item : sig
     ?description:string ->
     id:string ->
     name:string ->
-    source:List_response_templates_item_source.t ->
+    source:Create_response_source.t ->
     ?updated_at:string ->
     unit ->
     t
@@ -91,7 +91,7 @@ module Create_response : sig
     description : string option;
     id : string;
     name : string;
-    source : List_response_templates_item_source.t;
+    source : Create_response_source.t;
     updated_at : string option;
   }
 
@@ -105,7 +105,7 @@ module Create_response : sig
     ?description:string ->
     id:string ->
     name:string ->
-    source:List_response_templates_item_source.t ->
+    source:Create_response_source.t ->
     ?updated_at:string ->
     unit ->
     t
@@ -121,7 +121,7 @@ module Examples_response_templates_item : sig
     description : string option;
     id : string;
     name : string;
-    source : List_response_templates_item_source.t;
+    source : Create_response_source.t;
     updated_at : string option;
   }
 
@@ -135,7 +135,7 @@ module Examples_response_templates_item : sig
     ?description:string ->
     id:string ->
     name:string ->
-    source:List_response_templates_item_source.t ->
+    source:Create_response_source.t ->
     ?updated_at:string ->
     unit ->
     t
@@ -162,7 +162,7 @@ module Update_body : sig
     body : string option;
     category : string option;
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     name : string option;
   }
 
@@ -172,7 +172,7 @@ module Update_body : sig
   val make :
     ?body:string ->
     ?category:string ->
-    ?description:string option ->
+    ?description:string ->
     ?name:string ->
     unit ->
     t

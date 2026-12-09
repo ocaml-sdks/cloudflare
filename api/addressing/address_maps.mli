@@ -96,13 +96,13 @@ module Create_body : sig
 
 Example: [My Ecommerce zones].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool option option;
         (** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled.
 
 Example: [true].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
     ips : string list option;  (** Example: [["192.0.2.1"]]. *)
     memberships : Address_maps_membership_request.t list option;
         (** Zones and Accounts which will be assigned IPs on this Address Map. A zone membership will take priority over an account membership.
@@ -114,8 +114,8 @@ Example: [[{"identifier":"023e105f4ecef8ad9ca31a8372d0c353","kind":"zone"}]]. *)
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
-    ?enabled:bool option ->
+    ?description:string ->
+    ?enabled:bool ->
     ?ips:string list ->
     ?memberships:Address_maps_membership_request.t list ->
     unit ->
@@ -234,30 +234,26 @@ module Edit_body : sig
 
 Example: [*.example.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_sni = Some None }]. *)
     description : string option option;
         (** An optional description field which may be used to describe the types of IPs or zones on the map.
 
 Example: [My Ecommerce zones].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool option option;
         (** Whether the Address Map is enabled or not. Cloudflare's DNS will not respond with IP addresses on an Address Map until the map is enabled.
 
 Example: [true].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with enabled = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?default_sni:string option ->
-    ?description:string option ->
-    ?enabled:bool option ->
-    unit ->
-    t
+    ?default_sni:string -> ?description:string -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

@@ -2,11 +2,11 @@
 
 [@@@warning "-30"]
 
-module Aggregate_all_response_combined_fields_attacker = struct
+module Aggregate_all_response_combined_fields_tags = struct
   type t = { distinct_values : int option; distinct_values_truncated : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_all_response_combined_fields_attacker"
+    Jsont.Object.map ~kind:"Aggregate_all_response_combined_fields_tags"
       (fun distinct_values distinct_values_truncated ->
         { distinct_values; distinct_values_truncated })
     |> Jsont.Object.mem "distinct_values" (Jsont.option Jsont.int)
@@ -22,12 +22,12 @@ end
 
 module Aggregate_all_response_combined_fields = struct
   type t = {
-    attacker : Aggregate_all_response_combined_fields_attacker.t option;
-    attacker_country : Aggregate_all_response_combined_fields_attacker.t option;
-    indicator : Aggregate_all_response_combined_fields_attacker.t option;
-    indicator_type : Aggregate_all_response_combined_fields_attacker.t option;
-    tags : Aggregate_all_response_combined_fields_attacker.t option;
-    target_industry : Aggregate_all_response_combined_fields_attacker.t option;
+    attacker : Aggregate_all_response_combined_fields_tags.t option;
+    attacker_country : Aggregate_all_response_combined_fields_tags.t option;
+    indicator : Aggregate_all_response_combined_fields_tags.t option;
+    indicator_type : Aggregate_all_response_combined_fields_tags.t option;
+    tags : Aggregate_all_response_combined_fields_tags.t option;
+    target_industry : Aggregate_all_response_combined_fields_tags.t option;
   }
 
   let jsont =
@@ -49,27 +49,27 @@ module Aggregate_all_response_combined_fields = struct
           target_industry;
         })
     |> Jsont.Object.mem "attacker"
-         (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
+         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attacker_country"
-         (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
+         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "indicator"
-         (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
+         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicator_type"
-         (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
+         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "tags"
-         (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
+         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "target_industry"
-         (Jsont.option Aggregate_all_response_combined_fields_attacker.jsont)
+         (Jsont.option Aggregate_all_response_combined_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -101,14 +101,11 @@ module Aggregate_all_response_combined = struct
   let make ~fields ~partial () = { fields; partial }
 end
 
-module Aggregate_all_response_priorities_item_fields_attacker_buckets_item =
-struct
+module Aggregate_response_fields_tags_buckets_item = struct
   type t = { count : int; value : string }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:
-        "Aggregate_all_response_priorities_item_fields_attacker_buckets_item"
+    Jsont.Object.map ~kind:"Aggregate_response_fields_tags_buckets_item"
       (fun count value -> { count; value })
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.count)
@@ -119,24 +116,20 @@ struct
   let make ~count ~value () = { count; value }
 end
 
-module Aggregate_all_response_priorities_item_fields_attacker = struct
+module Aggregate_response_fields_tags = struct
   type t = {
-    buckets :
-      Aggregate_all_response_priorities_item_fields_attacker_buckets_item.t list;
+    buckets : Aggregate_response_fields_tags_buckets_item.t list;
     distinct_values : int;
     without_value : int;
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Aggregate_all_response_priorities_item_fields_attacker"
+    Jsont.Object.map ~kind:"Aggregate_response_fields_tags"
       (fun buckets distinct_values without_value ->
         { buckets; distinct_values; without_value })
     |> Jsont.Object.mem "buckets"
          (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Aggregate_all_response_priorities_item_fields_attacker_buckets_item
-               .jsont))
+            (Jsont.list Aggregate_response_fields_tags_buckets_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.buckets)
     |> Jsont.Object.mem "distinct_values"
@@ -152,15 +145,12 @@ end
 
 module Aggregate_all_response_priorities_item_fields = struct
   type t = {
-    attacker : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    attacker_country :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
-    indicator : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    indicator_type :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
-    tags : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    target_industry :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
+    attacker : Aggregate_response_fields_tags.t option;
+    attacker_country : Aggregate_response_fields_tags.t option;
+    indicator : Aggregate_response_fields_tags.t option;
+    indicator_type : Aggregate_response_fields_tags.t option;
+    tags : Aggregate_response_fields_tags.t option;
+    target_industry : Aggregate_response_fields_tags.t option;
   }
 
   let jsont =
@@ -182,33 +172,27 @@ module Aggregate_all_response_priorities_item_fields = struct
           target_industry;
         })
     |> Jsont.Object.mem "attacker"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attacker_country"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "indicator"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicator_type"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "tags"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "target_industry"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -225,11 +209,11 @@ module Aggregate_all_response_priorities_item_fields = struct
     }
 end
 
-module Aggregate_all_response_priorities_item_matches = struct
+module Aggregate_response_matches = struct
   type t = { counted : int; missing : int; pending : int; total : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Aggregate_all_response_priorities_item_matches"
+    Jsont.Object.map ~kind:"Aggregate_response_matches"
       (fun counted missing pending total ->
         { counted; missing; pending; total })
     |> Jsont.Object.mem "counted" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -251,7 +235,7 @@ module Aggregate_all_response_priorities_item = struct
     error : string option;
     fields : Aggregate_all_response_priorities_item_fields.t option;
     id : string;
-    matches : Aggregate_all_response_priorities_item_matches.t option;
+    matches : Aggregate_response_matches.t option;
     pause_reason : string option;
     title : string option;
   }
@@ -270,7 +254,7 @@ module Aggregate_all_response_priorities_item = struct
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "matches"
-         (Jsont.option Aggregate_all_response_priorities_item_matches.jsont)
+         (Jsont.option Aggregate_response_matches.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.matches)
     |> Jsont.Object.mem "pause_reason" (Jsont.option Jsont.string)
@@ -393,15 +377,12 @@ end
 
 module Aggregate_response_fields = struct
   type t = {
-    attacker : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    attacker_country :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
-    indicator : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    indicator_type :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
-    tags : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    target_industry :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
+    attacker : Aggregate_response_fields_tags.t option;
+    attacker_country : Aggregate_response_fields_tags.t option;
+    indicator : Aggregate_response_fields_tags.t option;
+    indicator_type : Aggregate_response_fields_tags.t option;
+    tags : Aggregate_response_fields_tags.t option;
+    target_industry : Aggregate_response_fields_tags.t option;
   }
 
   let jsont =
@@ -423,33 +404,27 @@ module Aggregate_response_fields = struct
           target_industry;
         })
     |> Jsont.Object.mem "attacker"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker)
     |> Jsont.Object.mem "attacker_country"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "indicator"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicator)
     |> Jsont.Object.mem "indicator_type"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "tags"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "target_industry"
-         (Jsont.option
-            Aggregate_all_response_priorities_item_fields_attacker.jsont)
+         (Jsont.option Aggregate_response_fields_tags.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.target_industry)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -469,7 +444,7 @@ end
 module Aggregate_response = struct
   type t = {
     fields : Aggregate_response_fields.t;
-    matches : Aggregate_all_response_priorities_item_matches.t;
+    matches : Aggregate_response_matches.t;
   }
 
   let jsont =
@@ -477,8 +452,7 @@ module Aggregate_response = struct
         { fields; matches })
     |> Jsont.Object.mem "fields" Aggregate_response_fields.jsont
          ~enc:(fun (r : t) -> r.fields)
-    |> Jsont.Object.mem "matches"
-         Aggregate_all_response_priorities_item_matches.jsont
+    |> Jsont.Object.mem "matches" Aggregate_response_matches.jsont
          ~enc:(fun (r : t) -> r.matches)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -536,8 +510,8 @@ module Series_response = struct
          ~enc:(fun (r : t) -> r.without_created_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~days ~interval ?since ~total ?until ~without_created_at () =
-    { days; interval; since; total; until; without_created_at }
+  let make ~days ?since ~total ?until ~without_created_at () =
+    { days; interval = "day"; since; total; until; without_created_at }
 end
 
 let aggregate_all ~account_id ~aggregate_by ?limit ?since ?triage_state

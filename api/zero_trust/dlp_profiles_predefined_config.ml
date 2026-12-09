@@ -650,9 +650,11 @@ module Predefined_profile_config_update = struct
       ?enabled_entries ?entries ?ocr_enabled () =
     {
       ai_context_enabled;
-      allowed_match_count;
-      confidence_threshold;
-      enabled_entries;
+      allowed_match_count =
+        Stdlib.Option.map Stdlib.Option.some allowed_match_count;
+      confidence_threshold =
+        Stdlib.Option.map Stdlib.Option.some confidence_threshold;
+      enabled_entries = Stdlib.Option.map Stdlib.Option.some enabled_entries;
       entries;
       ocr_enabled;
     }

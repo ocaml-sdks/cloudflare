@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module List_item_activity_item_initiated_by = struct
+module Notify_result_run_initiated_by = struct
   type t = Automatic | Manual | Other of string
 
   let of_string = function
@@ -16,11 +16,11 @@ module List_item_activity_item_initiated_by = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_activity_item_initiated_by" ~dec:of_string
+    Jsont.map ~kind:"Notify_result_run_initiated_by" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module List_item_activity_item_scope = struct
+module Notify_result_run_scope = struct
   type t = Account | Service | Other of string
 
   let of_string = function
@@ -34,11 +34,11 @@ module List_item_activity_item_scope = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_activity_item_scope" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Notify_result_run_scope" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module List_item_activity_item_status = struct
+module Notify_result_run_status = struct
   type t = Pending | Succeeded | Failed | Other of string
 
   let of_string = function
@@ -54,11 +54,11 @@ module List_item_activity_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_activity_item_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Notify_result_run_status" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
-module List_item_activity_item_trigger_type = struct
+module Notify_result_run_trigger_type = struct
   type t =
     | Occurrence_threshold
     | Recurrence_after_inactivity
@@ -75,7 +75,7 @@ module List_item_activity_item_trigger_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_activity_item_trigger_type" ~dec:of_string
+    Jsont.map ~kind:"Notify_result_run_trigger_type" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -87,16 +87,16 @@ module List_item_activity_item = struct
     created : float;
     id : string;
     inactivity_seconds : float option;
-    initiated_by : List_item_activity_item_initiated_by.t;
+    initiated_by : Notify_result_run_initiated_by.t;
     issue_count : float;
     issue_id : string;
     last_error : string option;
     policy_id : string;
-    scope : List_item_activity_item_scope.t option;
-    status : List_item_activity_item_status.t;
+    scope : Notify_result_run_scope.t option;
+    status : Notify_result_run_status.t;
     terminal_at : float option;
     threshold : float option;
-    trigger_type : List_item_activity_item_trigger_type.t option;
+    trigger_type : Notify_result_run_trigger_type.t option;
     type_ : string;
   }
 
@@ -156,7 +156,7 @@ module List_item_activity_item = struct
     |> Jsont.Object.mem "inactivitySeconds" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.inactivity_seconds)
-    |> Jsont.Object.mem "initiatedBy" List_item_activity_item_initiated_by.jsont
+    |> Jsont.Object.mem "initiatedBy" Notify_result_run_initiated_by.jsont
          ~enc:(fun (r : t) -> r.initiated_by)
     |> Jsont.Object.mem "issueCount"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -167,18 +167,17 @@ module List_item_activity_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_error)
     |> Jsont.Object.mem "policyId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
-    |> Jsont.Object.mem "scope"
-         (Jsont.option List_item_activity_item_scope.jsont)
+    |> Jsont.Object.mem "scope" (Jsont.option Notify_result_run_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "status" List_item_activity_item_status.jsont
+    |> Jsont.Object.mem "status" Notify_result_run_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "terminalAt" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.terminal_at)
     |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.mem "triggerType"
-         (Jsont.option List_item_activity_item_trigger_type.jsont)
+         (Jsont.option Notify_result_run_trigger_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trigger_type)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -187,8 +186,7 @@ module List_item_activity_item = struct
 
   let make ?automation_id ?automation_name ?automation_revision ~created ~id
       ?inactivity_seconds ~initiated_by ~issue_count ~issue_id ?last_error
-      ~policy_id ?scope ~status ?terminal_at ?threshold ?trigger_type ~type_ ()
-      =
+      ~policy_id ?scope ~status ?terminal_at ?threshold ?trigger_type () =
     {
       automation_id;
       automation_name;
@@ -206,7 +204,7 @@ module List_item_activity_item = struct
       terminal_at;
       threshold;
       trigger_type;
-      type_;
+      type_ = "notification";
     }
 end
 
@@ -228,7 +226,7 @@ module List_item_members_item = struct
   let make ~fingerprint ~issue_id ~title () = { fingerprint; issue_id; title }
 end
 
-module List_item_status = struct
+module List_status = struct
   type t = Active | Resolved | Ignored | Other of string
 
   let of_string = function
@@ -244,8 +242,7 @@ module List_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"List_item_status" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module List_item = struct
@@ -259,7 +256,7 @@ module List_item = struct
     last_observed : float;
     members : List_item_members_item.t list option;
     service : string;
-    status : List_item_status.t;
+    status : List_status.t;
     status_updated : float;
     title : string;
     type_ : string option;
@@ -326,7 +323,7 @@ module List_item = struct
          ~enc:(fun (r : t) -> r.members)
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "statusUpdated"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -445,7 +442,7 @@ module Group_result = struct
     last_observed : float;
     members : List_item_members_item.t list option;
     service : string;
-    status : List_item_status.t;
+    status : List_status.t;
     status_updated : float;
     title : string;
     type_ : string option;
@@ -505,7 +502,7 @@ module Group_result = struct
          ~enc:(fun (r : t) -> r.members)
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "statusUpdated"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -576,7 +573,7 @@ module Remove_result = struct
     last_observed : float;
     members : List_item_members_item.t list option;
     service : string;
-    status : List_item_status.t;
+    status : List_status.t;
     status_updated : float;
     title : string;
     type_ : string option;
@@ -636,7 +633,7 @@ module Remove_result = struct
          ~enc:(fun (r : t) -> r.members)
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "statusUpdated"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -709,7 +706,7 @@ module Get_result_issue = struct
     last_observed : float;
     members : List_item_members_item.t list option;
     service : string;
-    status : List_item_status.t;
+    status : List_status.t;
     status_updated : float;
     title : string;
     type_ : string option;
@@ -776,7 +773,7 @@ module Get_result_issue = struct
          ~enc:(fun (r : t) -> r.members)
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
-    |> Jsont.Object.mem "status" List_item_status.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
         r.status)
     |> Jsont.Object.mem "statusUpdated"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -824,11 +821,11 @@ module Get_result = struct
 end
 
 module Update_body = struct
-  type t = { status : List_item_status.t option; title : string option }
+  type t = { status : List_status.t option; title : string option }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body" (fun status title -> { status; title })
-    |> Jsont.Object.mem "status" (Jsont.option List_item_status.jsont)
+    |> Jsont.Object.mem "status" (Jsont.option List_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "title" (Jsont.option Jsont.string)
@@ -862,16 +859,16 @@ module Notify_result_run = struct
     created : float;
     id : string;
     inactivity_seconds : float option;
-    initiated_by : List_item_activity_item_initiated_by.t;
+    initiated_by : Notify_result_run_initiated_by.t;
     issue_count : float;
     issue_id : string;
     last_error : string option;
     policy_id : string;
-    scope : List_item_activity_item_scope.t option;
-    status : List_item_activity_item_status.t;
+    scope : Notify_result_run_scope.t option;
+    status : Notify_result_run_status.t;
     terminal_at : float option;
     threshold : float option;
-    trigger_type : List_item_activity_item_trigger_type.t option;
+    trigger_type : Notify_result_run_trigger_type.t option;
   }
 
   let jsont =
@@ -928,7 +925,7 @@ module Notify_result_run = struct
     |> Jsont.Object.mem "inactivitySeconds" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.inactivity_seconds)
-    |> Jsont.Object.mem "initiatedBy" List_item_activity_item_initiated_by.jsont
+    |> Jsont.Object.mem "initiatedBy" Notify_result_run_initiated_by.jsont
          ~enc:(fun (r : t) -> r.initiated_by)
     |> Jsont.Object.mem "issueCount"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
@@ -939,18 +936,17 @@ module Notify_result_run = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.last_error)
     |> Jsont.Object.mem "policyId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.policy_id)
-    |> Jsont.Object.mem "scope"
-         (Jsont.option List_item_activity_item_scope.jsont)
+    |> Jsont.Object.mem "scope" (Jsont.option Notify_result_run_scope.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scope)
-    |> Jsont.Object.mem "status" List_item_activity_item_status.jsont
+    |> Jsont.Object.mem "status" Notify_result_run_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "terminalAt" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.terminal_at)
     |> Jsont.Object.mem "threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.threshold)
     |> Jsont.Object.mem "triggerType"
-         (Jsont.option List_item_activity_item_trigger_type.jsont)
+         (Jsont.option Notify_result_run_trigger_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.trigger_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1477,8 +1473,7 @@ let list ~account_id ?page ?per_page ?order ?order_by ?search ?service ?type_
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "service" Stdlib.Fun.id service;
            Cloudflare_runtime.Query.opt "type" Stdlib.Fun.id type_;
-           Cloudflare_runtime.Query.opt "status" List_item_status.to_string
-             status;
+           Cloudflare_runtime.Query.opt "status" List_status.to_string status;
          ])
     ~paging:
       {

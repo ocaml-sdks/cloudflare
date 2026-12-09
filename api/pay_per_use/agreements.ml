@@ -38,9 +38,14 @@ module Ppu_agreement = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ?price_usd_microcents ~publisher_id ~publisher_name
-      ~status () =
-    { created_at; price_usd_microcents; publisher_id; publisher_name; status }
+  let make ?created_at ?price_usd_microcents ~publisher_id ~publisher_name () =
+    {
+      created_at;
+      price_usd_microcents;
+      publisher_id;
+      publisher_name;
+      status = "proposed";
+    }
 end
 
 module Ppu_agreements = struct
@@ -74,7 +79,11 @@ module Ppu_agreement_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?price_usd_microcents ~publisher_id () =
-    { price_usd_microcents; publisher_id }
+    {
+      price_usd_microcents =
+        Stdlib.Option.map Stdlib.Option.some price_usd_microcents;
+      publisher_id;
+    }
 end
 
 let list ~account_id ?page ?per_page () =

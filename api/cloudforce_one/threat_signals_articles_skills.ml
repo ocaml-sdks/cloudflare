@@ -301,8 +301,14 @@ module Run_result_with_bullet_points = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.summary)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?bullet_points ~persisted ~skill_id ~skill_version ~summary () =
-    { bullet_points; persisted; skill_id; skill_version; summary }
+  let make ?bullet_points ~persisted ~skill_version ~summary () =
+    {
+      bullet_points;
+      persisted;
+      skill_id = "default-summary-skill";
+      skill_version;
+      summary;
+    }
 end
 
 module Run_result_with_tag_skill_version_tags_item_applied_by = struct
@@ -379,8 +385,8 @@ module Run_result_with_tag_skill_version = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~persisted ~skill_id ~tag_skill_version ~tags () =
-    { persisted; skill_id; tag_skill_version; tags }
+  let make ~persisted ~tag_skill_version ~tags () =
+    { persisted; skill_id = "default-tagging-skill"; tag_skill_version; tags }
 end
 
 module Run_result_3_custom_output_enrichments_item_context = struct
@@ -749,8 +755,12 @@ module Run_result_3_custom_output_enrichments_item_skill_metadata = struct
          ~enc:(fun (r : t) -> r.skill_version)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~processing_method ~skill_name ~skill_version () =
-    { processing_method; skill_name; skill_version }
+  let make () =
+    {
+      processing_method = "llm_refined";
+      skill_name = "ioc-context-skill";
+      skill_version = "1.1.0";
+    }
 end
 
 module Run_result_3_custom_output_enrichments_item = struct
@@ -852,8 +862,8 @@ module Run_result_3_custom_output = struct
          ~enc:(fun (r : t) -> r.source_article_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~enrichments ~generated_at ~schema_version ~source_article_id () =
-    { enrichments; generated_at; schema_version; source_article_id }
+  let make ~enrichments ~generated_at ~source_article_id () =
+    { enrichments; generated_at; schema_version = "1.1.0"; source_article_id }
 end
 
 module Run_result_3 = struct
@@ -903,14 +913,14 @@ module Run_result_3 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~article_id ~custom_output ~custom_skill_version ~output_schema
-      ~persisted ~skill_id () =
+      ~persisted () =
     {
       article_id;
       custom_output;
       custom_skill_version;
       output_schema;
       persisted;
-      skill_id;
+      skill_id = "default-ioc-context-skill";
     }
 end
 

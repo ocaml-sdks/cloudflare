@@ -23,11 +23,12 @@ module Regional_hostname_response = struct
     |> Jsont.Object.mem "region_key"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.region_key)
-    |> Jsont.Object.mem "routing" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.routing)
+    |> Jsont.Object.mem "routing"
+         (Cloudflare_runtime.lenient "dns" Jsont.string) ~dec_absent:"dns"
+         ~enc:(fun (r : t) -> r.routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_on ~hostname ~region_key ~routing () =
+  let make ?created_on ~hostname ~region_key ?(routing = "dns") () =
     { created_on; hostname; region_key; routing }
 end
 

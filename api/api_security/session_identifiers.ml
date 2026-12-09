@@ -47,7 +47,7 @@ module Auth_id_characteristic_jwt_claim = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ~type_ () = { name; type_ }
+  let make ~name () = { name; type_ = "jwt" }
 end
 
 module Auth_id_characteristics_item = struct

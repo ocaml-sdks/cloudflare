@@ -234,7 +234,8 @@ module Batch_create_members_request = struct
          ~enc:(fun (r : t) -> r.members)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?members () = { members }
+  let make ?members () =
+    { members = Stdlib.Option.map Stdlib.Option.some members }
 end
 
 let list ~organization_id ?status ?user_email ?user_email_contains

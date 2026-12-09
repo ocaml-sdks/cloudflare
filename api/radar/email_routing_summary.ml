@@ -364,7 +364,7 @@ module Arc_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Arc_dkim_item = struct
+module Arc_spf_item = struct
   type t = PASS | NONE | FAIL | Other of string
 
   let of_string = function
@@ -380,7 +380,7 @@ module Arc_dkim_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Arc_dkim_item" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Arc_spf_item" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Arc_ip_version_item = struct
@@ -508,10 +508,10 @@ let arc ?name ?date_range ?date_start ?date_end ?dkim ?dmarc ?spf ?ip_version
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt_list "dkim" Arc_dkim_item.to_string dkim;
-           Cloudflare_runtime.Query.opt_list "dmarc" Arc_dkim_item.to_string
+           Cloudflare_runtime.Query.opt_list "dkim" Arc_spf_item.to_string dkim;
+           Cloudflare_runtime.Query.opt_list "dmarc" Arc_spf_item.to_string
              dmarc;
-           Cloudflare_runtime.Query.opt_list "spf" Arc_dkim_item.to_string spf;
+           Cloudflare_runtime.Query.opt_list "spf" Arc_spf_item.to_string spf;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
@@ -537,10 +537,10 @@ let dkim ?name ?date_range ?date_start ?date_end ?arc ?dmarc ?spf ?ip_version
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt_list "arc" Arc_dkim_item.to_string arc;
-           Cloudflare_runtime.Query.opt_list "dmarc" Arc_dkim_item.to_string
+           Cloudflare_runtime.Query.opt_list "arc" Arc_spf_item.to_string arc;
+           Cloudflare_runtime.Query.opt_list "dmarc" Arc_spf_item.to_string
              dmarc;
-           Cloudflare_runtime.Query.opt_list "spf" Arc_dkim_item.to_string spf;
+           Cloudflare_runtime.Query.opt_list "spf" Arc_spf_item.to_string spf;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
@@ -566,9 +566,9 @@ let dmarc ?name ?date_range ?date_start ?date_end ?arc ?dkim ?spf ?ip_version
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt_list "arc" Arc_dkim_item.to_string arc;
-           Cloudflare_runtime.Query.opt_list "dkim" Arc_dkim_item.to_string dkim;
-           Cloudflare_runtime.Query.opt_list "spf" Arc_dkim_item.to_string spf;
+           Cloudflare_runtime.Query.opt_list "arc" Arc_spf_item.to_string arc;
+           Cloudflare_runtime.Query.opt_list "dkim" Arc_spf_item.to_string dkim;
+           Cloudflare_runtime.Query.opt_list "spf" Arc_spf_item.to_string spf;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt_list "encrypted"
@@ -594,11 +594,11 @@ let encrypted ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc ?spf
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt_list "arc" Arc_dkim_item.to_string arc;
-           Cloudflare_runtime.Query.opt_list "dkim" Arc_dkim_item.to_string dkim;
-           Cloudflare_runtime.Query.opt_list "dmarc" Arc_dkim_item.to_string
+           Cloudflare_runtime.Query.opt_list "arc" Arc_spf_item.to_string arc;
+           Cloudflare_runtime.Query.opt_list "dkim" Arc_spf_item.to_string dkim;
+           Cloudflare_runtime.Query.opt_list "dmarc" Arc_spf_item.to_string
              dmarc;
-           Cloudflare_runtime.Query.opt_list "spf" Arc_dkim_item.to_string spf;
+           Cloudflare_runtime.Query.opt_list "spf" Arc_spf_item.to_string spf;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Arc_ip_version_item.to_string ip_version;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -623,11 +623,11 @@ let ip_version ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc ?spf
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt_list "arc" Arc_dkim_item.to_string arc;
-           Cloudflare_runtime.Query.opt_list "dkim" Arc_dkim_item.to_string dkim;
-           Cloudflare_runtime.Query.opt_list "dmarc" Arc_dkim_item.to_string
+           Cloudflare_runtime.Query.opt_list "arc" Arc_spf_item.to_string arc;
+           Cloudflare_runtime.Query.opt_list "dkim" Arc_spf_item.to_string dkim;
+           Cloudflare_runtime.Query.opt_list "dmarc" Arc_spf_item.to_string
              dmarc;
-           Cloudflare_runtime.Query.opt_list "spf" Arc_dkim_item.to_string spf;
+           Cloudflare_runtime.Query.opt_list "spf" Arc_spf_item.to_string spf;
            Cloudflare_runtime.Query.opt_list "encrypted"
              Arc_encrypted_item.to_string encrypted;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -651,9 +651,9 @@ let spf ?name ?date_range ?date_start ?date_end ?arc ?dkim ?dmarc ?ip_version
              Openapi_runtime.date_time_to_string date_start;
            Cloudflare_runtime.Query.opt_list "dateEnd"
              Openapi_runtime.date_time_to_string date_end;
-           Cloudflare_runtime.Query.opt_list "arc" Arc_dkim_item.to_string arc;
-           Cloudflare_runtime.Query.opt_list "dkim" Arc_dkim_item.to_string dkim;
-           Cloudflare_runtime.Query.opt_list "dmarc" Arc_dkim_item.to_string
+           Cloudflare_runtime.Query.opt_list "arc" Arc_spf_item.to_string arc;
+           Cloudflare_runtime.Query.opt_list "dkim" Arc_spf_item.to_string dkim;
+           Cloudflare_runtime.Query.opt_list "dmarc" Arc_spf_item.to_string
              dmarc;
            Cloudflare_runtime.Query.opt_list "ipVersion"
              Arc_ip_version_item.to_string ip_version;

@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Device resolutions. *)
-module Bulk_create_body_item_screenshots_resolutions_item : sig
+module Create_body_screenshots_resolutions_item : sig
   type t =
     | Desktop
     | Mobile
@@ -23,7 +23,7 @@ module Bulk_create_body_item_screenshots_resolutions_item : sig
 end
 
 (** The option [Public] means it will be included in listings like recent scans and search results. [Unlisted] means it will not be included in the aforementioned listings, users will need to have the scan's ID to access it. A a scan will be automatically marked as unlisted if it fails, if it contains potential PII or other sensitive material. *)
-module Bulk_create_body_item_visibility : sig
+module Create_body_visibility : sig
   type t =
     | Public
     | Unlisted
@@ -48,10 +48,10 @@ module Bulk_create_body_item : sig
     customagent : string option;
     referer : string option;
     screenshots_resolutions :
-      Bulk_create_body_item_screenshots_resolutions_item.t list option;
+      Create_body_screenshots_resolutions_item.t list option;
         (** Take multiple screenshots targeting different device types. *)
     url : string;  (** Example: [https://www.example.com]. *)
-    visibility : Bulk_create_body_item_visibility.t option;
+    visibility : Create_body_visibility.t option;
         (** The option [Public] means it will be included in listings like recent scans and search results. [Unlisted] means it will not be included in the aforementioned listings, users will need to have the scan's ID to access it. A a scan will be automatically marked as unlisted if it fails, if it contains potential PII or other sensitive material. *)
   }
 
@@ -63,17 +63,16 @@ module Bulk_create_body_item : sig
     ?custom_headers:string Cloudflare_runtime.String_map.t ->
     ?customagent:string ->
     ?referer:string ->
-    ?screenshots_resolutions:
-      Bulk_create_body_item_screenshots_resolutions_item.t list ->
+    ?screenshots_resolutions:Create_body_screenshots_resolutions_item.t list ->
     url:string ->
-    ?visibility:Bulk_create_body_item_visibility.t ->
+    ?visibility:Create_body_visibility.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [options] member of {!Bulk_create_response_item.t}. *)
-module Bulk_create_response_item_options : sig
+module Create_response_options : sig
   type t = { useragent : string option }
 
   val jsont : t Jsont.t
@@ -84,7 +83,7 @@ module Bulk_create_response_item_options : sig
 end
 
 (** Submitted visibility status. *)
-module Bulk_create_response_item_visibility : sig
+module Create_response_visibility : sig
   type t =
     | Public
     | Unlisted
@@ -104,11 +103,11 @@ end
 module Bulk_create_response_item : sig
   type t = {
     api : string;  (** URL to api report. *)
-    options : Bulk_create_response_item_options.t option;
+    options : Create_response_options.t option;
     result : string;  (** URL to report. *)
     url : string;  (** Submitted URL *)
     uuid : string;  (** Scan ID. *)
-    visibility : Bulk_create_response_item_visibility.t;
+    visibility : Create_response_visibility.t;
         (** Submitted visibility status.
 
 Example: [public]. *)
@@ -119,11 +118,11 @@ Example: [public]. *)
 
   val make :
     api:string ->
-    ?options:Bulk_create_response_item_options.t ->
+    ?options:Create_response_options.t ->
     result:string ->
     url:string ->
     uuid:string ->
-    visibility:Bulk_create_response_item_visibility.t ->
+    visibility:Create_response_visibility.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -477,8 +476,7 @@ module Get_response_data_requests_item_request_initiator : sig
 end
 
 (** Type of the [securityHeaders] member of {!Get_response_data_requests_item_request_redirect_response.t}. *)
-module
-  Get_response_data_requests_item_request_redirect_response_security_headers_item : sig
+module Get_response_data_requests_item_response_response_security_headers_item : sig
   type t = { name : string; value : string }
 
   val jsont : t Jsont.t
@@ -498,8 +496,7 @@ module Get_response_data_requests_item_request_redirect_response : sig
     remote_ip_address : string;
     remote_port : float;
     security_headers :
-      Get_response_data_requests_item_request_redirect_response_security_headers_item
-      .t
+      Get_response_data_requests_item_response_response_security_headers_item.t
       list;
     security_state : string;
     status : float;
@@ -518,8 +515,7 @@ module Get_response_data_requests_item_request_redirect_response : sig
     remote_ip_address:string ->
     remote_port:float ->
     security_headers:
-      Get_response_data_requests_item_request_redirect_response_security_headers_item
-      .t
+      Get_response_data_requests_item_response_response_security_headers_item.t
       list ->
     security_state:string ->
     status:float ->
@@ -683,7 +679,7 @@ module Get_response_data_requests_item_requests_item : sig
 end
 
 (** Type of the [asn] member of {!Get_response_data_requests_item_response.t}. *)
-module Get_response_data_requests_item_response_asn : sig
+module Get_response_stats_ip_stats_item_asn : sig
   type t = {
     asn : string;
     country : string;
@@ -786,8 +782,7 @@ module Get_response_data_requests_item_response_response : sig
     security_details :
       Get_response_data_requests_item_response_response_security_details.t;
     security_headers :
-      Get_response_data_requests_item_request_redirect_response_security_headers_item
-      .t
+      Get_response_data_requests_item_response_response_security_headers_item.t
       list;
     security_state : string;
     status : float;
@@ -808,8 +803,7 @@ module Get_response_data_requests_item_response_response : sig
     security_details:
       Get_response_data_requests_item_response_response_security_details.t ->
     security_headers:
-      Get_response_data_requests_item_request_redirect_response_security_headers_item
-      .t
+      Get_response_data_requests_item_response_response_security_headers_item.t
       list ->
     security_state:string ->
     status:float ->
@@ -823,7 +817,7 @@ end
 (** Type of the [response] member of {!Get_response_data_requests_item.t}. *)
 module Get_response_data_requests_item_response : sig
   type t = {
-    asn : Get_response_data_requests_item_response_asn.t;
+    asn : Get_response_stats_ip_stats_item_asn.t;
     content_available : bool option;
     data_length : float;
     encoded_data_length : float;
@@ -840,7 +834,7 @@ module Get_response_data_requests_item_response : sig
   (** JSON codec. *)
 
   val make :
-    asn:Get_response_data_requests_item_response_asn.t ->
+    asn:Get_response_stats_ip_stats_item_asn.t ->
     ?content_available:bool ->
     data_length:float ->
     encoded_data_length:float ->
@@ -958,9 +952,9 @@ module Get_response_lists : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [finding] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item.t}. *)
+(** Type of the [finding] member of {!Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item.t}. *)
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_finding : sig
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_finding : sig
   type t = {
     outcome : string;  (** Example: [positive]. *)
     summary : string;  (** Example: [Found valid robots.txt]. *)
@@ -973,9 +967,9 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [request] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item.t}. *)
+(** Type of the [request] member of {!Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item.t}. *)
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_request : sig
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_request : sig
   type t = {
     headers : Jsont.json option;
     method_ : string;  (** Example: [GET]. *)
@@ -989,9 +983,9 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [response] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item.t}. *)
+(** Type of the [response] member of {!Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item.t}. *)
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_response : sig
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_response : sig
   type t = {
     body_preview : string option;
     body_size : int option;
@@ -1016,22 +1010,22 @@ module
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [evidence] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals.t}. *)
+(** Type of the [evidence] member of {!Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap.t}. *)
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item : sig
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item : sig
   type t = {
     action : string;  (** Example: [fetch]. *)
     finding :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_finding
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_finding
       .t
       option;
     label : string;  (** Example: [GET /robots.txt]. *)
     request :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_request
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_request
       .t
       option;
     response :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_response
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_response
       .t
       option;
   }
@@ -1042,23 +1036,23 @@ module
   val make :
     action:string ->
     ?finding:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_finding
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_finding
       .t ->
     label:string ->
     ?request:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_request
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_request
       .t ->
     ?response:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item_response
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item_response
       .t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [messageRef] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals.t}. *)
+(** Type of the [messageRef] member of {!Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap.t}. *)
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref : sig
+  Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref : sig
   type t = {
     code : string;
         (** Stable, translatable message code.
@@ -1076,18 +1070,18 @@ end
 
 (** Type of the [contentSignals] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control.t}. *)
 module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals : sig
+  Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap : sig
   type t = {
     details : Jsont.json option;
     duration_ms : float option;
     evidence :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
       .t
       list
       option;
     message : string option;
     message_ref :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
       .t
       option;
     status : string;  (** Example: [pass]. *)
@@ -1100,12 +1094,12 @@ module
     ?details:Jsont.json ->
     ?duration_ms:float ->
     ?evidence:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
       .t
       list ->
     ?message:string ->
     ?message_ref:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
       .t ->
     status:string ->
     unit ->
@@ -1114,19 +1108,18 @@ module
 end
 
 (** Type of the [webBotAuth] member of {!Get_response_meta_processors_agent_readiness_checks_bot_access_control.t}. *)
-module
-  Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth : sig
+module Get_response_meta_processors_agent_readiness_checks_commerce_acp : sig
   type t = {
     details : Jsont.json option;
     duration_ms : float option;
     evidence :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
       .t
       list
       option;
     message : string option;
     message_ref :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
       .t
       option;
     status : string;  (** Example: [fail]. *)
@@ -1139,12 +1132,12 @@ module
     ?details:Jsont.json ->
     ?duration_ms:float ->
     ?evidence:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
       .t
       list ->
     ?message:string ->
     ?message_ref:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
       .t ->
     status:string ->
     unit ->
@@ -1156,14 +1149,13 @@ end
 module Get_response_meta_processors_agent_readiness_checks_bot_access_control : sig
   type t = {
     content_signals :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t;
     robots_txt_ai_rules :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t;
     web_bot_auth :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
   }
 
   val jsont : t Jsont.t
@@ -1171,14 +1163,13 @@ module Get_response_meta_processors_agent_readiness_checks_bot_access_control : 
 
   val make :
     content_signals:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t ->
     robots_txt_ai_rules:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t ->
     web_bot_auth:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1187,42 +1178,22 @@ end
 (** Type of the [commerce] member of {!Get_response_meta_processors_agent_readiness_checks.t}. *)
 module Get_response_meta_processors_agent_readiness_checks_commerce : sig
   type t = {
-    acp :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    ap2 :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    mpp :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    ucp :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    x402 :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+    acp : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    ap2 : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    mpp : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    ucp : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    x402 : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    acp:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
-    ap2:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
-    mpp:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
-    ucp:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
-    x402:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+    acp:Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
+    ap2:Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
+    mpp:Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
+    ucp:Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
+    x402:Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1232,8 +1203,7 @@ end
 module Get_response_meta_processors_agent_readiness_checks_content_accessibility : sig
   type t = {
     markdown_negotiation :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
   }
 
   val jsont : t Jsont.t
@@ -1241,8 +1211,7 @@ module Get_response_meta_processors_agent_readiness_checks_content_accessibility
 
   val make :
     markdown_negotiation:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1252,16 +1221,14 @@ end
 module Get_response_meta_processors_agent_readiness_checks_discoverability : sig
   type t = {
     dns_aid :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     link_headers :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     robots_txt :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t;
     sitemap :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t;
   }
 
@@ -1269,17 +1236,14 @@ module Get_response_meta_processors_agent_readiness_checks_discoverability : sig
   (** JSON codec. *)
 
   val make :
-    dns_aid:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+    dns_aid:Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     link_headers:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     robots_txt:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t ->
     sitemap:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals
+      Get_response_meta_processors_agent_readiness_checks_discoverability_sitemap
       .t ->
     unit ->
     t
@@ -1292,13 +1256,13 @@ module Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp : s
     details : Jsont.json option;
     duration_ms : float option;
     evidence :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
       .t
       list
       option;
     message : string option;
     message_ref :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
       .t
       option;
     status : string;  (** Example: [neutral]. *)
@@ -1311,12 +1275,12 @@ module Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp : s
     ?details:Jsont.json ->
     ?duration_ms:float ->
     ?evidence:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_evidence_item
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_evidence_item
       .t
       list ->
     ?message:string ->
     ?message_ref:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_content_signals_message_ref
+      Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp_message_ref
       .t ->
     status:string ->
     unit ->
@@ -1328,32 +1292,22 @@ end
 module Get_response_meta_processors_agent_readiness_checks_discovery : sig
   type t = {
     a2a_agent_card :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     agent_skills :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     api_catalog :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
-    ard :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    ard : Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     auth_md :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     mcp_server_card :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     oauth_discovery :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     oauth_protected_resource :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     personal_agent_protocol :
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t;
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
     web_mcp :
       Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp.t;
   }
@@ -1363,32 +1317,21 @@ module Get_response_meta_processors_agent_readiness_checks_discovery : sig
 
   val make :
     a2a_agent_card:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     agent_skills:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     api_catalog:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
-    ard:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
-    auth_md:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
+    ard:Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
+    auth_md:Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     mcp_server_card:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     oauth_discovery:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     oauth_protected_resource:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     personal_agent_protocol:
-      Get_response_meta_processors_agent_readiness_checks_bot_access_control_web_bot_auth
-      .t ->
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     web_mcp:
       Get_response_meta_processors_agent_readiness_checks_discovery_web_mcp.t ->
     unit ->
@@ -1604,7 +1547,7 @@ module Get_response_meta_processors_domain_categories : sig
 end
 
 (** Type of the [geoip] member of {!Get_response_meta_processors_geoip_data_item.t}. *)
-module Get_response_meta_processors_geoip_data_item_geoip : sig
+module Get_response_stats_ip_stats_item_geoip : sig
   type t = {
     city : string;
     country : string;
@@ -1629,19 +1572,13 @@ end
 
 (** Type of the [data] member of {!Get_response_meta_processors_geoip.t}. *)
 module Get_response_meta_processors_geoip_data_item : sig
-  type t = {
-    geoip : Get_response_meta_processors_geoip_data_item_geoip.t;
-    ip : string;
-  }
+  type t = { geoip : Get_response_stats_ip_stats_item_geoip.t; ip : string }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    geoip:Get_response_meta_processors_geoip_data_item_geoip.t ->
-    ip:string ->
-    unit ->
-    t
+    geoip:Get_response_stats_ip_stats_item_geoip.t -> ip:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1771,7 +1708,7 @@ module Get_response_meta_processors_robots_txt : sig
 end
 
 (** Type of the [content] member of {!Get_response_meta_processors_url_categories_data_item_inherited.t}. *)
-module Get_response_meta_processors_url_categories_data_item_content_item : sig
+module Get_response_meta_processors_url_categories_data_item_risks_item : sig
   type t = { id : float; name : string; super_category_id : float }
 
   val jsont : t Jsont.t
@@ -1785,10 +1722,10 @@ end
 module Get_response_meta_processors_url_categories_data_item_inherited : sig
   type t = {
     content :
-      Get_response_meta_processors_url_categories_data_item_content_item.t list;
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list;
     from : string;
     risks :
-      Get_response_meta_processors_url_categories_data_item_content_item.t list;
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list;
   }
 
   val jsont : t Jsont.t
@@ -1796,10 +1733,10 @@ module Get_response_meta_processors_url_categories_data_item_inherited : sig
 
   val make :
     content:
-      Get_response_meta_processors_url_categories_data_item_content_item.t list ->
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list ->
     from:string ->
     risks:
-      Get_response_meta_processors_url_categories_data_item_content_item.t list ->
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1809,12 +1746,12 @@ end
 module Get_response_meta_processors_url_categories_data_item : sig
   type t = {
     content :
-      Get_response_meta_processors_url_categories_data_item_content_item.t list;
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list;
     inherited :
       Get_response_meta_processors_url_categories_data_item_inherited.t;
     name : string;
     risks :
-      Get_response_meta_processors_url_categories_data_item_content_item.t list;
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list;
   }
 
   val jsont : t Jsont.t
@@ -1822,11 +1759,11 @@ module Get_response_meta_processors_url_categories_data_item : sig
 
   val make :
     content:
-      Get_response_meta_processors_url_categories_data_item_content_item.t list ->
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list ->
     inherited:Get_response_meta_processors_url_categories_data_item_inherited.t ->
     name:string ->
     risks:
-      Get_response_meta_processors_url_categories_data_item_content_item.t list ->
+      Get_response_meta_processors_url_categories_data_item_risks_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2076,12 +2013,12 @@ end
 (** Type of the [ipStats] member of {!Get_response_stats.t}. *)
 module Get_response_stats_ip_stats_item : sig
   type t = {
-    asn : Get_response_data_requests_item_response_asn.t;
+    asn : Get_response_stats_ip_stats_item_asn.t;
     count : float option;
     countries : string list;
     domains : string list;
     encoded_size : float;
-    geoip : Get_response_meta_processors_geoip_data_item_geoip.t;
+    geoip : Get_response_stats_ip_stats_item_geoip.t;
     index : float;
     ip : string;
     ipv6 : bool;
@@ -2094,12 +2031,12 @@ module Get_response_stats_ip_stats_item : sig
   (** JSON codec. *)
 
   val make :
-    asn:Get_response_data_requests_item_response_asn.t ->
+    asn:Get_response_stats_ip_stats_item_asn.t ->
     ?count:float ->
     countries:string list ->
     domains:string list ->
     encoded_size:float ->
-    geoip:Get_response_meta_processors_geoip_data_item_geoip.t ->
+    geoip:Get_response_stats_ip_stats_item_geoip.t ->
     index:float ->
     ip:string ->
     ipv6:bool ->
@@ -2547,10 +2484,10 @@ module Create_body : sig
     customagent : string option;
     referer : string option;
     screenshots_resolutions :
-      Bulk_create_body_item_screenshots_resolutions_item.t list option;
+      Create_body_screenshots_resolutions_item.t list option;
         (** Take multiple screenshots targeting different device types. *)
     url : string;  (** Example: [https://www.example.com]. *)
-    visibility : Bulk_create_body_item_visibility.t option;
+    visibility : Create_body_visibility.t option;
         (** The option [Public] means it will be included in listings like recent scans and search results. [Unlisted] means it will not be included in the aforementioned listings, users will need to have the scan's ID to access it. A a scan will be automatically marked as unlisted if it fails, if it contains potential PII or other sensitive material. *)
   }
 
@@ -2563,10 +2500,9 @@ module Create_body : sig
     ?custom_headers:string Cloudflare_runtime.String_map.t ->
     ?customagent:string ->
     ?referer:string ->
-    ?screenshots_resolutions:
-      Bulk_create_body_item_screenshots_resolutions_item.t list ->
+    ?screenshots_resolutions:Create_body_screenshots_resolutions_item.t list ->
     url:string ->
-    ?visibility:Bulk_create_body_item_visibility.t ->
+    ?visibility:Create_body_visibility.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2577,12 +2513,12 @@ module Create_response : sig
   type t = {
     api : string;  (** URL to api report. *)
     message : string;  (** Example: [Submission successful]. *)
-    options : Bulk_create_response_item_options.t option;
+    options : Create_response_options.t option;
     result : string;  (** Public URL to report. *)
     url : string;
         (** Canonical form of submitted URL. Use this if you want to later search by URL. *)
     uuid : string;  (** Scan ID. *)
-    visibility : Bulk_create_response_item_visibility.t;
+    visibility : Create_response_visibility.t;
         (** Submitted visibility status.
 
 Example: [public]. *)
@@ -2594,11 +2530,11 @@ Example: [public]. *)
   val make :
     api:string ->
     message:string ->
-    ?options:Bulk_create_response_item_options.t ->
+    ?options:Create_response_options.t ->
     result:string ->
     url:string ->
     uuid:string ->
-    visibility:Bulk_create_response_item_visibility.t ->
+    visibility:Create_response_visibility.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

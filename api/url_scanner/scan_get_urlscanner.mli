@@ -122,7 +122,7 @@ module Scan_result_scan_certificates_item : sig
 end
 
 (** Type of the [content] member of {!Scan_result_scan_domains_example_com_categories_inherited.t}. *)
-module Scan_result_scan_domains_example_com_categories_content_item : sig
+module Scan_result_scan_domains_example_com_categories_risks_item : sig
   type t = {
     id : int;
     name : string;  (** Example: [Technology]. *)
@@ -140,19 +140,19 @@ end
 module Scan_result_scan_domains_example_com_categories_inherited : sig
   type t = {
     content :
-      Scan_result_scan_domains_example_com_categories_content_item.t list option;
+      Scan_result_scan_domains_example_com_categories_risks_item.t list option;
     from : string option;  (** Example: [example.com]. *)
     risks :
-      Scan_result_scan_domains_example_com_categories_content_item.t list option;
+      Scan_result_scan_domains_example_com_categories_risks_item.t list option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?content:Scan_result_scan_domains_example_com_categories_content_item.t list ->
+    ?content:Scan_result_scan_domains_example_com_categories_risks_item.t list ->
     ?from:string ->
-    ?risks:Scan_result_scan_domains_example_com_categories_content_item.t list ->
+    ?risks:Scan_result_scan_domains_example_com_categories_risks_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -162,19 +162,19 @@ end
 module Scan_result_scan_domains_example_com_categories : sig
   type t = {
     content :
-      Scan_result_scan_domains_example_com_categories_content_item.t list option;
+      Scan_result_scan_domains_example_com_categories_risks_item.t list option;
     inherited : Scan_result_scan_domains_example_com_categories_inherited.t;
     risks :
-      Scan_result_scan_domains_example_com_categories_content_item.t list option;
+      Scan_result_scan_domains_example_com_categories_risks_item.t list option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?content:Scan_result_scan_domains_example_com_categories_content_item.t list ->
+    ?content:Scan_result_scan_domains_example_com_categories_risks_item.t list ->
     inherited:Scan_result_scan_domains_example_com_categories_inherited.t ->
-    ?risks:Scan_result_scan_domains_example_com_categories_content_item.t list ->
+    ?risks:Scan_result_scan_domains_example_com_categories_risks_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -203,7 +203,7 @@ module Scan_result_scan_domains_example_com_dns_item : sig
 end
 
 (** Type of the [rank] member of {!Scan_result_scan_domains_example_com.t}. *)
-module Scan_result_scan_domains_example_com_rank : sig
+module Scan_result_scan_meta_processors_rank : sig
   type t = {
     bucket : string;  (** Example: [500]. *)
     name : string;  (** Example: [example.com]. *)
@@ -224,7 +224,7 @@ module Scan_result_scan_domains_example_com : sig
     categories : Scan_result_scan_domains_example_com_categories.t;
     dns : Scan_result_scan_domains_example_com_dns_item.t list;
     name : string;  (** Example: [example.com]. *)
-    rank : Scan_result_scan_domains_example_com_rank.t;
+    rank : Scan_result_scan_meta_processors_rank.t;
     type_ : string;  (** Example: [Apex domain]. *)
   }
 
@@ -235,7 +235,7 @@ module Scan_result_scan_domains_example_com : sig
     categories:Scan_result_scan_domains_example_com_categories.t ->
     dns:Scan_result_scan_domains_example_com_dns_item.t list ->
     name:string ->
-    rank:Scan_result_scan_domains_example_com_rank.t ->
+    rank:Scan_result_scan_meta_processors_rank.t ->
     type_:string ->
     unit ->
     t
@@ -509,7 +509,7 @@ module Scan_result_scan_meta_processors : sig
   type t = {
     categories : Scan_result_scan_meta_processors_categories.t;
     phishing : string list;
-    rank : Scan_result_scan_domains_example_com_rank.t;
+    rank : Scan_result_scan_meta_processors_rank.t;
     tech : Scan_result_scan_meta_processors_tech_item.t list;
   }
 
@@ -519,7 +519,7 @@ module Scan_result_scan_meta_processors : sig
   val make :
     categories:Scan_result_scan_meta_processors_categories.t ->
     phishing:string list ->
-    rank:Scan_result_scan_domains_example_com_rank.t ->
+    rank:Scan_result_scan_meta_processors_rank.t ->
     tech:Scan_result_scan_meta_processors_tech_item.t list ->
     unit ->
     t

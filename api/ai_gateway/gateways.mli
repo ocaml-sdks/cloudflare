@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Type of the [action] member of {!List_result_item_dlp_with_action.t}. *)
-module List_result_item_dlp_with_action_action : sig
+(** Type of the [action] member of {!Create_body_dlp_with_action.t}. *)
+module Create_body_dlp_with_action_action : sig
   type t =
     | BLOCK
     | FLAG
@@ -21,10 +21,10 @@ module List_result_item_dlp_with_action_action : sig
   (** JSON codec. *)
 end
 
-(** An alternative of {!List_result_item_dlp.t}. *)
-module List_result_item_dlp_with_action : sig
+(** An alternative of {!Create_body_dlp.t}. *)
+module Create_body_dlp_with_action : sig
   type t = {
-    action : List_result_item_dlp_with_action_action.t;
+    action : Create_body_dlp_with_action_action.t;
     enabled : bool;
     profiles : string list;
   }
@@ -33,7 +33,7 @@ module List_result_item_dlp_with_action : sig
   (** JSON codec. *)
 
   val make :
-    action:List_result_item_dlp_with_action_action.t ->
+    action:Create_body_dlp_with_action_action.t ->
     enabled:bool ->
     profiles:string list ->
     unit ->
@@ -41,8 +41,8 @@ module List_result_item_dlp_with_action : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [action] member of {!List_result_item_dlp_with_policies_policies_item.t}. *)
-module List_result_item_dlp_with_policies_policies_item_action : sig
+(** Type of the [action] member of {!Create_body_dlp_with_policies_policies_item.t}. *)
+module List_result_item_guardrails_prompt_p1 : sig
   type t =
     | FLAG
     | BLOCK
@@ -58,8 +58,8 @@ module List_result_item_dlp_with_policies_policies_item_action : sig
   (** JSON codec. *)
 end
 
-(** Type of the [check] member of {!List_result_item_dlp_with_policies_policies_item.t}. *)
-module List_result_item_dlp_with_policies_policies_item_check_item : sig
+(** Type of the [check] member of {!Create_body_dlp_with_policies_policies_item.t}. *)
+module Create_body_dlp_with_policies_policies_item_check_item : sig
   type t =
     | REQUEST
     | RESPONSE
@@ -75,11 +75,11 @@ module List_result_item_dlp_with_policies_policies_item_check_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [policies] member of {!List_result_item_dlp_with_policies.t}. *)
-module List_result_item_dlp_with_policies_policies_item : sig
+(** Type of the [policies] member of {!Create_body_dlp_with_policies.t}. *)
+module Create_body_dlp_with_policies_policies_item : sig
   type t = {
-    action : List_result_item_dlp_with_policies_policies_item_action.t;
-    check : List_result_item_dlp_with_policies_policies_item_check_item.t list;
+    action : List_result_item_guardrails_prompt_p1.t;
+    check : Create_body_dlp_with_policies_policies_item_check_item.t list;
     enabled : bool;
     id : string;
     profiles : string list;
@@ -89,8 +89,8 @@ module List_result_item_dlp_with_policies_policies_item : sig
   (** JSON codec. *)
 
   val make :
-    action:List_result_item_dlp_with_policies_policies_item_action.t ->
-    check:List_result_item_dlp_with_policies_policies_item_check_item.t list ->
+    action:List_result_item_guardrails_prompt_p1.t ->
+    check:Create_body_dlp_with_policies_policies_item_check_item.t list ->
     enabled:bool ->
     id:string ->
     profiles:string list ->
@@ -99,11 +99,11 @@ module List_result_item_dlp_with_policies_policies_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!List_result_item_dlp.t}. *)
-module List_result_item_dlp_with_policies : sig
+(** An alternative of {!Create_body_dlp.t}. *)
+module Create_body_dlp_with_policies : sig
   type t = {
     enabled : bool;
-    policies : List_result_item_dlp_with_policies_policies_item.t list;
+    policies : Create_body_dlp_with_policies_policies_item.t list;
   }
 
   val jsont : t Jsont.t
@@ -111,17 +111,17 @@ module List_result_item_dlp_with_policies : sig
 
   val make :
     enabled:bool ->
-    policies:List_result_item_dlp_with_policies_policies_item.t list ->
+    policies:Create_body_dlp_with_policies_policies_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [dlp] member of {!List_result_item.t}. *)
-module List_result_item_dlp : sig
+module Create_body_dlp : sig
   type t =
-    | With_action of List_result_item_dlp_with_action.t
-    | With_policies of List_result_item_dlp_with_policies.t
+    | With_action of Create_body_dlp_with_action.t
+    | With_policies of Create_body_dlp_with_policies.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -129,7 +129,7 @@ module List_result_item_dlp : sig
 end
 
 (** FedRAMP compliance level: fedramp-medium or fedramp-high. *)
-module List_result_item_fedramp_level : sig
+module Create_result_fedramp_level : sig
   type t =
     | Fedramp_medium
     | Fedramp_high
@@ -146,7 +146,7 @@ module List_result_item_fedramp_level : sig
 end
 
 (** FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters. *)
-module List_result_item_fedramp_mode : sig
+module Create_result_fedramp_mode : sig
   type t =
     | Prefer
     | Require
@@ -162,70 +162,70 @@ module List_result_item_fedramp_mode : sig
   (** JSON codec. *)
 end
 
-(** Type of the [prompt] member of {!List_result_item_guardrails.t}. *)
-module List_result_item_guardrails_prompt : sig
+(** Type of the [prompt] member of {!Create_body_guardrails.t}. *)
+module Create_body_guardrails_prompt : sig
   type t = {
-    p1 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s1 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s10 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s11 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s12 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s13 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s14 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s2 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s3 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s4 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s5 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s6 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s7 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s8 : List_result_item_dlp_with_policies_policies_item_action.t option;
-    s9 : List_result_item_dlp_with_policies_policies_item_action.t option;
+    p1 : List_result_item_guardrails_prompt_p1.t option;
+    s1 : List_result_item_guardrails_prompt_p1.t option;
+    s10 : List_result_item_guardrails_prompt_p1.t option;
+    s11 : List_result_item_guardrails_prompt_p1.t option;
+    s12 : List_result_item_guardrails_prompt_p1.t option;
+    s13 : List_result_item_guardrails_prompt_p1.t option;
+    s14 : List_result_item_guardrails_prompt_p1.t option;
+    s2 : List_result_item_guardrails_prompt_p1.t option;
+    s3 : List_result_item_guardrails_prompt_p1.t option;
+    s4 : List_result_item_guardrails_prompt_p1.t option;
+    s5 : List_result_item_guardrails_prompt_p1.t option;
+    s6 : List_result_item_guardrails_prompt_p1.t option;
+    s7 : List_result_item_guardrails_prompt_p1.t option;
+    s8 : List_result_item_guardrails_prompt_p1.t option;
+    s9 : List_result_item_guardrails_prompt_p1.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?p1:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s1:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s10:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s11:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s12:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s13:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s14:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s2:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s3:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s4:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s5:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s6:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s7:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s8:List_result_item_dlp_with_policies_policies_item_action.t ->
-    ?s9:List_result_item_dlp_with_policies_policies_item_action.t ->
+    ?p1:List_result_item_guardrails_prompt_p1.t ->
+    ?s1:List_result_item_guardrails_prompt_p1.t ->
+    ?s10:List_result_item_guardrails_prompt_p1.t ->
+    ?s11:List_result_item_guardrails_prompt_p1.t ->
+    ?s12:List_result_item_guardrails_prompt_p1.t ->
+    ?s13:List_result_item_guardrails_prompt_p1.t ->
+    ?s14:List_result_item_guardrails_prompt_p1.t ->
+    ?s2:List_result_item_guardrails_prompt_p1.t ->
+    ?s3:List_result_item_guardrails_prompt_p1.t ->
+    ?s4:List_result_item_guardrails_prompt_p1.t ->
+    ?s5:List_result_item_guardrails_prompt_p1.t ->
+    ?s6:List_result_item_guardrails_prompt_p1.t ->
+    ?s7:List_result_item_guardrails_prompt_p1.t ->
+    ?s8:List_result_item_guardrails_prompt_p1.t ->
+    ?s9:List_result_item_guardrails_prompt_p1.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [guardrails] member of {!List_result_item.t}. *)
-module List_result_item_guardrails : sig
+module Create_body_guardrails : sig
   type t = {
-    prompt : List_result_item_guardrails_prompt.t;
-    response : List_result_item_guardrails_prompt.t;
+    prompt : Create_body_guardrails_prompt.t;
+    response : Create_body_guardrails_prompt.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    prompt:List_result_item_guardrails_prompt.t ->
-    response:List_result_item_guardrails_prompt.t ->
+    prompt:Create_body_guardrails_prompt.t ->
+    response:Create_body_guardrails_prompt.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [log_management_strategy] member of {!List_result_item.t}. *)
-module List_result_item_log_management_strategy : sig
+module Create_body_log_management_strategy : sig
   type t =
     | STOP_INSERTING
     | DELETE_OLDEST
@@ -241,8 +241,8 @@ module List_result_item_log_management_strategy : sig
   (** JSON codec. *)
 end
 
-(** Type of the [content_type] member of {!List_result_item_otel_item.t}. *)
-module List_result_item_otel_item_content_type : sig
+(** Type of the [content_type] member of {!Create_body_otel_item.t}. *)
+module Create_body_otel_item_content_type : sig
   type t =
     | Json
     | Protobuf
@@ -259,10 +259,10 @@ module List_result_item_otel_item_content_type : sig
 end
 
 (** Type of the [otel] member of {!List_result_item.t}. *)
-module List_result_item_otel_item : sig
+module Create_body_otel_item : sig
   type t = {
     authorization : string option;
-    content_type : List_result_item_otel_item_content_type.t option;
+    content_type : Create_body_otel_item_content_type.t option;
     headers : string Cloudflare_runtime.String_map.t;
     url : string;
   }
@@ -272,7 +272,7 @@ module List_result_item_otel_item : sig
 
   val make :
     ?authorization:string ->
-    ?content_type:List_result_item_otel_item_content_type.t ->
+    ?content_type:Create_body_otel_item_content_type.t ->
     headers:string Cloudflare_runtime.String_map.t ->
     url:string ->
     unit ->
@@ -281,7 +281,7 @@ module List_result_item_otel_item : sig
 end
 
 (** Type of the [rate_limiting_technique] member of {!List_result_item.t}. *)
-module List_result_item_rate_limiting_technique : sig
+module Create_body_rate_limiting_technique : sig
   type t =
     | Fixed
     | Sliding
@@ -298,7 +298,7 @@ module List_result_item_rate_limiting_technique : sig
 end
 
 (** Backoff strategy for retry delays *)
-module List_result_item_retry_backoff : sig
+module Create_body_retry_backoff : sig
   type t =
     | Constant
     | Linear
@@ -315,8 +315,8 @@ module List_result_item_retry_backoff : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [mode = "filter"] in {!List_result_item_spend_limits_rules_item_metadata_value.t}. *)
-module List_result_item_spend_limits_rules_item_metadata_value_Filter : sig
+(** Members specific to [mode = "filter"] in {!Create_body_spend_limits_rules_item_metadata_value.t}. *)
+module Create_body_spend_limits_rules_item_metadata_value_Filter : sig
   type t = { values : string list }
 
   val jsont : t Jsont.t
@@ -326,11 +326,11 @@ module List_result_item_spend_limits_rules_item_metadata_value_Filter : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [metadata] member of {!List_result_item_spend_limits_rules_item.t}. *)
-module List_result_item_spend_limits_rules_item_metadata_value : sig
+(** Type of the [metadata] member of {!Create_body_spend_limits_rules_item.t}. *)
+module Create_body_spend_limits_rules_item_metadata_value : sig
   type case =
     | Partition
-    | Filter of List_result_item_spend_limits_rules_item_metadata_value_Filter.t
+    | Filter of Create_body_spend_limits_rules_item_metadata_value_Filter.t
     | Other of Jsont.json
         (** A [mode] that was not known when these bindings were generated: the
             object's members other than the common ones, [mode] included. *)
@@ -344,19 +344,22 @@ module List_result_item_spend_limits_rules_item_metadata_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [model] member of {!List_result_item_spend_limits_rules_item.t}. *)
-module List_result_item_spend_limits_rules_item_model : sig
-  type t = { mode : string; values : string list }
+(** Type of the [model] member of {!Create_body_spend_limits_rules_item.t}. *)
+module Create_body_spend_limits_rules_item_model : sig
+  type t = {
+    mode : string;  (** Always ["filter"]: [make] sets it. *)
+    values : string list;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> values:string list -> unit -> t
+  val make : values:string list -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [technique] member of {!List_result_item_spend_limits_rules_item.t}. *)
-module List_result_item_spend_limits_rules_item_technique : sig
+(** Type of the [technique] member of {!Create_body_spend_limits_rules_item.t}. *)
+module Create_body_spend_limits_rules_item_technique : sig
   type t =
     | Fixed
     | Sliding
@@ -372,20 +375,20 @@ module List_result_item_spend_limits_rules_item_technique : sig
   (** JSON codec. *)
 end
 
-(** Type of the [rules] member of {!List_result_item_spend_limits.t}. *)
-module List_result_item_spend_limits_rules_item : sig
+(** Type of the [rules] member of {!Create_body_spend_limits.t}. *)
+module Create_body_spend_limits_rules_item : sig
   type t = {
     enabled : bool option;
     id : string option;
     limit : float;
-    limit_type : string;
+    limit_type : string;  (** Always ["cost"]: [make] sets it. *)
     metadata :
-      List_result_item_spend_limits_rules_item_metadata_value.t
+      Create_body_spend_limits_rules_item_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
-    model : List_result_item_spend_limits_rules_item_model.t option;
-    provider : List_result_item_spend_limits_rules_item_model.t option;
-    technique : List_result_item_spend_limits_rules_item_technique.t option;
+    model : Create_body_spend_limits_rules_item_model.t option;
+    provider : Create_body_spend_limits_rules_item_model.t option;
+    technique : Create_body_spend_limits_rules_item_technique.t option;
     window : int;
   }
 
@@ -396,13 +399,12 @@ module List_result_item_spend_limits_rules_item : sig
     ?enabled:bool ->
     ?id:string ->
     limit:float ->
-    limit_type:string ->
     ?metadata:
-      List_result_item_spend_limits_rules_item_metadata_value.t
+      Create_body_spend_limits_rules_item_metadata_value.t
       Cloudflare_runtime.String_map.t ->
-    ?model:List_result_item_spend_limits_rules_item_model.t ->
-    ?provider:List_result_item_spend_limits_rules_item_model.t ->
-    ?technique:List_result_item_spend_limits_rules_item_technique.t ->
+    ?model:Create_body_spend_limits_rules_item_model.t ->
+    ?provider:Create_body_spend_limits_rules_item_model.t ->
+    ?technique:Create_body_spend_limits_rules_item_technique.t ->
     window:int ->
     unit ->
     t
@@ -410,10 +412,10 @@ module List_result_item_spend_limits_rules_item : sig
 end
 
 (** Type of the [spend_limits] member of {!List_result_item.t}. *)
-module List_result_item_spend_limits : sig
+module Create_body_spend_limits : sig
   type t = {
     enabled : bool option;
-    rules : List_result_item_spend_limits_rules_item.t list option;
+    rules : Create_body_spend_limits_rules_item.t list option;
   }
 
   val jsont : t Jsont.t
@@ -421,14 +423,14 @@ module List_result_item_spend_limits : sig
 
   val make :
     ?enabled:bool ->
-    ?rules:List_result_item_spend_limits_rules_item.t list ->
+    ?rules:Create_body_spend_limits_rules_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [usage_events] member of {!List_result_item_stripe.t}. *)
-module List_result_item_stripe_usage_events_item : sig
+(** Type of the [usage_events] member of {!Create_body_stripe.t}. *)
+module Create_body_stripe_usage_events_item : sig
   type t = { payload : string }
 
   val jsont : t Jsont.t
@@ -439,10 +441,10 @@ module List_result_item_stripe_usage_events_item : sig
 end
 
 (** Type of the [stripe] member of {!List_result_item.t}. *)
-module List_result_item_stripe : sig
+module Create_body_stripe : sig
   type t = {
     authorization : string;
-    usage_events : List_result_item_stripe_usage_events_item.t list;
+    usage_events : Create_body_stripe_usage_events_item.t list;
   }
 
   val jsont : t Jsont.t
@@ -450,14 +452,14 @@ module List_result_item_stripe : sig
 
   val make :
     authorization:string ->
-    usage_events:List_result_item_stripe_usage_events_item.t list ->
+    usage_events:Create_body_stripe_usage_events_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Controls how Workers AI inference calls routed through this gateway are billed. 'postpaid' bills the account directly through Workers AI; 'unified' deducts credits via AI Gateway using neuron-based pricing and delegates billing to AI Gateway. *)
-module List_result_item_workers_ai_billing_mode : sig
+module Create_body_workers_ai_billing_mode : sig
   type t =
     | Postpaid
     | Unified
@@ -484,12 +486,12 @@ module List_result_item : sig
     cache_ttl : int option;
     collect_logs : bool;
     created_at : Ptime.t option;
-    dlp : List_result_item_dlp.t option;
-    fedramp_level : List_result_item_fedramp_level.t option;
+    dlp : Create_body_dlp.t option;
+    fedramp_level : Create_result_fedramp_level.t option;
         (** FedRAMP compliance level: fedramp-medium or fedramp-high. *)
-    fedramp_mode : List_result_item_fedramp_mode.t option;
+    fedramp_mode : Create_result_fedramp_mode.t option;
         (** FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters. *)
-    guardrails : List_result_item_guardrails.t option;
+    guardrails : Create_body_guardrails.t option;
     id : string;
         (** Unique identifier of the AI Gateway within the account.
 
@@ -499,27 +501,27 @@ Example: [my-gateway]. *)
     is_default : bool option;
     log_classification : bool option;
     log_management : int option;
-    log_management_strategy : List_result_item_log_management_strategy.t option;
+    log_management_strategy : Create_body_log_management_strategy.t option;
     logpush : bool option;
     logpush_public_key : string option;
     modified_at : Ptime.t option;
     multiprovider_enabled : bool option;
         (** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. *)
-    otel : List_result_item_otel_item.t list option;
+    otel : Create_body_otel_item.t list option;
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
-    rate_limiting_technique : List_result_item_rate_limiting_technique.t option;
-    retry_backoff : List_result_item_retry_backoff.t option;
+    rate_limiting_technique : Create_body_rate_limiting_technique.t option;
+    retry_backoff : Create_body_retry_backoff.t option;
         (** Backoff strategy for retry delays *)
     retry_delay : int option;
         (** Delay between retry attempts in milliseconds (0-60000) *)
     retry_max_attempts : int option;
         (** Maximum number of retry attempts for failed requests (1-5) *)
-    spend_limits : List_result_item_spend_limits.t option;
+    spend_limits : Create_body_spend_limits.t option;
     store_id : string option;
         (** Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it. *)
-    stripe : List_result_item_stripe.t option;
-    workers_ai_billing_mode : List_result_item_workers_ai_billing_mode.t option;
+    stripe : Create_body_stripe.t option;
+    workers_ai_billing_mode : Create_body_workers_ai_billing_mode.t option;
         (** Controls how Workers AI inference calls routed through this gateway are billed. 'postpaid' bills the account directly through Workers AI; 'unified' deducts credits via AI Gateway using neuron-based pricing and delegates billing to AI Gateway. *)
     zdr : bool option;
   }
@@ -534,31 +536,31 @@ Example: [my-gateway]. *)
     ?cache_ttl:int ->
     collect_logs:bool ->
     ?created_at:Ptime.t ->
-    ?dlp:List_result_item_dlp.t ->
-    ?fedramp_level:List_result_item_fedramp_level.t ->
-    ?fedramp_mode:List_result_item_fedramp_mode.t ->
-    ?guardrails:List_result_item_guardrails.t ->
+    ?dlp:Create_body_dlp.t ->
+    ?fedramp_level:Create_result_fedramp_level.t ->
+    ?fedramp_mode:Create_result_fedramp_mode.t ->
+    ?guardrails:Create_body_guardrails.t ->
     id:string ->
     internal_id:string ->
     ?is_default:bool ->
     ?log_classification:bool ->
     ?log_management:int ->
-    ?log_management_strategy:List_result_item_log_management_strategy.t ->
+    ?log_management_strategy:Create_body_log_management_strategy.t ->
     ?logpush:bool ->
     ?logpush_public_key:string ->
     ?modified_at:Ptime.t ->
     ?multiprovider_enabled:bool ->
-    ?otel:List_result_item_otel_item.t list ->
+    ?otel:Create_body_otel_item.t list ->
     ?rate_limiting_interval:int ->
     ?rate_limiting_limit:int ->
-    ?rate_limiting_technique:List_result_item_rate_limiting_technique.t ->
-    ?retry_backoff:List_result_item_retry_backoff.t ->
+    ?rate_limiting_technique:Create_body_rate_limiting_technique.t ->
+    ?retry_backoff:Create_body_retry_backoff.t ->
     ?retry_delay:int ->
     ?retry_max_attempts:int ->
-    ?spend_limits:List_result_item_spend_limits.t ->
+    ?spend_limits:Create_body_spend_limits.t ->
     ?store_id:string ->
-    ?stripe:List_result_item_stripe.t ->
-    ?workers_ai_billing_mode:List_result_item_workers_ai_billing_mode.t ->
+    ?stripe:Create_body_stripe.t ->
+    ?workers_ai_billing_mode:Create_body_workers_ai_billing_mode.t ->
     ?zdr:bool ->
     unit ->
     t
@@ -575,52 +577,52 @@ module Create_body : sig
     cache_invalidate_on_update : bool;
     cache_ttl : int option;
     collect_logs : bool;
-    dlp : List_result_item_dlp.t option;
-    guardrails : List_result_item_guardrails.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    dlp : Create_body_dlp.t option;
+    guardrails : Create_body_guardrails.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with guardrails = Some None }]. *)
     id : string;
         (** Unique identifier of the AI Gateway within the account.
 
 Example: [my-gateway]. *)
     log_classification : bool option;
     log_management : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with log_management = Some None }]. *)
     log_management_strategy :
-      List_result_item_log_management_strategy.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+      Create_body_log_management_strategy.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with log_management_strategy = Some None }]. *)
     logpush : bool option;
     logpush_public_key : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with logpush_public_key = Some None }]. *)
     multiprovider_enabled : bool option;
         (** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. *)
-    otel : List_result_item_otel_item.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    otel : Create_body_otel_item.t list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with otel = Some None }]. *)
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
     rate_limiting_technique :
-      List_result_item_rate_limiting_technique.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    retry_backoff : List_result_item_retry_backoff.t option option;
+      Create_body_rate_limiting_technique.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with rate_limiting_technique = Some None }]. *)
+    retry_backoff : Create_body_retry_backoff.t option option;
         (** Backoff strategy for retry delays
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retry_backoff = Some None }]. *)
     retry_delay : int option option;
         (** Delay between retry attempts in milliseconds (0-60000)
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retry_delay = Some None }]. *)
     retry_max_attempts : int option option;
         (** Maximum number of retry attempts for failed requests (1-5)
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    spend_limits : List_result_item_spend_limits.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retry_max_attempts = Some None }]. *)
+    spend_limits : Create_body_spend_limits.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with spend_limits = Some None }]. *)
     store_id : string option option;
         (** Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    stripe : List_result_item_stripe.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    workers_ai_billing_mode : List_result_item_workers_ai_billing_mode.t option;
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with store_id = Some None }]. *)
+    stripe : Create_body_stripe.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with stripe = Some None }]. *)
+    workers_ai_billing_mode : Create_body_workers_ai_billing_mode.t option;
         (** Controls how Workers AI inference calls routed through this gateway are billed. 'postpaid' bills the account directly through Workers AI; 'unified' deducts credits via AI Gateway using neuron-based pricing and delegates billing to AI Gateway. *)
     zdr : bool option;
   }
@@ -634,26 +636,26 @@ Example: [my-gateway]. *)
     cache_invalidate_on_update:bool ->
     ?cache_ttl:int ->
     collect_logs:bool ->
-    ?dlp:List_result_item_dlp.t ->
-    ?guardrails:List_result_item_guardrails.t option ->
+    ?dlp:Create_body_dlp.t ->
+    ?guardrails:Create_body_guardrails.t ->
     id:string ->
     ?log_classification:bool ->
-    ?log_management:int option ->
-    ?log_management_strategy:List_result_item_log_management_strategy.t option ->
+    ?log_management:int ->
+    ?log_management_strategy:Create_body_log_management_strategy.t ->
     ?logpush:bool ->
-    ?logpush_public_key:string option ->
+    ?logpush_public_key:string ->
     ?multiprovider_enabled:bool ->
-    ?otel:List_result_item_otel_item.t list option ->
+    ?otel:Create_body_otel_item.t list ->
     ?rate_limiting_interval:int ->
     ?rate_limiting_limit:int ->
-    ?rate_limiting_technique:List_result_item_rate_limiting_technique.t option ->
-    ?retry_backoff:List_result_item_retry_backoff.t option ->
-    ?retry_delay:int option ->
-    ?retry_max_attempts:int option ->
-    ?spend_limits:List_result_item_spend_limits.t option ->
-    ?store_id:string option ->
-    ?stripe:List_result_item_stripe.t option ->
-    ?workers_ai_billing_mode:List_result_item_workers_ai_billing_mode.t ->
+    ?rate_limiting_technique:Create_body_rate_limiting_technique.t ->
+    ?retry_backoff:Create_body_retry_backoff.t ->
+    ?retry_delay:int ->
+    ?retry_max_attempts:int ->
+    ?spend_limits:Create_body_spend_limits.t ->
+    ?store_id:string ->
+    ?stripe:Create_body_stripe.t ->
+    ?workers_ai_billing_mode:Create_body_workers_ai_billing_mode.t ->
     ?zdr:bool ->
     unit ->
     t
@@ -671,12 +673,12 @@ module Create_result : sig
     cache_ttl : int option;
     collect_logs : bool;
     created_at : Ptime.t option;
-    dlp : List_result_item_dlp.t option;
-    fedramp_level : List_result_item_fedramp_level.t option;
+    dlp : Create_body_dlp.t option;
+    fedramp_level : Create_result_fedramp_level.t option;
         (** FedRAMP compliance level: fedramp-medium or fedramp-high. *)
-    fedramp_mode : List_result_item_fedramp_mode.t option;
+    fedramp_mode : Create_result_fedramp_mode.t option;
         (** FedRAMP enforcement mode. "prefer" prioritizes compliant connectors but allows fallback. "require" strictly filters. *)
-    guardrails : List_result_item_guardrails.t option;
+    guardrails : Create_body_guardrails.t option;
     id : string;
         (** Unique identifier of the AI Gateway within the account.
 
@@ -686,27 +688,27 @@ Example: [my-gateway]. *)
     is_default : bool option;
     log_classification : bool option;
     log_management : int option;
-    log_management_strategy : List_result_item_log_management_strategy.t option;
+    log_management_strategy : Create_body_log_management_strategy.t option;
     logpush : bool option;
     logpush_public_key : string option;
     modified_at : Ptime.t option;
     multiprovider_enabled : bool option;
         (** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. *)
-    otel : List_result_item_otel_item.t list option;
+    otel : Create_body_otel_item.t list option;
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
-    rate_limiting_technique : List_result_item_rate_limiting_technique.t option;
-    retry_backoff : List_result_item_retry_backoff.t option;
+    rate_limiting_technique : Create_body_rate_limiting_technique.t option;
+    retry_backoff : Create_body_retry_backoff.t option;
         (** Backoff strategy for retry delays *)
     retry_delay : int option;
         (** Delay between retry attempts in milliseconds (0-60000) *)
     retry_max_attempts : int option;
         (** Maximum number of retry attempts for failed requests (1-5) *)
-    spend_limits : List_result_item_spend_limits.t option;
+    spend_limits : Create_body_spend_limits.t option;
     store_id : string option;
         (** Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it. *)
-    stripe : List_result_item_stripe.t option;
-    workers_ai_billing_mode : List_result_item_workers_ai_billing_mode.t option;
+    stripe : Create_body_stripe.t option;
+    workers_ai_billing_mode : Create_body_workers_ai_billing_mode.t option;
         (** Controls how Workers AI inference calls routed through this gateway are billed. 'postpaid' bills the account directly through Workers AI; 'unified' deducts credits via AI Gateway using neuron-based pricing and delegates billing to AI Gateway. *)
     zdr : bool option;
   }
@@ -721,31 +723,31 @@ Example: [my-gateway]. *)
     ?cache_ttl:int ->
     collect_logs:bool ->
     ?created_at:Ptime.t ->
-    ?dlp:List_result_item_dlp.t ->
-    ?fedramp_level:List_result_item_fedramp_level.t ->
-    ?fedramp_mode:List_result_item_fedramp_mode.t ->
-    ?guardrails:List_result_item_guardrails.t ->
+    ?dlp:Create_body_dlp.t ->
+    ?fedramp_level:Create_result_fedramp_level.t ->
+    ?fedramp_mode:Create_result_fedramp_mode.t ->
+    ?guardrails:Create_body_guardrails.t ->
     id:string ->
     internal_id:string ->
     ?is_default:bool ->
     ?log_classification:bool ->
     ?log_management:int ->
-    ?log_management_strategy:List_result_item_log_management_strategy.t ->
+    ?log_management_strategy:Create_body_log_management_strategy.t ->
     ?logpush:bool ->
     ?logpush_public_key:string ->
     ?modified_at:Ptime.t ->
     ?multiprovider_enabled:bool ->
-    ?otel:List_result_item_otel_item.t list ->
+    ?otel:Create_body_otel_item.t list ->
     ?rate_limiting_interval:int ->
     ?rate_limiting_limit:int ->
-    ?rate_limiting_technique:List_result_item_rate_limiting_technique.t ->
-    ?retry_backoff:List_result_item_retry_backoff.t ->
+    ?rate_limiting_technique:Create_body_rate_limiting_technique.t ->
+    ?retry_backoff:Create_body_retry_backoff.t ->
     ?retry_delay:int ->
     ?retry_max_attempts:int ->
-    ?spend_limits:List_result_item_spend_limits.t ->
+    ?spend_limits:Create_body_spend_limits.t ->
     ?store_id:string ->
-    ?stripe:List_result_item_stripe.t ->
-    ?workers_ai_billing_mode:List_result_item_workers_ai_billing_mode.t ->
+    ?stripe:Create_body_stripe.t ->
+    ?workers_ai_billing_mode:Create_body_workers_ai_billing_mode.t ->
     ?zdr:bool ->
     unit ->
     t
@@ -782,47 +784,47 @@ module Update_body : sig
     cache_invalidate_on_update : bool;
     cache_ttl : int option;
     collect_logs : bool;
-    dlp : List_result_item_dlp.t option;
-    guardrails : List_result_item_guardrails.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    dlp : Create_body_dlp.t option;
+    guardrails : Create_body_guardrails.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with guardrails = Some None }]. *)
     log_classification : bool option;
     log_management : int option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with log_management = Some None }]. *)
     log_management_strategy :
-      List_result_item_log_management_strategy.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+      Create_body_log_management_strategy.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with log_management_strategy = Some None }]. *)
     logpush : bool option;
     logpush_public_key : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with logpush_public_key = Some None }]. *)
     multiprovider_enabled : bool option;
         (** Lets requests to a model use every provider that serves it. When off, a model uses only the providers it launched with, so a provider added later receives none of its traffic. A request that names providers (the cf-aig-allowed-providers header or routing.allowedProviders) can still use any of them. Model aliases (custom/) are not restricted. *)
-    otel : List_result_item_otel_item.t list option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+    otel : Create_body_otel_item.t list option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with otel = Some None }]. *)
     rate_limiting_interval : int option;
     rate_limiting_limit : int option;
     rate_limiting_technique :
-      List_result_item_rate_limiting_technique.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    retry_backoff : List_result_item_retry_backoff.t option option;
+      Create_body_rate_limiting_technique.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with rate_limiting_technique = Some None }]. *)
+    retry_backoff : Create_body_retry_backoff.t option option;
         (** Backoff strategy for retry delays
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retry_backoff = Some None }]. *)
     retry_delay : int option option;
         (** Delay between retry attempts in milliseconds (0-60000)
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retry_delay = Some None }]. *)
     retry_max_attempts : int option option;
         (** Maximum number of retry attempts for failed requests (1-5)
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    spend_limits : List_result_item_spend_limits.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retry_max_attempts = Some None }]. *)
+    spend_limits : Create_body_spend_limits.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with spend_limits = Some None }]. *)
     store_id : string option option;
         (** Secrets Store used by this gateway. Omit on update to keep the current store. Cannot be cleared while stored keys or secret references depend on it.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
-    stripe : List_result_item_stripe.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with store_id = Some None }]. *)
+    stripe : Create_body_stripe.t option option;
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with stripe = Some None }]. *)
     workers_ai_billing_mode : Update_body_workers_ai_billing_mode.t option;
         (** Controls how Workers AI inference calls routed through this gateway are billed. 'postpaid' bills the account directly through Workers AI; 'unified' deducts credits via AI Gateway using neuron-based pricing and delegates billing to AI Gateway. *)
     zdr : bool option;
@@ -837,24 +839,24 @@ module Update_body : sig
     cache_invalidate_on_update:bool ->
     ?cache_ttl:int ->
     collect_logs:bool ->
-    ?dlp:List_result_item_dlp.t ->
-    ?guardrails:List_result_item_guardrails.t option ->
+    ?dlp:Create_body_dlp.t ->
+    ?guardrails:Create_body_guardrails.t ->
     ?log_classification:bool ->
-    ?log_management:int option ->
-    ?log_management_strategy:List_result_item_log_management_strategy.t option ->
+    ?log_management:int ->
+    ?log_management_strategy:Create_body_log_management_strategy.t ->
     ?logpush:bool ->
-    ?logpush_public_key:string option ->
+    ?logpush_public_key:string ->
     ?multiprovider_enabled:bool ->
-    ?otel:List_result_item_otel_item.t list option ->
+    ?otel:Create_body_otel_item.t list ->
     ?rate_limiting_interval:int ->
     ?rate_limiting_limit:int ->
-    ?rate_limiting_technique:List_result_item_rate_limiting_technique.t option ->
-    ?retry_backoff:List_result_item_retry_backoff.t option ->
-    ?retry_delay:int option ->
-    ?retry_max_attempts:int option ->
-    ?spend_limits:List_result_item_spend_limits.t option ->
-    ?store_id:string option ->
-    ?stripe:List_result_item_stripe.t option ->
+    ?rate_limiting_technique:Create_body_rate_limiting_technique.t ->
+    ?retry_backoff:Create_body_retry_backoff.t ->
+    ?retry_delay:int ->
+    ?retry_max_attempts:int ->
+    ?spend_limits:Create_body_spend_limits.t ->
+    ?store_id:string ->
+    ?stripe:Create_body_stripe.t ->
     ?workers_ai_billing_mode:Update_body_workers_ai_billing_mode.t ->
     ?zdr:bool ->
     unit ->

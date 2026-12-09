@@ -141,7 +141,12 @@ module Update_behavior = struct
          ~enc:(fun (r : t) -> r.risk_level)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~enabled ?points ?risk_level () = { enabled; points; risk_level }
+  let make ~enabled ?points ?risk_level () =
+    {
+      enabled;
+      points = Stdlib.Option.map Stdlib.Option.some points;
+      risk_level;
+    }
 end
 
 let get ~account_id ~behavior_id () =

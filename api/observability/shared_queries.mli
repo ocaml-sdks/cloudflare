@@ -211,7 +211,7 @@ module Create_body_parameters_filter_combination : sig
 end
 
 (** Type of the [filterCombination] member of {!Filter_node_Group.t}. *)
-module Create_body_parameters_filters_item_Group_filter_combination : sig
+module Filter_node_Group_filter_combination : sig
   type t =
     | And
     | Or
@@ -333,8 +333,7 @@ end
 (** Members specific to [kind = "group"] in {!Filter_node.t}. *)
 module rec Filter_node_Group : sig
   type t = {
-    filter_combination :
-      Create_body_parameters_filters_item_Group_filter_combination.t;
+    filter_combination : Filter_node_Group_filter_combination.t;
     filters : Filter_node.t list;
   }
 
@@ -342,8 +341,7 @@ module rec Filter_node_Group : sig
   (** JSON codec. *)
 
   val make :
-    filter_combination:
-      Create_body_parameters_filters_item_Group_filter_combination.t ->
+    filter_combination:Filter_node_Group_filter_combination.t ->
     filters:Filter_node.t list ->
     unit ->
     t
@@ -371,8 +369,7 @@ end
 (** Members specific to [kind = "group"] in {!Create_body_parameters_filters_item.t}. *)
 module Create_body_parameters_filters_item_Group : sig
   type t = {
-    filter_combination :
-      Create_body_parameters_filters_item_Group_filter_combination.t;
+    filter_combination : Filter_node_Group_filter_combination.t;
     filters : Filter_node.t list;
   }
 
@@ -380,8 +377,7 @@ module Create_body_parameters_filters_item_Group : sig
   (** JSON codec. *)
 
   val make :
-    filter_combination:
-      Create_body_parameters_filters_item_Group_filter_combination.t ->
+    filter_combination:Filter_node_Group_filter_combination.t ->
     filters:Filter_node.t list ->
     unit ->
     t
@@ -780,8 +776,8 @@ module Query_results_agents_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [value] member of {!Query_results_calculations_item_aggregates_item_groups_item.t}. *)
-module Query_results_calculations_item_aggregates_item_groups_item_value : sig
+(** Type of the [value] member of {!Query_results_compare_item_aggregates_item_groups_item.t}. *)
+module Query_results_events_series_item_data_item_groups_value : sig
   type t =
     | String of string
     | Number of float
@@ -792,11 +788,11 @@ module Query_results_calculations_item_aggregates_item_groups_item_value : sig
   (** JSON codec. *)
 end
 
-(** Type of the [groups] member of {!Query_results_calculations_item_aggregates_item.t}. *)
-module Query_results_calculations_item_aggregates_item_groups_item : sig
+(** Type of the [groups] member of {!Query_results_compare_item_aggregates_item.t}. *)
+module Query_results_compare_item_aggregates_item_groups_item : sig
   type t = {
     key : string;
-    value : Query_results_calculations_item_aggregates_item_groups_item_value.t;
+    value : Query_results_events_series_item_data_item_groups_value.t;
   }
 
   val jsont : t Jsont.t
@@ -804,19 +800,19 @@ module Query_results_calculations_item_aggregates_item_groups_item : sig
 
   val make :
     key:string ->
-    value:Query_results_calculations_item_aggregates_item_groups_item_value.t ->
+    value:Query_results_events_series_item_data_item_groups_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [aggregates] member of {!Query_results_calculations_item.t}. *)
-module Query_results_calculations_item_aggregates_item : sig
+(** Type of the [aggregates] member of {!Query_results_compare_item.t}. *)
+module Query_results_compare_item_aggregates_item : sig
   type t = {
     count : float;
         (** Estimated number of matching events: the sum of the sample intervals of the stored events. It equals the number of stored events when sampleInterval is 1. *)
     groups :
-      Query_results_calculations_item_aggregates_item_groups_item.t list option;
+      Query_results_compare_item_aggregates_item_groups_item.t list option;
     interval : float;
         (** Deprecated alias of sampleInterval. Always has the same value; use sampleInterval instead.
 
@@ -832,7 +828,7 @@ module Query_results_calculations_item_aggregates_item : sig
 
   val make :
     count:float ->
-    ?groups:Query_results_calculations_item_aggregates_item_groups_item.t list ->
+    ?groups:Query_results_compare_item_aggregates_item_groups_item.t list ->
     interval:float ->
     sample_interval:float ->
     value:float ->
@@ -841,14 +837,14 @@ module Query_results_calculations_item_aggregates_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [data] member of {!Query_results_calculations_item_series_item.t}. *)
-module Query_results_calculations_item_series_item_data_item : sig
+(** Type of the [data] member of {!Query_results_compare_item_series_item.t}. *)
+module Query_results_compare_item_series_item_data_item : sig
   type t = {
     count : float;
         (** Estimated number of matching events: the sum of the sample intervals of the stored events. It equals the number of stored events when sampleInterval is 1. *)
     first_seen : string option;
     groups :
-      Query_results_calculations_item_aggregates_item_groups_item.t list option;
+      Query_results_compare_item_aggregates_item_groups_item.t list option;
     interval : float;
         (** Deprecated alias of sampleInterval. Always has the same value; use sampleInterval instead.
 
@@ -866,7 +862,7 @@ module Query_results_calculations_item_series_item_data_item : sig
   val make :
     count:float ->
     ?first_seen:string ->
-    ?groups:Query_results_calculations_item_aggregates_item_groups_item.t list ->
+    ?groups:Query_results_compare_item_aggregates_item_groups_item.t list ->
     interval:float ->
     ?last_seen:string ->
     sample_interval:float ->
@@ -876,10 +872,10 @@ module Query_results_calculations_item_series_item_data_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [series] member of {!Query_results_calculations_item.t}. *)
-module Query_results_calculations_item_series_item : sig
+(** Type of the [series] member of {!Query_results_compare_item.t}. *)
+module Query_results_compare_item_series_item : sig
   type t = {
-    data : Query_results_calculations_item_series_item_data_item.t list;
+    data : Query_results_compare_item_series_item_data_item.t list;
     time : string;
   }
 
@@ -887,7 +883,7 @@ module Query_results_calculations_item_series_item : sig
   (** JSON codec. *)
 
   val make :
-    data:Query_results_calculations_item_series_item_data_item.t list ->
+    data:Query_results_compare_item_series_item_data_item.t list ->
     time:string ->
     unit ->
     t
@@ -895,22 +891,22 @@ module Query_results_calculations_item_series_item : sig
 end
 
 (** Type of the [calculations] member of {!Query_results.t}. *)
-module Query_results_calculations_item : sig
+module Query_results_compare_item : sig
   type t = {
-    aggregates : Query_results_calculations_item_aggregates_item.t list;
+    aggregates : Query_results_compare_item_aggregates_item.t list;
     alias : string option;
     calculation : string;
-    series : Query_results_calculations_item_series_item.t list;
+    series : Query_results_compare_item_series_item.t list;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    aggregates:Query_results_calculations_item_aggregates_item.t list ->
+    aggregates:Query_results_compare_item_aggregates_item.t list ->
     ?alias:string ->
     calculation:string ->
-    series:Query_results_calculations_item_series_item.t list ->
+    series:Query_results_compare_item_series_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1384,7 +1380,7 @@ module Query_results_events_series_item_data_item : sig
         (** Estimated number of matching events: the sum of the sample intervals of the stored events. It equals the number of stored events when sampleInterval is 1. *)
     errors : float option;
     groups :
-      Query_results_calculations_item_aggregates_item_groups_item_value.t
+      Query_results_events_series_item_data_item_groups_value.t
       Cloudflare_runtime.String_map.t
       option;
         (** Groups in the query results. *)
@@ -1404,7 +1400,7 @@ module Query_results_events_series_item_data_item : sig
     count:float ->
     ?errors:float ->
     ?groups:
-      Query_results_calculations_item_aggregates_item_groups_item_value.t
+      Query_results_events_series_item_data_item_groups_value.t
       Cloudflare_runtime.String_map.t ->
     interval:float ->
     sample_interval:float ->
@@ -1458,7 +1454,7 @@ module Query_results_events : sig
 end
 
 (** Type of the [keyType] member of {!Query_run_query_parameters_calculations_item_1.t}. *)
-module Query_run_query_parameters_calculations_item_1_key_type : sig
+module Query_run_query_parameters_group_bys_item_type : sig
   type t =
     | String
     | Number
@@ -1497,7 +1493,7 @@ module Query_run_query_parameters_calculations_item_1 : sig
   type t = {
     alias : string option;
     key : string option;
-    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_run_query_parameters_group_bys_item_type.t option;
     operator : Query_run_query_parameters_calculations_item_1_operator.t;
   }
 
@@ -1507,7 +1503,7 @@ module Query_run_query_parameters_calculations_item_1 : sig
   val make :
     ?alias:string ->
     ?key:string ->
-    ?key_type:Query_run_query_parameters_calculations_item_1_key_type.t ->
+    ?key_type:Query_run_query_parameters_group_bys_item_type.t ->
     operator:Query_run_query_parameters_calculations_item_1_operator.t ->
     unit ->
     t
@@ -1570,7 +1566,7 @@ module Query_run_query_parameters_calculations_item_2 : sig
   type t = {
     alias : string option;
     key : string;
-    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_run_query_parameters_group_bys_item_type.t option;
     operator : Query_run_query_parameters_calculations_item_2_operator.t;
   }
 
@@ -1580,7 +1576,7 @@ module Query_run_query_parameters_calculations_item_2 : sig
   val make :
     ?alias:string ->
     key:string ->
-    ?key_type:Query_run_query_parameters_calculations_item_1_key_type.t ->
+    ?key_type:Query_run_query_parameters_group_bys_item_type.t ->
     operator:Query_run_query_parameters_calculations_item_2_operator.t ->
     unit ->
     t
@@ -1622,7 +1618,7 @@ end
 (** Type of the [groupBys] member of {!Query_run_query_parameters.t}. *)
 module Query_run_query_parameters_group_bys_item : sig
   type t = {
-    type_ : Query_run_query_parameters_calculations_item_1_key_type.t;
+    type_ : Query_run_query_parameters_group_bys_item_type.t;
     value : string;
   }
 
@@ -1630,7 +1626,7 @@ module Query_run_query_parameters_group_bys_item : sig
   (** JSON codec. *)
 
   val make :
-    type_:Query_run_query_parameters_calculations_item_1_key_type.t ->
+    type_:Query_run_query_parameters_group_bys_item_type.t ->
     value:string ->
     unit ->
     t
@@ -1989,9 +1985,9 @@ module Query_results : sig
   type t = {
     agents : Query_results_agents_item.t list option;
         (** Agent run summaries. Present when the query view is 'agents'. Each entry represents one trace containing at least one agent invocation. *)
-    calculations : Query_results_calculations_item.t list option;
+    calculations : Query_results_compare_item.t list option;
         (** Aggregated calculation results. Present when the query view is 'calculations'. Contains computed metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series data. *)
-    compare : Query_results_calculations_item.t list option;
+    compare : Query_results_compare_item.t list option;
         (** Comparison calculation results from the previous time period. Present when the compare option is enabled. Same structure as calculations. *)
     distribution : Distribution_result.t option;
         (** Bucketed 2D histogram of a numeric field over time. Present when chartType is 'distribution'. *)
@@ -2012,8 +2008,8 @@ module Query_results : sig
 
   val make :
     ?agents:Query_results_agents_item.t list ->
-    ?calculations:Query_results_calculations_item.t list ->
-    ?compare:Query_results_calculations_item.t list ->
+    ?calculations:Query_results_compare_item.t list ->
+    ?compare:Query_results_compare_item.t list ->
     ?distribution:Distribution_result.t ->
     ?events:Query_results_events.t ->
     ?invocations:Telemetry_event.t list Cloudflare_runtime.String_map.t ->

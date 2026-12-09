@@ -28,13 +28,17 @@ module Get_result : sig
     id : string;
         (** ID of the zone setting.
 
-Example: [tiered_cache_smart_topology_enable]. *)
+Example: [tiered_cache_smart_topology_enable].
+
+Always ["tiered_cache_smart_topology_enable"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
 Example: [2014-01-01T05:20:00.12345Z]. *)
     value : Smart_tiered_cache_value.t;
-        (** Value of the Smart Tiered Cache zone setting. *)
+        (** Value of the Smart Tiered Cache zone setting.
+
+Default: ["off"]. *)
   }
 
   val jsont : t Jsont.t
@@ -42,9 +46,8 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     editable:bool ->
-    id:string ->
     ?modified_on:Ptime.t ->
-    value:Smart_tiered_cache_value.t ->
+    ?value:Smart_tiered_cache_value.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -96,7 +99,9 @@ module Delete_result : sig
     id : string;
         (** ID of the zone setting.
 
-Example: [tiered_cache_smart_topology_enable]. *)
+Example: [tiered_cache_smart_topology_enable].
+
+Always ["tiered_cache_smart_topology_enable"]: [make] sets it. *)
     modified_on : Ptime.t option;
         (** Last time this setting was modified.
 
@@ -106,7 +111,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : editable:bool -> id:string -> ?modified_on:Ptime.t -> unit -> t
+  val make : editable:bool -> ?modified_on:Ptime.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

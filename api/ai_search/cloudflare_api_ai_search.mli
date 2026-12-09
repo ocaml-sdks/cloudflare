@@ -183,7 +183,7 @@ module List_item_metadata : sig
 end
 
 (** Type of the [chat_completions_endpoint] member of {!List_item_public_endpoint_params.t}. *)
-module List_item_public_endpoint_params_chat_completions_endpoint : sig
+module List_item_public_endpoint_params_search_endpoint : sig
   type t = { disabled : bool option }
 
   val jsont : t Jsont.t
@@ -246,14 +246,13 @@ module List_item_public_endpoint_params : sig
   type t = {
     authorized_hosts : string list option;
     chat_completions_endpoint :
-      List_item_public_endpoint_params_chat_completions_endpoint.t option;
+      List_item_public_endpoint_params_search_endpoint.t option;
     custom_domains : string list option;
     default_domain_enabled : bool option;
     enabled : bool option;
     mcp : List_item_public_endpoint_params_mcp.t option;
     rate_limit : List_item_public_endpoint_params_rate_limit.t option;
-    search_endpoint :
-      List_item_public_endpoint_params_chat_completions_endpoint.t option;
+    search_endpoint : List_item_public_endpoint_params_search_endpoint.t option;
   }
 
   val jsont : t Jsont.t
@@ -262,14 +261,13 @@ module List_item_public_endpoint_params : sig
   val make :
     ?authorized_hosts:string list ->
     ?chat_completions_endpoint:
-      List_item_public_endpoint_params_chat_completions_endpoint.t ->
+      List_item_public_endpoint_params_search_endpoint.t ->
     ?custom_domains:string list ->
     ?default_domain_enabled:bool ->
     ?enabled:bool ->
     ?mcp:List_item_public_endpoint_params_mcp.t ->
     ?rate_limit:List_item_public_endpoint_params_rate_limit.t ->
-    ?search_endpoint:
-      List_item_public_endpoint_params_chat_completions_endpoint.t ->
+    ?search_endpoint:List_item_public_endpoint_params_search_endpoint.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -911,7 +909,7 @@ module Create_body_public_endpoint_params : sig
     custom_domains : string list option option;
         (** Custom domain hostnames that alias this public endpoint. GET and create responses return the current set; on update (PUT) this field is only echoed back when supplied in the request body, otherwise it is null (omit it to leave domains unchanged).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with custom_domains = Some None }]. *)
     default_domain_enabled : bool option;
         (** When false, the instance is reachable only via a registered custom domain and the default <public_endpoint_id>.search.ai.cloudflare.com host returns 404. Requires at least one custom domain. Defaults to true. public_endpoint_params is replaced wholesale on update, so resend default_domain_enabled on every update to keep the default host off — omitting it resets to true. *)
     enabled : bool option;
@@ -928,7 +926,7 @@ module Create_body_public_endpoint_params : sig
     ?authorized_hosts:string list ->
     ?chat_completions_endpoint:
       Create_body_public_endpoint_params_chat_completions_endpoint.t ->
-    ?custom_domains:string list option ->
+    ?custom_domains:string list ->
     ?default_domain_enabled:bool ->
     ?enabled:bool ->
     ?mcp:Create_body_public_endpoint_params_mcp.t ->
@@ -1310,11 +1308,11 @@ end
 module Create_body : sig
   type t = {
     ai_gateway_id : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ai_gateway_id = Some None }]. *)
     ai_search_model : string option option;
         (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ai_search_model = Some None }]. *)
     cache : bool option;
     cache_threshold : Create_body_cache_threshold.t option;
     cache_ttl : float option;
@@ -1324,7 +1322,7 @@ module Create_body : sig
     chunk_size : int option;
     custom_metadata : Create_body_custom_metadata_item.t list option;
     embedding_model : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with embedding_model = Some None }]. *)
     fusion_method : Create_body_fusion_method.t option;
     hybrid_search_enabled : bool option;
         (** Deprecated — use index_method instead. Defaults to true for new instances; set false to create a vector-only instance.
@@ -1337,43 +1335,43 @@ Example: [my-ai-search]. *)
     index_method : Create_body_index_method.t option;
         (** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. *)
     indexing_options : Create_body_indexing_options.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with indexing_options = Some None }]. *)
     max_num_results : int option;
     metadata : Create_body_metadata.t option;
     public_endpoint_params : Create_body_public_endpoint_params.t option;
     reranking : bool option;
     reranking_model : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reranking_model = Some None }]. *)
     retrieval_options : Create_body_retrieval_options.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retrieval_options = Some None }]. *)
     rewrite_model : string option option;
         (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with rewrite_model = Some None }]. *)
     rewrite_query : bool option;
     score_threshold : float option;
         (** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. *)
     source : string option option;
         (** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with source = Some None }]. *)
     source_params : Create_body_source_params.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with source_params = Some None }]. *)
     sync_interval : float option;
         (** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). *)
     token_id : string option;
     type_ : Create_body_type.t option option;
         (** Source type. When omitted or null with a non-blank source, HTTP(S) URLs infer web-crawler and existing R2 bucket names infer r2. A missing or blank source without a type uses managed upload-only storage. d1 is never inferred; it indexes the rows returned by source_params.d1.query.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with type_ = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?ai_gateway_id:string option ->
-    ?ai_search_model:string option ->
+    ?ai_gateway_id:string ->
+    ?ai_search_model:string ->
     ?cache:bool ->
     ?cache_threshold:Create_body_cache_threshold.t ->
     ?cache_ttl:float ->
@@ -1381,26 +1379,26 @@ Example: [my-ai-search]. *)
     ?chunk_overlap:int ->
     ?chunk_size:int ->
     ?custom_metadata:Create_body_custom_metadata_item.t list ->
-    ?embedding_model:string option ->
+    ?embedding_model:string ->
     ?fusion_method:Create_body_fusion_method.t ->
     ?hybrid_search_enabled:bool ->
     id:string ->
     ?index_method:Create_body_index_method.t ->
-    ?indexing_options:Create_body_indexing_options.t option ->
+    ?indexing_options:Create_body_indexing_options.t ->
     ?max_num_results:int ->
     ?metadata:Create_body_metadata.t ->
     ?public_endpoint_params:Create_body_public_endpoint_params.t ->
     ?reranking:bool ->
-    ?reranking_model:string option ->
-    ?retrieval_options:Create_body_retrieval_options.t option ->
-    ?rewrite_model:string option ->
+    ?reranking_model:string ->
+    ?retrieval_options:Create_body_retrieval_options.t ->
+    ?rewrite_model:string ->
     ?rewrite_query:bool ->
     ?score_threshold:float ->
-    ?source:string option ->
-    ?source_params:Create_body_source_params.t option ->
+    ?source:string ->
+    ?source_params:Create_body_source_params.t ->
     ?sync_interval:float ->
     ?token_id:string ->
-    ?type_:Create_body_type.t option ->
+    ?type_:Create_body_type.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1591,11 +1589,11 @@ end
 module Update_body : sig
   type t = {
     ai_gateway_id : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ai_gateway_id = Some None }]. *)
     ai_search_model : string option option;
         (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ai_search_model = Some None }]. *)
     cache : bool option;
     cache_threshold : Create_body_cache_threshold.t option;
     cache_ttl : float option;
@@ -1605,34 +1603,34 @@ module Update_body : sig
     chunk_size : int option;
     custom_metadata : Create_body_custom_metadata_item.t list option;
     embedding_model : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with embedding_model = Some None }]. *)
     fusion_method : Create_body_fusion_method.t option;
     index_method : Create_body_index_method.t option;
         (** Controls which storage backends indexing uses. Defaults to vector and keyword indexing for new instances. When set, both vector and keyword are required. *)
     indexing_options : Create_body_indexing_options.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with indexing_options = Some None }]. *)
     max_num_results : int option;
     metadata : Create_body_metadata.t option;
     paused : bool option;
     public_endpoint_params : Create_body_public_endpoint_params.t option;
     reranking : bool option;
     reranking_model : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reranking_model = Some None }]. *)
     retrieval_options : Create_body_retrieval_options.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with retrieval_options = Some None }]. *)
     rewrite_model : string option option;
         (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with rewrite_model = Some None }]. *)
     rewrite_query : bool option;
     score_threshold : float option;
         (** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. *)
     source : string option option;
         (** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with source = Some None }]. *)
     source_params : Update_body_source_params.t option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with source_params = Some None }]. *)
     summarization : bool option;
         (** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
 
@@ -1640,21 +1638,21 @@ module Update_body : sig
     summarization_model : string option option;
         (** Deprecated and ignored during indexing and search; changing it still re-indexes existing files on the next sync. Use indexing_options.file_summary instead.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with summarization_model = Some None }].
 
 {b Deprecated.} *)
     sync_interval : float option;
         (** Interval between automatic syncs, in seconds. Allowed values: 900 (15min), 1800 (30min), 3600 (1h), 7200 (2h), 14400 (4h), 21600 (6h), 43200 (12h), 86400 (24h). Defaults to 86400 (24h). *)
     system_prompt_ai_search : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with system_prompt_ai_search = Some None }]. *)
     system_prompt_index_summarization : string option option;
         (** Deprecated and has no effect. Use indexing_options.file_summary instead.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out.
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with system_prompt_index_summarization = Some None }].
 
 {b Deprecated.} *)
     system_prompt_rewrite_query : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with system_prompt_rewrite_query = Some None }]. *)
     token_id : string option;
   }
 
@@ -1662,8 +1660,8 @@ module Update_body : sig
   (** JSON codec. *)
 
   val make :
-    ?ai_gateway_id:string option ->
-    ?ai_search_model:string option ->
+    ?ai_gateway_id:string ->
+    ?ai_search_model:string ->
     ?cache:bool ->
     ?cache_threshold:Create_body_cache_threshold.t ->
     ?cache_ttl:float ->
@@ -1671,28 +1669,28 @@ module Update_body : sig
     ?chunk_overlap:int ->
     ?chunk_size:int ->
     ?custom_metadata:Create_body_custom_metadata_item.t list ->
-    ?embedding_model:string option ->
+    ?embedding_model:string ->
     ?fusion_method:Create_body_fusion_method.t ->
     ?index_method:Create_body_index_method.t ->
-    ?indexing_options:Create_body_indexing_options.t option ->
+    ?indexing_options:Create_body_indexing_options.t ->
     ?max_num_results:int ->
     ?metadata:Create_body_metadata.t ->
     ?paused:bool ->
     ?public_endpoint_params:Create_body_public_endpoint_params.t ->
     ?reranking:bool ->
-    ?reranking_model:string option ->
-    ?retrieval_options:Create_body_retrieval_options.t option ->
-    ?rewrite_model:string option ->
+    ?reranking_model:string ->
+    ?retrieval_options:Create_body_retrieval_options.t ->
+    ?rewrite_model:string ->
     ?rewrite_query:bool ->
     ?score_threshold:float ->
-    ?source:string option ->
-    ?source_params:Update_body_source_params.t option ->
+    ?source:string ->
+    ?source_params:Update_body_source_params.t ->
     ?summarization:bool ->
-    ?summarization_model:string option ->
+    ?summarization_model:string ->
     ?sync_interval:float ->
-    ?system_prompt_ai_search:string option ->
-    ?system_prompt_index_summarization:string option ->
-    ?system_prompt_rewrite_query:string option ->
+    ?system_prompt_ai_search:string ->
+    ?system_prompt_index_summarization:string ->
+    ?system_prompt_rewrite_query:string ->
     ?token_id:string ->
     unit ->
     t
@@ -1705,8 +1703,8 @@ module Update_result = Create_result
 module Delete_result = Create_result
 (** Response of {!val-delete_account}. *)
 
-(** Type of the [cache_threshold] member of {!Chat_completions_body_ai_search_options_cache.t}. *)
-module Chat_completions_body_ai_search_options_cache_cache_threshold : sig
+(** Type of the [cache_threshold] member of {!Multi_search_body_ai_search_options_cache.t}. *)
+module Multi_search_body_ai_search_options_cache_cache_threshold : sig
   type t =
     | Super_strict_match
     | Close_enough
@@ -1724,11 +1722,11 @@ module Chat_completions_body_ai_search_options_cache_cache_threshold : sig
   (** JSON codec. *)
 end
 
-(** Type of the [cache] member of {!Chat_completions_body_ai_search_options.t}. *)
-module Chat_completions_body_ai_search_options_cache : sig
+(** Type of the [cache] member of {!Search_body_ai_search_options.t}. *)
+module Multi_search_body_ai_search_options_cache : sig
   type t = {
     cache_threshold :
-      Chat_completions_body_ai_search_options_cache_cache_threshold.t option;
+      Multi_search_body_ai_search_options_cache_cache_threshold.t option;
     enabled : bool option;
   }
 
@@ -1736,16 +1734,15 @@ module Chat_completions_body_ai_search_options_cache : sig
   (** JSON codec. *)
 
   val make :
-    ?cache_threshold:
-      Chat_completions_body_ai_search_options_cache_cache_threshold.t ->
+    ?cache_threshold:Multi_search_body_ai_search_options_cache_cache_threshold.t ->
     ?enabled:bool ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [custom_metadata] member of {!Chat_completions_body_ai_search_options.t}. *)
-module Chat_completions_body_ai_search_options_custom_metadata_value : sig
+(** Type of the [custom_metadata] member of {!Search_body_ai_search_options.t}. *)
+module Multi_search_body_ai_search_options_custom_metadata_value : sig
   type t =
     | String of string
     | Number of float
@@ -1756,8 +1753,8 @@ module Chat_completions_body_ai_search_options_custom_metadata_value : sig
   (** JSON codec. *)
 end
 
-(** Type of the [query_rewrite] member of {!Chat_completions_body_ai_search_options.t}. *)
-module Chat_completions_body_ai_search_options_query_rewrite : sig
+(** Type of the [query_rewrite] member of {!Search_body_ai_search_options.t}. *)
+module Multi_search_body_ai_search_options_query_rewrite : sig
   type t = {
     enabled : bool option;
     model : string option;
@@ -1773,8 +1770,8 @@ module Chat_completions_body_ai_search_options_query_rewrite : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [reranking] member of {!Chat_completions_body_ai_search_options.t}. *)
-module Chat_completions_body_ai_search_options_reranking : sig
+(** Type of the [reranking] member of {!Search_body_ai_search_options.t}. *)
+module Multi_search_body_ai_search_options_reranking : sig
   type t = {
     enabled : bool option;
     match_threshold : float option;
@@ -1791,7 +1788,7 @@ module Chat_completions_body_ai_search_options_reranking : sig
 end
 
 (** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional — defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. *)
-module Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction : sig
+module Multi_search_body_ai_search_options_retrieval_boost_by_item_direction : sig
   type t =
     | Asc
     | Desc
@@ -1809,12 +1806,11 @@ module Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction
   (** JSON codec. *)
 end
 
-(** Type of the [boost_by] member of {!Chat_completions_body_ai_search_options_retrieval.t}. *)
-module Chat_completions_body_ai_search_options_retrieval_boost_by_item : sig
+(** Type of the [boost_by] member of {!Search_body_ai_search_options_retrieval.t}. *)
+module Multi_search_body_ai_search_options_retrieval_boost_by_item : sig
   type t = {
     direction :
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction
-      .t
+      Multi_search_body_ai_search_options_retrieval_boost_by_item_direction.t
       option;
         (** Boost direction. 'desc' = higher values rank higher (e.g. newer timestamps). 'asc' = lower values rank higher. 'exists' = boost chunks that have the field. 'not_exists' = boost chunks that lack the field. Optional — defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. *)
     field : string;
@@ -1828,8 +1824,7 @@ Example: [timestamp]. *)
 
   val make :
     ?direction:
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item_direction
-      .t ->
+      Multi_search_body_ai_search_options_retrieval_boost_by_item_direction.t ->
     field:string ->
     unit ->
     t
@@ -1837,7 +1832,7 @@ Example: [timestamp]. *)
 end
 
 (** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. *)
-module Chat_completions_body_ai_search_options_retrieval_keyword_match_mode : sig
+module Multi_search_body_ai_search_options_retrieval_keyword_match_mode : sig
   type t =
     | And
     | Or
@@ -1853,8 +1848,8 @@ module Chat_completions_body_ai_search_options_retrieval_keyword_match_mode : si
   (** JSON codec. *)
 end
 
-(** Type of the [retrieval_type] member of {!Chat_completions_body_ai_search_options_retrieval.t}. *)
-module Chat_completions_body_ai_search_options_retrieval_retrieval_type : sig
+(** Type of the [retrieval_type] member of {!Search_body_ai_search_options_retrieval.t}. *)
+module Multi_search_body_ai_search_options_retrieval_retrieval_type : sig
   type t =
     | Vector
     | Keyword
@@ -1871,12 +1866,11 @@ module Chat_completions_body_ai_search_options_retrieval_retrieval_type : sig
   (** JSON codec. *)
 end
 
-(** Type of the [retrieval] member of {!Chat_completions_body_ai_search_options.t}. *)
-module Chat_completions_body_ai_search_options_retrieval : sig
+(** Type of the [retrieval] member of {!Search_body_ai_search_options.t}. *)
+module Search_body_ai_search_options_retrieval : sig
   type t = {
     boost_by :
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list
-      option;
+      Multi_search_body_ai_search_options_retrieval_boost_by_item.t list option;
         (** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field.
 
 Example: [[{"direction":"desc","field":"timestamp"}]]. *)
@@ -1884,15 +1878,14 @@ Example: [[{"direction":"desc","field":"timestamp"}]]. *)
     filters : Jsont.json option;
     fusion_method : List_item_fusion_method.t option;
     keyword_match_mode :
-      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t
-      option;
+      Multi_search_body_ai_search_options_retrieval_keyword_match_mode.t option;
         (** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. *)
     match_threshold : float option;
         (** Minimum similarity score a chunk must reach to be returned. When omitted, falls back to the instance-level score_threshold, then to 0.4. *)
     max_num_results : int option;
         (** Maximum number of results to return. When omitted, falls back to the instance-level max_num_results, then to 10. *)
     retrieval_type :
-      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t option;
+      Multi_search_body_ai_search_options_retrieval_retrieval_type.t option;
     return_on_failure : bool option;
   }
 
@@ -1900,17 +1893,16 @@ Example: [[{"direction":"desc","field":"timestamp"}]]. *)
   (** JSON codec. *)
 
   val make :
-    ?boost_by:
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list ->
+    ?boost_by:Multi_search_body_ai_search_options_retrieval_boost_by_item.t list ->
     ?context_expansion:int ->
     ?filters:Jsont.json ->
     ?fusion_method:List_item_fusion_method.t ->
     ?keyword_match_mode:
-      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t ->
+      Multi_search_body_ai_search_options_retrieval_keyword_match_mode.t ->
     ?match_threshold:float ->
     ?max_num_results:int ->
     ?retrieval_type:
-      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t ->
+      Multi_search_body_ai_search_options_retrieval_retrieval_type.t ->
     ?return_on_failure:bool ->
     unit ->
     t
@@ -1918,40 +1910,39 @@ Example: [[{"direction":"desc","field":"timestamp"}]]. *)
 end
 
 (** Type of the [ai_search_options] member of {!Chat_completions_body.t}. *)
-module Chat_completions_body_ai_search_options : sig
+module Search_body_ai_search_options : sig
   type t = {
-    cache : Chat_completions_body_ai_search_options_cache.t option;
+    cache : Multi_search_body_ai_search_options_cache.t option;
     custom_metadata :
-      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Multi_search_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
         (** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'.
 
 Example: [{"test":true,"user_id":"user-123"}]. *)
-    query_rewrite :
-      Chat_completions_body_ai_search_options_query_rewrite.t option;
-    reranking : Chat_completions_body_ai_search_options_reranking.t option;
-    retrieval : Chat_completions_body_ai_search_options_retrieval.t option;
+    query_rewrite : Multi_search_body_ai_search_options_query_rewrite.t option;
+    reranking : Multi_search_body_ai_search_options_reranking.t option;
+    retrieval : Search_body_ai_search_options_retrieval.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?cache:Chat_completions_body_ai_search_options_cache.t ->
+    ?cache:Multi_search_body_ai_search_options_cache.t ->
     ?custom_metadata:
-      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Multi_search_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t ->
-    ?query_rewrite:Chat_completions_body_ai_search_options_query_rewrite.t ->
-    ?reranking:Chat_completions_body_ai_search_options_reranking.t ->
-    ?retrieval:Chat_completions_body_ai_search_options_retrieval.t ->
+    ?query_rewrite:Multi_search_body_ai_search_options_query_rewrite.t ->
+    ?reranking:Multi_search_body_ai_search_options_reranking.t ->
+    ?retrieval:Search_body_ai_search_options_retrieval.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "text"] in {!Chat_completions_body_messages_item_content_2_item.t}. *)
-module Chat_completions_body_messages_item_content_2_item_Text : sig
+(** Members specific to [type = "text"] in {!Search_body_messages_item_content_2_item.t}. *)
+module Search_body_messages_item_content_2_item_Text : sig
   type t = { text : string }
 
   val jsont : t Jsont.t
@@ -1961,8 +1952,8 @@ module Chat_completions_body_messages_item_content_2_item_Text : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [image_url] member of {!Chat_completions_body_messages_item_content_2_item_Image_url.t}. *)
-module Chat_completions_body_messages_item_content_2_item_Image_url_image_url : sig
+(** Type of the [image_url] member of {!Search_body_messages_item_content_2_item_Image_url.t}. *)
+module Search_body_messages_item_content_2_item_Image_url_image_url : sig
   type t = { url : string }
 
   val jsont : t Jsont.t
@@ -1972,26 +1963,24 @@ module Chat_completions_body_messages_item_content_2_item_Image_url_image_url : 
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "image_url"] in {!Chat_completions_body_messages_item_content_2_item.t}. *)
-module Chat_completions_body_messages_item_content_2_item_Image_url : sig
+(** Members specific to [type = "image_url"] in {!Search_body_messages_item_content_2_item.t}. *)
+module Search_body_messages_item_content_2_item_Image_url : sig
   type t = {
-    image_url :
-      Chat_completions_body_messages_item_content_2_item_Image_url_image_url.t;
+    image_url : Search_body_messages_item_content_2_item_Image_url_image_url.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    image_url:
-      Chat_completions_body_messages_item_content_2_item_Image_url_image_url.t ->
+    image_url:Search_body_messages_item_content_2_item_Image_url_image_url.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [file] member of {!Chat_completions_body_messages_item_content_2_item_File.t}. *)
-module Chat_completions_body_messages_item_content_2_item_File_file : sig
+(** Type of the [file] member of {!Search_body_messages_item_content_2_item_File.t}. *)
+module Search_body_messages_item_content_2_item_File_file : sig
   type t = {
     file_data : string option;
     file_id : string option;
@@ -2006,29 +1995,24 @@ module Chat_completions_body_messages_item_content_2_item_File_file : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "file"] in {!Chat_completions_body_messages_item_content_2_item.t}. *)
-module Chat_completions_body_messages_item_content_2_item_File : sig
-  type t = {
-    file : Chat_completions_body_messages_item_content_2_item_File_file.t;
-  }
+(** Members specific to [type = "file"] in {!Search_body_messages_item_content_2_item.t}. *)
+module Search_body_messages_item_content_2_item_File : sig
+  type t = { file : Search_body_messages_item_content_2_item_File_file.t }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    file:Chat_completions_body_messages_item_content_2_item_File_file.t ->
-    unit ->
-    t
+    file:Search_body_messages_item_content_2_item_File_file.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Chat_completions_body_messages_item_content.t}. *)
-module Chat_completions_body_messages_item_content_2_item : sig
+(** An alternative of {!Search_body_messages_item_content.t}. *)
+module Search_body_messages_item_content_2_item : sig
   type case =
-    | Text of Chat_completions_body_messages_item_content_2_item_Text.t
-    | Image_url of
-        Chat_completions_body_messages_item_content_2_item_Image_url.t
-    | File of Chat_completions_body_messages_item_content_2_item_File.t
+    | Text of Search_body_messages_item_content_2_item_Text.t
+    | Image_url of Search_body_messages_item_content_2_item_Image_url.t
+    | File of Search_body_messages_item_content_2_item_File.t
     | Other of Jsont.json
         (** A [type] that was not known when these bindings were generated: the
             object's members other than the common ones, [type] included. *)
@@ -2042,11 +2026,11 @@ module Chat_completions_body_messages_item_content_2_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [content] member of {!Chat_completions_body_messages_item.t}. *)
-module Chat_completions_body_messages_item_content : sig
+(** Type of the [content] member of {!Search_body_messages_item.t}. *)
+module Search_body_messages_item_content : sig
   type t =
     | String of string
-    | List of Chat_completions_body_messages_item_content_2_item.t list
+    | List of Search_body_messages_item_content_2_item.t list
     | String_2 of string
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
@@ -2054,8 +2038,8 @@ module Chat_completions_body_messages_item_content : sig
   (** JSON codec. *)
 end
 
-(** Type of the [role] member of {!Chat_completions_body_messages_item.t}. *)
-module Chat_completions_body_messages_item_role : sig
+(** Type of the [role] member of {!Search_body_messages_item.t}. *)
+module Search_body_messages_item_role : sig
   type t =
     | System
     | Developer
@@ -2075,18 +2059,18 @@ module Chat_completions_body_messages_item_role : sig
 end
 
 (** Type of the [messages] member of {!Chat_completions_body.t}. *)
-module Chat_completions_body_messages_item : sig
+module Search_body_messages_item : sig
   type t = {
-    content : Chat_completions_body_messages_item_content.t;
-    role : Chat_completions_body_messages_item_role.t;
+    content : Search_body_messages_item_content.t;
+    role : Search_body_messages_item_role.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    content:Chat_completions_body_messages_item_content.t ->
-    role:Chat_completions_body_messages_item_role.t ->
+    content:Search_body_messages_item_content.t ->
+    role:Search_body_messages_item_role.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2095,8 +2079,8 @@ end
 (** Request body of {!val-chat_completions_account}. *)
 module Chat_completions_body : sig
   type t = {
-    ai_search_options : Chat_completions_body_ai_search_options.t option;
-    messages : Chat_completions_body_messages_item.t list;
+    ai_search_options : Search_body_ai_search_options.t option;
+    messages : Search_body_messages_item.t list;
     model : string option;
         (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. *)
     stream : bool option;
@@ -2106,8 +2090,8 @@ module Chat_completions_body : sig
   (** JSON codec. *)
 
   val make :
-    ?ai_search_options:Chat_completions_body_ai_search_options.t ->
-    messages:Chat_completions_body_messages_item.t list ->
+    ?ai_search_options:Search_body_ai_search_options.t ->
+    messages:Search_body_messages_item.t list ->
     ?model:string ->
     ?stream:bool ->
     unit ->
@@ -2118,16 +2102,16 @@ end
 (** Type of the [message] member of {!Chat_completions_response_choices_item.t}. *)
 module Chat_completions_response_choices_item_message : sig
   type t = {
-    content : Chat_completions_body_messages_item_content.t;
-    role : Chat_completions_body_messages_item_role.t;
+    content : Search_body_messages_item_content.t;
+    role : Search_body_messages_item_role.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    content:Chat_completions_body_messages_item_content.t ->
-    role:Chat_completions_body_messages_item_role.t ->
+    content:Search_body_messages_item_content.t ->
+    role:Search_body_messages_item_role.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -2151,8 +2135,8 @@ module Chat_completions_response_choices_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [item] member of {!Chat_completions_response_chunks_item.t}. *)
-module Chat_completions_response_chunks_item_item : sig
+(** Type of the [item] member of {!Search_result_chunks_item.t}. *)
+module Search_result_chunks_item_item : sig
   type t = {
     key : string;
     metadata : Jsont.json option;
@@ -2166,8 +2150,8 @@ module Chat_completions_response_chunks_item_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [fusion_method] member of {!Chat_completions_response_chunks_item_scoring_details.t}. *)
-module Chat_completions_response_chunks_item_scoring_details_fusion_method : sig
+(** Type of the [fusion_method] member of {!Search_result_chunks_item_scoring_details.t}. *)
+module Search_result_chunks_item_scoring_details_fusion_method : sig
   type t =
     | Rrf
     | Max
@@ -2183,12 +2167,11 @@ module Chat_completions_response_chunks_item_scoring_details_fusion_method : sig
   (** JSON codec. *)
 end
 
-(** Type of the [scoring_details] member of {!Chat_completions_response_chunks_item.t}. *)
-module Chat_completions_response_chunks_item_scoring_details : sig
+(** Type of the [scoring_details] member of {!Search_result_chunks_item.t}. *)
+module Search_result_chunks_item_scoring_details : sig
   type t = {
     fusion_method :
-      Chat_completions_response_chunks_item_scoring_details_fusion_method.t
-      option;
+      Search_result_chunks_item_scoring_details_fusion_method.t option;
     keyword_rank : float option;
     keyword_score : float option;
     reranking_score : float option;
@@ -2200,8 +2183,7 @@ module Chat_completions_response_chunks_item_scoring_details : sig
   (** JSON codec. *)
 
   val make :
-    ?fusion_method:
-      Chat_completions_response_chunks_item_scoring_details_fusion_method.t ->
+    ?fusion_method:Search_result_chunks_item_scoring_details_fusion_method.t ->
     ?keyword_rank:float ->
     ?keyword_score:float ->
     ?reranking_score:float ->
@@ -2213,7 +2195,7 @@ module Chat_completions_response_chunks_item_scoring_details : sig
 end
 
 (** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. *)
-module Chat_completions_response_chunks_item_source_media_type : sig
+module Search_result_chunks_item_source_media_type : sig
   type t =
     | Audio
     | Video
@@ -2230,19 +2212,17 @@ module Chat_completions_response_chunks_item_source_media_type : sig
 end
 
 (** Type of the [chunks] member of {!Chat_completions_response.t}. *)
-module Chat_completions_response_chunks_item : sig
+module Search_result_chunks_item : sig
   type t = {
     id : string;
-    item : Chat_completions_response_chunks_item_item.t option;
+    item : Search_result_chunks_item_item.t option;
     media_end_ms : int option;
         (** Audio/video transcript chunks only: end, in milliseconds from the start of the media (whole seconds), of the last transcript section the matched chunk covers. Describes the matched chunk before any context expansion, not the expanded [text]. *)
     media_start_ms : int option;
         (** Audio/video transcript chunks only: start, in milliseconds from the start of the media (whole seconds), of the transcript section the matched chunk begins in. Describes the matched chunk before any context expansion, not the expanded [text]. *)
     score : float;
-    scoring_details :
-      Chat_completions_response_chunks_item_scoring_details.t option;
-    source_media_type :
-      Chat_completions_response_chunks_item_source_media_type.t option;
+    scoring_details : Search_result_chunks_item_scoring_details.t option;
+    source_media_type : Search_result_chunks_item_source_media_type.t option;
         (** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. *)
     text : string;
     type_ : string;
@@ -2253,12 +2233,12 @@ module Chat_completions_response_chunks_item : sig
 
   val make :
     id:string ->
-    ?item:Chat_completions_response_chunks_item_item.t ->
+    ?item:Search_result_chunks_item_item.t ->
     ?media_end_ms:int ->
     ?media_start_ms:int ->
     score:float ->
-    ?scoring_details:Chat_completions_response_chunks_item_scoring_details.t ->
-    ?source_media_type:Chat_completions_response_chunks_item_source_media_type.t ->
+    ?scoring_details:Search_result_chunks_item_scoring_details.t ->
+    ?source_media_type:Search_result_chunks_item_source_media_type.t ->
     text:string ->
     type_:string ->
     unit ->
@@ -2270,7 +2250,7 @@ end
 module Chat_completions_response : sig
   type t = {
     choices : Chat_completions_response_choices_item.t list;
-    chunks : Chat_completions_response_chunks_item.t list;
+    chunks : Search_result_chunks_item.t list;
     id : string option;
     model : string option;
     object_ : string option;
@@ -2281,7 +2261,7 @@ module Chat_completions_response : sig
 
   val make :
     choices:Chat_completions_response_choices_item.t list ->
-    chunks:Chat_completions_response_chunks_item.t list ->
+    chunks:Search_result_chunks_item.t list ->
     ?id:string ->
     ?model:string ->
     ?object_:string ->
@@ -2293,8 +2273,8 @@ end
 (** Request body of {!val-search_account}. *)
 module Search_body : sig
   type t = {
-    ai_search_options : Chat_completions_body_ai_search_options.t option;
-    messages : Chat_completions_body_messages_item.t list option;
+    ai_search_options : Search_body_ai_search_options.t option;
+    messages : Search_body_messages_item.t list option;
         (** OpenAI-compatible message array. For multimodal queries, set the last user message's [content] to an array of typed parts: [[{type:'text', text:'…'}, {type:'image_url', image_url:{url:'…'}}]]. Image inputs require the RAG's embedding_model to declare 'image' in supported_modalities. *)
     query : string option;
         (** A simple text query string. Alternative to 'messages' — provide either this or 'messages', not both. *)
@@ -2304,8 +2284,8 @@ module Search_body : sig
   (** JSON codec. *)
 
   val make :
-    ?ai_search_options:Chat_completions_body_ai_search_options.t ->
-    ?messages:Chat_completions_body_messages_item.t list ->
+    ?ai_search_options:Search_body_ai_search_options.t ->
+    ?messages:Search_body_messages_item.t list ->
     ?query:string ->
     unit ->
     t
@@ -2333,7 +2313,7 @@ end
 (** Response of {!val-search_account}. *)
 module Search_result : sig
   type t = {
-    chunks : Chat_completions_response_chunks_item.t list;
+    chunks : Search_result_chunks_item.t list;
     query_kind : Search_result_query_kind.t;
     search_query : string option;
   }
@@ -2342,7 +2322,7 @@ module Search_result : sig
   (** JSON codec. *)
 
   val make :
-    chunks:Chat_completions_response_chunks_item.t list ->
+    chunks:Search_result_chunks_item.t list ->
     query_kind:Search_result_query_kind.t ->
     ?search_query:string ->
     unit ->
@@ -2468,8 +2448,7 @@ module Delete_result_2 = Create_result
 module Multi_chat_completions_body_ai_search_options_retrieval : sig
   type t = {
     boost_by :
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list
-      option;
+      Multi_search_body_ai_search_options_retrieval_boost_by_item.t list option;
         (** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field.
 
 Example: [[{"direction":"desc","field":"timestamp"}]]. *)
@@ -2477,15 +2456,14 @@ Example: [[{"direction":"desc","field":"timestamp"}]]. *)
     filters : Jsont.json option;
     fusion_method : List_item_fusion_method.t option;
     keyword_match_mode :
-      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t
-      option;
+      Multi_search_body_ai_search_options_retrieval_keyword_match_mode.t option;
         (** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. *)
     match_threshold : float option;
         (** Minimum score a chunk must reach to be returned. When omitted, each instance's chunks are filtered by that instance's score_threshold, capped at the lower of the first instance's score_threshold and 0.4. *)
     max_num_results : int option;
         (** Maximum number of merged results to return. When omitted, defaults to the first instance's max_num_results, then 10. *)
     retrieval_type :
-      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t option;
+      Multi_search_body_ai_search_options_retrieval_retrieval_type.t option;
     return_on_failure : bool option;
   }
 
@@ -2493,17 +2471,16 @@ Example: [[{"direction":"desc","field":"timestamp"}]]. *)
   (** JSON codec. *)
 
   val make :
-    ?boost_by:
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list ->
+    ?boost_by:Multi_search_body_ai_search_options_retrieval_boost_by_item.t list ->
     ?context_expansion:int ->
     ?filters:Jsont.json ->
     ?fusion_method:List_item_fusion_method.t ->
     ?keyword_match_mode:
-      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t ->
+      Multi_search_body_ai_search_options_retrieval_keyword_match_mode.t ->
     ?match_threshold:float ->
     ?max_num_results:int ->
     ?retrieval_type:
-      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t ->
+      Multi_search_body_ai_search_options_retrieval_retrieval_type.t ->
     ?return_on_failure:bool ->
     unit ->
     t
@@ -2513,18 +2490,17 @@ end
 (** Type of the [ai_search_options] member of {!Multi_chat_completions_body.t}. *)
 module Multi_chat_completions_body_ai_search_options : sig
   type t = {
-    cache : Chat_completions_body_ai_search_options_cache.t option;
+    cache : Multi_search_body_ai_search_options_cache.t option;
     custom_metadata :
-      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Multi_search_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
         (** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'.
 
 Example: [{"test":true,"user_id":"user-123"}]. *)
     instance_ids : string list;
-    query_rewrite :
-      Chat_completions_body_ai_search_options_query_rewrite.t option;
-    reranking : Chat_completions_body_ai_search_options_reranking.t option;
+    query_rewrite : Multi_search_body_ai_search_options_query_rewrite.t option;
+    reranking : Multi_search_body_ai_search_options_reranking.t option;
     retrieval : Multi_chat_completions_body_ai_search_options_retrieval.t option;
   }
 
@@ -2532,13 +2508,13 @@ Example: [{"test":true,"user_id":"user-123"}]. *)
   (** JSON codec. *)
 
   val make :
-    ?cache:Chat_completions_body_ai_search_options_cache.t ->
+    ?cache:Multi_search_body_ai_search_options_cache.t ->
     ?custom_metadata:
-      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Multi_search_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t ->
     instance_ids:string list ->
-    ?query_rewrite:Chat_completions_body_ai_search_options_query_rewrite.t ->
-    ?reranking:Chat_completions_body_ai_search_options_reranking.t ->
+    ?query_rewrite:Multi_search_body_ai_search_options_query_rewrite.t ->
+    ?reranking:Multi_search_body_ai_search_options_reranking.t ->
     ?retrieval:Multi_chat_completions_body_ai_search_options_retrieval.t ->
     unit ->
     t
@@ -2549,7 +2525,7 @@ end
 module Multi_chat_completions_body : sig
   type t = {
     ai_search_options : Multi_chat_completions_body_ai_search_options.t;
-    messages : Chat_completions_body_messages_item.t list;
+    messages : Search_body_messages_item.t list;
     model : string option;
         (** A Workers AI model ID or an AI Gateway model ID compatible with the OpenAI Chat Completions API. An empty string uses the configured or default model. *)
     stream : bool option;
@@ -2560,7 +2536,7 @@ module Multi_chat_completions_body : sig
 
   val make :
     ai_search_options:Multi_chat_completions_body_ai_search_options.t ->
-    messages:Chat_completions_body_messages_item.t list ->
+    messages:Search_body_messages_item.t list ->
     ?model:string ->
     ?stream:bool ->
     unit ->
@@ -2569,20 +2545,18 @@ module Multi_chat_completions_body : sig
 end
 
 (** Type of the [chunks] member of {!Multi_chat_completions_response.t}. *)
-module Multi_chat_completions_response_chunks_item : sig
+module Multi_search_result_chunks_item : sig
   type t = {
     id : string;
     instance_id : string;
-    item : Chat_completions_response_chunks_item_item.t option;
+    item : Search_result_chunks_item_item.t option;
     media_end_ms : int option;
         (** Audio/video transcript chunks only: end, in milliseconds from the start of the media (whole seconds), of the last transcript section the matched chunk covers. Describes the matched chunk before any context expansion, not the expanded [text]. *)
     media_start_ms : int option;
         (** Audio/video transcript chunks only: start, in milliseconds from the start of the media (whole seconds), of the transcript section the matched chunk begins in. Describes the matched chunk before any context expansion, not the expanded [text]. *)
     score : float;
-    scoring_details :
-      Chat_completions_response_chunks_item_scoring_details.t option;
-    source_media_type :
-      Chat_completions_response_chunks_item_source_media_type.t option;
+    scoring_details : Search_result_chunks_item_scoring_details.t option;
+    source_media_type : Search_result_chunks_item_source_media_type.t option;
         (** Audio/video transcript chunks only: type of the source media file. Omitted for all other chunks. *)
     text : string;
     type_ : string;
@@ -2594,12 +2568,12 @@ module Multi_chat_completions_response_chunks_item : sig
   val make :
     id:string ->
     instance_id:string ->
-    ?item:Chat_completions_response_chunks_item_item.t ->
+    ?item:Search_result_chunks_item_item.t ->
     ?media_end_ms:int ->
     ?media_start_ms:int ->
     score:float ->
-    ?scoring_details:Chat_completions_response_chunks_item_scoring_details.t ->
-    ?source_media_type:Chat_completions_response_chunks_item_source_media_type.t ->
+    ?scoring_details:Search_result_chunks_item_scoring_details.t ->
+    ?source_media_type:Search_result_chunks_item_source_media_type.t ->
     text:string ->
     type_:string ->
     unit ->
@@ -2608,7 +2582,7 @@ module Multi_chat_completions_response_chunks_item : sig
 end
 
 (** Type of the [errors] member of {!Multi_chat_completions_response.t}. *)
-module Multi_chat_completions_response_errors_item : sig
+module Multi_search_result_errors_item : sig
   type t = { instance_id : string; message : string }
 
   val jsont : t Jsont.t
@@ -2622,8 +2596,8 @@ end
 module Multi_chat_completions_response : sig
   type t = {
     choices : Chat_completions_response_choices_item.t list;
-    chunks : Multi_chat_completions_response_chunks_item.t list;
-    errors : Multi_chat_completions_response_errors_item.t list option;
+    chunks : Multi_search_result_chunks_item.t list;
+    errors : Multi_search_result_errors_item.t list option;
     id : string option;
     model : string option;
     object_ : string option;
@@ -2634,8 +2608,8 @@ module Multi_chat_completions_response : sig
 
   val make :
     choices:Chat_completions_response_choices_item.t list ->
-    chunks:Multi_chat_completions_response_chunks_item.t list ->
-    ?errors:Multi_chat_completions_response_errors_item.t list ->
+    chunks:Multi_search_result_chunks_item.t list ->
+    ?errors:Multi_search_result_errors_item.t list ->
     ?id:string ->
     ?model:string ->
     ?object_:string ->
@@ -2648,8 +2622,7 @@ end
 module Multi_search_body_ai_search_options_retrieval : sig
   type t = {
     boost_by :
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list
-      option;
+      Multi_search_body_ai_search_options_retrieval_boost_by_item.t list option;
         (** Metadata fields to boost search results by. Overrides the instance-level boost_by config. Direction defaults to 'asc' for numeric/datetime fields, 'exists' for text/boolean fields. Fields must match 'timestamp' or a defined custom_metadata field.
 
 Example: [[{"direction":"desc","field":"timestamp"}]]. *)
@@ -2657,15 +2630,14 @@ Example: [[{"direction":"desc","field":"timestamp"}]]. *)
     filters : Jsont.json option;
     fusion_method : List_item_fusion_method.t option;
     keyword_match_mode :
-      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t
-      option;
+      Multi_search_body_ai_search_options_retrieval_keyword_match_mode.t option;
         (** Controls which documents become candidates for BM25 scoring. 'and' restricts candidates to documents containing all query terms; 'or' includes any document containing at least one term and ranks results according to BM25 relevance. When omitted, falls back to the instance-level retrieval_options.keyword_match_mode, then to 'and'. *)
     match_threshold : float option;
         (** Minimum score a chunk must reach to be returned. When omitted, each instance's chunks are filtered by that instance's score_threshold, capped at 0.4. *)
     max_num_results : int option;
         (** Maximum number of merged results to return. When omitted, defaults to the sum of the searched instances' max_num_results (each falling back to 10), up to 50. *)
     retrieval_type :
-      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t option;
+      Multi_search_body_ai_search_options_retrieval_retrieval_type.t option;
     return_on_failure : bool option;
   }
 
@@ -2673,17 +2645,16 @@ Example: [[{"direction":"desc","field":"timestamp"}]]. *)
   (** JSON codec. *)
 
   val make :
-    ?boost_by:
-      Chat_completions_body_ai_search_options_retrieval_boost_by_item.t list ->
+    ?boost_by:Multi_search_body_ai_search_options_retrieval_boost_by_item.t list ->
     ?context_expansion:int ->
     ?filters:Jsont.json ->
     ?fusion_method:List_item_fusion_method.t ->
     ?keyword_match_mode:
-      Chat_completions_body_ai_search_options_retrieval_keyword_match_mode.t ->
+      Multi_search_body_ai_search_options_retrieval_keyword_match_mode.t ->
     ?match_threshold:float ->
     ?max_num_results:int ->
     ?retrieval_type:
-      Chat_completions_body_ai_search_options_retrieval_retrieval_type.t ->
+      Multi_search_body_ai_search_options_retrieval_retrieval_type.t ->
     ?return_on_failure:bool ->
     unit ->
     t
@@ -2693,18 +2664,17 @@ end
 (** Type of the [ai_search_options] member of {!Multi_search_body.t}. *)
 module Multi_search_body_ai_search_options : sig
   type t = {
-    cache : Chat_completions_body_ai_search_options_cache.t option;
+    cache : Multi_search_body_ai_search_options_cache.t option;
     custom_metadata :
-      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Multi_search_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
         (** Metadata added to AI Gateway logs for requests this operation triggers. Accepts up to 2 string, number, or boolean entries. Reserved keys: 'ai-search', 'task', 'origin', and any key beginning with 'cf.'.
 
 Example: [{"test":true,"user_id":"user-123"}]. *)
     instance_ids : string list;
-    query_rewrite :
-      Chat_completions_body_ai_search_options_query_rewrite.t option;
-    reranking : Chat_completions_body_ai_search_options_reranking.t option;
+    query_rewrite : Multi_search_body_ai_search_options_query_rewrite.t option;
+    reranking : Multi_search_body_ai_search_options_reranking.t option;
     retrieval : Multi_search_body_ai_search_options_retrieval.t option;
   }
 
@@ -2712,13 +2682,13 @@ Example: [{"test":true,"user_id":"user-123"}]. *)
   (** JSON codec. *)
 
   val make :
-    ?cache:Chat_completions_body_ai_search_options_cache.t ->
+    ?cache:Multi_search_body_ai_search_options_cache.t ->
     ?custom_metadata:
-      Chat_completions_body_ai_search_options_custom_metadata_value.t
+      Multi_search_body_ai_search_options_custom_metadata_value.t
       Cloudflare_runtime.String_map.t ->
     instance_ids:string list ->
-    ?query_rewrite:Chat_completions_body_ai_search_options_query_rewrite.t ->
-    ?reranking:Chat_completions_body_ai_search_options_reranking.t ->
+    ?query_rewrite:Multi_search_body_ai_search_options_query_rewrite.t ->
+    ?reranking:Multi_search_body_ai_search_options_reranking.t ->
     ?retrieval:Multi_search_body_ai_search_options_retrieval.t ->
     unit ->
     t
@@ -2729,7 +2699,7 @@ end
 module Multi_search_body : sig
   type t = {
     ai_search_options : Multi_search_body_ai_search_options.t;
-    messages : Chat_completions_body_messages_item.t list option;
+    messages : Search_body_messages_item.t list option;
         (** OpenAI-compatible message array. For multimodal queries, set the last user message's [content] to an array of typed parts: [[{type:'text', text:'…'}, {type:'image_url', image_url:{url:'…'}}]]. Image inputs require the RAG's embedding_model to declare 'image' in supported_modalities. *)
     query : string option;
         (** A simple text query string. Alternative to 'messages' — provide either this or 'messages', not both. *)
@@ -2740,7 +2710,7 @@ module Multi_search_body : sig
 
   val make :
     ai_search_options:Multi_search_body_ai_search_options.t ->
-    ?messages:Chat_completions_body_messages_item.t list ->
+    ?messages:Search_body_messages_item.t list ->
     ?query:string ->
     unit ->
     t
@@ -2750,8 +2720,8 @@ end
 (** Response of {!val-multi_search}. *)
 module Multi_search_result : sig
   type t = {
-    chunks : Multi_chat_completions_response_chunks_item.t list;
-    errors : Multi_chat_completions_response_errors_item.t list option;
+    chunks : Multi_search_result_chunks_item.t list;
+    errors : Multi_search_result_errors_item.t list option;
     query_kind : Search_result_query_kind.t;
     search_query : string option;
   }
@@ -2760,8 +2730,8 @@ module Multi_search_result : sig
   (** JSON codec. *)
 
   val make :
-    chunks:Multi_chat_completions_response_chunks_item.t list ->
-    ?errors:Multi_chat_completions_response_errors_item.t list ->
+    chunks:Multi_search_result_chunks_item.t list ->
+    ?errors:Multi_search_result_errors_item.t list ->
     query_kind:Search_result_query_kind.t ->
     ?search_query:string ->
     unit ->

@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Asset_schema_summary_origin = struct
+module Asset_schema_detail_origin = struct
   type t = System | Cloudflare | Custom | Other of string
 
   let of_string = function
@@ -18,7 +18,7 @@ module Asset_schema_summary_origin = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Asset_schema_summary_origin" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Asset_schema_detail_origin" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -27,7 +27,7 @@ module Asset_schema_summary = struct
     asset_class : string;
     display_name : string option;
     id : string option;
-    origin : Asset_schema_summary_origin.t;
+    origin : Asset_schema_detail_origin.t;
     version : int64 option;
   }
 
@@ -44,7 +44,7 @@ module Asset_schema_summary = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "origin" Asset_schema_summary_origin.jsont
+    |> Jsont.Object.mem "origin" Asset_schema_detail_origin.jsont
          ~enc:(fun (r : t) -> r.origin)
     |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -143,7 +143,7 @@ module Asset_schema_detail = struct
     content_schema : Jsont.json option;
     display_name : string option;
     id : string option;
-    origin : Asset_schema_summary_origin.t;
+    origin : Asset_schema_detail_origin.t;
     schema : Jsont.json;
     version : int64 option;
   }
@@ -172,7 +172,7 @@ module Asset_schema_detail = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "origin" Asset_schema_summary_origin.jsont
+    |> Jsont.Object.mem "origin" Asset_schema_detail_origin.jsont
          ~enc:(fun (r : t) -> r.origin)
     |> Jsont.Object.mem "schema" Jsont.json ~enc:(fun (r : t) -> r.schema)
     |> Jsont.Object.mem "version" (Jsont.option Cloudflare_runtime.int64)

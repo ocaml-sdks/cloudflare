@@ -222,8 +222,7 @@ module Get_topup_eligibility_v2_result_manual_topup_limits = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.min_cents)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~currency ~max_cents ~min_cents () =
-    { currency; max_cents; min_cents }
+  let make ~max_cents ~min_cents () = { currency = "USD"; max_cents; min_cents }
 end
 
 module Get_topup_eligibility_v2_result_manual_topup = struct

@@ -42,7 +42,7 @@ module Get_response_matches_item_ai_verdict : sig
 end
 
 (** Type of the [quality] member of {!Get_response_matches_item_match_details_item.t}. *)
-module Get_response_matches_item_match_details_item_quality : sig
+module Get_response_matches_item_quality : sig
   type t =
     | High
     | Low
@@ -68,7 +68,7 @@ module Get_response_matches_item_match_details_item : sig
     match_category : string option;
     match_id : int;
         (** ID of the match. Accepted by the legacy [match_ids] format. *)
-    quality : Get_response_matches_item_match_details_item_quality.t;
+    quality : Get_response_matches_item_quality.t;
     query_id : int;  (** ID of the domain query that produced this match. *)
     query_tag : string option;
         (** Tag associated with the query, if one exists. *)
@@ -83,7 +83,7 @@ module Get_response_matches_item_match_details_item : sig
     ?edit_distance:int ->
     ?match_category:string ->
     match_id:int ->
-    quality:Get_response_matches_item_match_details_item_quality.t ->
+    quality:Get_response_matches_item_quality.t ->
     query_id:int ->
     ?query_tag:string ->
     unit ->
@@ -118,7 +118,7 @@ module Get_response_matches_item : sig
     match_details : Get_response_matches_item_match_details_item.t list option;
         (** Per-match detail objects with query metadata and individual dismissed state. Only present when multiple query_ids are requested. *)
     public_scans : Get_response_matches_item_public_scans.t option;
-    quality : Get_response_matches_item_match_details_item_quality.t;
+    quality : Get_response_matches_item_quality.t;
     registrar : string option;
         (** Registrar of the matched domain, if known. *)
     scan_status : string;
@@ -139,7 +139,7 @@ module Get_response_matches_item : sig
     ?match_category:string ->
     ?match_details:Get_response_matches_item_match_details_item.t list ->
     ?public_scans:Get_response_matches_item_public_scans.t ->
-    quality:Get_response_matches_item_match_details_item_quality.t ->
+    quality:Get_response_matches_item_quality.t ->
     ?registrar:string ->
     scan_status:string ->
     ?scan_submission_id:int ->

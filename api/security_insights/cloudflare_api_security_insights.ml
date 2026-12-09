@@ -335,7 +335,11 @@ module User_classification_update = struct
          ~enc:(fun (r : t) -> r.rationale)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?classification ?rationale () = { classification; rationale }
+  let make ?classification ?rationale () =
+    {
+      classification = Stdlib.Option.map Stdlib.Option.some classification;
+      rationale;
+    }
 end
 
 module Dismiss_body = struct

@@ -25,8 +25,7 @@ module Endpoint_health_check_response = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~check_type ~endpoint ?name ~id () =
-    { check_type; endpoint; name; id }
+  let make ~endpoint ?name ~id () = { check_type = "icmp"; endpoint; name; id }
 end
 
 module Endpoint_health_check = struct
@@ -45,7 +44,7 @@ module Endpoint_health_check = struct
          ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~check_type ~endpoint ?name () = { check_type; endpoint; name }
+  let make ~endpoint ?name () = { check_type = "icmp"; endpoint; name }
 end
 
 let list ~account_id () =

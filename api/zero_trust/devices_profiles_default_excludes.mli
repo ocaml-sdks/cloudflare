@@ -67,13 +67,13 @@ Example: [192.0.2.0/24]. *)
 
 Example: [Exclude testing domains from the tunnel].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : address:string -> ?description:string option -> unit -> t
+  val make : address:string -> ?description:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -85,7 +85,7 @@ module Exclude_split_tunnel_with_host_request : sig
 
 Example: [Exclude testing domains from the tunnel].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     host : string;
         (** The domain name to exclude from the tunnel. If [host] is present, [address] must not be present.
 
@@ -95,7 +95,7 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string option -> host:string -> unit -> t
+  val make : ?description:string -> host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

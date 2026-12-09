@@ -119,7 +119,7 @@ To clear any override, use the special value [disable_override] or [null]
 
 Example: [none].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with validation_override_mitigation_action = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -129,7 +129,7 @@ Example: [none].
     validation_default_mitigation_action:
       Old_validation_default_mitigation_action.t ->
     ?validation_override_mitigation_action:
-      Old_validation_override_mitigation_action_write.t option ->
+      Old_validation_override_mitigation_action_write.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -202,7 +202,7 @@ A special value of of [none] will skip running schema validation entirely for th
 
 Example: [block].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with validation_default_mitigation_action = Some None }]. *)
     validation_override_mitigation_action :
       Old_validation_override_mitigation_action_patch.t option option;
         (** When set, this overrides both zone level and operation level mitigation actions.
@@ -216,7 +216,7 @@ To clear any override, use the special value [disable_override]
 
 Example: [none].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with validation_override_mitigation_action = Some None }]. *)
   }
 
   val jsont : t Jsont.t
@@ -224,9 +224,9 @@ Example: [none].
 
   val make :
     ?validation_default_mitigation_action:
-      Old_validation_default_mitigation_action_patch.t option ->
+      Old_validation_default_mitigation_action_patch.t ->
     ?validation_override_mitigation_action:
-      Old_validation_override_mitigation_action_patch.t option ->
+      Old_validation_override_mitigation_action_patch.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

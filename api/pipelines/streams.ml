@@ -108,7 +108,11 @@ module Format_Parquet = struct
          ~enc:(fun (r : t) -> r.row_group_bytes)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?compression ?row_group_bytes () = { compression; row_group_bytes }
+  let make ?compression ?row_group_bytes () =
+    {
+      compression;
+      row_group_bytes = Stdlib.Option.map Stdlib.Option.some row_group_bytes;
+    }
 end
 
 module Format = struct
@@ -466,7 +470,13 @@ module Source_field = struct
   let jsont = Stdlib.Lazy.force self
 
   let make ?metadata_key ~name ?required ?sql_name ~type_ () =
-    { metadata_key; name; required; sql_name; type_ }
+    {
+      metadata_key = Stdlib.Option.map Stdlib.Option.some metadata_key;
+      name;
+      required;
+      sql_name;
+      type_;
+    }
 end
 
 module Connection_schema = struct
@@ -487,7 +497,8 @@ module Connection_schema = struct
          ~enc:(fun (r : t) -> r.inferred)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?fields ?inferred () = { fields; inferred }
+  let make ?fields ?inferred () =
+    { fields; inferred = Stdlib.Option.map Stdlib.Option.some inferred }
 end
 
 module List_item_worker_binding = struct

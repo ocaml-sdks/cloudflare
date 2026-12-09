@@ -132,7 +132,8 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.routing)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~models ~name ?routing () = { models; name; routing }
+  let make ~models ~name ?routing () =
+    { models; name; routing = Stdlib.Option.map Stdlib.Option.some routing }
 end
 
 module Create_result = struct

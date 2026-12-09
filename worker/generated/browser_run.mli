@@ -1476,25 +1476,25 @@ end
 (** Placeholder values for TLS Client Authorization *)
 module Incoming_request_cf_properties_tls_client_auth_placeholder : sig
   type t = {
-    cert_verified : string;
-    cert_revoked : string;
-    cert_issuer_dn : string;
-    cert_subject_dn : string;
-    cert_issuer_dnrfc2253 : string;
-    cert_subject_dnrfc2253 : string;
-    cert_issuer_dn_legacy : string;
-    cert_subject_dn_legacy : string;
-    cert_serial : string;
-    cert_issuer_serial : string;
-    cert_ski : string;
-    cert_issuer_ski : string;
-    cert_fingerprint_sha1 : string;
-    cert_fingerprint_sha256 : string;
-    cert_not_before : string;
-    cert_not_after : string;
-    cert_rfc9440 : string;
+    cert_verified : string;  (** Always ["NONE"]: [make] sets it. *)
+    cert_revoked : string;  (** Always ["0"]: [make] sets it. *)
+    cert_issuer_dn : string;  (** Always [""]: [make] sets it. *)
+    cert_subject_dn : string;  (** Always [""]: [make] sets it. *)
+    cert_issuer_dnrfc2253 : string;  (** Always [""]: [make] sets it. *)
+    cert_subject_dnrfc2253 : string;  (** Always [""]: [make] sets it. *)
+    cert_issuer_dn_legacy : string;  (** Always [""]: [make] sets it. *)
+    cert_subject_dn_legacy : string;  (** Always [""]: [make] sets it. *)
+    cert_serial : string;  (** Always [""]: [make] sets it. *)
+    cert_issuer_serial : string;  (** Always [""]: [make] sets it. *)
+    cert_ski : string;  (** Always [""]: [make] sets it. *)
+    cert_issuer_ski : string;  (** Always [""]: [make] sets it. *)
+    cert_fingerprint_sha1 : string;  (** Always [""]: [make] sets it. *)
+    cert_fingerprint_sha256 : string;  (** Always [""]: [make] sets it. *)
+    cert_not_before : string;  (** Always [""]: [make] sets it. *)
+    cert_not_after : string;  (** Always [""]: [make] sets it. *)
+    cert_rfc9440 : string;  (** Always [""]: [make] sets it. *)
     cert_rfc9440_too_large : bool;
-    cert_chain_rfc9440 : string;
+    cert_chain_rfc9440 : string;  (** Always [""]: [make] sets it. *)
     cert_chain_rfc9440_too_large : bool;
   }
 
@@ -1502,25 +1502,7 @@ module Incoming_request_cf_properties_tls_client_auth_placeholder : sig
   (** JSON codec. *)
 
   val make :
-    cert_verified:string ->
-    cert_revoked:string ->
-    cert_issuer_dn:string ->
-    cert_subject_dn:string ->
-    cert_issuer_dnrfc2253:string ->
-    cert_subject_dnrfc2253:string ->
-    cert_issuer_dn_legacy:string ->
-    cert_subject_dn_legacy:string ->
-    cert_serial:string ->
-    cert_issuer_serial:string ->
-    cert_ski:string ->
-    cert_issuer_ski:string ->
-    cert_fingerprint_sha1:string ->
-    cert_fingerprint_sha256:string ->
-    cert_not_before:string ->
-    cert_not_after:string ->
-    cert_rfc9440:string ->
     cert_rfc9440_too_large:bool ->
-    cert_chain_rfc9440:string ->
     cert_chain_rfc9440_too_large:bool ->
     unit ->
     t
@@ -3292,12 +3274,12 @@ end
 
 (** Connection-scoped guardrails applied to a live-view link. *)
 module Connection_guardrails : sig
-  type t = { mode : string }
+  type t = { mode : string  (** Always ["readonly"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : mode:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

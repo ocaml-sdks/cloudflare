@@ -42,7 +42,9 @@ Example: [false]. *)
 
 This setting does not affect the TTL value in the DNS response Cloudflare returns to clients. Cloudflare will always forward the TTL value received from upstream nameservers.
 
-Example: [900]. *)
+Example: [900].
+
+Default: [900]. *)
     minimum_cache_ttl : float;
         (** By default, Cloudflare attempts to cache responses for as long as indicated by the TTL received from upstream nameservers. This setting sets a lower bound on this duration. For caching purposes, lower TTLs will be increased to the minimum value defined by this setting.
 
@@ -50,7 +52,9 @@ This setting does not affect the TTL value in the DNS response Cloudflare return
 
 Note that, even with this setting, there is no guarantee that a response will be cached for at least the specified duration. Cached responses may be removed earlier for capacity or other operational reasons.
 
-Example: [60]. *)
+Example: [60].
+
+Default: [60]. *)
     name : string;
         (** DNS Firewall cluster name
 
@@ -68,7 +72,9 @@ Example: [600]. *)
     retries : float;
         (** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
 
-Example: [2]. *)
+Example: [2].
+
+Default: [2]. *)
     upstream_ips : string list;
         (** Example: [["192.0.2.1","198.51.100.1","2001:DB8:100::CF"]]. *)
     dns_firewall_ips : string list;
@@ -90,12 +96,12 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
     ?attack_mitigation:Attack_mitigation.t ->
     deprecate_any_requests:bool ->
     ecs_fallback:bool ->
-    maximum_cache_ttl:float ->
-    minimum_cache_ttl:float ->
+    ?maximum_cache_ttl:float ->
+    ?minimum_cache_ttl:float ->
     name:string ->
     ?negative_cache_ttl:float ->
     ?ratelimit:float ->
-    retries:float ->
+    ?retries:float ->
     upstream_ips:string list ->
     dns_firewall_ips:string list ->
     id:string ->
@@ -111,7 +117,7 @@ module Dns_firewall_cluster_post : sig
     attack_mitigation : Attack_mitigation.t option option;
         (** Attack mitigation settings
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attack_mitigation = Some None }]. *)
     deprecate_any_requests : bool option;
         (** Whether to refuse to answer queries for the ANY type
 
@@ -145,13 +151,13 @@ This setting does not affect the TTL value in the DNS response Cloudflare return
 
 Example: [900].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with negative_cache_ttl = Some None }]. *)
     ratelimit : float option option;
         (** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting.
 
 Example: [600].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ratelimit = Some None }]. *)
     retries : float option;
         (** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
 
@@ -168,14 +174,14 @@ Example: [2]. *)
   (** JSON codec. *)
 
   val make :
-    ?attack_mitigation:Attack_mitigation.t option ->
+    ?attack_mitigation:Attack_mitigation.t ->
     ?deprecate_any_requests:bool ->
     ?ecs_fallback:bool ->
     ?maximum_cache_ttl:float ->
     ?minimum_cache_ttl:float ->
     name:string ->
-    ?negative_cache_ttl:float option ->
-    ?ratelimit:float option ->
+    ?negative_cache_ttl:float ->
+    ?ratelimit:float ->
     ?retries:float ->
     upstream_ips:string list ->
     ?dns_firewall_ip_count:int ->
@@ -190,7 +196,7 @@ module Dns_firewall_cluster_patch : sig
     attack_mitigation : Attack_mitigation.t option option;
         (** Attack mitigation settings
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attack_mitigation = Some None }]. *)
     deprecate_any_requests : bool option;
         (** Whether to refuse to answer queries for the ANY type
 
@@ -224,13 +230,13 @@ This setting does not affect the TTL value in the DNS response Cloudflare return
 
 Example: [900].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with negative_cache_ttl = Some None }]. *)
     ratelimit : float option option;
         (** Maximum number of DNS queries per second that will be forwarded to your upstream nameservers. The limit is enforced per server, where each server receives a fraction of the configured value. The actual aggregate rate for a data center may vary depending on how many servers are present. Responses served from cache do not count toward this limit. Set to null to disable rate limiting.
 
 Example: [600].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with ratelimit = Some None }]. *)
     retries : float option;
         (** Number of retries for fetching DNS responses from upstream nameservers (not counting the initial attempt)
 
@@ -243,14 +249,14 @@ Example: [2]. *)
   (** JSON codec. *)
 
   val make :
-    ?attack_mitigation:Attack_mitigation.t option ->
+    ?attack_mitigation:Attack_mitigation.t ->
     ?deprecate_any_requests:bool ->
     ?ecs_fallback:bool ->
     ?maximum_cache_ttl:float ->
     ?minimum_cache_ttl:float ->
     ?name:string ->
-    ?negative_cache_ttl:float option ->
-    ?ratelimit:float option ->
+    ?negative_cache_ttl:float ->
+    ?ratelimit:float ->
     ?retries:float ->
     ?upstream_ips:string list ->
     unit ->

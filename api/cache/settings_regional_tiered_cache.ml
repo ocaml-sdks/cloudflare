@@ -33,11 +33,13 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Regional_tiered_cache_value.jsont
-         ~enc:(fun (r : t) -> r.value)
+         ~dec_absent:Regional_tiered_cache_value.Off ~enc:(fun (r : t) ->
+           r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ?(value = Regional_tiered_cache_value.Off) ()
+      =
+    { editable; id = "tc_regional"; modified_on; value }
 end
 
 module Edit_body = struct
@@ -46,10 +48,11 @@ module Edit_body = struct
   let jsont =
     Jsont.Object.map ~kind:"Edit_body" (fun value -> { value })
     |> Jsont.Object.mem "value" Regional_tiered_cache_value.jsont
-         ~enc:(fun (r : t) -> r.value)
+         ~dec_absent:Regional_tiered_cache_value.Off ~enc:(fun (r : t) ->
+           r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~value () = { value }
+  let make ?(value = Regional_tiered_cache_value.Off) () = { value }
 end
 
 module Edit_result = Get_result

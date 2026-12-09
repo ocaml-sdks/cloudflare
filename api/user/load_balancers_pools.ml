@@ -139,7 +139,11 @@ module Filter_options = struct
          ~enc:(fun (r : t) -> r.healthy)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?disable ?healthy () = { disable; healthy }
+  let make ?disable ?healthy () =
+    {
+      disable = Stdlib.Option.map Stdlib.Option.some disable;
+      healthy = Stdlib.Option.map Stdlib.Option.some healthy;
+    }
 end
 
 module Notification_filter = struct
@@ -161,7 +165,11 @@ module Notification_filter = struct
          ~enc:(fun (r : t) -> r.pool)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?origin ?pool () = { origin; pool }
+  let make ?origin ?pool () =
+    {
+      origin = Stdlib.Option.map Stdlib.Option.some origin;
+      pool = Stdlib.Option.map Stdlib.Option.some pool;
+    }
 end
 
 module Origin_steering_policy = struct
@@ -587,12 +595,12 @@ module Create_body = struct
       ?networks ?notification_email ?notification_filter ?origin_steering
       ~origins () =
     {
-      check_regions;
+      check_regions = Stdlib.Option.map Stdlib.Option.some check_regions;
       description;
       enabled;
-      health_sources;
+      health_sources = Stdlib.Option.map Stdlib.Option.some health_sources;
       latitude;
-      load_shedding;
+      load_shedding = Stdlib.Option.map Stdlib.Option.some load_shedding;
       longitude;
       minimum_origins;
       monitor;
@@ -600,8 +608,9 @@ module Create_body = struct
       name;
       networks;
       notification_email;
-      notification_filter;
-      origin_steering;
+      notification_filter =
+        Stdlib.Option.map Stdlib.Option.some notification_filter;
+      origin_steering = Stdlib.Option.map Stdlib.Option.some origin_steering;
       origins;
     }
 end
@@ -746,13 +755,13 @@ module Update_body = struct
       ?monitor_group ~name ?networks ?notification_email ?notification_filter
       ?origin_steering ~origins () =
     {
-      check_regions;
+      check_regions = Stdlib.Option.map Stdlib.Option.some check_regions;
       description;
       disabled_at;
       enabled;
-      health_sources;
+      health_sources = Stdlib.Option.map Stdlib.Option.some health_sources;
       latitude;
-      load_shedding;
+      load_shedding = Stdlib.Option.map Stdlib.Option.some load_shedding;
       longitude;
       minimum_origins;
       monitor;
@@ -760,8 +769,9 @@ module Update_body = struct
       name;
       networks;
       notification_email;
-      notification_filter;
-      origin_steering;
+      notification_filter =
+        Stdlib.Option.map Stdlib.Option.some notification_filter;
+      origin_steering = Stdlib.Option.map Stdlib.Option.some origin_steering;
       origins;
     }
 end
@@ -893,13 +903,13 @@ module Edit_body = struct
       ?monitor_group ?name ?networks ?notification_email ?notification_filter
       ?origin_steering ?origins () =
     {
-      check_regions;
+      check_regions = Stdlib.Option.map Stdlib.Option.some check_regions;
       description;
       disabled_at;
       enabled;
-      health_sources;
+      health_sources = Stdlib.Option.map Stdlib.Option.some health_sources;
       latitude;
-      load_shedding;
+      load_shedding = Stdlib.Option.map Stdlib.Option.some load_shedding;
       longitude;
       minimum_origins;
       monitor;
@@ -907,8 +917,9 @@ module Edit_body = struct
       name;
       networks;
       notification_email;
-      notification_filter;
-      origin_steering;
+      notification_filter =
+        Stdlib.Option.map Stdlib.Option.some notification_filter;
+      origin_steering = Stdlib.Option.map Stdlib.Option.some origin_steering;
       origins;
     }
 end

@@ -33,11 +33,11 @@ module Get_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.mem "value" Smart_tiered_cache_value.jsont
-         ~enc:(fun (r : t) -> r.value)
+         ~dec_absent:Smart_tiered_cache_value.Off ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ?(value = Smart_tiered_cache_value.Off) () =
+    { editable; id = "tiered_cache_smart_topology_enable"; modified_on; value }
 end
 
 module Smart_tiered_cache_patch_value = struct
@@ -82,7 +82,8 @@ module Delete_result = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on () = { editable; id; modified_on }
+  let make ~editable ?modified_on () =
+    { editable; id = "tiered_cache_smart_topology_enable"; modified_on }
 end
 
 let get ~zone_id () =

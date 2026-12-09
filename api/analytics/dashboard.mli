@@ -19,7 +19,7 @@ module Bandwidth_ssl : sig
 end
 
 (** A breakdown of requests by their SSL protocol. *)
-module Bandwidth_ssl_protocols : sig
+module Requests_ssl_protocols : sig
   type t = {
     tlsv1 : int option;  (** The number of requests served over TLS v1.0. *)
     tlsv1_1 : int option;  (** The number of requests served over TLS v1.1. *)
@@ -59,7 +59,7 @@ Example: [{"css":237421,"gif":1234242,"html":1231290,"javascript":123245,"jpeg":
 Example: [{"AG":2342483,"GI":984753,"US":123145433}]. *)
     ssl : Bandwidth_ssl.t option;
         (** A break down of bytes served over HTTPS. *)
-    ssl_protocols : Bandwidth_ssl_protocols.t option;
+    ssl_protocols : Requests_ssl_protocols.t option;
         (** A breakdown of requests by their SSL protocol. *)
     uncached : int option;
         (** The number of bytes that were fetched and served from the origin server. *)
@@ -74,7 +74,7 @@ Example: [{"AG":2342483,"GI":984753,"US":123145433}]. *)
     ?content_type:Jsont.json ->
     ?country:Jsont.json ->
     ?ssl:Bandwidth_ssl.t ->
-    ?ssl_protocols:Bandwidth_ssl_protocols.t ->
+    ?ssl_protocols:Requests_ssl_protocols.t ->
     ?uncached:int ->
     unit ->
     t
@@ -132,7 +132,7 @@ Example: [{"AG":37298,"GI":293846,"US":4181364}]. *)
 Example: [{"200":13496983,"301":283,"400":187936,"402":1828,"404":1293}]. *)
     ssl : Requests_ssl.t option;
         (** A break down of requests served over HTTPS. *)
-    ssl_protocols : Bandwidth_ssl_protocols.t option;
+    ssl_protocols : Requests_ssl_protocols.t option;
         (** A breakdown of requests by their SSL protocol. *)
     uncached : int option;
         (** Total number of requests served from the origin. *)
@@ -148,7 +148,7 @@ Example: [{"200":13496983,"301":283,"400":187936,"402":1828,"404":1293}]. *)
     ?country:Jsont.json ->
     ?http_status:Jsont.json ->
     ?ssl:Requests_ssl.t ->
-    ?ssl_protocols:Bandwidth_ssl_protocols.t ->
+    ?ssl_protocols:Requests_ssl_protocols.t ->
     ?uncached:int ->
     unit ->
     t

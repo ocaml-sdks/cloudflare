@@ -2,8 +2,7 @@
 
 [@@@warning "-30"]
 
-module Cache_hit_result_meta_confidence_info_annotations_item_data_source =
-struct
+module Dnssec_result_meta_confidence_info_annotations_item_data_source = struct
   type t =
     | ALL
     | AI_BOTS
@@ -90,12 +89,11 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:"Cache_hit_result_meta_confidence_info_annotations_item_data_source"
+      ~kind:"Dnssec_result_meta_confidence_info_annotations_item_data_source"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Cache_hit_result_meta_confidence_info_annotations_item_event_type =
-struct
+module Dnssec_result_meta_confidence_info_annotations_item_event_type = struct
   type t =
     | GENERAL
     | OUTAGE
@@ -122,18 +120,18 @@ struct
 
   let jsont =
     Jsont.map
-      ~kind:"Cache_hit_result_meta_confidence_info_annotations_item_event_type"
+      ~kind:"Dnssec_result_meta_confidence_info_annotations_item_event_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Cache_hit_result_meta_confidence_info_annotations_item = struct
+module Dnssec_result_meta_confidence_info_annotations_item = struct
   type t = {
     data_source :
-      Cache_hit_result_meta_confidence_info_annotations_item_data_source.t;
+      Dnssec_result_meta_confidence_info_annotations_item_data_source.t;
     description : string;
     end_date : Ptime.t option;
     event_type :
-      Cache_hit_result_meta_confidence_info_annotations_item_event_type.t;
+      Dnssec_result_meta_confidence_info_annotations_item_event_type.t;
     is_instantaneous : bool;
     linked_url : string;
     start_date : Ptime.t option;
@@ -141,8 +139,7 @@ module Cache_hit_result_meta_confidence_info_annotations_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Cache_hit_result_meta_confidence_info_annotations_item"
+    Jsont.Object.map ~kind:"Dnssec_result_meta_confidence_info_annotations_item"
       (fun
         data_source
         description
@@ -164,8 +161,8 @@ module Cache_hit_result_meta_confidence_info_annotations_item = struct
           tags;
         })
     |> Jsont.Object.mem "dataSource"
-         Cache_hit_result_meta_confidence_info_annotations_item_data_source
-         .jsont ~enc:(fun (r : t) -> r.data_source)
+         Dnssec_result_meta_confidence_info_annotations_item_data_source.jsont
+         ~enc:(fun (r : t) -> r.data_source)
     |> Jsont.Object.mem "description"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.description)
@@ -174,7 +171,7 @@ module Cache_hit_result_meta_confidence_info_annotations_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.end_date)
     |> Jsont.Object.mem "eventType"
-         Cache_hit_result_meta_confidence_info_annotations_item_event_type.jsont
+         Dnssec_result_meta_confidence_info_annotations_item_event_type.jsont
          ~enc:(fun (r : t) -> r.event_type)
     |> Jsont.Object.mem "isInstantaneous"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
@@ -205,19 +202,19 @@ module Cache_hit_result_meta_confidence_info_annotations_item = struct
     }
 end
 
-module Cache_hit_result_meta_confidence_info = struct
+module Dnssec_result_meta_confidence_info = struct
   type t = {
-    annotations : Cache_hit_result_meta_confidence_info_annotations_item.t list;
+    annotations : Dnssec_result_meta_confidence_info_annotations_item.t list;
     level : int;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cache_hit_result_meta_confidence_info"
+    Jsont.Object.map ~kind:"Dnssec_result_meta_confidence_info"
       (fun annotations level -> { annotations; level })
     |> Jsont.Object.mem "annotations"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Cache_hit_result_meta_confidence_info_annotations_item.jsont))
+               Dnssec_result_meta_confidence_info_annotations_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.annotations)
     |> Jsont.Object.mem "level" (Cloudflare_runtime.lenient 0 Jsont.int)
@@ -227,11 +224,11 @@ module Cache_hit_result_meta_confidence_info = struct
   let make ~annotations ~level () = { annotations; level }
 end
 
-module Cache_hit_result_meta_date_range_item = struct
+module Dnssec_result_meta_date_range_item = struct
   type t = { end_time : Ptime.t option; start_time : Ptime.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cache_hit_result_meta_date_range_item"
+    Jsont.Object.map ~kind:"Dnssec_result_meta_date_range_item"
       (fun end_time start_time -> { end_time; start_time })
     |> Jsont.Object.mem "endTime"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
@@ -246,7 +243,7 @@ module Cache_hit_result_meta_date_range_item = struct
   let make ?end_time ?start_time () = { end_time; start_time }
 end
 
-module Cache_hit_result_meta_normalization = struct
+module Dnssec_result_meta_normalization = struct
   type t =
     | PERCENTAGE
     | MIN0_MAX
@@ -281,15 +278,15 @@ module Cache_hit_result_meta_normalization = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cache_hit_result_meta_normalization" ~dec:of_string
+    Jsont.map ~kind:"Dnssec_result_meta_normalization" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
-module Cache_hit_result_meta_units_item = struct
+module Dnssec_result_meta_units_item = struct
   type t = { name : string; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cache_hit_result_meta_units_item" (fun name value ->
+    Jsont.Object.map ~kind:"Dnssec_result_meta_units_item" (fun name value ->
         { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -300,37 +297,36 @@ module Cache_hit_result_meta_units_item = struct
   let make ~name ~value () = { name; value }
 end
 
-module Cache_hit_result_meta = struct
+module Dnssec_result_meta = struct
   type t = {
-    confidence_info : Cache_hit_result_meta_confidence_info.t;
-    date_range : Cache_hit_result_meta_date_range_item.t list;
+    confidence_info : Dnssec_result_meta_confidence_info.t;
+    date_range : Dnssec_result_meta_date_range_item.t list;
     last_updated : Ptime.t option;
-    normalization : Cache_hit_result_meta_normalization.t;
-    units : Cache_hit_result_meta_units_item.t list;
+    normalization : Dnssec_result_meta_normalization.t;
+    units : Dnssec_result_meta_units_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Cache_hit_result_meta"
+    Jsont.Object.map ~kind:"Dnssec_result_meta"
       (fun confidence_info date_range last_updated normalization units ->
         { confidence_info; date_range; last_updated; normalization; units })
     |> Jsont.Object.mem "confidenceInfo"
-         Cache_hit_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
+         Dnssec_result_meta_confidence_info.jsont ~enc:(fun (r : t) ->
            r.confidence_info)
     |> Jsont.Object.mem "dateRange"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Cache_hit_result_meta_date_range_item.jsont))
+            (Jsont.list Dnssec_result_meta_date_range_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.date_range)
     |> Jsont.Object.mem "lastUpdated"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.last_updated)
-    |> Jsont.Object.mem "normalization"
-         Cache_hit_result_meta_normalization.jsont ~enc:(fun (r : t) ->
-           r.normalization)
+    |> Jsont.Object.mem "normalization" Dnssec_result_meta_normalization.jsont
+         ~enc:(fun (r : t) -> r.normalization)
     |> Jsont.Object.mem "units"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Cache_hit_result_meta_units_item.jsont))
+            (Jsont.list Dnssec_result_meta_units_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.units)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -356,14 +352,14 @@ end
 
 module Cache_hit_result = struct
   type t = {
-    meta : Cache_hit_result_meta.t;
+    meta : Dnssec_result_meta.t;
     summary_0 : Cache_hit_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Cache_hit_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Cache_hit_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Dnssec_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Cache_hit_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -372,7 +368,7 @@ module Cache_hit_result = struct
   let make ~meta ~summary_0 () = { meta; summary_0 }
 end
 
-module Cache_hit_query_type_item = struct
+module Dnssec_query_type_item = struct
   type t =
     | A
     | AAAA
@@ -647,11 +643,11 @@ module Cache_hit_query_type_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cache_hit_query_type_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Dnssec_query_type_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Cache_hit_protocol_item = struct
+module Dnssec_protocol_item = struct
   type t = UDP | TCP | HTTPS | TLS | Other of string
 
   let of_string = function
@@ -669,11 +665,11 @@ module Cache_hit_protocol_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cache_hit_protocol_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Dnssec_protocol_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
-module Cache_hit_response_code_item = struct
+module Dnssec_response_code_item = struct
   type t =
     | NOERROR
     | FORMERR
@@ -741,7 +737,7 @@ module Cache_hit_response_code_item = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Cache_hit_response_code_item" ~dec:of_string ~enc:to_string
+    Jsont.map ~kind:"Dnssec_response_code_item" ~dec:of_string ~enc:to_string
       Jsont.string
 end
 
@@ -783,14 +779,14 @@ end
 
 module Dnssec_result = struct
   type t = {
-    meta : Cache_hit_result_meta.t;
+    meta : Dnssec_result_meta.t;
     summary_0 : Dnssec_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Dnssec_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Cache_hit_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Dnssec_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Dnssec_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -817,14 +813,14 @@ end
 
 module Dnssec_aware_result = struct
   type t = {
-    meta : Cache_hit_result_meta.t;
+    meta : Dnssec_result_meta.t;
     summary_0 : Dnssec_aware_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Dnssec_aware_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Cache_hit_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Dnssec_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Dnssec_aware_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -850,14 +846,14 @@ end
 
 module Dnssec_e2e_result = struct
   type t = {
-    meta : Cache_hit_result_meta.t;
+    meta : Dnssec_result_meta.t;
     summary_0 : Dnssec_e2e_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Dnssec_e2e_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Cache_hit_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Dnssec_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Dnssec_e2e_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -883,14 +879,14 @@ end
 
 module Ip_version_result = struct
   type t = {
-    meta : Cache_hit_result_meta.t;
+    meta : Dnssec_result_meta.t;
     summary_0 : Ip_version_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Ip_version_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Cache_hit_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Dnssec_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Ip_version_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -922,14 +918,14 @@ end
 
 module Protocol_result = struct
   type t = {
-    meta : Cache_hit_result_meta.t;
+    meta : Dnssec_result_meta.t;
     summary_0 : Protocol_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Protocol_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Cache_hit_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Dnssec_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Protocol_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -940,14 +936,14 @@ end
 
 module Query_type_result = struct
   type t = {
-    meta : Cache_hit_result_meta.t;
+    meta : Dnssec_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Query_type_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Cache_hit_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Dnssec_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
@@ -961,14 +957,14 @@ end
 
 module Response_code_result = struct
   type t = {
-    meta : Cache_hit_result_meta.t;
+    meta : Dnssec_result_meta.t;
     summary_0 : string Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Response_code_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Cache_hit_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Dnssec_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
@@ -1047,14 +1043,14 @@ end
 
 module Response_ttl_result = struct
   type t = {
-    meta : Cache_hit_result_meta.t;
+    meta : Dnssec_result_meta.t;
     summary_0 : Response_ttl_result_summary_0.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Response_ttl_result" (fun meta summary_0 ->
         { meta; summary_0 })
-    |> Jsont.Object.mem "meta" Cache_hit_result_meta.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "meta" Dnssec_result_meta.jsont ~enc:(fun (r : t) ->
         r.meta)
     |> Jsont.Object.mem "summary_0" Response_ttl_result_summary_0.jsont
          ~enc:(fun (r : t) -> r.summary_0)
@@ -1083,12 +1079,12 @@ let cache_hit ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Cache_hit_query_type_item.jsont))
+                (Jsont.option Dnssec_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Cache_hit_protocol_item.to_string protocol;
+             Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Cache_hit_response_code_item.to_string response_code;
+             Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -1118,12 +1114,12 @@ let dnssec ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Cache_hit_query_type_item.jsont))
+                (Jsont.option Dnssec_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Cache_hit_protocol_item.to_string protocol;
+             Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Cache_hit_response_code_item.to_string response_code;
+             Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -1153,12 +1149,12 @@ let dnssec_aware ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Cache_hit_query_type_item.jsont))
+                (Jsont.option Dnssec_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Cache_hit_protocol_item.to_string protocol;
+             Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Cache_hit_response_code_item.to_string response_code;
+             Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -1188,12 +1184,12 @@ let dnssec_e2e ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Cache_hit_query_type_item.jsont))
+                (Jsont.option Dnssec_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Cache_hit_protocol_item.to_string protocol;
+             Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Cache_hit_response_code_item.to_string response_code;
+             Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -1223,12 +1219,12 @@ let ip_version ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Cache_hit_query_type_item.jsont))
+                (Jsont.option Dnssec_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Cache_hit_protocol_item.to_string protocol;
+             Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Cache_hit_response_code_item.to_string response_code;
+             Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -1258,12 +1254,12 @@ let matching_answer ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Cache_hit_query_type_item.jsont))
+                (Jsont.option Dnssec_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Cache_hit_protocol_item.to_string protocol;
+             Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Cache_hit_response_code_item.to_string response_code;
+             Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -1293,10 +1289,10 @@ let protocol ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Cache_hit_query_type_item.jsont))
+                (Jsont.option Dnssec_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Cache_hit_response_code_item.to_string response_code;
+             Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;
@@ -1325,9 +1321,9 @@ let query_type ?name ?date_range ?date_start ?date_end ?asn ?location ?continent
            Cloudflare_runtime.Query.opt_list "continent" Stdlib.Fun.id continent;
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Cache_hit_protocol_item.to_string protocol;
+             Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Cache_hit_response_code_item.to_string response_code;
+             Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
@@ -1359,10 +1355,10 @@ let response_code ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Cache_hit_query_type_item.jsont))
+                (Jsont.option Dnssec_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Cache_hit_protocol_item.to_string protocol;
+             Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "limitPerGroup" Stdlib.string_of_int
@@ -1394,12 +1390,12 @@ let response_ttl ?name ?date_range ?date_start ?date_end ?asn ?location
            Cloudflare_runtime.Query.opt_list "tld" Stdlib.Fun.id tld;
            Cloudflare_runtime.Query.opt_list "queryType"
              (Cloudflare_runtime.Query.json
-                (Jsont.option Cache_hit_query_type_item.jsont))
+                (Jsont.option Dnssec_query_type_item.jsont))
              query_type;
            Cloudflare_runtime.Query.opt_list "protocol"
-             Cache_hit_protocol_item.to_string protocol;
+             Dnssec_protocol_item.to_string protocol;
            Cloudflare_runtime.Query.opt_list "responseCode"
-             Cache_hit_response_code_item.to_string response_code;
+             Dnssec_response_code_item.to_string response_code;
            Cloudflare_runtime.Query.opt_list "nodata" Stdlib.string_of_bool
              nodata;
            Cloudflare_runtime.Query.opt "format" Format.to_string format;

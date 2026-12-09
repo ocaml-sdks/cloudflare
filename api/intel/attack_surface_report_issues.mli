@@ -219,7 +219,7 @@ module Severity_query_param_item : sig
 end
 
 (** An item of the response of {!val-class_}. *)
-module Class_result_item : sig
+module Type_result_item : sig
   type t = { count : int option;  (** Example: [1]. *) value : string option }
 
   val jsont : t Jsont.t
@@ -293,7 +293,7 @@ val class_ :
   ?severity_neq:Severity_query_param_item.t list ->
   ?subject_neq:string list ->
   unit ->
-  Class_result_item.t list Cloudflare_runtime.op
+  Type_result_item.t list Cloudflare_runtime.op
 (** Retrieves Security Center Issue Counts by Class.
 
 Retrieves Security Center issue counts aggregated by classification class.
@@ -321,7 +321,7 @@ val severity :
   ?severity_neq:Severity_query_param_item.t list ->
   ?subject_neq:string list ->
   unit ->
-  Class_result_item.t list Cloudflare_runtime.op
+  Type_result_item.t list Cloudflare_runtime.op
 (** Retrieves Security Center Issue Counts by Severity.
 
 Retrieves Security Center issue counts aggregated by severity level.
@@ -349,7 +349,7 @@ val type_ :
   ?severity_neq:Severity_query_param_item.t list ->
   ?subject_neq:string list ->
   unit ->
-  Class_result_item.t list Cloudflare_runtime.op
+  Type_result_item.t list Cloudflare_runtime.op
 (** Retrieves Security Center Issue Counts by Type.
 
 Retrieves Security Center issue counts aggregated by issue type.

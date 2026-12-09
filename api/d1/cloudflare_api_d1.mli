@@ -389,7 +389,9 @@ module Export_body : sig
         (** To poll an in-progress export, provide the current bookmark (returned by your first polling response) *)
     dump_options : Export_body_dump_options.t option;
     output_format : string;
-        (** Specifies that you will poll this endpoint until the export completes *)
+        (** Specifies that you will poll this endpoint until the export completes
+
+Always ["polling"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -398,7 +400,6 @@ module Export_body : sig
   val make :
     ?current_bookmark:string ->
     ?dump_options:Export_body_dump_options.t ->
-    output_format:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

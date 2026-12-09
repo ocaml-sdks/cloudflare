@@ -81,10 +81,10 @@ module Dns_firewall_cluster_response = struct
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.ecs_fallback)
     |> Jsont.Object.mem "maximum_cache_ttl"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         (Cloudflare_runtime.lenient 900. Jsont.number) ~dec_absent:900.
          ~enc:(fun (r : t) -> r.maximum_cache_ttl)
     |> Jsont.Object.mem "minimum_cache_ttl"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         (Cloudflare_runtime.lenient 60. Jsont.number) ~dec_absent:60.
          ~enc:(fun (r : t) -> r.minimum_cache_ttl)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -93,8 +93,8 @@ module Dns_firewall_cluster_response = struct
            r.negative_cache_ttl)
     |> Jsont.Object.mem "ratelimit" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.ratelimit)
-    |> Jsont.Object.mem "retries" (Cloudflare_runtime.lenient 0. Jsont.number)
-         ~dec_absent:0. ~enc:(fun (r : t) -> r.retries)
+    |> Jsont.Object.mem "retries" (Cloudflare_runtime.lenient 2. Jsont.number)
+         ~dec_absent:2. ~enc:(fun (r : t) -> r.retries)
     |> Jsont.Object.mem "upstream_ips"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
@@ -112,8 +112,9 @@ module Dns_firewall_cluster_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?attack_mitigation ~deprecate_any_requests ~ecs_fallback
-      ~maximum_cache_ttl ~minimum_cache_ttl ~name ?negative_cache_ttl ?ratelimit
-      ~retries ~upstream_ips ~dns_firewall_ips ~id ?modified_on () =
+      ?(maximum_cache_ttl = 900.) ?(minimum_cache_ttl = 60.) ~name
+      ?negative_cache_ttl ?ratelimit ?(retries = 2.) ~upstream_ips
+      ~dns_firewall_ips ~id ?modified_on () =
     {
       attack_mitigation;
       deprecate_any_requests;
@@ -215,14 +216,15 @@ module Dns_firewall_cluster_post = struct
       ?maximum_cache_ttl ?minimum_cache_ttl ~name ?negative_cache_ttl ?ratelimit
       ?retries ~upstream_ips ?dns_firewall_ip_count () =
     {
-      attack_mitigation;
+      attack_mitigation = Stdlib.Option.map Stdlib.Option.some attack_mitigation;
       deprecate_any_requests;
       ecs_fallback;
       maximum_cache_ttl;
       minimum_cache_ttl;
       name;
-      negative_cache_ttl;
-      ratelimit;
+      negative_cache_ttl =
+        Stdlib.Option.map Stdlib.Option.some negative_cache_ttl;
+      ratelimit = Stdlib.Option.map Stdlib.Option.some ratelimit;
       retries;
       upstream_ips;
       dns_firewall_ip_count;
@@ -308,14 +310,15 @@ module Dns_firewall_cluster_patch = struct
       ?maximum_cache_ttl ?minimum_cache_ttl ?name ?negative_cache_ttl ?ratelimit
       ?retries ?upstream_ips () =
     {
-      attack_mitigation;
+      attack_mitigation = Stdlib.Option.map Stdlib.Option.some attack_mitigation;
       deprecate_any_requests;
       ecs_fallback;
       maximum_cache_ttl;
       minimum_cache_ttl;
       name;
-      negative_cache_ttl;
-      ratelimit;
+      negative_cache_ttl =
+        Stdlib.Option.map Stdlib.Option.some negative_cache_ttl;
+      ratelimit = Stdlib.Option.map Stdlib.Option.some ratelimit;
       retries;
       upstream_ips;
     }

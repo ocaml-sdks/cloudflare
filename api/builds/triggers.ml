@@ -75,10 +75,15 @@ module Create_trigger_request = struct
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.path_excludes)
-    |> Jsont.Object.mem "path_includes"
-         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.path_includes)
+    |> (match
+          Cloudflare_runtime.default_value (Jsont.list Jsont.string) "[\"*\"]"
+        with
+      | Stdlib.Option.Some d ->
+          Jsont.Object.mem "path_includes" (Jsont.list Jsont.string)
+            ~dec_absent:d ~enc:(fun (r : t) -> r.path_includes)
+      | Stdlib.Option.None ->
+          Jsont.Object.mem "path_includes" (Jsont.list Jsont.string)
+            ~enc:(fun (r : t) -> r.path_includes))
     |> Jsont.Object.mem "repo_connection_uuid"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.repo_connection_uuid)
@@ -92,8 +97,10 @@ module Create_trigger_request = struct
 
   let make ~branch_excludes ~branch_includes ?build_caching_enabled
       ~build_command ~build_token_uuid ~deploy_command ~external_script_id
-      ~path_excludes ~path_includes ~repo_connection_uuid ~root_directory
-      ~trigger_name () =
+      ~path_excludes
+      ?(path_includes =
+        Cloudflare_runtime.default_exn (Jsont.list Jsont.string) "[\"*\"]")
+      ~repo_connection_uuid ~root_directory ~trigger_name () =
     {
       branch_excludes;
       branch_includes;

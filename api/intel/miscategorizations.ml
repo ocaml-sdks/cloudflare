@@ -89,7 +89,7 @@ module Miscategorization = struct
       content_adds;
       content_removes;
       indicator_type;
-      ip;
+      ip = Stdlib.Option.map Stdlib.Option.some ip;
       security_adds;
       security_removes;
       url;

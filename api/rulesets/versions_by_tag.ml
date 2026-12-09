@@ -2262,7 +2262,7 @@ module Set_cache_settings_shared_dictionary = struct
   let make ~match_pattern () = { match_pattern }
 end
 
-module Set_cache_settings_vary_default_action = struct
+module Set_cache_settings_vary_header_action = struct
   type t = Bypass | Passthrough | Normalize | Other of string
 
   let of_string = function
@@ -2278,17 +2278,17 @@ module Set_cache_settings_vary_default_action = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Set_cache_settings_vary_default_action" ~dec:of_string
+    Jsont.map ~kind:"Set_cache_settings_vary_header_action" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
 module Set_cache_settings_vary_default = struct
-  type t = { action : Set_cache_settings_vary_default_action.t }
+  type t = { action : Set_cache_settings_vary_header_action.t }
 
   let jsont =
     Jsont.Object.map ~kind:"Set_cache_settings_vary_default" (fun action ->
         { action })
-    |> Jsont.Object.mem "action" Set_cache_settings_vary_default_action.jsont
+    |> Jsont.Object.mem "action" Set_cache_settings_vary_header_action.jsont
          ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -2297,7 +2297,7 @@ end
 
 module Set_cache_settings_vary_header = struct
   type t = {
-    action : Set_cache_settings_vary_default_action.t;
+    action : Set_cache_settings_vary_header_action.t;
     languages : string list option;
     media_types : string list option;
   }
@@ -2305,7 +2305,7 @@ module Set_cache_settings_vary_header = struct
   let jsont =
     Jsont.Object.map ~kind:"Set_cache_settings_vary_header"
       (fun action languages media_types -> { action; languages; media_types })
-    |> Jsont.Object.mem "action" Set_cache_settings_vary_default_action.jsont
+    |> Jsont.Object.mem "action" Set_cache_settings_vary_header_action.jsont
          ~enc:(fun (r : t) -> r.action)
     |> Jsont.Object.mem "languages"
          (Jsont.option (Jsont.list Jsont.string))

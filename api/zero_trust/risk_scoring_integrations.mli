@@ -13,7 +13,7 @@ module Risk_score_integration : sig
     created_at : Ptime.t option;
         (** When the integration was created in RFC3339 format. *)
     id : string;  (** The id of the integration, a UUIDv4. *)
-    integration_type : string;
+    integration_type : string;  (** Always ["Okta"]: [make] sets it. *)
     reference_id : string;
         (** A reference ID defined by the client. Should be set to the Access-Okta IDP integration ID. Useful when the risk-score integration needs to be associated with a secondary asset and recalled using that ID. *)
     tenant_url : string;
@@ -30,7 +30,6 @@ module Risk_score_integration : sig
     active:bool ->
     ?created_at:Ptime.t ->
     id:string ->
-    integration_type:string ->
     reference_id:string ->
     tenant_url:string ->
     well_known_url:string ->
@@ -42,11 +41,11 @@ end
 (** Request body of {!val-create}. *)
 module Create_integration_body : sig
   type t = {
-    integration_type : string;
+    integration_type : string;  (** Always ["Okta"]: [make] sets it. *)
     reference_id : string option option;
         (** A reference id that can be supplied by the client. Currently this should be set to the Access-Okta IDP ID (a UUIDv4). https://developers.cloudflare.com/api/operations/access-identity-providers-get-an-access-identity-provider
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reference_id = Some None }]. *)
     tenant_url : string;
         (** The base url of the tenant, e.g. "https://tenant.okta.com". *)
   }
@@ -54,12 +53,7 @@ module Create_integration_body : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    integration_type:string ->
-    ?reference_id:string option ->
-    tenant_url:string ->
-    unit ->
-    t
+  val make : ?reference_id:string -> tenant_url:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -71,7 +65,7 @@ module Update_integration_body : sig
     reference_id : string option option;
         (** A reference id that can be supplied by the client. Currently this should be set to the Access-Okta IDP ID (a UUIDv4). https://developers.cloudflare.com/api/operations/access-identity-providers-get-an-access-identity-provider
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with reference_id = Some None }]. *)
     tenant_url : string;
         (** The base url of the tenant, e.g. "https://tenant.okta.com". *)
   }
@@ -80,7 +74,7 @@ module Update_integration_body : sig
   (** JSON codec. *)
 
   val make :
-    active:bool -> ?reference_id:string option -> tenant_url:string -> unit -> t
+    active:bool -> ?reference_id:string -> tenant_url:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

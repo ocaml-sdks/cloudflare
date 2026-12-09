@@ -116,7 +116,7 @@ module Cf_r2_jurisdiction : sig
 end
 
 (** R2 bucket to copy objects to. *)
-module Enable_sippy_aws_destination : sig
+module Enable_sippy_s3_destination : sig
   type t = {
     access_key_id : string option;
         (** ID of a Cloudflare API token. This is the value labelled "Access Key ID" when creating an API. token from the {{:https://dash.cloudflare.com/?to=/:account/r2/api-tokens} R2 dashboard}.
@@ -170,7 +170,7 @@ end
 (** An alternative of {!Enable_body.t}. *)
 module Enable_sippy_aws : sig
   type t = {
-    destination : Enable_sippy_aws_destination.t option;
+    destination : Enable_sippy_s3_destination.t option;
         (** R2 bucket to copy objects to. *)
     source : Enable_sippy_aws_source.t option;
         (** AWS S3 bucket to copy objects from. *)
@@ -180,7 +180,7 @@ module Enable_sippy_aws : sig
   (** JSON codec. *)
 
   val make :
-    ?destination:Enable_sippy_aws_destination.t ->
+    ?destination:Enable_sippy_s3_destination.t ->
     ?source:Enable_sippy_aws_source.t ->
     unit ->
     t
@@ -285,7 +285,7 @@ end
 (** An alternative of {!Enable_body.t}. *)
 module Enable_sippy_s3 : sig
   type t = {
-    destination : Enable_sippy_aws_destination.t option;
+    destination : Enable_sippy_s3_destination.t option;
         (** R2 bucket to copy objects to. *)
     source : Enable_sippy_s3_source.t option;
         (** General S3-compatible provider to copy objects from. *)
@@ -295,7 +295,7 @@ module Enable_sippy_s3 : sig
   (** JSON codec. *)
 
   val make :
-    ?destination:Enable_sippy_aws_destination.t ->
+    ?destination:Enable_sippy_s3_destination.t ->
     ?source:Enable_sippy_s3_source.t ->
     unit ->
     t
@@ -331,7 +331,7 @@ end
 (** An alternative of {!Enable_body.t}. *)
 module Enable_sippy_azure : sig
   type t = {
-    destination : Enable_sippy_aws_destination.t option;
+    destination : Enable_sippy_s3_destination.t option;
         (** R2 bucket to copy objects to. *)
     source : Enable_sippy_azure_source.t option;
         (** Azure Blob Storage container to copy objects from. *)
@@ -341,7 +341,7 @@ module Enable_sippy_azure : sig
   (** JSON codec. *)
 
   val make :
-    ?destination:Enable_sippy_aws_destination.t ->
+    ?destination:Enable_sippy_s3_destination.t ->
     ?source:Enable_sippy_azure_source.t ->
     unit ->
     t

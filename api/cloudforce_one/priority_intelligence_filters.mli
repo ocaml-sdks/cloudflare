@@ -166,7 +166,7 @@ end
 module Generate_result_branches_item_item_3 : sig
   type t = {
     field : Generate_result_branches_item_item_3_field.t;
-    op : string;
+    op : string;  (** Always ["containsAny"]: [make] sets it. *)
     value : string list;
   }
 
@@ -175,7 +175,6 @@ module Generate_result_branches_item_item_3 : sig
 
   val make :
     field:Generate_result_branches_item_item_3_field.t ->
-    op:string ->
     value:string list ->
     unit ->
     t
@@ -217,7 +216,7 @@ end
 (** An alternative of {!Generate_result_branches_item_item.t}. *)
 module Generate_result_branches_item_item_4 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["killChain"]: [make] sets it. *)
     op : Generate_result_branches_item_item_4_op.t;
     value : Generate_result_branches_item_item_4_value.t;
   }
@@ -226,7 +225,6 @@ module Generate_result_branches_item_item_4 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:Generate_result_branches_item_item_4_op.t ->
     value:Generate_result_branches_item_item_4_value.t ->
     unit ->
@@ -237,7 +235,7 @@ end
 (** An alternative of {!Generate_result_branches_item_item.t}. *)
 module Generate_result_branches_item_item_5 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["killChain"]: [make] sets it. *)
     op : Generate_result_branches_item_item_2_op.t;
     value : Generate_result_branches_item_item_4_value.t list;
   }
@@ -246,7 +244,6 @@ module Generate_result_branches_item_item_5 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:Generate_result_branches_item_item_2_op.t ->
     value:Generate_result_branches_item_item_4_value.t list ->
     unit ->
@@ -273,7 +270,7 @@ end
 (** An alternative of {!Generate_result_branches_item_item.t}. *)
 module Generate_result_branches_item_item_6 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["hasChildren"]: [make] sets it. *)
     op : Generate_result_branches_item_item_4_op.t;
     value : Generate_result_branches_item_item_6_value.t;
   }
@@ -282,7 +279,6 @@ module Generate_result_branches_item_item_6 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:Generate_result_branches_item_item_4_op.t ->
     value:Generate_result_branches_item_item_6_value.t ->
     unit ->
@@ -293,7 +289,7 @@ end
 (** An alternative of {!Generate_result_branches_item_item.t}. *)
 module Generate_result_branches_item_item_7 : sig
   type t = {
-    field : string;
+    field : string;  (** Always ["hasChildren"]: [make] sets it. *)
     op : Generate_result_branches_item_item_2_op.t;
     value : Generate_result_branches_item_item_6_value.t list;
   }
@@ -302,7 +298,6 @@ module Generate_result_branches_item_item_7 : sig
   (** JSON codec. *)
 
   val make :
-    field:string ->
     op:Generate_result_branches_item_item_2_op.t ->
     value:Generate_result_branches_item_item_6_value.t list ->
     unit ->

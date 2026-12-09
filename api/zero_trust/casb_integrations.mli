@@ -252,7 +252,7 @@ module Integration_v2_create_request : sig
     auth_method : string option option;
         (** Authentication method slug (uses default if omitted).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with auth_method = Some None }]. *)
     credentials : Jsont.json;  (** Credentials for the integration. *)
     dlp_profiles : string list option;
         (** List of DLP profile IDs to associate. *)
@@ -268,7 +268,7 @@ module Integration_v2_create_request : sig
 
   val make :
     application:Integration_v2_create_request_application.t ->
-    ?auth_method:string option ->
+    ?auth_method:string ->
     credentials:Jsont.json ->
     ?dlp_profiles:string list ->
     name:string ->

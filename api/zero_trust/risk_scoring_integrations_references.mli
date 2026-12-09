@@ -13,7 +13,7 @@ module Risk_score_integration : sig
     created_at : Ptime.t option;
         (** When the integration was created in RFC3339 format. *)
     id : string;  (** The id of the integration, a UUIDv4. *)
-    integration_type : string;
+    integration_type : string;  (** Always ["Okta"]: [make] sets it. *)
     reference_id : string;
         (** A reference ID defined by the client. Should be set to the Access-Okta IDP integration ID. Useful when the risk-score integration needs to be associated with a secondary asset and recalled using that ID. *)
     tenant_url : string;
@@ -30,7 +30,6 @@ module Risk_score_integration : sig
     active:bool ->
     ?created_at:Ptime.t ->
     id:string ->
-    integration_type:string ->
     reference_id:string ->
     tenant_url:string ->
     well_known_url:string ->

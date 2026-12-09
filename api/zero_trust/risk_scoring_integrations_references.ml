@@ -61,14 +61,14 @@ module Risk_score_integration = struct
          ~enc:(fun (r : t) -> r.well_known_url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~account_tag ~active ?created_at ~id ~integration_type ~reference_id
-      ~tenant_url ~well_known_url () =
+  let make ~account_tag ~active ?created_at ~id ~reference_id ~tenant_url
+      ~well_known_url () =
     {
       account_tag;
       active;
       created_at;
       id;
-      integration_type;
+      integration_type = "Okta";
       reference_id;
       tenant_url;
       well_known_url;

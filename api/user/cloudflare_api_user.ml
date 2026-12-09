@@ -214,7 +214,13 @@ module Edit_body = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?country ?first_name ?last_name ?telephone ?zipcode () =
-    { country; first_name; last_name; telephone; zipcode }
+    {
+      country = Stdlib.Option.map Stdlib.Option.some country;
+      first_name = Stdlib.Option.map Stdlib.Option.some first_name;
+      last_name = Stdlib.Option.map Stdlib.Option.some last_name;
+      telephone = Stdlib.Option.map Stdlib.Option.some telephone;
+      zipcode = Stdlib.Option.map Stdlib.Option.some zipcode;
+    }
 end
 
 module Edit_result = Get_result

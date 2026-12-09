@@ -36,7 +36,9 @@ Example: [0123456789abcdef0123456789abcdef]. *)
     ip_set : int64;
         (** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same [ip_set] and [advanced] value may reuse addresses; otherwise, they use disjoint address groups.
 
-Example: [1]. *)
+Example: [1].
+
+Default: [1]. *)
     name : string;
         (** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses.
 
@@ -54,7 +56,7 @@ Example: [false]. *)
   val make :
     ?created_on:Ptime.t ->
     id:string ->
-    ip_set:int64 ->
+    ?ip_set:int64 ->
     name:string ->
     advanced:bool ->
     nameservers:Nameserver_set_response_member.t list ->
@@ -124,7 +126,9 @@ Example: [0123456789abcdef0123456789abcdef]. *)
     ip_set : int64;
         (** Selects the account-specific IP set that supplies the nameserver addresses. Nameserver sets with the same [ip_set] and [advanced] value may reuse addresses; otherwise, they use disjoint address groups.
 
-Example: [1]. *)
+Example: [1].
+
+Default: [1]. *)
     name : string;
         (** Customer-defined name, unique within the account by exact string equality (case-sensitive, with no Unicode normalization). Must be valid UTF-8 and at most 255 UTF-8 bytes, not 255 characters. Only graphical Unicode characters are allowed; leading or trailing whitespace is rejected. The name can be changed without changing the set's nameservers or addresses.
 
@@ -142,7 +146,7 @@ Example: [true]. *)
   val make :
     ?created_on:Ptime.t ->
     id:string ->
-    ip_set:int64 ->
+    ?ip_set:int64 ->
     name:string ->
     advanced:bool ->
     nameservers:Nameserver_set_advanced_response_member.t list ->

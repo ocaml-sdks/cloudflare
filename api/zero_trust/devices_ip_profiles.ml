@@ -107,7 +107,14 @@ module Ip_profile_create_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?description ?enabled ~match_ ~name ~precedence ~subnet_id () =
-    { description; enabled; match_; name; precedence; subnet_id }
+    {
+      description = Stdlib.Option.map Stdlib.Option.some description;
+      enabled;
+      match_;
+      name;
+      precedence;
+      subnet_id;
+    }
 end
 
 module Ip_profile_update_request = struct

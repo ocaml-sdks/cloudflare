@@ -23,7 +23,12 @@ module Hostname_certid_input = struct
          ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?cert_id ?enabled ?hostname () = { cert_id; enabled; hostname }
+  let make ?cert_id ?enabled ?hostname () =
+    {
+      cert_id;
+      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
+      hostname;
+    }
 end
 
 module Update_body = struct

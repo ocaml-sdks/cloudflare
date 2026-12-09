@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** The source of the version upload. *)
-module Version_item_short_metadata_source : sig
+module Version_item_full_metadata_source : sig
   type t =
     | Unknown
     | Api
@@ -31,7 +31,7 @@ module Version_item_short_metadata_source : sig
 end
 
 (** Type of the [metadata] member of {!Version_item_short.t}. *)
-module Version_item_short_metadata : sig
+module Version_item_full_metadata : sig
   type t = {
     author_email : string option;
         (** Email of the user who created the version.
@@ -50,7 +50,7 @@ Example: [2022-11-08T17:19:29.176266Z]. *)
         (** When the version was last modified.
 
 Example: [2022-11-08T17:19:29.176266Z]. *)
-    source : Version_item_short_metadata_source.t option;
+    source : Version_item_full_metadata_source.t option;
         (** The source of the version upload.
 
 Example: [api]. *)
@@ -65,7 +65,7 @@ Example: [api]. *)
     ?created_on:string ->
     ?has_preview:bool ->
     ?modified_on:string ->
-    ?source:Version_item_short_metadata_source.t ->
+    ?source:Version_item_full_metadata_source.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -78,7 +78,7 @@ module Version_item_short : sig
         (** Unique identifier for the version.
 
 Example: [18f97339-c287-4872-9bdd-e2135c07ec12]. *)
-    metadata : Version_item_short_metadata.t option;
+    metadata : Version_item_full_metadata.t option;
     number : float option;  (** Sequential version number.
 
 Example: [1]. *)
@@ -89,7 +89,7 @@ Example: [1]. *)
 
   val make :
     ?id:string ->
-    ?metadata:Version_item_short_metadata.t ->
+    ?metadata:Version_item_full_metadata.t ->
     ?number:float ->
     unit ->
     t
@@ -1178,8 +1178,8 @@ module Binding_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [named_handlers] member of {!Version_item_uploaded_resources_script.t}. *)
-module Version_item_uploaded_resources_script_named_handlers_item : sig
+(** Type of the [named_handlers] member of {!Version_item_full_resources_script.t}. *)
+module Version_item_full_resources_script_named_handlers_item : sig
   type t = {
     handlers : string list option;
         (** The names of handlers exported as part of the named export.
@@ -1198,8 +1198,8 @@ Example: [MyClass]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [script] member of {!Version_item_uploaded_resources.t}. *)
-module Version_item_uploaded_resources_script : sig
+(** Type of the [script] member of {!Version_item_full_resources.t}. *)
+module Version_item_full_resources_script : sig
   type t = {
     etag : string option;
         (** Hashed script content
@@ -1214,7 +1214,7 @@ Example: [["fetch"]]. *)
 
 Example: [api]. *)
     named_handlers :
-      Version_item_uploaded_resources_script_named_handlers_item.t list option;
+      Version_item_full_resources_script_named_handlers_item.t list option;
         (** Named exports, such as Durable Object class implementations and named entrypoints.
 
 Example: [[{"handlers":["fetch"],"name":"MyClass"}]]. *)
@@ -1228,7 +1228,7 @@ Example: [[{"handlers":["fetch"],"name":"MyClass"}]]. *)
     ?handlers:string list ->
     ?last_deployed_from:string ->
     ?named_handlers:
-      Version_item_uploaded_resources_script_named_handlers_item.t list ->
+      Version_item_full_resources_script_named_handlers_item.t list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1257,18 +1257,16 @@ module Worker_export : sig
         (** Cache override for this entrypoint. Overrides the Worker's global [cache_options.enabled] for this entrypoint only. *)
     state : string option;
         (** Live export. May be omitted; defaults to [created]. *)
-    type_ : string;  (** Marks this entry as a Worker entrypoint export. *)
+    type_ : string;
+        (** Marks this entry as a Worker entrypoint export.
+
+Always ["worker"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?cache:Entrypoint_cache_options.t ->
-    ?state:string ->
-    type_:string ->
-    unit ->
-    t
+  val make : ?cache:Entrypoint_cache_options.t -> ?state:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1300,33 +1298,37 @@ Example: [my-container]. *)
         (** Live export. May be omitted; defaults to [created]. *)
     storage : Export_storage.t;
         (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?container:string ->
-    ?state:string ->
-    storage:Export_storage.t ->
-    type_:string ->
-    unit ->
-    t
+    ?container:string -> ?state:string -> storage:Export_storage.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** A [deleted] tombstone: retires the provisioned namespace for this class and all of its data. The class must be absent from the uploaded code and no other Worker in the account may bind to the namespace, otherwise the deploy is rejected. No other fields are allowed. Deletion is irreversible. *)
 module Durable_object_deleted_export : sig
   type t = {
-    state : string;  (** Tombstone that deletes the namespace. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    state : string;
+        (** Tombstone that deletes the namespace.
+
+Always ["deleted"]: [make] sets it. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : state:string -> type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1337,14 +1339,20 @@ module Durable_object_renamed_export : sig
         (** The destination class name. Must differ from the source class (the map key) and must be declared as a live ([created]) entry in the same [exports] map. Write-only: never present in GET responses.
 
 Example: [NewName]. *)
-    state : string;  (** Tombstone that renames the namespace's class. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    state : string;
+        (** Tombstone that renames the namespace's class.
+
+Always ["renamed"]: [make] sets it. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : renamed_to:string -> state:string -> type_:string -> unit -> t
+  val make : renamed_to:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1352,18 +1360,23 @@ end
 module Durable_object_transferred_export : sig
   type t = {
     state : string;
-        (** Tombstone that transfers the namespace to another script. *)
+        (** Tombstone that transfers the namespace to another script.
+
+Always ["transferred"]: [make] sets it. *)
     transferred_to : string;
         (** The destination script name. Must be in the same account and the same dispatch-namespace context (or both non-dispatch). Cross-dispatch-namespace transfers are rejected. Write-only: never present in GET responses.
 
 Example: [target-worker]. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : state:string -> transferred_to:string -> type_:string -> unit -> t
+  val make : transferred_to:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1374,14 +1387,20 @@ module Durable_object_expecting_transfer_export : sig
         (** Name of the container (declared in the upload's [metadata.containers]) that backs this Durable Object once the transfer settles. Valid only on live entries.
 
 Example: [my-container]. *)
-    state : string;  (** Target side of a two-phase transfer. *)
+    state : string;
+        (** Target side of a two-phase transfer.
+
+Always ["expecting-transfer"]: [make] sets it. *)
     storage : Export_storage.t;
         (** Durable Object storage backend. [sqlite] is the recommended (and only) backend for new namespaces. [legacy-kv] is accepted only for a class whose namespace already exists as KV-backed; the [exports] flow never provisions a new [legacy-kv] namespace. *)
     transfer_from : string;
         (** The source script name to receive the namespace from. Must be in the same account and dispatch-namespace context. Present on reads for [expecting-transfer] entries.
 
 Example: [source-worker]. *)
-    type_ : string;  (** Marks this entry as a Durable Object export. *)
+    type_ : string;
+        (** Marks this entry as a Durable Object export.
+
+Always ["durable-object"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1389,10 +1408,8 @@ Example: [source-worker]. *)
 
   val make :
     ?container:string ->
-    state:string ->
     storage:Export_storage.t ->
     transfer_from:string ->
-    type_:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1421,7 +1438,7 @@ module Export_config : sig
 end
 
 (** Resource limits for the Worker. *)
-module Version_item_uploaded_resources_script_runtime_limits : sig
+module Version_item_full_resources_script_runtime_limits : sig
   type t = {
     cpu_ms : int option;
         (** The amount of CPU time this Worker can use in milliseconds.
@@ -1441,7 +1458,7 @@ Example: [1000]. *)
 end
 
 (** Usage model for the Worker invocations. *)
-module Version_item_uploaded_resources_script_runtime_usage_model : sig
+module Version_item_full_resources_script_runtime_usage_model : sig
   type t =
     | Bundled
     | Unbound
@@ -1459,7 +1476,7 @@ module Version_item_uploaded_resources_script_runtime_usage_model : sig
 end
 
 (** Runtime configuration for the Worker. *)
-module Version_item_uploaded_resources_script_runtime : sig
+module Version_item_full_resources_script_runtime : sig
   type t = {
     compatibility_date : string option;
         (** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
@@ -1469,7 +1486,7 @@ Example: [2022-11-08T00:00:00Z]. *)
         (** Lists the flags this version sets explicitly to enable or disable Workers runtime features. Excludes behavior that [compatibility_date] enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags. *)
     exports : Export_config.t Cloudflare_runtime.String_map.t option;
         (** Declarative exports for this version, including Durable Object classes (with their [storage] backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports ([created] and [expecting-transfer]) are returned. *)
-    limits : Version_item_uploaded_resources_script_runtime_limits.t option;
+    limits : Version_item_full_resources_script_runtime_limits.t option;
         (** Resource limits for the Worker.
 
 Example: [{"cpu_ms":50}]. *)
@@ -1478,7 +1495,7 @@ Example: [{"cpu_ms":50}]. *)
 
 Example: [v1]. *)
     usage_model :
-      Version_item_uploaded_resources_script_runtime_usage_model.t option;
+      Version_item_full_resources_script_runtime_usage_model.t option;
         (** Usage model for the Worker invocations.
 
 Example: [standard]. *)
@@ -1491,20 +1508,20 @@ Example: [standard]. *)
     ?compatibility_date:string ->
     ?compatibility_flags:string list ->
     ?exports:Export_config.t Cloudflare_runtime.String_map.t ->
-    ?limits:Version_item_uploaded_resources_script_runtime_limits.t ->
+    ?limits:Version_item_full_resources_script_runtime_limits.t ->
     ?migration_tag:string ->
-    ?usage_model:Version_item_uploaded_resources_script_runtime_usage_model.t ->
+    ?usage_model:Version_item_full_resources_script_runtime_usage_model.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [resources] member of {!Version_item_uploaded.t}. *)
-module Version_item_uploaded_resources : sig
+module Version_item_full_resources : sig
   type t = {
     bindings : Binding_item.t list option;
-    script : Version_item_uploaded_resources_script.t option;
-    script_runtime : Version_item_uploaded_resources_script_runtime.t option;
+    script : Version_item_full_resources_script.t option;
+    script_runtime : Version_item_full_resources_script_runtime.t option;
         (** Runtime configuration for the Worker. *)
   }
 
@@ -1513,8 +1530,8 @@ module Version_item_uploaded_resources : sig
 
   val make :
     ?bindings:Binding_item.t list ->
-    ?script:Version_item_uploaded_resources_script.t ->
-    ?script_runtime:Version_item_uploaded_resources_script_runtime.t ->
+    ?script:Version_item_full_resources_script.t ->
+    ?script_runtime:Version_item_full_resources_script_runtime.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1631,14 +1648,16 @@ module Exports_reconciliation_transfer : sig
     phase : string;
         (** The transfer phase. Currently always [committed].
 
-Example: [committed]. *)
+Example: [committed].
+
+Always ["committed"]: [make] sets it. *)
     to_ : string;  (** The destination script that now owns the namespace. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : class_:string -> phase:string -> to_:string -> unit -> t
+  val make : class_:string -> to_:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1714,11 +1733,11 @@ module Version_item_uploaded : sig
         (** Unique identifier for the version.
 
 Example: [18f97339-c287-4872-9bdd-e2135c07ec12]. *)
-    metadata : Version_item_short_metadata.t option;
+    metadata : Version_item_full_metadata.t option;
     number : float option;  (** Sequential version number.
 
 Example: [1]. *)
-    resources : Version_item_uploaded_resources.t;
+    resources : Version_item_full_resources.t;
     exports_reconciliation : Exports_reconciliation_result.t option;
         (** Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an [exports] block. Durable Object entries drive reconciliation; [type: worker] entries do not contribute to this summary. *)
     startup_time_ms : int option;
@@ -1732,9 +1751,9 @@ Example: [10]. *)
 
   val make :
     ?id:string ->
-    ?metadata:Version_item_short_metadata.t ->
+    ?metadata:Version_item_full_metadata.t ->
     ?number:float ->
-    resources:Version_item_uploaded_resources.t ->
+    resources:Version_item_full_resources.t ->
     ?exports_reconciliation:Exports_reconciliation_result.t ->
     ?startup_time_ms:int ->
     unit ->
@@ -1749,11 +1768,11 @@ module Version_item_full : sig
         (** Unique identifier for the version.
 
 Example: [18f97339-c287-4872-9bdd-e2135c07ec12]. *)
-    metadata : Version_item_short_metadata.t option;
+    metadata : Version_item_full_metadata.t option;
     number : float option;  (** Sequential version number.
 
 Example: [1]. *)
-    resources : Version_item_uploaded_resources.t;
+    resources : Version_item_full_resources.t;
   }
 
   val jsont : t Jsont.t
@@ -1761,9 +1780,9 @@ Example: [1]. *)
 
   val make :
     ?id:string ->
-    ?metadata:Version_item_short_metadata.t ->
+    ?metadata:Version_item_full_metadata.t ->
     ?number:float ->
-    resources:Version_item_uploaded_resources.t ->
+    resources:Version_item_full_resources.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1833,13 +1852,15 @@ Example: [true]. *)
     enabled : bool;
         (** Whether caching is enabled for this Worker.
 
-Example: [true]. *)
+Example: [true].
+
+Default: [false]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?cross_version_cache:bool -> enabled:bool -> unit -> t
+  val make : ?cross_version_cache:bool -> ?enabled:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

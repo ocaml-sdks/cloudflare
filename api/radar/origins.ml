@@ -2,12 +2,12 @@
 
 [@@@warning "-30"]
 
-module List_result_origins_item_regions_item = struct
+module Get_result_origin_regions_item = struct
   type t = { region : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result_origins_item_regions_item"
-      (fun region -> { region })
+    Jsont.Object.map ~kind:"Get_result_origin_regions_item" (fun region ->
+        { region })
     |> Jsont.Object.mem "region" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -16,17 +16,14 @@ module List_result_origins_item_regions_item = struct
 end
 
 module List_result_origins_item = struct
-  type t = {
-    regions : List_result_origins_item_regions_item.t list;
-    slug : string;
-  }
+  type t = { regions : Get_result_origin_regions_item.t list; slug : string }
 
   let jsont =
     Jsont.Object.map ~kind:"List_result_origins_item" (fun regions slug ->
         { regions; slug })
     |> Jsont.Object.mem "regions"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_origins_item_regions_item.jsont))
+            (Jsont.list Get_result_origin_regions_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.regions)
     |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -702,17 +699,14 @@ module Timeseries_groups_normalization = struct
 end
 
 module Get_result_origin = struct
-  type t = {
-    regions : List_result_origins_item_regions_item.t list;
-    slug : string;
-  }
+  type t = { regions : Get_result_origin_regions_item.t list; slug : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result_origin" (fun regions slug ->
         { regions; slug })
     |> Jsont.Object.mem "regions"
          (Cloudflare_runtime.lenient []
-            (Jsont.list List_result_origins_item_regions_item.jsont))
+            (Jsont.list Get_result_origin_regions_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.regions)
     |> Jsont.Object.mem "slug" (Cloudflare_runtime.lenient "" Jsont.string)

@@ -313,7 +313,7 @@ module Create_body_parameters_filter_combination = struct
       ~enc:to_string Jsont.string
 end
 
-module Create_body_parameters_filters_item_Group_filter_combination = struct
+module Filter_node_Group_filter_combination = struct
   type t = And | Or | AND | OR | Other of string
 
   let of_string = function
@@ -331,9 +331,8 @@ module Create_body_parameters_filters_item_Group_filter_combination = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map
-      ~kind:"Create_body_parameters_filters_item_Group_filter_combination"
-      ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Filter_node_Group_filter_combination" ~dec:of_string
+      ~enc:to_string Jsont.string
 end
 
 module Filter_leaf_operation = struct
@@ -517,16 +516,14 @@ end
 
 module rec Filter_node_Group_rec : sig
   type t = {
-    filter_combination :
-      Create_body_parameters_filters_item_Group_filter_combination.t;
+    filter_combination : Filter_node_Group_filter_combination.t;
     filters : Filter_node_rec.t list;
   }
 
   val self : t Jsont.t Stdlib.Lazy.t
 end = struct
   type t = {
-    filter_combination :
-      Create_body_parameters_filters_item_Group_filter_combination.t;
+    filter_combination : Filter_node_Group_filter_combination.t;
     filters : Filter_node_rec.t list;
   }
 
@@ -535,8 +532,8 @@ end = struct
       (Jsont.Object.map ~kind:"Filter_node_Group"
          (fun filter_combination filters -> { filter_combination; filters })
       |> Jsont.Object.mem "filterCombination"
-           Create_body_parameters_filters_item_Group_filter_combination.jsont
-           ~enc:(fun (r : t) -> r.filter_combination)
+           Filter_node_Group_filter_combination.jsont ~enc:(fun (r : t) ->
+             r.filter_combination)
       |> Jsont.Object.mem "filters"
            (Cloudflare_runtime.lenient []
               (Jsont.list (Jsont.rec' Filter_node_rec.self)))
@@ -615,8 +612,7 @@ end
 
 module Create_body_parameters_filters_item_Group = struct
   type t = {
-    filter_combination :
-      Create_body_parameters_filters_item_Group_filter_combination.t;
+    filter_combination : Filter_node_Group_filter_combination.t;
     filters : Filter_node.t list;
   }
 
@@ -624,8 +620,8 @@ module Create_body_parameters_filters_item_Group = struct
     Jsont.Object.map ~kind:"Create_body_parameters_filters_item_Group"
       (fun filter_combination filters -> { filter_combination; filters })
     |> Jsont.Object.mem "filterCombination"
-         Create_body_parameters_filters_item_Group_filter_combination.jsont
-         ~enc:(fun (r : t) -> r.filter_combination)
+         Filter_node_Group_filter_combination.jsont ~enc:(fun (r : t) ->
+           r.filter_combination)
     |> Jsont.Object.mem "filters"
          (Cloudflare_runtime.lenient [] (Jsont.list Filter_node.jsont))
          ~dec_absent:[]
@@ -1274,8 +1270,7 @@ module Query_results_agents_item = struct
     }
 end
 
-module Query_results_calculations_item_aggregates_item_groups_item_value =
-struct
+module Query_results_events_series_item_data_item_groups_value = struct
   type t =
     | String of string
     | Number of float
@@ -1301,43 +1296,42 @@ struct
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
       | Other j -> j
     in
-    Jsont.map
-      ~kind:"Query_results_calculations_item_aggregates_item_groups_item_value"
+    Jsont.map ~kind:"Query_results_events_series_item_data_item_groups_value"
       ~dec ~enc Jsont.json
 end
 
-module Query_results_calculations_item_aggregates_item_groups_item = struct
+module Query_results_compare_item_aggregates_item_groups_item = struct
   type t = {
     key : string;
-    value : Query_results_calculations_item_aggregates_item_groups_item_value.t;
+    value : Query_results_events_series_item_data_item_groups_value.t;
   }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Query_results_calculations_item_aggregates_item_groups_item"
+      ~kind:"Query_results_compare_item_aggregates_item_groups_item"
       (fun key value -> { key; value })
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "value"
-         Query_results_calculations_item_aggregates_item_groups_item_value.jsont
+         Query_results_events_series_item_data_item_groups_value.jsont
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~key ~value () = { key; value }
 end
 
-module Query_results_calculations_item_aggregates_item = struct
+module Query_results_compare_item_aggregates_item = struct
   type t = {
     count : float;
     groups :
-      Query_results_calculations_item_aggregates_item_groups_item.t list option;
+      Query_results_compare_item_aggregates_item_groups_item.t list option;
     interval : float;
     sample_interval : float;
     value : float;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_results_calculations_item_aggregates_item"
+    Jsont.Object.map ~kind:"Query_results_compare_item_aggregates_item"
       (fun count groups interval sample_interval value ->
         { count; groups; interval; sample_interval; value })
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -1345,7 +1339,7 @@ module Query_results_calculations_item_aggregates_item = struct
     |> Jsont.Object.mem "groups"
          (Jsont.option
             (Jsont.list
-               Query_results_calculations_item_aggregates_item_groups_item.jsont))
+               Query_results_compare_item_aggregates_item_groups_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.groups)
     |> Jsont.Object.mem "interval" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -1361,12 +1355,12 @@ module Query_results_calculations_item_aggregates_item = struct
     { count; groups; interval; sample_interval; value }
 end
 
-module Query_results_calculations_item_series_item_data_item = struct
+module Query_results_compare_item_series_item_data_item = struct
   type t = {
     count : float;
     first_seen : string option;
     groups :
-      Query_results_calculations_item_aggregates_item_groups_item.t list option;
+      Query_results_compare_item_aggregates_item_groups_item.t list option;
     interval : float;
     last_seen : string option;
     sample_interval : float;
@@ -1374,8 +1368,7 @@ module Query_results_calculations_item_series_item_data_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Query_results_calculations_item_series_item_data_item"
+    Jsont.Object.map ~kind:"Query_results_compare_item_series_item_data_item"
       (fun count first_seen groups interval last_seen sample_interval value ->
         {
           count;
@@ -1394,7 +1387,7 @@ module Query_results_calculations_item_series_item_data_item = struct
     |> Jsont.Object.mem "groups"
          (Jsont.option
             (Jsont.list
-               Query_results_calculations_item_aggregates_item_groups_item.jsont))
+               Query_results_compare_item_aggregates_item_groups_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.groups)
     |> Jsont.Object.mem "interval" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -1414,19 +1407,18 @@ module Query_results_calculations_item_series_item_data_item = struct
     { count; first_seen; groups; interval; last_seen; sample_interval; value }
 end
 
-module Query_results_calculations_item_series_item = struct
+module Query_results_compare_item_series_item = struct
   type t = {
-    data : Query_results_calculations_item_series_item_data_item.t list;
+    data : Query_results_compare_item_series_item_data_item.t list;
     time : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_results_calculations_item_series_item"
+    Jsont.Object.map ~kind:"Query_results_compare_item_series_item"
       (fun data time -> { data; time })
     |> Jsont.Object.mem "data"
          (Cloudflare_runtime.lenient []
-            (Jsont.list
-               Query_results_calculations_item_series_item_data_item.jsont))
+            (Jsont.list Query_results_compare_item_series_item_data_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.data)
     |> Jsont.Object.mem "time" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1436,21 +1428,21 @@ module Query_results_calculations_item_series_item = struct
   let make ~data ~time () = { data; time }
 end
 
-module Query_results_calculations_item = struct
+module Query_results_compare_item = struct
   type t = {
-    aggregates : Query_results_calculations_item_aggregates_item.t list;
+    aggregates : Query_results_compare_item_aggregates_item.t list;
     alias : string option;
     calculation : string;
-    series : Query_results_calculations_item_series_item.t list;
+    series : Query_results_compare_item_series_item.t list;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Query_results_calculations_item"
+    Jsont.Object.map ~kind:"Query_results_compare_item"
       (fun aggregates alias calculation series ->
         { aggregates; alias; calculation; series })
     |> Jsont.Object.mem "aggregates"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Query_results_calculations_item_aggregates_item.jsont))
+            (Jsont.list Query_results_compare_item_aggregates_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.aggregates)
     |> Jsont.Object.mem "alias" (Jsont.option Jsont.string)
@@ -1461,7 +1453,7 @@ module Query_results_calculations_item = struct
          ~enc:(fun (r : t) -> r.calculation)
     |> Jsont.Object.mem "series"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Query_results_calculations_item_series_item.jsont))
+            (Jsont.list Query_results_compare_item_series_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.series)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -2429,7 +2421,7 @@ module Query_results_events_series_item_data_item = struct
     count : float;
     errors : float option;
     groups :
-      Query_results_calculations_item_aggregates_item_groups_item_value.t
+      Query_results_events_series_item_data_item_groups_value.t
       Cloudflare_runtime.String_map.t
       option;
     interval : float;
@@ -2451,8 +2443,7 @@ module Query_results_events_series_item_data_item = struct
     |> Jsont.Object.mem "groups"
          (Jsont.option
             (Jsont.Object.as_string_map
-               Query_results_calculations_item_aggregates_item_groups_item_value
-               .jsont))
+               Query_results_events_series_item_data_item_groups_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.groups)
     |> Jsont.Object.mem "interval" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -2518,7 +2509,7 @@ module Query_results_events = struct
   let make ?count ?events ?fields ?series () = { count; events; fields; series }
 end
 
-module Query_run_query_parameters_calculations_item_1_key_type = struct
+module Query_run_query_parameters_group_bys_item_type = struct
   type t = String | Number | Boolean | Other of string
 
   let of_string = function
@@ -2534,7 +2525,7 @@ module Query_run_query_parameters_calculations_item_1_key_type = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Query_run_query_parameters_calculations_item_1_key_type"
+    Jsont.map ~kind:"Query_run_query_parameters_group_bys_item_type"
       ~dec:of_string ~enc:to_string Jsont.string
 end
 
@@ -2553,7 +2544,7 @@ module Query_run_query_parameters_calculations_item_1 = struct
   type t = {
     alias : string option;
     key : string option;
-    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_run_query_parameters_group_bys_item_type.t option;
     operator : Query_run_query_parameters_calculations_item_1_operator.t;
   }
 
@@ -2567,8 +2558,7 @@ module Query_run_query_parameters_calculations_item_1 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "keyType"
-         (Jsont.option
-            Query_run_query_parameters_calculations_item_1_key_type.jsont)
+         (Jsont.option Query_run_query_parameters_group_bys_item_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_type)
     |> Jsont.Object.mem "operator"
@@ -2707,7 +2697,7 @@ module Query_run_query_parameters_calculations_item_2 = struct
   type t = {
     alias : string option;
     key : string;
-    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
+    key_type : Query_run_query_parameters_group_bys_item_type.t option;
     operator : Query_run_query_parameters_calculations_item_2_operator.t;
   }
 
@@ -2720,8 +2710,7 @@ module Query_run_query_parameters_calculations_item_2 = struct
     |> Jsont.Object.mem "key" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
     |> Jsont.Object.mem "keyType"
-         (Jsont.option
-            Query_run_query_parameters_calculations_item_1_key_type.jsont)
+         (Jsont.option Query_run_query_parameters_group_bys_item_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_type)
     |> Jsont.Object.mem "operator"
@@ -2795,7 +2784,7 @@ end
 
 module Query_run_query_parameters_group_bys_item = struct
   type t = {
-    type_ : Query_run_query_parameters_calculations_item_1_key_type.t;
+    type_ : Query_run_query_parameters_group_bys_item_type.t;
     value : string;
   }
 
@@ -2803,7 +2792,7 @@ module Query_run_query_parameters_group_bys_item = struct
     Jsont.Object.map ~kind:"Query_run_query_parameters_group_bys_item"
       (fun type_ value -> { type_; value })
     |> Jsont.Object.mem "type"
-         Query_run_query_parameters_calculations_item_1_key_type.jsont
+         Query_run_query_parameters_group_bys_item_type.jsont
          ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
@@ -3370,8 +3359,8 @@ end
 module Query_results = struct
   type t = {
     agents : Query_results_agents_item.t list option;
-    calculations : Query_results_calculations_item.t list option;
-    compare : Query_results_calculations_item.t list option;
+    calculations : Query_results_compare_item.t list option;
+    compare : Query_results_compare_item.t list option;
     distribution : Distribution_result.t option;
     events : Query_results_events.t option;
     invocations : Telemetry_event.t list Cloudflare_runtime.String_map.t option;
@@ -3409,11 +3398,11 @@ module Query_results = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "calculations"
-         (Jsont.option (Jsont.list Query_results_calculations_item.jsont))
+         (Jsont.option (Jsont.list Query_results_compare_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.calculations)
     |> Jsont.Object.mem "compare"
-         (Jsont.option (Jsont.list Query_results_calculations_item.jsont))
+         (Jsont.option (Jsont.list Query_results_compare_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.compare)
     |> Jsont.Object.mem "distribution" (Jsont.option Distribution_result.jsont)

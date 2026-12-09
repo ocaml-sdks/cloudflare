@@ -23,5 +23,5 @@ let () =
   roundtrip "ping-pong" M.Ping.jsont {|{"n":1,"pong":{"m":2,"ping":{"n":3}}}|};
   (* make: the server-set id is not sent; null is sent apart from absent. *)
   encode "thing" M.Thing.jsont (M.Thing.make ~name:"a" ());
-  encode "thing, null note" M.Thing.jsont (M.Thing.make ~name:"a" ~maybe:"m" ~note:None ());
-  encode "thing, note" M.Thing.jsont (M.Thing.make ~name:"a" ~note:(Some "n") ())
+  encode "thing, null note" M.Thing.jsont { (M.Thing.make ~name:"a" ~maybe:"m" ()) with note = Some None };
+  encode "thing, note" M.Thing.jsont (M.Thing.make ~name:"a" ~note:"n" ())

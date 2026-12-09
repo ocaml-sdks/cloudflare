@@ -166,14 +166,14 @@ module Create_allow_policy : sig
     comments : string option option;
         (** Example: [Trust all messages send from test@example.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     expires_at : Ptime.t option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string;
         (** Allow policy identifier.
 
@@ -240,9 +240,9 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     ?id:string ->
     ?is_acceptable_sender:bool ->
     ?is_exempt_recipient:bool ->
@@ -283,14 +283,14 @@ module Bulk_apply_body_patches_item : sig
     comments : string option option;
         (** Example: [Trust all messages send from test@example.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     expires_at : Ptime.t option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string;
         (** Allow policy identifier.
 
@@ -357,9 +357,9 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     id:string ->
     ?is_acceptable_sender:bool ->
     ?is_exempt_recipient:bool ->
@@ -384,14 +384,14 @@ module Bulk_apply_body_puts_item : sig
     comments : string option option;
         (** Example: [Trust all messages send from test@example.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     expires_at : Ptime.t option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string;
         (** Allow policy identifier.
 
@@ -458,9 +458,9 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     id:string ->
     ?is_acceptable_sender:bool ->
     ?is_exempt_recipient:bool ->
@@ -548,14 +548,14 @@ module Update_allow_policy : sig
     comments : string option option;
         (** Example: [Trust all messages send from test@example.com].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with comments = Some None }]. *)
     created_at : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     expires_at : Ptime.t option option;
         (** Timestamp at which the policy expires. After this time, Email Security ignores the policy. The value must lie in the future. Send [null] to clear the expiration.
 
 Example: [2027-01-01T00:00:00Z].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with expires_at = Some None }]. *)
     id : string;
         (** Allow policy identifier.
 
@@ -622,9 +622,9 @@ Example: [true]. *)
   (** JSON codec. *)
 
   val make :
-    ?comments:string option ->
+    ?comments:string ->
     ?created_at:Ptime.t ->
-    ?expires_at:Ptime.t option ->
+    ?expires_at:Ptime.t ->
     ?id:string ->
     ?is_acceptable_sender:bool ->
     ?is_exempt_recipient:bool ->

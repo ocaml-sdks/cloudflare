@@ -29,7 +29,9 @@ Example: [["192.168.3.4/31"]]. *)
            (0x0B), carriage return (0x0D), tab (0x09), form feed (0x0C), and \
            the question mark ([?]). Requests specifying an MD5 key with one or \
            more of these disallowed characters will be rejected.\n\n\
-           [Some None] is [null] (e.g. to clear it), [None] leaves it out."]
+           [Some None] is [null] (e.g. to clear it), [None] leaves it out. \
+           [make] takes the value itself; to send [null], update the record: \
+           [{ (make ...) with md5_key = Some None }]."]
   }
 
   val jsont : t Jsont.t
@@ -38,7 +40,7 @@ Example: [["192.168.3.4/31"]]. *)
   val make :
     customer_asn:int ->
     extra_prefixes:string list ->
-    ?md5_key:string option ->
+    ?md5_key:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -83,11 +85,11 @@ module Cni : sig
     bgp : Bgp_control.t option option;
         (** BGP Control settings. For non-GCP CNIs, null disables BGP Control. GCP CNIs require BGP configuration, so explicit null is rejected; omission preserves stored settings or repairs missing settings with the Google defaults.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with bgp = Some None }]. *)
     bgp_mode : Bgp_mode.t option option;
         (** Controls the customer-facing route exchange behavior. Omitting this field during an update preserves the current mode. When enabling BGP on a BGP-disabled CNI, an omitted or null mode defaults to AdvertiseOnly. Otherwise, null clears the explicitly selected mode.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with bgp_mode = Some None }]. *)
     cust_ip : string;
         (** Customer end of the point-to-point link
 
@@ -108,8 +110,8 @@ Example: [192.168.3.4/31]. *)
 
   val make :
     account:string ->
-    ?bgp:Bgp_control.t option ->
-    ?bgp_mode:Bgp_mode.t option ->
+    ?bgp:Bgp_control.t ->
+    ?bgp_mode:Bgp_mode.t ->
     cust_ip:string ->
     id:string ->
     interconnect:string ->
@@ -138,7 +140,7 @@ module Cni_create : sig
     bgp : Bgp_control.t option option;
         (** BGP Control settings. For GCP CNIs, omitting this field or setting it to null enables BGP with the Google ASN and AdvertiseOnly mode by default. For other CNI types, omission or null leaves BGP disabled.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with bgp = Some None }]. *)
     interconnect : string;
     magic : Magic_settings.t;
   }
@@ -148,7 +150,7 @@ module Cni_create : sig
 
   val make :
     account:string ->
-    ?bgp:Bgp_control.t option ->
+    ?bgp:Bgp_control.t ->
     interconnect:string ->
     magic:Magic_settings.t ->
     unit ->

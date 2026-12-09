@@ -239,7 +239,7 @@ module Dnssec_result : sig
 end
 
 (** Type of the [queryType] parameter of {!val-dnssec}, {!val-edns}, {!val-ip_version}, {!val-protocol} and {!val-response_codes}. *)
-module Dnssec_query_type_item : sig
+module Edns_query_type_item : sig
   type t =
     | A
     | AAAA
@@ -342,7 +342,7 @@ module Dnssec_query_type_item : sig
 end
 
 (** Type of the [protocol] parameter of {!val-dnssec}, {!val-edns}, {!val-ip_version}, {!val-query_type} and {!val-response_codes}. *)
-module Dnssec_protocol_item : sig
+module Edns_protocol_item : sig
   type t =
     | UDP
     | TCP
@@ -361,7 +361,7 @@ module Dnssec_protocol_item : sig
 end
 
 (** Type of the [responseCode] parameter of {!val-dnssec}, {!val-edns}, {!val-ip_version}, {!val-protocol} and {!val-query_type}. *)
-module Dnssec_response_code_item : sig
+module Edns_response_code_item : sig
   type t =
     | NOERROR
     | FORMERR
@@ -541,9 +541,9 @@ val dnssec :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t option list ->
-  ?protocol:Dnssec_protocol_item.t list ->
-  ?response_code:Dnssec_response_code_item.t list ->
+  ?query_type:Edns_query_type_item.t option list ->
+  ?protocol:Edns_protocol_item.t list ->
+  ?response_code:Edns_response_code_item.t list ->
   ?format:Format.t ->
   unit ->
   Dnssec_result.t Cloudflare_runtime.op
@@ -586,9 +586,9 @@ val edns :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t option list ->
-  ?protocol:Dnssec_protocol_item.t list ->
-  ?response_code:Dnssec_response_code_item.t list ->
+  ?query_type:Edns_query_type_item.t option list ->
+  ?protocol:Edns_protocol_item.t list ->
+  ?response_code:Edns_response_code_item.t list ->
   ?format:Format.t ->
   unit ->
   Edns_result.t Cloudflare_runtime.op
@@ -631,9 +631,9 @@ val ip_version :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t option list ->
-  ?protocol:Dnssec_protocol_item.t list ->
-  ?response_code:Dnssec_response_code_item.t list ->
+  ?query_type:Edns_query_type_item.t option list ->
+  ?protocol:Edns_protocol_item.t list ->
+  ?response_code:Edns_response_code_item.t list ->
   ?format:Format.t ->
   unit ->
   Ip_version_result.t Cloudflare_runtime.op
@@ -676,8 +676,8 @@ val protocol :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t option list ->
-  ?response_code:Dnssec_response_code_item.t list ->
+  ?query_type:Edns_query_type_item.t option list ->
+  ?response_code:Edns_response_code_item.t list ->
   ?format:Format.t ->
   unit ->
   Protocol_result.t Cloudflare_runtime.op
@@ -718,8 +718,8 @@ val query_type :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?protocol:Dnssec_protocol_item.t list ->
-  ?response_code:Dnssec_response_code_item.t list ->
+  ?protocol:Edns_protocol_item.t list ->
+  ?response_code:Edns_response_code_item.t list ->
   ?limit_per_group:int ->
   ?format:Format.t ->
   unit ->
@@ -763,8 +763,8 @@ val response_codes :
   ?date_end:Ptime.t list ->
   ?location:string list ->
   ?continent:string list ->
-  ?query_type:Dnssec_query_type_item.t option list ->
-  ?protocol:Dnssec_protocol_item.t list ->
+  ?query_type:Edns_query_type_item.t option list ->
+  ?protocol:Edns_protocol_item.t list ->
   ?limit_per_group:int ->
   ?format:Format.t ->
   unit ->

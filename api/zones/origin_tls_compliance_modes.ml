@@ -27,8 +27,8 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on ~value () =
-    { editable; id; modified_on; value }
+  let make ~editable ?modified_on ~value () =
+    { editable; id = "origin_tls_compliance_modes"; modified_on; value }
 end
 
 module Update_body = struct
@@ -65,7 +65,8 @@ module Delete_result = struct
          ~enc:(fun (r : t) -> r.modified_on)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~editable ~id ?modified_on () = { editable; id; modified_on }
+  let make ~editable ?modified_on () =
+    { editable; id = "origin_tls_compliance_modes"; modified_on }
 end
 
 let get ~zone_id () =

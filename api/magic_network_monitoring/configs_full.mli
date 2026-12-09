@@ -31,7 +31,9 @@ end
 module Mnm_config : sig
   type t = {
     default_sampling : float;
-        (** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router. *)
+        (** Fallback sampling rate of flow messages being sent in packets per second. This should match the packet sampling rate configured on the router.
+
+Default: [1]. *)
     name : string;
         (** The account name.
 
@@ -44,7 +46,7 @@ Example: [cloudflare user's account]. *)
   (** JSON codec. *)
 
   val make :
-    default_sampling:float ->
+    ?default_sampling:float ->
     name:string ->
     router_ips:string list ->
     warp_devices:Mnm_config_warp_device.t list ->

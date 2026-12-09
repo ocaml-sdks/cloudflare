@@ -74,7 +74,7 @@ module Base_condition : sig
 end
 
 (** Type of the [logical_operator] member of {!Logical_condition4.t}. *)
-module Logical_condition4_logical_operator : sig
+module Logical_condition_logical_operator : sig
   type t =
     | AND
     | OR
@@ -94,7 +94,7 @@ end
 module Logical_condition4 : sig
   type t = {
     clauses : Base_condition.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -102,7 +102,7 @@ module Logical_condition4 : sig
 
   val make :
     clauses:Base_condition.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -123,7 +123,7 @@ end
 module Logical_condition3 : sig
   type t = {
     clauses : Condition4.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -131,7 +131,7 @@ module Logical_condition3 : sig
 
   val make :
     clauses:Condition4.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -152,7 +152,7 @@ end
 module Logical_condition2 : sig
   type t = {
     clauses : Condition3.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -160,7 +160,7 @@ module Logical_condition2 : sig
 
   val make :
     clauses:Condition3.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -181,7 +181,7 @@ end
 module Logical_condition1 : sig
   type t = {
     clauses : Condition2.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -189,7 +189,7 @@ module Logical_condition1 : sig
 
   val make :
     clauses:Condition2.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -210,7 +210,7 @@ end
 module Logical_condition : sig
   type t = {
     clauses : Condition1.t list;
-    logical_operator : Logical_condition4_logical_operator.t;
+    logical_operator : Logical_condition_logical_operator.t;
   }
 
   val jsont : t Jsont.t
@@ -218,7 +218,7 @@ module Logical_condition : sig
 
   val make :
     clauses:Condition1.t list ->
-    logical_operator:Logical_condition4_logical_operator.t ->
+    logical_operator:Logical_condition_logical_operator.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

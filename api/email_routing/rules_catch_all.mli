@@ -44,15 +44,18 @@ end
 (** Matcher for catch-all routing rule. *)
 module Rule_catchall_matcher : sig
   type t = {
-    type_ : string;  (** Type of matcher. Default is 'all'.
+    type_ : string;
+        (** Type of matcher. Default is 'all'.
 
-Example: [all]. *)
+Example: [all].
+
+Always ["all"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:string -> unit -> t
+  val make : unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

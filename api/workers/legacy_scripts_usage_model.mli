@@ -30,13 +30,13 @@ module User_limits : sig
 
 Example: [50].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with cpu_ms = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?cpu_ms:int option -> unit -> t
+  val make : ?cpu_ms:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -50,14 +50,14 @@ Example: [standard]. *)
     user_limits : User_limits.t option option;
         (** User-defined resource limits for Workers with standard usage model.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with user_limits = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?usage_model:Usage_model.t -> ?user_limits:User_limits.t option -> unit -> t
+    ?usage_model:Usage_model.t -> ?user_limits:User_limits.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

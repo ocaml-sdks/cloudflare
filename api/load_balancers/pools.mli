@@ -101,17 +101,17 @@ module Filter_options : sig
     disable : bool option option;
         (** If set true, disable notifications for this type of resource (pool or origin).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with disable = Some None }]. *)
     healthy : bool option option;
         (** If present, send notifications only for this health status (e.g. false for only DOWN events). Use null to reset (all events).
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with healthy = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?disable:bool option -> ?healthy:bool option -> unit -> t
+  val make : ?disable:bool -> ?healthy:bool -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -121,21 +121,17 @@ module Notification_filter : sig
     origin : Filter_options.t option option;
         (** Filter options for a particular resource type (pool or origin). Use null to reset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with origin = Some None }]. *)
     pool : Filter_options.t option option;
         (** Filter options for a particular resource type (pool or origin). Use null to reset.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with pool = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make :
-    ?origin:Filter_options.t option ->
-    ?pool:Filter_options.t option ->
-    unit ->
-    t
+  val make : ?origin:Filter_options.t -> ?pool:Filter_options.t -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -348,7 +344,7 @@ module Create_body : sig
 
 Example: [["WEU","ENAM"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with check_regions = Some None }]. *)
     description : string option;
         (** A human-readable description of the pool.
 
@@ -362,13 +358,13 @@ Example: [false]. *)
 
 Example: [["regional","global"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with health_sources = Some None }]. *)
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option option;
         (** Configures load shedding policies and percentages for the pool.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with load_shedding = Some None }]. *)
     longitude : float option;
         (** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. *)
     minimum_origins : int option;
@@ -394,11 +390,11 @@ Example: [someone@example.com,sometwo@example.com]. *)
 
 Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with notification_filter = Some None }]. *)
     origin_steering : Origin_steering.t option option;
         (** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with origin_steering = Some None }]. *)
     origins : Origin.t list;
         (** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. *)
   }
@@ -407,12 +403,12 @@ Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
   (** JSON codec. *)
 
   val make :
-    ?check_regions:Check_regions_item.t list option ->
+    ?check_regions:Check_regions_item.t list ->
     ?description:string ->
     ?enabled:bool ->
-    ?health_sources:Health_sources_item.t list option ->
+    ?health_sources:Health_sources_item.t list ->
     ?latitude:float ->
-    ?load_shedding:Load_shedding.t option ->
+    ?load_shedding:Load_shedding.t ->
     ?longitude:float ->
     ?minimum_origins:int ->
     ?monitor:string ->
@@ -420,8 +416,8 @@ Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
     name:string ->
     ?networks:string list ->
     ?notification_email:string ->
-    ?notification_filter:Notification_filter.t option ->
-    ?origin_steering:Origin_steering.t option ->
+    ?notification_filter:Notification_filter.t ->
+    ?origin_steering:Origin_steering.t ->
     origins:Origin.t list ->
     unit ->
     t
@@ -452,7 +448,7 @@ module Update_body : sig
 
 Example: [["WEU","ENAM"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with check_regions = Some None }]. *)
     description : string option;
         (** A human-readable description of the pool.
 
@@ -468,13 +464,13 @@ Example: [false]. *)
 
 Example: [["regional","global"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with health_sources = Some None }]. *)
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option option;
         (** Configures load shedding policies and percentages for the pool.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with load_shedding = Some None }]. *)
     longitude : float option;
         (** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. *)
     minimum_origins : int option;
@@ -500,11 +496,11 @@ Example: [someone@example.com,sometwo@example.com]. *)
 
 Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with notification_filter = Some None }]. *)
     origin_steering : Origin_steering.t option option;
         (** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with origin_steering = Some None }]. *)
     origins : Origin.t list;
         (** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. *)
   }
@@ -513,13 +509,13 @@ Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
   (** JSON codec. *)
 
   val make :
-    ?check_regions:Check_regions_item.t list option ->
+    ?check_regions:Check_regions_item.t list ->
     ?description:string ->
     ?disabled_at:Ptime.t ->
     ?enabled:bool ->
-    ?health_sources:Health_sources_item.t list option ->
+    ?health_sources:Health_sources_item.t list ->
     ?latitude:float ->
-    ?load_shedding:Load_shedding.t option ->
+    ?load_shedding:Load_shedding.t ->
     ?longitude:float ->
     ?minimum_origins:int ->
     ?monitor:string ->
@@ -527,8 +523,8 @@ Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
     name:string ->
     ?networks:string list ->
     ?notification_email:string ->
-    ?notification_filter:Notification_filter.t option ->
-    ?origin_steering:Origin_steering.t option ->
+    ?notification_filter:Notification_filter.t ->
+    ?origin_steering:Origin_steering.t ->
     origins:Origin.t list ->
     unit ->
     t
@@ -543,7 +539,7 @@ module Edit_body : sig
 
 Example: [["WEU","ENAM"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with check_regions = Some None }]. *)
     description : string option;
         (** A human-readable description of the pool.
 
@@ -559,13 +555,13 @@ Example: [false]. *)
 
 Example: [["regional","global"]].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with health_sources = Some None }]. *)
     latitude : float option;
         (** The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set. *)
     load_shedding : Load_shedding.t option option;
         (** Configures load shedding policies and percentages for the pool.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with load_shedding = Some None }]. *)
     longitude : float option;
         (** The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set. *)
     minimum_origins : int option;
@@ -591,11 +587,11 @@ Example: [someone@example.com,sometwo@example.com]. *)
 
 Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with notification_filter = Some None }]. *)
     origin_steering : Origin_steering.t option option;
         (** Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity.
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with origin_steering = Some None }]. *)
     origins : Origin.t list option;
         (** The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy. *)
   }
@@ -604,13 +600,13 @@ Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
   (** JSON codec. *)
 
   val make :
-    ?check_regions:Check_regions_item.t list option ->
+    ?check_regions:Check_regions_item.t list ->
     ?description:string ->
     ?disabled_at:Ptime.t ->
     ?enabled:bool ->
-    ?health_sources:Health_sources_item.t list option ->
+    ?health_sources:Health_sources_item.t list ->
     ?latitude:float ->
-    ?load_shedding:Load_shedding.t option ->
+    ?load_shedding:Load_shedding.t ->
     ?longitude:float ->
     ?minimum_origins:int ->
     ?monitor:string ->
@@ -618,8 +614,8 @@ Example: [{"origin":{"disable":true},"pool":{"healthy":false}}].
     ?name:string ->
     ?networks:string list ->
     ?notification_email:string ->
-    ?notification_filter:Notification_filter.t option ->
-    ?origin_steering:Origin_steering.t option ->
+    ?notification_filter:Notification_filter.t ->
+    ?origin_steering:Origin_steering.t ->
     ?origins:Origin.t list ->
     unit ->
     t

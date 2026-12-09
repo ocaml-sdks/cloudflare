@@ -6,12 +6,15 @@
 
 (** Specifies the sampling applied, if any, to the slots response. When sampled, results shown represent the first test run to the start of each sampling interval. *)
 module Traceroute_test_network_path_response_network_path_sampling : sig
-  type t = { unit : string; value : int }
+  type t = {
+    unit : string;  (** Always ["hours"]: [make] sets it. *)
+    value : int;
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : unit:string -> value:int -> unit -> t
+  val make : value:int -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

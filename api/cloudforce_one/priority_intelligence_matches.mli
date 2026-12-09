@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Type of the [attacker] member of {!Aggregate_all_response_combined_fields.t}. *)
-module Aggregate_all_response_combined_fields_attacker : sig
+module Aggregate_all_response_combined_fields_tags : sig
   type t = {
     distinct_values : int option;
         (** Distinct values across the listed priorities, each counted once. Null when a priority has more distinct values than can be merged. *)
@@ -22,24 +22,24 @@ end
 (** Type of the [fields] member of {!Aggregate_all_response_combined.t}. *)
 module Aggregate_all_response_combined_fields : sig
   type t = {
-    attacker : Aggregate_all_response_combined_fields_attacker.t option;
-    attacker_country : Aggregate_all_response_combined_fields_attacker.t option;
-    indicator : Aggregate_all_response_combined_fields_attacker.t option;
-    indicator_type : Aggregate_all_response_combined_fields_attacker.t option;
-    tags : Aggregate_all_response_combined_fields_attacker.t option;
-    target_industry : Aggregate_all_response_combined_fields_attacker.t option;
+    attacker : Aggregate_all_response_combined_fields_tags.t option;
+    attacker_country : Aggregate_all_response_combined_fields_tags.t option;
+    indicator : Aggregate_all_response_combined_fields_tags.t option;
+    indicator_type : Aggregate_all_response_combined_fields_tags.t option;
+    tags : Aggregate_all_response_combined_fields_tags.t option;
+    target_industry : Aggregate_all_response_combined_fields_tags.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?attacker:Aggregate_all_response_combined_fields_attacker.t ->
-    ?attacker_country:Aggregate_all_response_combined_fields_attacker.t ->
-    ?indicator:Aggregate_all_response_combined_fields_attacker.t ->
-    ?indicator_type:Aggregate_all_response_combined_fields_attacker.t ->
-    ?tags:Aggregate_all_response_combined_fields_attacker.t ->
-    ?target_industry:Aggregate_all_response_combined_fields_attacker.t ->
+    ?attacker:Aggregate_all_response_combined_fields_tags.t ->
+    ?attacker_country:Aggregate_all_response_combined_fields_tags.t ->
+    ?indicator:Aggregate_all_response_combined_fields_tags.t ->
+    ?indicator_type:Aggregate_all_response_combined_fields_tags.t ->
+    ?tags:Aggregate_all_response_combined_fields_tags.t ->
+    ?target_industry:Aggregate_all_response_combined_fields_tags.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -61,8 +61,8 @@ module Aggregate_all_response_combined : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [buckets] member of {!Aggregate_all_response_priorities_item_fields_attacker.t}. *)
-module Aggregate_all_response_priorities_item_fields_attacker_buckets_item : sig
+(** Type of the [buckets] member of {!Aggregate_response_fields_tags.t}. *)
+module Aggregate_response_fields_tags_buckets_item : sig
   type t = { count : int; value : string }
 
   val jsont : t Jsont.t
@@ -73,10 +73,9 @@ module Aggregate_all_response_priorities_item_fields_attacker_buckets_item : sig
 end
 
 (** Type of the [attacker] member of {!Aggregate_all_response_priorities_item_fields.t}. *)
-module Aggregate_all_response_priorities_item_fields_attacker : sig
+module Aggregate_response_fields_tags : sig
   type t = {
-    buckets :
-      Aggregate_all_response_priorities_item_fields_attacker_buckets_item.t list;
+    buckets : Aggregate_response_fields_tags_buckets_item.t list;
         (** Top values, most matches first; ties in ascending value order. *)
     distinct_values : int;  (** Distinct values among counted matches. *)
     without_value : int;  (** Counted matches with no value for this field. *)
@@ -86,8 +85,7 @@ module Aggregate_all_response_priorities_item_fields_attacker : sig
   (** JSON codec. *)
 
   val make :
-    buckets:
-      Aggregate_all_response_priorities_item_fields_attacker_buckets_item.t list ->
+    buckets:Aggregate_response_fields_tags_buckets_item.t list ->
     distinct_values:int ->
     without_value:int ->
     unit ->
@@ -98,34 +96,31 @@ end
 (** Type of the [fields] member of {!Aggregate_all_response_priorities_item.t}. *)
 module Aggregate_all_response_priorities_item_fields : sig
   type t = {
-    attacker : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    attacker_country :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
-    indicator : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    indicator_type :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
-    tags : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    target_industry :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
+    attacker : Aggregate_response_fields_tags.t option;
+    attacker_country : Aggregate_response_fields_tags.t option;
+    indicator : Aggregate_response_fields_tags.t option;
+    indicator_type : Aggregate_response_fields_tags.t option;
+    tags : Aggregate_response_fields_tags.t option;
+    target_industry : Aggregate_response_fields_tags.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?attacker:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?attacker_country:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?indicator:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?indicator_type:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?tags:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?target_industry:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?attacker:Aggregate_response_fields_tags.t ->
+    ?attacker_country:Aggregate_response_fields_tags.t ->
+    ?indicator:Aggregate_response_fields_tags.t ->
+    ?indicator_type:Aggregate_response_fields_tags.t ->
+    ?tags:Aggregate_response_fields_tags.t ->
+    ?target_industry:Aggregate_response_fields_tags.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [matches] member of {!Aggregate_all_response_priorities_item.t}. *)
-module Aggregate_all_response_priorities_item_matches : sig
+module Aggregate_response_matches : sig
   type t = {
     counted : int;  (** Matches whose fields are counted below. *)
     missing : int;
@@ -150,7 +145,7 @@ module Aggregate_all_response_priorities_item : sig
         (** Set when this priority's matches could not be counted; it is left out of combined. *)
     fields : Aggregate_all_response_priorities_item_fields.t option;
     id : string;
-    matches : Aggregate_all_response_priorities_item_matches.t option;
+    matches : Aggregate_response_matches.t option;
     pause_reason : string option;
     title : string option;
   }
@@ -162,7 +157,7 @@ module Aggregate_all_response_priorities_item : sig
     ?error:string ->
     ?fields:Aggregate_all_response_priorities_item_fields.t ->
     id:string ->
-    ?matches:Aggregate_all_response_priorities_item_matches.t ->
+    ?matches:Aggregate_response_matches.t ->
     ?pause_reason:string ->
     ?title:string ->
     unit ->
@@ -278,27 +273,24 @@ end
 (** One entry per requested field. For [tags], a match counts once for each of its tags, so tag counts can add up to more than [matches.counted]. *)
 module Aggregate_response_fields : sig
   type t = {
-    attacker : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    attacker_country :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
-    indicator : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    indicator_type :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
-    tags : Aggregate_all_response_priorities_item_fields_attacker.t option;
-    target_industry :
-      Aggregate_all_response_priorities_item_fields_attacker.t option;
+    attacker : Aggregate_response_fields_tags.t option;
+    attacker_country : Aggregate_response_fields_tags.t option;
+    indicator : Aggregate_response_fields_tags.t option;
+    indicator_type : Aggregate_response_fields_tags.t option;
+    tags : Aggregate_response_fields_tags.t option;
+    target_industry : Aggregate_response_fields_tags.t option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?attacker:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?attacker_country:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?indicator:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?indicator_type:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?tags:Aggregate_all_response_priorities_item_fields_attacker.t ->
-    ?target_industry:Aggregate_all_response_priorities_item_fields_attacker.t ->
+    ?attacker:Aggregate_response_fields_tags.t ->
+    ?attacker_country:Aggregate_response_fields_tags.t ->
+    ?indicator:Aggregate_response_fields_tags.t ->
+    ?indicator_type:Aggregate_response_fields_tags.t ->
+    ?tags:Aggregate_response_fields_tags.t ->
+    ?target_industry:Aggregate_response_fields_tags.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -309,7 +301,7 @@ module Aggregate_response : sig
   type t = {
     fields : Aggregate_response_fields.t;
         (** One entry per requested field. For [tags], a match counts once for each of its tags, so tag counts can add up to more than [matches.counted]. *)
-    matches : Aggregate_all_response_priorities_item_matches.t;
+    matches : Aggregate_response_matches.t;
   }
 
   val jsont : t Jsont.t
@@ -317,7 +309,7 @@ module Aggregate_response : sig
 
   val make :
     fields:Aggregate_response_fields.t ->
-    matches:Aggregate_all_response_priorities_item_matches.t ->
+    matches:Aggregate_response_matches.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -342,7 +334,7 @@ module Series_response : sig
   type t = {
     days : Series_response_days_item.t list;
         (** Every UTC day overlapping the range, oldest first, including days with no matches. *)
-    interval : string;
+    interval : string;  (** Always ["day"]: [make] sets it. *)
     since : Ptime.t option;  (** Start of the range, inclusive. *)
     total : int;  (** Matches in the range; the sum of [days[].count]. *)
     until : Ptime.t option;  (** End of the range, exclusive. *)
@@ -355,7 +347,6 @@ module Series_response : sig
 
   val make :
     days:Series_response_days_item.t list ->
-    interval:string ->
     ?since:Ptime.t ->
     total:int ->
     ?until:Ptime.t ->

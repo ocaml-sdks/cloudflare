@@ -196,22 +196,19 @@ module Ingest_body : sig
 
 Example: [chat-session-42].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with session_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    messages:Ingest_body_messages_item.t list ->
-    ?session_id:string option ->
-    unit ->
-    t
+    messages:Ingest_body_messages_item.t list -> ?session_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Classification of a memory: 'fact', 'event', 'instruction', or 'task'. *)
-module List_memories_item_type : sig
+module Get_memory_result_type : sig
   type t =
     | Fact
     | Event
@@ -248,7 +245,7 @@ Example: [chat-session-42]. *)
         (** Short, human-readable summary of the memory.
 
 Example: [User prefers dark mode in the dashboard.]. *)
-    type_ : List_memories_item_type.t;
+    type_ : Get_memory_result_type.t;
         (** Classification of a memory: 'fact', 'event', 'instruction', or 'task'.
 
 Example: [fact]. *)
@@ -266,7 +263,7 @@ Example: [2025-09-21T14:30:00Z]. *)
     id:string ->
     ?session_id:string ->
     summary:string ->
-    type_:List_memories_item_type.t ->
+    type_:Get_memory_result_type.t ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -315,7 +312,7 @@ Example: [chat-session-42]. *)
         (** Short, human-readable summary of the memory.
 
 Example: [User prefers dark mode in the dashboard.]. *)
-    type_ : List_memories_item_type.t;
+    type_ : Get_memory_result_type.t;
         (** Classification of a memory: 'fact', 'event', 'instruction', or 'task'.
 
 Example: [fact]. *)
@@ -334,7 +331,7 @@ Example: [2025-09-21T14:30:00Z]. *)
     id:string ->
     ?session_id:string ->
     summary:string ->
-    type_:List_memories_item_type.t ->
+    type_:Get_memory_result_type.t ->
     ?updated_at:Ptime.t ->
     unit ->
     t
@@ -487,13 +484,13 @@ Example: [I prefer dark mode in the dashboard.]. *)
 
 Example: [chat-session-42].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with session_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : content:string -> ?session_id:string option -> unit -> t
+  val make : content:string -> ?session_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -508,13 +505,13 @@ module Summary_body : sig
 
 Example: [chat-session-42].
 
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with session_id = Some None }]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?session_id:string option -> unit -> t
+  val make : ?session_id:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 

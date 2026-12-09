@@ -38,7 +38,7 @@ end
 module New_custom_prompt_topic : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool;
     name : string;
     profile_id : string option;
@@ -49,7 +49,7 @@ module New_custom_prompt_topic : sig
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     enabled:bool ->
     name:string ->
     ?profile_id:string ->
@@ -63,7 +63,7 @@ end
 module Custom_prompt_topic_update : sig
   type t = {
     description : string option option;
-        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. *)
+        (** [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
     enabled : bool;
     name : string;
     topic : string;
@@ -73,7 +73,7 @@ module Custom_prompt_topic_update : sig
   (** JSON codec. *)
 
   val make :
-    ?description:string option ->
+    ?description:string ->
     enabled:bool ->
     name:string ->
     topic:string ->
