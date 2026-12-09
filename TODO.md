@@ -25,7 +25,9 @@ and [graphql-gen](https://github.com/ocaml-sdks/graphql-gen/blob/main/TODO.md).
   specification, but `/` is sent as `%2F`. Check against R2 before
   honouring it, since it changes `api/`.
 - **Host policies** for Cloudflare's endpoints, once the transport has
-  them: HTTP/2 for the REST API, pools of HTTP/1.1 connections for R2.
+  them (an item of
+  [openapi-gen's list](https://github.com/ocaml-sdks/openapi-gen/blob/main/TODO.md)):
+  HTTP/2 for the REST API, pools of HTTP/1.1 connections for R2.
 
 ## Checks
 
