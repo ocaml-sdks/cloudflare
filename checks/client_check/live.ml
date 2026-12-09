@@ -77,6 +77,15 @@ let () =
                 let kv =
                   Cloudflare_kv_lwt.v ~account_id:account.id ~namespace_id:ns.id kv_client
                 in
+                (* A list paged by cursor, followed to its last page. *)
+                let* pages, items =
+                  C.fold_pages kv_client
+                    (fun (pages, items) (p : _ R.page) ->
+                      Lwt.return (pages + 1, items + List.length p.items))
+                    (0, 0)
+                    (Cloudflare_api_kv.Keys.list ~account_id:account.id ~namespace_id:ns.id ~limit:10. ())
+                in
+                Printf.printf "keys in the first namespace, 10 per page: %d items in %d pages\n" items pages;
                 let* page = Cloudflare_kv_lwt.list ~limit:10 kv in
                 Printf.printf
                   "keys in the first namespace (first page of 10): %d, more: %b\n"
