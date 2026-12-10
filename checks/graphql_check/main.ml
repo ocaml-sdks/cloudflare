@@ -30,6 +30,29 @@ let q ~account_tag =
   and+ budget = G.Query.viewer G.Viewer.budget in
   (rows, cost, budget)
 
+(* The requests of KV and R2 each day, in one query: the datasets of
+   gen/graphql.keep beyond the Workers' invocations. *)
+let storage_q ~account_tag =
+  let open Selection in
+  let kv =
+    G.Account.kv_operations_adaptive_groups ~limit:100
+      ~filter:(G.Account_kv_operations_adaptive_groups_filter_input_object.make ~date_geq:since ())
+      (let+ day = G.Account_kv_operations_adaptive_groups.dimensions G.Account_kv_operations_adaptive_groups_dimensions.date
+       and+ n = G.Account_kv_operations_adaptive_groups.sum G.Account_kv_operations_adaptive_groups_sum.requests in
+       (day, n))
+  and r2 =
+    G.Account.r2_operations_adaptive_groups ~limit:100
+      ~filter:(G.Account_r2_operations_adaptive_groups_filter_input_object.make ~date_geq:since ())
+      (let+ day = G.Account_r2_operations_adaptive_groups.dimensions G.Account_r2_operations_adaptive_groups_dimensions.date
+       and+ n = G.Account_r2_operations_adaptive_groups.sum G.Account_r2_operations_adaptive_groups_sum.requests in
+       (day, n))
+  in
+  G.Query.viewer
+    (G.Viewer.accounts
+       ~filter:(G.Account_filter_input_object.make ~account_tag ())
+       (let+ kv = kv and+ r2 = r2 in
+        (kv, r2)))
+
 module H = G.Zone_http_requests1d_groups
 
 let zone_q ~zone_tag =
@@ -80,6 +103,18 @@ let () =
            | Ok (Some _) -> print_endline "zone: several zones?!"
            | Ok None -> print_endline "zone: no viewer"
            | Error e -> Format.printf "zone: %a@." Graphql_select_openapi.pp_failure e)
+     in
+     (* KV and R2. *)
+     let* () =
+       let+ r = Graphql.run client (G.query (storage_q ~account_tag)) in
+       let total l = List.fold_left (fun acc (_, n) -> Int64.add acc (Option.value n ~default:0L)) 0L l in
+       let dated l = List.for_all (fun (d, _) -> d <> None) l in
+       match r with
+       | Ok (Some [ (kv, r2) ]) ->
+           Printf.printf "kv: groups %d, all dated %b, requests > 0 %b; r2: groups %d, all dated %b, requests > 0 %b\n"
+             (List.length kv) (dated kv) (total kv > 0L) (List.length r2) (dated r2) (total r2 > 0L)
+       | Ok _ -> print_endline "kv, r2: no account"
+       | Error e -> Format.printf "kv, r2: %a@." Graphql_select_openapi.pp_failure e
      in
      (* An account that is not the token's: a GraphQL error, not a
         decoding failure. *)

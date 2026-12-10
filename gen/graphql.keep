@@ -1,7 +1,13 @@
 # The part of Cloudflare's GraphQL Analytics API that cloudflare-api.graphql
 # binds (gen/gen-graphql.sh): one type per line, then the fields it keeps.
 # The types that these fields reach are kept whole.
+#
+# Each dataset adds to every program that uses the library, whichever it
+# queries (from 20 to 50 KB natively), mostly for its filter's type. Those
+# of an account match the services of the SDK; a zone's
+# httpRequestsAdaptiveGroups (100 KB) and firewallEventsAdaptiveGroups are
+# left out, for G.op with a document.
 Query viewer cost
 viewer accounts zones budget
-account accountTag workersInvocationsAdaptive
+account accountTag workersInvocationsAdaptive workersSubrequestsAdaptiveGroups kvOperationsAdaptiveGroups kvStorageAdaptiveGroups r2OperationsAdaptiveGroups r2StorageAdaptiveGroups d1AnalyticsAdaptiveGroups d1StorageAdaptiveGroups durableObjectsInvocationsAdaptiveGroups queueMessageOperationsAdaptiveGroups queueBacklogAdaptiveGroups aiInferenceAdaptiveGroups
 zone zoneTag httpRequests1dGroups

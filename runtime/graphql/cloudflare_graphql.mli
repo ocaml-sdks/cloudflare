@@ -11,11 +11,14 @@
     typed query of [Graphql_select], for {!query}. The typed queries use
     one OCaml module for each GraphQL type, generated from Cloudflare's
     schema and included below. The schema has over two thousand types, and
-    this module has those of an account and the invocations of its
-    Workers, and of a zone and its daily HTTP traffic: the types that
-    [gen/graphql.keep] names in the repository, and those they lead to. A
-    query that needs another dataset is written as a document, for {!op},
-    until the list names it.
+    this module has those of an account and of the services that Workers
+    use: the invocations and subrequests of its Workers, the operations
+    and storage of KV, R2 and D1, the invocations of Durable Objects, the
+    messages and backlog of Queues, and the inferences of Workers AI; and
+    those of a zone and its daily HTTP traffic. These are the types that
+    [gen/graphql.keep] names in the repository, and those they lead to.
+    A query that needs another dataset, such as a zone's firewall events,
+    is written as a document, for {!op}.
 
     This function prints how many requests each Worker of an account
     served each day since 1 December 2026, with Lwt:

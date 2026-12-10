@@ -1,0 +1,178 @@
+(** The enum [AccountKvOperationsAdaptiveGroupsOrderBy].
+
+    - [`ActionType_ASC]: actionType ascending
+    - [`ActionType_DESC]: actionType descending
+    - [`Avg_sampleInterval_ASC]: avg(sampleInterval) ascending
+    - [`Avg_sampleInterval_DESC]: avg(sampleInterval) descending
+    - [`ClientType_ASC]: clientType ascending
+    - [`ClientType_DESC]: clientType descending
+    - [`Count_ASC]: count() ascending
+    - [`Count_DESC]: count() descending
+    - [`Date_ASC]: date ascending
+    - [`Date_DESC]: date descending
+    - [`DatetimeFifteenMinutes_ASC]: datetimeFifteenMinutes ascending
+    - [`DatetimeFifteenMinutes_DESC]: datetimeFifteenMinutes descending
+    - [`DatetimeFiveMinutes_ASC]: datetimeFiveMinutes ascending
+    - [`DatetimeFiveMinutes_DESC]: datetimeFiveMinutes descending
+    - [`DatetimeHour_ASC]: datetimeHour ascending
+    - [`DatetimeHour_DESC]: datetimeHour descending
+    - [`DatetimeMinute_ASC]: datetimeMinute ascending
+    - [`DatetimeMinute_DESC]: datetimeMinute descending
+    - [`Datetime_ASC]: datetime ascending
+    - [`Datetime_DESC]: datetime descending
+    - [`Max_latencyMs_ASC]: max(latencyMs) ascending
+    - [`Max_latencyMs_DESC]: max(latencyMs) descending
+    - [`Max_objectBytes_ASC]: max(objectBytes) ascending
+    - [`Max_objectBytes_DESC]: max(objectBytes) descending
+    - [`Min_latencyMs_ASC]: min(latencyMs) ascending
+    - [`Min_latencyMs_DESC]: min(latencyMs) descending
+    - [`Min_objectBytes_ASC]: min(objectBytes) ascending
+    - [`Min_objectBytes_DESC]: min(objectBytes) descending
+    - [`NamespaceDeleted_ASC]: namespaceDeleted ascending
+    - [`NamespaceDeleted_DESC]: namespaceDeleted descending
+    - [`NamespaceId_ASC]: namespaceId ascending
+    - [`NamespaceId_DESC]: namespaceId descending
+    - [`Quantiles_latencyMsP25_ASC]: quantiles(latencyMsP25) ascending
+    - [`Quantiles_latencyMsP25_DESC]: quantiles(latencyMsP25) descending
+    - [`Quantiles_latencyMsP50_ASC]: quantiles(latencyMsP50) ascending
+    - [`Quantiles_latencyMsP50_DESC]: quantiles(latencyMsP50) descending
+    - [`Quantiles_latencyMsP75_ASC]: quantiles(latencyMsP75) ascending
+    - [`Quantiles_latencyMsP75_DESC]: quantiles(latencyMsP75) descending
+    - [`Quantiles_latencyMsP90_ASC]: quantiles(latencyMsP90) ascending
+    - [`Quantiles_latencyMsP90_DESC]: quantiles(latencyMsP90) descending
+    - [`Quantiles_latencyMsP95_ASC]: quantiles(latencyMsP95) ascending
+    - [`Quantiles_latencyMsP95_DESC]: quantiles(latencyMsP95) descending
+    - [`Quantiles_latencyMsP999_ASC]: quantiles(latencyMsP999) ascending
+    - [`Quantiles_latencyMsP999_DESC]: quantiles(latencyMsP999) descending
+    - [`Quantiles_latencyMsP99_ASC]: quantiles(latencyMsP99) ascending
+    - [`Quantiles_latencyMsP99_DESC]: quantiles(latencyMsP99) descending
+    - [`ResponseStatusCode_ASC]: responseStatusCode ascending
+    - [`ResponseStatusCode_DESC]: responseStatusCode descending
+    - [`Result_ASC]: result ascending
+    - [`Result_DESC]: result descending
+    - [`Sum_objectBytes_ASC]: sum(objectBytes) ascending
+    - [`Sum_objectBytes_DESC]: sum(objectBytes) descending
+    - [`Sum_requests_ASC]: sum(requests) ascending
+    - [`Sum_requests_DESC]: sum(requests) descending *)
+
+type t = Types.account_kv_operations_adaptive_groups_order_by
+
+let to_string : t -> string = function
+  | `ActionType_ASC -> "actionType_ASC"
+  | `ActionType_DESC -> "actionType_DESC"
+  | `Avg_sampleInterval_ASC -> "avg_sampleInterval_ASC"
+  | `Avg_sampleInterval_DESC -> "avg_sampleInterval_DESC"
+  | `ClientType_ASC -> "clientType_ASC"
+  | `ClientType_DESC -> "clientType_DESC"
+  | `Count_ASC -> "count_ASC"
+  | `Count_DESC -> "count_DESC"
+  | `Date_ASC -> "date_ASC"
+  | `Date_DESC -> "date_DESC"
+  | `DatetimeFifteenMinutes_ASC -> "datetimeFifteenMinutes_ASC"
+  | `DatetimeFifteenMinutes_DESC -> "datetimeFifteenMinutes_DESC"
+  | `DatetimeFiveMinutes_ASC -> "datetimeFiveMinutes_ASC"
+  | `DatetimeFiveMinutes_DESC -> "datetimeFiveMinutes_DESC"
+  | `DatetimeHour_ASC -> "datetimeHour_ASC"
+  | `DatetimeHour_DESC -> "datetimeHour_DESC"
+  | `DatetimeMinute_ASC -> "datetimeMinute_ASC"
+  | `DatetimeMinute_DESC -> "datetimeMinute_DESC"
+  | `Datetime_ASC -> "datetime_ASC"
+  | `Datetime_DESC -> "datetime_DESC"
+  | `Max_latencyMs_ASC -> "max_latencyMs_ASC"
+  | `Max_latencyMs_DESC -> "max_latencyMs_DESC"
+  | `Max_objectBytes_ASC -> "max_objectBytes_ASC"
+  | `Max_objectBytes_DESC -> "max_objectBytes_DESC"
+  | `Min_latencyMs_ASC -> "min_latencyMs_ASC"
+  | `Min_latencyMs_DESC -> "min_latencyMs_DESC"
+  | `Min_objectBytes_ASC -> "min_objectBytes_ASC"
+  | `Min_objectBytes_DESC -> "min_objectBytes_DESC"
+  | `NamespaceDeleted_ASC -> "namespaceDeleted_ASC"
+  | `NamespaceDeleted_DESC -> "namespaceDeleted_DESC"
+  | `NamespaceId_ASC -> "namespaceId_ASC"
+  | `NamespaceId_DESC -> "namespaceId_DESC"
+  | `Quantiles_latencyMsP25_ASC -> "quantiles_latencyMsP25_ASC"
+  | `Quantiles_latencyMsP25_DESC -> "quantiles_latencyMsP25_DESC"
+  | `Quantiles_latencyMsP50_ASC -> "quantiles_latencyMsP50_ASC"
+  | `Quantiles_latencyMsP50_DESC -> "quantiles_latencyMsP50_DESC"
+  | `Quantiles_latencyMsP75_ASC -> "quantiles_latencyMsP75_ASC"
+  | `Quantiles_latencyMsP75_DESC -> "quantiles_latencyMsP75_DESC"
+  | `Quantiles_latencyMsP90_ASC -> "quantiles_latencyMsP90_ASC"
+  | `Quantiles_latencyMsP90_DESC -> "quantiles_latencyMsP90_DESC"
+  | `Quantiles_latencyMsP95_ASC -> "quantiles_latencyMsP95_ASC"
+  | `Quantiles_latencyMsP95_DESC -> "quantiles_latencyMsP95_DESC"
+  | `Quantiles_latencyMsP999_ASC -> "quantiles_latencyMsP999_ASC"
+  | `Quantiles_latencyMsP999_DESC -> "quantiles_latencyMsP999_DESC"
+  | `Quantiles_latencyMsP99_ASC -> "quantiles_latencyMsP99_ASC"
+  | `Quantiles_latencyMsP99_DESC -> "quantiles_latencyMsP99_DESC"
+  | `ResponseStatusCode_ASC -> "responseStatusCode_ASC"
+  | `ResponseStatusCode_DESC -> "responseStatusCode_DESC"
+  | `Result_ASC -> "result_ASC"
+  | `Result_DESC -> "result_DESC"
+  | `Sum_objectBytes_ASC -> "sum_objectBytes_ASC"
+  | `Sum_objectBytes_DESC -> "sum_objectBytes_DESC"
+  | `Sum_requests_ASC -> "sum_requests_ASC"
+  | `Sum_requests_DESC -> "sum_requests_DESC"
+  | `Unknown s -> s
+
+let of_string : string -> t = function
+  | "actionType_ASC" -> `ActionType_ASC
+  | "actionType_DESC" -> `ActionType_DESC
+  | "avg_sampleInterval_ASC" -> `Avg_sampleInterval_ASC
+  | "avg_sampleInterval_DESC" -> `Avg_sampleInterval_DESC
+  | "clientType_ASC" -> `ClientType_ASC
+  | "clientType_DESC" -> `ClientType_DESC
+  | "count_ASC" -> `Count_ASC
+  | "count_DESC" -> `Count_DESC
+  | "date_ASC" -> `Date_ASC
+  | "date_DESC" -> `Date_DESC
+  | "datetimeFifteenMinutes_ASC" -> `DatetimeFifteenMinutes_ASC
+  | "datetimeFifteenMinutes_DESC" -> `DatetimeFifteenMinutes_DESC
+  | "datetimeFiveMinutes_ASC" -> `DatetimeFiveMinutes_ASC
+  | "datetimeFiveMinutes_DESC" -> `DatetimeFiveMinutes_DESC
+  | "datetimeHour_ASC" -> `DatetimeHour_ASC
+  | "datetimeHour_DESC" -> `DatetimeHour_DESC
+  | "datetimeMinute_ASC" -> `DatetimeMinute_ASC
+  | "datetimeMinute_DESC" -> `DatetimeMinute_DESC
+  | "datetime_ASC" -> `Datetime_ASC
+  | "datetime_DESC" -> `Datetime_DESC
+  | "max_latencyMs_ASC" -> `Max_latencyMs_ASC
+  | "max_latencyMs_DESC" -> `Max_latencyMs_DESC
+  | "max_objectBytes_ASC" -> `Max_objectBytes_ASC
+  | "max_objectBytes_DESC" -> `Max_objectBytes_DESC
+  | "min_latencyMs_ASC" -> `Min_latencyMs_ASC
+  | "min_latencyMs_DESC" -> `Min_latencyMs_DESC
+  | "min_objectBytes_ASC" -> `Min_objectBytes_ASC
+  | "min_objectBytes_DESC" -> `Min_objectBytes_DESC
+  | "namespaceDeleted_ASC" -> `NamespaceDeleted_ASC
+  | "namespaceDeleted_DESC" -> `NamespaceDeleted_DESC
+  | "namespaceId_ASC" -> `NamespaceId_ASC
+  | "namespaceId_DESC" -> `NamespaceId_DESC
+  | "quantiles_latencyMsP25_ASC" -> `Quantiles_latencyMsP25_ASC
+  | "quantiles_latencyMsP25_DESC" -> `Quantiles_latencyMsP25_DESC
+  | "quantiles_latencyMsP50_ASC" -> `Quantiles_latencyMsP50_ASC
+  | "quantiles_latencyMsP50_DESC" -> `Quantiles_latencyMsP50_DESC
+  | "quantiles_latencyMsP75_ASC" -> `Quantiles_latencyMsP75_ASC
+  | "quantiles_latencyMsP75_DESC" -> `Quantiles_latencyMsP75_DESC
+  | "quantiles_latencyMsP90_ASC" -> `Quantiles_latencyMsP90_ASC
+  | "quantiles_latencyMsP90_DESC" -> `Quantiles_latencyMsP90_DESC
+  | "quantiles_latencyMsP95_ASC" -> `Quantiles_latencyMsP95_ASC
+  | "quantiles_latencyMsP95_DESC" -> `Quantiles_latencyMsP95_DESC
+  | "quantiles_latencyMsP999_ASC" -> `Quantiles_latencyMsP999_ASC
+  | "quantiles_latencyMsP999_DESC" -> `Quantiles_latencyMsP999_DESC
+  | "quantiles_latencyMsP99_ASC" -> `Quantiles_latencyMsP99_ASC
+  | "quantiles_latencyMsP99_DESC" -> `Quantiles_latencyMsP99_DESC
+  | "responseStatusCode_ASC" -> `ResponseStatusCode_ASC
+  | "responseStatusCode_DESC" -> `ResponseStatusCode_DESC
+  | "result_ASC" -> `Result_ASC
+  | "result_DESC" -> `Result_DESC
+  | "sum_objectBytes_ASC" -> `Sum_objectBytes_ASC
+  | "sum_objectBytes_DESC" -> `Sum_objectBytes_DESC
+  | "sum_requests_ASC" -> `Sum_requests_ASC
+  | "sum_requests_DESC" -> `Sum_requests_DESC
+  | s -> `Unknown s
+
+let jsont : t Jsont.t =
+  Jsont.rec'
+    (lazy
+      (Jsont.map ~kind:"AccountKvOperationsAdaptiveGroupsOrderBy" ~dec:of_string
+         ~enc:to_string Jsont.string))

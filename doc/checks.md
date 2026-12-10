@@ -77,7 +77,8 @@ started with `cfgen-`.
   2026-12-10 with the generated modules, with a token
   that has Account Analytics: Read and Zone Analytics: Read): the typed
   query of the guide, with the account's cost and budget, then a zone's
-  daily traffic. The documents that graphql-select prints are accepted,
+  daily traffic, and on 2026-12-10 the requests of KV and R2 each day.
+  The documents that graphql-select prints are accepted,
   the invocations and the days of the last week decode, `uint64` values
   arrive as JSON numbers, and an account that the token cannot see gives
   an `authz` error. `test/test_graphql.ml` pins the document and the

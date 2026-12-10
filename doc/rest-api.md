@@ -451,8 +451,10 @@ one for each GraphQL type: `Account_workers_invocations_adaptive` is the
 type `AccountWorkersInvocationsAdaptive`, its fields are functions, and
 an input object, such as a filter, is built with `make`. The schema has
 more than two thousand types, and the library keeps those of an account
-and the invocations of its Workers, and of a zone and its traffic of
-each day (`G.Zone.http_requests1d_groups`), with the types they lead to.
+and of the services that Workers use (the invocations and subrequests
+of Workers, KV, R2, D1, Durable Objects, Queues and Workers AI), and of
+a zone and its traffic of each day (`G.Zone.http_requests1d_groups`),
+with the types they lead to.
 A query that needs another dataset is written as a GraphQL document, and
 goes through `G.op` with a codec for its data.
 
