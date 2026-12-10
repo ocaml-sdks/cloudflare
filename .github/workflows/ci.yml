@@ -154,6 +154,16 @@ jobs:
       # All the packages' dependencies (dune build @install builds them
       # all).
       - run: opam install --deps-only ./*.opam
+      # Binaryen: wasm_of_ocaml needs version 119 or later, and Ubuntu 24.04
+      # has 108. The release goes first in PATH, before the one that
+      # conf-binaryen installs with apt.
+      - run: |
+          v=version_134.a
+          f=binaryen-$v-x86_64-linux.tar.gz
+          curl -fsSL -o "$RUNNER_TEMP/$f" "https://github.com/WebAssembly/binaryen/releases/download/$v/$f"
+          echo "1d36402f83ccef82f7d53ed5cc4a1f55b73b4e9e141e469397cdcdc33d46f6dd  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/binaryen-$v/bin" >> "$GITHUB_PATH"
       # wasm_of_ocaml (its conf-binaryen dependency installs binaryen). Not
       # with --deps-only above, which would only install its dependencies.
       - run: opam install wasm_of_ocaml-compiler
