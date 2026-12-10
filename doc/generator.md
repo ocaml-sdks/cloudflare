@@ -87,8 +87,8 @@ openapi-gen:
 - **Scopes.** When an account-level and a zone-level operation of a group
   have the same name, they get `_account` and `_zone` suffixes.
 
-**Operations without a group.** Of the specification's 3,952
-operations, 273 have no group. 271 of these are account- or
+**Operations without a group.** Of the specification's operations, a
+few hundred have no group. Nearly all of these are account- or
 zone-specific copies of operations that also exist with a combined path,
 `/{account_or_zone}/{account_or_zone_id}/…`. The combined form is
 generated, with an `account_or_zone` argument, so the copies are left
@@ -107,8 +107,8 @@ or the name of an action.
 
 None of the other operations is skipped. An operation that takes either
 a JSON or a multipart body gets two functions, such as `update` and
-`update_multipart`: there are 6 of them, so the generator reports 3,687
-operations.
+`update_multipart`: they are few, and the generator's count of
+operations includes both.
 
 ## The Workers bindings
 
