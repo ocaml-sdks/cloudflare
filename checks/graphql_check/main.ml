@@ -4,14 +4,14 @@
 
 open Graphql_select
 module G = Cloudflare_graphql
-module W = G.Workers_invocations
+module W = G.Account_workers_invocations_adaptive
 module Graphql = Graphql_select_openapi.Make (Cloudflare_lwt.Runner)
 
 let per_day =
   let open Selection in
-  let+ day = W.dimensions W.Dimensions.date
-  and+ script = W.dimensions W.Dimensions.script_name
-  and+ requests = W.sum W.Sum.requests in
+  let+ day = W.dimensions G.Account_workers_invocations_adaptive_dimensions.date
+  and+ script = W.dimensions G.Account_workers_invocations_adaptive_dimensions.script_name
+  and+ requests = W.sum G.Account_workers_invocations_adaptive_sum.requests in
   (day, script, requests)
 
 (* A week ago: the dataset keeps 31 days. *)
@@ -21,26 +21,28 @@ let q ~account_tag =
   let open Selection in
   let+ rows =
     G.Query.viewer
-      (G.Viewer.account ~account_tag
-         (G.Account.workers_invocations ~limit:100
-            ~filter:(W.filter ~date_geq:since ())
-            ~order_by:[ `Date_asc ] per_day))
+      (G.Viewer.accounts
+         ~filter:(G.Account_filter_input_object.make ~account_tag ())
+         (G.Account.workers_invocations_adaptive ~limit:100
+            ~filter:(G.Account_workers_invocations_adaptive_filter_input_object.make ~date_geq:since ())
+            ~order_by:[ `Date_ASC ] per_day))
   and+ cost = G.Query.cost
   and+ budget = G.Query.viewer G.Viewer.budget in
   (rows, cost, budget)
 
-module H = G.Http_requests_1d
+module H = G.Zone_http_requests1d_groups
 
 let zone_q ~zone_tag =
   let open Selection in
   G.Query.viewer
-    (G.Viewer.zone ~zone_tag
-       (G.Zone.http_requests_1d ~limit:10
-          ~filter:(H.filter ~date_geq:since ())
-          ~order_by:[ `Date_asc ]
-          (let+ day = H.dimensions H.Dimensions.date
-           and+ requests = H.sum H.Sum.requests
-           and+ uniques = H.uniq H.Uniq.uniques in
+    (G.Viewer.zones
+       ~filter:(G.Zone_filter_input_object.make ~zone_tag ())
+       (G.Zone.http_requests1d_groups ~limit:10
+          ~filter:(G.Zone_http_requests1d_groups_filter_input_object.make ~date_geq:since ())
+          ~order_by:[ `Date_ASC ]
+          (let+ day = H.dimensions G.Zone_http_requests1d_groups_dimensions.date
+           and+ requests = H.sum G.Zone_http_requests1d_groups_sum.requests
+           and+ uniques = H.uniq G.Zone_http_requests1d_groups_uniq.uniques in
            (day, requests, uniques))))
 
 let () =
@@ -50,14 +52,15 @@ let () =
     (let open Lwt.Syntax in
      let* r = Graphql.run client (G.query (q ~account_tag)) in
      (match r with
-     | Ok (Some (Some rows), cost, budget) ->
+     | Ok (Some [ rows ], cost, budget) ->
          let scripts = List.sort_uniq compare (List.filter_map (fun (_, s, _) -> s) rows) in
          let requests = List.fold_left (fun acc (_, _, n) -> Int64.add acc (Option.value n ~default:0L)) 0L rows in
          let dated = List.for_all (fun (d, _, _) -> d <> None) rows in
          Printf.printf "rows %d, workers %d, requests %Ld, all dated %b, cost > 0 %b, budget %s\n" (List.length rows)
            (List.length scripts) requests dated (cost > 0L)
            (match budget with Some b when b > 0L -> "> 0" | Some _ -> "0" | None -> "none")
-     | Ok (Some None, _, _) -> print_endline "no such account"
+     | Ok (Some [], _, _) -> print_endline "no such account"
+     | Ok (Some _, _, _) -> print_endline "several accounts?!"
      | Ok (None, _, _) -> print_endline "no viewer"
      | Error e -> Format.printf "failure: %a@." Graphql_select_openapi.pp_failure e);
      (* A zone's daily traffic, if CLOUDFLARE_ZONE_ID is set. *)
@@ -67,13 +70,14 @@ let () =
        | Some zone_tag -> (
            let+ r = Graphql.run client (G.query (zone_q ~zone_tag)) in
            match r with
-           | Ok (Some (Some days)) ->
+           | Ok (Some [ days ]) ->
                let requests = List.fold_left (fun acc (_, n, _) -> Int64.add acc (Option.value n ~default:0L)) 0L days in
                let dated = List.for_all (fun (d, _, _) -> d <> None) days in
                let visitors = List.exists (fun (_, _, u) -> match u with Some u -> u > 0L | None -> false) days in
                Printf.printf "zone: days %d, requests %Ld, all dated %b, visitors %b\n" (List.length days) requests dated
                  visitors
-           | Ok (Some None) -> print_endline "zone: no such zone"
+           | Ok (Some []) -> print_endline "zone: no such zone"
+           | Ok (Some _) -> print_endline "zone: several zones?!"
            | Ok None -> print_endline "zone: no viewer"
            | Error e -> Format.printf "zone: %a@." Graphql_select_openapi.pp_failure e)
      in
@@ -81,6 +85,6 @@ let () =
         decoding failure. *)
      let+ r = Graphql.run client (G.query (q ~account_tag:"0000000000000000000000000000000a")) in
      match r with
-     | Ok (Some None, _, _) -> print_endline "other account: none"
+     | Ok (Some [], _, _) -> print_endline "other account: none"
      | Ok _ -> print_endline "other account: data?"
      | Error e -> Format.printf "other account: %a@." Graphql_select_openapi.pp_failure e)

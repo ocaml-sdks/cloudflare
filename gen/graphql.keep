@@ -1,0 +1,7 @@
+# The part of Cloudflare's GraphQL Analytics API that cloudflare-api.graphql
+# binds (gen/gen-graphql.sh): one type per line, then the fields it keeps.
+# The types that these fields reach are kept whole.
+Query viewer cost
+viewer accounts zones budget
+account accountTag workersInvocationsAdaptive
+zone zoneTag httpRequests1dGroups

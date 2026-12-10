@@ -16,11 +16,11 @@ and [graphql-gen](https://github.com/ocaml-sdks/graphql-gen/blob/main/TODO.md).
 
 ## Bindings
 
-- **The Analytics API from graphql-gen.** `cloudflare-api.graphql` has
-  the roots, an account and `workersInvocationsAdaptive`, a zone and
-  `httpRequests1dGroups`, written by hand. graphql-gen, with a keep list,
-  is to write them instead. Its rate limits: 300 queries over 5 minutes
-  per token (a 429), or `budget` errors with account-based limits.
+- **More of the Analytics API.** `gen/graphql.keep` names only
+  `workersInvocationsAdaptive` and `httpRequests1dGroups`. Add the
+  datasets that users ask for most, such as Workers' subrequests, R2 and
+  KV operations, and firewall events, once the size of the generated
+  library is known to stay reasonable.
 - **R2's `object_key`** has `allowReserved` in Cloudflare's
   specification, but `/` is sent as `%2F`. Check against R2 before
   honouring it, since it changes `api/`.

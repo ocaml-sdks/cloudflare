@@ -1,6 +1,7 @@
 ; Cloudflare's GraphQL Analytics API: operations for openapi-gen's runners
-; (graphql-select-openapi), and a few of its types, written by hand.
+; (graphql-select-openapi), and the types of the schema that
+; gen/graphql.keep names, generated in schema/ (gen/gen-graphql.sh).
 (library
  (name cloudflare_graphql)
  (public_name cloudflare-api.graphql)
- (libraries cloudflare_runtime openapi-runtime graphql-select graphql-select-openapi jsont ptime))
+ (libraries cloudflare_graphql_schema cloudflare_runtime openapi-runtime graphql-select graphql-select-openapi jsont ptime))

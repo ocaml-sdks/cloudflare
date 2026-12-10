@@ -73,7 +73,8 @@ started with `cfgen-`.
   `Other` with their `id`: `ech`, `minify`, `mobile_redirect`,
   `pq_keyex` and others.
 - **Dates:** DNS records' `modified_on` decodes as a `Ptime.t`.
-- **GraphQL Analytics** (`checks/graphql_check`, 2026-12-04, with a token
+- **GraphQL Analytics** (`checks/graphql_check`, 2026-12-04, again on
+  2026-12-10 with the generated modules, with a token
   that has Account Analytics: Read and Zone Analytics: Read): the typed
   query of the guide, with the account's cost and budget, then a zone's
   daily traffic. The documents that graphql-select prints are accepted,
