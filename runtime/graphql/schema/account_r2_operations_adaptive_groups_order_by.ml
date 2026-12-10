@@ -1,5 +1,5 @@
 (** The enum [AccountR2OperationsAdaptiveGroupsOrderBy]: [Order.asc c] and
-    [Order.desc c] for each column [c] ({!Graphql_select.Order}). *)
+    [Order.desc c] for each column [c], from the library's [Order]. *)
 
 open Graphql_select
 

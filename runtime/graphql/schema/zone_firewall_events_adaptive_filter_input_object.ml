@@ -5,7 +5,7 @@ open Graphql_select
 type t = Types.zone_firewall_events_adaptive_filter_input_object
 
 (** [make conditions] is the filter of the [conditions] on its columns, such as
-    [Filter.eq c v] ({!Graphql_select.Filter}). *)
+    [Filter.eq c v], from the library's [Filter]. *)
 let make :
     [ `ZoneFirewallEventsAdaptiveFilter_InputObject ] Filter.condition list -> t
     =

@@ -5,7 +5,7 @@ open Graphql_select
 type t = Types.account_r2_storage_adaptive_groups_filter_input_object
 
 (** [make conditions] is the filter of the [conditions] on its columns, such as
-    [Filter.eq c v] ({!Graphql_select.Filter}). *)
+    [Filter.eq c v], from the library's [Filter]. *)
 let make :
     [ `AccountR2StorageAdaptiveGroupsFilter_InputObject ] Filter.condition list ->
     t =
