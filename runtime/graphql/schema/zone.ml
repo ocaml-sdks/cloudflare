@@ -17,8 +17,7 @@ let http_requests1d_groups
           Input.jsont filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[ZoneHttpRequests1dGroupsOrderBy!]"
-          (Jsont.list Zone_http_requests1d_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 

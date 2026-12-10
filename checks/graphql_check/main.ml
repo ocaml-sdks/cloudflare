@@ -24,8 +24,11 @@ let q ~account_tag =
       (G.Viewer.accounts
          ~filter:(G.Account_filter_input_object.make ~account_tag ())
          (G.Account.workers_invocations_adaptive ~limit:100
-            ~filter:(G.Account_workers_invocations_adaptive_filter_input_object.make ~date_geq:since ())
-            ~order_by:[ `Date_ASC ] per_day))
+            ~filter:
+              G.Account_workers_invocations_adaptive_filter_input_object.(
+                make [ G.Filter.geq date since; G.Filter.in_ is_preview [ 0; 1 ] ])
+            ~order_by:[ G.Order.asc G.Account_workers_invocations_adaptive_order_by.date ]
+            per_day))
   and+ cost = G.Query.cost
   and+ budget = G.Query.viewer G.Viewer.budget in
   (rows, cost, budget)
@@ -36,13 +39,13 @@ let storage_q ~account_tag =
   let open Selection in
   let kv =
     G.Account.kv_operations_adaptive_groups ~limit:100
-      ~filter:(G.Account_kv_operations_adaptive_groups_filter_input_object.make ~date_geq:since ())
+      ~filter:G.Account_kv_operations_adaptive_groups_filter_input_object.(make [ G.Filter.geq date since ])
       (let+ day = G.Account_kv_operations_adaptive_groups.dimensions G.Account_kv_operations_adaptive_groups_dimensions.date
        and+ n = G.Account_kv_operations_adaptive_groups.sum G.Account_kv_operations_adaptive_groups_sum.requests in
        (day, n))
   and r2 =
     G.Account.r2_operations_adaptive_groups ~limit:100
-      ~filter:(G.Account_r2_operations_adaptive_groups_filter_input_object.make ~date_geq:since ())
+      ~filter:G.Account_r2_operations_adaptive_groups_filter_input_object.(make [ G.Filter.geq date since ])
       (let+ day = G.Account_r2_operations_adaptive_groups.dimensions G.Account_r2_operations_adaptive_groups_dimensions.date
        and+ n = G.Account_r2_operations_adaptive_groups.sum G.Account_r2_operations_adaptive_groups_sum.requests in
        (day, n))
@@ -61,8 +64,8 @@ let zone_q ~zone_tag =
     (G.Viewer.zones
        ~filter:(G.Zone_filter_input_object.make ~zone_tag ())
        (G.Zone.http_requests1d_groups ~limit:10
-          ~filter:(G.Zone_http_requests1d_groups_filter_input_object.make ~date_geq:since ())
-          ~order_by:[ `Date_ASC ]
+          ~filter:G.Zone_http_requests1d_groups_filter_input_object.(make [ G.Filter.geq date since ])
+          ~order_by:[ G.Order.asc G.Zone_http_requests1d_groups_order_by.date ]
           (let+ day = H.dimensions G.Zone_http_requests1d_groups_dimensions.date
            and+ requests = H.sum G.Zone_http_requests1d_groups_sum.requests
            and+ uniques = H.uniq G.Zone_http_requests1d_groups_uniq.uniques in

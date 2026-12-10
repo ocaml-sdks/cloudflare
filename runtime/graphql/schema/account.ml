@@ -21,8 +21,7 @@ let ai_inference_adaptive_groups
           Input.jsont filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountAiInferenceAdaptiveGroupsOrderBy!]"
-          (Jsont.list Account_ai_inference_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -40,8 +39,7 @@ let d1_analytics_adaptive_groups
           Input.jsont filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountD1AnalyticsAdaptiveGroupsOrderBy!]"
-          (Jsont.list Account_d1_analytics_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -59,8 +57,7 @@ let d1_storage_adaptive_groups
           Input.jsont filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountD1StorageAdaptiveGroupsOrderBy!]"
-          (Jsont.list Account_d1_storage_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -85,9 +82,7 @@ let durable_objects_invocations_adaptive_groups
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy"
           "[AccountDurableObjectsInvocationsAdaptiveGroupsOrderBy!]"
-          (Jsont.list
-             Account_durable_objects_invocations_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -106,8 +101,7 @@ let kv_operations_adaptive_groups
           filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountKvOperationsAdaptiveGroupsOrderBy!]"
-          (Jsont.list Account_kv_operations_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -125,8 +119,7 @@ let kv_storage_adaptive_groups
           Input.jsont filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountKvStorageAdaptiveGroupsOrderBy!]"
-          (Jsont.list Account_kv_storage_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -147,8 +140,7 @@ let queue_backlog_adaptive_groups
           filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountQueueBacklogAdaptiveGroupsOrderBy!]"
-          (Jsont.list Account_queue_backlog_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -172,9 +164,7 @@ let queue_message_operations_adaptive_groups
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy"
           "[AccountQueueMessageOperationsAdaptiveGroupsOrderBy!]"
-          (Jsont.list
-             Account_queue_message_operations_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -193,8 +183,7 @@ let r2_operations_adaptive_groups
           filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountR2OperationsAdaptiveGroupsOrderBy!]"
-          (Jsont.list Account_r2_operations_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -212,8 +201,7 @@ let r2_storage_adaptive_groups
           Input.jsont filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountR2StorageAdaptiveGroupsOrderBy!]"
-          (Jsont.list Account_r2_storage_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -232,8 +220,7 @@ let workers_invocations_adaptive
           filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountWorkersInvocationsAdaptiveOrderBy!]"
-          (Jsont.list Account_workers_invocations_adaptive_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel
 
@@ -254,7 +241,6 @@ let workers_subrequests_adaptive_groups
           Input.jsont filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountWorkersSubrequestsAdaptiveGroupsOrderBy!]"
-          (Jsont.list Account_workers_subrequests_adaptive_groups_order_by.jsont)
-          order_by;
+          (Jsont.list Order.jsont) order_by;
       ]
     sel

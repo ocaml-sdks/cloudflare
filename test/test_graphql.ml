@@ -22,8 +22,9 @@ let q =
       (G.Viewer.accounts
          ~filter:(G.Account_filter_input_object.make ~account_tag:"ACCOUNT" ())
          (G.Account.workers_invocations_adaptive ~limit:100
-            ~filter:(G.Account_workers_invocations_adaptive_filter_input_object.make ~date_geq:(2026, 12, 1) ())
-            ~order_by:[ `Date_ASC ] per_day))
+            ~filter:G.Account_workers_invocations_adaptive_filter_input_object.(make [ G.Filter.geq date (2026, 12, 1) ])
+            ~order_by:[ G.Order.asc G.Account_workers_invocations_adaptive_order_by.date ]
+            per_day))
   and+ cost = G.Query.cost in
   (rows, cost)
 
@@ -54,8 +55,10 @@ let zone_q =
     (G.Viewer.zones
        ~filter:(G.Zone_filter_input_object.make ~zone_tag:"ZONE" ())
        (G.Zone.http_requests1d_groups ~limit:7
-          ~filter:(G.Zone_http_requests1d_groups_filter_input_object.make ~date_geq:(2026, 11, 27) ~date_leq:(2026, 12, 3) ())
-          ~order_by:[ `Sum_requests_DESC ]
+          ~filter:
+            G.Zone_http_requests1d_groups_filter_input_object.(
+              make [ G.Filter.geq date (2026, 11, 27); G.Filter.leq date (2026, 12, 3) ])
+          ~order_by:[ G.Order.desc G.Zone_http_requests1d_groups_order_by.sum_requests ]
           (let+ day = H.dimensions G.Zone_http_requests1d_groups_dimensions.date
            and+ requests = H.sum G.Zone_http_requests1d_groups_sum.requests
            and+ cached = H.sum G.Zone_http_requests1d_groups_sum.cached_requests

@@ -416,9 +416,11 @@ let requests_per_day ~account_tag =
        ~filter:(G.Account_filter_input_object.make ~account_tag ())
        (G.Account.workers_invocations_adaptive ~limit:100
           ~filter:
-            (G.Account_workers_invocations_adaptive_filter_input_object.make
-               ~date_geq:(2026, 12, 1) ())
-          ~order_by:[ `Date_ASC ] per_day))
+            G.Account_workers_invocations_adaptive_filter_input_object.(
+              make [ G.Filter.geq date (2026, 12, 1) ])
+          ~order_by:
+            [ G.Order.asc G.Account_workers_invocations_adaptive_order_by.date ]
+          per_day))
 
 let print_requests ~account_tag =
   let client = Cloudflare_lwt.Client.from_env () in
@@ -449,7 +451,14 @@ permission or an account that the token cannot see, comes back as
 `Cloudflare_graphql`'s modules are generated from Cloudflare's schema,
 one for each GraphQL type: `Account_workers_invocations_adaptive` is the
 type `AccountWorkersInvocationsAdaptive`, its fields are functions, and
-an input object, such as a filter, is built with `make`. The schema has
+an input object is built with `make`. A dataset's filter is the
+exception: its module has a value for each column, such as `date`, and
+its `make` takes a list of conditions on them, `G.Filter.geq date d`,
+`G.Filter.in_ script_name l`, and so on. A column's type says which
+conditions it allows, so `G.Filter.like` applies to a column of strings
+only, and `G.Filter.or_` and `G.Filter.and_` combine lists of them. A
+dataset's order has a value for each column too, which `G.Order.asc`
+and `G.Order.desc` take. The schema has
 more than two thousand types, and the library keeps those of an account
 and of the services that Workers use (the invocations and subrequests
 of Workers, KV, R2, D1, Durable Objects, Queues and Workers AI), and of

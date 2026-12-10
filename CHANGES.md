@@ -56,7 +56,10 @@ Workers written in OCaml.
   invocations and subrequests, KV, R2, D1, Durable Objects, Queues and
   Workers AI), a zone and its daily HTTP traffic.
   `gen/gen-graphql.sh` fetches the schema with a token and writes them
-  again; the schema itself is not kept in the repository.
+  again; the schema itself is not kept in the repository. A dataset's
+  filter and order have a value for each column, which `G.Filter` and
+  `G.Order` take: `make [ G.Filter.geq date d ]`, `G.Order.desc
+  sum_requests`.
 - Cloudflare's retry rules treat the GraphQL API's `budget` errors as
   rate limits.
 
