@@ -17,11 +17,10 @@ and [graphql-gen](https://github.com/ocaml-sdks/graphql-gen/blob/main/TODO.md).
 ## Bindings
 
 - **More of the Analytics API.** `gen/graphql.keep` names an account's
-  datasets for the SDK's services, and a zone's daily traffic. A zone's
-  `httpRequestsAdaptiveGroups` and `firewallEventsAdaptiveGroups` were
-  left out when each dataset cost every program 20 to 50 KB; with
-  filters and orders as columns, a dataset that a program does not query
-  costs it a few KB.
+  datasets for the SDK's services, and a zone's traffic and firewall
+  events. A dataset that a program does not query costs it a few KB, but
+  the whole schema takes minutes to build: a package of its own,
+  `cloudflare-api.graphql-full`, would offer it to those who want it.
 - **R2's `object_key`** has `allowReserved` in Cloudflare's
   specification, but `/` is sent as `%2F`. Check against R2 before
   honouring it, since it changes `api/`.

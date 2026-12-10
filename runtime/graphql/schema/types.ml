@@ -83,6 +83,10 @@ type account_workers_subrequests_adaptive_groups_quantiles
 type account_workers_subrequests_adaptive_groups_sum
 type account_workers_subrequests_adaptive_groups_sum_confidence
 type confidence
+type zone_firewall_events_adaptive
+type zone_firewall_events_adaptive_firewall_for_ai_custom_topic_categories_elem
+type zone_firewall_events_adaptive_ja4_signals_elem
+type zone_firewall_events_adaptive_metadata_elem
 type zone_http_requests1d_groups
 type zone_http_requests1d_groups_avg
 type zone_http_requests1d_groups_browser_map_elem
@@ -98,6 +102,14 @@ type zone_http_requests1d_groups_response_status_map_elem
 type zone_http_requests1d_groups_sum
 type zone_http_requests1d_groups_threat_pathing_map_elem
 type zone_http_requests1d_groups_uniq
+type zone_http_requests_adaptive_groups
+type zone_http_requests_adaptive_groups_avg
+type zone_http_requests_adaptive_groups_confidence
+type zone_http_requests_adaptive_groups_dimensions
+type zone_http_requests_adaptive_groups_quantiles
+type zone_http_requests_adaptive_groups_ratio
+type zone_http_requests_adaptive_groups_sum
+type zone_http_requests_adaptive_groups_sum_confidence
 type account
 type viewer
 type zone
@@ -141,8 +153,14 @@ type account_workers_invocations_adaptive_order_by =
 type account_workers_subrequests_adaptive_groups_order_by =
   [ `AccountWorkersSubrequestsAdaptiveGroupsOrderBy ] Graphql_select.Order.t
 
+type zone_firewall_events_adaptive_order_by =
+  [ `ZoneFirewallEventsAdaptiveOrderBy ] Graphql_select.Order.t
+
 type zone_http_requests1d_groups_order_by =
   [ `ZoneHttpRequests1dGroupsOrderBy ] Graphql_select.Order.t
+
+type zone_http_requests_adaptive_groups_order_by =
+  [ `ZoneHttpRequestsAdaptiveGroupsOrderBy ] Graphql_select.Order.t
 
 (* Input objects. *)
 
@@ -195,5 +213,11 @@ type account_workers_subrequests_adaptive_groups_filter_input_object =
 type zone_filter_input_object =
   [ `ZoneFilter_InputObject ] Graphql_select.Input.t
 
+type zone_firewall_events_adaptive_filter_input_object =
+  [ `ZoneFirewallEventsAdaptiveFilter_InputObject ] Graphql_select.Input.t
+
 type zone_http_requests1d_groups_filter_input_object =
   [ `ZoneHttpRequests1dGroupsFilter_InputObject ] Graphql_select.Input.t
+
+type zone_http_requests_adaptive_groups_filter_input_object =
+  [ `ZoneHttpRequestsAdaptiveGroupsFilter_InputObject ] Graphql_select.Input.t

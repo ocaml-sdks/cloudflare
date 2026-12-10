@@ -78,7 +78,9 @@ started with `cfgen-`.
   that has Account Analytics: Read and Zone Analytics: Read): the typed
   query of the guide, with the account's cost and budget, then a zone's
   daily traffic, and on 2026-12-10 the requests of KV and R2 each day,
-  then filters and orders as columns, with an `isPreview_in` in base64.
+  then filters and orders as columns, with an `isPreview_in` in base64,
+  and a zone's requests of the last day by status and its firewall's
+  events.
   The documents that graphql-select prints are accepted,
   the invocations and the days of the last week decode, `uint64` values
   arrive as JSON numbers, and an account that the token cannot see gives

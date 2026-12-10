@@ -54,7 +54,8 @@ Workers written in OCaml.
   `gen/graphql.keep` names and those they lead to: the roots, an account
   and the datasets of the services that Workers use (Workers'
   invocations and subrequests, KV, R2, D1, Durable Objects, Queues and
-  Workers AI), a zone and its daily HTTP traffic.
+  Workers AI), a zone, its HTTP traffic by day and in detail, and its
+  firewall's events.
   `gen/gen-graphql.sh` fetches the schema with a token and writes them
   again; the schema itself is not kept in the repository. A dataset's
   filter and order have a value for each column, which `G.Filter` and

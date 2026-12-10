@@ -462,8 +462,9 @@ and `G.Order.desc` take. The schema has
 more than two thousand types, and the library keeps those of an account
 and of the services that Workers use (the invocations and subrequests
 of Workers, KV, R2, D1, Durable Objects, Queues and Workers AI), and of
-a zone and its traffic of each day (`G.Zone.http_requests1d_groups`),
-with the types they lead to.
+a zone, its traffic of each day (`G.Zone.http_requests1d_groups`) and in
+detail (`G.Zone.http_requests_adaptive_groups`), and its firewall's
+events (`G.Zone.firewall_events_adaptive`), with the types they lead to.
 A query that needs another dataset is written as a GraphQL document, and
 goes through `G.op` with a codec for its data.
 

@@ -1,6 +1,7 @@
 (* The example of Cloudflare_graphql's documentation, run live; prints how
    many rows, Workers and requests came back, and the cost and budget; then
-   how many days and requests a zone's daily traffic has. *)
+   how many days and requests a zone's daily traffic has, its requests of
+   the last day by status, and its firewall's events. *)
 
 open Graphql_select
 module G = Cloudflare_graphql
@@ -71,6 +72,35 @@ let zone_q ~zone_tag =
            and+ uniques = H.uniq G.Zone_http_requests1d_groups_uniq.uniques in
            (day, requests, uniques))))
 
+(* The zone's traffic of the last day by status, the most frequent first,
+   and its firewall's events: the adaptive datasets, which cover a day at
+   most on some plans. *)
+let day_ago = Option.get (Ptime.of_float_s (Unix.gettimeofday () -. 86400. +. 60.))
+
+module A = G.Zone_http_requests_adaptive_groups
+module E = G.Zone_firewall_events_adaptive
+
+let zone_detail_q ~zone_tag =
+  let open Selection in
+  G.Query.viewer
+    (G.Viewer.zones
+       ~filter:(G.Zone_filter_input_object.make ~zone_tag ())
+       (let+ statuses =
+          G.Zone.http_requests_adaptive_groups ~limit:10
+            ~filter:G.Zone_http_requests_adaptive_groups_filter_input_object.(make [ G.Filter.geq datetime day_ago ])
+            ~order_by:[ G.Order.desc G.Zone_http_requests_adaptive_groups_order_by.count ]
+            (let+ status = A.dimensions G.Zone_http_requests_adaptive_groups_dimensions.edge_response_status
+             and+ count = A.count in
+             (status, count))
+        and+ events =
+          G.Zone.firewall_events_adaptive ~limit:10
+            ~filter:G.Zone_firewall_events_adaptive_filter_input_object.(make [ G.Filter.geq datetime day_ago ])
+            ~order_by:[ G.Order.desc G.Zone_firewall_events_adaptive_order_by.datetime ]
+            (let+ action = E.action and+ at = E.datetime in
+             (action, at))
+        in
+        (statuses, events)))
+
 let () =
   let account_tag = Sys.getenv "CLOUDFLARE_ACCOUNT_ID" in
   let client = Cloudflare_lwt.Client.from_env () in
@@ -106,6 +136,22 @@ let () =
            | Ok (Some _) -> print_endline "zone: several zones?!"
            | Ok None -> print_endline "zone: no viewer"
            | Error e -> Format.printf "zone: %a@." Graphql_select_openapi.pp_failure e)
+     in
+     let* () =
+       match Sys.getenv_opt "CLOUDFLARE_ZONE_ID" with
+       | None -> Lwt.return_unit
+       | Some zone_tag -> (
+           let+ r = Graphql.run client (G.query (zone_detail_q ~zone_tag)) in
+           match r with
+           | Ok (Some [ (statuses, events) ]) ->
+               let counts = List.map snd statuses in
+               Printf.printf "zone, last day: statuses %d, most frequent first %b; firewall events %d, recent %b\n"
+                 (List.length statuses)
+                 (List.sort (fun a b -> compare b a) counts = counts)
+                 (List.length events)
+                 (List.for_all (fun (_, at) -> Ptime.is_later at ~than:day_ago || Ptime.equal at day_ago) events)
+           | Ok _ -> print_endline "zone, last day: no zone"
+           | Error e -> Format.printf "zone, last day: %a@." Graphql_select_openapi.pp_failure e)
      in
      (* KV and R2. *)
      let* () =
