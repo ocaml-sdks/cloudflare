@@ -26,10 +26,12 @@ and [graphql-gen](https://github.com/ocaml-sdks/graphql-gen/blob/main/TODO.md).
 - **R2's `object_key`** has `allowReserved` in Cloudflare's
   specification, but `/` is sent as `%2F`. Check against R2 before
   honouring it, since it changes `api/`.
-- **Host policies** for Cloudflare's endpoints, once the transport has
-  them (an item of
-  [openapi-gen's list](https://github.com/ocaml-sdks/openapi-gen/blob/main/TODO.md)):
-  HTTP/2 for the REST API, pools of HTTP/1.1 connections for R2.
+- **A cap on the connections to R2's S3 endpoint**, once the transport
+  has one (an item of
+  [openapi-gen's list](https://github.com/ocaml-sdks/openapi-gen/blob/main/TODO.md)),
+  if the SDK ever talks to that endpoint: today R2's objects go through
+  the REST API. The HTTP versions need nothing: libcurl negotiates
+  HTTP/2 with the REST API and HTTP/1.1 with R2's S3 endpoint, by ALPN.
 
 ## Checks
 
