@@ -1,7 +1,8 @@
 (* The example of Cloudflare_graphql's documentation, run live; prints how
    many rows, Workers and requests came back, and the cost and budget; then
    how many days and requests a zone's daily traffic has, its requests of
-   the last day by status, and its firewall's events. *)
+   the last day by status, and its firewall's events; then how many rows
+   each of the other datasets gives since yesterday. *)
 
 open Graphql_select
 module G = Cloudflare_graphql
@@ -101,6 +102,111 @@ let zone_detail_q ~zone_tag =
         in
         (statuses, events)))
 
+(* The other datasets of gen/graphql.keep, for the SDK's services: each
+   asked for its rows since yesterday, in a query of its own, so that a
+   dataset that the account's plan or the token does not give fails
+   alone. Prints for how many days each has rows, or why none. *)
+let yesterday = Ptime.to_date (Option.get (Ptime.of_float_s (Unix.gettimeofday () -. 86400.)))
+
+(* How many days a dataset has rows for: its rows grouped by their date.
+   A selection without any of the dataset's fields, such as [__typename]
+   alone, gives no rows at all. *)
+let days dataset date = Selection.map List.length (dataset date)
+
+let account_datasets =
+  [
+    ( "d1_queries_adaptive_groups",
+      days (G.Account.d1_queries_adaptive_groups ~limit:100 ~filter:G.Account_d1_queries_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_d1_queries_adaptive_groups.(dimensions G.Account_d1_queries_adaptive_groups_dimensions.date) );
+    ( "durable_objects_periodic_groups",
+      days (G.Account.durable_objects_periodic_groups ~limit:100 ~filter:G.Account_durable_objects_periodic_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_durable_objects_periodic_groups.(dimensions G.Account_durable_objects_periodic_groups_dimensions.date) );
+    ( "durable_objects_storage_groups",
+      days (G.Account.durable_objects_storage_groups ~limit:100 ~filter:G.Account_durable_objects_storage_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_durable_objects_storage_groups.(dimensions G.Account_durable_objects_storage_groups_dimensions.date) );
+    ( "durable_objects_sql_storage_groups",
+      days (G.Account.durable_objects_sql_storage_groups ~limit:100 ~filter:G.Account_durable_objects_sql_storage_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_durable_objects_sql_storage_groups.(dimensions G.Account_durable_objects_sql_storage_groups_dimensions.date) );
+    ( "queue_consumer_metrics_adaptive_groups",
+      days (G.Account.queue_consumer_metrics_adaptive_groups ~limit:100 ~filter:G.Account_queue_consumer_metrics_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_queue_consumer_metrics_adaptive_groups.(dimensions G.Account_queue_consumer_metrics_adaptive_groups_dimensions.date) );
+    ( "workflows_adaptive_groups",
+      days (G.Account.workflows_adaptive_groups ~limit:100 ~filter:G.Account_workflows_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_workflows_adaptive_groups.(dimensions G.Account_workflows_adaptive_groups_dimensions.date) );
+    ( "hyperdrive_queries_adaptive_groups",
+      days (G.Account.hyperdrive_queries_adaptive_groups ~limit:100 ~filter:G.Account_hyperdrive_queries_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_hyperdrive_queries_adaptive_groups.(dimensions G.Account_hyperdrive_queries_adaptive_groups_dimensions.date) );
+    ( "vectorize_v2_queries_adaptive_groups",
+      days (G.Account.vectorize_v2_queries_adaptive_groups ~limit:100 ~filter:G.Account_vectorize_v2_queries_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_vectorize_v2_queries_adaptive_groups.(dimensions G.Account_vectorize_v2_queries_adaptive_groups_dimensions.date) );
+    ( "vectorize_v2_storage_adaptive_groups",
+      days (G.Account.vectorize_v2_storage_adaptive_groups ~limit:100 ~filter:G.Account_vectorize_v2_storage_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_vectorize_v2_storage_adaptive_groups.(dimensions G.Account_vectorize_v2_storage_adaptive_groups_dimensions.date) );
+    ( "workers_analytics_engine_adaptive_groups",
+      days (G.Account.workers_analytics_engine_adaptive_groups ~limit:100 ~filter:G.Account_workers_analytics_engine_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_workers_analytics_engine_adaptive_groups.(dimensions G.Account_workers_analytics_engine_adaptive_groups_dimensions.date) );
+    ( "containers_metrics_adaptive_groups",
+      days (G.Account.containers_metrics_adaptive_groups ~limit:100 ~filter:G.Account_containers_metrics_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_containers_metrics_adaptive_groups.(dimensions G.Account_containers_metrics_adaptive_groups_dimensions.date) );
+    ( "email_sending_adaptive_groups",
+      days (G.Account.email_sending_adaptive_groups ~limit:100 ~filter:G.Account_email_sending_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_email_sending_adaptive_groups.(dimensions G.Account_email_sending_adaptive_groups_dimensions.date) );
+    ( "browser_rendering_api_adaptive_groups",
+      days (G.Account.browser_rendering_api_adaptive_groups ~limit:100 ~filter:G.Account_browser_rendering_api_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_browser_rendering_api_adaptive_groups.(dimensions G.Account_browser_rendering_api_adaptive_groups_dimensions.date) );
+    ( "images_requests_adaptive_groups",
+      days (G.Account.images_requests_adaptive_groups ~limit:100 ~filter:G.Account_images_requests_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Account_images_requests_adaptive_groups.(dimensions G.Account_images_requests_adaptive_groups_dimensions.date) );
+  ]
+
+let zone_datasets =
+  [
+    ( "http_requests1h_groups",
+      days (G.Zone.http_requests1h_groups ~limit:100 ~filter:G.Zone_http_requests1h_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Zone_http_requests1h_groups.(dimensions G.Zone_http_requests1h_groups_dimensions.date) );
+    ( "dns_analytics_adaptive_groups",
+      days (G.Zone.dns_analytics_adaptive_groups ~limit:100 ~filter:G.Zone_dns_analytics_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Zone_dns_analytics_adaptive_groups.(dimensions G.Zone_dns_analytics_adaptive_groups_dimensions.date) );
+    ( "email_routing_adaptive_groups",
+      days (G.Zone.email_routing_adaptive_groups ~limit:100 ~filter:G.Zone_email_routing_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Zone_email_routing_adaptive_groups.(dimensions G.Zone_email_routing_adaptive_groups_dimensions.date) );
+    ( "workers_zone_invocations_adaptive_groups",
+      days (G.Zone.workers_zone_invocations_adaptive_groups ~limit:100 ~filter:G.Zone_workers_zone_invocations_adaptive_groups_filter_input_object.(make [ G.Filter.geq date yesterday ]))
+        G.Zone_workers_zone_invocations_adaptive_groups.(dimensions G.Zone_workers_zone_invocations_adaptive_groups_dimensions.date) );
+  ]
+
+let datasets client ~account_tag ~zone_tag =
+  let open Lwt.Syntax in
+  let show name r =
+    match r with
+    | Ok (Some [ n ]) -> Printf.printf "  %-42s rows on %d of the days\n" name n
+    | Ok _ -> Printf.printf "  %-42s no account or zone\n" name
+    | Error e -> Format.printf "  %-42s %a@." name Graphql_select_openapi.pp_failure e
+  in
+  print_endline "datasets, since yesterday:";
+  let* () =
+    Lwt_list.iter_s
+      (fun (name, count) ->
+        let+ r =
+          Graphql.run client
+            (G.query
+               (G.Query.viewer (G.Viewer.accounts ~filter:(G.Account_filter_input_object.make ~account_tag ()) count)))
+        in
+        show name r)
+      account_datasets
+  in
+  match zone_tag with
+  | None -> Lwt.return_unit
+  | Some zone_tag ->
+      Lwt_list.iter_s
+        (fun (name, count) ->
+          let+ r =
+            Graphql.run client
+              (G.query (G.Query.viewer (G.Viewer.zones ~filter:(G.Zone_filter_input_object.make ~zone_tag ()) count)))
+          in
+          show name r)
+        zone_datasets
+
 let () =
   let account_tag = Sys.getenv "CLOUDFLARE_ACCOUNT_ID" in
   let client = Cloudflare_lwt.Client.from_env () in
@@ -165,6 +271,7 @@ let () =
        | Ok _ -> print_endline "kv, r2: no account"
        | Error e -> Format.printf "kv, r2: %a@." Graphql_select_openapi.pp_failure e
      in
+     let* () = datasets client ~account_tag ~zone_tag:(Sys.getenv_opt "CLOUDFLARE_ZONE_ID") in
      (* An account that is not the token's: a GraphQL error, not a
         decoding failure. *)
      let+ r = Graphql.run client (G.query (q ~account_tag:"0000000000000000000000000000000a")) in

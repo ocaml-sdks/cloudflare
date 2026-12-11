@@ -460,13 +460,20 @@ only, and `G.Filter.or_` and `G.Filter.and_` combine lists of them. A
 dataset's order has a value for each column too, which `G.Order.asc`
 and `G.Order.desc` take. The schema has
 more than two thousand types, and the library keeps those of an account
-and of the services that Workers use (the invocations and subrequests
-of Workers, KV, R2, D1, Durable Objects, Queues and Workers AI), and of
-a zone, its traffic of each day (`G.Zone.http_requests1d_groups`) and in
-detail (`G.Zone.http_requests_adaptive_groups`), and its firewall's
-events (`G.Zone.firewall_events_adaptive`), with the types they lead to.
-A query that needs another dataset is written as a GraphQL document, and
-goes through `G.op` with a codec for its data.
+and of the services that the SDK binds (the invocations and subrequests
+of Workers, KV, R2, D1, Durable Objects, Queues, Workers AI, Workflows,
+Hyperdrive, Vectorize, Analytics Engine, Containers, Email, Browser
+Rendering and Images), and of a zone, its traffic of each day
+(`G.Zone.http_requests1d_groups`), each hour and in detail
+(`G.Zone.http_requests_adaptive_groups`), its firewall's events
+(`G.Zone.firewall_events_adaptive`), its DNS queries, its routed email
+and its Workers' invocations, with the types they lead to. A query that
+needs another dataset is written as a GraphQL document, and goes
+through `G.op` with a codec for its data.
+
+A query must select at least one of a dataset's fields, such as a
+dimension: Cloudflare gives no rows to a selection of `__typename`
+alone, even when the dataset has some.
 
 Cloudflare allows 300 GraphQL queries over five minutes for each token.
 A query beyond that gets a 429, which the runners retry with backoff, as

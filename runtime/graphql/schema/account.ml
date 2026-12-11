@@ -25,6 +25,49 @@ let ai_inference_adaptive_groups
       ]
     sel
 
+(** Aggregated Browser Run API events with adaptive sampling *)
+let browser_rendering_api_adaptive_groups
+    ~(filter :
+       Types.account_browser_rendering_api_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel :
+      ('a, Types.account_browser_rendering_api_adaptive_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "browserRenderingApiAdaptiveGroups"
+    "AccountBrowserRenderingApiAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountBrowserRenderingApiAdaptiveGroupsFilter_InputObject!"
+          Input.jsont filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountBrowserRenderingApiAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Metrics for Cloudchamber applications and deployments *)
+let containers_metrics_adaptive_groups
+    ~(filter :
+       Types.account_containers_metrics_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel : ('a, Types.account_containers_metrics_adaptive_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "containersMetricsAdaptiveGroups"
+    "AccountContainersMetricsAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountContainersMetricsAdaptiveGroupsFilter_InputObject!"
+          Input.jsont filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountContainersMetricsAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
 (** Aggregated D1 analytics with adaptive sampling *)
 let d1_analytics_adaptive_groups
     ~(filter : Types.account_d1_analytics_adaptive_groups_filter_input_object)
@@ -39,6 +82,24 @@ let d1_analytics_adaptive_groups
           Input.jsont filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountD1AnalyticsAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** D1 query metrics with adaptive sampling *)
+let d1_queries_adaptive_groups
+    ~(filter : Types.account_d1_queries_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel : ('a, Types.account_d1_queries_adaptive_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "d1QueriesAdaptiveGroups" "AccountD1QueriesAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter" "AccountD1QueriesAdaptiveGroupsFilter_InputObject!"
+          Input.jsont filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountD1QueriesAdaptiveGroupsOrderBy!]"
           (Jsont.list Order.jsont) order_by;
       ]
     sel
@@ -82,6 +143,127 @@ let durable_objects_invocations_adaptive_groups
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy"
           "[AccountDurableObjectsInvocationsAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Durable Objects periodic metrics *)
+let durable_objects_periodic_groups
+    ~(filter :
+       Types.account_durable_objects_periodic_groups_filter_input_object) ~limit
+    ?order_by
+    (sel : ('a, Types.account_durable_objects_periodic_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "durableObjectsPeriodicGroups" "AccountDurableObjectsPeriodicGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountDurableObjectsPeriodicGroupsFilter_InputObject!" Input.jsont
+          filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountDurableObjectsPeriodicGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Storage metrics for SQL-backed Durable Objects. *)
+let durable_objects_sql_storage_groups
+    ~(filter :
+       Types.account_durable_objects_sql_storage_groups_filter_input_object)
+    ~limit ?order_by
+    (sel : ('a, Types.account_durable_objects_sql_storage_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "durableObjectsSqlStorageGroups"
+    "AccountDurableObjectsSqlStorageGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountDurableObjectsSqlStorageGroupsFilter_InputObject!" Input.jsont
+          filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountDurableObjectsSqlStorageGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Durable Objects storage metrics *)
+let durable_objects_storage_groups
+    ~(filter : Types.account_durable_objects_storage_groups_filter_input_object)
+    ~limit ?order_by
+    (sel : ('a, Types.account_durable_objects_storage_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "durableObjectsStorageGroups" "AccountDurableObjectsStorageGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountDurableObjectsStorageGroupsFilter_InputObject!" Input.jsont
+          filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountDurableObjectsStorageGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Aggregated email sending logs for all zones in an account, with adaptive
+    sampling *)
+let email_sending_adaptive_groups
+    ~(filter : Types.account_email_sending_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel : ('a, Types.account_email_sending_adaptive_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "emailSendingAdaptiveGroups" "AccountEmailSendingAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountEmailSendingAdaptiveGroupsFilter_InputObject!" Input.jsont
+          filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountEmailSendingAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Hyperdrive query events with adaptive sampling. *)
+let hyperdrive_queries_adaptive_groups
+    ~(filter :
+       Types.account_hyperdrive_queries_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel : ('a, Types.account_hyperdrive_queries_adaptive_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "hyperdriveQueriesAdaptiveGroups"
+    "AccountHyperdriveQueriesAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountHyperdriveQueriesAdaptiveGroupsFilter_InputObject!"
+          Input.jsont filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountHyperdriveQueriesAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** A high-level summary of Cloudflare Images served to end users. *)
+let images_requests_adaptive_groups
+    ~(filter :
+       Types.account_images_requests_adaptive_groups_filter_input_object) ~limit
+    ?order_by
+    (sel : ('a, Types.account_images_requests_adaptive_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "imagesRequestsAdaptiveGroups" "AccountImagesRequestsAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountImagesRequestsAdaptiveGroupsFilter_InputObject!" Input.jsont
+          filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountImagesRequestsAdaptiveGroupsOrderBy!]"
           (Jsont.list Order.jsont) order_by;
       ]
     sel
@@ -140,6 +322,30 @@ let queue_backlog_adaptive_groups
           filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountQueueBacklogAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Beta. Queue consumer metrics with adaptive sampling. Inactive queues will
+    not return data. *)
+let queue_consumer_metrics_adaptive_groups
+    ~(filter :
+       Types.account_queue_consumer_metrics_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel :
+      ('a, Types.account_queue_consumer_metrics_adaptive_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "queueConsumerMetricsAdaptiveGroups"
+    "AccountQueueConsumerMetricsAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountQueueConsumerMetricsAdaptiveGroupsFilter_InputObject!"
+          Input.jsont filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy"
+          "[AccountQueueConsumerMetricsAdaptiveGroupsOrderBy!]"
           (Jsont.list Order.jsont) order_by;
       ]
     sel
@@ -205,6 +411,72 @@ let r2_storage_adaptive_groups
       ]
     sel
 
+(** Vectorize queries with adaptive sampling *)
+let vectorize_v2_queries_adaptive_groups
+    ~(filter :
+       Types.account_vectorize_v2_queries_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel : ('a, Types.account_vectorize_v2_queries_adaptive_groups) Selection.t)
+    : ('a list, t) Selection.t =
+  Field.obj "vectorizeV2QueriesAdaptiveGroups"
+    "AccountVectorizeV2QueriesAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountVectorizeV2QueriesAdaptiveGroupsFilter_InputObject!"
+          Input.jsont filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountVectorizeV2QueriesAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Vectorize storage with adaptive sampling *)
+let vectorize_v2_storage_adaptive_groups
+    ~(filter :
+       Types.account_vectorize_v2_storage_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel : ('a, Types.account_vectorize_v2_storage_adaptive_groups) Selection.t)
+    : ('a list, t) Selection.t =
+  Field.obj "vectorizeV2StorageAdaptiveGroups"
+    "AccountVectorizeV2StorageAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountVectorizeV2StorageAdaptiveGroupsFilter_InputObject!"
+          Input.jsont filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountVectorizeV2StorageAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Beta. Custom Events with adaptive sampling *)
+let workers_analytics_engine_adaptive_groups
+    ~(filter :
+       Types
+       .account_workers_analytics_engine_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel :
+      ('a, Types.account_workers_analytics_engine_adaptive_groups) Selection.t)
+    : ('a list, t) Selection.t =
+  Field.obj "workersAnalyticsEngineAdaptiveGroups"
+    "AccountWorkersAnalyticsEngineAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter"
+          "AccountWorkersAnalyticsEngineAdaptiveGroupsFilter_InputObject!"
+          Input.jsont filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy"
+          "[AccountWorkersAnalyticsEngineAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
 (** Beta. Workers invocations with adaptive sampling *)
 let workers_invocations_adaptive
     ~(filter : Types.account_workers_invocations_adaptive_filter_input_object)
@@ -241,6 +513,24 @@ let workers_subrequests_adaptive_groups
           Input.jsont filter;
         Field.arg "limit" "uint64!" Scalar.small_int limit;
         Field.opt "orderBy" "[AccountWorkersSubrequestsAdaptiveGroupsOrderBy!]"
+          (Jsont.list Order.jsont) order_by;
+      ]
+    sel
+
+(** Workflows analytics *)
+let workflows_adaptive_groups
+    ~(filter : Types.account_workflows_adaptive_groups_filter_input_object)
+    ~limit ?order_by
+    (sel : ('a, Types.account_workflows_adaptive_groups) Selection.t) :
+    ('a list, t) Selection.t =
+  Field.obj "workflowsAdaptiveGroups" "AccountWorkflowsAdaptiveGroups"
+    Field.(non_null (list (non_null named)))
+    ~args:
+      [
+        Field.arg "filter" "AccountWorkflowsAdaptiveGroupsFilter_InputObject!"
+          Input.jsont filter;
+        Field.arg "limit" "uint64!" Scalar.small_int limit;
+        Field.opt "orderBy" "[AccountWorkflowsAdaptiveGroupsOrderBy!]"
           (Jsont.list Order.jsont) order_by;
       ]
     sel

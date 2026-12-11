@@ -80,7 +80,11 @@ started with `cfgen-`.
   daily traffic, and on 2026-12-10 the requests of KV and R2 each day,
   then filters and orders as columns, with an `isPreview_in` in base64,
   and a zone's requests of the last day by status and its firewall's
-  events.
+  events; on 2026-12-11, each of the other datasets for the SDK's
+  services, grouped by day: Cloudflare accepts each query, the zone's
+  hourly traffic and DNS queries had rows, and the other datasets had
+  none. A selection of `__typename` alone gave no rows, in both datasets
+  that had some.
   The documents that graphql-select prints are accepted,
   the invocations and the days of the last week decode, `uint64` values
   arrive as JSON numbers, and an account that the token cannot see gives

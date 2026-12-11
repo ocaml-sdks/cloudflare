@@ -4,12 +4,13 @@
 #
 # A dataset that a program does not query adds little to it (a few KB
 # natively), since its filter and order are columns. Those of an account
-# match the services of the SDK; those of a zone are its traffic, by day
-# and in detail, and its firewall's events. The whole schema adds no
+# match the services of the SDK; those of a zone are its traffic, by day,
+# by hour and in detail, its firewall's events, its DNS queries, its
+# routed email and its Workers' invocations. The whole schema adds no
 # more to a program in JavaScript or WebAssembly, and about 1 MB
 # natively, but takes minutes to build: another dataset is a line here,
 # or a document for G.op.
 Query viewer cost
 viewer accounts zones budget
-account accountTag workersInvocationsAdaptive workersSubrequestsAdaptiveGroups kvOperationsAdaptiveGroups kvStorageAdaptiveGroups r2OperationsAdaptiveGroups r2StorageAdaptiveGroups d1AnalyticsAdaptiveGroups d1StorageAdaptiveGroups durableObjectsInvocationsAdaptiveGroups queueMessageOperationsAdaptiveGroups queueBacklogAdaptiveGroups aiInferenceAdaptiveGroups
-zone zoneTag httpRequests1dGroups httpRequestsAdaptiveGroups firewallEventsAdaptive
+account accountTag workersInvocationsAdaptive workersSubrequestsAdaptiveGroups kvOperationsAdaptiveGroups kvStorageAdaptiveGroups r2OperationsAdaptiveGroups r2StorageAdaptiveGroups d1AnalyticsAdaptiveGroups d1StorageAdaptiveGroups d1QueriesAdaptiveGroups durableObjectsInvocationsAdaptiveGroups durableObjectsPeriodicGroups durableObjectsStorageGroups durableObjectsSqlStorageGroups queueMessageOperationsAdaptiveGroups queueBacklogAdaptiveGroups queueConsumerMetricsAdaptiveGroups aiInferenceAdaptiveGroups workflowsAdaptiveGroups hyperdriveQueriesAdaptiveGroups vectorizeV2QueriesAdaptiveGroups vectorizeV2StorageAdaptiveGroups workersAnalyticsEngineAdaptiveGroups containersMetricsAdaptiveGroups emailSendingAdaptiveGroups browserRenderingApiAdaptiveGroups imagesRequestsAdaptiveGroups
+zone zoneTag httpRequests1dGroups httpRequests1hGroups httpRequestsAdaptiveGroups firewallEventsAdaptive dnsAnalyticsAdaptiveGroups emailRoutingAdaptiveGroups workersZoneInvocationsAdaptiveGroups
