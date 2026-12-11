@@ -13,5 +13,9 @@ let token () =
 
 let () =
   let account_id = Sys.argv.(1) and namespace_id = Sys.argv.(2) in
-  let kv = Cloudflare_kv_async.v ~account_id ~namespace_id (Cloudflare_async.Client.make (Cloudflare_runtime.Token (token ()))) in
-  print_string (Async_unix.Thread_safe.block_on_async_exn (fun () -> Rest_check.run kv))
+  let kv =
+    Cloudflare_kv_async.v ~account_id ~namespace_id
+      (Cloudflare_async.Client.make (Cloudflare_runtime.Token (token ())))
+  in
+  print_string
+    (Async_unix.Thread_safe.block_on_async_exn (fun () -> Rest_check.run kv))

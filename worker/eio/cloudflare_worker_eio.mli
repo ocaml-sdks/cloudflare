@@ -116,7 +116,12 @@ module Request : sig
   val of_any : Js_of_ocaml.Js.Unsafe.any -> t
   (** A JavaScript [Request] object, as a request. *)
 
-  val make : ?meth:string -> ?headers:(string * string) list -> ?body:string -> string -> request
+  val make :
+    ?meth:string ->
+    ?headers:(string * string) list ->
+    ?body:string ->
+    string ->
+    request
   (** [make url] is a request for [url], by default a [GET], to send with
       {!val-fetch} or to a Durable Object. *)
 
@@ -161,23 +166,35 @@ module Response : sig
   val of_any : Js_of_ocaml.Js.Unsafe.any -> t
   (** A JavaScript [Response] object, as a response. *)
 
-  val make : ?status:int -> ?headers:(string * string) list -> string -> response
+  val make :
+    ?status:int -> ?headers:(string * string) list -> string -> response
   (** [make body] is a response whose body is the bytes [body], by default
       with status 200. *)
 
-  val text : ?status:int -> ?headers:(string * string) list -> string -> response
+  val text :
+    ?status:int -> ?headers:(string * string) list -> string -> response
   (** [text s] is a response whose body is the text [s], with
       [Content-Type: text/plain; charset=utf-8]. *)
 
-  val json : ?status:int -> ?headers:(string * string) list -> 'a Jsont.t -> 'a -> response
+  val json :
+    ?status:int ->
+    ?headers:(string * string) list ->
+    'a Jsont.t ->
+    'a ->
+    response
   (** [json codec v] is a response whose body is [v], encoded as JSON with
       [codec]. *)
 
-  val stream : ?status:int -> ?headers:(string * string) list -> Cloudflare_stream.t -> response
+  val stream :
+    ?status:int ->
+    ?headers:(string * string) list ->
+    Cloudflare_stream.t ->
+    response
   (** [stream s] is a response whose body is sent as it is read from [s],
       without being held in memory. *)
 
-  val websocket : ?headers:(string * string) list -> Cloudflare_worker.Websocket.t -> response
+  val websocket :
+    ?headers:(string * string) list -> Cloudflare_worker.Websocket.t -> response
   (** [websocket client] is the [101 Switching Protocols] response that
       hands the client end of a {!Websocket.pair} to the client. *)
 
@@ -234,13 +251,21 @@ module Websocket : sig
   type t = Cloudflare_worker.Websocket.t
   (** One end of a WebSocket connection. *)
 
-  type message = Cloudflare_worker.Websocket.message = Text of string | Binary of string
-  (** A message, of text or of bytes. *)
+  type message = Cloudflare_worker.Websocket.message =
+    | Text of string
+    | Binary of string  (** A message, of text or of bytes. *)
 
-  type ready_state = Cloudflare_worker.Websocket.ready_state = Connecting | Open | Closing | Closed
-  (** The state of a connection. *)
+  type ready_state = Cloudflare_worker.Websocket.ready_state =
+    | Connecting
+    | Open
+    | Closing
+    | Closed  (** The state of a connection. *)
 
-  type close_event = Cloudflare_worker.Websocket.close_event = { code : int; reason : string; was_clean : bool }
+  type close_event = Cloudflare_worker.Websocket.close_event = {
+    code : int;
+    reason : string;
+    was_clean : bool;
+  }
   (** How a connection was closed: the close code and reason that the
       other end sent, and whether the closing handshake completed. *)
 
@@ -299,7 +324,11 @@ module Websocket : sig
   (** [of_response resp] is the client end of the connection of a [101]
       response, not accepted yet, or [None] for another response. *)
 
-  val connect : ?headers:(string * string) list -> ?fetch:(request -> response) -> string -> t
+  val connect :
+    ?headers:(string * string) list ->
+    ?fetch:(request -> response) ->
+    string ->
+    t
   (** [connect url] sends a request with [Upgrade: websocket] to [url],
       with the extra [headers], and returns the accepted connection. The
       request goes through [fetch], by default {!val-fetch}, such as a
@@ -347,17 +376,26 @@ module Socket : sig
   (** Plain TCP, TLS from the start, or plain TCP upgraded later with
       {!start_tls}. *)
 
-  type info = Cloudflare_socket.info = { remote_address : string option; local_address : string option }
+  type info = Cloudflare_socket.info = {
+    remote_address : string option;
+    local_address : string option;
+  }
   (** The addresses of the two ends of a connection, when the runtime
       gives them. *)
 
-  val connect : ?secure_transport:secure_transport -> ?allow_half_open:bool -> string -> t
+  val connect :
+    ?secure_transport:secure_transport -> ?allow_half_open:bool -> string -> t
   (** [connect "host:port"] opens a connection, as
       {!Cloudflare_socket.connect} does. It returns at once: a connection
       that cannot be established makes {!opened} raise. *)
 
   val connect_to :
-    ?secure_transport:secure_transport -> ?allow_half_open:bool -> hostname:string -> port:int -> unit -> t
+    ?secure_transport:secure_transport ->
+    ?allow_half_open:bool ->
+    hostname:string ->
+    port:int ->
+    unit ->
+    t
   (** {!connect}, with the host name and the port apart. *)
 
   val opened : t -> info
@@ -419,11 +457,15 @@ module Rpc : sig
   (** Methods, described once for their callers and their
       implementation. *)
 
-  val implement : ('a, 'b) Method.t -> ('ctx -> 'a -> 'b) -> 'ctx Cloudflare_rpc.handler
+  val implement :
+    ('a, 'b) Method.t -> ('ctx -> 'a -> 'b) -> 'ctx Cloudflare_rpc.handler
   (** [implement m f] implements the method [m] with [f]. Each call runs
       in a new group of fibers. *)
 
-  val implement_js : string -> ('ctx -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any) -> 'ctx Cloudflare_rpc.handler
+  val implement_js :
+    string ->
+    ('ctx -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any) ->
+    'ctx Cloudflare_rpc.handler
   (** [implement_js name f] implements the method [name], whose arguments
       and result are JavaScript values. *)
 
@@ -432,7 +474,11 @@ module Rpc : sig
       its result. A failure of the method raises
       [Cloudflare_runtime.Error (Runtime msg)]. *)
 
-  val call_js : Js_of_ocaml.Js.Unsafe.any -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any
+  val call_js :
+    Js_of_ocaml.Js.Unsafe.any ->
+    string ->
+    Js_of_ocaml.Js.Unsafe.any array ->
+    Js_of_ocaml.Js.Unsafe.any
   (** [call_js target name args] calls the method [name] of [target], with
       JavaScript arguments and result. *)
 end
@@ -455,7 +501,8 @@ module Service : sig
       failure of the method raises [Cloudflare_runtime.Error (Runtime
       msg)]. *)
 
-  val call_js : t -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any
+  val call_js :
+    t -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any
   (** [call_js svc name args] calls the method [name], with JavaScript
       arguments and result. *)
 end
@@ -467,7 +514,8 @@ end
 
 (** Workers KV through a KV binding. *)
 module Kv : sig
-  include Cloudflare_kv.Ext with module Io = Io and type t = Cloudflare_worker.Kv.t
+  include
+    Cloudflare_kv.Ext with module Io = Io and type t = Cloudflare_worker.Kv.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
   (** [of_env env name] is the KV namespace bound as [name]. *)
@@ -476,12 +524,19 @@ end
 (** R2 through a bucket binding, with everything that
     {!Cloudflare_worker.R2} can do. *)
 module R2 : sig
-  include Cloudflare_r2.S with module Io = Io and type t = Cloudflare_worker.R2.t
+  include
+    Cloudflare_r2.S with module Io = Io and type t = Cloudflare_worker.R2.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
   (** [of_env env name] is the bucket bound as [name]. *)
 
-  val put_with_metadata : ?content_type:string -> custom_metadata:(string * string) list -> t -> string -> string -> unit
+  val put_with_metadata :
+    ?content_type:string ->
+    custom_metadata:(string * string) list ->
+    t ->
+    string ->
+    string ->
+    unit
   (** [put_with_metadata ~custom_metadata bucket key content] is {!put},
       with custom metadata: names and values that R2 keeps with the
       object. *)
@@ -495,7 +550,8 @@ module R2 : sig
       stream, which a response can send as it is, or [None] if there is no
       such object. *)
 
-  val put_stream : ?content_type:string -> ?length:float -> t -> string -> Stream.t -> unit
+  val put_stream :
+    ?content_type:string -> ?length:float -> t -> string -> Stream.t -> unit
   (** [put_stream bucket key s] stores the object [key], whose content is
       read from [s]. R2 needs the length of the content: give [length]
       for a stream that does not know it, as
@@ -539,8 +595,10 @@ module R2 : sig
     http_metadata
   (** [http_metadata ()] is the HTTP metadata with the values given. *)
 
-  type range = Cloudflare_worker.R2.range = Bytes of { offset : float; length : float option } | Suffix of float
-  (** A range of bytes to read, as in {!Cloudflare_worker.R2.type-range}:
+  type range = Cloudflare_worker.R2.range =
+    | Bytes of { offset : float; length : float option }
+    | Suffix of float
+        (** A range of bytes to read, as in {!Cloudflare_worker.R2.type-range}:
       from an offset, or at the end. *)
 
   type object_info = Cloudflare_worker.R2.object_info = {
@@ -580,16 +638,21 @@ module R2 : sig
   (** [conditional ()] is the condition that the values given all hold,
       as {!Cloudflare_worker.R2.val-conditional} explains. *)
 
-  type 'body read = 'body Cloudflare_worker.R2.read = Body of object_info * 'body | Precondition_failed of object_info | Missing
-  (** The result of a ranged or conditional read: the object and its
+  type 'body read = 'body Cloudflare_worker.R2.read =
+    | Body of object_info * 'body
+    | Precondition_failed of object_info
+    | Missing
+        (** The result of a ranged or conditional read: the object and its
       content; the object only, when the condition does not hold; or
       nothing, when there is no such object. *)
 
-  val get_object : ?range:range -> ?only_if:conditional -> t -> string -> string read
+  val get_object :
+    ?range:range -> ?only_if:conditional -> t -> string -> string read
   (** [get_object bucket key] reads the object [key], or its [range], if
       it exists and [only_if] holds. *)
 
-  val get_object_stream : ?range:range -> ?only_if:conditional -> t -> string -> Stream.t read
+  val get_object_stream :
+    ?range:range -> ?only_if:conditional -> t -> string -> Stream.t read
   (** {!get_object}, with the content as a stream. *)
 
   type checksum = Cloudflare_worker.R2.checksum =
@@ -598,7 +661,7 @@ module R2 : sig
     | Sha256 of string
     | Sha384 of string
     | Sha512 of string
-  (** The expected checksum of the content of a put, in hexadecimal. *)
+        (** The expected checksum of the content of a put, in hexadecimal. *)
 
   val put_object :
     ?http_metadata:http_metadata ->
@@ -634,11 +697,19 @@ module R2 : sig
     type upload = Cloudflare_worker.R2.Multipart.upload
     (** An upload in progress. *)
 
-    type part = Cloudflare_worker.R2.Multipart.part = { part_number : int; etag : string }
+    type part = Cloudflare_worker.R2.Multipart.part = {
+      part_number : int;
+      etag : string;
+    }
     (** An uploaded part, to give to {!complete}. *)
 
     val create :
-      ?http_metadata:http_metadata -> ?custom_metadata:(string * string) list -> ?storage_class:string -> t -> string -> upload
+      ?http_metadata:http_metadata ->
+      ?custom_metadata:(string * string) list ->
+      ?storage_class:string ->
+      t ->
+      string ->
+      upload
     (** [create bucket key] starts uploading the object [key]. *)
 
     val resume : t -> string -> string -> upload
@@ -671,7 +742,8 @@ end
 
 (** D1 through a database binding. *)
 module D1 : sig
-  include Cloudflare_d1.S with module Io = Io and type t = Cloudflare_worker.D1.t
+  include
+    Cloudflare_d1.S with module Io = Io and type t = Cloudflare_worker.D1.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
   (** [of_env env name] is the database bound as [name]. *)
@@ -679,7 +751,10 @@ end
 
 (** Queues through a producer binding. *)
 module Queues : sig
-  include Cloudflare_queues.Producer_ext with module Io = Io and type t = Cloudflare_worker.Queues.t
+  include
+    Cloudflare_queues.Producer_ext
+      with module Io = Io
+       and type t = Cloudflare_worker.Queues.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
   (** [of_env env name] is the queue bound as [name]. *)
@@ -691,12 +766,17 @@ end
 
 (** Workers AI through an AI binding. *)
 module Ai : sig
-  include Cloudflare_ai.S with module Io = Io and type t = Cloudflare_worker.Ai.t
+  include
+    Cloudflare_ai.S with module Io = Io and type t = Cloudflare_worker.Ai.t
 
   val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
   (** [of_env env name] is the AI binding named [name]. *)
 
-  val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> (unit -> string option) * (unit -> unit)
+  val stream_text :
+    t ->
+    string ->
+    Cloudflare_ai.Text_generation.input ->
+    (unit -> string option) * (unit -> unit)
   (** [stream_text ai name input] runs the text generation model [name] on
       [input], and returns two functions. The first waits for the next
       piece of the text, as the model produces it, or returns [None] at
@@ -712,9 +792,12 @@ end
     which reads the credentials from the Worker's variables and
     secrets. *)
 
-module Runner : Cloudflare_runtime.RUNNER with module Io = Io and type client = Cloudflare_lwt.Client.t
 (** [Cloudflare_lwt]'s runner in direct style, for code written over any
     runner, such as [Cloudflare_services_rest.Kv.Make]. *)
+module Runner :
+  Cloudflare_runtime.RUNNER
+    with module Io = Io
+     and type client = Cloudflare_lwt.Client.t
 
 val run_op : Cloudflare_lwt.Client.t -> 'a Cloudflare_runtime.op -> 'a
 (** [run_op client op] sends the operation [op] of the generated REST
@@ -726,12 +809,18 @@ val run_op : Cloudflare_lwt.Client.t -> 'a Cloudflare_runtime.op -> 'a
 module Rest : sig
   (** Workers KV. *)
   module Kv : sig
-    include Cloudflare_services_rest.Kv.S with module Io = Io and type client := Cloudflare_lwt.Client.t
+    include
+      Cloudflare_services_rest.Kv.S
+        with module Io = Io
+         and type client := Cloudflare_lwt.Client.t
   end
 
   (** R2 object storage. *)
   module R2 : sig
-    include Cloudflare_services_rest.R2.S with module Io = Io and type client := Cloudflare_lwt.Client.t
+    include
+      Cloudflare_services_rest.R2.S
+        with module Io = Io
+         and type client := Cloudflare_lwt.Client.t
 
     val get_stream : t -> string -> (Cloudflare_r2.info * Stream.t) option
     (** [get_stream bucket key] is the object [key], with its content as a
@@ -739,7 +828,8 @@ module Rest : sig
         A response can send the stream as it is, and cancelling the stream
         stops the transfer. *)
 
-    val put_stream : ?content_type:string -> ?length:int -> t -> string -> Stream.t -> unit
+    val put_stream :
+      ?content_type:string -> ?length:int -> t -> string -> Stream.t -> unit
     (** [put_stream bucket key s] stores the object [key], whose content is
         read from [s], such as a request's body, without holding it in
         memory. Give its [length] in bytes when you know it, to send it as
@@ -748,19 +838,32 @@ module Rest : sig
 
   (** D1 databases. *)
   module D1 : sig
-    include Cloudflare_services_rest.D1.S with module Io = Io and type client := Cloudflare_lwt.Client.t
+    include
+      Cloudflare_services_rest.D1.S
+        with module Io = Io
+         and type client := Cloudflare_lwt.Client.t
   end
 
   (** Queues: sending messages, and pulling them. *)
   module Queues : sig
-    include Cloudflare_services_rest.Queues.S with module Io = Io and type client := Cloudflare_lwt.Client.t
+    include
+      Cloudflare_services_rest.Queues.S
+        with module Io = Io
+         and type client := Cloudflare_lwt.Client.t
   end
 
   (** Workers AI. *)
   module Ai : sig
-    include Cloudflare_services_rest.Ai.S with module Io = Io and type client := Cloudflare_lwt.Client.t
+    include
+      Cloudflare_services_rest.Ai.S
+        with module Io = Io
+         and type client := Cloudflare_lwt.Client.t
 
-    val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> (unit -> string option) * (unit -> unit)
+    val stream_text :
+      t ->
+      string ->
+      Cloudflare_ai.Text_generation.input ->
+      (unit -> string option) * (unit -> unit)
     (** [stream_text ai name input] is like
         {!Cloudflare_worker_eio.Ai.stream_text}, over the REST API: the
         second function stops the transfer. *)

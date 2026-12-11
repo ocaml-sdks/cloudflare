@@ -25,7 +25,11 @@ module type S = sig
   (** What identifies a pulled message to {!ack}, until the message is
       acknowledged or given back. *)
 
-  val pull : ?batch_size:int -> ?visibility_timeout_ms:int -> t -> (Cloudflare_queues.message * lease) list Io.t
+  val pull :
+    ?batch_size:int ->
+    ?visibility_timeout_ms:int ->
+    t ->
+    (Cloudflare_queues.message * lease) list Io.t
   (** [pull queue] leases at most [batch_size] messages, by default 5 and
       at most 100, each with its lease. For [visibility_timeout_ms]
       milliseconds, by default 30 s and at most 12 hours, no other
@@ -64,21 +68,34 @@ module type S = sig
   val queue_id : t -> string
   (** The queue's identifier. *)
 
-  val send_op : ?delay_seconds:int -> t -> Cloudflare_queues.payload -> Cloudflare_api_queues.Messages.Push_result.t Cloudflare_runtime.op
+  val send_op :
+    ?delay_seconds:int ->
+    t ->
+    Cloudflare_queues.payload ->
+    Cloudflare_api_queues.Messages.Push_result.t Cloudflare_runtime.op
   (** [send_op queue payload] sends a message, as {!send} does. *)
 
   val send_batch_op :
-    ?delay_seconds:int -> t -> Cloudflare_queues.payload list -> Cloudflare_api_queues.Messages.Push_result.t Cloudflare_runtime.op
+    ?delay_seconds:int ->
+    t ->
+    Cloudflare_queues.payload list ->
+    Cloudflare_api_queues.Messages.Push_result.t Cloudflare_runtime.op
   (** [send_batch_op queue payloads] sends messages, as {!send_batch}
       does. *)
 
   val pull_op :
-    ?batch_size:int -> ?visibility_timeout_ms:int -> t -> Cloudflare_api_queues.Messages.Pull_result.t Cloudflare_runtime.op
+    ?batch_size:int ->
+    ?visibility_timeout_ms:int ->
+    t ->
+    Cloudflare_api_queues.Messages.Pull_result.t Cloudflare_runtime.op
   (** [pull_op queue] pulls messages, as {!pull} does, and returns them as
       Cloudflare sends them. *)
 
   val ack_op :
-    ?retry:(lease * int option) list -> t -> lease list -> Cloudflare_api_queues.Messages.Ack_result.t Cloudflare_runtime.op
+    ?retry:(lease * int option) list ->
+    t ->
+    lease list ->
+    Cloudflare_api_queues.Messages.Ack_result.t Cloudflare_runtime.op
   (** [ack_op queue leases] acknowledges messages, as {!ack} does, and
       returns Cloudflare's answer, warnings included. *)
 end

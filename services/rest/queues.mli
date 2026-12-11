@@ -6,8 +6,9 @@
     instances, and [Make] for another runner. The Queues Write permission of
     an API token covers every call. *)
 
-(** What every instance gives. *)
 module type S = Queues_intf.S
+(** What every instance gives. *)
 
-module Make (R : Cloudflare_runtime.RUNNER) : S with module Io = R.Io and type client = R.client
 (** [Make (R)] is Queues over the runner [R]. *)
+module Make (R : Cloudflare_runtime.RUNNER) :
+  S with module Io = R.Io and type client = R.client

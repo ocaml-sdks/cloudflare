@@ -19,8 +19,15 @@ module Make (R : Rt.RUNNER) = struct
 
   (* A missing key is a 404. *)
   let run_opt t op = run_opt t.client op
-  let get_op t key = Keys.get ~key_name:key ~namespace_id:t.namespace_id ~account_id:t.account_id ()
-  let metadata_op t key = Metadata.get ~key_name:key ~namespace_id:t.namespace_id ~account_id:t.account_id ()
+
+  let get_op t key =
+    Keys.get ~key_name:key ~namespace_id:t.namespace_id ~account_id:t.account_id
+      ()
+
+  let metadata_op t key =
+    Metadata.get ~key_name:key ~namespace_id:t.namespace_id
+      ~account_id:t.account_id ()
+
   let get t key = run_opt t (get_op t key)
 
   let get_with_metadata t key =
@@ -38,8 +45,10 @@ module Make (R : Rt.RUNNER) = struct
   let put_op ?expiration ?expiration_ttl ?metadata t key value =
     let expiration = Option.map Float.floor expiration in
     let op =
-      Keys.put ~key_name:key ~namespace_id:t.namespace_id ~account_id:t.account_id ?expiration
-        ?expiration_ttl:(Option.map float expiration_ttl) ~body:value ()
+      Keys.put ~key_name:key ~namespace_id:t.namespace_id
+        ~account_id:t.account_id ?expiration
+        ?expiration_ttl:(Option.map float expiration_ttl)
+        ~body:value ()
     in
     match metadata with
     | None -> op
@@ -49,18 +58,27 @@ module Make (R : Rt.RUNNER) = struct
           body =
             Some
               (Rt.Multipart_body
-                 [ Rt.Multipart.text "value" value; Rt.Multipart.text "metadata" (Cloudflare_kv.json_to_string m) ]);
+                 [
+                   Rt.Multipart.text "value" value;
+                   Rt.Multipart.text "metadata" (Cloudflare_kv.json_to_string m);
+                 ]);
         }
 
   let put ?expiration ?expiration_ttl ?metadata t key value =
-    let* op = guard (fun () -> put_op ?expiration ?expiration_ttl ?metadata t key value) in
+    let* op =
+      guard (fun () -> put_op ?expiration ?expiration_ttl ?metadata t key value)
+    in
     Io.map ignore (run t op)
 
-  let delete_op t key = Keys.delete ~key_name:key ~namespace_id:t.namespace_id ~account_id:t.account_id ()
+  let delete_op t key =
+    Keys.delete ~key_name:key ~namespace_id:t.namespace_id
+      ~account_id:t.account_id ()
+
   let delete t key = run t (delete_op t key)
 
   let list_op ?prefix ?limit ?cursor t =
-    Keys.list ~namespace_id:t.namespace_id ~account_id:t.account_id ?prefix ?cursor ?limit:(Option.map float limit) ()
+    Keys.list ~namespace_id:t.namespace_id ~account_id:t.account_id ?prefix
+      ?cursor ?limit:(Option.map float limit) ()
 
   let list ?prefix ?limit ?cursor t =
     let* () = guard (fun () -> Cloudflare_kv.check_limit limit) in
@@ -69,9 +87,17 @@ module Make (R : Rt.RUNNER) = struct
         {
           Cloudflare_kv.keys =
             List.map
-              (fun (k : Keys.Key.t) -> { Cloudflare_kv.name = k.name; expiration = k.expiration; metadata = k.metadata })
+              (fun (k : Keys.Key.t) ->
+                {
+                  Cloudflare_kv.name = k.name;
+                  expiration = k.expiration;
+                  metadata = k.metadata;
+                })
               p.items;
-          cursor = (match p.info with Some { cursor = Some c; _ } when c <> "" -> Some c | _ -> None);
+          cursor =
+            (match p.info with
+            | Some { cursor = Some c; _ } when c <> "" -> Some c
+            | _ -> None);
         })
       (run t (list_op ?prefix ?limit ?cursor t))
 

@@ -6,5 +6,8 @@
     {!Cloudflare_runtime.Error}. The Workers KV Storage Write permission
     of an API token covers every call. *)
 
-include Cloudflare_services_rest.Kv.S with module Io = Cloudflare_lwt.Io and type client := Cloudflare_lwt.Client.t
 (** [v] takes a client such as [Cloudflare_lwt.Client.from_env ()]. *)
+include
+  Cloudflare_services_rest.Kv.S
+    with module Io = Cloudflare_lwt.Io
+     and type client := Cloudflare_lwt.Client.t

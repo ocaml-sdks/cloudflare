@@ -5,5 +5,8 @@
     the current monitor. The D1 Write permission of an API token covers
     every call. *)
 
-include Cloudflare_services_rest.D1.S with module Io = Cloudflare_async.Io and type client := Cloudflare_async.Client.t
 (** [v] takes a client such as [Cloudflare_async.Client.from_env ()]. *)
+include
+  Cloudflare_services_rest.D1.S
+    with module Io = Cloudflare_async.Io
+     and type client := Cloudflare_async.Client.t

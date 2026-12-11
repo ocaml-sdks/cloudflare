@@ -11,16 +11,23 @@ let describe (item : T.t) =
     (String.concat "; "
        (List.map
           (fun (l : T.Trace_log.t) ->
-            l.level ^ " " ^ Result.get_ok (Jsont_bytesrw.encode_string Jsont.json l.message))
+            l.level ^ " "
+            ^ Result.get_ok (Jsont_bytesrw.encode_string Jsont.json l.message))
           (T.logs item)))
-    (String.concat "; " (List.map (fun (e : T.Trace_exception.t) -> e.name ^ ": " ^ e.message) (T.exceptions item)))
+    (String.concat "; "
+       (List.map
+          (fun (e : T.Trace_exception.t) -> e.name ^ ": " ^ e.message)
+          (T.exceptions item)))
 
 let () =
   Cloudflare_tail.handle (fun items env _ctx ->
       Cloudflare_worker.Kv.put (Env.kv env) "last"
-        (Printf.sprintf "%d item(s): %s" (List.length items) (String.concat " | " (List.map describe items))))
+        (Printf.sprintf "%d item(s): %s" (List.length items)
+           (String.concat " | " (List.map describe items))))
 
 let fetch _req env _ctx =
-  Lwt.map (fun v -> W.Response.text (Option.value v ~default:"nothing yet" ^ "\n")) (Cloudflare_worker.Kv.get (Env.kv env) "last")
+  Lwt.map
+    (fun v -> W.Response.text (Option.value v ~default:"nothing yet" ^ "\n"))
+    (Cloudflare_worker.Kv.get (Env.kv env) "last")
 
 let () = W.run ~fetch ()

@@ -18,10 +18,14 @@ module Calc = struct
   type t = Cloudflare_worker.Service.t
 
   let service t = t
-  let add (_ : t) (_ : float) (_ : float) : float Lwt.t = Lwt.fail_with "a stub, for type-checking"
+
+  let add (_ : t) (_ : float) (_ : float) : float Lwt.t =
+    Lwt.fail_with "a stub, for type-checking"
 end
 
 let calc env = Cloudflare_worker.Service.of_env env "CALC"
 let vectors env = Cloudflare_worker_bindings.Vectorize.of_env env "VECTORS"
 let api_key env = Cloudflare_worker_bindings.Secrets_store.of_env env "API_KEY"
-let hyperdrive env = Cloudflare_worker_bindings.Hyperdrive.of_env env "HYPERDRIVE"
+
+let hyperdrive env =
+  Cloudflare_worker_bindings.Hyperdrive.of_env env "HYPERDRIVE"

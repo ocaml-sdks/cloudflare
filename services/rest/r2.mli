@@ -6,8 +6,9 @@
     runner. The Workers R2 Storage Write permission of an API token covers
     every call. *)
 
-(** What every instance gives. *)
 module type S = R2_intf.S
+(** What every instance gives. *)
 
-module Make (R : Cloudflare_runtime.RUNNER) : S with module Io = R.Io and type client = R.client
 (** [Make (R)] is R2 over the runner [R]. *)
+module Make (R : Cloudflare_runtime.RUNNER) :
+  S with module Io = R.Io and type client = R.client

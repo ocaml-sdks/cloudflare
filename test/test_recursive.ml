@@ -3,7 +3,9 @@
 
 let roundtrip name codec s f =
   match Jsont_bytesrw.decode_string codec s with
-  | Error e -> Printf.printf "%s: decode error: %s\n" name (List.hd (String.split_on_char '\n' e))
+  | Error e ->
+      Printf.printf "%s: decode error: %s\n" name
+        (List.hd (String.split_on_char '\n' e))
   | Ok v -> (
       Printf.printf "%s: %s\n" name (f v);
       match Jsont_bytesrw.encode_string codec v with
@@ -24,10 +26,14 @@ module Tr = Cloudflare_api_request_tracers.Traces
 
 let rec trace (t : Tr.Trace_item.t) =
   Option.value ~default:"-" t.step_name
-  ^ match t.trace with None | Some [] -> "" | Some l -> "[" ^ String.concat "," (List.map trace l) ^ "]"
+  ^
+  match t.trace with
+  | None | Some [] -> ""
+  | Some l -> "[" ^ String.concat "," (List.map trace l) ^ "]"
 
 (* An array through allOf: a Worker's bindings, a tagged union. *)
-module S = Cloudflare_api_workers_for_platforms.Dispatch_namespaces.Scripts.Settings
+module S =
+  Cloudflare_api_workers_for_platforms.Dispatch_namespaces.Scripts.Settings
 
 let binding (b : S.Binding_item.t) =
   match b.type_ with
@@ -51,4 +57,6 @@ let () =
     {|{"bindings":[{"type":"kv_namespace","name":"KV","namespace_id":"0123"},
                    {"type":"plain_text","name":"GREETING","text":"hi"},
                    {"type":"future_kind","name":"X"}]}|}
-    (fun s -> String.concat "; " (List.map binding (Option.value ~default:[] s.bindings)))
+    (fun s ->
+      String.concat "; "
+        (List.map binding (Option.value ~default:[] s.bindings)))

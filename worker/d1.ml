@@ -1,5 +1,4 @@
 open Js_of_ocaml
-
 module Io = Cloudflare_lwt.Io
 
 type t = Js.Unsafe.any
@@ -23,14 +22,20 @@ let js_of_param : Cloudflare_d1.param -> Js.Unsafe.any = function
 
 let statement db sql params =
   let s = Cloudflare_js.meth_call db "prepare" [| Cloudflare_js.js_str sql |] in
-  if params = [] then s else Cloudflare_js.meth_call s "bind" (Array.of_list (List.map js_of_param params))
+  if params = [] then s
+  else
+    Cloudflare_js.meth_call s "bind"
+      (Array.of_list (List.map js_of_param params))
 
 (* Results are plain JS objects: through JSON, decoded with the codec. *)
 let decode codec v = Cloudflare_js.decode ~what:"D1 result" codec v
 
 let all ?(params = []) db row sql =
   await
-    (fun r -> decode (Cloudflare_runtime.lenient [] (Jsont.list row)) (Js.Unsafe.get r "results"))
+    (fun r ->
+      decode
+        (Cloudflare_runtime.lenient [] (Jsont.list row))
+        (Js.Unsafe.get r "results"))
     (fun () -> Cloudflare_js.meth_call (statement db sql params) "all" [||])
 
 let first ?(params = []) db row sql =
@@ -52,5 +57,9 @@ let batch db = function
             (fun x -> decode Cloudflare_d1.meta_jsont (Js.Unsafe.get x "meta"))
             (Cloudflare_js.list r))
         (fun () ->
-          let arr = Js.array (Array.of_list (List.map (fun (sql, params) -> statement db sql params) stmts)) in
+          let arr =
+            Js.array
+              (Array.of_list
+                 (List.map (fun (sql, params) -> statement db sql params) stmts))
+          in
           Cloudflare_js.meth_call db "batch" [| Js.Unsafe.inject arr |])

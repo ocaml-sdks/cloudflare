@@ -5,7 +5,8 @@ let path = "/graphql"
 let op ?operation_name ?variables ~query data =
   Graphql_select_openapi.op ~path ?operation_name ?variables ~query data
 
-let query ?operation_name q = Graphql_select_openapi.Query.op ~path ?operation_name q
+let query ?operation_name q =
+  Graphql_select_openapi.Query.op ~path ?operation_name q
 
 (* Cloudflare's scalars: uint64 as a JSON number, Date as YYYY-MM-DD,
    Time as RFC 3339. *)

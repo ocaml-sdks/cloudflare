@@ -35,7 +35,10 @@ module type S = sig
   (** [get_op kv key] reads the value of [key], as {!get} does. A missing
       key is an [Api] error with status 404. *)
 
-  val metadata_op : t -> string -> Cloudflare_api_kv.Metadata.List_metadata.t Cloudflare_runtime.op
+  val metadata_op :
+    t ->
+    string ->
+    Cloudflare_api_kv.Metadata.List_metadata.t Cloudflare_runtime.op
   (** [metadata_op kv key] reads the metadata of [key], as
       {!get_with_metadata} does after reading the value. *)
 

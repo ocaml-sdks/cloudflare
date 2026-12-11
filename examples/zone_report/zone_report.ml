@@ -33,8 +33,8 @@ let () =
   try
     Eio_main.run @@ fun env ->
     let conn =
-      Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
-        ()
+      Cloudflare_eio.make ~net:(Eio.Stdenv.net env)
+        ~clock:(Eio.Stdenv.clock env) ()
     in
     let client = C.Client.from_env ~user_agent:"zone-report/1.0" conn in
     let zones = C.all client (Cloudflare_api_zones.list ()) in

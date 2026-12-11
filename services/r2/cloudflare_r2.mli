@@ -27,7 +27,8 @@ type info = {
           unknown: a REST [get_stream] gets it from the
           [Content-Length] header, which a response may lack. *)
   etag : string;  (** The object's entity tag, without quotes. *)
-  content_type : string option;  (** The content type the object was stored with, if any. *)
+  content_type : string option;
+      (** The content type the object was stored with, if any. *)
 }
 (** What R2 says of an object. *)
 
@@ -71,7 +72,13 @@ module type S = sig
   (** [delete bucket key] deletes the object [key]. Deleting a missing
       object is not an error. *)
 
-  val list : ?prefix:string -> ?delimiter:string -> ?limit:int -> ?cursor:string -> t -> page Io.t
+  val list :
+    ?prefix:string ->
+    ?delimiter:string ->
+    ?limit:int ->
+    ?cursor:string ->
+    t ->
+    page Io.t
   (** [list bucket] is a page of the objects of [bucket], in key order.
       [prefix] keeps the keys that start with it. With [delimiter], such
       as ["/"], a key that contains [delimiter] after the prefix is not

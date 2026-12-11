@@ -17,7 +17,12 @@
             Lwt.return ())
     ]} *)
 
-val handle : (Cloudflare_worker_bindings.Trace_item.t list -> Cloudflare_worker.env -> Cloudflare_worker.ctx -> unit Lwt.t) -> unit
+val handle :
+  (Cloudflare_worker_bindings.Trace_item.t list ->
+  Cloudflare_worker.env ->
+  Cloudflare_worker.ctx ->
+  unit Lwt.t) ->
+  unit
 (** [handle f] registers [f] as the Worker's [tail] handler, which gets the
     trace items of one or more invocations, the environment and the
     context. Call it during initialisation, before

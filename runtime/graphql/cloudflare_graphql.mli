@@ -95,7 +95,9 @@ val op :
     errors are reported. *)
 
 val query :
-  ?operation_name:string -> 'a Graphql_select.Query.t -> ('a, Graphql_select.Error.t) result Openapi_runtime.op
+  ?operation_name:string ->
+  'a Graphql_select.Query.t ->
+  ('a, Graphql_select.Error.t) result Openapi_runtime.op
 (** [query q] sends the typed query [q], and decodes its response into
     [q]'s value. [Graphql_select_openapi.Make (Cloudflare_lwt.Runner)]
     runs it, as in the example above, and likewise with Eio or Async. *)

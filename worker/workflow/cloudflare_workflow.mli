@@ -35,9 +35,11 @@
 
 type 'a event = {
   payload : 'a;  (** The instance's parameter. *)
-  timestamp : float;  (** When the instance was created, in milliseconds since the Unix epoch. *)
+  timestamp : float;
+      (** When the instance was created, in milliseconds since the Unix epoch. *)
   instance_id : string;  (** The instance's id. *)
-  workflow_name : string;  (** The name of the Workflow, as given to {!define}. *)
+  workflow_name : string;
+      (** The name of the Workflow, as given to {!define}. *)
 }
 (** The event that starts an instance. *)
 
@@ -51,20 +53,37 @@ module Step : sig
   type t
   (** The means to run the steps of an instance. *)
 
-  type context = { name : string;  (** The step's name. *) count : int;  (** How many times a step of this name has run in the instance, this one included. *) attempt : int  (** The number of this attempt, counted from 1. *) }
+  type context = {
+    name : string;  (** The step's name. *)
+    count : int;
+        (** How many times a step of this name has run in the instance, this one included. *)
+    attempt : int;  (** The number of this attempt, counted from 1. *)
+  }
   (** What a step's function is told about the step. *)
 
-  type backoff = Constant | Linear | Exponential
-  (** How the delay between the attempts of a step grows. *)
+  type backoff =
+    | Constant
+    | Linear
+    | Exponential  (** How the delay between the attempts of a step grows. *)
 
   type retries = {
-    limit : int;  (** How many times the step is retried after its first attempt. *)
-    delay : string;  (** The delay between attempts, such as ["10 seconds"], which [backoff] makes grow. *)
-    backoff : backoff option;  (** How the delay grows. [None] leaves Cloudflare's default. *)
+    limit : int;
+        (** How many times the step is retried after its first attempt. *)
+    delay : string;
+        (** The delay between attempts, such as ["10 seconds"], which [backoff] makes grow. *)
+    backoff : backoff option;
+        (** How the delay grows. [None] leaves Cloudflare's default. *)
   }
   (** How a failing step is retried. *)
 
-  val do_ : ?retries:retries -> ?timeout:string -> t -> string -> 'a Jsont.t -> (context -> 'a Lwt.t) -> 'a Lwt.t
+  val do_ :
+    ?retries:retries ->
+    ?timeout:string ->
+    t ->
+    string ->
+    'a Jsont.t ->
+    (context -> 'a Lwt.t) ->
+    'a Lwt.t
   (** [do_ step name codec f] runs the step [name], whose function is [f],
       and returns its result. When the step has already completed, in an
       earlier run of the function, [do_] returns its result, stored with
@@ -87,12 +106,19 @@ module Step : sig
 
   type 'a event = {
     payload : 'a;  (** The event's payload. *)
-    timestamp : float;  (** The event's timestamp, in milliseconds since the Unix epoch. *)
-    type_ : string  (** The event's type. *)
+    timestamp : float;
+        (** The event's timestamp, in milliseconds since the Unix epoch. *)
+    type_ : string;  (** The event's type. *)
   }
   (** An event sent to an instance. *)
 
-  val wait_for_event : ?timeout:string -> t -> string -> type_:string -> 'a Jsont.t -> 'a event Lwt.t
+  val wait_for_event :
+    ?timeout:string ->
+    t ->
+    string ->
+    type_:string ->
+    'a Jsont.t ->
+    'a event Lwt.t
   (** [wait_for_event step name ~type_ codec] pauses the instance until it
       receives an event of type [type_], sent with
       [Cloudflare_worker_bindings.Workflow.Instance.send_event], and

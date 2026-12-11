@@ -33,19 +33,31 @@ val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 
 (** {1 Streaming} *)
 
-val get_stream : t -> string -> (Cloudflare_r2.info * Cloudflare_stream.t) option Lwt.t
+val get_stream :
+  t -> string -> (Cloudflare_r2.info * Cloudflare_stream.t) option Lwt.t
 (** [get_stream bucket key] is the object's details and its body, as a
     stream to pass to {!Cloudflare_worker.Response.stream}, for instance,
     or [None] if there is no such object. *)
 
-val put_stream : ?content_type:string -> ?length:float -> t -> string -> Cloudflare_stream.t -> unit Lwt.t
+val put_stream :
+  ?content_type:string ->
+  ?length:float ->
+  t ->
+  string ->
+  Cloudflare_stream.t ->
+  unit Lwt.t
 (** [put_stream bucket key s] stores the bytes of [s] under [key]. R2 needs
     to know the length of a streamed body in advance. A request body with
     a [Content-Length] header has one. For a stream made in OCaml, such as
     by {!Cloudflare_stream.of_chunks}, give its [length] in bytes. *)
 
 val put_with_metadata :
-  ?content_type:string -> custom_metadata:(string * string) list -> t -> string -> string -> unit Lwt.t
+  ?content_type:string ->
+  custom_metadata:(string * string) list ->
+  t ->
+  string ->
+  string ->
+  unit Lwt.t
 (** [put_with_metadata bucket key value ~custom_metadata] stores [value]
     under [key], with {b custom metadata}: pairs of strings that R2 keeps
     with the object. Only the binding can set them, not the REST API. *)
@@ -74,10 +86,12 @@ type checksums = {
 type http_metadata = {
   content_type : string option;  (** For the [Content-Type] header. *)
   content_language : string option;  (** For the [Content-Language] header. *)
-  content_disposition : string option;  (** For the [Content-Disposition] header. *)
+  content_disposition : string option;
+      (** For the [Content-Disposition] header. *)
   content_encoding : string option;  (** For the [Content-Encoding] header. *)
   cache_control : string option;  (** For the [Cache-Control] header. *)
-  cache_expiry : float option;  (** For the [Expires] header, in milliseconds since the Unix epoch. *)
+  cache_expiry : float option;
+      (** For the [Expires] header, in milliseconds since the Unix epoch. *)
 }
 (** The {b HTTP metadata} of an object: values stored with it for the
     headers of the responses that serve it. *)
@@ -94,26 +108,30 @@ val http_metadata :
 (** The HTTP metadata with these values, for {!put_object} and
     {!Multipart.create}. *)
 
+(** A part of an object, in bytes. *)
 type range =
   | Bytes of { offset : float; length : float option }
       (** [length] bytes from [offset], or up to the end when [length] is
           [None]. *)
   | Suffix of float  (** The last [n] bytes. *)
-(** A part of an object, in bytes. *)
 
 type object_info = {
   key : string;  (** The object's key. *)
-  version : string;  (** An identifier that changes with each upload under the key. *)
-  size : float;  (** The size of the whole object in bytes, also for a read of part of it. *)
+  version : string;
+      (** An identifier that changes with each upload under the key. *)
+  size : float;
+      (** The size of the whole object in bytes, also for a read of part of it. *)
   etag : string;  (** The object's etag, without quotes. *)
   http_etag : string;  (** The etag with quotes, for an [ETag] header. *)
-  uploaded : float;  (** When the object was uploaded, in milliseconds since the Unix epoch. *)
+  uploaded : float;
+      (** When the object was uploaded, in milliseconds since the Unix epoch. *)
   storage_class : string;
       (** ["Standard"] or ["InfrequentAccess"]. [wrangler dev] gives the
           empty string. *)
   checksums : checksums;  (** The object's digests. *)
   http_metadata : http_metadata;  (** The object's HTTP metadata. *)
-  custom_metadata : (string * string) list;  (** The object's custom metadata. *)
+  custom_metadata : (string * string) list;
+      (** The object's custom metadata. *)
   range : range option;
       (** For a read, the part of the object that it returned: the whole
           object without [range]. [wrangler dev] gives the whole object for
@@ -150,20 +168,27 @@ val conditional :
     [~seconds_granularity:true], they are compared to the second, as HTTP
     dates are. *)
 
-type 'body read =
-  | Body of object_info * 'body  (** The object exists and the condition holds. *)
-  | Precondition_failed of object_info  (** The object exists, but the condition does not hold. *)
-  | Missing  (** There is no such object. *)
 (** The result of a read. *)
+type 'body read =
+  | Body of object_info * 'body
+      (** The object exists and the condition holds. *)
+  | Precondition_failed of object_info
+      (** The object exists, but the condition does not hold. *)
+  | Missing  (** There is no such object. *)
 
-val get_object : ?range:range -> ?only_if:conditional -> t -> string -> string read Lwt.t
+val get_object :
+  ?range:range -> ?only_if:conditional -> t -> string -> string read Lwt.t
 (** [get_object bucket key] reads the object, or the part of it that
     [range] gives, if the condition [only_if] holds. The promise fails with
     [Cloudflare_lwt.Error] when [range] starts past the end of the
     object. *)
 
 val get_object_stream :
-  ?range:range -> ?only_if:conditional -> t -> string -> Cloudflare_stream.t read Lwt.t
+  ?range:range ->
+  ?only_if:conditional ->
+  t ->
+  string ->
+  Cloudflare_stream.t read Lwt.t
 (** As {!get_object}, with the body as a stream. *)
 
 (** {1 Writes with options} *)
@@ -174,7 +199,7 @@ type checksum =
   | Sha256 of string
   | Sha384 of string
   | Sha512 of string
-(** The expected digest of the bytes uploaded. A put whose bytes do not
+      (** The expected digest of the bytes uploaded. A put whose bytes do not
     match it fails, with [Cloudflare_lwt.Error], and stores nothing. *)
 
 val put_object :
@@ -222,7 +247,7 @@ module Multipart : sig
 
   type part = {
     part_number : int;  (** The part's number. *)
-    etag : string  (** The part's etag, which R2 gave when it was uploaded. *)
+    etag : string;  (** The part's etag, which R2 gave when it was uploaded. *)
   }
   (** A part that has been uploaded, as {!complete} needs it. It is plain
       data, which can be kept to complete the upload from another
@@ -253,7 +278,8 @@ module Multipart : sig
       10,000. The promise fails with [Cloudflare_lwt.Error] if the upload
       was completed, aborted, or does not exist. *)
 
-  val upload_part_stream : ?length:float -> upload -> int -> Cloudflare_stream.t -> part Lwt.t
+  val upload_part_stream :
+    ?length:float -> upload -> int -> Cloudflare_stream.t -> part Lwt.t
   (** As {!upload_part}, with the bytes read from a stream. [length] is as
       for {!put_stream}. *)
 

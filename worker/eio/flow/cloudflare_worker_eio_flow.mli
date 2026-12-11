@@ -21,14 +21,16 @@
     {{:https://github.com/ocaml-wasm/ocaml-cstruct}ocaml-wasm/ocaml-cstruct}
     adds the missing primitives. *)
 
-val of_stream : Cloudflare_worker_eio.Stream.t -> Eio.Flow.source_ty Eio.Resource.t
+val of_stream :
+  Cloudflare_worker_eio.Stream.t -> Eio.Flow.source_ty Eio.Resource.t
 (** [of_stream s] is a flow that reads the stream [s], which it locks. *)
 
 val to_stream : _ Eio.Flow.source -> Cloudflare_worker_eio.Stream.t
 (** [to_stream flow] is a stream that reads [flow] as the stream is read,
     up to 64 KiB at a time, to send as a response body for instance. *)
 
-val of_socket : Cloudflare_worker_eio.Socket.t -> Eio.Flow.two_way_ty Eio.Resource.t
+val of_socket :
+  Cloudflare_worker_eio.Socket.t -> Eio.Flow.two_way_ty Eio.Resource.t
 (** [of_socket s] is a flow that reads from and writes to the connection
     [s]. Do not also read [s] with [Cloudflare_worker_eio.Socket.read],
     since the two would share the incoming bytes.

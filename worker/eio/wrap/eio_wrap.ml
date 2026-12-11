@@ -15,7 +15,10 @@ open Parsetree
 
 let rec is_lwt (t : core_type) =
   match t.ptyp_desc with
-  | Ptyp_constr ({ txt = Ldot ({ txt = Lident "Lwt"; _ }, { txt = "t"; _ }); _ }, [ _ ]) -> true
+  | Ptyp_constr
+      ({ txt = Ldot ({ txt = Lident "Lwt"; _ }, { txt = "t"; _ }); _ }, [ _ ])
+    ->
+      true
   | Ptyp_poly (_, t) -> is_lwt t
   | _ -> false
 
@@ -35,7 +38,8 @@ let callback (t : core_type) =
 
 let involves_lwt t =
   let args, res = arrows t in
-  args <> [] && (is_lwt res || List.exists (fun (_, a) -> callback a <> None) args)
+  args <> []
+  && (is_lwt res || List.exists (fun (_, a) -> callback a <> None) args)
 
 (* Parameters and arguments of a call, for [args]. *)
 let param i (l : Asttypes.arg_label) =
@@ -52,11 +56,15 @@ let lift_callback cb cargs =
       (fun i (l, _) ->
         match (l : Asttypes.arg_label) with
         | Nolabel -> (Printf.sprintf "__c%d" i, Printf.sprintf "__c%d" i)
-        | Labelled s -> (Printf.sprintf "~%s:__c%d" s i, Printf.sprintf "~%s:__c%d" s i)
-        | Optional s -> (Printf.sprintf "?%s:__c%d" s i, Printf.sprintf "?%s:__c%d" s i))
+        | Labelled s ->
+            (Printf.sprintf "~%s:__c%d" s i, Printf.sprintf "~%s:__c%d" s i)
+        | Optional s ->
+            (Printf.sprintf "?%s:__c%d" s i, Printf.sprintf "?%s:__c%d" s i))
       cargs
   in
-  Printf.sprintf "(fun %s -> Cloudflare_worker_eio.to_lwt (fun () -> %s %s))" (String.concat " " (List.map fst ps)) cb
+  Printf.sprintf "(fun %s -> Cloudflare_worker_eio.to_lwt (fun () -> %s %s))"
+    (String.concat " " (List.map fst ps))
+    cb
     (String.concat " " (List.map snd ps))
 
 let wrap_value buf ~path name (t : core_type) =
@@ -66,26 +74,35 @@ let wrap_value buf ~path name (t : core_type) =
     List.map2
       (fun (_, v) (l, a) ->
         match (l : Asttypes.arg_label) with
-        | Nolabel -> ( match callback a with Some c -> lift_callback v c | None -> v)
+        | Nolabel -> (
+            match callback a with Some c -> lift_callback v c | None -> v)
         | Labelled s -> (
-            match callback a with Some c -> Printf.sprintf "~%s:%s" s (lift_callback v c) | None -> "~" ^ s)
+            match callback a with
+            | Some c -> Printf.sprintf "~%s:%s" s (lift_callback v c)
+            | None -> "~" ^ s)
         | Optional s -> (
             match callback a with
-            | Some c -> Printf.sprintf "?%s:(Option.map (fun %s -> %s) %s)" s v (lift_callback v c) v
+            | Some c ->
+                Printf.sprintf "?%s:(Option.map (fun %s -> %s) %s)" s v
+                  (lift_callback v c) v
             | None -> "?" ^ s))
       ps args
   in
   let target = String.concat "." (path @ [ name ]) in
   let body = Printf.sprintf "%s %s" target (String.concat " " call) in
-  Printf.bprintf buf "let %s %s = %s\n" name (String.concat " " (List.map fst ps))
-    (if is_lwt res then Printf.sprintf "Cloudflare_worker_eio.await_lwt (%s)" body else body)
+  Printf.bprintf buf "let %s %s = %s\n" name
+    (String.concat " " (List.map fst ps))
+    (if is_lwt res then
+       Printf.sprintf "Cloudflare_worker_eio.await_lwt (%s)" body
+     else body)
 
 let rec signature_has_lwt (s : signature) =
   List.exists
     (fun (i : signature_item) ->
       match i.psig_desc with
       | Psig_value v -> involves_lwt v.pval_type
-      | Psig_module { pmd_type = { pmty_desc = Pmty_signature s; _ }; _ } -> signature_has_lwt s
+      | Psig_module { pmd_type = { pmty_desc = Pmty_signature s; _ }; _ } ->
+          signature_has_lwt s
       | _ -> false)
     s
 
@@ -93,10 +110,17 @@ let rec wrap_signature buf ~path (s : signature) =
   List.iter
     (fun (i : signature_item) ->
       match i.psig_desc with
-      | Psig_value v when involves_lwt v.pval_type -> wrap_value buf ~path v.pval_name.txt v.pval_type
-      | Psig_module { pmd_name = { txt = Some m; _ }; pmd_type = { pmty_desc = Pmty_signature s; _ }; _ }
+      | Psig_value v when involves_lwt v.pval_type ->
+          wrap_value buf ~path v.pval_name.txt v.pval_type
+      | Psig_module
+          {
+            pmd_name = { txt = Some m; _ };
+            pmd_type = { pmty_desc = Pmty_signature s; _ };
+            _;
+          }
         when signature_has_lwt s ->
-          Printf.bprintf buf "\nmodule %s = struct\n  include %s\n\n" m (String.concat "." (path @ [ m ]));
+          Printf.bprintf buf "\nmodule %s = struct\n  include %s\n\n" m
+            (String.concat "." (path @ [ m ]));
           let inner = Buffer.create 256 in
           wrap_signature inner ~path:(path @ [ m ]) s;
           String.split_on_char '\n' (Buffer.contents inner)
@@ -107,17 +131,23 @@ let rec wrap_signature buf ~path (s : signature) =
 
 let parse file =
   let ic = open_in_bin file in
-  Fun.protect ~finally:(fun () -> close_in ic) (fun () ->
+  Fun.protect
+    ~finally:(fun () -> close_in ic)
+    (fun () ->
       let lexbuf = Lexing.from_channel ic in
       Location.init lexbuf file;
       Parse.interface lexbuf)
 
-let module_name file = String.capitalize_ascii (Filename.remove_extension (Filename.basename file))
+let module_name file =
+  String.capitalize_ascii (Filename.remove_extension (Filename.basename file))
 
 let wrap m file =
   let buf = Buffer.create 4096 in
   Printf.bprintf buf
-    "(* Generated by eio-wrap from %s: %s in direct style, with Eio. See %s\n   for the documentation. Do not edit. *)\n\n[@@@ocaml.warning \"-32\"]\n\ninclude %s\n\n"
+    "(* Generated by eio-wrap from %s: %s in direct style, with Eio. See %s\n\
+    \   for the documentation. Do not edit. *)\n\n\
+     [@@@ocaml.warning \"-32\"]\n\n\
+     include %s\n\n"
     (Filename.basename file) m m m;
   wrap_signature buf ~path:[ m ] (parse file);
   print_string (Buffer.contents buf)
@@ -136,35 +166,52 @@ let dune ?prefix args =
     List.map
       (fun a ->
         match String.index_opt a '=' with
-        | Some i -> (String.sub a 0 i, Some (String.sub a (i + 1) (String.length a - i - 1)))
+        | Some i ->
+            ( String.sub a 0 i,
+              Some (String.sub a (i + 1) (String.length a - i - 1)) )
         | None -> (a, None))
       args
   in
-  let mapping file = List.find_map (fun (f, m) -> if f = file then m else None) parsed in
+  let mapping file =
+    List.find_map (fun (f, m) -> if f = file then m else None) parsed
+  in
   let module_of file =
     match mapping file with
-    | Some m -> ( match String.index_opt m ':' with Some i -> String.sub m 0 i | None -> m)
-    | None -> ( match prefix with Some p -> p ^ "." ^ module_name file | None -> module_name file)
+    | Some m -> (
+        match String.index_opt m ':' with
+        | Some i -> String.sub m 0 i
+        | None -> m)
+    | None -> (
+        match prefix with
+        | Some p -> p ^ "." ^ module_name file
+        | None -> module_name file)
   in
   let name_of file =
     match mapping file with
-    | Some m -> ( match String.index_opt m ':' with Some i -> Some (String.sub m (i + 1) (String.length m - i - 1)) | None -> None)
+    | Some m -> (
+        match String.index_opt m ':' with
+        | Some i -> Some (String.sub m (i + 1) (String.length m - i - 1))
+        | None -> None)
     | None -> None
   in
   let target_of m =
-    let last = match List.rev (String.split_on_char '.' m) with l :: _ -> l | [] -> m in
+    let last =
+      match List.rev (String.split_on_char '.' m) with l :: _ -> l | [] -> m
+    in
     let last = String.uncapitalize_ascii last in
     let pre = "cloudflare_" in
     let n = String.length pre in
-    if String.length last > n && String.sub last 0 n = pre then String.sub last n (String.length last - n) else last
+    if String.length last > n && String.sub last 0 n = pre then
+      String.sub last n (String.length last - n)
+    else last
   in
   let files = List.sort_uniq compare (List.map fst parsed) in
   let entries =
     files
     |> List.filter (fun f -> signature_has_lwt (parse f))
     |> List.map (fun f ->
-           let m = module_of f in
-           ((match name_of f with Some n -> n | None -> target_of m), f, m))
+        let m = module_of f in
+        ((match name_of f with Some n -> n | None -> target_of m), f, m))
   in
   let seen = Hashtbl.create 16 in
   List.iter
@@ -174,11 +221,19 @@ let dune ?prefix args =
         exit 2);
       Hashtbl.add seen base ())
     entries;
-  print_string "; Generated by eio-wrap --dune; do not edit (dune build @runtest, then dune promote).\n";
+  print_string
+    "; Generated by eio-wrap --dune; do not edit (dune build @runtest, then \
+     dune promote).\n";
   List.iter
     (fun (base, f, m) ->
       Printf.printf
-        "\n(rule\n (target %s.ml)\n (deps %s)\n (action\n  (with-stdout-to %%{target}\n   (run %%{exe:../wrap/eio_wrap.exe} %s %%{deps}))))\n"
+        "\n\
+         (rule\n\
+        \ (target %s.ml)\n\
+        \ (deps %s)\n\
+        \ (action\n\
+        \  (with-stdout-to %%{target}\n\
+        \   (run %%{exe:../wrap/eio_wrap.exe} %s %%{deps}))))\n"
         base f m)
     entries
 
@@ -189,5 +244,6 @@ let () =
   | [ _; m; file ] -> wrap m file
   | _ ->
       prerr_endline
-        "usage: eio_wrap Module.Path FILE.mli | eio_wrap --dune [--prefix Module] (FILE.mli | FILE.mli=Module.Path)...";
+        "usage: eio_wrap Module.Path FILE.mli | eio_wrap --dune [--prefix \
+         Module] (FILE.mli | FILE.mli=Module.Path)...";
       exit 2

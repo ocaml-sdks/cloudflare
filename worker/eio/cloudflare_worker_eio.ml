@@ -9,7 +9,10 @@ module Io = struct
   let fail e = raise e
 
   let catch f h =
-    match f () with v -> v | exception (Eio.Cancel.Cancelled _ as e) -> raise e | exception e -> h e
+    match f () with
+    | v -> v
+    | exception (Eio.Cancel.Cancelled _ as e) -> raise e
+    | exception e -> h e
 end
 
 let await p = P.await p
@@ -20,19 +23,23 @@ let await_lwt p =
   match Lwt.state p with
   | Lwt.Return v -> v
   | Lwt.Fail e -> raise e
-  | Lwt.Sleep -> Eio_js_backend.await ~setup:(fun ~resolve ~reject -> Lwt.on_any p resolve reject) ~cancel:ignore
+  | Lwt.Sleep ->
+      Eio_js_backend.await
+        ~setup:(fun ~resolve ~reject -> Lwt.on_any p resolve reject)
+        ~cancel:ignore
 
 (* [f ()] in a new group of fibers, as an Lwt promise, with its exception
    kept as is. *)
 let to_lwt f =
   Lwt.bind
-    (Js_of_ocaml_lwt.Promise.to_lwt (P.run (fun () -> match f () with v -> Ok v | exception e -> Error e)))
+    (Js_of_ocaml_lwt.Promise.to_lwt
+       (P.run (fun () -> match f () with v -> Ok v | exception e -> Error e)))
     (function Ok v -> Lwt.return v | Error e -> Lwt.fail e)
 
 let run ?fetch ?methods ?scheduled ?queue () =
   let h3 f a b c = to_lwt (fun () -> f a b c) in
-  Cloudflare_worker.run ?fetch:(Option.map h3 fetch) ?methods ?scheduled:(Option.map h3 scheduled)
-    ?queue:(Option.map h3 queue) ()
+  Cloudflare_worker.run ?fetch:(Option.map h3 fetch) ?methods
+    ?scheduled:(Option.map h3 scheduled) ?queue:(Option.map h3 queue) ()
 
 let wait_until ctx f = Cloudflare_worker.wait_until ctx (to_lwt f)
 let fetch req = await_lwt (Cloudflare_worker.fetch req)
@@ -55,8 +62,11 @@ module Stream = struct
 
   type t = Cloudflare_stream.t
 
-  let chunk_of_uint8array v = Typed_array.String.of_uint8Array (Js.Unsafe.coerce v)
-  let release r = try ignore (Js.Unsafe.meth_call r "releaseLock" [||]) with _ -> ()
+  let chunk_of_uint8array v =
+    Typed_array.String.of_uint8Array (Js.Unsafe.coerce v)
+
+  let release r =
+    try ignore (Js.Unsafe.meth_call r "releaseLock" [||]) with _ -> ()
 
   let open_reader s =
     let r =
@@ -65,7 +75,11 @@ module Stream = struct
     in
     let next () =
       try
-        let res = await_lwt (Cloudflare_js.await ~what:"ReadableStream read" (Js.Unsafe.meth_call r "read" [||])) in
+        let res =
+          await_lwt
+            (Cloudflare_js.await ~what:"ReadableStream read"
+               (Js.Unsafe.meth_call r "read" [||]))
+        in
         if Js.to_bool (Js.Unsafe.get res "done") then (
           release r;
           None)
@@ -83,7 +97,9 @@ module Stream = struct
     Fun.protect
       ~finally:(fun () -> release r)
       (fun () ->
-        let rec loop acc = match next () with None -> acc | Some c -> loop (f acc c) in
+        let rec loop acc =
+          match next () with None -> acc | Some c -> loop (f acc c)
+        in
         loop acc)
 
   let iter f s = fold (fun () c -> f c) () s
@@ -97,7 +113,12 @@ module Websocket = struct
   type t = S.t
   type message = S.message = Text of string | Binary of string
   type ready_state = S.ready_state = Connecting | Open | Closing | Closed
-  type close_event = S.close_event = { code : int; reason : string; was_clean : bool }
+
+  type close_event = S.close_event = {
+    code : int;
+    reason : string;
+    was_clean : bool;
+  }
 
   let pair = S.pair
   let accept = S.accept
@@ -114,7 +135,10 @@ module Websocket = struct
   let of_response = S.of_response
 
   let connect ?headers ?fetch url =
-    await_lwt (S.connect ?headers ?fetch:(Option.map (fun f r -> to_lwt (fun () -> f r)) fetch) url)
+    await_lwt
+      (S.connect ?headers
+         ?fetch:(Option.map (fun f r -> to_lwt (fun () -> f r)) fetch)
+         url)
 end
 
 module Cache = struct
@@ -134,7 +158,11 @@ module Socket = struct
 
   type t = S.t
   type secure_transport = S.secure_transport
-  type info = S.info = { remote_address : string option; local_address : string option }
+
+  type info = S.info = {
+    remote_address : string option;
+    local_address : string option;
+  }
 
   let connect = S.connect
   let connect_to = S.connect_to
@@ -151,16 +179,22 @@ module Socket = struct
   let start_tls = S.start_tls
   let to_any = S.to_any
   let of_any = S.of_any
-
 end
 
 module Rpc = struct
   module Method = Cloudflare_rpc.Method
 
-  let implement m f = Cloudflare_rpc.implement m (fun ctx x -> to_lwt (fun () -> f ctx x))
-  let implement_js name f = Cloudflare_rpc.implement_js name (fun ctx args -> to_lwt (fun () -> f ctx args))
+  let implement m f =
+    Cloudflare_rpc.implement m (fun ctx x -> to_lwt (fun () -> f ctx x))
+
+  let implement_js name f =
+    Cloudflare_rpc.implement_js name (fun ctx args ->
+        to_lwt (fun () -> f ctx args))
+
   let call target m x = await_lwt (Cloudflare_rpc.call target m x)
-  let call_js target name args = await_lwt (Cloudflare_rpc.call_js target name args)
+
+  let call_js target name args =
+    await_lwt (Cloudflare_rpc.call_js target name args)
 end
 
 module Service = struct
@@ -169,7 +203,9 @@ module Service = struct
   let of_env = Cloudflare_worker.Service.of_env
   let fetch t req = await_lwt (Cloudflare_worker.Service.fetch t req)
   let call t m x = await_lwt (Cloudflare_worker.Service.call t m x)
-  let call_js t name args = await_lwt (Cloudflare_worker.Service.call_js t name args)
+
+  let call_js t name args =
+    await_lwt (Cloudflare_worker.Service.call_js t name args)
 end
 
 (* A pull function over an Lwt stream. *)
@@ -184,9 +220,14 @@ module Kv = struct
   let of_env = B.of_env
   let get t k = await_lwt (B.get t k)
   let get_with_metadata t k = await_lwt (B.get_with_metadata t k)
-  let put ?expiration ?expiration_ttl ?metadata t k v = await_lwt (B.put ?expiration ?expiration_ttl ?metadata t k v)
+
+  let put ?expiration ?expiration_ttl ?metadata t k v =
+    await_lwt (B.put ?expiration ?expiration_ttl ?metadata t k v)
+
   let delete t k = await_lwt (B.delete t k)
-  let list ?prefix ?limit ?cursor t = await_lwt (B.list ?prefix ?limit ?cursor t)
+
+  let list ?prefix ?limit ?cursor t =
+    await_lwt (B.list ?prefix ?limit ?cursor t)
 
   module Ext = Cloudflare_kv.Make (struct
     module Io = Io
@@ -216,14 +257,18 @@ module R2 = struct
   let get t k = await_lwt (B.get t k)
   let put ?content_type t k v = await_lwt (B.put ?content_type t k v)
   let delete t k = await_lwt (B.delete t k)
-  let list ?prefix ?delimiter ?limit ?cursor t = await_lwt (B.list ?prefix ?delimiter ?limit ?cursor t)
+
+  let list ?prefix ?delimiter ?limit ?cursor t =
+    await_lwt (B.list ?prefix ?delimiter ?limit ?cursor t)
 
   let put_with_metadata ?content_type ~custom_metadata t k v =
     await_lwt (B.put_with_metadata ?content_type ~custom_metadata t k v)
 
   let custom_metadata t k = await_lwt (B.custom_metadata t k)
   let get_stream t k = await_lwt (B.get_stream t k)
-  let put_stream ?content_type ?length t k s = await_lwt (B.put_stream ?content_type ?length t k s)
+
+  let put_stream ?content_type ?length t k s =
+    await_lwt (B.put_stream ?content_type ?length t k s)
 
   type checksums = B.checksums = {
     md5 : string option;
@@ -244,7 +289,9 @@ module R2 = struct
 
   let http_metadata = B.http_metadata
 
-  type range = B.range = Bytes of { offset : float; length : float option } | Suffix of float
+  type range = B.range =
+    | Bytes of { offset : float; length : float option }
+    | Suffix of float
 
   type object_info = B.object_info = {
     key : string;
@@ -267,18 +314,35 @@ module R2 = struct
 
   let conditional = B.conditional
 
-  type 'body read = 'body B.read = Body of object_info * 'body | Precondition_failed of object_info | Missing
+  type 'body read = 'body B.read =
+    | Body of object_info * 'body
+    | Precondition_failed of object_info
+    | Missing
 
-  let get_object ?range ?only_if t k = await_lwt (B.get_object ?range ?only_if t k)
-  let get_object_stream ?range ?only_if t k = await_lwt (B.get_object_stream ?range ?only_if t k)
+  let get_object ?range ?only_if t k =
+    await_lwt (B.get_object ?range ?only_if t k)
 
-  type checksum = B.checksum = Md5 of string | Sha1 of string | Sha256 of string | Sha384 of string | Sha512 of string
+  let get_object_stream ?range ?only_if t k =
+    await_lwt (B.get_object_stream ?range ?only_if t k)
 
-  let put_object ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if t k v =
-    await_lwt (B.put_object ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if t k v)
+  type checksum = B.checksum =
+    | Md5 of string
+    | Sha1 of string
+    | Sha256 of string
+    | Sha384 of string
+    | Sha512 of string
 
-  let put_object_stream ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if ?length t k s =
-    await_lwt (B.put_object_stream ?http_metadata ?custom_metadata ?checksum ?storage_class ?only_if ?length t k s)
+  let put_object ?http_metadata ?custom_metadata ?checksum ?storage_class
+      ?only_if t k v =
+    await_lwt
+      (B.put_object ?http_metadata ?custom_metadata ?checksum ?storage_class
+         ?only_if t k v)
+
+  let put_object_stream ?http_metadata ?custom_metadata ?checksum ?storage_class
+      ?only_if ?length t k s =
+    await_lwt
+      (B.put_object_stream ?http_metadata ?custom_metadata ?checksum
+         ?storage_class ?only_if ?length t k s)
 
   module Multipart = struct
     module M = B.Multipart
@@ -293,7 +357,10 @@ module R2 = struct
     let key = M.key
     let upload_id = M.upload_id
     let upload_part u n s = await_lwt (M.upload_part u n s)
-    let upload_part_stream ?length u n s = await_lwt (M.upload_part_stream ?length u n s)
+
+    let upload_part_stream ?length u n s =
+      await_lwt (M.upload_part_stream ?length u n s)
+
     let complete u parts = await_lwt (M.complete u parts)
     let abort u = await_lwt (M.abort u)
   end
@@ -320,8 +387,12 @@ module Queues = struct
 
   let of_env = B.of_env
   let send ?delay_seconds t p = await_lwt (B.send ?delay_seconds t p)
-  let send_batch ?delay_seconds t ps = await_lwt (B.send_batch ?delay_seconds t ps)
-  let send_bytes ?delay_seconds t b = await_lwt (B.send_bytes ?delay_seconds t b)
+
+  let send_batch ?delay_seconds t ps =
+    await_lwt (B.send_batch ?delay_seconds t ps)
+
+  let send_bytes ?delay_seconds t b =
+    await_lwt (B.send_bytes ?delay_seconds t b)
 
   module Ext = Cloudflare_queues.Make_producer (struct
     module Io = Io
@@ -346,6 +417,7 @@ module Ai = struct
   let run t m x = await_lwt (B.run t m x)
   let run_json t m x = await_lwt (B.run_json t m x)
   let run_bytes t m x = await_lwt (B.run_bytes t m x)
+
   let stream_text t model input =
     let s, close = await_lwt (B.stream_text t model input) in
     (pull_of_lwt_stream s, close)
@@ -359,10 +431,14 @@ module Runner = struct
   let run client op = await_lwt (Cloudflare_lwt.Runner.run client op)
 end
 
-let run_op client op = match Runner.run client op with Ok v -> v | Error e -> raise (Cloudflare_runtime.Error e)
+let run_op client op =
+  match Runner.run client op with
+  | Ok v -> v
+  | Error e -> raise (Cloudflare_runtime.Error e)
 
 module Rest = struct
   module Kv = Cloudflare_services_rest.Kv.Make (Runner)
+
   module R2 = struct
     include Cloudflare_services_rest.R2.Make (Runner)
 
@@ -373,22 +449,31 @@ module Rest = struct
            (fun () ->
              Lwt.map
                (fun (d : Cloudflare_lwt.download) ->
-                 Some (info_of_headers key d.headers, Cloudflare_stream.of_lwt_stream ~on_cancel:d.close d.body))
+                 Some
+                   ( info_of_headers key d.headers,
+                     Cloudflare_stream.of_lwt_stream ~on_cancel:d.close d.body
+                   ))
                (Cloudflare_lwt.download (client t) (get_op t key)))
            (function
-             | Cloudflare_runtime.Error (Cloudflare_runtime.Api { status = 404; errors; _ })
-               when not (Cloudflare_services_rest.Common.is_missing_container errors) ->
+             | Cloudflare_runtime.Error
+                 (Cloudflare_runtime.Api { status = 404; errors; _ })
+               when not
+                      (Cloudflare_services_rest.Common.is_missing_container
+                         errors) ->
                  Lwt.return None
              | e -> Lwt.fail e))
 
     let put_stream ?content_type ?length t key s =
       ignore
         (await_lwt
-           (Cloudflare_lwt.upload ?content_type ?length (client t) (Cloudflare_stream.to_lwt_stream s) (put_op t key)))
+           (Cloudflare_lwt.upload ?content_type ?length (client t)
+              (Cloudflare_stream.to_lwt_stream s)
+              (put_op t key)))
   end
 
   module D1 = Cloudflare_services_rest.D1.Make (Runner)
   module Queues = Cloudflare_services_rest.Queues.Make (Runner)
+
   module Ai = struct
     include Cloudflare_services_rest.Ai.Make (Runner)
 

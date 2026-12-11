@@ -5,11 +5,15 @@
     {!Cloudflare_runtime.Error}. The API token needs the Workers AI Read
     permission. *)
 
-include Cloudflare_services_rest.Ai.S with module Io = Cloudflare_eio.Io and type client := Cloudflare_eio.Client.t
 (** [v] takes a client such as [Cloudflare_eio.Client.from_env conn],
     where [conn] comes from [Cloudflare_eio.make]. *)
+include
+  Cloudflare_services_rest.Ai.S
+    with module Io = Cloudflare_eio.Io
+     and type client := Cloudflare_eio.Client.t
 
-val stream_text : t -> string -> Cloudflare_ai.Text_generation.input -> (string -> unit) -> unit
+val stream_text :
+  t -> string -> Cloudflare_ai.Text_generation.input -> (string -> unit) -> unit
 (** [stream_text ai name input f] runs the text generation model [name]
     on [input], and calls [f] on each piece of the text as the model
     produces it. It returns at the end of the text. *)

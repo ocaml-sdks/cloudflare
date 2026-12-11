@@ -18,7 +18,11 @@ module Gen_source = struct
 
   let rec single_read t buf =
     if t.pending = "" then (
-      match t.next () with None -> raise End_of_file | Some s -> t.pending <- s; single_read t buf)
+      match t.next () with
+      | None -> raise End_of_file
+      | Some s ->
+          t.pending <- s;
+          single_read t buf)
     else
       let k = min (Cstruct.length buf) (String.length t.pending) in
       Cstruct.blit_from_string t.pending 0 buf 0 k;
@@ -32,17 +36,27 @@ let gen_source next =
 
 let () =
   Eio_main.run @@ fun env ->
-  let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
-  let zone_name = Sys.argv.(1) and account_id = Sys.argv.(2) and bucket = Sys.argv.(3) in
+  let client =
+    Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+      ()
+  in
+  let zone_name = Sys.argv.(1)
+  and account_id = Sys.argv.(2)
+  and bucket = Sys.argv.(3) in
   let mb = int_of_string Sys.argv.(4) in
   (* DNS *)
   let auth = R.Token (token "CLOUDFLARE_API_TOKEN_FILE" "api-token") in
-  (match Cloudflare_eio.all (Cloudflare_eio.Client.make auth client) (Cloudflare_api_zones.list ~name:zone_name ()) with
+  (match
+     Cloudflare_eio.all
+       (Cloudflare_eio.Client.make auth client)
+       (Cloudflare_api_zones.list ~name:zone_name ())
+   with
   | [] -> Printf.printf "no zone %s\n" zone_name
   | zone :: _ ->
       Printf.printf "zone %s\n" zone.name;
       let pages =
-        Cloudflare_eio.fold_pages (Cloudflare_eio.Client.make auth client)
+        Cloudflare_eio.fold_pages
+          (Cloudflare_eio.Client.make auth client)
           (fun n (p : _ R.page) ->
             List.iter (fun r -> Printf.printf "  %s\n" (describe r)) p.items;
             n + 1)
@@ -52,7 +66,11 @@ let () =
       Printf.printf "(%d pages of 2)\n" pages;
       Printf.printf "get missing record: %s\n"
         (try
-           ignore (Cloudflare_eio.run (Cloudflare_eio.Client.make auth client) (Dns.get ~zone_id:zone.id ~dns_record_id:"00000000000000000000000000000000" ()));
+           ignore
+             (Cloudflare_eio.run
+                (Cloudflare_eio.Client.make auth client)
+                (Dns.get ~zone_id:zone.id
+                   ~dns_record_id:"00000000000000000000000000000000" ()));
            "unexpected success"
          with R.Error e -> Format.asprintf "%a" R.pp_error e));
   (* TLS *)
@@ -61,7 +79,8 @@ let () =
       Printf.printf "TLS %-26s %s\n%!" host
         (tls_outcome (fun () ->
              Cloudflare_eio.run ~retry:Cloudflare_eio.no_retry
-               (Cloudflare_eio.Client.make ~base_url:("https://" ^ host) (R.Token "not-a-token") client)
+               (Cloudflare_eio.Client.make ~base_url:("https://" ^ host)
+                  (R.Token "not-a-token") client)
                (Cloudflare_api_zones.list ()))))
     bad_hosts;
   (* R2 streaming *)
@@ -69,12 +88,19 @@ let () =
   let n = mb * 1024 * 1024 in
   List.iter
     (fun with_length ->
-      let key = Printf.sprintf "ocaml-cloudflare-test/stream-eio/%08x" (Random.bits ()) in
+      let key =
+        Printf.sprintf "ocaml-cloudflare-test/stream-eio/%08x" (Random.bits ())
+      in
       let gen = generator n in
       let source = gen_source gen in
       let t0 = Unix.gettimeofday () in
-      let r2 = Cloudflare_r2_eio.v ~account_id ~bucket (Cloudflare_eio.Client.make auth client) in
-      Cloudflare_r2_eio.put_stream ?length:(if with_length then Some n else None) r2 key source;
+      let r2 =
+        Cloudflare_r2_eio.v ~account_id ~bucket
+          (Cloudflare_eio.Client.make auth client)
+      in
+      Cloudflare_r2_eio.put_stream
+        ?length:(if with_length then Some n else None)
+        r2 key source;
       let t1 = Unix.gettimeofday () in
       let bytes, chunks, sum =
         match
@@ -92,21 +118,35 @@ let () =
       in
       let t2 = Unix.gettimeofday () in
       Cloudflare_r2_eio.delete r2 key;
-      Printf.printf "R2 %d MiB %s length: %s (up %.1fs, down %.1fs)\n%!" mb (if with_length then "with" else "without")
-        (verdict ~n ~expected:(gen_sum n) (bytes, chunks, sum)) (t1 -. t0) (t2 -. t1))
+      Printf.printf "R2 %d MiB %s length: %s (up %.1fs, down %.1fs)\n%!" mb
+        (if with_length then "with" else "without")
+        (verdict ~n ~expected:(gen_sum n) (bytes, chunks, sum))
+        (t1 -. t0) (t2 -. t1))
     [ true; false ];
   (* A 2 s idle timeout: the body is sent (it keeps moving), but R2 then
      takes longer than that to answer, so the upload times out. *)
-  let key = Printf.sprintf "ocaml-cloudflare-test/stream-eio/%08x" (Random.bits ()) in
+  let key =
+    Printf.sprintf "ocaml-cloudflare-test/stream-eio/%08x" (Random.bits ())
+  in
   let t0 = Unix.gettimeofday () in
   let r =
     try
       ignore
-        (Cloudflare_eio.upload ~timeout:2. ~length:n (Cloudflare_eio.Client.make auth client) (gen_source (generator n))
-           (Objects.put ~account_id ~bucket_name:bucket ~object_key:key ~body:"" ()));
+        (Cloudflare_eio.upload ~timeout:2. ~length:n
+           (Cloudflare_eio.Client.make auth client)
+           (gen_source (generator n))
+           (Objects.put ~account_id ~bucket_name:bucket ~object_key:key ~body:""
+              ()));
       "NOT TIMED OUT"
     with R.Error e -> Format.asprintf "%a" R.pp_error e
   in
-  Printf.printf "R2 %d MiB upload, idle timeout 2s: %s (%.1fs)\n%!" mb r (Unix.gettimeofday () -. t0);
-  ignore (try Some (Cloudflare_eio.run (Cloudflare_eio.Client.make auth client) (Objects.delete ~account_id ~bucket_name:bucket ~object_key:key ())) with R.Error _ -> None);
+  Printf.printf "R2 %d MiB upload, idle timeout 2s: %s (%.1fs)\n%!" mb r
+    (Unix.gettimeofday () -. t0);
+  ignore
+    (try
+       Some
+         (Cloudflare_eio.run
+            (Cloudflare_eio.Client.make auth client)
+            (Objects.delete ~account_id ~bucket_name:bucket ~object_key:key ()))
+     with R.Error _ -> None);
   Printf.printf "peak memory: %d MiB\n" (peak_kib () / 1024)

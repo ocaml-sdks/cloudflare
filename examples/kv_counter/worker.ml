@@ -34,9 +34,7 @@ let counts kv =
     | _ -> Printf.sprintf "     ?  %s\n" path
   in
   let* lines =
-    Kv.fold_keys ~prefix kv
-      (fun acc k -> Lwt.return (line k :: acc))
-      []
+    Kv.fold_keys ~prefix kv (fun acc k -> Lwt.return (line k :: acc)) []
   in
   Lwt.return (String.concat "" (List.rev lines))
 

@@ -1,11 +1,15 @@
 (* cloudflare-gen SPEC GROUP PREFIX MODULE OUTDIR TITLE
    cloudflare-gen --all SPEC OUTDIR      (every x-fern-sdk-group-name; prints a report) *)
 
-let write outdir f s = Out_channel.with_open_bin (Filename.concat outdir f) (fun oc -> output_string oc s)
+let write outdir f s =
+  Out_channel.with_open_bin (Filename.concat outdir f) (fun oc ->
+      output_string oc s)
 
 let one spec group prefix modname outdir title =
   let profile = Cloudflare_gen.Cloudflare_profile.t in
-  let ((entries, ops, skipped) as ir) = Openapi_gen.Normalise.run ~profile ~spec ~group ~prefix () in
+  let ((entries, ops, skipped) as ir) =
+    Openapi_gen.Normalise.run ~profile ~spec ~group ~prefix ()
+  in
   let mli, ml = Openapi_gen.Emit.generate ~profile ~title ~group ir in
   write outdir (modname ^ ".mli") mli;
   write outdir (modname ^ ".ml") ml;
@@ -29,7 +33,9 @@ let all spec outdir =
             methods)
         paths
   | _ -> ());
-  let groups = List.sort compare (Hashtbl.fold (fun g () acc -> g :: acc) groups []) in
+  let groups =
+    List.sort compare (Hashtbl.fold (fun g () acc -> g :: acc) groups [])
+  in
   let used = ref [] in
   let report = Buffer.create 65536 in
   let totals = Array.make 6 0 in
@@ -42,7 +48,11 @@ let all spec outdir =
       match one spec group "" modname outdir group with
       | entries, ops, skipped ->
           let opaque =
-            List.length (List.filter (fun (e : entry) -> match e.def with Opaque _ -> true | _ -> false) entries)
+            List.length
+              (List.filter
+                 (fun (e : entry) ->
+                   match e.def with Opaque _ -> true | _ -> false)
+                 entries)
           in
           totals.(0) <- totals.(0) + 1;
           totals.(1) <- totals.(1) + List.length entries;
@@ -52,15 +62,17 @@ let all spec outdir =
           List.iter
             (fun s ->
               let r = s.reason in
-              Hashtbl.replace skip_reasons r (1 + Option.value ~default:0 (Hashtbl.find_opt skip_reasons r)))
+              Hashtbl.replace skip_reasons r
+                (1 + Option.value ~default:0 (Hashtbl.find_opt skip_reasons r)))
             skipped;
-          Printf.bprintf report "%s\t%s\t%d\t%d\t%d\t%d\n" group modname (List.length entries) opaque
-            (List.length ops) (List.length skipped)
+          Printf.bprintf report "%s\t%s\t%d\t%d\t%d\t%d\n" group modname
+            (List.length entries) opaque (List.length ops) (List.length skipped)
       | exception e ->
           totals.(5) <- totals.(5) + 1;
           failures := (group, Printexc.to_string e) :: !failures)
     groups;
-  write outdir "report.tsv" ("group\tmodule\ttypes\topaque\tops\tskipped\n" ^ Buffer.contents report);
+  write outdir "report.tsv"
+    ("group\tmodule\ttypes\topaque\tops\tskipped\n" ^ Buffer.contents report);
   Printf.printf
     "groups: %d generated, %d failed; operations without a group: %d\n\
      types: %d (%d opaque); operations: %d generated, %d skipped\n"
@@ -69,7 +81,9 @@ let all spec outdir =
   Hashtbl.iter (fun r n -> Printf.printf "  %4d  %s\n" n r) skip_reasons;
   if !failures <> [] then (
     print_endline "generator failures:";
-    List.iter (fun (g, e) -> Printf.printf "  %s: %s\n" g e) (List.rev !failures))
+    List.iter
+      (fun (g, e) -> Printf.printf "  %s: %s\n" g e)
+      (List.rev !failures))
 
 (* --tree: one library per area (first segment of the group name), with a
    main module nesting the groups: dns.analytics.reports ->
@@ -83,20 +97,32 @@ let tree spec outdir =
         (fun (path, item) ->
           List.iter
             (fun m ->
-              match Option.bind (member m item) (Cloudflare_gen.Cloudflare_profile.t.group ~path) with
+              match
+                Option.bind (member m item)
+                  (Cloudflare_gen.Cloudflare_profile.t.group ~path)
+              with
               | Some g -> Hashtbl.replace groups g ()
               | None -> ())
             methods)
         paths
   | _ -> ());
-  let groups = List.sort compare (Hashtbl.fold (fun g () acc -> g :: acc) groups []) in
+  let groups =
+    List.sort compare (Hashtbl.fold (fun g () acc -> g :: acc) groups [])
+  in
   let by_area = Hashtbl.create 256 in
   List.iter
     (fun g ->
-      let area, rest = match String.split_on_char '.' g with a :: r -> (a, r) | [] -> assert false in
-      Hashtbl.replace by_area area ((g, rest) :: Option.value ~default:[] (Hashtbl.find_opt by_area area)))
+      let area, rest =
+        match String.split_on_char '.' g with
+        | a :: r -> (a, r)
+        | [] -> assert false
+      in
+      Hashtbl.replace by_area area
+        ((g, rest) :: Option.value ~default:[] (Hashtbl.find_opt by_area area)))
     groups;
-  let areas = List.sort compare (Hashtbl.fold (fun a _ acc -> a :: acc) by_area []) in
+  let areas =
+    List.sort compare (Hashtbl.fold (fun a _ acc -> a :: acc) by_area [])
+  in
   let total_ops = ref 0 and total_skipped = ref 0 in
   List.iter
     (fun area ->
@@ -126,23 +152,38 @@ let tree spec outdir =
             (g, rest, m, List.map (fun (e : entry) -> e.mname) entries))
           members
       in
-      let group_at path = List.find_opt (fun (_, rest, _, _) -> rest = path) flat in
-      let is_prefix p l = List.length l > List.length p && List.filteri (fun i _ -> i < List.length p) l = p in
+      let group_at path =
+        List.find_opt (fun (_, rest, _, _) -> rest = path) flat
+      in
+      let is_prefix p l =
+        List.length l > List.length p
+        && List.filteri (fun i _ -> i < List.length p) l = p
+      in
       (* The aliases for the children of [prefix], as a structure or a
          signature. A child with a group module lists its own children. *)
       let rec aliases ~sig_ indent prefix =
         let children =
           List.sort_uniq compare
             (List.filter_map
-               (fun (_, rest, _, _) -> if is_prefix prefix rest then Some (List.nth rest (List.length prefix)) else None)
+               (fun (_, rest, _, _) ->
+                 if is_prefix prefix rest then
+                   Some (List.nth rest (List.length prefix))
+                 else None)
                flat)
         in
-        let taken = ref (match group_at prefix with Some (_, _, _, entries) -> entries | None -> []) in
+        let taken =
+          ref
+            (match group_at prefix with
+            | Some (_, _, _, entries) -> entries
+            | None -> [])
+        in
         String.concat ""
           (List.map
              (fun c ->
                let base = String.capitalize_ascii (value_name c) in
-               let base = if List.mem base !taken then base ^ "_api" else base in
+               let base =
+                 if List.mem base !taken then base ^ "_api" else base
+               in
                let name = uniq !taken base in
                taken := name :: !taken;
                let path = prefix @ [ c ] in
@@ -150,10 +191,15 @@ let tree spec outdir =
                | Some (_, _, m, _) ->
                    (* Without a doc comment: odoc lists the group with the
                       first paragraph of its module's preamble. *)
-                   Printf.sprintf "%smodule %s = %s\n\n" indent name (String.capitalize_ascii m)
+                   Printf.sprintf "%smodule %s = %s\n\n" indent name
+                     (String.capitalize_ascii m)
                | None ->
                    (* A path with subgroups but no operations of its own. *)
-                   Printf.sprintf "%smodule %s %s\n%s%send\n%s(** The groups under [%s]. *)\n\n" indent name
+                   Printf.sprintf
+                     "%smodule %s %s\n\
+                      %s%send\n\
+                      %s(** The groups under [%s]. *)\n\n"
+                     indent name
                      (if sig_ then ": sig" else "= struct")
                      (aliases ~sig_ (indent ^ "  ") path)
                      indent indent
@@ -161,10 +207,10 @@ let tree spec outdir =
              children)
       in
       let append f s =
-        if s <> "" then (
+        if s <> "" then
           let path = Filename.concat dir f in
           let old = In_channel.with_open_bin path In_channel.input_all in
-          write dir f (old ^ "\n(** {1 Subgroups} *)\n\n" ^ s))
+          write dir f (old ^ "\n(** {1 Subgroups} *)\n\n" ^ s)
       in
       List.iter
         (fun (_, rest, m, _) ->
@@ -176,16 +222,24 @@ let tree spec outdir =
         write dir (lib ^ ".ml")
           (Printf.sprintf
              "(* Generated by cloudflare-gen; do not edit. *)\n\n\
-              (** The operations of the Cloudflare API under [%s], one submodule per\n\
-             \    group. *)\n\n%s"
-             area (aliases ~sig_:false "" []));
+              (** The operations of the Cloudflare API under [%s], one \
+              submodule per\n\
+             \    group. *)\n\n\
+              %s"
+             area
+             (aliases ~sig_:false "" []));
       write dir "dune"
         (Printf.sprintf
            "; Generated by cloudflare-gen (gen/gen-api.sh); do not edit.\n\
-            (library\n (name %s)\n (public_name cloudflare-api.%s)\n (libraries cloudflare_runtime jsont)\n (flags (:standard -w -a)))\n"
+            (library\n\
+           \ (name %s)\n\
+           \ (public_name cloudflare-api.%s)\n\
+           \ (libraries cloudflare_runtime jsont)\n\
+           \ (flags (:standard -w -a)))\n"
            lib area))
     areas;
-  Printf.printf "%d areas, %d groups, %d operations (%d skipped)\n" (List.length areas) (List.length groups) !total_ops !total_skipped
+  Printf.printf "%d areas, %d groups, %d operations (%d skipped)\n"
+    (List.length areas) (List.length groups) !total_ops !total_skipped
 
 (* Groups for the operations of the spec that have none (their first tag,
    mapped by groups.json, or $CLOUDFLARE_GEN_GROUPS), and method names derived from
@@ -199,23 +253,34 @@ let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
   let env_file = Sys.getenv_opt "CLOUDFLARE_GEN_GROUPS" in
   let file = Option.value ~default:"gen/groups.json" env_file in
   if not (Sys.file_exists file) then
-    if Option.is_some env_file then failwith ("groups file not found: " ^ file) else spec
+    if Option.is_some env_file then failwith ("groups file not found: " ^ file)
+    else spec
   else
     let table =
       match member "groups" (Yojson.Safe.from_file file) with
-      | Some (`Assoc l) -> List.filter_map (fun (k, v) -> match v with `String g -> Some (k, g) | _ -> None) l
+      | Some (`Assoc l) ->
+          List.filter_map
+            (fun (k, v) -> match v with `String g -> Some (k, g) | _ -> None)
+            l
       | _ -> []
     in
-    let paths = match member "paths" spec with Some (`Assoc l) -> l | _ -> [] in
+    let paths =
+      match member "paths" spec with Some (`Assoc l) -> l | _ -> []
+    in
     let ops =
       List.concat_map
-        (fun (path, item) -> List.filter_map (fun m -> Option.map (fun o -> (path, m, o)) (member m item)) methods)
+        (fun (path, item) ->
+          List.filter_map
+            (fun m -> Option.map (fun o -> (path, m, o)) (member m item))
+            methods)
         paths
     in
     let existing = Hashtbl.create 256 in
     List.iter
       (fun (_, _, o) ->
-        match (str "x-fern-sdk-group-name" o, str "x-fern-sdk-method-name" o) with
+        match
+          (str "x-fern-sdk-group-name" o, str "x-fern-sdk-method-name" o)
+        with
         | Some g, Some n -> Hashtbl.add existing g (value_name n)
         | _ -> ())
       ops;
@@ -232,22 +297,43 @@ let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
       | "zones" :: _ -> "zone"
       | _ -> "other"
     in
-    let tag o = match member "tags" o with Some (`List (`String t :: _)) -> Some t | _ -> None in
+    let tag o =
+      match member "tags" o with
+      | Some (`List (`String t :: _)) -> Some t
+      | _ -> None
+    in
     let fresh =
       List.filter_map
         (fun (path, m, o) ->
           if str "x-fern-sdk-group-name" o <> None then None
-          else Option.map (fun g -> (path, m, g)) (Option.bind (tag o) (fun t -> List.assoc_opt t table)))
+          else
+            Option.map
+              (fun g -> (path, m, g))
+              (Option.bind (tag o) (fun t -> List.assoc_opt t table)))
         ops
     in
     (* common base of the new operations of a group *)
     let base_len g =
-      let segs = List.filter_map (fun (p, _, g') -> if g = g' then Some (List.map (fun s -> if is_param s then "{}" else s) (segments p)) else None) fresh in
+      let segs =
+        List.filter_map
+          (fun (p, _, g') ->
+            if g = g' then
+              Some
+                (List.map
+                   (fun s -> if is_param s then "{}" else s)
+                   (segments p))
+            else None)
+          fresh
+      in
       let common = function
         | [] -> []
         | first :: rest ->
             let rec go i = function
-              | x :: xs when List.for_all (fun l -> List.length l > i && List.nth l i = x) rest -> x :: go (i + 1) xs
+              | x :: xs
+                when List.for_all
+                       (fun l -> List.length l > i && List.nth l i = x)
+                       rest ->
+                  x :: go (i + 1) xs
               | _ -> []
             in
             go 0 first
@@ -255,16 +341,27 @@ let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
       List.length (common segs)
     in
     let assigned = Hashtbl.create 256 in
-    let taken g n = List.mem n (Hashtbl.find_all existing g) || List.mem n (Hashtbl.find_all assigned g) in
+    let taken g n =
+      List.mem n (Hashtbl.find_all existing g)
+      || List.mem n (Hashtbl.find_all assigned g)
+    in
     let names =
       List.map
         (fun (path, m, g) ->
           let segs = segments path in
           let rest = List.filteri (fun i _ -> i >= base_len g) segs in
-          let statics = List.map value_name (List.filter (fun s -> not (is_param s)) rest) in
+          let statics =
+            List.map value_name (List.filter (fun s -> not (is_param s)) rest)
+          in
           let st = String.concat "_" statics in
-          let ends_param = match List.rev segs with s :: _ -> is_param s | [] -> false in
-          let plural = match List.rev statics with s :: _ -> String.length s > 1 && s.[String.length s - 1] = 's' | [] -> false in
+          let ends_param =
+            match List.rev segs with s :: _ -> is_param s | [] -> false
+          in
+          let plural =
+            match List.rev statics with
+            | s :: _ -> String.length s > 1 && s.[String.length s - 1] = 's'
+            | [] -> false
+          in
           let verb =
             match m with
             | "get" -> if ends_param || not plural then "get" else "list"
@@ -281,7 +378,11 @@ let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
           in
           let base = if base = "" then m else base in
           let name = if taken g base then base ^ "_" ^ scope path else base in
-          let name = Openapi_gen.Normalise.uniq (Hashtbl.find_all existing g @ Hashtbl.find_all assigned g) name in
+          let name =
+            Openapi_gen.Normalise.uniq
+              (Hashtbl.find_all existing g @ Hashtbl.find_all assigned g)
+              name
+          in
           Hashtbl.add assigned g name;
           ((path, m), (g, name)))
         fresh
@@ -297,14 +398,24 @@ let assign_groups (spec : Yojson.Safe.t) : Yojson.Safe.t =
                      (fun (m, o) ->
                        match (List.assoc_opt (path, m) names, o) with
                        | Some (g, n), `Assoc fields ->
-                           (m, `Assoc (fields @ [ ("x-fern-sdk-group-name", `String g); ("x-fern-sdk-method-name", `String n) ]))
+                           ( m,
+                             `Assoc
+                               (fields
+                               @ [
+                                   ("x-fern-sdk-group-name", `String g);
+                                   ("x-fern-sdk-method-name", `String n);
+                                 ]) )
                        | _ -> (m, o))
                      ms) )
           | j -> (path, j))
         paths
     in
     match spec with
-    | `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "paths" then (k, `Assoc paths) else (k, v)) l)
+    | `Assoc l ->
+        `Assoc
+          (List.map
+             (fun (k, v) -> if k = "paths" then (k, `Assoc paths) else (k, v))
+             l)
     | j -> j
 
 (* Corrections to the specification: gen/overrides.json, or the file
@@ -314,17 +425,31 @@ let overrides spec =
   | Some file -> Openapi_gen.Overrides.apply ~file spec
   | None ->
       let file = "gen/overrides.json" in
-      if Sys.file_exists file then Openapi_gen.Overrides.apply ~file spec else spec
+      if Sys.file_exists file then Openapi_gen.Overrides.apply ~file spec
+      else spec
 
 let () =
   match Array.to_list Sys.argv with
-  | [ _; "--tree"; spec; outdir ] -> tree (assign_groups (Openapi_gen.Alternatives.lists (overrides (Yojson.Safe.from_file spec)))) outdir
-  | [ _; "--all"; spec; outdir ] -> all (Openapi_gen.Alternatives.lists (overrides (Yojson.Safe.from_file spec))) outdir
+  | [ _; "--tree"; spec; outdir ] ->
+      tree
+        (assign_groups
+           (Openapi_gen.Alternatives.lists
+              (overrides (Yojson.Safe.from_file spec))))
+        outdir
+  | [ _; "--all"; spec; outdir ] ->
+      all
+        (Openapi_gen.Alternatives.lists
+           (overrides (Yojson.Safe.from_file spec)))
+        outdir
   | [ _; spec; group; prefix; modname; outdir; title ] ->
-      let spec = Openapi_gen.Alternatives.lists (overrides (Yojson.Safe.from_file spec)) in
+      let spec =
+        Openapi_gen.Alternatives.lists (overrides (Yojson.Safe.from_file spec))
+      in
       let entries, ops, skipped = one spec group prefix modname outdir title in
-      Printf.printf "%s: %d types, %d operations, %d skipped\n" modname (List.length entries)
-        (List.length ops) (List.length skipped)
+      Printf.printf "%s: %d types, %d operations, %d skipped\n" modname
+        (List.length entries) (List.length ops) (List.length skipped)
   | _ ->
-      prerr_endline "usage: cloudflare-gen SPEC GROUP PREFIX MODULE OUTDIR TITLE | cloudflare-gen --all SPEC OUTDIR";
+      prerr_endline
+        "usage: cloudflare-gen SPEC GROUP PREFIX MODULE OUTDIR TITLE | \
+         cloudflare-gen --all SPEC OUTDIR";
       exit 2

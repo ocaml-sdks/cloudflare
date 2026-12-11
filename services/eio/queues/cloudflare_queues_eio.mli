@@ -6,6 +6,9 @@
     {!Cloudflare_runtime.Error}. The Queues Write permission of an API
     token covers every call. *)
 
-include Cloudflare_services_rest.Queues.S with module Io = Cloudflare_eio.Io and type client := Cloudflare_eio.Client.t
 (** [v] takes a client such as [Cloudflare_eio.Client.from_env conn],
     where [conn] comes from [Cloudflare_eio.make]. *)
+include
+  Cloudflare_services_rest.Queues.S
+    with module Io = Cloudflare_eio.Io
+     and type client := Cloudflare_eio.Client.t

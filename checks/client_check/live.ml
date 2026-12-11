@@ -20,7 +20,9 @@ let () =
   in
   Lwt_main.run
   @@
-  let client = C.Client.from_env ~log ~user_agent:"ocaml-cloudflare-client-check/1" () in
+  let client =
+    C.Client.from_env ~log ~user_agent:"ocaml-cloudflare-client-check/1" ()
+  in
   let* accounts = C.all client (Cloudflare_api_accounts.list ()) in
   Printf.printf "accounts: %d\n" (List.length accounts);
   let* zones = C.all client (Cloudflare_api_zones.list ()) in
@@ -62,7 +64,8 @@ let () =
           | v -> Sys.getenv_opt v
         in
         let kv_client =
-          C.Client.from_env ~getenv ~log ~user_agent:"ocaml-cloudflare-client-check/1" ()
+          C.Client.from_env ~getenv ~log
+            ~user_agent:"ocaml-cloudflare-client-check/1" ()
         in
         Lwt.catch
           (fun () ->
@@ -75,7 +78,8 @@ let () =
             | [] -> Lwt.return ()
             | (ns : Cloudflare_api_kv.Namespaces.Namespace.t) :: _ -> (
                 let kv =
-                  Cloudflare_kv_lwt.v ~account_id:account.id ~namespace_id:ns.id kv_client
+                  Cloudflare_kv_lwt.v ~account_id:account.id ~namespace_id:ns.id
+                    kv_client
                 in
                 (* A list paged by cursor, followed to its last page. *)
                 let* pages, items =
@@ -83,9 +87,13 @@ let () =
                     (fun (pages, items) (p : _ R.page) ->
                       Lwt.return (pages + 1, items + List.length p.items))
                     (0, 0)
-                    (Cloudflare_api_kv.Keys.list ~account_id:account.id ~namespace_id:ns.id ~limit:10. ())
+                    (Cloudflare_api_kv.Keys.list ~account_id:account.id
+                       ~namespace_id:ns.id ~limit:10. ())
                 in
-                Printf.printf "keys in the first namespace, 10 per page: %d items in %d pages\n" items pages;
+                Printf.printf
+                  "keys in the first namespace, 10 per page: %d items in %d \
+                   pages\n"
+                  items pages;
                 let* page = Cloudflare_kv_lwt.list ~limit:10 kv in
                 Printf.printf
                   "keys in the first namespace (first page of 10): %d, more: %b\n"
@@ -111,9 +119,12 @@ let () =
         Lwt.catch
           (fun () ->
             Lwt.map Result.ok
-              (Cloudflare_lwt.run ~retry:Cloudflare_lwt.no_retry (Cloudflare_lwt.Client.make ~base_url:("https://" ^ host) (R.Token "not-a-token"))
+              (Cloudflare_lwt.run ~retry:Cloudflare_lwt.no_retry
+                 (Cloudflare_lwt.Client.make ~base_url:("https://" ^ host)
+                    (R.Token "not-a-token"))
                  (Cloudflare_api_zones.list ())))
-          (function Cloudflare_lwt.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
+          (function
+            | Cloudflare_lwt.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)
       in
       Lwt.return
         (Printf.printf "TLS %-26s %s\n" host

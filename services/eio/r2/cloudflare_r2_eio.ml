@@ -1,5 +1,4 @@
 module Rt = Cloudflare_runtime
-
 include Cloudflare_services_rest.R2.Make (Cloudflare_eio.Runner)
 
 let get_stream t key f =
@@ -12,8 +11,11 @@ let get_stream t key f =
   with
   | v -> Some v
   | exception Rt.Error (Rt.Api { status = 404; errors; _ })
-    when (not !in_f) && not (Cloudflare_services_rest.Common.is_missing_container errors) ->
+    when (not !in_f)
+         && not (Cloudflare_services_rest.Common.is_missing_container errors) ->
       None
 
 let put_stream ?content_type ?length t key source =
-  ignore (Cloudflare_eio.upload ?content_type ?length (client t) source (put_op t key))
+  ignore
+    (Cloudflare_eio.upload ?content_type ?length (client t) source
+       (put_op t key))

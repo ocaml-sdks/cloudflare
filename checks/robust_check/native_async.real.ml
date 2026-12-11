@@ -4,7 +4,10 @@ open Async_kernel
 
 let ( let* ) d f = Deferred.bind d ~f
 
-let hits_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "hits" Jsont.int ~enc:Fun.id |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+let hits_jsont =
+  Jsont.Object.map Fun.id
+  |> Jsont.Object.mem "hits" Jsont.int ~enc:Fun.id
+  |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
 (* The services (KV, R2), through a client: its logger and base URL must
    apply to a plain call and to a stream. *)
@@ -17,11 +20,19 @@ let services_summary ~base_url events =
     | R.Log.Redirect _ -> "redirect"
   in
   let url = function
-    | R.Log.Request { url; _ } | R.Log.Response { url; _ } | R.Log.Retry { url; _ } | R.Log.Failure { url; _ } | R.Log.Redirect { url; _ } -> url
+    | R.Log.Request { url; _ }
+    | R.Log.Response { url; _ }
+    | R.Log.Retry { url; _ }
+    | R.Log.Failure { url; _ }
+    | R.Log.Redirect { url; _ } ->
+        url
   in
   Printf.sprintf "services through a client: %s; all at base_url: %b"
     (String.concat ", " (List.map kind events))
-    (events <> [] && List.for_all (fun e -> String.starts_with ~prefix:base_url (url e)) events)
+    (events <> []
+    && List.for_all
+         (fun e -> String.starts_with ~prefix:base_url (url e))
+         events)
 
 let main () =
   let base_url = Sys.argv.(1) in
@@ -34,30 +45,70 @@ let main () =
     | "CLOUDFLARE_BASE_URL" -> Some base_url
     | _ -> None
   in
-  let case ?timeout ?retry ?user_agent ?(via_client = false) ?(base_url = base_url) name path =
-    let op = R.make ~meth:`GET ~path:(path ^ "/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) () in
+  let case ?timeout ?retry ?user_agent ?(via_client = false)
+      ?(base_url = base_url) name path =
+    let op =
+      R.make ~meth:`GET
+        ~path:(path ^ "/" ^ id)
+        ~response:(R.Json (R.result_jsont hits_jsont))
+        ()
+    in
     let retries = ref [] in
-    let on_retry ~attempt ~delay e = retries := Printf.sprintf "#%d after %.2fs (%s)" attempt delay (Format.asprintf "%a" R.pp_error e) :: !retries in
+    let on_retry ~attempt ~delay e =
+      retries :=
+        Printf.sprintf "#%d after %.2fs (%s)" attempt delay
+          (Format.asprintf "%a" R.pp_error e)
+        :: !retries
+    in
     let t0 = Unix.gettimeofday () in
-    let* r = Monitor.try_with ~extract_exn:true (fun () -> (if via_client then Cloudflare_async.run ~on_retry (Cloudflare_async.Client.from_env ~getenv:(getenv base_url) ?timeout ?retry ?user_agent ()) op else Cloudflare_async.run ?timeout ?retry ~on_retry (Cloudflare_async.Client.make ~base_url ?user_agent auth) op)) in
+    let* r =
+      Monitor.try_with ~extract_exn:true (fun () ->
+          if via_client then
+            Cloudflare_async.run ~on_retry
+              (Cloudflare_async.Client.from_env ~getenv:(getenv base_url)
+                 ?timeout ?retry ?user_agent ())
+              op
+          else
+            Cloudflare_async.run ?timeout ?retry ~on_retry
+              (Cloudflare_async.Client.make ~base_url ?user_agent auth)
+              op)
+    in
     let outcome =
       match r with
       | Ok h -> Printf.sprintf "ok, server saw %d request(s)" h
       | Error (R.Error e) -> Format.asprintf "error: %a" R.pp_error e
       | Error e -> raise e
     in
-    Printf.printf "%-34s %-45s %.1fs\n%!" name outcome (Unix.gettimeofday () -. t0);
+    Printf.printf "%-34s %-45s %.1fs\n%!" name outcome
+      (Unix.gettimeofday () -. t0);
     List.iter (fun r -> Printf.printf "    retry %s\n" r) (List.rev !retries);
     Deferred.unit
   in
   let* () = case "503, 503, then 200" "/flaky" in
   let* () = case "400 (not retried)" "/bad" in
-  let* () = case "Client.from_env, User-Agent" ~via_client:true ~user_agent:"robust-check/1" "/ua" in
+  let* () =
+    case "Client.from_env, User-Agent" ~via_client:true
+      ~user_agent:"robust-check/1" "/ua"
+  in
   let events = ref [] in
-  let c = Cloudflare_async.Client.make ~base_url ~log:(fun e -> events := e :: !events) (R.Token "unused") in
-  let* _ = Cloudflare_kv_async.get (Cloudflare_kv_async.v ~account_id:"acc" ~namespace_id:id c) "key" in
-  let* s = Cloudflare_r2_async.get_stream (Cloudflare_r2_async.v ~account_id:"acc" ~bucket:id c) "key" in
-  let* () = match s with Some (_, d) -> Pipe.drain d.body | None -> Deferred.unit in
+  let c =
+    Cloudflare_async.Client.make ~base_url
+      ~log:(fun e -> events := e :: !events)
+      (R.Token "unused")
+  in
+  let* _ =
+    Cloudflare_kv_async.get
+      (Cloudflare_kv_async.v ~account_id:"acc" ~namespace_id:id c)
+      "key"
+  in
+  let* s =
+    Cloudflare_r2_async.get_stream
+      (Cloudflare_r2_async.v ~account_id:"acc" ~bucket:id c)
+      "key"
+  in
+  let* () =
+    match s with Some (_, d) -> Pipe.drain d.body | None -> Deferred.unit
+  in
   print_endline (services_summary ~base_url (List.rev !events));
   Deferred.unit
 

@@ -35,8 +35,10 @@ type body = [ payload | `Bytes of string ]
 
 type message = {
   id : string;  (** The message's identifier. *)
-  timestamp_ms : float;  (** When the message was sent, in milliseconds since the epoch. *)
-  attempts : int;  (** How many times the message has been delivered, this time included, from 1. *)
+  timestamp_ms : float;
+      (** When the message was sent, in milliseconds since the epoch. *)
+  attempts : int;
+      (** How many times the message has been delivered, this time included, from 1. *)
   body : body;  (** What was sent. *)
 }
 (** A received message. *)
@@ -72,7 +74,8 @@ module type Producer_ext = sig
   (** [send_json queue codec v] sends [v], encoded as JSON with [codec].
       Fails with [Invalid_argument] if [v] cannot be encoded. *)
 
-  val send_batch_json : ?delay_seconds:int -> t -> 'a Jsont.t -> 'a list -> unit Io.t
+  val send_batch_json :
+    ?delay_seconds:int -> t -> 'a Jsont.t -> 'a list -> unit Io.t
   (** [send_batch_json queue codec vs] sends each of [vs], encoded as JSON
       with [codec], as {!send_batch} does. Fails with [Invalid_argument],
       sending nothing, if one of them cannot be encoded. *)
@@ -80,7 +83,8 @@ end
 
 (** [Make_producer (P)] adds the functions of {!module-type:Producer_ext}
     to [P], another implementation of {!module-type:Producer}. *)
-module Make_producer (P : Producer) : Producer_ext with module Io = P.Io and type t = P.t
+module Make_producer (P : Producer) :
+  Producer_ext with module Io = P.Io and type t = P.t
 
 (** {1 Consumers} *)
 

@@ -17,16 +17,23 @@
     A call that fails, an SQL error included, is a failure of the
     implementation's [Io], with {!Cloudflare_runtime.Error}. *)
 
-type param = Null | Int of int | Float of float | Text of string | Bool of bool
-(** A value for a [?] placeholder of a statement, in order. [Bool] is
+type param =
+  | Null
+  | Int of int
+  | Float of float
+  | Text of string
+  | Bool of bool
+      (** A value for a [?] placeholder of a statement, in order. [Bool] is
     stored as 1 or 0, since SQLite has no booleans. *)
 
 type meta = {
   changes : float;  (** The number of rows that the statement changed. *)
-  last_row_id : float;  (** The row id of the last row that the statement inserted. *)
+  last_row_id : float;
+      (** The row id of the last row that the statement inserted. *)
   rows_read : float;  (** The number of rows that the statement read. *)
   rows_written : float;  (** The number of rows that the statement wrote. *)
-  duration : float;  (** How long the statement ran in the database, in milliseconds. *)
+  duration : float;
+      (** How long the statement ran in the database, in milliseconds. *)
 }
 (** What D1 says of a statement that ran. The numbers are floats, since
     they can exceed the integers of wasm_of_ocaml. A number that D1 does

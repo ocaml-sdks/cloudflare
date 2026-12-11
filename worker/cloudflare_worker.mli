@@ -74,7 +74,12 @@ module Request : sig
   (** [of_any v] is the JavaScript [Request] object [v]. Nothing is
       checked. *)
 
-  val make : ?meth:string -> ?headers:(string * string) list -> ?body:string -> string -> request
+  val make :
+    ?meth:string ->
+    ?headers:(string * string) list ->
+    ?body:string ->
+    string ->
+    request
   (** [make url] is a request for [url], to send with {!fetch}, to another
       Worker or to a Durable Object. [meth] is its method, [GET] by
       default, and [body] its body, as bytes. *)
@@ -142,8 +147,9 @@ module Websocket : sig
   type t
   (** One end of a WebSocket connection. *)
 
-  type message = Text of string | Binary of string
-  (** A message: text, or binary data held in a string. *)
+  type message =
+    | Text of string
+    | Binary of string  (** A message: text, or binary data held in a string. *)
 
   val pair : unit -> t * t
   (** [pair ()] is [(client, server)], two connected sockets. Send [client]
@@ -174,8 +180,12 @@ module Websocket : sig
       With a [reason] and no [code], the code is 1000, a normal
       closure. *)
 
-  type ready_state = Connecting | Open | Closing | Closed
-  (** The states of a connection, as the WebSocket standard defines
+  type ready_state =
+    | Connecting
+    | Open
+    | Closing
+    | Closed
+        (** The states of a connection, as the WebSocket standard defines
       them. *)
 
   val ready_state : t -> ready_state
@@ -193,7 +203,7 @@ module Websocket : sig
   type close_event = {
     code : int;  (** The close code, 1005 when the other end sent none. *)
     reason : string;  (** The reason, which may be empty. *)
-    was_clean : bool  (** Whether the closing handshake completed. *)
+    was_clean : bool;  (** Whether the closing handshake completed. *)
   }
   (** How a connection closed. *)
 
@@ -231,7 +241,11 @@ module Websocket : sig
       response, not yet accepted, or [None] if [r] has none. {!connect}
       does the same work and accepts the socket. *)
 
-  val connect : ?headers:(string * string) list -> ?fetch:(request -> response Lwt.t) -> string -> t Lwt.t
+  val connect :
+    ?headers:(string * string) list ->
+    ?fetch:(request -> response Lwt.t) ->
+    string ->
+    t Lwt.t
   (** [connect url] sends a request to [url] with [Upgrade: websocket],
       plus [headers], and returns the socket of the response, accepted.
       [fetch] sends the request, {!val-fetch} by default: pass a Durable
@@ -257,7 +271,10 @@ module Websocket : sig
       binary one. Raises [Cloudflare_lwt.Error] for any other value. *)
 
   val close_event_of_any :
-    Js_of_ocaml.Js.Unsafe.any -> Js_of_ocaml.Js.Unsafe.any -> Js_of_ocaml.Js.Unsafe.any -> close_event
+    Js_of_ocaml.Js.Unsafe.any ->
+    Js_of_ocaml.Js.Unsafe.any ->
+    Js_of_ocaml.Js.Unsafe.any ->
+    close_event
   (** [close_event_of_any code reason was_clean] is the close event made of
       these three JavaScript values, as a [close] event carries them. *)
 end
@@ -276,23 +293,34 @@ module Response : sig
   (** [of_any v] is the JavaScript [Response] object [v]. Nothing is
       checked. *)
 
-  val make : ?status:int -> ?headers:(string * string) list -> string -> response
+  val make :
+    ?status:int -> ?headers:(string * string) list -> string -> response
   (** [make body] is a response whose body is the bytes [body]. Its
       [status] is 200 by default. An empty [body] gives a response without
       a body, which statuses such as 204 and 304 require. *)
 
-  val text : ?status:int -> ?headers:(string * string) list -> string -> response
+  val text :
+    ?status:int -> ?headers:(string * string) list -> string -> response
   (** [text s] is a response with the text [s], and the header
       [Content-Type: text/plain; charset=utf-8] unless [headers] has a
       [Content-Type]. *)
 
-  val json : ?status:int -> ?headers:(string * string) list -> 'a Jsont.t -> 'a -> response
+  val json :
+    ?status:int ->
+    ?headers:(string * string) list ->
+    'a Jsont.t ->
+    'a ->
+    response
   (** [json codec v] is a response with [v] encoded as JSON with [codec],
       and the header [Content-Type: application/json] unless [headers] has
       a [Content-Type]. Raises [Invalid_argument] if [v] cannot be
       encoded. *)
 
-  val stream : ?status:int -> ?headers:(string * string) list -> Cloudflare_stream.t -> response
+  val stream :
+    ?status:int ->
+    ?headers:(string * string) list ->
+    Cloudflare_stream.t ->
+    response
   (** [stream s] is a response whose body is read from [s] while it is
       sent, so that the Worker never holds it all in memory. *)
 
@@ -344,7 +372,8 @@ val var : env -> string -> string option
 
 type scheduled_event = {
   cron : string;  (** The pattern of the trigger, such as ["*/5 * * * *"]. *)
-  scheduled_time : float  (** The time for which it was scheduled, in milliseconds since the Unix epoch. *)
+  scheduled_time : float;
+      (** The time for which it was scheduled, in milliseconds since the Unix epoch. *)
 }
 (** The event of a cron trigger. *)
 

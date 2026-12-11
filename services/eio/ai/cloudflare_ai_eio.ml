@@ -8,8 +8,10 @@ let stream_text t model input f =
       let rec loop () =
         match Eio.Flow.single_read d.body buf with
         | n ->
-            List.iter f (Cloudflare_ai.Text_stream.feed p (Cstruct.to_string ~len:n buf));
+            List.iter f
+              (Cloudflare_ai.Text_stream.feed p (Cstruct.to_string ~len:n buf));
             loop ()
-        | exception End_of_file -> List.iter f (Cloudflare_ai.Text_stream.finish p)
+        | exception End_of_file ->
+            List.iter f (Cloudflare_ai.Text_stream.finish p)
       in
       loop ())

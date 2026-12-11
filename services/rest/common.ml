@@ -9,20 +9,28 @@ module Rt = Cloudflare_runtime
    the older codes for it and for "Could not route to ..., perhaps your
    object identifier is invalid?"): those are errors, not absent keys. *)
 let is_missing_container errors =
-  List.exists (fun (m : Rt.message) -> List.mem m.code [ 10013; 10006; 10404; 7000; 7003 ]) errors
+  List.exists
+    (fun (m : Rt.message) ->
+      List.mem m.code [ 10013; 10006; 10404; 7000; 7003 ])
+    errors
 
 module Make (R : Rt.RUNNER) = struct
   let ( let* ) = R.Io.bind
 
   let run client op =
-    R.Io.bind (R.run client op) (function Ok v -> R.Io.return v | Error e -> R.Io.fail (Rt.Error e))
+    R.Io.bind (R.run client op) (function
+      | Ok v -> R.Io.return v
+      | Error e -> R.Io.fail (Rt.Error e))
 
   let run_opt client op =
     R.Io.bind (R.run client op) (function
       | Ok v -> R.Io.return (Some v)
-      | Error (Rt.Api { status = 404; errors; _ }) when not (is_missing_container errors) -> R.Io.return None
+      | Error (Rt.Api { status = 404; errors; _ })
+        when not (is_missing_container errors) ->
+          R.Io.return None
       | Error e -> R.Io.fail (Rt.Error e))
 
   (* [f ()], with its exceptions as failures. *)
-  let guard f = match f () with v -> R.Io.return v | exception e -> R.Io.fail e
+  let guard f =
+    match f () with v -> R.Io.return v | exception e -> R.Io.fail e
 end

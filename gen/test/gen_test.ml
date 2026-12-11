@@ -19,9 +19,11 @@ let () =
   roundtrip "shared case" M.U1.jsont
     {|{"type":"shared","x":"1","back":{"type":"shared","x":"2","back":{"type":"two","z":3}}}|};
   roundtrip "other case" M.U1.jsont {|{"type":"one","y":"a"}|};
-  roundtrip "tree" M.Tree.jsont {|{"label":"root","children":[{"label":"a"}],"named":{"b":{"children":[]}}}|};
+  roundtrip "tree" M.Tree.jsont
+    {|{"label":"root","children":[{"label":"a"}],"named":{"b":{"children":[]}}}|};
   roundtrip "ping-pong" M.Ping.jsont {|{"n":1,"pong":{"m":2,"ping":{"n":3}}}|};
   (* make: the server-set id is not sent; null is sent apart from absent. *)
   encode "thing" M.Thing.jsont (M.Thing.make ~name:"a" ());
-  encode "thing, null note" M.Thing.jsont { (M.Thing.make ~name:"a" ~maybe:"m" ()) with note = Some None };
+  encode "thing, null note" M.Thing.jsont
+    { (M.Thing.make ~name:"a" ~maybe:"m" ()) with note = Some None };
   encode "thing, note" M.Thing.jsont (M.Thing.make ~name:"a" ~note:"n" ())

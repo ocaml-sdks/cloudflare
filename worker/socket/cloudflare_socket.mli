@@ -37,7 +37,8 @@ type secure_transport =
   | `Starttls  (** Plain TCP, upgraded to TLS later with {!start_tls}. *) ]
 (** Whether a connection uses TLS. *)
 
-val connect : ?secure_transport:secure_transport -> ?allow_half_open:bool -> string -> t
+val connect :
+  ?secure_transport:secure_transport -> ?allow_half_open:bool -> string -> t
 (** [connect "host:port"] opens a connection to [port] on [host], a host
     name or an IP address. An IPv6 address goes in brackets, as in
     ["[::1]:5432"].
@@ -53,14 +54,21 @@ val connect : ?secure_transport:secure_transport -> ?allow_half_open:bool -> str
     since the bundle's entry point provides [connect]. *)
 
 val connect_to :
-  ?secure_transport:secure_transport -> ?allow_half_open:bool -> hostname:string -> port:int -> unit -> t
+  ?secure_transport:secure_transport ->
+  ?allow_half_open:bool ->
+  hostname:string ->
+  port:int ->
+  unit ->
+  t
 (** As {!connect}, with the host and the port apart. *)
 
 (** {1 State} *)
 
 type info = {
-  remote_address : string option;  (** The server's address, such as ["192.0.2.1:5432"]. *)
-  local_address : string option;  (** This side's address. [wrangler dev] does not give it. *)
+  remote_address : string option;
+      (** The server's address, such as ["192.0.2.1:5432"]. *)
+  local_address : string option;
+      (** This side's address. [wrangler dev] does not give it. *)
 }
 (** The addresses of an established connection. *)
 

@@ -15,14 +15,20 @@ let fetch req _env _ctx =
         (Response.stream
            (Cloudflare_stream.of_chunks (fun () ->
                 incr n;
-                if !n = 1 then Lwt.return (Some "first chunk\n") else raise (Custom ("producer failed", 42)))))
+                if !n = 1 then Lwt.return (Some "first chunk\n")
+                else raise (Custom ("producer failed", 42)))))
   | "/raw" ->
-      let cb = Js.wrap_callback (fun () -> raise (Custom ("raw callback", 7))) in
+      let cb =
+        Js.wrap_callback (fun () -> raise (Custom ("raw callback", 7)))
+      in
       (* Call it from JS and report what JS caught. *)
       let report =
         Js.Unsafe.fun_call
           (Js.Unsafe.js_expr
-             "(function (f) { try { f(); return 'no exception'; } catch (e) { return 'typeof ' + typeof e + ', instanceof Error: ' + (e instanceof Error) + ', String(e): ' + String(e) + ', message: ' + (e && e.message); } })")
+             "(function (f) { try { f(); return 'no exception'; } catch (e) { \
+              return 'typeof ' + typeof e + ', instanceof Error: ' + (e \
+              instanceof Error) + ', String(e): ' + String(e) + ', message: ' \
+              + (e && e.message); } })")
           [| Js.Unsafe.inject cb |]
       in
       Lwt.return (Response.text (Js.to_string report ^ "\n"))

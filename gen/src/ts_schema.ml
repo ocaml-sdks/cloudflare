@@ -28,24 +28,41 @@ type ctx = {
 let merge_decls (prev : json) (next : json) : json =
   let k1 = str "kind" prev and k2 = str "kind" next in
   match (k1, k2, prev, next) with
-  | Some ("interface" | "class"), Some ("interface" | "class"), `Assoc l1, `Assoc _ ->
+  | ( Some ("interface" | "class"),
+      Some ("interface" | "class"),
+      `Assoc l1,
+      `Assoc _ ) ->
       let m1 = list "members" prev and m2 = list "members" next in
       let prop_names =
         List.filter_map
-          (fun m -> if str "member" m = Some "property" then str "name" m else None)
+          (fun m ->
+            if str "member" m = Some "property" then str "name" m else None)
           m2
       in
       let kept_m1 =
         List.filter
           (fun m ->
             if str "member" m = Some "property" then
-              match str "name" m with Some n -> not (List.mem n prop_names) | None -> true
+              match str "name" m with
+              | Some n -> not (List.mem n prop_names)
+              | None -> true
             else true)
           m1
       in
-      let ext = list "extends" prev @ List.filter (fun e -> not (List.mem e (list "extends" prev))) (list "extends" next) in
-      let doc = match member "doc" prev with Some (`String _ as s) -> s | _ -> Option.value (member "doc" next) ~default:`Null in
-      let kind = if k1 = Some "class" || k2 = Some "class" then "class" else "interface" in
+      let ext =
+        list "extends" prev
+        @ List.filter
+            (fun e -> not (List.mem e (list "extends" prev)))
+            (list "extends" next)
+      in
+      let doc =
+        match member "doc" prev with
+        | Some (`String _ as s) -> s
+        | _ -> Option.value (member "doc" next) ~default:`Null
+      in
+      let kind =
+        if k1 = Some "class" || k2 = Some "class" then "class" else "interface"
+      in
       `Assoc
         (List.map
            (fun (k, v) ->
@@ -57,7 +74,7 @@ let merge_decls (prev : json) (next : json) : json =
              | _ -> (k, v))
            l1)
   | Some ("interface" | "class"), Some ("variable" | "module"), _, _ -> prev
-  | Some ("type"), Some ("variable" | "module"), _, _ -> prev
+  | Some "type", Some ("variable" | "module"), _, _ -> prev
   | _ -> next
 
 let make ~decls ~handles =
@@ -230,9 +247,13 @@ let dedupe_props ps =
 let rec props ?(seen = []) ctx (t : json) : prop list option =
   match (str "ref" t, args t) with
   | Some "Partial", [ a ] ->
-      Option.map (List.map (fun p -> { p with optional = true })) (props ~seen ctx a)
+      Option.map
+        (List.map (fun p -> { p with optional = true }))
+        (props ~seen ctx a)
   | Some "Required", [ a ] ->
-      Option.map (List.map (fun p -> { p with optional = false })) (props ~seen ctx a)
+      Option.map
+        (List.map (fun p -> { p with optional = false }))
+        (props ~seen ctx a)
   | Some "Readonly", [ a ] -> props ~seen ctx a
   | Some "Pick", [ a; k ] ->
       Option.map
@@ -242,17 +263,19 @@ let rec props ?(seen = []) ctx (t : json) : prop list option =
       Option.map
         (List.filter (fun p -> not (List.mem p.pname (lits k))))
         (props ~seen ctx a)
-  | Some n, targs ->
+  | Some n, targs -> (
       if List.mem n seen then None
       else
         let seen = n :: seen in
-        (match Hashtbl.find_opt ctx.decls n with
+        match Hashtbl.find_opt ctx.decls n with
         | Some d
           when str "kind" d = Some "interface" || str "kind" d = Some "class" ->
             let inst = instantiate d targs in
             let own = members_props (List.map inst (list "members" d)) in
             let inherited =
-              List.filter_map (fun e -> props ~seen ctx (inst e)) (list "extends" d)
+              List.filter_map
+                (fun e -> props ~seen ctx (inst e))
+                (list "extends" d)
             in
             Some (dedupe_props (List.concat inherited @ own))
         | Some d when str "kind" d = Some "type" ->
@@ -272,11 +295,18 @@ let rec props ?(seen = []) ctx (t : json) : prop list option =
                  (fun acc p ->
                    match List.find_opt (fun q -> q.pname = p.pname) acc with
                    | Some q ->
-                       List.map (fun r -> if r.pname = p.pname then { q with optional = q.optional && p.optional } else r) acc
+                       List.map
+                         (fun r ->
+                           if r.pname = p.pname then
+                             { q with optional = q.optional && p.optional }
+                           else r)
+                         acc
                    | None -> acc @ [ p ])
-                 [] (List.concat_map Option.get ps))
+                 []
+                 (List.concat_map Option.get ps))
           else None
-      | _, _, Some (`List l) when List.for_all (fun u -> not (is_nullish u)) l ->
+      | _, _, Some (`List l) when List.for_all (fun u -> not (is_nullish u)) l
+        ->
           (* a union of object types (e.g. "at least one of to, cc, bcc"):
              all their properties, required if required in each *)
           let ps = List.map (props ~seen ctx) l in
@@ -288,7 +318,12 @@ let rec props ?(seen = []) ctx (t : json) : prop list option =
                    if List.exists (fun q -> q.pname = p.pname) acc then acc
                    else
                      let required_everywhere =
-                       List.for_all (fun alt -> List.exists (fun q -> q.pname = p.pname && not q.optional) alt) all
+                       List.for_all
+                         (fun alt ->
+                           List.exists
+                             (fun q -> q.pname = p.pname && not q.optional)
+                             alt)
+                         all
                      in
                      acc @ [ { p with optional = not required_everywhere } ])
                  [] (List.concat all))
@@ -332,7 +367,8 @@ let rec schema ?(seen = []) ctx (t : json) : json =
           | None -> (
               match member "array" t with
               | Some a ->
-                  `Assoc [ ("type", `String "array"); ("items", schema ~seen ctx a) ]
+                  `Assoc
+                    [ ("type", `String "array"); ("items", schema ~seen ctx a) ]
               | None -> (
                   match member "tuple" t with
                   | Some (`List _) ->
@@ -349,7 +385,9 @@ let rec schema ?(seen = []) ctx (t : json) : json =
 and union ~seen ctx l =
   let nonnull = List.filter (fun u -> not (is_nullish u)) l in
   let has_null = List.length nonnull < List.length l in
-  let is_str_lit u = match member "lit" u with Some (`String _) -> true | _ -> false in
+  let is_str_lit u =
+    match member "lit" u with Some (`String _) -> true | _ -> false
+  in
   let s =
     match nonnull with
     | [] -> any
@@ -368,7 +406,10 @@ and union ~seen ctx l =
           match str_lits with
           | [] -> []
           | ls ->
-              let vals = List.sort_uniq compare (List.map (fun u -> Option.get (member "lit" u)) ls) in
+              let vals =
+                List.sort_uniq compare
+                  (List.map (fun u -> Option.get (member "lit" u)) ls)
+              in
               [ `Assoc [ ("type", `String "string"); ("enum", `List vals) ] ]
         in
         (* nested unions are flattened *)
@@ -396,36 +437,46 @@ and reference ~seen ctx n targs t =
       `Assoc [ ("type", `String "array"); ("items", schema ~seen ctx a) ]
   | ("ArrayBuffer" | "ArrayBufferView" | "Uint8Array"), _ ->
       (* bytes, as arrays of numbers through JSON (see Cloudflare_js) *)
-      `Assoc [ ("type", `String "array"); ("items", typed "number"); ("x-bytes", `Bool true) ]
+      `Assoc
+        [
+          ("type", `String "array");
+          ("items", typed "number");
+          ("x-bytes", `Bool true);
+        ]
   | _ when List.mem n typed_arrays ->
       `Assoc [ ("type", `String "array"); ("items", typed "number") ]
   | "Record", [ _; v ] ->
       `Assoc
-        [ ("type", `String "object"); ("additionalProperties", schema ~seen ctx v) ]
+        [
+          ("type", `String "object");
+          ("additionalProperties", schema ~seen ctx v);
+        ]
   | "Exclude", [ u; x ] ->
       let alts t =
         let r = resolve ~seen ctx t in
-        match member "union" r with
-        | Some (`List l) -> l
-        | _ -> [ r ]
+        match member "union" r with Some (`List l) -> l | _ -> [ r ]
       in
       let removed = List.map (schema ~seen ctx) (alts x) in
       union ~seen ctx
-        (List.filter (fun a -> not (List.mem (schema ~seen ctx a) removed)) (alts u))
+        (List.filter
+           (fun a -> not (List.mem (schema ~seen ctx a) removed))
+           (alts u))
   | ("Partial" | "Pick" | "Omit" | "Required" | "Readonly"), _ ->
       object_schema ~seen ctx t
   | _ -> (
       match ref_kind ctx n with
       | `Handle | `Raw -> any
-      | `Data ->
-          if List.mem n seen then `Assoc [ ("$ref", `String ("#/components/schemas/" ^ n)) ]
+      | `Data -> (
+          if List.mem n seen then
+            `Assoc [ ("$ref", `String ("#/components/schemas/" ^ n)) ]
           else
             let d = Hashtbl.find ctx.decls n in
             if list "typeParams" d <> [] then
               (* generic: instantiated in place *)
               match str "kind" d with
               | Some "type" ->
-                  schema ~seen:(n :: seen) ctx (instantiate d targs (Option.get (member "type" d)))
+                  schema ~seen:(n :: seen) ctx
+                    (instantiate d targs (Option.get (member "type" d)))
               | _ -> object_schema ~seen ctx t
             else
               (* aliases of arrays, scalars or maps are inlined, so that
@@ -448,7 +499,7 @@ and reference ~seen ctx n targs t =
               | Some s -> s
               | None ->
                   component ctx n d;
-                  `Assoc [ ("$ref", `String ("#/components/schemas/" ^ n)) ])
+                  `Assoc [ ("$ref", `String ("#/components/schemas/" ^ n)) ]))
 
 (* Follow type aliases, for Exclude. *)
 and resolve ?(seen = []) ctx t =
@@ -464,7 +515,9 @@ and object_schema ~seen ctx t =
   match props ~seen ctx t with
   | Some ps ->
       let properties =
-        List.map (fun p -> (p.pname, with_doc p.pdoc (schema ~seen ctx p.pty))) ps
+        List.map
+          (fun p -> (p.pname, with_doc p.pdoc (schema ~seen ctx p.pty)))
+          ps
       in
       let required =
         List.filter_map
@@ -492,7 +545,8 @@ and component ctx n d =
       match str "kind" d with
       | Some "type" -> schema ~seen:[ n ] ctx (Option.get (member "type" d))
       | _ ->
-          object_schema ~seen:[] ctx (`Assoc [ ("ref", `String n); ("args", `List []) ])
+          object_schema ~seen:[] ctx
+            (`Assoc [ ("ref", `String n); ("args", `List []) ])
     in
     Hashtbl.replace ctx.schemas n (with_doc (str "doc" d) s);
     ctx.order <- n :: ctx.order)

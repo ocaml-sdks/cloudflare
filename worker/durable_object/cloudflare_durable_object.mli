@@ -127,7 +127,11 @@ module Stub : sig
   val call : t -> ('a, 'b) Method.t -> 'a -> 'b Lwt.t
   (** [call stub m arg] calls the method [m] of the object with [arg]. *)
 
-  val call_js : t -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any Lwt.t
+  val call_js :
+    t ->
+    string ->
+    Js_of_ocaml.Js.Unsafe.any array ->
+    Js_of_ocaml.Js.Unsafe.any Lwt.t
   (** [call_js stub name args] calls the method [name] with JavaScript
       arguments, and returns its JavaScript result. It is for objects
       written in JavaScript, or methods whose types jsont cannot
@@ -216,11 +220,12 @@ module Storage : sig
   module Sql : sig
     type meta = {
       rows_read : float;  (** How many rows the statement read. *)
-      rows_written : float  (** How many rows the statement wrote. *)
+      rows_written : float;  (** How many rows the statement wrote. *)
     }
     (** What a statement did. *)
 
-    val exec : ?params:Cloudflare_d1.param list -> t -> 'a Jsont.t -> string -> 'a list
+    val exec :
+      ?params:Cloudflare_d1.param list -> t -> 'a Jsont.t -> string -> 'a list
     (** [exec storage row sql] runs the SQL [sql] and returns its rows,
         decoded with [row] from a JSON object whose members are the
         columns. With several statements in [sql], the rows are those of
@@ -281,7 +286,8 @@ module State : sig
       therefore belongs in the socket's attachment,
       [Cloudflare_worker.Websocket.set_attachment]. *)
 
-  val accept_websocket : ?tags:string list -> t -> Cloudflare_worker.Websocket.t -> unit
+  val accept_websocket :
+    ?tags:string list -> t -> Cloudflare_worker.Websocket.t -> unit
   (** [accept_websocket state ws] accepts [ws] for hibernation. [tags], at
       most 10 of them, label the socket for {!websockets}. *)
 
@@ -301,14 +307,20 @@ end
 
 type alarm_info = {
   retry_count : int;  (** How many times the alarm has been retried. *)
-  is_retry : bool  (** Whether this call is a retry. *)
+  is_retry : bool;  (** Whether this call is a retry. *)
 }
 (** What the [alarm] handler is told. *)
 
 type websocket_handlers = {
-  message : Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.message -> unit Lwt.t;
+  message :
+    Cloudflare_worker.Websocket.t ->
+    Cloudflare_worker.Websocket.message ->
+    unit Lwt.t;
       (** A message arrived on a socket. *)
-  close : Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.close_event -> unit Lwt.t;
+  close :
+    Cloudflare_worker.Websocket.t ->
+    Cloudflare_worker.Websocket.close_event ->
+    unit Lwt.t;
       (** The client closed the connection. Call
           [Cloudflare_worker.Websocket.close] to complete the closing
           handshake. *)
@@ -319,9 +331,14 @@ type websocket_handlers = {
     {!State.accept_websocket}. *)
 
 val websocket_handlers :
-  ?close:(Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.close_event -> unit Lwt.t) ->
+  ?close:
+    (Cloudflare_worker.Websocket.t ->
+    Cloudflare_worker.Websocket.close_event ->
+    unit Lwt.t) ->
   ?error:(Cloudflare_worker.Websocket.t -> string -> unit Lwt.t) ->
-  (Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.message -> unit Lwt.t) ->
+  (Cloudflare_worker.Websocket.t ->
+  Cloudflare_worker.Websocket.message ->
+  unit Lwt.t) ->
   websocket_handlers
 (** [websocket_handlers message] is the handlers with [message] for
     messages. By default, [close] completes the closing handshake,
@@ -334,7 +351,10 @@ type rpc = unit Cloudflare_rpc.handler
 val implement : ('a, 'b) Method.t -> ('a -> 'b Lwt.t) -> rpc
 (** [implement m f] implements the method [m] with [f]. *)
 
-val implement_js : string -> (Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any Lwt.t) -> rpc
+val implement_js :
+  string ->
+  (Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any Lwt.t) ->
+  rpc
 (** [implement_js name f] implements the method [name], with JavaScript
     arguments and result. Raises [Invalid_argument] for a name that the
     runtime reserves, as {!Cloudflare_rpc.Method.v} does. *)

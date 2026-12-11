@@ -28,7 +28,10 @@ val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
 (** [of_env env "GREETER"] is the service bound as [GREETER] in the
     Worker's environment. Nothing is checked until the first call. *)
 
-val fetch : t -> Js_of_ocaml.Fetch.request Js_of_ocaml.Js.t -> Js_of_ocaml.Fetch.response Js_of_ocaml.Js.t Lwt.t
+val fetch :
+  t ->
+  Js_of_ocaml.Fetch.request Js_of_ocaml.Js.t ->
+  Js_of_ocaml.Fetch.response Js_of_ocaml.Js.t Lwt.t
 (** [fetch s req] sends [req], a {!Cloudflare_worker.request}, to the other
     Worker's [fetch] handler, and returns its
     {!Cloudflare_worker.response}. The URL of [req] must be a full URL,
@@ -40,7 +43,11 @@ val call : t -> ('a, 'b) Cloudflare_rpc.Method.t -> 'a -> 'b Lwt.t
     an exception, the promise fails with [Cloudflare_lwt.Error (Runtime
     msg)], where [msg] is the method's error message. *)
 
-val call_js : t -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any Lwt.t
+val call_js :
+  t ->
+  string ->
+  Js_of_ocaml.Js.Unsafe.any array ->
+  Js_of_ocaml.Js.Unsafe.any Lwt.t
 (** [call_js s name args] calls the method [name] of the other Worker with
     the JavaScript values [args], and returns its JavaScript result. It is
     for methods whose types jsont cannot describe. *)

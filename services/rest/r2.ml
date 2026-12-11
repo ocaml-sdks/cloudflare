@@ -11,20 +11,36 @@ let info_of_object (o : Api.R2_object.t) =
 
 (* The list response, with the delimited prefixes, which the generic page
    type does not keep. *)
-type listing = { objects : Api.R2_object.t list; delimited : string list; cursor : string option; truncated : bool }
+type listing = {
+  objects : Api.R2_object.t list;
+  delimited : string list;
+  cursor : string option;
+  truncated : bool;
+}
 
 let listing_jsont =
   let info =
-    Jsont.Object.map (fun delimited cursor truncated -> (delimited, cursor, truncated))
-    |> Jsont.Object.mem "delimited" (Rt.lenient [] (Jsont.list Jsont.string)) ~dec_absent:[] ~enc:(fun (d, _, _) -> d)
-    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string) ~dec_absent:None ~enc_omit:Option.is_none
-         ~enc:(fun (_, c, _) -> c)
-    |> Jsont.Object.mem "is_truncated" (Rt.lenient false Jsont.bool) ~dec_absent:false ~enc:(fun (_, _, t) -> t)
+    Jsont.Object.map (fun delimited cursor truncated ->
+        (delimited, cursor, truncated))
+    |> Jsont.Object.mem "delimited"
+         (Rt.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (d, _, _) -> d)
+    |> Jsont.Object.mem "cursor" (Jsont.option Jsont.string)
+         ~dec_absent:None ~enc_omit:Option.is_none ~enc:(fun (_, c, _) -> c)
+    |> Jsont.Object.mem "is_truncated" (Rt.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (_, _, t) -> t)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
   in
-  Jsont.Object.map (fun objects (delimited, cursor, truncated) -> { objects; delimited; cursor; truncated })
-  |> Jsont.Object.mem "result" (Rt.lenient [] (Jsont.list Api.R2_object.jsont)) ~dec_absent:[] ~enc:(fun l -> l.objects)
-  |> Jsont.Object.mem "result_info" (Rt.lenient ([], None, false) info) ~dec_absent:([], None, false)
+  Jsont.Object.map (fun objects (delimited, cursor, truncated) ->
+      { objects; delimited; cursor; truncated })
+  |> Jsont.Object.mem "result"
+       (Rt.lenient [] (Jsont.list Api.R2_object.jsont))
+       ~dec_absent:[]
+       ~enc:(fun l -> l.objects)
+  |> Jsont.Object.mem "result_info"
+       (Rt.lenient ([], None, false) info)
+       ~dec_absent:([], None, false)
        ~enc:(fun l -> (l.delimited, l.cursor, l.truncated))
   |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -33,7 +49,10 @@ let info_of_headers key headers =
   let h k = List.assoc_opt k lower in
   {
     Cloudflare_r2.key;
-    size = Option.fold ~none:0. ~some:(fun s -> Option.value ~default:0. (float_of_string_opt s)) (h "content-length");
+    size =
+      Option.fold ~none:0.
+        ~some:(fun s -> Option.value ~default:0. (float_of_string_opt s))
+        (h "content-length");
     etag = Cloudflare_r2.unquote (Option.value ~default:"" (h "etag"));
     content_type = h "content-type";
   }
@@ -53,18 +72,30 @@ module Make (R : Rt.RUNNER) = struct
   let bucket t = t.bucket
   let run t op = run t.client op
   let run_opt t op = run_opt t.client op
-  let get_op t key = Api.get ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ()
-  let put_op t key = Api.put ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ~body:"" ()
+
+  let get_op t key =
+    Api.get ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ()
+
+  let put_op t key =
+    Api.put ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key
+      ~body:"" ()
+
   let info_of_headers = info_of_headers
 
   let list ?prefix ?delimiter ?limit ?cursor t =
-    let op = Api.list ~account_id:t.account_id ~bucket_name:t.bucket ?per_page:limit ?prefix ?delimiter ?cursor () in
+    let op =
+      Api.list ~account_id:t.account_id ~bucket_name:t.bucket ?per_page:limit
+        ?prefix ?delimiter ?cursor ()
+    in
     Io.map
       (fun l ->
         {
           Cloudflare_r2.objects = List.map info_of_object l.objects;
           prefixes = l.delimited;
-          cursor = (if l.truncated then (match l.cursor with Some c when c <> "" -> Some c | _ -> None) else None);
+          cursor =
+            (if l.truncated then
+               match l.cursor with Some c when c <> "" -> Some c | _ -> None
+             else None);
         })
       (run t { op with response = Rt.Json listing_jsont })
 
@@ -72,7 +103,8 @@ module Make (R : Rt.RUNNER) = struct
      sorts first). *)
   let head t key =
     Io.map
-      (fun (p : Cloudflare_r2.page) -> List.find_opt (fun (i : Cloudflare_r2.info) -> i.key = key) p.objects)
+      (fun (p : Cloudflare_r2.page) ->
+        List.find_opt (fun (i : Cloudflare_r2.info) -> i.key = key) p.objects)
       (list ~prefix:key ~limit:1 t)
 
   let get t key =
@@ -83,8 +115,13 @@ module Make (R : Rt.RUNNER) = struct
       (run_opt t { (get_op t key) with response = Rt.Raw })
 
   let put ?content_type t key body =
-    Io.map ignore (run t (Api.put ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ?content_type ~body ()))
+    Io.map ignore
+      (run t
+         (Api.put ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key
+            ?content_type ~body ()))
 
-  let delete_op t key = Api.delete ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ()
+  let delete_op t key =
+    Api.delete ~account_id:t.account_id ~bucket_name:t.bucket ~object_key:key ()
+
   let delete t key = Io.map ignore (run_opt t (delete_op t key))
 end

@@ -33,9 +33,7 @@ let report ~client ~zone_name ~per_page =
   in
   Lwt.catch
     (fun () ->
-      let* zones =
-        Cloudflare_lwt.all client (Zones.list ~name:zone_name ())
-      in
+      let* zones = Cloudflare_lwt.all client (Zones.list ~name:zone_name ()) in
       match zones with
       | [] -> Lwt.return (line "no zone %s" zone_name)
       | zone :: _ ->

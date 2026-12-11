@@ -14,5 +14,8 @@ let token () =
 
 let () =
   let account_id = Sys.argv.(1) and namespace_id = Sys.argv.(2) in
-  let kv = Cloudflare_kv_lwt.v ~account_id ~namespace_id (Cloudflare_lwt.Client.make (Cloudflare_runtime.Token (token ()))) in
+  let kv =
+    Cloudflare_kv_lwt.v ~account_id ~namespace_id
+      (Cloudflare_lwt.Client.make (Cloudflare_runtime.Token (token ())))
+  in
   print_string (Lwt_main.run (Rest_check.run kv))

@@ -14,6 +14,12 @@ let token () =
 let () =
   let account_id = Sys.argv.(1) and namespace_id = Sys.argv.(2) in
   Eio_main.run @@ fun env ->
-  let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
-  let kv = Cloudflare_kv_eio.v ~account_id ~namespace_id (Cloudflare_eio.Client.make (Cloudflare_runtime.Token (token ())) client) in
+  let client =
+    Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+      ()
+  in
+  let kv =
+    Cloudflare_kv_eio.v ~account_id ~namespace_id
+      (Cloudflare_eio.Client.make (Cloudflare_runtime.Token (token ())) client)
+  in
   print_string (Rest_check.run kv)

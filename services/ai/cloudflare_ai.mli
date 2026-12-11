@@ -47,7 +47,7 @@ end
 module Text_generation : sig
   type message = {
     role : string;  (** Who speaks: ["system"], ["user"] or ["assistant"]. *)
-    content : string  (** What is said. *)
+    content : string;  (** What is said. *)
   }
   (** A message of the conversation. *)
 
@@ -56,16 +56,22 @@ module Text_generation : sig
     max_tokens : int option;
         (** The largest number of tokens to generate. Most models default
             to 256. *)
-    temperature : float option;  (** How random the answer is. Higher values give more varied answers. *)
+    temperature : float option;
+        (** How random the answer is. Higher values give more varied answers. *)
     seed : int option;  (** A seed, for answers that can be reproduced. *)
   }
   (** What the model is asked. *)
 
-  val input : ?max_tokens:int -> ?temperature:float -> ?seed:int -> message list -> input
+  val input :
+    ?max_tokens:int -> ?temperature:float -> ?seed:int -> message list -> input
   (** [input messages] is the input with the conversation [messages] and
       the values given. *)
 
-  type usage = { prompt_tokens : float; completion_tokens : float; total_tokens : float }
+  type usage = {
+    prompt_tokens : float;
+    completion_tokens : float;
+    total_tokens : float;
+  }
   (** How many tokens the input, the answer and both together counted. A
       number that the model does not give is 0. *)
 
@@ -91,7 +97,7 @@ end
 module Embeddings : sig
   type output = {
     shape : int list;  (** The dimensions of [data]. *)
-    data : float list list  (** One vector for each text, in order. *)
+    data : float list list;  (** One vector for each text, in order. *)
   }
   (** The model's answer. *)
 

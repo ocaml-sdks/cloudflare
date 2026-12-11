@@ -5,8 +5,9 @@
     likewise with Eio and Async: use those instances, and [Make] for
     another runner. The API token needs the Workers AI Read permission. *)
 
-(** What every instance gives. *)
 module type S = Ai_intf.S
+(** What every instance gives. *)
 
-module Make (R : Cloudflare_runtime.RUNNER) : S with module Io = R.Io and type client = R.client
 (** [Make (R)] is Workers AI over the runner [R]. *)
+module Make (R : Cloudflare_runtime.RUNNER) :
+  S with module Io = R.Io and type client = R.client

@@ -1,7 +1,10 @@
 (* native_eio BASE_URL: the checks of check.ml, with Cloudflare_eio. *)
 module R = Cloudflare_runtime
 
-let hits_jsont = Jsont.Object.map Fun.id |> Jsont.Object.mem "hits" Jsont.int ~enc:Fun.id |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+let hits_jsont =
+  Jsont.Object.map Fun.id
+  |> Jsont.Object.mem "hits" Jsont.int ~enc:Fun.id
+  |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
 (* The services (KV, R2), through a client: its logger and base URL must
    apply to a plain call and to a stream. *)
@@ -14,15 +17,26 @@ let services_summary ~base_url events =
     | R.Log.Redirect _ -> "redirect"
   in
   let url = function
-    | R.Log.Request { url; _ } | R.Log.Response { url; _ } | R.Log.Retry { url; _ } | R.Log.Failure { url; _ } | R.Log.Redirect { url; _ } -> url
+    | R.Log.Request { url; _ }
+    | R.Log.Response { url; _ }
+    | R.Log.Retry { url; _ }
+    | R.Log.Failure { url; _ }
+    | R.Log.Redirect { url; _ } ->
+        url
   in
   Printf.sprintf "services through a client: %s; all at base_url: %b"
     (String.concat ", " (List.map kind events))
-    (events <> [] && List.for_all (fun e -> String.starts_with ~prefix:base_url (url e)) events)
+    (events <> []
+    && List.for_all
+         (fun e -> String.starts_with ~prefix:base_url (url e))
+         events)
 
 let () =
   Eio_main.run @@ fun env ->
-  let client = Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env) () in
+  let client =
+    Cloudflare_eio.make ~net:(Eio.Stdenv.net env) ~clock:(Eio.Stdenv.clock env)
+      ()
+  in
   let base_url = Sys.argv.(1) in
   Random.self_init ();
   let id = Printf.sprintf "%08x" (Random.bits ()) in
@@ -34,13 +48,34 @@ let () =
     | "CLOUDFLARE_BASE_URL" -> Some base_url
     | _ -> None
   in
-  let case ?timeout ?retry ?user_agent ?(via_client = false) ?(base_url = base_url) name path =
-    let op = R.make ~meth:`GET ~path:(path ^ "/" ^ id) ~response:(R.Json (R.result_jsont hits_jsont)) () in
+  let case ?timeout ?retry ?user_agent ?(via_client = false)
+      ?(base_url = base_url) name path =
+    let op =
+      R.make ~meth:`GET
+        ~path:(path ^ "/" ^ id)
+        ~response:(R.Json (R.result_jsont hits_jsont))
+        ()
+    in
     let retries = ref [] in
-    let on_retry ~attempt ~delay e = retries := Printf.sprintf "#%d after %.2fs (%s)" attempt delay (Format.asprintf "%a" R.pp_error e) :: !retries in
+    let on_retry ~attempt ~delay e =
+      retries :=
+        Printf.sprintf "#%d after %.2fs (%s)" attempt delay
+          (Format.asprintf "%a" R.pp_error e)
+        :: !retries
+    in
     let t0 = now () in
     let outcome =
-      try Printf.sprintf "ok, server saw %d request(s)" ((if via_client then Cloudflare_eio.run ~on_retry (Cloudflare_eio.Client.from_env ~getenv:(getenv base_url) ?timeout ?retry ?user_agent client) op else Cloudflare_eio.run ?timeout ?retry ~on_retry (Cloudflare_eio.Client.make ~base_url ?user_agent auth client) op))
+      try
+        Printf.sprintf "ok, server saw %d request(s)"
+          (if via_client then
+             Cloudflare_eio.run ~on_retry
+               (Cloudflare_eio.Client.from_env ~getenv:(getenv base_url)
+                  ?timeout ?retry ?user_agent client)
+               op
+           else
+             Cloudflare_eio.run ?timeout ?retry ~on_retry
+               (Cloudflare_eio.Client.make ~base_url ?user_agent auth client)
+               op)
       with R.Error e -> Format.asprintf "error: %a" R.pp_error e
     in
     Printf.printf "%-34s %-45s %.1fs\n%!" name outcome (now () -. t0);
@@ -48,11 +83,20 @@ let () =
   in
   case "503, 503, then 200" "/flaky";
   case "400 (not retried)" "/bad";
-  case "Client.from_env, User-Agent" ~via_client:true ~user_agent:"robust-check/1" "/ua";
+  case "Client.from_env, User-Agent" ~via_client:true
+    ~user_agent:"robust-check/1" "/ua";
   let events = ref [] in
-  let c = Cloudflare_eio.Client.make ~base_url ~log:(fun e -> events := e :: !events) (R.Token "unused") client in
-  ignore (Cloudflare_kv_eio.get (Cloudflare_kv_eio.v ~account_id:"acc" ~namespace_id:id c) "key");
+  let c =
+    Cloudflare_eio.Client.make ~base_url
+      ~log:(fun e -> events := e :: !events)
+      (R.Token "unused") client
+  in
   ignore
-    (Cloudflare_r2_eio.get_stream (Cloudflare_r2_eio.v ~account_id:"acc" ~bucket:id c) "key" (fun _ body ->
+    (Cloudflare_kv_eio.get
+       (Cloudflare_kv_eio.v ~account_id:"acc" ~namespace_id:id c)
+       "key");
+  ignore
+    (Cloudflare_r2_eio.get_stream
+       (Cloudflare_r2_eio.v ~account_id:"acc" ~bucket:id c) "key" (fun _ body ->
          Eio.Buf_read.(parse_exn take_all) body ~max_size:1_000_000));
   print_endline (services_summary ~base_url (List.rev !events))

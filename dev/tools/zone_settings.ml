@@ -6,15 +6,32 @@
 module S = Cloudflare_api_zones.Settings
 
 let token () =
-  let file = Option.value ~default:(Filename.concat (Sys.getenv "HOME") ".config/cloudflare/api-token") (Sys.getenv_opt "CLOUDFLARE_API_TOKEN_FILE") in
+  let file =
+    Option.value
+      ~default:
+        (Filename.concat (Sys.getenv "HOME") ".config/cloudflare/api-token")
+      (Sys.getenv_opt "CLOUDFLARE_API_TOKEN_FILE")
+  in
   String.trim (In_channel.with_open_bin file In_channel.input_all)
 
 let () =
   let auth = Cloudflare_runtime.Token (token ()) in
-  match Lwt_main.run (Cloudflare_lwt.run (Cloudflare_lwt.Client.make auth) (S.list ~zone_id:Sys.argv.(1) ())) with
+  match
+    Lwt_main.run
+      (Cloudflare_lwt.run
+         (Cloudflare_lwt.Client.make auth)
+         (S.list ~zone_id:Sys.argv.(1) ()))
+  with
   | items ->
-      let others = List.filter (fun (i : S.List_result_item.t) -> match i.id with Other _ -> true | _ -> false) items in
-      Printf.printf "%d settings decoded; %d as Other (no alternative matched)\n" (List.length items) (List.length others);
+      let others =
+        List.filter
+          (fun (i : S.List_result_item.t) ->
+            match i.id with Other _ -> true | _ -> false)
+          items
+      in
+      Printf.printf
+        "%d settings decoded; %d as Other (no alternative matched)\n"
+        (List.length items) (List.length others);
       List.iter
         (fun (i : S.List_result_item.t) ->
           match i.id with
@@ -31,4 +48,5 @@ let () =
               Printf.printf "  Other: id %s\n" id
           | _ -> ())
         others
-  | exception Cloudflare_lwt.Error e -> Format.printf "%a@." Cloudflare_runtime.pp_error e
+  | exception Cloudflare_lwt.Error e ->
+      Format.printf "%a@." Cloudflare_runtime.pp_error e

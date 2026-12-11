@@ -22,7 +22,9 @@ module T = Ts_schema
 
 (* The generated code calls Cloudflare_runtime (codecs, unions); byte
    arrays (x-bytes) are Cloudflare_js's. *)
-let env = Emit.env ~bytes_codec:"Cloudflare_js.bytes_jsont" ~runtime:Cloudflare_profile.t.runtime ()
+let env =
+  Emit.env ~bytes_codec:"Cloudflare_js.bytes_jsont"
+    ~runtime:Cloudflare_profile.t.runtime ()
 
 let member = T.member
 let str = T.str
@@ -30,7 +32,8 @@ let list = T.list
 
 type kind =
   | Data of N.ty * bool  (** type, nullable *)
-  | Handle of string * bool  (** OCaml module path ("" for the module itself), nullable *)
+  | Handle of string * bool
+      (** OCaml module path ("" for the module itself), nullable *)
   | Handle_list of string * bool  (** list of handles, nullable *)
   | Raw of bool  (** raw JS value, nullable *)
   | Unit
@@ -91,7 +94,9 @@ let rec has_non_data ctx classes t =
   match (str "ref" t, member "union" t, member "fn" t) with
   | _, _, Some _ -> true
   | Some n, _, _ when handle_path classes n <> None -> true
-  | Some n, _, _ when (not (List.mem n schema_builtins)) && T.ref_kind ctx n = `Raw -> true
+  | Some n, _, _
+    when (not (List.mem n schema_builtins)) && T.ref_kind ctx n = `Raw ->
+      true
   | _, Some (`List l), _ -> List.exists (has_non_data ctx classes) l
   | _ -> false
 
@@ -107,7 +112,8 @@ let classify ctx classes t =
       | Some n when (not elem_null) && handle_path classes n <> None ->
           PHandle_list (Option.get (handle_path classes n), nullable)
       | _ -> PData (T.schema ctx t, nullable))
-  | _, Some n, _ when (not (List.mem n schema_builtins)) && T.ref_kind ctx n = `Raw ->
+  | _, Some n, _
+    when (not (List.mem n schema_builtins)) && T.ref_kind ctx n = `Raw ->
       PRaw nullable
   | _ ->
       if member "fn" t <> None || has_non_data ctx classes t then PRaw nullable
@@ -128,7 +134,9 @@ let rec doc_of jsdoc =
         match !cur_tag with
         | None -> ()
         | Some (name, body) ->
-            tag_blocks := (name, String.trim (String.concat " " (List.rev body))) :: !tag_blocks;
+            tag_blocks :=
+              (name, String.trim (String.concat " " (List.rev body)))
+              :: !tag_blocks;
             cur_tag := None
       in
       List.iter
@@ -161,14 +169,21 @@ let rec doc_of jsdoc =
                     Some
                       (Printf.sprintf "@param %s %s"
                          (N.value_name (String.sub rest 0 j))
-                         (clean_tag (String.trim (String.sub rest j (String.length rest - j)))))
+                         (clean_tag
+                            (String.trim
+                               (String.sub rest j (String.length rest - j)))))
                 | None -> None)
-            | "returns" | "return" when rest <> "" -> Some ("@return " ^ clean_tag rest)
+            | ("returns" | "return") when rest <> "" ->
+                Some ("@return " ^ clean_tag rest)
             | _ -> None)
           (List.rev !tag_blocks)
       in
-      let text = Option.value (Markdown_odoc.convert (T.clean_doc text)) ~default:"" in
-      Some (String.concat "\n\n" (List.filter (( <> ) "") [ text; String.concat "\n" tags ]))
+      let text =
+        Option.value (Markdown_odoc.convert (T.clean_doc text)) ~default:""
+      in
+      Some
+        (String.concat "\n\n"
+           (List.filter (( <> ) "") [ text; String.concat "\n" tags ]))
 
 (* Tag text, through the same cleaning as descriptions ({@link X}, which
    odoc would read as a code block, and Markdown). *)
@@ -189,7 +204,8 @@ type param = {
   name : string;
   optional : bool;
   kind : pre;
-  const : string option;  (** a single string literal: passed as is, not a parameter *)
+  const : string option;
+      (** a single string literal: passed as is, not a parameter *)
 }
 
 type meth = {
@@ -218,7 +234,13 @@ let rec all_members ctx d =
     List.concat_map
       (fun e ->
         match Option.bind (str "ref" e) (Hashtbl.find_opt ctx.T.decls) with
-        | Some p -> List.filter (fun m -> match str "name" m with Some n -> not (List.mem n names) | None -> false) (all_members ctx p)
+        | Some p ->
+            List.filter
+              (fun m ->
+                match str "name" m with
+                | Some n -> not (List.mem n names)
+                | None -> false)
+              (all_members ctx p)
         | None -> [])
       (list "extends" d)
   in
@@ -253,7 +275,9 @@ let members ?(overloads = []) ctx classes d =
             let overload_name =
               match List.assoc_opt ts overloads with
               | Some (`List names) -> (
-                  match List.nth_opt names index with Some (`String n) -> Some (Some n) | _ -> Some None)
+                  match List.nth_opt names index with
+                  | Some (`String n) -> Some (Some n)
+                  | _ -> Some None)
               | _ -> None
             in
             if count ts > 1 && overload_name = None then (
@@ -283,7 +307,9 @@ let members ?(overloads = []) ctx classes d =
                         ~default:(`Assoc [ ("kw", `String "unknown") ])
                     in
                     let _, nullable = strip_null pty in
-                    let base = N.value_name (Option.value (str "name" p) ~default:"arg") in
+                    let base =
+                      N.value_name (Option.value (str "name" p) ~default:"arg")
+                    in
                     let pname = N.uniq !used_params base in
                     used_params := pname :: !used_params;
                     {
@@ -292,7 +318,8 @@ let members ?(overloads = []) ctx classes d =
                       kind = classify ctx classes pty;
                       const =
                         (match member "lit" pty with
-                        | Some (`String l) when not (T.bool "optional" p) -> Some l
+                        | Some (`String l) when not (T.bool "optional" p) ->
+                            Some l
                         | _ -> None);
                     })
                   ps
@@ -330,7 +357,9 @@ let members ?(overloads = []) ctx classes d =
         match (str "member" m, str "name" m, member "type" m) with
         | Some "property", Some pts, Some ty when not (T.bool "static" m) ->
             let pasync, ty =
-              match (str "ref" ty, list "args" ty) with Some "Promise", [ a ] -> (true, a) | _ -> (false, ty)
+              match (str "ref" ty, list "args" ty) with
+              | Some "Promise", [ a ] -> (true, a)
+              | _ -> (false, ty)
             in
             let _, pnullable = strip_null ty in
             Some
@@ -359,8 +388,10 @@ let handle_ty path = if path = "" then "t" else path ^ ".t"
 
 let ty_s ~nullable = function
   | Data (ty, n) ->
-      if n || nullable then Emit.ty_atom env ty ^ " option" else Emit.ty_s env ty
-  | Handle (p, n) -> if n || nullable then handle_ty p ^ " option" else handle_ty p
+      if n || nullable then Emit.ty_atom env ty ^ " option"
+      else Emit.ty_s env ty
+  | Handle (p, n) ->
+      if n || nullable then handle_ty p ^ " option" else handle_ty p
   | Handle_list (p, n) ->
       let base = handle_ty p ^ " list" in
       if n || nullable then "(" ^ base ^ ") option" else base
@@ -391,7 +422,8 @@ let decode ~what ~nullable k v =
   let one =
     match k with
     | Data (ty, _) ->
-        Printf.sprintf "Cloudflare_js.decode ~what:%S %s" what (Emit.codec env ty)
+        Printf.sprintf "Cloudflare_js.decode ~what:%S %s" what
+          (Emit.codec env ty)
     | Handle (p, _) -> if p = "" then "of_any" else p ^ ".of_any"
     | Handle_list (p, _) ->
         let fn = if p = "" then "of_any" else p ^ ".of_any" in
@@ -401,7 +433,10 @@ let decode ~what ~nullable k v =
   in
   let is_opt =
     nullable
-    || match k with Data (_, n) | Handle (_, n) | Handle_list (_, n) | Raw n -> n | Unit -> false
+    ||
+    match k with
+    | Data (_, n) | Handle (_, n) | Handle_list (_, n) | Raw n -> n
+    | Unit -> false
   in
   match k with
   | Unit -> Printf.sprintf "ignore %s" v
@@ -426,16 +461,26 @@ let emit_class st ~cls ~indent mli ml (methods, properties) =
       let before, after = item_doc ~indent:ind p.pdoc in
       Buffer.add_string mli before;
       Printf.bprintf mli "%sval %s : t -> %s%s\n%s\n" ind p.pfn
-        (ty_s ~nullable:p.pnullable k) (if p.pasync then " Lwt.t" else "") after;
+        (ty_s ~nullable:p.pnullable k)
+        (if p.pasync then " Lwt.t" else "")
+        after;
       let what = cls ^ "." ^ p.pts in
       if p.pasync then
         Printf.bprintf ml
-          "%slet %s t =\n%s  Lwt.map (fun r -> %s)\n%s    (Cloudflare_js.await ~what:%S (Cloudflare_js.sync ~what:%S (fun () -> Js_of_ocaml.Js.Unsafe.get t %S)))\n\n"
-          ind p.pfn ind (decode ~what ~nullable:p.pnullable k "r") ind what what p.pts
+          "%slet %s t =\n\
+           %s  Lwt.map (fun r -> %s)\n\
+           %s    (Cloudflare_js.await ~what:%S (Cloudflare_js.sync ~what:%S \
+           (fun () -> Js_of_ocaml.Js.Unsafe.get t %S)))\n\n"
+          ind p.pfn ind
+          (decode ~what ~nullable:p.pnullable k "r")
+          ind what what p.pts
       else
         Printf.bprintf ml "%slet %s t = %s\n\n" ind p.pfn
           (decode ~what ~nullable:p.pnullable k
-             (Printf.sprintf "(Cloudflare_js.sync ~what:%S (fun () -> Js_of_ocaml.Js.Unsafe.get t %S))" what p.pts)))
+             (Printf.sprintf
+                "(Cloudflare_js.sync ~what:%S (fun () -> \
+                 Js_of_ocaml.Js.Unsafe.get t %S))"
+                what p.pts)))
     properties;
   List.iter
     (fun m ->
@@ -447,10 +492,14 @@ let emit_class st ~cls ~indent mli ml (methods, properties) =
       in
       let ret = resolve st ~hint:(N.module_name (m.ts ^ "_result")) m.ret in
       let opt, req =
-        List.partition (fun (p, _) -> p.optional) (List.filter (fun (p, _) -> p.const = None) params)
+        List.partition
+          (fun (p, _) -> p.optional)
+          (List.filter (fun (p, _) -> p.const = None) params)
       in
       let sig_ =
-        List.map (fun (p, k) -> Printf.sprintf "?%s:%s -> " p.name (ty_s_param k)) opt
+        List.map
+          (fun (p, k) -> Printf.sprintf "?%s:%s -> " p.name (ty_s_param k))
+          opt
         @ [ "t -> " ]
         @ List.map (fun (_, k) -> ty_s_param k ^ " -> ") req
       in
@@ -458,7 +507,8 @@ let emit_class st ~cls ~indent mli ml (methods, properties) =
       Buffer.add_string mli before;
       Printf.bprintf mli "%sval %s : %s%s%s\n%s\n" ind m.fn
         (String.concat "" sig_) (ty_s ~nullable:false ret)
-        (if m.async then " Lwt.t" else "") after;
+        (if m.async then " Lwt.t" else "")
+        after;
       let args =
         List.map
           (fun (p, k) ->
@@ -466,7 +516,8 @@ let emit_class st ~cls ~indent mli ml (methods, properties) =
             | Some l -> Printf.sprintf "Some (Cloudflare_js.js_str %S)" l
             | None ->
                 if p.optional then
-                  Printf.sprintf "Stdlib.Option.map (fun x -> %s) %s" (encode "x" k) p.name
+                  Printf.sprintf "Stdlib.Option.map (fun x -> %s) %s"
+                    (encode "x" k) p.name
                 else Printf.sprintf "Some (%s)" (encode p.name k))
           params
       in
@@ -504,18 +555,38 @@ let apply_overrides decls overrides =
       match String.index_opt key '.' with
       | None -> failwith ("override " ^ key ^ ": expected Decl.member")
       | Some i ->
-          let dname = String.sub key 0 i and mname = String.sub key (i + 1) (String.length key - i - 1) in
+          let dname = String.sub key 0 i
+          and mname = String.sub key (i + 1) (String.length key - i - 1) in
           let found = ref false in
           let patch_member m =
             match (member "returns" ty, member "sig" m) with
             | Some ret, Some (`Assoc sig_) when str "name" m = Some mname -> (
                 found := true;
-                let sig_ = `Assoc (List.map (fun (k, v) -> if k = "returns" then (k, ret) else (k, v)) sig_) in
-                match m with `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "sig" then (k, sig_) else (k, v)) l) | m -> m)
+                let sig_ =
+                  `Assoc
+                    (List.map
+                       (fun (k, v) ->
+                         if k = "returns" then (k, ret) else (k, v))
+                       sig_)
+                in
+                match m with
+                | `Assoc l ->
+                    `Assoc
+                      (List.map
+                         (fun (k, v) -> if k = "sig" then (k, sig_) else (k, v))
+                         l)
+                | m -> m)
             | _ ->
                 if str "name" m = Some mname && member "type" m <> None then (
                   found := true;
-                  match m with `Assoc l -> `Assoc (List.map (fun (k, v) -> if k = "type" then (k, ty) else (k, v)) l) | m -> m)
+                  match m with
+                  | `Assoc l ->
+                      `Assoc
+                        (List.map
+                           (fun (k, v) ->
+                             if k = "type" then (k, ty) else (k, v))
+                           l)
+                  | m -> m)
                 else m
           in
           let rec patch_type t =
@@ -524,7 +595,11 @@ let apply_overrides decls overrides =
                 `Assoc
                   (List.map
                      (fun (k, v) ->
-                       if k = "object" then (k, `List (List.map patch_member (match v with `List l -> l | _ -> [])))
+                       if k = "object" then
+                         ( k,
+                           `List
+                             (List.map patch_member
+                                (match v with `List l -> l | _ -> [])) )
                        else (k, patch_type v))
                      l)
             | `List l -> `List (List.map patch_type l)
@@ -541,7 +616,8 @@ let apply_overrides decls overrides =
                         (List.map
                            (fun (k, v) ->
                              match (k, v) with
-                             | "members", `List ms -> (k, `List (List.map patch_member ms))
+                             | "members", `List ms ->
+                                 (k, `List (List.map patch_member ms))
                              | "type", t -> (k, patch_type t)
                              | _ -> (k, v))
                            l)
@@ -561,7 +637,11 @@ let config j =
   | `List l -> ([], l)
   | c ->
       ( (match member "externals" c with
-        | Some (`Assoc l) -> List.map (fun (k, v) -> { tsname = k; path = Yojson.Safe.Util.to_string v }) l
+        | Some (`Assoc l) ->
+            List.map
+              (fun (k, v) ->
+                { tsname = k; path = Yojson.Safe.Util.to_string v })
+              l
         | _ -> []),
         list "bindings" c )
 
@@ -581,26 +661,39 @@ let generate ~decls ~externals b =
     { tsname = main; path = "" }
     :: List.map (fun (k, v) -> { tsname = k; path = v }) handles
   in
-  let decls = apply_overrides decls (match member "overrides" b with Some (`Assoc l) -> l | _ -> []) in
+  let decls =
+    apply_overrides decls
+      (match member "overrides" b with Some (`Assoc l) -> l | _ -> [])
+  in
   let ctx =
     T.make ~decls ~handles:(List.map (fun c -> c.tsname) (classes @ externals))
   in
   let decl n = Hashtbl.find ctx.T.decls n in
   (* First pass: schemas. *)
   let per_class =
-    List.map (fun c -> (c, members
-          ~overloads:
-            (List.filter_map
-               (fun (k, v) ->
-                 match String.index_opt k '.' with
-                 | Some i when String.sub k 0 i = c.tsname ->
-                     Some (String.sub k (i + 1) (String.length k - i - 1), v)
-                 | _ -> None)
-               (match member "overloads" b with Some (`Assoc l) -> l | _ -> []))
-          ctx (classes @ externals) (decl c.tsname))) classes
+    List.map
+      (fun c ->
+        ( c,
+          members
+            ~overloads:
+              (List.filter_map
+                 (fun (k, v) ->
+                   match String.index_opt k '.' with
+                   | Some i when String.sub k 0 i = c.tsname ->
+                       Some (String.sub k (i + 1) (String.length k - i - 1), v)
+                   | _ -> None)
+                 (match member "overloads" b with
+                 | Some (`Assoc l) -> l
+                 | _ -> []))
+            ctx (classes @ externals) (decl c.tsname) ))
+      classes
   in
   (* "exclude": method names left out (e.g. a Worker's fetch handler) *)
-  let exclude = List.filter_map (function `String n -> Some n | _ -> None) (list "exclude" b) in
+  let exclude =
+    List.filter_map
+      (function `String n -> Some n | _ -> None)
+      (list "exclude" b)
+  in
   (* "rpc": calls through an RPC stub, which always return promises *)
   let rpc = T.bool "rpc" b in
   let per_class =
@@ -608,30 +701,39 @@ let generate ~decls ~externals b =
       (fun (c, (ms, ps, sk)) ->
         ( c,
           ( List.filter_map
-              (fun (m : meth) -> if List.mem m.ts exclude then None else Some (if rpc then { m with async = true } else m))
+              (fun (m : meth) ->
+                if List.mem m.ts exclude then None
+                else Some (if rpc then { m with async = true } else m))
               ms,
             ps,
             sk ) ))
       per_class
   in
-  let st = N.make_state ~profile:Cloudflare_profile.t ~spec:(T.spec ctx) ~prefix () in
+  let st =
+    N.make_state ~profile:Cloudflare_profile.t ~spec:(T.spec ctx) ~prefix ()
+  in
   let mli = Buffer.create 16384 and ml = Buffer.create 16384 in
-  let body_mli = Buffer.create 16384
-  and body_ml = Buffer.create 16384 in
+  let body_mli = Buffer.create 16384 and body_ml = Buffer.create 16384 in
   (* Submodules in dependency order, then the main class. In a
      class, a reference to itself is [t]; a reference to the main
      class (from a submodule) or to a submodule not defined yet
      (a cycle) is a raw JS value. *)
-  let handle_paths = List.filter_map (fun c -> if c.path = "" then None else Some c.path) classes in
+  let handle_paths =
+    List.filter_map (fun c -> if c.path = "" then None else Some c.path) classes
+  in
   let kinds (methods, properties, _) =
-    List.concat_map (fun (m : meth) -> m.ret :: List.map (fun (p : param) -> p.kind) m.params) methods
+    List.concat_map
+      (fun (m : meth) -> m.ret :: List.map (fun (p : param) -> p.kind) m.params)
+      methods
     @ List.map (fun p -> p.pkind) properties
   in
   let deps (c, ms) =
     List.sort_uniq compare
       (List.filter_map
          (function
-           | (PHandle (p, _) | PHandle_list (p, _)) when p <> c.path && List.mem p handle_paths -> Some p
+           | (PHandle (p, _) | PHandle_list (p, _))
+             when p <> c.path && List.mem p handle_paths ->
+               Some p
            | _ -> None)
          (kinds ms))
   in
@@ -639,24 +741,45 @@ let generate ~decls ~externals b =
     | [] -> List.rev emitted
     | remaining ->
         let ready, _ =
-          List.partition (fun x -> List.for_all (fun d -> List.exists (fun (c, _) -> c.path = d) emitted) (deps x)) remaining
+          List.partition
+            (fun x ->
+              List.for_all
+                (fun d -> List.exists (fun (c, _) -> c.path = d) emitted)
+                (deps x))
+            remaining
         in
         let next = match ready with x :: _ -> x | [] -> List.hd remaining in
         topo (next :: emitted) (List.filter (fun x -> x != next) remaining)
   in
-  let handles_sorted = topo [] (List.filter (fun (c, _) -> c.path <> "") per_class) in
+  let handles_sorted =
+    topo [] (List.filter (fun (c, _) -> c.path <> "") per_class)
+  in
   let normalise before (c, (methods, properties, sk)) =
     let fix = function
       | PHandle (p, n) when p = c.path -> PHandle ("", n)
       | PHandle ("", n) when c.path <> "" -> PRaw n
-      | PHandle (p, n) when List.mem p handle_paths && not (List.mem p before) -> PRaw n
+      | PHandle (p, n) when List.mem p handle_paths && not (List.mem p before)
+        ->
+          PRaw n
       | PHandle_list (p, n) when p = c.path -> PHandle_list ("", n)
       | PHandle_list ("", n) when c.path <> "" -> PRaw n
-      | PHandle_list (p, n) when List.mem p handle_paths && not (List.mem p before) -> PRaw n
+      | PHandle_list (p, n)
+        when List.mem p handle_paths && not (List.mem p before) ->
+          PRaw n
       | k -> k
     in
     ( c,
-      ( List.map (fun (m : meth) -> { m with ret = fix m.ret; params = List.map (fun (p : param) -> { p with kind = fix p.kind }) m.params }) methods,
+      ( List.map
+          (fun (m : meth) ->
+            {
+              m with
+              ret = fix m.ret;
+              params =
+                List.map
+                  (fun (p : param) -> { p with kind = fix p.kind })
+                  m.params;
+            })
+          methods,
         List.map (fun p -> { p with pkind = fix p.pkind }) properties,
         sk ) )
   in
@@ -682,8 +805,10 @@ let generate ~decls ~externals b =
         Buffer.add_string body_ml
           "let of_env env name = Js_of_ocaml.Js.Unsafe.get env \
            (Js_of_ocaml.Js.string name)\n")
-      else (
-        let before, after = item_doc ~indent:"" (Some (Printf.sprintf "[%s]." c.tsname)) in
+      else
+        let before, after =
+          item_doc ~indent:"" (Some (Printf.sprintf "[%s]." c.tsname))
+        in
         Buffer.add_string body_mli before;
         Printf.bprintf body_mli "module %s : sig\n" c.path;
         Printf.bprintf body_ml "module %s = struct\n" c.path;
@@ -694,16 +819,23 @@ let generate ~decls ~externals b =
         Buffer.add_string body_mli
           "  val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t\n";
         Buffer.add_string body_ml
-          "  let of_env env name = Js_of_ocaml.Js.Unsafe.get env (Js_of_ocaml.Js.string name)\n";
+          "  let of_env env name = Js_of_ocaml.Js.Unsafe.get env \
+           (Js_of_ocaml.Js.string name)\n";
         Printf.bprintf body_mli "end%s\n\n" after;
-        Buffer.add_string body_ml "end\n\n"))
+        Buffer.add_string body_ml "end\n\n")
     ordered;
   let entries = N.entries st in
   List.iter
     (fun (c : cls) ->
-      if c.path <> "" && List.exists (fun (e : N.entry) -> e.mname = c.path) entries then
+      if
+        c.path <> ""
+        && List.exists (fun (e : N.entry) -> e.mname = c.path) entries
+      then
         failwith
-          (Printf.sprintf "%s: submodule %s (for %s) has the name of a type: choose another in \"handles\"" modname c.path c.tsname))
+          (Printf.sprintf
+             "%s: submodule %s (for %s) has the name of a type: choose another \
+              in \"handles\""
+             modname c.path c.tsname))
     classes;
   let skipped =
     List.concat_map
@@ -712,7 +844,8 @@ let generate ~decls ~externals b =
       per_class
   in
   (* A plain comment, which odoc leaves out of the documentation. *)
-  Buffer.add_string mli "(* Generated by cloudflare-gen-workers; do not edit. *)\n\n";
+  Buffer.add_string mli
+    "(* Generated by cloudflare-gen-workers; do not edit. *)\n\n";
   Printf.bprintf mli "(** %s%s *)\n\n"
     (String.trim (Option.value (str "title" b) ~default:main))
     (match skipped with
@@ -721,7 +854,10 @@ let generate ~decls ~externals b =
         "\n\n    Not generated:\n    {ul\n"
         ^ String.concat ""
             (List.map
-               (fun (n, r) -> Printf.sprintf "     {- %s: %s.}\n" (Markdown_odoc.code_span n) r)
+               (fun (n, r) ->
+                 Printf.sprintf "     {- %s: %s.}\n"
+                   (Markdown_odoc.code_span n)
+                   r)
                l)
         ^ "    }");
   Buffer.add_string ml
@@ -732,8 +868,11 @@ let generate ~decls ~externals b =
   Buffer.add_buffer mli body_mli;
   Buffer.add_buffer ml body_ml;
   let report =
-    Printf.sprintf "%s: %d types, %d methods and properties, %d not generated" modname (List.length entries)
-      (List.fold_left (fun acc (_, (m, p, _)) -> acc + List.length m + List.length p) 0 per_class)
+    Printf.sprintf "%s: %d types, %d methods and properties, %d not generated"
+      modname (List.length entries)
+      (List.fold_left
+         (fun acc (_, (m, p, _)) -> acc + List.length m + List.length p)
+         0 per_class)
       (List.length skipped)
   in
   (modname, Buffer.contents mli, Buffer.contents ml, report)

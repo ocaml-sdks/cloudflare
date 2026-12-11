@@ -54,8 +54,12 @@ module State = struct
   let wait_until t f = S.wait_until t (to_lwt f)
   let container = S.container
 
-  let block_concurrency_while t f = await (S.block_concurrency_while t (fun () -> to_lwt f))
-  let init t f = ignore (S.block_concurrency_while t (fun () -> to_lwt f) : unit Lwt.t)
+  let block_concurrency_while t f =
+    await (S.block_concurrency_while t (fun () -> to_lwt f))
+
+  let init t f =
+    ignore (S.block_concurrency_while t (fun () -> to_lwt f) : unit Lwt.t)
+
   let accept_websocket = S.accept_websocket
   let websockets = S.websockets
   let tags = S.tags
@@ -67,17 +71,21 @@ type websocket_handlers = D.websocket_handlers
 
 let websocket_handlers ?close ?error message =
   let lift2 f a b = to_lwt (fun () -> f a b) in
-  D.websocket_handlers ?close:(Option.map lift2 close) ?error:(Option.map lift2 error) (lift2 message)
+  D.websocket_handlers ?close:(Option.map lift2 close)
+    ?error:(Option.map lift2 error) (lift2 message)
 
 type rpc = D.rpc
 
 let implement m f = D.implement m (fun x -> to_lwt (fun () -> f x))
-let implement_js name f = D.implement_js name (fun args -> to_lwt (fun () -> f args))
+
+let implement_js name f =
+  D.implement_js name (fun args -> to_lwt (fun () -> f args))
 
 type instance = D.instance
 
 let instance ?fetch ?alarm ?websocket ?methods () =
   let lift f x = to_lwt (fun () -> f x) in
-  D.instance ?fetch:(Option.map lift fetch) ?alarm:(Option.map lift alarm) ?websocket ?methods ()
+  D.instance ?fetch:(Option.map lift fetch) ?alarm:(Option.map lift alarm)
+    ?websocket ?methods ()
 
 let define = D.define

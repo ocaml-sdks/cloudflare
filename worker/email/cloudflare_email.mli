@@ -21,19 +21,26 @@
     OCaml list. To send email, use a [send_email] binding,
     [Cloudflare_worker_bindings.Send_email]. *)
 
-val handle : (Cloudflare_worker_bindings.Incoming_email.t -> Cloudflare_worker.env -> Cloudflare_worker.ctx -> unit Lwt.t) -> unit
+val handle :
+  (Cloudflare_worker_bindings.Incoming_email.t ->
+  Cloudflare_worker.env ->
+  Cloudflare_worker.ctx ->
+  unit Lwt.t) ->
+  unit
 (** [handle f] registers [f] as the Worker's [email] handler, which gets
     each message, the environment and the context. Call it during
     initialisation, before [Cloudflare_worker.run]; it raises
     [Invalid_argument] after. When an exception escapes [f], it is logged,
     and the delivery fails. *)
 
-val header : Cloudflare_worker_bindings.Incoming_email.t -> string -> string option
+val header :
+  Cloudflare_worker_bindings.Incoming_email.t -> string -> string option
 (** [header msg name] is the value of the header [name], whose case does
     not matter, or [None] if there is none. Several headers of that name
     are joined with commas. *)
 
-val headers : Cloudflare_worker_bindings.Incoming_email.t -> (string * string) list
+val headers :
+  Cloudflare_worker_bindings.Incoming_email.t -> (string * string) list
 (** All the headers, with their names in lowercase. *)
 
 val raw_string : Cloudflare_worker_bindings.Incoming_email.t -> string Lwt.t

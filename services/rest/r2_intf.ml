@@ -38,7 +38,10 @@ module type S = sig
   (** [get_op bucket key] reads the object [key], whose content is the
       response body. A missing object is an [Api] error with status 404. *)
 
-  val put_op : t -> string -> Cloudflare_api_r2.Objects.R2_put_object_result.t Cloudflare_runtime.op
+  val put_op :
+    t ->
+    string ->
+    Cloudflare_api_r2.Objects.R2_put_object_result.t Cloudflare_runtime.op
   (** [put_op bucket key] stores the object [key], from the body that the
       runner's [upload] sends. Its own body is empty. *)
 
@@ -46,7 +49,11 @@ module type S = sig
   (** [info_of_headers key headers] is what the headers of a response to
       {!get_op} say of the object [key]. *)
 
-  val delete_op : t -> string -> Cloudflare_api_r2.Objects.R2_delete_object_result.t option Cloudflare_runtime.op
+  val delete_op :
+    t ->
+    string ->
+    Cloudflare_api_r2.Objects.R2_delete_object_result.t option
+    Cloudflare_runtime.op
   (** [delete_op bucket key] deletes the object [key], as {!delete} does.
       A missing object is an [Api] error with status 404. *)
 end

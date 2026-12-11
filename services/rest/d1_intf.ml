@@ -42,7 +42,9 @@ module type S = sig
       first row. *)
 
   val batch_op :
-    t -> (string * Cloudflare_d1.param list) list -> (unit list * Cloudflare_d1.meta) list Cloudflare_runtime.op
+    t ->
+    (string * Cloudflare_d1.param list) list ->
+    (unit list * Cloudflare_d1.meta) list Cloudflare_runtime.op
   (** [batch_op db statements] runs the statements in one transaction, as
       {!batch} does, and ignores their rows. *)
 end

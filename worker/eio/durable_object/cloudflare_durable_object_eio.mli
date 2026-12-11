@@ -84,7 +84,8 @@ module Stub : sig
       its result. An exception raised by the method raises
       [Cloudflare_runtime.Error (Runtime msg)], with its message. *)
 
-  val call_js : t -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any
+  val call_js :
+    t -> string -> Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any
   (** [call_js stub name args] calls the method [name], with JavaScript
       arguments and result, such as a method of an object written in
       JavaScript. *)
@@ -177,7 +178,8 @@ module State : sig
       function of {!define}, which runs outside any fiber, to load the
       object's state for instance. *)
 
-  val accept_websocket : ?tags:string list -> t -> Cloudflare_worker.Websocket.t -> unit
+  val accept_websocket :
+    ?tags:string list -> t -> Cloudflare_worker.Websocket.t -> unit
   (** [accept_websocket state ws] accepts the hibernatable WebSocket [ws],
       whose events go to the [websocket] handlers of {!val-instance}, as
       {!Cloudflare_durable_object.State.accept_websocket} explains. *)
@@ -195,7 +197,10 @@ module State : sig
       the object up, for pings for instance. [None] stops it. *)
 end
 
-type alarm_info = Cloudflare_durable_object.alarm_info = { retry_count : int; is_retry : bool }
+type alarm_info = Cloudflare_durable_object.alarm_info = {
+  retry_count : int;
+  is_retry : bool;
+}
 (** What the [alarm] handler is told: whether this call is a retry, after
     a failed one, and how many retries came before. *)
 
@@ -203,7 +208,10 @@ type websocket_handlers = Cloudflare_durable_object.websocket_handlers
 (** The handlers of the events of hibernatable WebSockets. *)
 
 val websocket_handlers :
-  ?close:(Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.close_event -> unit) ->
+  ?close:
+    (Cloudflare_worker.Websocket.t ->
+    Cloudflare_worker.Websocket.close_event ->
+    unit) ->
   ?error:(Cloudflare_worker.Websocket.t -> string -> unit) ->
   (Cloudflare_worker.Websocket.t -> Cloudflare_worker.Websocket.message -> unit) ->
   websocket_handlers
@@ -220,7 +228,10 @@ val implement : ('a, 'b) Method.t -> ('a -> 'b) -> rpc
 (** [implement m f] implements the method [m] with [f]. Each call runs in
     a new group of fibers. *)
 
-val implement_js : string -> (Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any) -> rpc
+val implement_js :
+  string ->
+  (Js_of_ocaml.Js.Unsafe.any array -> Js_of_ocaml.Js.Unsafe.any) ->
+  rpc
 (** [implement_js name f] implements the method [name], whose arguments
     and result are JavaScript values. *)
 

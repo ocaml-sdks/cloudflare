@@ -40,7 +40,10 @@ val create : unit -> t
     it is written; [Html] is inserted as it is. [Stream] is read from a
     stream, such as a fetched fragment, as HTML if [html] is [true], as
     text otherwise. *)
-type content = Text of string | Html of string | Stream of { stream : Cloudflare_stream.t; html : bool }
+type content =
+  | Text of string
+  | Html of string
+  | Stream of { stream : Cloudflare_stream.t; html : bool }
 
 (** The end tag of an element, which a handler given to
     {!Element.on_end_tag} receives. *)

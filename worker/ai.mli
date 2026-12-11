@@ -13,7 +13,10 @@ val of_env : Js_of_ocaml.Js.Unsafe.any -> string -> t
     environment. Nothing is checked until the first call. *)
 
 val stream_text :
-  t -> string -> Cloudflare_ai.Text_generation.input -> (string Lwt_stream.t * (unit -> unit)) Lwt.t
+  t ->
+  string ->
+  Cloudflare_ai.Text_generation.input ->
+  (string Lwt_stream.t * (unit -> unit)) Lwt.t
 (** [stream_text ai model input] runs the text generation model [model]
     and returns the text as the model produces it, chunk by chunk, so that
     it can be passed on before the model finishes. It also returns a

@@ -31,14 +31,14 @@ module type S = sig
   val account_id : t -> string
   (** The account's identifier. *)
 
-  val model_op : t -> ('a, 'b) Cloudflare_ai.Model.t -> 'a -> 'b Cloudflare_runtime.op
+  val model_op :
+    t -> ('a, 'b) Cloudflare_ai.Model.t -> 'a -> 'b Cloudflare_runtime.op
   (** [model_op ai model input] runs [model] on [input], as {!run} does. *)
 
   val text_op : t -> string -> Jsont.json -> string Cloudflare_runtime.op
   (** [text_op ai name input] runs the model [name] on [input], and returns
       the response body as it is, as {!run_bytes} does. The [stream_text]
       functions stream its response. *)
-
 
   val json_op : t -> string -> Jsont.json -> Jsont.json Cloudflare_runtime.op
   (** [json_op ai name input] runs the model [name] on [input], as

@@ -1,0 +1,10 @@
+# Generated code: gen/ formats what it writes in api/,
+# runtime/graphql/schema/ and worker/generated/; cloudflare-gen-env
+# writes the env modules of the checks and examples.
+api/**
+runtime/graphql/schema/**
+worker/generated/**
+checks/*/env.ml
+checks/*/env.mli
+examples/*/env.ml
+examples/*/env.mli

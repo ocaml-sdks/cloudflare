@@ -8,15 +8,28 @@ module Model = struct
 end
 
 let opt_mem name codec ~enc o =
-  Jsont.Object.mem name (Jsont.option codec) ~dec_absent:None ~enc_omit:Option.is_none ~enc o
+  Jsont.Object.mem name (Jsont.option codec) ~dec_absent:None
+    ~enc_omit:Option.is_none ~enc o
 
 module Text_generation = struct
   type message = { role : string; content : string }
-  type input = { messages : message list; max_tokens : int option; temperature : float option; seed : int option }
 
-  let input ?max_tokens ?temperature ?seed messages = { messages; max_tokens; temperature; seed }
+  type input = {
+    messages : message list;
+    max_tokens : int option;
+    temperature : float option;
+    seed : int option;
+  }
 
-  type usage = { prompt_tokens : float; completion_tokens : float; total_tokens : float }
+  let input ?max_tokens ?temperature ?seed messages =
+    { messages; max_tokens; temperature; seed }
+
+  type usage = {
+    prompt_tokens : float;
+    completion_tokens : float;
+    total_tokens : float;
+  }
+
   type output = { response : string; usage : usage option }
 
   let message_jsont =
@@ -26,18 +39,24 @@ module Text_generation = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let input_jsont =
-    Jsont.Object.map ~kind:"text generation input" (fun messages max_tokens temperature seed ->
+    Jsont.Object.map ~kind:"text generation input"
+      (fun messages max_tokens temperature seed ->
         { messages; max_tokens; temperature; seed })
-    |> Jsont.Object.mem "messages" (Jsont.list message_jsont) ~enc:(fun i -> i.messages)
+    |> Jsont.Object.mem "messages" (Jsont.list message_jsont) ~enc:(fun i ->
+        i.messages)
     |> opt_mem "max_tokens" Jsont.int ~enc:(fun i -> i.max_tokens)
     |> opt_mem "temperature" Jsont.number ~enc:(fun i -> i.temperature)
     |> opt_mem "seed" Jsont.int ~enc:(fun i -> i.seed)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let num name ~enc o = Jsont.Object.mem name (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0. ~enc o
+  let num name ~enc o =
+    Jsont.Object.mem name
+      (Cloudflare_runtime.lenient 0. Jsont.number)
+      ~dec_absent:0. ~enc o
 
   let usage_jsont =
-    Jsont.Object.map ~kind:"usage" (fun prompt_tokens completion_tokens total_tokens ->
+    Jsont.Object.map ~kind:"usage"
+      (fun prompt_tokens completion_tokens total_tokens ->
         { prompt_tokens; completion_tokens; total_tokens })
     |> num "prompt_tokens" ~enc:(fun u -> u.prompt_tokens)
     |> num "completion_tokens" ~enc:(fun u -> u.completion_tokens)
@@ -58,7 +77,8 @@ module Text_generation = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let output_jsont =
-    Jsont.Object.map ~kind:"text generation output" (fun response choices usage ->
+    Jsont.Object.map ~kind:"text generation output"
+      (fun response choices usage ->
         let response =
           match (response, choices) with
           | Some r, _ -> r
@@ -67,8 +87,11 @@ module Text_generation = struct
         in
         { response; usage })
     |> opt_mem "response" Jsont.string ~enc:(fun o -> Some o.response)
-    |> Jsont.Object.mem "choices" (Cloudflare_runtime.lenient [] (Jsont.list choice_jsont)) ~dec_absent:[]
-         ~enc_omit:(fun _ -> true) ~enc:(fun _ -> [])
+    |> Jsont.Object.mem "choices"
+         (Cloudflare_runtime.lenient [] (Jsont.list choice_jsont))
+         ~dec_absent:[]
+         ~enc_omit:(fun _ -> true)
+         ~enc:(fun _ -> [])
     |> opt_mem "usage" usage_jsont ~enc:(fun o -> o.usage)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -84,10 +107,15 @@ module Embeddings = struct
     |> Jsont.Object.finish
 
   let output_jsont =
-    Jsont.Object.map ~kind:"embeddings output" (fun shape data -> { shape; data })
-    |> Jsont.Object.mem "shape" (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int)) ~dec_absent:[]
+    Jsont.Object.map ~kind:"embeddings output" (fun shape data ->
+        { shape; data })
+    |> Jsont.Object.mem "shape"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.int))
+         ~dec_absent:[]
          ~enc:(fun o -> o.shape)
-    |> Jsont.Object.mem "data" (Cloudflare_runtime.lenient [] (Jsont.list (Jsont.list Jsont.number))) ~dec_absent:[]
+    |> Jsont.Object.mem "data"
+         (Cloudflare_runtime.lenient [] (Jsont.list (Jsont.list Jsont.number)))
+         ~dec_absent:[]
          ~enc:(fun o -> o.data)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -98,7 +126,12 @@ module Text_stream = struct
   let input i =
     match Jsont.Json.encode' Text_generation.input_jsont i with
     | Ok (Jsont.Object (mems, meta)) ->
-        Jsont.Object (mems @ [ Jsont.Json.mem (Jsont.Json.name "stream") (Jsont.Json.bool true) ], meta)
+        Jsont.Object
+          ( mems
+            @ [
+                Jsont.Json.mem (Jsont.Json.name "stream") (Jsont.Json.bool true);
+              ],
+            meta )
     | Ok j -> j
     | Error e -> invalid_arg (Cloudflare_runtime.json_error e)
 
@@ -108,7 +141,8 @@ module Text_stream = struct
   let parser () = { sse = Cloudflare_runtime.Sse.parser (); done_ = false }
 
   let mem k = function
-    | Jsont.Object (mems, _) -> List.find_map (fun ((n, _), v) -> if n = k then Some v else None) mems
+    | Jsont.Object (mems, _) ->
+        List.find_map (fun ((n, _), v) -> if n = k then Some v else None) mems
     | _ -> None
 
   let string = function Some (Jsont.String (s, _)) -> Some s | _ -> None
@@ -122,7 +156,8 @@ module Text_stream = struct
         | Some s -> Some s
         | None -> (
             match mem "choices" j with
-            | Some (Jsont.Array (c :: _, _)) -> string (Option.bind (mem "delta" c) (mem "content"))
+            | Some (Jsont.Array (c :: _, _)) ->
+                string (Option.bind (mem "delta" c) (mem "content"))
             | _ -> None))
 
   let texts p events =
@@ -136,8 +171,11 @@ module Text_stream = struct
            else match text e.data with Some s -> s :: out | None -> out)
          [] events)
 
-  let feed p bytes = if p.done_ then [] else texts p (Cloudflare_runtime.Sse.feed p.sse bytes)
-  let finish p = if p.done_ then [] else texts p (Cloudflare_runtime.Sse.finish p.sse)
+  let feed p bytes =
+    if p.done_ then [] else texts p (Cloudflare_runtime.Sse.feed p.sse bytes)
+
+  let finish p =
+    if p.done_ then [] else texts p (Cloudflare_runtime.Sse.finish p.sse)
 end
 
 module type S = sig

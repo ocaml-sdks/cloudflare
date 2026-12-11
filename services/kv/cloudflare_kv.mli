@@ -20,8 +20,10 @@
 
 type key = {
   name : string;  (** The key itself. *)
-  expiration : float option;  (** When the key expires, in seconds since the epoch, if it does. *)
-  metadata : Jsont.json option;  (** The metadata stored with the value, if any. *)
+  expiration : float option;
+      (** When the key expires, in seconds since the epoch, if it does. *)
+  metadata : Jsont.json option;
+      (** The metadata stored with the value, if any. *)
 }
 (** A key, as {!S.list} gives it. *)
 
@@ -49,14 +51,21 @@ module type S = sig
   val get : t -> string -> string option Io.t
   (** [get kv key] is the value of [key], or [None] if there is none. *)
 
-  val get_with_metadata : t -> string -> (string * Jsont.json option) option Io.t
+  val get_with_metadata :
+    t -> string -> (string * Jsont.json option) option Io.t
   (** [get_with_metadata kv key] is the value of [key] with its metadata,
       or [None] if there is no value. Over the REST API, the value and the
       metadata are read by two requests, so a write between them can
       mismatch them. *)
 
   val put :
-    ?expiration:float -> ?expiration_ttl:int -> ?metadata:Jsont.json -> t -> string -> string -> unit Io.t
+    ?expiration:float ->
+    ?expiration_ttl:int ->
+    ?metadata:Jsont.json ->
+    t ->
+    string ->
+    string ->
+    unit Io.t
   (** [put kv key value] stores [value] under [key], with its expiration
       and metadata, and replaces any previous value with its expiration
       and metadata.
@@ -97,12 +106,20 @@ module type Ext = sig
       decode fails with [Cloudflare_runtime.Error (Runtime msg)]. *)
 
   val put_json :
-    ?expiration:float -> ?expiration_ttl:int -> ?metadata:Jsont.json -> t -> 'a Jsont.t -> string -> 'a -> unit Io.t
+    ?expiration:float ->
+    ?expiration_ttl:int ->
+    ?metadata:Jsont.json ->
+    t ->
+    'a Jsont.t ->
+    string ->
+    'a ->
+    unit Io.t
   (** [put_json kv codec key v] stores [v] under [key], encoded as JSON
       with [codec]. The optional arguments are those of {!put}. Fails with
       [Invalid_argument] if [v] cannot be encoded. *)
 
-  val fold_keys : ?prefix:string -> t -> ('acc -> key -> 'acc Io.t) -> 'acc -> 'acc Io.t
+  val fold_keys :
+    ?prefix:string -> t -> ('acc -> key -> 'acc Io.t) -> 'acc -> 'acc Io.t
   (** [fold_keys kv f init] calls [f] on each key of [kv], or each that
       starts with [prefix], in order, and requests the pages as it goes. *)
 end

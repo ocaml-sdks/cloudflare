@@ -16,7 +16,8 @@ let () =
                       Printf.fprintf out "val d%d : unit\n(** %s *)\n\n" !n d
                     else (
                       incr attrs;
-                      Printf.fprintf out "val d%d : unit [@@ocaml.doc %S]\n\n" !n d))
+                      Printf.fprintf out "val d%d : unit [@@ocaml.doc %S]\n\n"
+                        !n d))
             | _ -> walk v)
           l
     | `List l -> List.iter walk l

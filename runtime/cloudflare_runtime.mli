@@ -96,7 +96,8 @@ end
 
 (** {1 Requests} *)
 
-val to_http : ?base_url:string -> ?user_agent:string -> auth:auth -> 'a op -> http_request
+val to_http :
+  ?base_url:string -> ?user_agent:string -> auth:auth -> 'a op -> http_request
 (** [to_http ~auth op] is the HTTP request of the operation [op], with the
     credentials [auth], as [Openapi_runner.to_http] makes it. The base URL
     is [base_url], by default Cloudflare's ({!val-base_url}). The
@@ -125,7 +126,8 @@ module Log : sig
   (** [to_stderr e] prints the event [e] on stderr, on one line that starts
       with [[cloudflare]]. *)
 
-  val from_env : ?getenv:(string -> string option) -> unit -> (event -> unit) option
+  val from_env :
+    ?getenv:(string -> string option) -> unit -> (event -> unit) option
   (** [from_env ()] is the logger that [CLOUDFLARE_LOG] asks for. With
       [debug], it prints every event on stderr ({!to_stderr}); with
       [info], only retries and failures. Otherwise, there is no logger.
@@ -147,7 +149,13 @@ module Config : sig
   end
 
   val make :
-    ?base_url:string -> ?timeout:float -> ?retry:Retry.t -> ?log:(Log.event -> unit) -> ?user_agent:string -> auth -> t
+    ?base_url:string ->
+    ?timeout:float ->
+    ?retry:Retry.t ->
+    ?log:(Log.event -> unit) ->
+    ?user_agent:string ->
+    auth ->
+    t
   (** [make auth] is the settings with the credentials [auth] and the
       values given. Without [log], the logger is the one that
       [CLOUDFLARE_LOG] asks for ({!Log.resolve}). *)
