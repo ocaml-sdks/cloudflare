@@ -191,6 +191,6 @@ module Api : API
     It retries as Cloudflare's official SDKs do: after a network error, a
     timeout, a rate limit (429), or a 408, 409 or 5xx status, whatever the
     method, [POST] included. A request that must not be performed twice,
-    such as a D1 [INSERT], needs [~idempotent:false]. A successful (2xx)
+    such as a D1 [INSERT], needs [with_idempotent false]. A successful (2xx)
     response of the GraphQL Analytics API whose error has the code
     [budget] is a rate limit too. It does not pace requests. *)

@@ -119,9 +119,10 @@ let () =
         Lwt.catch
           (fun () ->
             Lwt.map Result.ok
-              (Cloudflare_lwt.run ~retry:Cloudflare_lwt.no_retry
-                 (Cloudflare_lwt.Client.make ~base_url:("https://" ^ host)
-                    (R.Token "not-a-token"))
+              (Cloudflare_lwt.run
+                 (Cloudflare_lwt.Client.with_ ~retry:Cloudflare_lwt.no_retry
+                    (Cloudflare_lwt.Client.make ~base_url:("https://" ^ host)
+                       (R.Token "not-a-token")))
                  (Cloudflare_api_zones.list ())))
           (function
             | Cloudflare_lwt.Error e -> Lwt.return (Error e) | e -> Lwt.fail e)

@@ -44,7 +44,7 @@ Workers written in OCaml.
   reads `CLOUDFLARE_API_TOKEN`, or the legacy global key, or a user
   service key. `CLOUDFLARE_LOG=debug` logs every request, with secrets
   removed. `items` gives the items of a list as they are needed, and
-  `bound client` binds the functions to a client.
+  `Client.with_` copies a client with other settings for some calls.
 ### Analytics through GraphQL
 
 - `cloudflare-api.graphql` sends queries to the GraphQL Analytics API

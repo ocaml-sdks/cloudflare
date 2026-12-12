@@ -60,9 +60,10 @@ let main () =
     Deferred.List.iter ~how:`Sequential bad_hosts ~f:(fun host ->
         let* r =
           try_cf (fun () ->
-              Cloudflare_async.run ~retry:Cloudflare_async.no_retry
-                (Cloudflare_async.Client.make ~base_url:("https://" ^ host)
-                   (R.Token "not-a-token"))
+              Cloudflare_async.run
+                (Cloudflare_async.Client.with_ ~retry:Cloudflare_async.no_retry
+                   (Cloudflare_async.Client.make ~base_url:("https://" ^ host)
+                      (R.Token "not-a-token")))
                 (Cloudflare_api_zones.list ()))
         in
         return (Printf.printf "TLS %-26s %s\n%!" host (tls_outcome_of r)))
@@ -137,8 +138,9 @@ let main () =
   let t0 = Unix.gettimeofday () in
   let* r =
     try_cf (fun () ->
-        Cloudflare_async.upload ~timeout:2. ~length:n
-          (Cloudflare_async.Client.make auth)
+        Cloudflare_async.upload ~length:n
+          (Cloudflare_async.Client.with_ ~timeout:2.
+             (Cloudflare_async.Client.make auth))
           source
           (Objects.put ~account_id ~bucket_name:bucket ~object_key:key ~body:""
              ()))

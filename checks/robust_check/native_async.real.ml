@@ -64,13 +64,15 @@ let main () =
     let* r =
       Monitor.try_with ~extract_exn:true (fun () ->
           if via_client then
-            Cloudflare_async.run ~on_retry
-              (Cloudflare_async.Client.from_env ~getenv:(getenv base_url)
-                 ?timeout ?retry ?user_agent ())
+            Cloudflare_async.run
+              (Cloudflare_async.Client.with_ ~on_retry
+                 (Cloudflare_async.Client.from_env ~getenv:(getenv base_url)
+                    ?timeout ?retry ?user_agent ()))
               op
           else
-            Cloudflare_async.run ?timeout ?retry ~on_retry
-              (Cloudflare_async.Client.make ~base_url ?user_agent auth)
+            Cloudflare_async.run
+              (Cloudflare_async.Client.with_ ?timeout ?retry ~on_retry
+                 (Cloudflare_async.Client.make ~base_url ?user_agent auth))
               op)
     in
     let outcome =

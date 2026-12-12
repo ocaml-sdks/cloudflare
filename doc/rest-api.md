@@ -205,26 +205,33 @@ on a network error, a timeout, or HTTP 408, 409, 429 or 5xx.
 
 Cloudflare's SDKs retry every request, `POST` included, and so do the
 runners. A request that timed out may still have been performed, though,
-so a retried D1 `INSERT` or queue message could happen twice. Pass
-`~idempotent:false` where that matters. A rate-limited request (429) was
-not performed, so it is retried anyway.
+so a retried D1 `INSERT` or queue message could happen twice.
+`Cloudflare_runtime.with_idempotent false` marks an operation that must
+not be sent twice. A rate-limited request (429) was not performed, so it
+is retried anyway.
 
 ```ocaml
 let insert ~account_id ~database_id sql =
-  Cloudflare_lwt.run ~idempotent:false client
-    (Cloudflare_api_d1.query ~account_id ~database_id
-       ~body:(Single_query (Cloudflare_api_d1.Single_query.make ~sql ()))
-       ())
+  Cloudflare_lwt.run client
+    (Cloudflare_runtime.with_idempotent false
+       (Cloudflare_api_d1.query ~account_id ~database_id
+          ~body:(Single_query (Cloudflare_api_d1.Single_query.make ~sql ()))
+          ()))
 ```
 
-Every runner function takes `?timeout` (in seconds) and `?retry`.
-`Cloudflare_runtime.Retry.make` builds a retry policy, and
+A client's `?timeout` (in seconds) and `?retry` apply to all its
+requests. `Cloudflare_lwt.Client.with_` gives a copy of a client other
+ones, for some calls; the copy shares the client's pacing and
+credentials. `Cloudflare_runtime.Retry.make` builds a retry policy, and
 `Cloudflare_lwt.no_retry` turns retries off:
 
 ```ocaml
 let patient = Cloudflare_runtime.Retry.make ~max_retries:5 ~max_delay:30. ()
 
-let list_zones () = Cloudflare_lwt.all ~timeout:120. ~retry:patient client (Cloudflare_api_zones.list ())
+let list_zones () =
+  Cloudflare_lwt.all
+    (Cloudflare_lwt.Client.with_ ~timeout:120. ~retry:patient client)
+    (Cloudflare_api_zones.list ())
 ```
 
 Redirects are followed, up to 5 of them. Credentials are only sent along
@@ -295,14 +302,11 @@ To handle the events yourself, pass `~log` to `Client.make` or
 `Client.from_env`. Logs never contain request headers, so they never contain
 credentials.
 
-**Extra headers.** Every runner function takes `?headers`, added to the
-operation's own.
-
-**Bound clients.** `Cloudflare_lwt.bound client` gives a record of the
-runner's functions bound to `client`, which keep their optional
-arguments: `let cf = Cloudflare_lwt.bound client in cf.run ~timeout:10.
-op`. `List.map cf.run ops` is refused, though, and must be written
-`List.map (fun op -> cf.run op) ops`.
+**Extra headers and callbacks.** `Client.make ~headers` sends headers
+with every request of a client, on top of the operation's own, and
+`Client.with_ ~headers` with those of a copy. `Client.with_` also gives
+a copy functions called with each response (`~on_response`) and before
+each retry (`~on_retry`).
 
 ## Connections
 
@@ -311,8 +315,8 @@ How connections are reused depends on the backend:
 - The libcurl backends (`openapi-lwt-curl`, and Async's) share a pool of
   connections within a program, and send concurrent requests to the same
   host over one HTTP/2 connection. Requests that must not be sent twice
-  (with `~idempotent:false`) and streamed uploads get a connection of
-  their own.
+  (see [Retries and timeouts](#retries-and-timeouts)) and streamed
+  uploads get a connection of their own.
 - In a Worker, `fetch` manages its own connections.
 - The cohttp and Eio backends open a connection for each request.
 

@@ -19,8 +19,9 @@ let () =
     try
       ignore
         (Lwt_main.run
-           (Cloudflare_lwt.upload ~timeout:2. ~length:n
-              (Cloudflare_lwt.Client.make auth)
+           (Cloudflare_lwt.upload ~length:n
+              (Cloudflare_lwt.Client.with_ ~timeout:2.
+                 (Cloudflare_lwt.Client.make auth))
               (Lwt_stream.from_direct gen)
               (Objects.put ~account_id ~bucket_name:bucket ~object_key:key
                  ~body:"" ())));

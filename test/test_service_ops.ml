@@ -102,6 +102,7 @@ let _example kv key =
   let op =
     { (Cloudflare_kv_lwt.get_op kv key) with response = Cloudflare_runtime.Raw }
   in
-  Cloudflare_lwt.run ~retry:Cloudflare_lwt.no_retry
-    (Cloudflare_kv_lwt.client kv)
+  Cloudflare_lwt.run
+    (Cloudflare_lwt.Client.with_ ~retry:Cloudflare_lwt.no_retry
+       (Cloudflare_kv_lwt.client kv))
     op

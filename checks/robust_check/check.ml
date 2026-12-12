@@ -75,13 +75,15 @@ let run ~now ~sleep:_ ~base_url =
           Lwt.map
             (fun h -> Printf.sprintf "ok, server saw %d request(s)" h)
             (if via_client then
-               Cloudflare_lwt.run ~on_retry
-                 (Cloudflare_lwt.Client.from_env ~getenv:(getenv base_url)
-                    ?timeout ?retry ?user_agent ())
+               Cloudflare_lwt.run
+                 (Cloudflare_lwt.Client.with_ ~on_retry
+                    (Cloudflare_lwt.Client.from_env ~getenv:(getenv base_url)
+                       ?timeout ?retry ?user_agent ()))
                  op
              else
-               Cloudflare_lwt.run ?timeout ?retry ~on_retry
-                 (Cloudflare_lwt.Client.make ~base_url ?user_agent auth)
+               Cloudflare_lwt.run
+                 (Cloudflare_lwt.Client.with_ ?timeout ?retry ~on_retry
+                    (Cloudflare_lwt.Client.make ~base_url ?user_agent auth))
                  op))
         (function
           | Cloudflare_lwt.Error e ->

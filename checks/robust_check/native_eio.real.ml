@@ -68,13 +68,15 @@ let () =
       try
         Printf.sprintf "ok, server saw %d request(s)"
           (if via_client then
-             Cloudflare_eio.run ~on_retry
-               (Cloudflare_eio.Client.from_env ~getenv:(getenv base_url)
-                  ?timeout ?retry ?user_agent client)
+             Cloudflare_eio.run
+               (Cloudflare_eio.Client.with_ ~on_retry
+                  (Cloudflare_eio.Client.from_env ~getenv:(getenv base_url)
+                     ?timeout ?retry ?user_agent client))
                op
            else
-             Cloudflare_eio.run ?timeout ?retry ~on_retry
-               (Cloudflare_eio.Client.make ~base_url ?user_agent auth client)
+             Cloudflare_eio.run
+               (Cloudflare_eio.Client.with_ ?timeout ?retry ~on_retry
+                  (Cloudflare_eio.Client.make ~base_url ?user_agent auth client))
                op)
       with R.Error e -> Format.asprintf "error: %a" R.pp_error e
     in

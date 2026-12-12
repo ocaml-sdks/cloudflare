@@ -78,9 +78,10 @@ let () =
     (fun host ->
       Printf.printf "TLS %-26s %s\n%!" host
         (tls_outcome (fun () ->
-             Cloudflare_eio.run ~retry:Cloudflare_eio.no_retry
-               (Cloudflare_eio.Client.make ~base_url:("https://" ^ host)
-                  (R.Token "not-a-token") client)
+             Cloudflare_eio.run
+               (Cloudflare_eio.Client.with_ ~retry:Cloudflare_eio.no_retry
+                  (Cloudflare_eio.Client.make ~base_url:("https://" ^ host)
+                     (R.Token "not-a-token") client))
                (Cloudflare_api_zones.list ()))))
     bad_hosts;
   (* R2 streaming *)
@@ -132,8 +133,9 @@ let () =
   let r =
     try
       ignore
-        (Cloudflare_eio.upload ~timeout:2. ~length:n
-           (Cloudflare_eio.Client.make auth client)
+        (Cloudflare_eio.upload ~length:n
+           (Cloudflare_eio.Client.with_ ~timeout:2.
+              (Cloudflare_eio.Client.make auth client))
            (gen_source (generator n))
            (Objects.put ~account_id ~bucket_name:bucket ~object_key:key ~body:""
               ()));
