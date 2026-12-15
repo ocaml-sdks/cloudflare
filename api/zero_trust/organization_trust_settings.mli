@@ -71,7 +71,7 @@ module Delete_result = Get_result
 val get : account_id:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** Get Zero Trust organization trust settings.
 
-Returns the trust settings for your Zero Trust organization.
+Returns the trust settings for your Zero Trust organization. Requires the [tenant.unit.update] permission.
 
 {b Request:} [GET /accounts/{account_id}/access/organizations/trust_settings]
 
@@ -86,7 +86,7 @@ val replace :
   Replace_result.t Cloudflare_runtime.op
 (** Replace Zero Trust organization trust settings.
 
-Replaces the trust settings for your Zero Trust organization.
+Replaces the trust settings for your Zero Trust organization. Requires the [tenant.unit.update] permission.
 
 {b Request:} [PUT /accounts/{account_id}/access/organizations/trust_settings]
 
@@ -101,7 +101,7 @@ val update :
   Update_result.t Cloudflare_runtime.op
 (** Update Zero Trust organization trust settings.
 
-Updates the trust settings for your Zero Trust organization.
+Updates the trust settings for your Zero Trust organization. Requires the [tenant.unit.update] permission.
 
 {b Request:} [PATCH /accounts/{account_id}/access/organizations/trust_settings]
 
@@ -112,7 +112,7 @@ Updates the trust settings for your Zero Trust organization.
 val delete : account_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
 (** Delete Zero Trust organization trust settings.
 
-Resets the trust settings for your Zero Trust organization.
+Resets the trust settings for your Zero Trust organization. Requires the [tenant.unit.update] permission.
 
 {b Request:} [DELETE /accounts/{account_id}/access/organizations/trust_settings]
 

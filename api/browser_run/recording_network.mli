@@ -21,7 +21,7 @@ Returns network recording events for the requested target ID. Use ?format=har fo
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/recording/{session_id}/network]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
 
 {b Plans:} business, enterprise, free, pro.
 

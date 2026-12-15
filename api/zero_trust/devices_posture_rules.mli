@@ -500,11 +500,36 @@ Example: [["example.com","sample.com"]]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [system_extensions] member of {!Antivirus_input_request.t}. *)
+module Antivirus_input_request_system_extensions_item : sig
+  type t = {
+    bundle_id : string;
+        (** The bundle identifier of the system extension.
+
+Example: [com.sentinelone.network-monitoring]. *)
+    team_id : string;
+        (** The Apple Developer Team ID that signed the system extension.
+
+Example: [4AYE5J54KN]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : bundle_id:string -> team_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** An alternative of {!Input.t}. *)
 module Antivirus_input_request : sig
   type t = {
+    system_extensions :
+      Antivirus_input_request_system_extensions_item.t list option;
+        (** System extensions that count as antivirus software. The check passes if any listed system extension is activated and enabled. macOS only, and required when the rule matches the [mac] platform.
+
+Example: [[{"bundle_id":"com.sentinelone.network-monitoring","team_id":"4AYE5J54KN"}]]. *)
     update_window_days : float option;
-        (** Number of days that the antivirus should be updated within.
+        (** Number of days that the antivirus should be updated within. Windows only.
 
 Example: [7]. *)
   }
@@ -512,7 +537,11 @@ Example: [7]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?update_window_days:float -> unit -> t
+  val make :
+    ?system_extensions:Antivirus_input_request_system_extensions_item.t list ->
+    ?update_window_days:float ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

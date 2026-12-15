@@ -16,11 +16,11 @@ module Local_uploads_configuration = struct
   let make ?enabled () = { enabled }
 end
 
-module Update_body = struct
+module Replace_body = struct
   type t = { enabled : bool }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun enabled -> { enabled })
+    Jsont.Object.map ~kind:"Replace_body" (fun enabled -> { enabled })
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -44,7 +44,7 @@ let get ~account_id ~bucket_name () =
          (Cloudflare_runtime.result_jsont Local_uploads_configuration.jsont))
     ()
 
-let update ~account_id ~bucket_name ~body () =
+let replace ~account_id ~bucket_name ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -55,7 +55,7 @@ let update ~account_id ~bucket_name ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id bucket_name);
            "/local-uploads";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Jsont.json))
     ()

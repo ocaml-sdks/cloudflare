@@ -249,33 +249,6 @@ Example: [MyDurableObject]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Agents observability settings for the Worker. *)
-module Observability_2_agents : sig
-  type t = {
-    enabled : bool option;
-        (** Whether Agents observability is enabled for the Worker.
-
-Example: [true]. *)
-    head_sampling_rate : float option option;
-        (** The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
-
-Example: [0.1].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with head_sampling_rate = Some None }]. *)
-    persist : bool option;
-        (** Whether Agents observability data is persisted for the Worker.
-
-Example: [true]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Real-time Issues settings for the Worker. *)
 module Observability_2_issues : sig
   type t = {
@@ -395,10 +368,6 @@ end
 (** Observability settings for the Worker. *)
 module Observability_2 : sig
   type t = {
-    agents : Observability_2_agents.t option option;
-        (** Agents observability settings for the Worker.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agents = Some None }]. *)
     enabled : bool;
         (** Whether observability is enabled for the Worker.
 
@@ -431,7 +400,6 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Observability_2_agents.t ->
     enabled:bool ->
     ?head_sampling_rate:float ->
     ?issues:Observability_2_issues.t ->
@@ -2732,7 +2700,7 @@ Sent as [multipart/form-data]: one part per field, named after it (unless stated
 module Update_multipart_body : sig
   type t = {
     files : Cloudflare_runtime.Multipart.file list;
-        (** File parts, one per file, each named by its filename (or [files] if it has none). Give each file the filename that references it.
+        (** File parts, one per file, all named [files].
 
 An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as [main_module] or [body_part] by filename.<br/>Possible Content-Type(s) are: [application/javascript+module], [text/javascript+module], [application/javascript], [text/javascript], [text/x-python], [text/x-python-requirement], [application/wasm], [text/plain], [application/octet-stream], [application/source-map]. *)
     metadata : Update_multipart_body_metadata.t;

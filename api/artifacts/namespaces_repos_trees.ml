@@ -25,28 +25,150 @@ module Get_item_type = struct
     Jsont.map ~kind:"Get_item_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Get_item = struct
+module List_result_entries_item = struct
   type t = {
     hash : string;
     mode : string;
     name : string;
+    path : string;
+    size : int64 option;
     type_ : Get_item_type.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_item" (fun hash mode name type_ ->
-        { hash; mode; name; type_ })
+    Jsont.Object.map ~kind:"List_result_entries_item"
+      (fun hash mode name path size type_ ->
+        { hash; mode; name; path; size; type_ })
     |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "size" (Jsont.option Cloudflare_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.size)
     |> Jsont.Object.mem "type" Get_item_type.jsont ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~hash ~mode ~name ~type_ () = { hash; mode; name; type_ }
+  let make ~hash ~mode ~name ~path ?size ~type_ () =
+    { hash; mode; name; path; size; type_ }
 end
+
+module List_result = struct
+  type t = {
+    entries : List_result_entries_item.t list;
+    incomplete : bool option;
+    path : string;
+    tree_hash : string;
+    truncated : bool;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_result"
+      (fun entries incomplete path tree_hash truncated ->
+        { entries; incomplete; path; tree_hash; truncated })
+    |> Jsont.Object.mem "entries"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list List_result_entries_item.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.entries)
+    |> Jsont.Object.mem "incomplete" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.incomplete)
+    |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "tree_hash" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.tree_hash)
+    |> Jsont.Object.mem "truncated"
+         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.truncated)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~entries ?incomplete ~path ~tree_hash ~truncated () =
+    { entries; incomplete; path; tree_hash; truncated }
+end
+
+module List_recursive = struct
+  type t = True | False | M1 | M0 | Other of string
+
+  let of_string = function
+    | "true" -> True
+    | "false" -> False
+    | "1" -> M1
+    | "0" -> M0
+    | s -> Other s
+
+  let to_string = function
+    | True -> "true"
+    | False -> "false"
+    | M1 -> "1"
+    | M0 -> "0"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_recursive" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Get_item = struct
+  type t = {
+    hash : string;
+    mode : string;
+    name : string;
+    size : int64 option;
+    type_ : Get_item_type.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Get_item" (fun hash mode name size type_ ->
+        { hash; mode; name; size; type_ })
+    |> Jsont.Object.mem "hash" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.hash)
+    |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "size" (Jsont.option Cloudflare_runtime.int64)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.mem "type" Get_item_type.jsont ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hash ~mode ~name ?size ~type_ () = { hash; mode; name; size; type_ }
+end
+
+let list ~account_id ~namespace ~name ?ref ?path ?recursive ?limit ?max_depth
+    ?cursor () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/artifacts/namespaces/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id namespace);
+           "/repos/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
+           "/tree";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "ref" Stdlib.Fun.id ref;
+           Cloudflare_runtime.Query.opt "path" Stdlib.Fun.id path;
+           Cloudflare_runtime.Query.opt "recursive" List_recursive.to_string
+             recursive;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "max_depth" Stdlib.string_of_int
+             max_depth;
+           Cloudflare_runtime.Query.opt "cursor" Stdlib.Fun.id cursor;
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont List_result.jsont))
+    ()
 
 let get ~account_id ~namespace ~name ~hash () =
   Cloudflare_runtime.make ~meth:`GET

@@ -110,6 +110,7 @@ module Account = struct
       Account_enterprise_provisioning_status.t option;
     id : string;
     name : string option;
+    parent_organization_id : string option;
     provisioning_mode : string option;
     settings : Account_settings.t;
     tags : string Cloudflare_runtime.String_map.t option;
@@ -123,6 +124,7 @@ module Account = struct
         enterprise_provisioning_status
         id
         name
+        parent_organization_id
         provisioning_mode
         settings
         tags
@@ -133,6 +135,7 @@ module Account = struct
           enterprise_provisioning_status;
           id;
           name;
+          parent_organization_id;
           provisioning_mode;
           settings;
           tags;
@@ -150,6 +153,9 @@ module Account = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "parent_organization_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parent_organization_id)
     |> Jsont.Object.mem "provisioning_mode" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.provisioning_mode)
@@ -163,12 +169,13 @@ module Account = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?created_on ?enterprise_provisioning_status ~id ?name
-      ?provisioning_mode ~settings ?tags ~type_ () =
+      ?parent_organization_id ?provisioning_mode ~settings ?tags ~type_ () =
     {
       created_on;
       enterprise_provisioning_status;
       id;
       name;
+      parent_organization_id;
       provisioning_mode;
       settings;
       tags;
@@ -274,6 +281,7 @@ module List_item = struct
                    "enterprise_provisioning_status";
                    "id";
                    "name";
+                   "parent_organization_id";
                    "provisioning_mode";
                    "settings";
                    "tags";
@@ -341,7 +349,7 @@ end
 let list ~organization_id ?account_pubname ?account_pubname_starts_with
     ?account_pubname_ends_with ?account_pubname_contains ?name ?name_starts_with
     ?name_ends_with ?name_contains ?status ?order_by ?direction ?include_tags
-    ?include_total ?page_token ?page_size ?accept () =
+    ?include_total ?include_descendants ?page_token ?page_size ?accept () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -376,6 +384,8 @@ let list ~organization_id ?account_pubname ?account_pubname_starts_with
              include_tags;
            Cloudflare_runtime.Query.opt "include_total" Stdlib.string_of_bool
              include_total;
+           Cloudflare_runtime.Query.opt "include_descendants"
+             Stdlib.string_of_bool include_descendants;
            Cloudflare_runtime.Query.opt "page_token" Stdlib.Fun.id page_token;
            Cloudflare_runtime.Query.opt "page_size" Stdlib.string_of_int
              page_size;

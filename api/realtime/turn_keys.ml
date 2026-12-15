@@ -84,7 +84,7 @@ let list ~account_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/turn_keys";
+           "/realtime/turn_keys";
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -99,7 +99,7 @@ let create ~account_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/turn_keys";
+           "/realtime/turn_keys";
          ])
     ~body:(Cloudflare_runtime.Json_body (Turn_key_editable_fields.jsont, body))
     ~response:
@@ -114,7 +114,7 @@ let get ~account_id ~key_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/turn_keys/";
+           "/realtime/turn_keys/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id key_id);
          ])
     ~response:
@@ -129,7 +129,7 @@ let update ~account_id ~key_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/turn_keys/";
+           "/realtime/turn_keys/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id key_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Turn_key_editable_fields.jsont, body))
@@ -145,10 +145,14 @@ let delete ~account_id ~key_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/turn_keys/";
+           "/realtime/turn_keys/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id key_id);
          ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Turn_key_object.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Legacy = Turn_keys_legacy

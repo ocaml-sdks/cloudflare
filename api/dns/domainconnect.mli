@@ -4,79 +4,9 @@
 
 (** {1 Types} *)
 
-(** Request body of {!val-post_verify}. *)
-module Post_data : sig
-  type t = {
-    domain : string option;
-    hash : string option;
-    sig_ : string option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?domain:string -> ?hash:string -> ?sig_:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Response of {!val-post_verify}. *)
-module Http_status : sig
-  type t = { status : string option  (** Example: [verified]. *) }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?status:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [template_spec] member of {!Needed_by_stratus.t}. *)
-module Template_spec : sig
-  type t = {
-    account_tags : string list option;
-    proxied : bool option;
-    status : int option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?account_tags:string list -> ?proxied:bool -> ?status:int -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Response of {!val-get_provider_configuration}. *)
-module Needed_by_stratus : sig
-  type t = {
-    logo : string option;
-    template : Jsont.json option;
-    template_spec : Template_spec.t option;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?logo:string ->
-    ?template:Jsont.json ->
-    ?template_spec:Template_spec.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
-
-val post_verify :
-  body:Post_data.t -> unit -> Http_status.t Cloudflare_runtime.op
-(** Request domain connect validation.
-
-Validates a Domain Connect signed request using DNS TXT public keys.
-
-{b Request:} [POST /v1/verify] *)
 
 val get_provider_template :
   provider:string ->
@@ -88,7 +18,7 @@ val get_provider_template :
 
 Providers are the external parties that are configured to interact with Cloudflare.
 
-{b Request:} [GET /v2/domainTemplates/providers/{provider}/services/{service}]
+{b Request:} [GET /dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}]
 
 @param provider Provider name.
 
@@ -96,30 +26,12 @@ Providers are the external parties that are configured to interact with Cloudfla
 
 @param dump Dump raw template. *)
 
-val get_provider_configuration :
-  provider:string ->
-  service:string ->
-  account:string ->
-  unit ->
-  Needed_by_stratus.t Cloudflare_runtime.op
-(** Serve a provider configuration.
-
-Provides Stratus with extra information about domain connect provider(s).
-
-{b Request:} [GET /v2/provconf/{provider}/{service}/{account}]
-
-@param provider Provider ID.
-
-@param service Service ID.
-
-@param account Account ID. *)
-
 val get_domain_settings :
   domain:string -> unit -> Jsont.json Cloudflare_runtime.op
 (** Provide settings if domain is served by Cloudflare.
 
 Checks whether a domain is in Quicksilver and returns its settings.
 
-{b Request:} [GET /v2/{domain}/settings]
+{b Request:} [GET /dns/domainconnect/v2/{domain}/settings]
 
 @param domain Domain name. *)

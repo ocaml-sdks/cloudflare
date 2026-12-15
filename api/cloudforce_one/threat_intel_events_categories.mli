@@ -110,11 +110,11 @@ end
 module Replace_response = Create_response
 (** Response of {!val-replace}. *)
 
-module Update_body = Replace_body
-(** Request body of {!val-update}. *)
+module Edit_body = Replace_body
+(** Request body of {!val-edit}. *)
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -200,12 +200,12 @@ Updates the given fields of an event category and leaves the other fields unchan
 
 @param category_id Category UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   category_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update an event category.
 
 Updates the given fields of an event category and leaves the other fields unchanged.

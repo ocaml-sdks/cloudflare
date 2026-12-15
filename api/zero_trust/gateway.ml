@@ -70,5 +70,6 @@ module Locations = Gateway_locations
 module Logging = Gateway_logging
 module Operations = Gateway_operations
 module Pacfiles = Gateway_pacfiles
+module Profiles = Gateway_profiles
 module Proxy_endpoints = Gateway_proxy_endpoints
 module Rules = Gateway_rules

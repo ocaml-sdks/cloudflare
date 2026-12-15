@@ -249,7 +249,7 @@ Refreshes the expiration of a service token.
 
 {b Request:} [POST /accounts/{account_id}/access/service_tokens/{service_token_id}/refresh]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Service Token Admin, Access: Service Tokens Write, Zero Trust Write.
+{b Accepted API token permissions} (at least one required){b :} Access: Service Tokens Write, Zero Trust Write.
 
 @param account_id Identifier.
 
@@ -266,6 +266,8 @@ val rotate :
 Generates a new Client Secret for a service token and revokes the old one.
 
 {b Request:} [POST /accounts/{account_id}/access/service_tokens/{service_token_id}/rotate]
+
+{b Accepted API token permissions} (at least one required){b :} Access: Service Tokens Write, Zero Trust Write.
 
 @param account_id Identifier.
 

@@ -466,6 +466,23 @@ module List_item_retrieval_options = struct
   let make ?boost_by ?keyword_match_mode () = { boost_by; keyword_match_mode }
 end
 
+module List_item_search_for_agents = struct
+  type t = { hostname : string; zone_id : string; zone_name : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_item_search_for_agents"
+      (fun hostname zone_id zone_name -> { hostname; zone_id; zone_name })
+    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
+    |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
+    |> Jsont.Object.mem "zone_name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostname ~zone_id ~zone_name () = { hostname; zone_id; zone_name }
+end
+
 module List_item_source_params_d1 = struct
   type t = { query : string option; template : string option }
 
@@ -839,6 +856,7 @@ module List_item = struct
     rewrite_model : string option;
     rewrite_query : bool;
     score_threshold : float option;
+    search_for_agents : List_item_search_for_agents.t option;
     source : string option;
     source_params : List_item_source_params.t option;
     status : string;
@@ -889,6 +907,7 @@ module List_item = struct
         rewrite_model
         rewrite_query
         score_threshold
+        search_for_agents
         source
         source_params
         status
@@ -936,6 +955,7 @@ module List_item = struct
           rewrite_model;
           rewrite_query;
           score_threshold;
+          search_for_agents;
           source;
           source_params;
           status;
@@ -1035,6 +1055,10 @@ module List_item = struct
          ~enc:(fun (r : t) -> r.rewrite_query)
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.score_threshold)
+    |> Jsont.Object.mem "search_for_agents"
+         (Jsont.option List_item_search_for_agents.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.search_for_agents)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "source_params"
@@ -1072,10 +1096,11 @@ module List_item = struct
       ~hybrid_search_enabled ~id ~index_method ?indexing_options ?last_activity
       ?max_num_results ?metadata ?modified_at ?modified_by ~namespace ~paused
       ?public_endpoint_id ?public_endpoint_params ~reranking ?reranking_model
-      ?retrieval_options ?rewrite_model ~rewrite_query ?score_threshold ?source
-      ?source_params ~status ~summarization ?summarization_model ~sync_interval
-      ?system_prompt_ai_search ?system_prompt_index_summarization
-      ?system_prompt_rewrite_query ?token_id ?type_ () =
+      ?retrieval_options ?rewrite_model ~rewrite_query ?score_threshold
+      ?search_for_agents ?source ?source_params ~status ~summarization
+      ?summarization_model ~sync_interval ?system_prompt_ai_search
+      ?system_prompt_index_summarization ?system_prompt_rewrite_query ?token_id
+      ?type_ () =
     {
       ai_gateway_id;
       ai_search_model;
@@ -1111,6 +1136,7 @@ module List_item = struct
       rewrite_model;
       rewrite_query;
       score_threshold;
+      search_for_agents;
       source;
       source_params;
       status;
@@ -1320,11 +1346,29 @@ module Create_body_public_endpoint_params_mcp = struct
   let make ?description ?disabled () = { description; disabled }
 end
 
+module Create_body_public_endpoint_params_rate_limit_technique = struct
+  type t = Fixed | Sliding | Other of string
+
+  let of_string = function
+    | "fixed" -> Fixed
+    | "sliding" -> Sliding
+    | s -> Other s
+
+  let to_string = function
+    | Fixed -> "fixed"
+    | Sliding -> "sliding"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_public_endpoint_params_rate_limit_technique"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Create_body_public_endpoint_params_rate_limit = struct
   type t = {
     period_ms : int option;
     requests : int option;
-    technique : List_item_public_endpoint_params_rate_limit_technique.t option;
+    technique : Create_body_public_endpoint_params_rate_limit_technique.t option;
   }
 
   let jsont =
@@ -1338,7 +1382,7 @@ module Create_body_public_endpoint_params_rate_limit = struct
          ~enc:(fun (r : t) -> r.requests)
     |> Jsont.Object.mem "technique"
          (Jsont.option
-            List_item_public_endpoint_params_rate_limit_technique.jsont)
+            Create_body_public_endpoint_params_rate_limit_technique.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.technique)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -1520,6 +1564,23 @@ module Create_body_retrieval_options = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?boost_by ?keyword_match_mode () = { boost_by; keyword_match_mode }
+end
+
+module Create_body_search_for_agents = struct
+  type t = { hostname : string; zone_id : string; zone_name : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_search_for_agents"
+      (fun hostname zone_id zone_name -> { hostname; zone_id; zone_name })
+    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
+    |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
+    |> Jsont.Object.mem "zone_name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostname ~zone_id ~zone_name () = { hostname; zone_id; zone_name }
 end
 
 module Create_body_source_params_d1_template = struct
@@ -1913,6 +1974,7 @@ module Create_body = struct
     rewrite_model : string option option;
     rewrite_query : bool option;
     score_threshold : float option;
+    search_for_agents : Create_body_search_for_agents.t option option;
     source : string option option;
     source_params : Create_body_source_params.t option option;
     sync_interval : float option;
@@ -1947,6 +2009,7 @@ module Create_body = struct
         rewrite_model
         rewrite_query
         score_threshold
+        search_for_agents
         source
         source_params
         sync_interval
@@ -1978,6 +2041,7 @@ module Create_body = struct
           rewrite_model;
           rewrite_query;
           score_threshold;
+          search_for_agents;
           source;
           source_params;
           sync_interval;
@@ -2067,6 +2131,10 @@ module Create_body = struct
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score_threshold)
+    |> Jsont.Object.mem "search_for_agents"
+         (Cloudflare_runtime.nullable Create_body_search_for_agents.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search_for_agents)
     |> Jsont.Object.mem "source" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
@@ -2091,8 +2159,8 @@ module Create_body = struct
       ?fusion_method ?hybrid_search_enabled ~id ?index_method ?indexing_options
       ?max_num_results ?metadata ?public_endpoint_params ?reranking
       ?reranking_model ?retrieval_options ?rewrite_model ?rewrite_query
-      ?score_threshold ?source ?source_params ?sync_interval ?token_id ?type_ ()
-      =
+      ?score_threshold ?search_for_agents ?source ?source_params ?sync_interval
+      ?token_id ?type_ () =
     {
       ai_gateway_id = Stdlib.Option.map Stdlib.Option.some ai_gateway_id;
       ai_search_model = Stdlib.Option.map Stdlib.Option.some ai_search_model;
@@ -2118,12 +2186,30 @@ module Create_body = struct
       rewrite_model = Stdlib.Option.map Stdlib.Option.some rewrite_model;
       rewrite_query;
       score_threshold;
+      search_for_agents = Stdlib.Option.map Stdlib.Option.some search_for_agents;
       source = Stdlib.Option.map Stdlib.Option.some source;
       source_params = Stdlib.Option.map Stdlib.Option.some source_params;
       sync_interval;
       token_id;
       type_ = Stdlib.Option.map Stdlib.Option.some type_;
     }
+end
+
+module Create_result_search_for_agents = struct
+  type t = { hostname : string; zone_id : string; zone_name : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_result_search_for_agents"
+      (fun hostname zone_id zone_name -> { hostname; zone_id; zone_name })
+    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
+    |> Jsont.Object.mem "zone_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_id)
+    |> Jsont.Object.mem "zone_name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.zone_name)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~hostname ~zone_id ~zone_name () = { hostname; zone_id; zone_name }
 end
 
 module Create_result = struct
@@ -2161,6 +2247,7 @@ module Create_result = struct
     rewrite_model : string option;
     rewrite_query : bool option;
     score_threshold : float option;
+    search_for_agents : Create_result_search_for_agents.t option;
     source : string option;
     source_params : Create_body_source_params.t option;
     status : string option;
@@ -2205,6 +2292,7 @@ module Create_result = struct
         rewrite_model
         rewrite_query
         score_threshold
+        search_for_agents
         source
         source_params
         status
@@ -2246,6 +2334,7 @@ module Create_result = struct
           rewrite_model;
           rewrite_query;
           score_threshold;
+          search_for_agents;
           source;
           source_params;
           status;
@@ -2361,6 +2450,10 @@ module Create_result = struct
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score_threshold)
+    |> Jsont.Object.mem "search_for_agents"
+         (Jsont.option Create_result_search_for_agents.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
+           r.search_for_agents)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
@@ -2388,8 +2481,9 @@ module Create_result = struct
       ?hybrid_search_enabled ~id ?index_method ?indexing_options ?last_activity
       ?max_num_results ?metadata ?modified_at ?modified_by ?namespace ?paused
       ?public_endpoint_id ?public_endpoint_params ?reranking ?reranking_model
-      ?retrieval_options ?rewrite_model ?rewrite_query ?score_threshold ?source
-      ?source_params ?status ?sync_interval ?token_id ?type_ () =
+      ?retrieval_options ?rewrite_model ?rewrite_query ?score_threshold
+      ?search_for_agents ?source ?source_params ?status ?sync_interval ?token_id
+      ?type_ () =
     {
       ai_gateway_id;
       ai_search_model;
@@ -2424,6 +2518,7 @@ module Create_result = struct
       rewrite_model;
       rewrite_query;
       score_threshold;
+      search_for_agents;
       source;
       source_params;
       status;
@@ -2552,6 +2647,7 @@ module Update_body = struct
     rewrite_model : string option option;
     rewrite_query : bool option;
     score_threshold : float option;
+    search_for_agents : Create_body_search_for_agents.t option option;
     source : string option option;
     source_params : Update_body_source_params.t option option;
     summarization : bool option;
@@ -2589,6 +2685,7 @@ module Update_body = struct
         rewrite_model
         rewrite_query
         score_threshold
+        search_for_agents
         source
         source_params
         summarization
@@ -2623,6 +2720,7 @@ module Update_body = struct
           rewrite_model;
           rewrite_query;
           score_threshold;
+          search_for_agents;
           source;
           source_params;
           summarization;
@@ -2714,6 +2812,10 @@ module Update_body = struct
     |> Jsont.Object.mem "score_threshold" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.score_threshold)
+    |> Jsont.Object.mem "search_for_agents"
+         (Cloudflare_runtime.nullable Create_body_search_for_agents.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.search_for_agents)
     |> Jsont.Object.mem "source" (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.source)
@@ -2752,10 +2854,11 @@ module Update_body = struct
       ?chunk ?chunk_overlap ?chunk_size ?custom_metadata ?embedding_model
       ?fusion_method ?index_method ?indexing_options ?max_num_results ?metadata
       ?paused ?public_endpoint_params ?reranking ?reranking_model
-      ?retrieval_options ?rewrite_model ?rewrite_query ?score_threshold ?source
-      ?source_params ?summarization ?summarization_model ?sync_interval
-      ?system_prompt_ai_search ?system_prompt_index_summarization
-      ?system_prompt_rewrite_query ?token_id () =
+      ?retrieval_options ?rewrite_model ?rewrite_query ?score_threshold
+      ?search_for_agents ?source ?source_params ?summarization
+      ?summarization_model ?sync_interval ?system_prompt_ai_search
+      ?system_prompt_index_summarization ?system_prompt_rewrite_query ?token_id
+      () =
     {
       ai_gateway_id = Stdlib.Option.map Stdlib.Option.some ai_gateway_id;
       ai_search_model = Stdlib.Option.map Stdlib.Option.some ai_search_model;
@@ -2780,6 +2883,7 @@ module Update_body = struct
       rewrite_model = Stdlib.Option.map Stdlib.Option.some rewrite_model;
       rewrite_query;
       score_threshold;
+      search_for_agents = Stdlib.Option.map Stdlib.Option.some search_for_agents;
       source = Stdlib.Option.map Stdlib.Option.some source;
       source_params = Stdlib.Option.map Stdlib.Option.some source_params;
       summarization;

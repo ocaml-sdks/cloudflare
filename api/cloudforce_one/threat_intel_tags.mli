@@ -83,8 +83,8 @@ module Create_response_motive_annotated : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [tlp] member of {!Create_body_aliases_item.t}. *)
-module Create_body_aliases_item_tlp : sig
+(** Type of the [tlp] member of {!Edit_body_aliases_item.t}. *)
+module Edit_body_aliases_item_tlp : sig
   type t =
     | Red
     | Amber
@@ -106,13 +106,13 @@ module Create_body_aliases_item_tlp : sig
 end
 
 (** Type of the [aliases] member of {!List_response_tags_item.t}. *)
-module Create_body_aliases_item : sig
+module Edit_body_aliases_item : sig
   type t = {
     confidence : int option option;
         (** Example: [8].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with confidence = Some None }]. *)
-    tlp : Create_body_aliases_item_tlp.t option option;
+    tlp : Edit_body_aliases_item_tlp.t option option;
         (** Example: [amber].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with tlp = Some None }]. *)
@@ -124,7 +124,7 @@ module Create_body_aliases_item : sig
 
   val make :
     ?confidence:int ->
-    ?tlp:Create_body_aliases_item_tlp.t ->
+    ?tlp:Edit_body_aliases_item_tlp.t ->
     value:string ->
     unit ->
     t
@@ -132,7 +132,7 @@ module Create_body_aliases_item : sig
 end
 
 (** Type of the [externalReferences] member of {!List_response_tags_item.t}. *)
-module Create_body_external_references_item : sig
+module Edit_body_external_references_item : sig
   type t = {
     description : string option option;
         (** Example: [Vendor threat report].
@@ -227,7 +227,7 @@ module List_response_tags_item : sig
     actor_category_annotated : Create_response_motive_annotated.t option;
     alias_group_names : string list option;
     alias_group_names_internal : string list option;
-    aliases : Create_body_aliases_item.t list option;
+    aliases : Edit_body_aliases_item.t list option;
         (** Structured aliases (\{ value, confidence 1-10, tlp \}). Public: returned to all accounts with per-entry TLP filtering (entries with tlp: purple are removed for non-CFONE accounts). *)
     attribution_organization : string option;
     attribution_organization_annotated :
@@ -243,11 +243,11 @@ Example: [8]. *)
     date_of_discovery : string option;  (** Example: [2024-01-15T00:00:00Z]. *)
     description : string option;
     external_reference_links : string list option;
-    external_references : Create_body_external_references_item.t list option;
+    external_references : Edit_body_external_references_item.t list option;
         (** Structured external references (\{ url, description \}). Public: returned to all accounts. *)
     external_references_annotated :
       Create_response_external_references_annotated_item.t list option;
-    internal_aliases : Create_body_aliases_item.t list option;
+    internal_aliases : Edit_body_aliases_item.t list option;
         (** Owner-private structured aliases (\{ value, confidence 1-10, tlp \}). Returned to the owning account and omitted from shared-catalog non-owner responses. *)
     internal_description : string option;
     last_seen : string option;
@@ -285,7 +285,7 @@ Example: [amber]. *)
     ?actor_category_annotated:Create_response_motive_annotated.t ->
     ?alias_group_names:string list ->
     ?alias_group_names_internal:string list ->
-    ?aliases:Create_body_aliases_item.t list ->
+    ?aliases:Edit_body_aliases_item.t list ->
     ?attribution_organization:string ->
     ?attribution_organization_annotated:Create_response_motive_annotated.t ->
     ?category_name:string ->
@@ -295,10 +295,10 @@ Example: [amber]. *)
     ?date_of_discovery:string ->
     ?description:string ->
     ?external_reference_links:string list ->
-    ?external_references:Create_body_external_references_item.t list ->
+    ?external_references:Edit_body_external_references_item.t list ->
     ?external_references_annotated:
       Create_response_external_references_annotated_item.t list ->
-    ?internal_aliases:Create_body_aliases_item.t list ->
+    ?internal_aliases:Edit_body_aliases_item.t list ->
     ?internal_description:string ->
     ?last_seen:string ->
     ?motive:string ->
@@ -417,8 +417,8 @@ Example: [in]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Create_body_motive.t}. *)
-module Create_body_motive_with_value : sig
+(** An alternative of {!Edit_body_motive.t}. *)
+module Edit_body_motive_with_value : sig
   type t = {
     confidence : int option;
     tlp : Create_body_priority_with_value_tlp.t option;
@@ -438,18 +438,18 @@ module Create_body_motive_with_value : sig
 end
 
 (** Type of the [activeDuration] member of {!Create_body.t}. *)
-module Create_body_motive : sig
+module Edit_body_motive : sig
   type t =
     | String of string
-    | With_value of Create_body_motive_with_value.t
+    | With_value of Edit_body_motive_with_value.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** An alternative of {!Create_body_priority.t}. *)
-module Create_body_priority_with_value : sig
+(** An alternative of {!Edit_body_priority.t}. *)
+module Edit_body_priority_with_value : sig
   type t = {
     confidence : int option;
     tlp : Create_body_priority_with_value_tlp.t option;
@@ -469,10 +469,10 @@ module Create_body_priority_with_value : sig
 end
 
 (** Type of the [priority] member of {!Create_body.t}. *)
-module Create_body_priority : sig
+module Edit_body_priority : sig
   type t =
     | Number of float
-    | With_value of Create_body_priority_with_value.t
+    | With_value of Edit_body_priority_with_value.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -504,13 +504,13 @@ end
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
-    active_duration : Create_body_motive.t option;
-    actor_category : Create_body_motive.t option;
+    active_duration : Edit_body_motive.t option;
+    actor_category : Edit_body_motive.t option;
     alias_group_names : string list option;
     alias_group_names_internal : string list option;
-    aliases : Create_body_aliases_item.t list option;
+    aliases : Edit_body_aliases_item.t list option;
         (** Structured aliases (\{ value, confidence 1-10, tlp \}). Public: returned to all accounts with per-entry TLP filtering (entries with tlp: purple are removed for non-CFONE accounts). *)
-    attribution_organization : Create_body_motive.t option;
+    attribution_organization : Edit_body_motive.t option;
     category_uuid : string option;
         (** Tag type (category) UUID. Optional — when present, [properties] is validated against this category's schema. When absent, the tag is typeless and properties are accepted free-form.
 
@@ -526,19 +526,19 @@ Example: [2024-01-15T00:00:00Z]. *)
     description : string option;
         (** Example: [A suspected state-sponsored group.]. *)
     external_reference_links : string list option;
-    external_references : Create_body_external_references_item.t list option;
+    external_references : Edit_body_external_references_item.t list option;
         (** Structured external references (\{ url, description \}). Public: returned to all accounts. *)
-    internal_aliases : Create_body_aliases_item.t list option;
+    internal_aliases : Edit_body_aliases_item.t list option;
         (** Owner-private structured aliases (\{ value, confidence 1-10, tlp \}). Returned to the owning account and omitted from shared-catalog non-owner responses. *)
     internal_description : string option;
     last_seen : string option;
-    motive : Create_body_motive.t option;
-    opsec_level : Create_body_motive.t option;
-    origin_country_iso : Create_body_motive.t option;
-    priority : Create_body_priority.t option;
+    motive : Edit_body_motive.t option;
+    opsec_level : Edit_body_motive.t option;
+    origin_country_iso : Edit_body_motive.t option;
+    priority : Edit_body_priority.t option;
     properties : Jsont.json option;
         (** Structured metadata blob. Optional. When [categoryUuid] is given, validated against this category's schema on write. When typeless, accepted free-form. Use [{}] for a tag with no custom data. *)
-    sophistication_level : Create_body_motive.t option;
+    sophistication_level : Edit_body_motive.t option;
     tlp : Create_body_tlp.t option;
         (** Tag-level TLP handling marking. Optional. Allowed values: red, amber, amber-strict, green, clear, purple, amber+strict.
 
@@ -550,27 +550,27 @@ Example: [amber]. *)
   (** JSON codec. *)
 
   val make :
-    ?active_duration:Create_body_motive.t ->
-    ?actor_category:Create_body_motive.t ->
+    ?active_duration:Edit_body_motive.t ->
+    ?actor_category:Edit_body_motive.t ->
     ?alias_group_names:string list ->
     ?alias_group_names_internal:string list ->
-    ?aliases:Create_body_aliases_item.t list ->
-    ?attribution_organization:Create_body_motive.t ->
+    ?aliases:Edit_body_aliases_item.t list ->
+    ?attribution_organization:Edit_body_motive.t ->
     ?category_uuid:string ->
     ?confidence:int ->
     ?date_of_discovery:string ->
     ?description:string ->
     ?external_reference_links:string list ->
-    ?external_references:Create_body_external_references_item.t list ->
-    ?internal_aliases:Create_body_aliases_item.t list ->
+    ?external_references:Edit_body_external_references_item.t list ->
+    ?internal_aliases:Edit_body_aliases_item.t list ->
     ?internal_description:string ->
     ?last_seen:string ->
-    ?motive:Create_body_motive.t ->
-    ?opsec_level:Create_body_motive.t ->
-    ?origin_country_iso:Create_body_motive.t ->
-    ?priority:Create_body_priority.t ->
+    ?motive:Edit_body_motive.t ->
+    ?opsec_level:Edit_body_motive.t ->
+    ?origin_country_iso:Edit_body_motive.t ->
+    ?priority:Edit_body_priority.t ->
     ?properties:Jsont.json ->
-    ?sophistication_level:Create_body_motive.t ->
+    ?sophistication_level:Edit_body_motive.t ->
     ?tlp:Create_body_tlp.t ->
     value:string ->
     unit ->
@@ -588,7 +588,7 @@ module Create_response : sig
     actor_category_annotated : Create_response_motive_annotated.t option;
     alias_group_names : string list option;
     alias_group_names_internal : string list option;
-    aliases : Create_body_aliases_item.t list option;
+    aliases : Edit_body_aliases_item.t list option;
         (** Structured aliases (\{ value, confidence 1-10, tlp \}). Public: returned to all accounts with per-entry TLP filtering (entries with tlp: purple are removed for non-CFONE accounts). *)
     attribution_organization : string option;
     attribution_organization_annotated :
@@ -604,11 +604,11 @@ Example: [8]. *)
     date_of_discovery : string option;  (** Example: [2024-01-15T00:00:00Z]. *)
     description : string option;
     external_reference_links : string list option;
-    external_references : Create_body_external_references_item.t list option;
+    external_references : Edit_body_external_references_item.t list option;
         (** Structured external references (\{ url, description \}). Public: returned to all accounts. *)
     external_references_annotated :
       Create_response_external_references_annotated_item.t list option;
-    internal_aliases : Create_body_aliases_item.t list option;
+    internal_aliases : Edit_body_aliases_item.t list option;
         (** Owner-private structured aliases (\{ value, confidence 1-10, tlp \}). Returned to the owning account and omitted from shared-catalog non-owner responses. *)
     internal_description : string option;
     last_seen : string option;
@@ -646,7 +646,7 @@ Example: [amber]. *)
     ?actor_category_annotated:Create_response_motive_annotated.t ->
     ?alias_group_names:string list ->
     ?alias_group_names_internal:string list ->
-    ?aliases:Create_body_aliases_item.t list ->
+    ?aliases:Edit_body_aliases_item.t list ->
     ?attribution_organization:string ->
     ?attribution_organization_annotated:Create_response_motive_annotated.t ->
     ?category_name:string ->
@@ -656,10 +656,10 @@ Example: [amber]. *)
     ?date_of_discovery:string ->
     ?description:string ->
     ?external_reference_links:string list ->
-    ?external_references:Create_body_external_references_item.t list ->
+    ?external_references:Edit_body_external_references_item.t list ->
     ?external_references_annotated:
       Create_response_external_references_annotated_item.t list ->
-    ?internal_aliases:Create_body_aliases_item.t list ->
+    ?internal_aliases:Edit_body_aliases_item.t list ->
     ?internal_description:string ->
     ?last_seen:string ->
     ?motive:string ->
@@ -687,7 +687,7 @@ module Get_response = Create_response
 (** Response of {!val-get}. *)
 
 (** Tag-level TLP marking. Omit to preserve existing. Cannot be cleared to null. *)
-module Update_body_tlp : sig
+module Edit_body_tlp : sig
   type t =
     | Red
     | Amber
@@ -708,16 +708,16 @@ module Update_body_tlp : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
-    active_duration : Create_body_motive.t option;
-    actor_category : Create_body_motive.t option;
+    active_duration : Edit_body_motive.t option;
+    actor_category : Edit_body_motive.t option;
     alias_group_names : string list option;
     alias_group_names_internal : string list option;
-    aliases : Create_body_aliases_item.t list option;
+    aliases : Edit_body_aliases_item.t list option;
         (** Structured aliases (\{ value, confidence 1-10, tlp \}). Public: returned to all accounts with per-entry TLP filtering (entries with tlp: purple are removed for non-CFONE accounts). *)
-    attribution_organization : Create_body_motive.t option;
+    attribution_organization : Edit_body_motive.t option;
     category_uuid : string option;
         (** Tag type (category) UUID. When changed, existing [properties] are re-validated against the new category's schema (400 on mismatch). Set to null to unlink (typeless; properties stop being validated).
 
@@ -732,20 +732,20 @@ Example: [8]. *)
 Example: [2024-01-15T00:00:00Z]. *)
     description : string option;
     external_reference_links : string list option;
-    external_references : Create_body_external_references_item.t list option;
+    external_references : Edit_body_external_references_item.t list option;
         (** Structured external references (\{ url, description \}). Public: returned to all accounts. *)
-    internal_aliases : Create_body_aliases_item.t list option;
+    internal_aliases : Edit_body_aliases_item.t list option;
         (** Owner-private structured aliases (\{ value, confidence 1-10, tlp \}). Returned to the owning account and omitted from shared-catalog non-owner responses. *)
     internal_description : string option;
     last_seen : string option;
-    motive : Create_body_motive.t option;
-    opsec_level : Create_body_motive.t option;
-    origin_country_iso : Create_body_motive.t option;
-    priority : Create_body_priority.t option;
+    motive : Edit_body_motive.t option;
+    opsec_level : Edit_body_motive.t option;
+    origin_country_iso : Edit_body_motive.t option;
+    priority : Edit_body_priority.t option;
     properties : Jsont.json option;
         (** Custom field values blob. When omitted, the existing value is preserved. When provided, performs a shallow per-key merge over the stored value (unmentioned keys are retained). Setting an individual key to null deletes that key. Validation runs against the merged result, so a partial update may omit a schema-required key if the stored value supplies it. *)
-    sophistication_level : Create_body_motive.t option;
-    tlp : Update_body_tlp.t option;
+    sophistication_level : Edit_body_motive.t option;
+    tlp : Edit_body_tlp.t option;
         (** Tag-level TLP marking. Omit to preserve existing. Cannot be cleared to null.
 
 Example: [amber]. *)
@@ -756,36 +756,36 @@ Example: [amber]. *)
   (** JSON codec. *)
 
   val make :
-    ?active_duration:Create_body_motive.t ->
-    ?actor_category:Create_body_motive.t ->
+    ?active_duration:Edit_body_motive.t ->
+    ?actor_category:Edit_body_motive.t ->
     ?alias_group_names:string list ->
     ?alias_group_names_internal:string list ->
-    ?aliases:Create_body_aliases_item.t list ->
-    ?attribution_organization:Create_body_motive.t ->
+    ?aliases:Edit_body_aliases_item.t list ->
+    ?attribution_organization:Edit_body_motive.t ->
     ?category_uuid:string ->
     ?confidence:int ->
     ?date_of_discovery:string ->
     ?description:string ->
     ?external_reference_links:string list ->
-    ?external_references:Create_body_external_references_item.t list ->
-    ?internal_aliases:Create_body_aliases_item.t list ->
+    ?external_references:Edit_body_external_references_item.t list ->
+    ?internal_aliases:Edit_body_aliases_item.t list ->
     ?internal_description:string ->
     ?last_seen:string ->
-    ?motive:Create_body_motive.t ->
-    ?opsec_level:Create_body_motive.t ->
-    ?origin_country_iso:Create_body_motive.t ->
-    ?priority:Create_body_priority.t ->
+    ?motive:Edit_body_motive.t ->
+    ?opsec_level:Edit_body_motive.t ->
+    ?origin_country_iso:Edit_body_motive.t ->
+    ?priority:Edit_body_priority.t ->
     ?properties:Jsont.json ->
-    ?sophistication_level:Create_body_motive.t ->
-    ?tlp:Update_body_tlp.t ->
+    ?sophistication_level:Edit_body_motive.t ->
+    ?tlp:Edit_body_tlp.t ->
     ?value:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** Response of {!val-delete}. *)
 module Delete_response : sig
@@ -862,12 +862,12 @@ Returns a tag by its UUID, including its custom fields ([properties]). Tags mark
 
 @param tag_uuid Tag UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   tag_uuid:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update a tag.
 
 Updates the given fields of a tag and returns the complete tag.

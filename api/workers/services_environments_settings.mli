@@ -4,33 +4,6 @@
 
 (** {1 Types} *)
 
-(** Agents observability settings for the Worker. *)
-module Script_settings_item_observability_agents : sig
-  type t = {
-    enabled : bool option;
-        (** Whether Agents observability is enabled for the Worker.
-
-Example: [true]. *)
-    head_sampling_rate : float option option;
-        (** The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%). Defaults to the root head_sampling_rate.
-
-Example: [0.1].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with head_sampling_rate = Some None }]. *)
-    persist : bool option;
-        (** Whether Agents observability data is persisted for the Worker.
-
-Example: [true]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Real-time Issues settings for the Worker. *)
 module Script_settings_item_observability_issues : sig
   type t = {
@@ -152,10 +125,6 @@ end
 (** Observability settings for the Worker. *)
 module Script_settings_item_observability : sig
   type t = {
-    agents : Script_settings_item_observability_agents.t option option;
-        (** Agents observability settings for the Worker.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agents = Some None }]. *)
     enabled : bool;
         (** Whether observability is enabled for the Worker.
 
@@ -188,7 +157,6 @@ Example: [false]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Script_settings_item_observability_agents.t ->
     enabled:bool ->
     ?head_sampling_rate:float ->
     ?issues:Script_settings_item_observability_issues.t ->

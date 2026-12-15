@@ -4,44 +4,6 @@
 
 (** {1 Types} *)
 
-(** Agents observability settings for the Worker. *)
-module Observability_agents : sig
-  type t = {
-    enabled : bool option;
-        (** Whether Agents observability is enabled for the Worker. *)
-    head_sampling_rate : float option;
-        (** The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
-
-Example: [1]. *)
-    persist : bool option;
-        (** Whether Agents observability data is persisted for the Worker. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-
-  type patch = private Jsont.json
-  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
-
-  val patch_jsont : patch Jsont.t
-  (** JSON codec of patches. *)
-
-  val patch :
-    ?enabled:bool option ->
-    ?head_sampling_rate:float option ->
-    ?persist:bool option ->
-    unit ->
-    patch
-  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. A nested patch is sent even when empty: [{}] creates the member if it is absent. [patch_of] on the outer record leaves out the nested records that have not changed. *)
-
-  val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
-end
-
 (** Real-time Issues settings for the Worker. *)
 module Observability_issues : sig
   type t = {
@@ -188,10 +150,6 @@ end
 (** Observability settings for the Worker. *)
 module Worker_observability : sig
   type t = {
-    agents : Observability_agents.t option option;
-        (** Agents observability settings for the Worker.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agents = Some None }]. *)
     enabled : bool option;
         (** Whether observability is enabled for the Worker. *)
     head_sampling_rate : float option;
@@ -213,7 +171,6 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Observability_agents.t ->
     ?enabled:bool ->
     ?head_sampling_rate:float ->
     ?issues:Observability_issues.t ->
@@ -231,7 +188,6 @@ Example: [1]. *)
   (** JSON codec of patches. *)
 
   val patch :
-    ?agents:Observability_agents.patch option ->
     ?enabled:bool option ->
     ?head_sampling_rate:float option ->
     ?issues:Observability_issues.patch option ->
@@ -332,10 +288,6 @@ end
 (** Observability settings for the Worker. *)
 module Observability : sig
   type t = {
-    agents : Observability_agents.t option option;
-        (** Agents observability settings for the Worker.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agents = Some None }]. *)
     enabled : bool option;
         (** Whether observability is enabled for the Worker. *)
     head_sampling_rate : float option;
@@ -357,7 +309,6 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Observability_agents.t ->
     ?enabled:bool ->
     ?head_sampling_rate:float ->
     ?issues:Observability_issues.t ->
@@ -375,7 +326,6 @@ Example: [1]. *)
   (** JSON codec of patches. *)
 
   val patch :
-    ?agents:Observability_agents.patch option ->
     ?enabled:bool option ->
     ?head_sampling_rate:float option ->
     ?issues:Observability_issues.patch option ->

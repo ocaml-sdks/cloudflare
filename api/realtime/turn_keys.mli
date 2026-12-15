@@ -107,9 +107,7 @@ val list :
 
 Lists all TURN keys in the Cloudflare account.
 
-{b Request:} [GET /accounts/{account_id}/calls/turn_keys]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Read, Realtime Admin, Realtime, Calls Write, Calls Read.
+{b Request:} [GET /accounts/{account_id}/realtime/turn_keys]
 
 @param account_id The account identifier tag. *)
 
@@ -122,9 +120,7 @@ val create :
 
 Creates a new Realtime TURN key.
 
-{b Request:} [POST /accounts/{account_id}/calls/turn_keys]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
+{b Request:} [POST /accounts/{account_id}/realtime/turn_keys]
 
 @param account_id The account identifier tag. *)
 
@@ -137,9 +133,7 @@ val get :
 
 Fetches details for a single TURN key.
 
-{b Request:} [GET /accounts/{account_id}/calls/turn_keys/{key_id}]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Read, Realtime Admin, Realtime, Calls Write, Calls Read.
+{b Request:} [GET /accounts/{account_id}/realtime/turn_keys/{key_id}]
 
 @param account_id The account identifier tag.
 
@@ -155,9 +149,7 @@ val update :
 
 Updates details for a single TURN key.
 
-{b Request:} [PUT /accounts/{account_id}/calls/turn_keys/{key_id}]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
+{b Request:} [PUT /accounts/{account_id}/realtime/turn_keys/{key_id}]
 
 @param account_id The account identifier tag.
 
@@ -172,10 +164,12 @@ val delete :
 
 Deletes a Realtime TURN key.
 
-{b Request:} [DELETE /accounts/{account_id}/calls/turn_keys/{key_id}]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
+{b Request:} [DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}]
 
 @param account_id The account identifier tag.
 
 @param key_id A Cloudflare-generated unique identifier for a item. *)
+
+(** {1 Subgroups} *)
+
+module Legacy = Turn_keys_legacy

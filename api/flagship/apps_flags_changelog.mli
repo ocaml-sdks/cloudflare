@@ -308,6 +308,8 @@ module Flag : sig
         (** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. *)
     metadata : Flag_metadata_value.t Cloudflare_runtime.String_map.t option;
         (** Key-value metadata associated with the flag. Returned only when the flag has metadata. *)
+    public : bool;
+        (** Whether the flag can be evaluated without credentials. *)
     rules : Rule.t list;
         (** Targeting rules evaluated in ascending [priority]; the first matching rule wins. An empty array means the flag always serves [default_variation]. *)
     type_ : Flag_type.t;
@@ -327,6 +329,7 @@ module Flag : sig
     enabled:bool ->
     key:string ->
     ?metadata:Flag_metadata_value.t Cloudflare_runtime.String_map.t ->
+    public:bool ->
     rules:Rule.t list ->
     type_:Flag_type.t ->
     ?updated_at:string ->

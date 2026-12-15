@@ -100,6 +100,8 @@ Supports HTTP conditional GET via [ETag]. Include the [ETag] value from a previo
 
 {b Request:} [GET /accounts/{account_id}/registrar/extensions]
 
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
+
 @param account_id Identifier.
 
 @param name Filter extensions by exact name match. For example, [name=com] returns only the [com] extension.
@@ -124,6 +126,8 @@ Returns metadata and JSON Schema documents describing the expected input structu
 Supports HTTP conditional GET via [ETag]. Include the [ETag] value from a previous response in an [If-None-Match] header to receive a [304 Not Modified] when the data has not changed.
 
 {b Request:} [GET /accounts/{account_id}/registrar/extensions/{extension}]
+
+{b Accepted API token permissions} (at least one required){b :} Registrar Domains Admin, Registrar Domains Read.
 
 @param account_id Identifier.
 

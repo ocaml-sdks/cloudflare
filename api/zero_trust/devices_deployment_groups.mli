@@ -163,7 +163,9 @@ val create :
 
 Creates a new deployment group. Policy IDs must be unique across all deployment groups. This endpoint is in Beta.
 
-{b Request:} [POST /accounts/{account_id}/devices/deployment-groups] *)
+{b Request:} [POST /accounts/{account_id}/devices/deployment-groups]
+
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
 
 val get :
   account_id:string ->
@@ -188,7 +190,9 @@ val update :
 
 Updates a deployment group. Returns 409 if any newly added policy IDs already belong to another deployment group. This endpoint is in Beta.
 
-{b Request:} [PATCH /accounts/{account_id}/devices/deployment-groups/{group_id}] *)
+{b Request:} [PATCH /accounts/{account_id}/devices/deployment-groups/{group_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)
 
 val delete :
   account_id:string ->
@@ -199,4 +203,6 @@ val delete :
 
 Deletes a deployment group. Associated policies no longer apply and devices stop receiving version targets. This endpoint is in Beta.
 
-{b Request:} [DELETE /accounts/{account_id}/devices/deployment-groups/{group_id}] *)
+{b Request:} [DELETE /accounts/{account_id}/devices/deployment-groups/{group_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Zero Trust Write. *)

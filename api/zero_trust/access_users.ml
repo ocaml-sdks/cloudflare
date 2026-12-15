@@ -260,7 +260,7 @@ let delete ~account_id ~user_id () =
          ])
     ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
 
-let revoke ~account_or_zone ~account_or_zone_id ?devices ~body () =
+let revoke ~account_or_zone ~account_or_zone_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -271,11 +271,6 @@ let revoke ~account_or_zone ~account_or_zone_id ?devices ~body () =
            "/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/access/organizations/revoke_user";
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [
-           Cloudflare_runtime.Query.opt "devices" Stdlib.string_of_bool devices;
          ])
     ~body:(Cloudflare_runtime.Json_body (Revoke_body.jsont, body))
     ~response:

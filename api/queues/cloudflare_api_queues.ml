@@ -269,22 +269,22 @@ end
 
 module Queue_settings = struct
   type t = {
-    delivery_delay : float option;
+    delivery_delay : int option;
     delivery_paused : bool option;
-    message_retention_period : float option;
+    message_retention_period : int option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Queue_settings"
       (fun delivery_delay delivery_paused message_retention_period ->
         { delivery_delay; delivery_paused; message_retention_period })
-    |> Jsont.Object.mem "delivery_delay" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "delivery_delay" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delivery_delay)
     |> Jsont.Object.mem "delivery_paused" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delivery_paused)
-    |> Jsont.Object.mem "message_retention_period" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "message_retention_period" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_retention_period)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -387,23 +387,27 @@ end
 module Create_body_settings = struct
   type t = {
     delivery_delay : int option;
+    delivery_paused : bool option;
     message_retention_period : int option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_body_settings"
-      (fun delivery_delay message_retention_period ->
-        { delivery_delay; message_retention_period })
+      (fun delivery_delay delivery_paused message_retention_period ->
+        { delivery_delay; delivery_paused; message_retention_period })
     |> Jsont.Object.mem "delivery_delay" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delivery_delay)
+    |> Jsont.Object.mem "delivery_paused" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.delivery_paused)
     |> Jsont.Object.mem "message_retention_period" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.message_retention_period)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?delivery_delay ?message_retention_period () =
-    { delivery_delay; message_retention_period }
+  let make ?delivery_delay ?delivery_paused ?message_retention_period () =
+    { delivery_delay; delivery_paused; message_retention_period }
 end
 
 module Create_body = struct
@@ -432,7 +436,7 @@ module Create_body = struct
     { jurisdiction; queue_name; settings }
 end
 
-let list ~account_id ?page ?per_page () =
+let list ~account_id ?page ?per_page ?name () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -446,6 +450,7 @@ let list ~account_id ?page ?per_page () =
          [
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt_list "name" Stdlib.Fun.id name;
          ])
     ~paging:
       {

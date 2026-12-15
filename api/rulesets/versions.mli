@@ -210,6 +210,15 @@ Example: [my-score]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [headers] member of {!Block_rule_action_parameters_response.t}. *)
+module Response_header : sig
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The response to show when the block is applied. *)
 module Block_rule_action_parameters_response : sig
   type t = {
@@ -221,6 +230,8 @@ Example: [{   "success": false,   "error": "you have been blocked" }]. *)
         (** The type of the content to return.
 
 Example: [application/json]. *)
+    headers : Response_header.t list option;
+        (** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. *)
     status_code : int;  (** The status code to return. *)
   }
 
@@ -228,7 +239,12 @@ Example: [application/json]. *)
   (** JSON codec. *)
 
   val make :
-    content:string -> content_type:string -> status_code:int -> unit -> t
+    content:string ->
+    content_type:string ->
+    ?headers:Response_header.t list ->
+    status_code:int ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2454,6 +2470,8 @@ Example: [true]. *)
         (** Whether to disable Cloudflare Apps.
 
 {b Deprecated.} *)
+    disable_google_tag_gateway : bool option;
+        (** Whether to disable Google tag gateway for advertisers. *)
     disable_pay_per_crawl : bool option;
         (** Whether to disable Pay Per Crawl. *)
     disable_rum : bool option;
@@ -2540,6 +2558,7 @@ Example: [["c2pa","mcp-server-client"]]. *)
     ?bic:bool ->
     ?content_converter:bool ->
     ?disable_apps:bool ->
+    ?disable_google_tag_gateway:bool ->
     ?disable_pay_per_crawl:bool ->
     ?disable_rum:bool ->
     ?disable_zaraz:bool ->

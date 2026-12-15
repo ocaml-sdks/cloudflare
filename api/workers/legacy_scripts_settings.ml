@@ -2,38 +2,6 @@
 
 [@@@warning "-30"]
 
-module Script_settings_item_observability_agents = struct
-  type t = {
-    enabled : bool option;
-    head_sampling_rate : float option option;
-    persist : bool option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Script_settings_item_observability_agents"
-      (fun enabled head_sampling_rate persist ->
-        { enabled; head_sampling_rate; persist })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate"
-         (Cloudflare_runtime.nullable Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_sampling_rate)
-    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.persist)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?enabled ?head_sampling_rate ?persist () =
-    {
-      enabled;
-      head_sampling_rate =
-        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
-      persist;
-    }
-end
-
 module Script_settings_item_observability_issues = struct
   type t = { enabled : bool option }
 
@@ -167,7 +135,6 @@ end
 
 module Script_settings_item_observability = struct
   type t = {
-    agents : Script_settings_item_observability_agents.t option option;
     enabled : bool;
     head_sampling_rate : float option option;
     issues : Script_settings_item_observability_issues.t option option;
@@ -178,17 +145,8 @@ module Script_settings_item_observability = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Script_settings_item_observability"
-      (fun
-        agents
-        enabled
-        head_sampling_rate
-        issues
-        logs
-        redact_query_string
-        traces
-      ->
+      (fun enabled head_sampling_rate issues logs redact_query_string traces ->
         {
-          agents;
           enabled;
           head_sampling_rate;
           issues;
@@ -196,11 +154,6 @@ module Script_settings_item_observability = struct
           redact_query_string;
           traces;
         })
-    |> Jsont.Object.mem "agents"
-         (Cloudflare_runtime.nullable
-            Script_settings_item_observability_agents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "head_sampling_rate"
@@ -227,10 +180,9 @@ module Script_settings_item_observability = struct
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?agents ~enabled ?head_sampling_rate ?issues ?logs
-      ?redact_query_string ?traces () =
+  let make ~enabled ?head_sampling_rate ?issues ?logs ?redact_query_string
+      ?traces () =
     {
-      agents = Stdlib.Option.map Stdlib.Option.some agents;
       enabled;
       head_sampling_rate =
         Stdlib.Option.map Stdlib.Option.some head_sampling_rate;

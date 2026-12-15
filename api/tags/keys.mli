@@ -19,6 +19,8 @@ Lists all distinct tag keys used across resources in an account.
 
 {b Request:} [GET /accounts/{account_id}/tags/keys]
 
+{b Accepted API token permissions} (at least one required){b :} Tag Write, Tag Read.
+
 {b Plans:} enterprise.
 
 @param account_id Identifier.

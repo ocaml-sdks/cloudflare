@@ -559,6 +559,7 @@ module Flag = struct
     enabled : bool;
     key : string;
     metadata : Flag_metadata_value.t Cloudflare_runtime.String_map.t option;
+    public : bool;
     rules : Rule.t list;
     type_ : Flag_type.t;
     updated_at : string option;
@@ -574,6 +575,7 @@ module Flag = struct
         enabled
         key
         metadata
+        public
         rules
         type_
         updated_at
@@ -586,6 +588,7 @@ module Flag = struct
           enabled;
           key;
           metadata;
+          public;
           rules;
           type_;
           updated_at;
@@ -606,6 +609,8 @@ module Flag = struct
          (Jsont.option (Jsont.Object.as_string_map Flag_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "public" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.mem "rules"
          (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
          ~dec_absent:[]
@@ -624,14 +629,15 @@ module Flag = struct
          ~enc:(fun (r : t) -> r.variations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~default_variation ?description ~enabled ~key ?metadata ~rules ~type_
-      ?updated_at ?updated_by ~variations () =
+  let make ~default_variation ?description ~enabled ~key ?metadata ~public
+      ~rules ~type_ ?updated_at ?updated_by ~variations () =
     {
       default_variation;
       description;
       enabled;
       key;
       metadata;
+      public;
       rules;
       type_;
       updated_at;
@@ -670,6 +676,7 @@ module Create_body = struct
     key : string;
     metadata :
       Flag_metadata_value.t Cloudflare_runtime.String_map.t option option;
+    public : bool option;
     rules : Rule.t list;
     type_ : Create_body_type.t option;
     variations : Json_value.t Cloudflare_runtime.String_map.t;
@@ -683,6 +690,7 @@ module Create_body = struct
         enabled
         key
         metadata
+        public
         rules
         type_
         variations
@@ -693,6 +701,7 @@ module Create_body = struct
           enabled;
           key;
           metadata;
+          public;
           rules;
           type_;
           variations;
@@ -712,6 +721,9 @@ module Create_body = struct
             (Jsont.Object.as_string_map Flag_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "public" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.mem "rules"
          (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
          ~dec_absent:[]
@@ -726,14 +738,15 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.variations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~default_variation ?description ~enabled ~key ?metadata ~rules ?type_
-      ~variations () =
+  let make ~default_variation ?description ~enabled ~key ?metadata ?public
+      ~rules ?type_ ~variations () =
     {
       default_variation;
       description = Stdlib.Option.map Stdlib.Option.some description;
       enabled;
       key;
       metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      public;
       rules;
       type_;
       variations;
@@ -749,12 +762,13 @@ module Patch_body = struct
     enabled : bool option;
     metadata :
       Flag_metadata_value.t Cloudflare_runtime.String_map.t option option;
+    public : bool option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Patch_body"
-      (fun default_variation description enabled metadata ->
-        { default_variation; description; enabled; metadata })
+      (fun default_variation description enabled metadata public ->
+        { default_variation; description; enabled; metadata; public })
     |> Jsont.Object.mem "default_variation" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_variation)
@@ -769,14 +783,18 @@ module Patch_body = struct
             (Jsont.Object.as_string_map Flag_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "public" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?default_variation ?description ?enabled ?metadata () =
+  let make ?default_variation ?description ?enabled ?metadata ?public () =
     {
       default_variation;
       description = Stdlib.Option.map Stdlib.Option.some description;
       enabled;
       metadata = Stdlib.Option.map Stdlib.Option.some metadata;
+      public;
     }
 end
 

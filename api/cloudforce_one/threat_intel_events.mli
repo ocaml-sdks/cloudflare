@@ -419,7 +419,7 @@ Example: [eyJ2ZXJzaW9uIjoxLCJwb3NpdGlvbiI6eyJkYXRlIjoiMjAyNC0wMS0xMlQxMDowMDowMF
     search : List_search_item.t list option;
         (** Structured search as a JSON array of \{field, op, value\} objects, AND'd together. Max 10 conditions per request. [in] and [notIn] take an array of up to 100 values. [containsAny] takes an array of up to 50 strings and matches when the field contains any of them; it is not supported for [indicator], [date], [killChain], or [hasChildren]. Exclusions: [not] drops events without a value for the field; [notIn] and [notContains] keep them. On intelligence datasets, a [notIn] list containing ["unknown"] also drops them; analytics datasets treat ["unknown"] as a literal value. *)
     search_branches : List_search_item.t list list option;
-        (** OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with [search]: [AND(search) AND OR(AND(branch 1), ...)]. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and [indicator] filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with [cursor]. *)
+        (** OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with [search]: [AND(search) AND OR(AND(branch 1), ...)]. Max 8 branches of 1-10 conditions each. On analytics datasets, branches can't filter on [tags], and on other datasets [indicator] filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with [cursor]. *)
   }
 
   val jsont : t Jsont.t
@@ -570,6 +570,10 @@ module Create_body : sig
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attacker = Some None }]. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
+    dataset_attributes : Jsont.json option;
+        (** Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.
+
+Example: [{"attack_steps":["discovery","mapping"],"user_agents":["Mozilla/5.0 (compatible; ExampleScanner/1.0)"]}]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
     date : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     event : string;
@@ -597,6 +601,7 @@ module Create_body : sig
     ?attacker:string ->
     ?attacker_country:string ->
     category:string ->
+    ?dataset_attributes:Jsont.json ->
     ?dataset_id:string ->
     ?date:Ptime.t ->
     event:string ->
@@ -698,6 +703,10 @@ module Bulk_create_body_data_item : sig
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with attacker = Some None }]. *)
     attacker_country : string option;  (** Example: [CN]. *)
     category : string;  (** Example: [Domain Resolution]. *)
+    dataset_attributes : Jsont.json option;
+        (** Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.
+
+Example: [{"attack_steps":["discovery","mapping"],"user_agents":["Mozilla/5.0 (compatible; ExampleScanner/1.0)"]}]. *)
     dataset_id : string option;  (** Example: [durableObjectName]. *)
     date : Ptime.t option;  (** Example: [2022-04-01T00:00:00Z]. *)
     event : string;
@@ -723,6 +732,7 @@ module Bulk_create_body_data_item : sig
     ?attacker:string ->
     ?attacker_country:string ->
     category:string ->
+    ?dataset_attributes:Jsont.json ->
     ?dataset_id:string ->
     ?date:Ptime.t ->
     event:string ->
@@ -948,7 +958,7 @@ module Graphql_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [raw] member of {!Bulk_update_body_updates.t}. *)
+(** Type of the [raw] member of {!Bulk_edit_body_updates.t}. *)
 module Replace_body_raw : sig
   type t = {
     data : Jsont.json option option;
@@ -965,7 +975,7 @@ module Replace_body_raw : sig
 end
 
 (** Fields to update on all specified events. All fields including 'insight' are supported, except 'date' which requires shard migration. *)
-module Bulk_update_body_updates : sig
+module Bulk_edit_body_updates : sig
   type t = {
     attacker : string option option;
         (** Example: [Flying Yeti].
@@ -1007,8 +1017,8 @@ module Bulk_update_body_updates : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-bulk_update}. *)
-module Bulk_update_body : sig
+(** Request body of {!val-bulk_edit}. *)
+module Bulk_edit_body : sig
   type t = {
     dataset_id : string;
         (** Dataset ID containing the events to update. Required to prevent cross-account modifications.
@@ -1018,7 +1028,7 @@ Example: [9b769969-a211-466c-8ac3-cb91266a066a]. *)
         (** List of event UUIDs to update (1-100)
 
 Example: [["uuid-1","uuid-2","uuid-3"]]. *)
-    updates : Bulk_update_body_updates.t;
+    updates : Bulk_edit_body_updates.t;
         (** Fields to update on all specified events. All fields including 'insight' are supported, except 'date' which requires shard migration. *)
   }
 
@@ -1028,14 +1038,14 @@ Example: [["uuid-1","uuid-2","uuid-3"]]. *)
   val make :
     dataset_id:string ->
     event_ids:string list ->
-    updates:Bulk_update_body_updates.t ->
+    updates:Bulk_edit_body_updates.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [failures] member of {!Bulk_update_response.t}. *)
-module Bulk_update_response_failures_item : sig
+(** Type of the [failures] member of {!Bulk_edit_response.t}. *)
+module Bulk_edit_response_failures_item : sig
   type t = {
     error : string;  (** Example: [Event not found]. *)
     event_id : string;  (** Example: [12345678-1234-1234-1234-1234567890ab]. *)
@@ -1048,11 +1058,11 @@ module Bulk_update_response_failures_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-bulk_update}. *)
-module Bulk_update_response : sig
+(** Response of {!val-bulk_edit}. *)
+module Bulk_edit_response : sig
   type t = {
     failed_count : float;  (** Example: [1]. *)
-    failures : Bulk_update_response_failures_item.t list option;
+    failures : Bulk_edit_response_failures_item.t list option;
         (** List of events that failed to update with error messages *)
     updated_count : float;  (** Example: [5]. *)
   }
@@ -1062,7 +1072,7 @@ module Bulk_update_response : sig
 
   val make :
     failed_count:float ->
-    ?failures:Bulk_update_response_failures_item.t list ->
+    ?failures:Bulk_edit_response_failures_item.t list ->
     updated_count:float ->
     unit ->
     t
@@ -1121,11 +1131,11 @@ end
 module Replace_response = Create_response
 (** Response of {!val-replace}. *)
 
-module Update_body = Replace_body
-(** Request body of {!val-update}. *)
+module Edit_body = Replace_body
+(** Request body of {!val-edit}. *)
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -1160,7 +1170,7 @@ Lists events, with filters passed as query parameters. [datasetId] accepts datas
 
 @param search JSON-encoded. Structured search as a JSON array of \{field, op, value\} objects, AND'd together. Max 10 conditions per request. [in] and [notIn] take an array of up to 100 values. [containsAny] takes an array of up to 50 strings and matches when the field contains any of them; it is not supported for [indicator], [date], [killChain], or [hasChildren]. Exclusions: [not] drops events without a value for the field; [notIn] and [notContains] keep them. On intelligence datasets, a [notIn] list containing ["unknown"] also drops them; analytics datasets treat ["unknown"] as a literal value.
 
-@param search_branches JSON-encoded. OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with [search]: [AND(search) AND OR(AND(branch 1), ...)]. Max 8 branches of 1-10 conditions each. Not supported for analytics datasets, and [indicator] filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with [cursor].
+@param search_branches JSON-encoded. OR branches of structured search filters. Filters within a branch are AND'd, branches are OR'd, and the result is AND'd with [search]: [AND(search) AND OR(AND(branch 1), ...)]. Max 8 branches of 1-10 conditions each. On analytics datasets, branches can't filter on [tags], and on other datasets [indicator] filters are not yet supported inside branches. Cursor pages carry the original branches, so do not resend them with [cursor].
 
 @param page Page number (1-indexed) for offset-based pagination. Limited to offset of 100,000 records. For deep pagination, use cursor-based pagination instead.
 
@@ -1316,7 +1326,7 @@ Moves events to the dataset given by [destDatasetId] and removes them from the s
 
 @param keep_raw_data If true, copies raw data to the destination dataset. Default is false (raw data is stripped/not copied). Raw data is always deleted from the source. *)
 
-val delete :
+val bulk_delete :
   account_id:string ->
   dataset_id:string ->
   event_ids:string list ->
@@ -1348,11 +1358,11 @@ Runs a GraphQL aggregation query over events. Supports grouping by multiple fiel
 
 @param account_id Account ID. *)
 
-val bulk_update :
+val bulk_edit :
   account_id:string ->
-  body:Bulk_update_body.t ->
+  body:Bulk_edit_body.t ->
   unit ->
-  Bulk_update_response.t Cloudflare_runtime.op
+  Bulk_edit_response.t Cloudflare_runtime.op
 (** Update events in bulk.
 
 Applies the same field values to up to 100 events in one dataset. The [date] field can't be changed in bulk.
@@ -1381,12 +1391,12 @@ Updates the given fields of an event and leaves the other fields unchanged. [dat
 
 @param event_id Event UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   event_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update an event.
 
 Updates the given fields of an event and leaves the other fields unchanged. [datasetId] is required.

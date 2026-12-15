@@ -3,12 +3,32 @@
 (** The operations of the Cloudflare API under [pay-per-use], one submodule per
     group. *)
 
-module Agreements = Agreements
+(** The groups under [pay-per-use.buyer]. *)
+module Buyer = struct
+  module Configuration = Buyer_configuration
+  module Usage_stats = Buyer_usage_stats
+end
+
+module Deals = Deals
 module Enabled_domains = Enabled_domains
 module Enabled_publishers = Enabled_publishers
-module Operator = Operator
 module Pricing = Pricing
 module Proposals = Proposals
+
+(** The groups under [pay-per-use.publisher]. *)
+module Publisher = struct
+  module Balance = Publisher_balance
+  module Configuration = Publisher_configuration
+  module Suggested_pricing = Publisher_suggested_pricing
+  module Usage_stats = Publisher_usage_stats
+end
+
+module Publishers = Publishers
 module Usage_reports = Usage_reports
 module Usage_stats = Usage_stats
-module Zones = Zones
+
+(** The groups under [pay-per-use.zones]. *)
+module Zones = struct
+  module Configuration = Zones_configuration
+  module Eligibility = Zones_eligibility
+end

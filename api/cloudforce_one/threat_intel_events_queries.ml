@@ -9,6 +9,7 @@ module List_response_item = struct
     alert_rollup_enabled : bool;
     created_at : string;
     custom_threat_feed_id : int option;
+    display_json : string option;
     id : int;
     name : string;
     query_json : string;
@@ -27,6 +28,7 @@ module List_response_item = struct
         alert_rollup_enabled
         created_at
         custom_threat_feed_id
+        display_json
         id
         name
         query_json
@@ -42,6 +44,7 @@ module List_response_item = struct
           alert_rollup_enabled;
           created_at;
           custom_threat_feed_id;
+          display_json;
           id;
           name;
           query_json;
@@ -65,6 +68,9 @@ module List_response_item = struct
     |> Jsont.Object.mem "custom_threat_feed_id" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_threat_feed_id)
+    |> Jsont.Object.mem "display_json" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.display_json)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -90,14 +96,15 @@ module List_response_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~account_id ~alert_enabled ~alert_rollup_enabled ~created_at
-      ?custom_threat_feed_id ~id ~name ~query_json ~rule_enabled ?rule_list_id
-      ?rule_scope ~updated_at ~user_email () =
+      ?custom_threat_feed_id ?display_json ~id ~name ~query_json ~rule_enabled
+      ?rule_list_id ?rule_scope ~updated_at ~user_email () =
     {
       account_id;
       alert_enabled;
       alert_rollup_enabled;
       created_at;
       custom_threat_feed_id;
+      display_json;
       id;
       name;
       query_json;
@@ -113,6 +120,7 @@ module Create_body = struct
   type t = {
     alert_enabled : bool option;
     alert_rollup_enabled : bool option;
+    display_json : string option option;
     name : string;
     query_json : string;
     rule_enabled : bool option;
@@ -124,6 +132,7 @@ module Create_body = struct
       (fun
         alert_enabled
         alert_rollup_enabled
+        display_json
         name
         query_json
         rule_enabled
@@ -132,6 +141,7 @@ module Create_body = struct
         {
           alert_enabled;
           alert_rollup_enabled;
+          display_json;
           name;
           query_json;
           rule_enabled;
@@ -143,6 +153,10 @@ module Create_body = struct
     |> Jsont.Object.mem "alert_rollup_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.alert_rollup_enabled)
+    |> Jsont.Object.mem "display_json"
+         (Cloudflare_runtime.nullable Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.display_json)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "query_json"
@@ -156,11 +170,12 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.rule_scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?alert_enabled ?alert_rollup_enabled ~name ~query_json ?rule_enabled
-      ?rule_scope () =
+  let make ?alert_enabled ?alert_rollup_enabled ?display_json ~name ~query_json
+      ?rule_enabled ?rule_scope () =
     {
       alert_enabled;
       alert_rollup_enabled;
+      display_json = Stdlib.Option.map Stdlib.Option.some display_json;
       name;
       query_json;
       rule_enabled;
@@ -175,6 +190,7 @@ module Create_response = struct
     alert_rollup_enabled : bool;
     created_at : string;
     custom_threat_feed_id : int option;
+    display_json : string option;
     id : int;
     name : string;
     query_json : string;
@@ -193,6 +209,7 @@ module Create_response = struct
         alert_rollup_enabled
         created_at
         custom_threat_feed_id
+        display_json
         id
         name
         query_json
@@ -208,6 +225,7 @@ module Create_response = struct
           alert_rollup_enabled;
           created_at;
           custom_threat_feed_id;
+          display_json;
           id;
           name;
           query_json;
@@ -231,6 +249,9 @@ module Create_response = struct
     |> Jsont.Object.mem "custom_threat_feed_id" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_threat_feed_id)
+    |> Jsont.Object.mem "display_json" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.display_json)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -256,14 +277,15 @@ module Create_response = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~account_id ~alert_enabled ~alert_rollup_enabled ~created_at
-      ?custom_threat_feed_id ~id ~name ~query_json ~rule_enabled ?rule_list_id
-      ?rule_scope ~updated_at ~user_email () =
+      ?custom_threat_feed_id ?display_json ~id ~name ~query_json ~rule_enabled
+      ?rule_list_id ?rule_scope ~updated_at ~user_email () =
     {
       account_id;
       alert_enabled;
       alert_rollup_enabled;
       created_at;
       custom_threat_feed_id;
+      display_json;
       id;
       name;
       query_json;
@@ -281,6 +303,7 @@ module Replace_body = struct
   type t = {
     alert_enabled : bool option;
     alert_rollup_enabled : bool option;
+    display_json : string option option;
     name : string option;
     query_json : string option;
     rule_enabled : bool option;
@@ -292,6 +315,7 @@ module Replace_body = struct
       (fun
         alert_enabled
         alert_rollup_enabled
+        display_json
         name
         query_json
         rule_enabled
@@ -300,6 +324,7 @@ module Replace_body = struct
         {
           alert_enabled;
           alert_rollup_enabled;
+          display_json;
           name;
           query_json;
           rule_enabled;
@@ -311,6 +336,10 @@ module Replace_body = struct
     |> Jsont.Object.mem "alert_rollup_enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.alert_rollup_enabled)
+    |> Jsont.Object.mem "display_json"
+         (Cloudflare_runtime.nullable Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.display_json)
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.name)
@@ -325,11 +354,12 @@ module Replace_body = struct
          ~enc:(fun (r : t) -> r.rule_scope)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?alert_enabled ?alert_rollup_enabled ?name ?query_json ?rule_enabled
-      ?rule_scope () =
+  let make ?alert_enabled ?alert_rollup_enabled ?display_json ?name ?query_json
+      ?rule_enabled ?rule_scope () =
     {
       alert_enabled;
       alert_rollup_enabled;
+      display_json = Stdlib.Option.map Stdlib.Option.some display_json;
       name;
       query_json;
       rule_enabled;
@@ -338,8 +368,8 @@ module Replace_body = struct
 end
 
 module Replace_response = Create_response
-module Update_body = Replace_body
-module Update_response = Create_response
+module Edit_body = Replace_body
+module Edit_response = Create_response
 
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
@@ -390,7 +420,7 @@ let replace ~account_id ~query_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
 
-let update ~account_id ~query_id ~body () =
+let edit ~account_id ~query_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -400,8 +430,8 @@ let update ~account_id ~query_id ~body () =
            "/cloudforce-one/events/queries/";
            Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Edit_response.jsont) ()
 
 let delete ~account_id ~query_id () =
   Cloudflare_runtime.make ~meth:`DELETE

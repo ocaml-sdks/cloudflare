@@ -107,7 +107,7 @@ val replace :
   Replace_response.t Cloudflare_runtime.op
 (** Update an event category (legacy).
 
-Legacy. Use [threat-intel events categories update] ([POST /events/event-categories/by-id/{category_id}]) instead. Available through 2026-11-28.
+Legacy. Use [threat-intel events categories edit] ([POST /events/event-categories/by-id/{category_id}]) instead. Available through 2026-11-28.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/events/categories/{category_id}]
 
@@ -127,7 +127,7 @@ val update :
   Update_response.t Cloudflare_runtime.op
 (** Update an event category (legacy).
 
-Legacy. Use [threat-intel events categories update] ([PATCH /events/event-categories/by-id/{category_id}]) instead. Available through 2026-11-28.
+Legacy. Use [threat-intel events categories edit] ([PATCH /events/event-categories/by-id/{category_id}]) instead. Available through 2026-11-28.
 
 {b Request:} [PATCH /accounts/{account_id}/cloudforce-one/events/categories/{category_id}]
 

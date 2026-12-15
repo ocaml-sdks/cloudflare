@@ -496,6 +496,9 @@ module Telemetry_event_workers_1_event_type = struct
     | Jsrpc
     | Websocket
     | Workflow
+    | Connect
+    | Custom
+    | Hibernate
     | Unknown
     | Other of string
 
@@ -511,6 +514,9 @@ module Telemetry_event_workers_1_event_type = struct
     | "jsrpc" -> Jsrpc
     | "websocket" -> Websocket
     | "workflow" -> Workflow
+    | "connect" -> Connect
+    | "custom" -> Custom
+    | "hibernate" -> Hibernate
     | "unknown" -> Unknown
     | s -> Other s
 
@@ -526,6 +532,9 @@ module Telemetry_event_workers_1_event_type = struct
     | Jsrpc -> "jsrpc"
     | Websocket -> "websocket"
     | Workflow -> "workflow"
+    | Connect -> "connect"
+    | Custom -> "custom"
+    | Hibernate -> "hibernate"
     | Unknown -> "unknown"
     | Other s -> s
 
@@ -975,6 +984,21 @@ module Telemetry_event_workers = struct
     Jsont.map ~kind:"Telemetry_event_workers" ~dec ~enc Jsont.json
 end
 
+module Span_link = struct
+  type t = { span_id : string; trace_id : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Span_link" (fun span_id trace_id ->
+        { span_id; trace_id })
+    |> Jsont.Object.mem "spanId" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.span_id)
+    |> Jsont.Object.mem "traceId" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.trace_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~span_id ~trace_id () = { span_id; trace_id }
+end
+
 module Telemetry_event_source = struct
   type t = String of string | Json of Jsont.json | Other of Jsont.json
 
@@ -1003,14 +1027,15 @@ module Telemetry_event = struct
     metadata : Telemetry_event_metadata.t;
     workers : Telemetry_event_workers.t option;
     dataset : string;
+    links : Span_link.t list option;
     source : Telemetry_event_source.t;
     timestamp : int;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Telemetry_event"
-      (fun containers metadata workers dataset source timestamp ->
-        { containers; metadata; workers; dataset; source; timestamp })
+      (fun containers metadata workers dataset links source timestamp ->
+        { containers; metadata; workers; dataset; links; source; timestamp })
     |> Jsont.Object.mem "$containers" (Jsont.option Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.containers)
@@ -1021,14 +1046,19 @@ module Telemetry_event = struct
          ~enc:(fun (r : t) -> r.workers)
     |> Jsont.Object.mem "dataset" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset)
+    |> Jsont.Object.mem "links"
+         (Jsont.option (Jsont.list Span_link.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "source" Telemetry_event_source.jsont
          ~enc:(fun (r : t) -> r.source)
     |> Jsont.Object.mem "timestamp" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.timestamp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?containers ~metadata ?workers ~dataset ~source ~timestamp () =
-    { containers; metadata; workers; dataset; source; timestamp }
+  let make ?containers ~metadata ?workers ~dataset ?links ~source ~timestamp ()
+      =
+    { containers; metadata; workers; dataset; links; source; timestamp }
 end
 
 let list ~account_id ?service ?agent ?from ?to_ ?per_page ?cursor () =

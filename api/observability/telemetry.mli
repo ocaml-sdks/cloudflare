@@ -784,10 +784,11 @@ module Query_body_timeframe : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Controls the shape of the response. 'events': individual log lines matching the query. 'calculations': aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. 'invocations': events grouped by request ID. 'traces': distributed trace summaries. 'agents': agent-specific trace summaries. *)
+(** Controls the shape of the response. 'events': individual log lines matching the query. 'calculations': aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. 'invocations': events grouped by request ID. 'traces': distributed trace list (and optionally summaries when chart is true). 'trace-summaries': slowest distributed trace summaries for the scatter chart. 'agents': agent-specific trace summaries. *)
 module Query_body_view : sig
   type t =
     | Traces
+    | Trace_summaries
     | Events
     | Calculations
     | Invocations
@@ -819,7 +820,7 @@ module Query_body : sig
     dry : bool option;
         (** When true, executes the query without persisting the results. Useful for validation or previewing. *)
     granularity : float option;
-        (** Number of time-series buckets. Only used when view is 'calculations'. Omit to let the system auto-detect an appropriate granularity. *)
+        (** Time-series bucket size in milliseconds (minimum 1000ms, clamped to at most 2000 buckets for the requested timeframe). Omit to auto-detect (~60 buckets). *)
     ignore_series : bool option;
         (** When true, omits time-series data from the response and returns only aggregated values. Reduces response size when series are not needed. *)
     limit : float option;
@@ -837,7 +838,7 @@ module Query_body : sig
     timeframe : Query_body_timeframe.t;
         (** Timeframe for the query using Unix timestamps in milliseconds. 'from' must be earlier than 'to'. Narrower timeframes produce faster responses and more specific results. *)
     view : Query_body_view.t option;
-        (** Controls the shape of the response. 'events': individual log lines matching the query. 'calculations': aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. 'invocations': events grouped by request ID. 'traces': distributed trace summaries. 'agents': agent-specific trace summaries. *)
+        (** Controls the shape of the response. 'events': individual log lines matching the query. 'calculations': aggregated metrics (count, avg, p99, etc.) with optional group-by breakdowns and time-series. 'invocations': events grouped by request ID. 'traces': distributed trace list (and optionally summaries when chart is true). 'trace-summaries': slowest distributed trace summaries for the scatter chart. 'agents': agent-specific trace summaries. *)
   }
 
   val jsont : t Jsont.t
@@ -1264,6 +1265,9 @@ module Telemetry_event_workers_1_event_type : sig
     | Jsrpc
     | Websocket
     | Workflow
+    | Connect
+    | Custom
+    | Hibernate
     | Unknown
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -1446,6 +1450,20 @@ module Telemetry_event_workers : sig
   (** JSON codec. *)
 end
 
+(** Type of the [links] member of {!Telemetry_event.t}. *)
+module Span_link : sig
+  type t = {
+    span_id : string;  (** Span ID of the linked span. *)
+    trace_id : string;  (** Trace ID of the linked span. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : span_id:string -> trace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Raw log payload. May be a string or a structured object depending on how the log was emitted. *)
 module Telemetry_event_source : sig
   type t =
@@ -1468,6 +1486,8 @@ module Telemetry_event : sig
         (** Cloudflare Workers event information that enriches your logs for identifying and debugging issues. *)
     dataset : string;
         (** The dataset this event belongs to (e.g. cloudflare-workers). *)
+    links : Span_link.t list option;
+        (** Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail. *)
     source : Telemetry_event_source.t;
         (** Raw log payload. May be a string or a structured object depending on how the log was emitted. *)
     timestamp : int;  (** Event timestamp as a Unix epoch in milliseconds. *)
@@ -1481,6 +1501,7 @@ module Telemetry_event : sig
     metadata:Telemetry_event_metadata.t ->
     ?workers:Telemetry_event_workers.t ->
     dataset:string ->
+    ?links:Span_link.t list ->
     source:Telemetry_event_source.t ->
     timestamp:int ->
     unit ->
@@ -2031,7 +2052,7 @@ module Query_run : sig
         (** ISO-8601 timestamp when the query run was created. *)
     dry : bool;  (** Whether this was a dry run (results not persisted). *)
     granularity : float;
-        (** Number of time-series buckets used for the query. Higher values produce more detailed series data. *)
+        (** Time-series bucket size in milliseconds used for the query. *)
     id : string;  (** Unique identifier for this query run. *)
     query : Query_run_query.t;
         (** A saved query definition with its parameters, metadata, and ownership information. *)
@@ -2270,7 +2291,7 @@ List all the keys in your telemetry events.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/keys]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 
@@ -2287,7 +2308,7 @@ Prepare websocket server for live tail.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/live-tail]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 
@@ -2304,7 +2325,7 @@ Notify live tail that user is still eligible to receive live events.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/live-tail/heartbeat]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 
@@ -2321,7 +2342,7 @@ Run a temporary or saved query.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/query]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 
@@ -2338,7 +2359,7 @@ List unique values found in your events.
 
 {b Request:} [POST /accounts/{account_id}/workers/observability/telemetry/values]
 
-{b Accepted API token permissions} (at least one required){b :} Observability Write, Workers Observability Write.
+{b Accepted API token permissions} (at least one required){b :} Observability Write, Observability Read, Workers Metadata Read-Only, Workers Observability Write, Workers Observability Read.
 
 @param account_id Your Cloudflare account ID.
 

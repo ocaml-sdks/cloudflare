@@ -430,94 +430,6 @@ module Bulk_update_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** A PSK entry for a specific IPsec tunnel. *)
-module Ipsec_tunnel_psk_entry : sig
-  type t = {
-    id : string;
-        (** The ID of the IPsec tunnel.
-
-Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    psk : string;
-        (** A randomly generated or provided string for use in the IPsec tunnel.
-
-Example: [O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?id:string -> psk:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Request body for setting PSKs for multiple IPsec tunnels. *)
-module Ipsec_tunnels_psk_request : sig
-  type t = {
-    psks : Ipsec_tunnel_psk_entry.t list;
-        (** List of tunnel ID and PSK pairs. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : psks:Ipsec_tunnel_psk_entry.t list -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** A successfully applied PSK for an IPsec tunnel. *)
-module Ipsec_tunnel_applied_psk : sig
-  type t = {
-    ipsec_id : string;
-        (** The IKE identifier used for this tunnel on the Cloudflare edge.
-
-Example: [12345_abc123def4567890abcdef1234567890]. *)
-    ipsec_tunnel_id : string;
-        (** Identifier
-
-Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    psk : string;
-        (** A randomly generated or provided string for use in the IPsec tunnel.
-
-Example: [O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy]. *)
-    psk_metadata : Psk_metadata.t;
-        (** The PSK metadata that includes when the PSK was generated. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ipsec_id:string ->
-    ?ipsec_tunnel_id:string ->
-    psk:string ->
-    psk_metadata:Psk_metadata.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Response of {!val-psk_set}. *)
-module Psk_set_result : sig
-  type t = {
-    successfully_applied_psks :
-      Ipsec_tunnel_applied_psk.t Cloudflare_runtime.String_map.t option;
-        (** Map of tunnel IDs to successfully applied PSK details. *)
-    unapplied_psks : string Cloudflare_runtime.String_map.t option;
-        (** Map of tunnel IDs to failure reasons for PSKs that could not be applied. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?successfully_applied_psks:
-      Ipsec_tunnel_applied_psk.t Cloudflare_runtime.String_map.t ->
-    ?unapplied_psks:string Cloudflare_runtime.String_map.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = { ipsec_tunnel : Ipsec_tunnel.t option }
@@ -623,33 +535,6 @@ module Delete_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-psk_generate}. *)
-module Psk_generate_result : sig
-  type t = {
-    ipsec_tunnel_id : string option;
-        (** Identifier
-
-Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
-    psk : string option;
-        (** A randomly generated or provided string for use in the IPsec tunnel.
-
-Example: [O3bwKSjnaoCxDoUxjcq4Rk8ZKkezQUiy]. *)
-    psk_metadata : Psk_metadata.t option;
-        (** The PSK metadata that includes when the PSK was generated. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?ipsec_tunnel_id:string ->
-    ?psk:string ->
-    ?psk_metadata:Psk_metadata.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
@@ -712,26 +597,6 @@ Update multiple IPsec tunnels associated with an account. Use [?validate_only=tr
 @param account_id Identifier
 
 @param x_magic_new_hc_target If true, the health check target in the request and response bodies will be presented using the new object format. Defaults to false. *)
-
-val psk_set :
-  account_id:string ->
-  ?validate_only:bool ->
-  body:Ipsec_tunnels_psk_request.t ->
-  unit ->
-  Psk_set_result.t Cloudflare_runtime.op
-(** Set Pre-Shared Keys (PSK) for IPsec tunnels.
-
-Sets Pre-Shared Keys for multiple IPsec tunnels associated with an account. Use [?validate_only=true] as an optional query parameter to only run validation without persisting changes. After PSKs are applied, they are immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSKs in a safe place.
-
-{b Request:} [POST /accounts/{account_id}/magic/ipsec_tunnels/psk]
-
-{b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic Transit Write.
-
-{b Plans:} enterprise.
-
-@param account_id Identifier
-
-@param validate_only If [true], only run validation without persisting changes. *)
 
 val get :
   account_id:string ->
@@ -800,21 +665,6 @@ Disables and removes a specific static IPsec Tunnel associated with an account. 
 
 @param x_magic_new_hc_target If true, the health check target in the response body will be presented using the new object format. Defaults to false. *)
 
-val psk_generate :
-  account_id:string ->
-  ipsec_tunnel_id:string ->
-  unit ->
-  Psk_generate_result.t Cloudflare_runtime.op
-(** Generate Pre-Shared Key (PSK) for IPsec tunnels.
+(** {1 Subgroups} *)
 
-Generates a Pre-Shared Key for a specific IPsec tunnel used in the IKE session. Use [?validate_only=true] as an optional query parameter to only run validation without persisting changes. After a PSK is generated, the PSK is immediately persisted to Cloudflare's edge and cannot be retrieved later. Store the PSK in a safe place.
-
-{b Request:} [POST /accounts/{account_id}/magic/ipsec_tunnels/{ipsec_tunnel_id}/psk_generate]
-
-{b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic Transit Write.
-
-{b Plans:} enterprise.
-
-@param account_id Identifier
-
-@param ipsec_tunnel_id Identifier *)
+module Psk = Ipsec_tunnels_psk

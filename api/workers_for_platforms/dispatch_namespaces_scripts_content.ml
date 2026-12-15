@@ -282,32 +282,6 @@ module Script_response_named_handlers_item = struct
   let make ?handlers ?name () = { handlers; name }
 end
 
-module Observability_2_agents = struct
-  type t = {
-    enabled : bool option;
-    head_sampling_rate : float option;
-    persist : bool option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Observability_2_agents"
-      (fun enabled head_sampling_rate persist ->
-        { enabled; head_sampling_rate; persist })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_sampling_rate)
-    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.persist)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?enabled ?head_sampling_rate ?persist () =
-    { enabled; head_sampling_rate; persist }
-end
-
 module Observability_2_issues = struct
   type t = { enabled : bool option }
 
@@ -419,7 +393,6 @@ end
 
 module Observability_2 = struct
   type t = {
-    agents : Observability_2_agents.t option;
     enabled : bool;
     head_sampling_rate : float option;
     issues : Observability_2_issues.t option;
@@ -430,17 +403,8 @@ module Observability_2 = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Observability_2"
-      (fun
-        agents
-        enabled
-        head_sampling_rate
-        issues
-        logs
-        redact_query_string
-        traces
-      ->
+      (fun enabled head_sampling_rate issues logs redact_query_string traces ->
         {
-          agents;
           enabled;
           head_sampling_rate;
           issues;
@@ -448,9 +412,6 @@ module Observability_2 = struct
           redact_query_string;
           traces;
         })
-    |> Jsont.Object.mem "agents" (Jsont.option Observability_2_agents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
@@ -470,17 +431,9 @@ module Observability_2 = struct
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?agents ~enabled ?head_sampling_rate ?issues ?logs
-      ?redact_query_string ?traces () =
-    {
-      agents;
-      enabled;
-      head_sampling_rate;
-      issues;
-      logs;
-      redact_query_string;
-      traces;
-    }
+  let make ~enabled ?head_sampling_rate ?issues ?logs ?redact_query_string
+      ?traces () =
+    { enabled; head_sampling_rate; issues; logs; redact_query_string; traces }
 end
 
 module Placement_info_with_mode = struct

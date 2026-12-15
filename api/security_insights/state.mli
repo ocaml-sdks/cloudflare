@@ -49,6 +49,8 @@ Returns account-level Security Center state: whether scans are enabled for the a
 
 {b Request:} [GET /accounts/{account_id}/security-center/state]
 
+{b Accepted API token permissions} (at least one required){b :} Account Security Center Insights Write, Account Security Center Insights Read.
+
 @param account_id Identifier. *)
 
 val update :
@@ -61,5 +63,7 @@ val update :
 Updates account-level Security Center state. Currently supports enabling or disabling scans for the account. Returns the account's state after the update.
 
 {b Request:} [PUT /accounts/{account_id}/security-center/state]
+
+{b Accepted API token permissions} (at least one required){b :} Account Security Center Insights Write.
 
 @param account_id Identifier. *)

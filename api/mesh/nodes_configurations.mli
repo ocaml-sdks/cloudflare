@@ -101,6 +101,7 @@ Example: [2021-01-25T18:22:34.317854Z]. *)
         (** High-availability mode for the Mesh node. [none] means HA is enabled but no provider is configured yet (newly created nodes default to this). [disabled] means HA is explicitly turned off. [aws] uses AWS ENI move for failover. [local] uses virtual IPs (VIPs) on the local interface.
 
 Example: [aws]. *)
+    nat_mode : bool;  (** Whether source NAT is enabled. *)
     tunnel_id : string;
         (** UUID of the tunnel.
 
@@ -119,6 +120,7 @@ Example: [2021-01-25T18:22:34.317854Z]. *)
     configuration_version:int ->
     ?created_at:Ptime.t ->
     ha_mode:Mesh_ha_mode.t ->
+    nat_mode:bool ->
     ?tunnel_id:string ->
     ?updated_at:Ptime.t ->
     unit ->
@@ -138,7 +140,7 @@ module Mesh_configuration_request_body_config : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-update}. *)
+(** Request body of {!val-replace}. *)
 module Mesh_configuration_request_body : sig
   type t = {
     config : Mesh_configuration_request_body_config.t option option;
@@ -149,6 +151,8 @@ module Mesh_configuration_request_body : sig
         (** High-availability mode for the Mesh node. [none] means HA is enabled but no provider is configured yet (newly created nodes default to this). [disabled] means HA is explicitly turned off. [aws] uses AWS ENI move for failover. [local] uses virtual IPs (VIPs) on the local interface.
 
 Example: [aws]. *)
+    nat_mode : bool option;
+        (** Whether source NAT is enabled. If omitted, the existing value is left unchanged. *)
   }
 
   val jsont : t Jsont.t
@@ -157,6 +161,7 @@ Example: [aws]. *)
   val make :
     ?config:Mesh_configuration_request_body_config.t ->
     ha_mode:Mesh_ha_mode.t ->
+    ?nat_mode:bool ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -171,9 +176,9 @@ val get :
   tunnel_id:string ->
   unit ->
   Mesh_configuration_response.t Cloudflare_runtime.op
-(** Get Mesh node HA configuration.
+(** Get Mesh node configuration.
 
-Gets the high-availability configuration for a Mesh node.
+Gets the configuration for a Mesh node.
 
 {b Request:} [GET /accounts/{account_id}/warp_connector/{tunnel_id}/configurations]
 
@@ -183,15 +188,15 @@ Gets the high-availability configuration for a Mesh node.
 
 @param tunnel_id UUID of the tunnel. *)
 
-val update :
+val replace :
   account_id:string ->
   tunnel_id:string ->
   body:Mesh_configuration_request_body.t ->
   unit ->
   Mesh_configuration_response.t Cloudflare_runtime.op
-(** Update Mesh node HA configuration.
+(** Update Mesh node configuration.
 
-Adds or updates the high-availability configuration for a Mesh node.
+Adds or updates the configuration for a Mesh node.
 
 {b Request:} [PUT /accounts/{account_id}/warp_connector/{tunnel_id}/configurations]
 

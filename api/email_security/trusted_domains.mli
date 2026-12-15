@@ -489,6 +489,8 @@ Replaces an existing trusted domain in full. Unlike PATCH, every field is taken 
 
 {b Request:} [PUT /accounts/{account_id}/email-security/settings/trusted_domains/{trusted_domain_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Email Security: Write.
+
 @param account_id Account identifier tag.
 
 @param trusted_domain_id Trusted domain identifier. *)

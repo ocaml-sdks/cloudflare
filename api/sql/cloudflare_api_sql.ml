@@ -163,12 +163,20 @@ module Sql_query_request = struct
 end
 
 module Sql_query_statistics = struct
-  type t = { bytes_read : int64; elapsed_ms : int64; rows_read : int64 }
+  type t = {
+    abr_multiplier : float;
+    bytes_read : int64;
+    elapsed_ms : int64;
+    rows_read : int64;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Sql_query_statistics"
-      (fun bytes_read elapsed_ms rows_read ->
-        { bytes_read; elapsed_ms; rows_read })
+      (fun abr_multiplier bytes_read elapsed_ms rows_read ->
+        { abr_multiplier; bytes_read; elapsed_ms; rows_read })
+    |> Jsont.Object.mem "abr_multiplier"
+         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+         ~enc:(fun (r : t) -> r.abr_multiplier)
     |> Jsont.Object.mem "bytes_read"
          (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
          ~enc:(fun (r : t) -> r.bytes_read)
@@ -180,8 +188,8 @@ module Sql_query_statistics = struct
          ~enc:(fun (r : t) -> r.rows_read)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~bytes_read ~elapsed_ms ~rows_read () =
-    { bytes_read; elapsed_ms; rows_read }
+  let make ~abr_multiplier ~bytes_read ~elapsed_ms ~rows_read () =
+    { abr_multiplier; bytes_read; elapsed_ms; rows_read }
 end
 
 module Sql_query_response = struct

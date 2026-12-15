@@ -21,7 +21,7 @@ Delete a Preview.
 
 {b Request:} [DELETE /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Admin, Individual Workers Admin, Workers Scripts Write.
+{b Accepted API token permissions} (at least one required){b :} Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
 
 @param account_id Identifier.
 

@@ -91,6 +91,20 @@ module End_user_destinations_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Settings for the OAuth 2.0 Device Authorization Grant ({{:https://datatracker.ietf.org/doc/html/rfc8628} RFC 8628}), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. *)
+module Oauth_configuration_device_authorization : sig
+  type t = {
+    enabled : bool option;
+        (** Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to [false] if omitted. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?enabled:bool -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Settings for OAuth dynamic client registration. *)
 module Oauth_configuration_dynamic_client_registration : sig
   type t = {
@@ -143,6 +157,8 @@ end
 (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
 module End_user_oauth_configuration : sig
   type t = {
+    device_authorization : Oauth_configuration_device_authorization.t option;
+        (** Settings for the OAuth 2.0 Device Authorization Grant ({{:https://datatracker.ietf.org/doc/html/rfc8628} RFC 8628}), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. *)
     dynamic_client_registration :
       Oauth_configuration_dynamic_client_registration.t option;
         (** Settings for OAuth dynamic client registration. *)
@@ -156,6 +172,7 @@ module End_user_oauth_configuration : sig
   (** JSON codec. *)
 
   val make :
+    ?device_authorization:Oauth_configuration_device_authorization.t ->
     ?dynamic_client_registration:
       Oauth_configuration_dynamic_client_registration.t ->
     ?enabled:bool ->
@@ -539,6 +556,8 @@ end
 (** {b Beta:} Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support {{:https://datatracker.ietf.org/doc/html/rfc8707} RFC 8707} (Resource Indicators for OAuth 2.0). This feature is currently in beta. *)
 module Oauth_configuration : sig
   type t = {
+    device_authorization : Oauth_configuration_device_authorization.t option;
+        (** Settings for the OAuth 2.0 Device Authorization Grant ({{:https://datatracker.ietf.org/doc/html/rfc8628} RFC 8628}), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device. *)
     dynamic_client_registration :
       Oauth_configuration_dynamic_client_registration.t option;
         (** Settings for OAuth dynamic client registration. *)
@@ -552,6 +571,7 @@ module Oauth_configuration : sig
   (** JSON codec. *)
 
   val make :
+    ?device_authorization:Oauth_configuration_device_authorization.t ->
     ?dynamic_client_registration:
       Oauth_configuration_dynamic_client_registration.t ->
     ?enabled:bool ->
@@ -3633,11 +3653,42 @@ module Target_criteria_infra_app : sig
   (** JSON codec. *)
 end
 
+(** Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP. *)
+module Ssh_capabilities : sig
+  type t = {
+    exec : bool option;
+        (** Allows remote command execution, including rsync and legacy scp. *)
+    local_port_forwarding : bool option;
+        (** Allows local and dynamic port forwarding ([ssh -L] and [ssh -D]). The target opens the forwarded connections, subject to its sshd settings. *)
+    sftp : bool option;
+        (** Allows SFTP. On OpenSSH 9.0 and later, scp uses SFTP unless you pass [-O]. *)
+    shell : bool option;  (** Allows an interactive shell. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?exec:bool ->
+    ?local_port_forwarding:bool ->
+    ?sftp:bool ->
+    ?shell:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** The SSH-specific rules that define how users may connect to the targets secured by your application. *)
 module Connection_rules_ssh : sig
   type t = {
     allow_email_alias : bool option;
         (** Enables using Identity Provider email alias as SSH username. *)
+    capabilities : Ssh_capabilities.t option option;
+        (** Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP.
+
+Example: [{"exec":true,"local_port_forwarding":false,"sftp":false,"shell":true}].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with capabilities = Some None }]. *)
     usernames : string list;
         (** Contains the Unix usernames that may be used when connecting over SSH.
 
@@ -3647,7 +3698,12 @@ Example: [["root","ubuntu"]]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?allow_email_alias:bool -> usernames:string list -> unit -> t
+  val make :
+    ?allow_email_alias:bool ->
+    ?capabilities:Ssh_capabilities.t ->
+    usernames:string list ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

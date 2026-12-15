@@ -195,7 +195,31 @@ module Temp_access_creds_response = struct
     { access_key_id; secret_access_key; session_token }
 end
 
-let create ~account_id ~body () =
+module Create_cf_r2_jurisdiction = struct
+  type t = Default | Eu | Us | Fedramp | Fedramp_high | Other of string
+
+  let of_string = function
+    | "default" -> Default
+    | "eu" -> Eu
+    | "us" -> Us
+    | "fedramp" -> Fedramp
+    | "fedramp-high" -> Fedramp_high
+    | s -> Other s
+
+  let to_string = function
+    | Default -> "default"
+    | Eu -> "eu"
+    | Us -> "us"
+    | Fedramp -> "fedramp"
+    | Fedramp_high -> "fedramp-high"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_cf_r2_jurisdiction" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+let create ~account_id ?cf_r2_jurisdiction ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -203,6 +227,12 @@ let create ~account_id ~body () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/r2/temp-access-credentials";
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cf-r2-jurisdiction"
+             Create_cf_r2_jurisdiction.to_string cf_r2_jurisdiction;
          ])
     ~body:(Cloudflare_runtime.Json_body (Temp_access_creds_request.jsont, body))
     ~response:

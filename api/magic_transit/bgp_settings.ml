@@ -9,11 +9,11 @@ module Bgp_redistribute_sources = struct
     Jsont.Object.map ~kind:"Bgp_redistribute_sources" (fun static_wan ->
         { static_wan })
     |> Jsont.Object.mem "static:wan"
-         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         (Cloudflare_runtime.lenient true Jsont.bool) ~dec_absent:true
          ~enc:(fun (r : t) -> r.static_wan)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~static_wan () = { static_wan }
+  let make ?(static_wan = true) () = { static_wan }
 end
 
 module Bgp_settings = struct

@@ -537,7 +537,7 @@ module Zaraz_config_return_variables_value : sig
 end
 
 (** Type of the [defaultFields] member of {!Zaraz_config_return_tools_value.t}. *)
-module Zaraz_config_return_tools_value_settings_value : sig
+module Zaraz_config_return_tools_value_default_fields_value : sig
   type t =
     | String of string
     | Bool of bool
@@ -567,6 +567,17 @@ module Zaraz_config_return_tools_value_actions_value : sig
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [settings] member of {!Zaraz_config_return_tools_value.t}. *)
+module Zaraz_config_return_tools_value_settings_value : sig
+  type t =
+    | String of string
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Cloudflare Worker that acts as a Managed Component. *)
@@ -616,7 +627,7 @@ module Zaraz_config_return_tools_value : sig
   type t = {
     blocking_triggers : string list;  (** List of blocking trigger IDs. *)
     default_fields :
-      Zaraz_config_return_tools_value_settings_value.t
+      Zaraz_config_return_tools_value_default_fields_value.t
       Cloudflare_runtime.String_map.t;
         (** Default fields for tool's actions. *)
     default_purpose : string option;  (** Default consent purpose ID. *)
@@ -652,7 +663,7 @@ module Zaraz_config_return_tools_value : sig
   val make :
     blocking_triggers:string list ->
     default_fields:
-      Zaraz_config_return_tools_value_settings_value.t
+      Zaraz_config_return_tools_value_default_fields_value.t
       Cloudflare_runtime.String_map.t ->
     ?default_purpose:string ->
     enabled:bool ->

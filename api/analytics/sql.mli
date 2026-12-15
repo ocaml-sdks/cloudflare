@@ -4,9 +4,21 @@
 
 (** {1 Types} *)
 
-(** Type of the [statistics] member of {!Sql_query_response.t}. *)
+(** Execution statistics. All counters are zero for queries authorized through Worker script grants. *)
 module Sql_query_statistics : sig
   type t = {
+    abr_multiplier : float;
+        [@ocaml.doc
+          "Sampling interval of the ABR tier that answered the query on the \
+           ClickHouse backend \226\128\148 the thinning factor of the ladder \
+           table that was queried, not the effective ratio of original rows \
+           represented by the returned rows (compute that with [COUNT(*) / \
+           SUM(1/sampleInterval)]; see the SQL reference). [1] means full \
+           resolution \226\128\148 an unsampled dataset, a full-resolution \
+           tier, a cached response, or no tier reported. Weighted aggregates \
+           such as [COUNT(*)] are already resolution-stable and must not be \
+           divided by this value. Log Explorer responses have no [statistics] \
+           envelope."]
     bytes_read : int64;
         (** Number of source bytes read while executing the query. *)
     elapsed_ms : int64;  (** Backend execution time in milliseconds. *)
@@ -18,7 +30,12 @@ module Sql_query_statistics : sig
   (** JSON codec. *)
 
   val make :
-    bytes_read:int64 -> elapsed_ms:int64 -> rows_read:int64 -> unit -> t
+    abr_multiplier:float ->
+    bytes_read:int64 ->
+    elapsed_ms:int64 ->
+    rows_read:int64 ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -29,6 +46,7 @@ module Sql_query_response : sig
         (** Query result rows keyed by the selected column names. *)
     rows : int64;  (** Number of rows in [data]. *)
     statistics : Sql_query_statistics.t;
+        (** Execution statistics. All counters are zero for queries authorized through Worker script grants. *)
   }
 
   val jsont : t Jsont.t
@@ -63,6 +81,7 @@ module Click_house_json_query_response : sig
     rows_before_limit_at_least : int64;
         (** ClickHouse pre-limit count, or rows when unavailable. *)
     statistics : Sql_query_statistics.t;
+        (** Execution statistics. All counters are zero for queries authorized through Worker script grants. *)
   }
 
   val jsont : t Jsont.t

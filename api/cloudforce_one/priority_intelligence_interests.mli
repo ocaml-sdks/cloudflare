@@ -65,8 +65,8 @@ module Create_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = { enabled : bool option; value : string option }
 
   val jsont : t Jsont.t
@@ -109,10 +109,10 @@ Creates a structured account interest used by Priority Intelligence Option 2 eva
 
 @param account_id Account ID *)
 
-val update :
+val edit :
   account_id:string ->
   interest_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
   unit Cloudflare_runtime.op
 (** Update an account interest for PIR Option 2.

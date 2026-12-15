@@ -264,7 +264,7 @@ end
 
 module Get_result = Create_result
 
-module Update_body = struct
+module Edit_body = struct
   type t = {
     config : string option;
     is_active : bool option;
@@ -274,7 +274,7 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
+    Jsont.Object.map ~kind:"Edit_body"
       (fun config is_active name output_schema prompt ->
         { config; is_active; name; output_schema; prompt })
     |> Jsont.Object.mem "config" (Jsont.option Jsont.string)
@@ -298,7 +298,7 @@ module Update_body = struct
     { config; is_active; name; output_schema; prompt }
 end
 
-module Update_result = Create_result
+module Edit_result = Create_result
 module Delete_result = Create_result
 
 let list ~account_id ?page ?per_page () =
@@ -351,7 +351,7 @@ let get ~account_id ~skill_id () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~account_id ~skill_id ~body () =
+let edit ~account_id ~skill_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -361,10 +361,10 @@ let update ~account_id ~skill_id ~body () =
            "/cloudforce-one/v2/threat-signals/skills/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id skill_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Update_result.jsont))
+         (Cloudflare_runtime.result_jsont Edit_result.jsont))
     ()
 
 let delete ~account_id ~skill_id () =

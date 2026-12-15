@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** An item of the response of {!val-list}. *)
+(** Response of {!val-get}. *)
 module Certificates_2 : sig
   type t = {
     id : string option;  (** The key ID of this certificate. *)
@@ -38,13 +38,10 @@ end
 
     Each function returns an operation, which a runner sends. *)
 
-val list :
-  account_id:string ->
-  unit ->
-  Certificates_2.t Cloudflare_runtime.page Cloudflare_runtime.op
-(** List SSH Certificate Authorities (CA).
+val get : account_id:string -> unit -> Certificates_2.t Cloudflare_runtime.op
+(** Get the SSH Certificate Authority (CA).
 
-Lists SSH Certificate Authorities (CA).
+Gets the account's SSH Certificate Authority (CA). An account has at most one. Returns 404 with error code 12112 if the account has none.
 
 {b Request:} [GET /accounts/{account_id}/access/gateway_ca]
 
@@ -55,7 +52,7 @@ Lists SSH Certificate Authorities (CA).
 val create : account_id:string -> unit -> Certificates_2.t Cloudflare_runtime.op
 (** Add a new SSH Certificate Authority (CA).
 
-Adds a new SSH Certificate Authority (CA).
+Adds a new SSH Certificate Authority (CA). An account has at most one. Returns 409 with error code 12114 if the account already has one.
 
 {b Request:} [POST /accounts/{account_id}/access/gateway_ca]
 
@@ -63,19 +60,13 @@ Adds a new SSH Certificate Authority (CA).
 
 @param account_id Identifier. *)
 
-val delete :
-  account_id:string ->
-  certificate_id:string ->
-  unit ->
-  Delete_result.t Cloudflare_runtime.op
-(** Delete an SSH Certificate Authority (CA).
+val delete : account_id:string -> unit -> Delete_result.t Cloudflare_runtime.op
+(** Delete the SSH Certificate Authority (CA).
 
-Deletes an SSH Certificate Authority.
+Deletes the account's SSH Certificate Authority (CA). Succeeds, with an empty [id], if the account has none.
 
-{b Request:} [DELETE /accounts/{account_id}/access/gateway_ca/{certificate_id}]
+{b Request:} [DELETE /accounts/{account_id}/access/gateway_ca]
 
 {b Accepted API token permissions} (at least one required){b :} Access: SSH Auditing Write, Zero Trust Write.
 
-@param account_id Identifier.
-
-@param certificate_id UUID. *)
+@param account_id Identifier. *)

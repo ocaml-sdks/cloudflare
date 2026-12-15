@@ -498,18 +498,44 @@ module Client_certificate_v2_input_request = struct
     }
 end
 
-module Antivirus_input_request = struct
-  type t = { update_window_days : float option }
+module Antivirus_input_request_system_extensions_item = struct
+  type t = { bundle_id : string; team_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Antivirus_input_request" (fun update_window_days ->
-        { update_window_days })
+    Jsont.Object.map ~kind:"Antivirus_input_request_system_extensions_item"
+      (fun bundle_id team_id -> { bundle_id; team_id })
+    |> Jsont.Object.mem "bundle_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.bundle_id)
+    |> Jsont.Object.mem "team_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.team_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~bundle_id ~team_id () = { bundle_id; team_id }
+end
+
+module Antivirus_input_request = struct
+  type t = {
+    system_extensions :
+      Antivirus_input_request_system_extensions_item.t list option;
+    update_window_days : float option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Antivirus_input_request"
+      (fun system_extensions update_window_days ->
+        { system_extensions; update_window_days })
+    |> Jsont.Object.mem "system_extensions"
+         (Jsont.option
+            (Jsont.list Antivirus_input_request_system_extensions_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.system_extensions)
     |> Jsont.Object.mem "update_window_days" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.update_window_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?update_window_days () = { update_window_days }
+  let make ?system_extensions ?update_window_days () =
+    { system_extensions; update_window_days }
 end
 
 module Workspace_one_input_request_compliance_status = struct
@@ -1273,7 +1299,8 @@ module Input = struct
             Client_certificate_v2_input_request.jsont
             (fun x -> Client_certificate_v2_input_request x);
           Cloudflare_runtime.Untagged.case
-            (Cloudflare_runtime.Untagged.Object ([ "update_window_days" ], []))
+            (Cloudflare_runtime.Untagged.Object
+               ([ "system_extensions"; "update_window_days" ], []))
             Antivirus_input_request.jsont
             (fun x -> Antivirus_input_request x);
           Cloudflare_runtime.Untagged.case

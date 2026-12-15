@@ -35,7 +35,7 @@ Example: [https://example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
+(** Request body of {!val-replace}. *)
 module Webhook_request : sig
   type t = Jsont.json
   (** Not typed by these bindings: one of [object]. *)
@@ -44,8 +44,8 @@ module Webhook_request : sig
   (** JSON codec. *)
 end
 
-module Update_result = Get_result
-(** Response of {!val-update}. *)
+module Replace_result = Get_result
+(** Response of {!val-replace}. *)
 
 (** {1 Operations}
 
@@ -62,11 +62,11 @@ Retrieve current on-demand webhook information.
 
 @param account_id The account identifier tag. *)
 
-val update :
+val replace :
   account_id:string ->
   body:Webhook_request.t ->
   unit ->
-  Update_result.t Cloudflare_runtime.op
+  Replace_result.t Cloudflare_runtime.op
 (** Create VOD webhooks.
 
 Create a webhook for notifications about on-demand video uploads.

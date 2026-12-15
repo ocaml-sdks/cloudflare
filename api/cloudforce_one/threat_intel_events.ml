@@ -996,6 +996,7 @@ module Create_body = struct
     attacker : string option option;
     attacker_country : string option;
     category : string;
+    dataset_attributes : Jsont.json option;
     dataset_id : string option;
     date : Ptime.t option;
     event : string;
@@ -1018,6 +1019,7 @@ module Create_body = struct
         attacker
         attacker_country
         category
+        dataset_attributes
         dataset_id
         date
         event
@@ -1037,6 +1039,7 @@ module Create_body = struct
           attacker;
           attacker_country;
           category;
+          dataset_attributes;
           dataset_id;
           date;
           event;
@@ -1062,6 +1065,9 @@ module Create_body = struct
          ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
+    |> Jsont.Object.mem "datasetAttributes" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dataset_attributes)
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
@@ -1102,14 +1108,15 @@ module Create_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?account_id ?attacker ?attacker_country ~category ?dataset_id ?date
-      ~event ?indicator ?indicator_type ?indicators ?insight ~raw ?source ?tags
-      ?target_country ?target_industry ~tlp () =
+  let make ?account_id ?attacker ?attacker_country ~category ?dataset_attributes
+      ?dataset_id ?date ~event ?indicator ?indicator_type ?indicators ?insight
+      ~raw ?source ?tags ?target_country ?target_industry ~tlp () =
     {
       account_id;
       attacker = Stdlib.Option.map Stdlib.Option.some attacker;
       attacker_country;
       category;
+      dataset_attributes;
       dataset_id;
       date;
       event;
@@ -1354,6 +1361,7 @@ module Bulk_create_body_data_item = struct
     attacker : string option option;
     attacker_country : string option;
     category : string;
+    dataset_attributes : Jsont.json option;
     dataset_id : string option;
     date : Ptime.t option;
     event : string;
@@ -1375,6 +1383,7 @@ module Bulk_create_body_data_item = struct
         attacker
         attacker_country
         category
+        dataset_attributes
         dataset_id
         date
         event
@@ -1393,6 +1402,7 @@ module Bulk_create_body_data_item = struct
           attacker;
           attacker_country;
           category;
+          dataset_attributes;
           dataset_id;
           date;
           event;
@@ -1417,6 +1427,9 @@ module Bulk_create_body_data_item = struct
          ~enc:(fun (r : t) -> r.attacker_country)
     |> Jsont.Object.mem "category" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.category)
+    |> Jsont.Object.mem "datasetAttributes" (Jsont.option Jsont.json)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dataset_attributes)
     |> Jsont.Object.mem "datasetId" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.dataset_id)
@@ -1454,14 +1467,15 @@ module Bulk_create_body_data_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tlp)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?account_id ?attacker ?attacker_country ~category ?dataset_id ?date
-      ~event ?indicator ?indicator_type ?indicators ?insight ~raw ?tags
-      ?target_country ?target_industry ~tlp () =
+  let make ?account_id ?attacker ?attacker_country ~category ?dataset_attributes
+      ?dataset_id ?date ~event ?indicator ?indicator_type ?indicators ?insight
+      ~raw ?tags ?target_country ?target_industry ~tlp () =
     {
       account_id;
       attacker = Stdlib.Option.map Stdlib.Option.some attacker;
       attacker_country;
       category;
+      dataset_attributes;
       dataset_id;
       date;
       event;
@@ -1787,7 +1801,7 @@ module Replace_body_raw = struct
     { data = Stdlib.Option.map Stdlib.Option.some data; source; tlp }
 end
 
-module Bulk_update_body_updates = struct
+module Bulk_edit_body_updates = struct
   type t = {
     attacker : string option option;
     attacker_country : string option;
@@ -1804,7 +1818,7 @@ module Bulk_update_body_updates = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_update_body_updates"
+    Jsont.Object.map ~kind:"Bulk_edit_body_updates"
       (fun
         attacker
         attacker_country
@@ -1890,23 +1904,23 @@ module Bulk_update_body_updates = struct
     }
 end
 
-module Bulk_update_body = struct
+module Bulk_edit_body = struct
   type t = {
     dataset_id : string;
     event_ids : string list;
-    updates : Bulk_update_body_updates.t;
+    updates : Bulk_edit_body_updates.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_update_body"
-      (fun dataset_id event_ids updates -> { dataset_id; event_ids; updates })
+    Jsont.Object.map ~kind:"Bulk_edit_body" (fun dataset_id event_ids updates ->
+        { dataset_id; event_ids; updates })
     |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset_id)
     |> Jsont.Object.mem "eventIds"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.event_ids)
-    |> Jsont.Object.mem "updates" Bulk_update_body_updates.jsont
+    |> Jsont.Object.mem "updates" Bulk_edit_body_updates.jsont
          ~enc:(fun (r : t) -> r.updates)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
@@ -1914,11 +1928,11 @@ module Bulk_update_body = struct
     { dataset_id; event_ids; updates }
 end
 
-module Bulk_update_response_failures_item = struct
+module Bulk_edit_response_failures_item = struct
   type t = { error : string; event_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_update_response_failures_item"
+    Jsont.Object.map ~kind:"Bulk_edit_response_failures_item"
       (fun error event_id -> { error; event_id })
     |> Jsont.Object.mem "error" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.error)
@@ -1929,22 +1943,22 @@ module Bulk_update_response_failures_item = struct
   let make ~error ~event_id () = { error; event_id }
 end
 
-module Bulk_update_response = struct
+module Bulk_edit_response = struct
   type t = {
     failed_count : float;
-    failures : Bulk_update_response_failures_item.t list option;
+    failures : Bulk_edit_response_failures_item.t list option;
     updated_count : float;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_update_response"
+    Jsont.Object.map ~kind:"Bulk_edit_response"
       (fun failed_count failures updated_count ->
         { failed_count; failures; updated_count })
     |> Jsont.Object.mem "failedCount"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.failed_count)
     |> Jsont.Object.mem "failures"
-         (Jsont.option (Jsont.list Bulk_update_response_failures_item.jsont))
+         (Jsont.option (Jsont.list Bulk_edit_response_failures_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.failures)
     |> Jsont.Object.mem "updatedCount"
@@ -2075,8 +2089,8 @@ module Replace_body = struct
 end
 
 module Replace_response = Create_response
-module Update_body = Replace_body
-module Update_response = Create_response
+module Edit_body = Replace_body
+module Edit_response = Create_response
 
 let list ~account_id ?cursor ?search ?search_branches ?page ?page_size ?order_by
     ?order ?dataset_id ?force_refresh ?format ?cache () =
@@ -2238,7 +2252,7 @@ let move ~account_id ~dataset_id ?keep_raw_data ~body () =
     ~body:(Cloudflare_runtime.Json_body (Move_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Move_response.jsont) ()
 
-let delete ~account_id ~dataset_id ~event_ids () =
+let bulk_delete ~account_id ~dataset_id ~event_ids () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
@@ -2265,7 +2279,7 @@ let graphql ~account_id () =
          ])
     ~response:(Cloudflare_runtime.Json Graphql_response.jsont) ()
 
-let bulk_update ~account_id ~body () =
+let bulk_edit ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -2274,8 +2288,8 @@ let bulk_update ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/events/update/bulk";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Bulk_update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Bulk_update_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Bulk_edit_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Bulk_edit_response.jsont) ()
 
 let replace ~account_id ~event_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -2290,7 +2304,7 @@ let replace ~account_id ~event_id ~body () =
     ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
 
-let update ~account_id ~event_id ~body () =
+let edit ~account_id ~event_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -2300,8 +2314,8 @@ let update ~account_id ~event_id ~body () =
            "/cloudforce-one/events/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id event_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Edit_response.jsont) ()
 
 (** {1 Subgroups} *)
 

@@ -222,10 +222,6 @@ module Bot_fight_mode_config : sig
   type t = {
     ai_agents : Ai_agents.t option;
         (** Configure blocking behavior for supported personal AI agents. *)
-    ai_bots_migration_opt_out : bool option;
-        (** Temporary migration flag tracking zones opted out of AI bots managed-rule updates.
-
-Example: [false]. *)
     ai_bots_protection : Ai_bots_protection.t option;
         (** Enable rule to block AI Scrapers and Crawlers.
 
@@ -270,10 +266,6 @@ Example: [false]. *)
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
 Example: [true]. *)
-    site_insights_sharing_enabled : bool option;
-        (** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-Example: [true]. *)
     using_latest_model : bool option;
         (** A read-only field that indicates whether the zone currently is running the latest ML model.
 
@@ -292,7 +284,6 @@ Example: [true]. *)
 
   val make :
     ?ai_agents:Ai_agents.t ->
-    ?ai_bots_migration_opt_out:bool ->
     ?ai_bots_protection:Ai_bots_protection.t ->
     ?ai_search:Ai_search.t ->
     ?ai_training:Ai_training.t ->
@@ -304,7 +295,6 @@ Example: [true]. *)
     ?enable_js:bool ->
     ?is_robots_txt_managed:bool ->
     ?jsd_api_results_enabled:bool ->
-    ?site_insights_sharing_enabled:bool ->
     ?using_latest_model:bool ->
     ?fight_mode:bool ->
     ?stale_zone_configuration:Bot_fight_mode_config_stale_zone_configuration.t ->
@@ -369,10 +359,6 @@ module Sbfm_definitely_config : sig
   type t = {
     ai_agents : Ai_agents.t option;
         (** Configure blocking behavior for supported personal AI agents. *)
-    ai_bots_migration_opt_out : bool option;
-        (** Temporary migration flag tracking zones opted out of AI bots managed-rule updates.
-
-Example: [false]. *)
     ai_bots_protection : Ai_bots_protection.t option;
         (** Enable rule to block AI Scrapers and Crawlers.
 
@@ -417,10 +403,6 @@ Example: [false]. *)
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
 Example: [true]. *)
-    site_insights_sharing_enabled : bool option;
-        (** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-Example: [true]. *)
     using_latest_model : bool option;
         (** A read-only field that indicates whether the zone currently is running the latest ML model.
 
@@ -451,7 +433,6 @@ Example: [allow]. *)
 
   val make :
     ?ai_agents:Ai_agents.t ->
-    ?ai_bots_migration_opt_out:bool ->
     ?ai_bots_protection:Ai_bots_protection.t ->
     ?ai_search:Ai_search.t ->
     ?ai_training:Ai_training.t ->
@@ -463,7 +444,6 @@ Example: [allow]. *)
     ?enable_js:bool ->
     ?is_robots_txt_managed:bool ->
     ?jsd_api_results_enabled:bool ->
-    ?site_insights_sharing_enabled:bool ->
     ?using_latest_model:bool ->
     ?optimize_wordpress:bool ->
     ?sbfm_definitely_automated:Sbfm_definitely_automated.t ->
@@ -512,10 +492,6 @@ module Sbfm_likely_config : sig
   type t = {
     ai_agents : Ai_agents.t option;
         (** Configure blocking behavior for supported personal AI agents. *)
-    ai_bots_migration_opt_out : bool option;
-        (** Temporary migration flag tracking zones opted out of AI bots managed-rule updates.
-
-Example: [false]. *)
     ai_bots_protection : Ai_bots_protection.t option;
         (** Enable rule to block AI Scrapers and Crawlers.
 
@@ -560,10 +536,6 @@ Example: [false]. *)
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
 Example: [true]. *)
-    site_insights_sharing_enabled : bool option;
-        (** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-Example: [true]. *)
     using_latest_model : bool option;
         (** A read-only field that indicates whether the zone currently is running the latest ML model.
 
@@ -598,7 +570,6 @@ Example: [allow]. *)
 
   val make :
     ?ai_agents:Ai_agents.t ->
-    ?ai_bots_migration_opt_out:bool ->
     ?ai_bots_protection:Ai_bots_protection.t ->
     ?ai_search:Ai_search.t ->
     ?ai_training:Ai_training.t ->
@@ -610,7 +581,6 @@ Example: [allow]. *)
     ?enable_js:bool ->
     ?is_robots_txt_managed:bool ->
     ?jsd_api_results_enabled:bool ->
-    ?site_insights_sharing_enabled:bool ->
     ?using_latest_model:bool ->
     ?optimize_wordpress:bool ->
     ?sbfm_definitely_automated:Sbfm_definitely_automated.t ->
@@ -660,10 +630,6 @@ module Bm_subscription_config : sig
   type t = {
     ai_agents : Ai_agents.t option;
         (** Configure blocking behavior for supported personal AI agents. *)
-    ai_bots_migration_opt_out : bool option;
-        (** Temporary migration flag tracking zones opted out of AI bots managed-rule updates.
-
-Example: [false]. *)
     ai_bots_protection : Ai_bots_protection.t option;
         (** Enable rule to block AI Scrapers and Crawlers.
 
@@ -708,10 +674,6 @@ Example: [false]. *)
         (** Whether to use JavaScript Detection results submitted through the API for this zone.
 
 Example: [true]. *)
-    site_insights_sharing_enabled : bool option;
-        (** Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-Example: [true]. *)
     using_latest_model : bool option;
         (** A read-only field that indicates whether the zone currently is running the latest ML model.
 
@@ -738,7 +700,6 @@ Example: [false]. *)
 
   val make :
     ?ai_agents:Ai_agents.t ->
-    ?ai_bots_migration_opt_out:bool ->
     ?ai_bots_protection:Ai_bots_protection.t ->
     ?ai_search:Ai_search.t ->
     ?ai_training:Ai_training.t ->
@@ -750,7 +711,6 @@ Example: [false]. *)
     ?enable_js:bool ->
     ?is_robots_txt_managed:bool ->
     ?jsd_api_results_enabled:bool ->
-    ?site_insights_sharing_enabled:bool ->
     ?using_latest_model:bool ->
     ?auto_update_model:bool ->
     ?bm_cookie_enabled:bool ->

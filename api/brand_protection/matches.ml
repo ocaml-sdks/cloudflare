@@ -23,6 +23,37 @@ module Query_match = struct
   let make ?matches ?total () = { matches; total }
 end
 
+module Get_response_daily_limit = struct
+  type t = {
+    limit : int;
+    reached : bool;
+    remaining : int;
+    resets_at : Ptime.t option;
+    used : int;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Get_response_daily_limit"
+      (fun limit reached remaining resets_at used ->
+        { limit; reached; remaining; resets_at; used })
+    |> Jsont.Object.mem "limit" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.limit)
+    |> Jsont.Object.mem "reached" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.reached)
+    |> Jsont.Object.mem "remaining" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.remaining)
+    |> Jsont.Object.mem "resets_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resets_at)
+    |> Jsont.Object.mem "used" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.used)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~limit ~reached ~remaining ?resets_at ~used () =
+    { limit; reached; remaining; resets_at; used }
+end
+
 module Get_response_matches_item_ai_verdict = struct
   type t = Confirmed | Rejected | Unavailable | Not_sent | Other of string
 
@@ -252,11 +283,18 @@ module Get_response_matches_item = struct
 end
 
 module Get_response = struct
-  type t = { matches : Get_response_matches_item.t list; total : int }
+  type t = {
+    daily_limit : Get_response_daily_limit.t option;
+    matches : Get_response_matches_item.t list;
+    total : int;
+  }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_response" (fun matches total ->
-        { matches; total })
+    Jsont.Object.map ~kind:"Get_response" (fun daily_limit matches total ->
+        { daily_limit; matches; total })
+    |> Jsont.Object.mem "daily_limit"
+         (Jsont.option Get_response_daily_limit.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.daily_limit)
     |> Jsont.Object.mem "matches"
          (Cloudflare_runtime.lenient []
             (Jsont.list Get_response_matches_item.jsont))
@@ -266,7 +304,7 @@ module Get_response = struct
          ~dec_absent:0 ~enc:(fun (r : t) -> r.total)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~matches ~total () = { matches; total }
+  let make ?daily_limit ~matches ~total () = { daily_limit; matches; total }
 end
 
 module Get_quality = struct

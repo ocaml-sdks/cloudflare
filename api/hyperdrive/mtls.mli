@@ -89,6 +89,6 @@ Enables or disables an uploaded mTLS client or CA certificate for use by Hyperdr
 
 {b Request:} [POST /accounts/{account_id}/hyperdrive/mtls/bind]
 
-{b Accepted API token permissions} (at least one required){b :} Account: SSL and Certificates Read, Account: SSL and Certificates Write.
+{b Accepted API token permissions} (at least one required){b :} Hyperdrive Write.
 
 @param account_id The Cloudflare account ID. *)

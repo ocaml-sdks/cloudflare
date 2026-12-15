@@ -4,9 +4,29 @@
 
 (** {1 Types} *)
 
+(** The type of appeal being submitted. "misclassified" says the report is a mistake (shown as "False positive"). *)
+module Appeal_type : sig
+  type t =
+    | Counter_notice
+    | Content_removed
+    | Misclassified
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-eligibility}. *)
 module Appeal_eligibility : sig
   type t = {
+    allowed_types : Appeal_type.t list;
+        (** Appeal types the report accepts right now, given its report type and notice period. Listed even when [appealable] is false, and empty when the report accepts no type. *)
     appeal_count : int;
         (** Number of appeals submitted against the report so far. *)
     appealable : bool;
@@ -28,6 +48,7 @@ Example: [2009-11-10T23:00:00Z]. *)
   (** JSON codec. *)
 
   val make :
+    allowed_types:Appeal_type.t list ->
     appeal_count:int ->
     appealable:bool ->
     has_appealable_mitigations:bool ->
@@ -51,7 +72,7 @@ val eligibility :
   Appeal_eligibility.t Cloudflare_runtime.op
 (** Check whether a report can be appealed.
 
-Returns whether the report is currently appealable, along with the signals behind that decision: whether it already has an open appeal, how many appeals have been submitted against it, and whether it has at least one mitigation that an appeal could reverse. Report-level appeals are currently available only for DMCA (copyright) reports. For other report types this operation returns the same [404 Report not found] response as a report that does not exist for the account.
+Returns whether the report is currently appealable, along with the signals behind that decision: whether it already has an open appeal, how many appeals have been submitted against it, and whether it has at least one mitigation that an appeal could reverse. Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled. For other report types this operation returns the same [404 Report not found] response as a report that does not exist for the account.
 
 {b Request:} [GET /accounts/{account_id}/abuse-reports/{report_id}/appeals/eligibility]
 

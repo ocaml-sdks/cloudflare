@@ -425,6 +425,8 @@ Returns a list of available applications with use cases and permissions.
 
 {b Request:} [GET /accounts/{account_id}/one/applications]
 
+{b Accepted API token permissions} (at least one required){b :} CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+
 @param account_id Cloudflare account identifier.
 
 @param environment Environment to request (standard, fedramp). The result follows the account's FedRAMP entitlement: FedRAMP-enabled accounts always receive FedRAMP applications and other accounts receive standard applications. Any other non-empty value returns 400.
@@ -444,6 +446,8 @@ val get :
 Returns full application details including auth methods, use cases, and permissions.
 
 {b Request:} [GET /accounts/{account_id}/one/applications/{application_id}]
+
+{b Accepted API token permissions} (at least one required){b :} CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
 
 @param account_id Cloudflare account identifier.
 

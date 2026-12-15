@@ -27,6 +27,21 @@ module Ofrep_evaluation_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [eventStreams] member of {!Ofrep_bulk_evaluation_response.t}. *)
+module Ofrep_bulk_evaluation_response_event_streams_item : sig
+  type t = {
+    inactivity_delay_sec : int;
+    type_ : string;  (** Always ["sse"]: [make] sets it. *)
+    url : string;  (** Single-use, ticket-authenticated SSE URL. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : inactivity_delay_sec:int -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [metadata] member of {!Ofrep_evaluation_success.t}. *)
 module Ofrep_evaluation_success_metadata_value : sig
   type t =
@@ -145,17 +160,39 @@ module Ofrep_bulk_evaluation_response_flags_item : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-evaluate_all}. *)
-module Ofrep_bulk_evaluation_response : sig
+(** Type of the [metadata] member of {!Ofrep_bulk_evaluation_response.t}. *)
+module Ofrep_bulk_evaluation_response_metadata : sig
   type t = {
-    flags : Ofrep_bulk_evaluation_response_flags_item.t list;
-        (** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. *)
+    version : string;  (** Hash of the configuration used for this response. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : flags:Ofrep_bulk_evaluation_response_flags_item.t list -> unit -> t
+  val make : version:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-evaluate_all}. *)
+module Ofrep_bulk_evaluation_response : sig
+  type t = {
+    event_streams :
+      Ofrep_bulk_evaluation_response_event_streams_item.t list option;
+        (** Stream advertised when [Flagship-Event-Stream: sse] is requested and a ticket is available. *)
+    flags : Ofrep_bulk_evaluation_response_flags_item.t list;
+        (** One entry per flag in the app. A flag with an invalid config is reported as a failure entry. *)
+    metadata : Ofrep_bulk_evaluation_response_metadata.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?event_streams:Ofrep_bulk_evaluation_response_event_streams_item.t list ->
+    flags:Ofrep_bulk_evaluation_response_flags_item.t list ->
+    metadata:Ofrep_bulk_evaluation_response_metadata.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -166,13 +203,15 @@ end
 val evaluate_all :
   account_id:string ->
   app_id:string ->
+  ?flag_config_etag:string ->
   ?if_none_match:string ->
+  ?flagship_event_stream:string ->
   body:Ofrep_evaluation_request.t ->
   unit ->
   Ofrep_bulk_evaluation_response.t Cloudflare_runtime.op
 (** Evaluate all flags (OFREP).
 
-Evaluates every flag in the app following the {{:https://github.com/open-feature/protocol} OpenFeature Remote Evaluation Protocol} (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned [ETag] in [If-None-Match] to receive [304] when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit [key] from the OFREP error body.
+Evaluates every flag in the app following the {{:https://github.com/open-feature/protocol} OpenFeature Remote Evaluation Protocol} (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned [ETag] in [If-None-Match] to receive [304] when the evaluated results and [metadata.version] are unchanged; pass an SSE event version as [flagConfigEtag] to refetch with [200] even if the HTTP validator matches. A rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit [key] from the OFREP error body.
 
 {b Request:} [POST /accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags]
 
@@ -184,7 +223,11 @@ Evaluates every flag in the app following the {{:https://github.com/open-feature
 
 @param app_id Flagship app ID returned when the app was created.
 
-@param if_none_match Previously returned ETag, or [*]. *)
+@param flag_config_etag Configuration version from a [refetchEvaluation] SSE event; forces a fresh 200 response even if [If-None-Match] matches.
+
+@param if_none_match Previously returned ETag, or [*].
+
+@param flagship_event_stream Set to [sse] to request a single-use ticketed configuration stream in [eventStreams]. *)
 
 val evaluate :
   account_id:string ->

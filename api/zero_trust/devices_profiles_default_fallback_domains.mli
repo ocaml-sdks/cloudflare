@@ -27,6 +27,33 @@ Example: [example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Request body of {!val-update}. *)
+module Fallback_domains_request_item : sig
+  type t = {
+    description : string option option;
+        (** A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
+
+Example: [Domain bypass for local development].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
+    dns_server : string list option option;
+        (** A list of IP addresses to handle domain resolution. Null is treated as an empty list.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with dns_server = Some None }]. *)
+    suffix : string;
+        (** The domain suffix to match when resolving locally.
+
+Example: [example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?description:string -> ?dns_server:string list -> suffix:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
@@ -43,7 +70,7 @@ Fetches a list of domains to bypass Gateway DNS resolution. These domains will u
 
 val update :
   account_id:string ->
-  body:Fallback_domain.t list ->
+  body:Fallback_domains_request_item.t list ->
   unit ->
   Fallback_domain.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Set your Local Domain Fallback list.

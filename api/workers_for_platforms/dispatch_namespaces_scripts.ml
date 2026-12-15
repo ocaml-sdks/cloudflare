@@ -282,38 +282,6 @@ module Script_response_named_handlers_item = struct
   let make ?handlers ?name () = { handlers; name }
 end
 
-module Observability_2_agents = struct
-  type t = {
-    enabled : bool option;
-    head_sampling_rate : float option option;
-    persist : bool option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Observability_2_agents"
-      (fun enabled head_sampling_rate persist ->
-        { enabled; head_sampling_rate; persist })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate"
-         (Cloudflare_runtime.nullable Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_sampling_rate)
-    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.persist)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?enabled ?head_sampling_rate ?persist () =
-    {
-      enabled;
-      head_sampling_rate =
-        Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
-      persist;
-    }
-end
-
 module Observability_2_issues = struct
   type t = { enabled : bool option }
 
@@ -444,7 +412,6 @@ end
 
 module Observability_2 = struct
   type t = {
-    agents : Observability_2_agents.t option option;
     enabled : bool;
     head_sampling_rate : float option option;
     issues : Observability_2_issues.t option option;
@@ -455,17 +422,8 @@ module Observability_2 = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Observability_2"
-      (fun
-        agents
-        enabled
-        head_sampling_rate
-        issues
-        logs
-        redact_query_string
-        traces
-      ->
+      (fun enabled head_sampling_rate issues logs redact_query_string traces ->
         {
-          agents;
           enabled;
           head_sampling_rate;
           issues;
@@ -473,10 +431,6 @@ module Observability_2 = struct
           redact_query_string;
           traces;
         })
-    |> Jsont.Object.mem "agents"
-         (Cloudflare_runtime.nullable Observability_2_agents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "head_sampling_rate"
@@ -500,10 +454,9 @@ module Observability_2 = struct
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?agents ~enabled ?head_sampling_rate ?issues ?logs
-      ?redact_query_string ?traces () =
+  let make ~enabled ?head_sampling_rate ?issues ?logs ?redact_query_string
+      ?traces () =
     {
-      agents = Stdlib.Option.map Stdlib.Option.some agents;
       enabled;
       head_sampling_rate =
         Stdlib.Option.map Stdlib.Option.some head_sampling_rate;
@@ -2776,12 +2729,12 @@ module Binding_item = struct
   let make ~type_ () = { type_ }
 end
 
-module Update_multipart_body_metadata_code_update_strategy_with_mode = struct
+module Multipart_script_metadata_code_update_strategy_with_mode = struct
   type t = { mode : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Update_multipart_body_metadata_code_update_strategy_with_mode"
+      ~kind:"Multipart_script_metadata_code_update_strategy_with_mode"
       (fun mode -> { mode })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
@@ -2790,13 +2743,12 @@ module Update_multipart_body_metadata_code_update_strategy_with_mode = struct
   let make () = { mode = "immediate" }
 end
 
-module Update_multipart_body_metadata_code_update_strategy_with_max_delay =
-struct
+module Multipart_script_metadata_code_update_strategy_with_max_delay = struct
   type t = { max_delay : float option option; mode : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Update_multipart_body_metadata_code_update_strategy_with_max_delay"
+      ~kind:"Multipart_script_metadata_code_update_strategy_with_max_delay"
       (fun max_delay mode -> { max_delay; mode })
     |> Jsont.Object.mem "max_delay" (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -2812,12 +2764,11 @@ struct
     }
 end
 
-module Update_multipart_body_metadata_code_update_strategy = struct
+module Multipart_script_metadata_code_update_strategy = struct
   type t =
-    | With_mode of
-        Update_multipart_body_metadata_code_update_strategy_with_mode.t
+    | With_mode of Multipart_script_metadata_code_update_strategy_with_mode.t
     | With_max_delay of
-        Update_multipart_body_metadata_code_update_strategy_with_max_delay.t
+        Multipart_script_metadata_code_update_strategy_with_max_delay.t
     | Json of Jsont.json
     | Other of Jsont.json
 
@@ -2828,13 +2779,12 @@ module Update_multipart_body_metadata_code_update_strategy = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "mode" ], [ "mode" ]))
-            Update_multipart_body_metadata_code_update_strategy_with_mode.jsont
+            Multipart_script_metadata_code_update_strategy_with_mode.jsont
             (fun x -> With_mode x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "max_delay"; "mode" ], [ "mode" ]))
-            Update_multipart_body_metadata_code_update_strategy_with_max_delay
-            .jsont
+            Multipart_script_metadata_code_update_strategy_with_max_delay.jsont
             (fun x -> With_max_delay x);
           Cloudflare_runtime.Untagged.case
             Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
@@ -2843,17 +2793,16 @@ module Update_multipart_body_metadata_code_update_strategy = struct
     let enc = function
       | With_mode x ->
           Cloudflare_runtime.Untagged.encode
-            Update_multipart_body_metadata_code_update_strategy_with_mode.jsont
-            x
+            Multipart_script_metadata_code_update_strategy_with_mode.jsont x
       | With_max_delay x ->
           Cloudflare_runtime.Untagged.encode
-            Update_multipart_body_metadata_code_update_strategy_with_max_delay
-            .jsont x
+            Multipart_script_metadata_code_update_strategy_with_max_delay.jsont
+            x
       | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
       | Other j -> j
     in
-    Jsont.map ~kind:"Update_multipart_body_metadata_code_update_strategy" ~dec
-      ~enc Jsont.json
+    Jsont.map ~kind:"Multipart_script_metadata_code_update_strategy" ~dec ~enc
+      Jsont.json
 end
 
 module Exports_reconciliation_scenario = struct
@@ -3410,7 +3359,7 @@ module Multiple_step_migrations = struct
   let make ?new_tag ?old_tag ?steps () = { new_tag; old_tag; steps }
 end
 
-module Update_multipart_body_metadata_migrations = struct
+module Multipart_script_metadata_migrations = struct
   type t =
     | Single_step_migrations of Single_step_migrations.t
     | Multiple_step_migrations of Multiple_step_migrations.t
@@ -3449,11 +3398,10 @@ module Update_multipart_body_metadata_migrations = struct
           Cloudflare_runtime.Untagged.encode Multiple_step_migrations.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Update_multipart_body_metadata_migrations" ~dec ~enc
-      Jsont.json
+    Jsont.map ~kind:"Multipart_script_metadata_migrations" ~dec ~enc Jsont.json
 end
 
-module Update_multipart_body_metadata_package_dependencies_item = struct
+module Multipart_script_metadata_package_dependencies_item = struct
   type t = {
     installed_version : string;
     name : string;
@@ -3461,8 +3409,7 @@ module Update_multipart_body_metadata_package_dependencies_item = struct
   }
 
   let jsont =
-    Jsont.Object.map
-      ~kind:"Update_multipart_body_metadata_package_dependencies_item"
+    Jsont.Object.map ~kind:"Multipart_script_metadata_package_dependencies_item"
       (fun installed_version name package_json_version ->
         { installed_version; name; package_json_version })
     |> Jsont.Object.mem "installedVersion"
@@ -3479,14 +3426,14 @@ module Update_multipart_body_metadata_package_dependencies_item = struct
     { installed_version; name; package_json_version }
 end
 
-module Update_multipart_body_metadata = struct
+module Multipart_script_metadata = struct
   type t = {
     assets : Assets_2.t option;
     bindings : Binding_item.t list option;
     body_part : string option;
     cache_options : Cache_options.t option;
     code_update_strategy :
-      Update_multipart_body_metadata_code_update_strategy.t option;
+      Multipart_script_metadata_code_update_strategy.t option;
     compatibility_date : string option;
     compatibility_flags : string list option;
     exports : Export_config.t Cloudflare_runtime.String_map.t option;
@@ -3496,10 +3443,10 @@ module Update_multipart_body_metadata = struct
     limits : Limits.t option;
     logpush : bool option;
     main_module : string option;
-    migrations : Update_multipart_body_metadata_migrations.t option;
+    migrations : Multipart_script_metadata_migrations.t option;
     observability : Observability_2.t option;
     package_dependencies :
-      Update_multipart_body_metadata_package_dependencies_item.t list option;
+      Multipart_script_metadata_package_dependencies_item.t list option;
     placement : Placement_info.t option;
     tags : string list option;
     tail_consumers : Tail_consumers_script.t list option option;
@@ -3507,7 +3454,7 @@ module Update_multipart_body_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_multipart_body_metadata"
+    Jsont.Object.map ~kind:"Multipart_script_metadata"
       (fun
         assets
         bindings
@@ -3568,7 +3515,7 @@ module Update_multipart_body_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cache_options)
     |> Jsont.Object.mem "code_update_strategy"
-         (Jsont.option Update_multipart_body_metadata_code_update_strategy.jsont)
+         (Jsont.option Multipart_script_metadata_code_update_strategy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.code_update_strategy)
     |> Jsont.Object.mem "compatibility_date" (Jsont.option Jsont.string)
@@ -3603,7 +3550,7 @@ module Update_multipart_body_metadata = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.main_module)
     |> Jsont.Object.mem "migrations"
-         (Jsont.option Update_multipart_body_metadata_migrations.jsont)
+         (Jsont.option Multipart_script_metadata_migrations.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.migrations)
     |> Jsont.Object.mem "observability" (Jsont.option Observability_2.jsont)
@@ -3612,7 +3559,7 @@ module Update_multipart_body_metadata = struct
     |> Jsont.Object.mem "package_dependencies"
          (Jsont.option
             (Jsont.list
-               Update_multipart_body_metadata_package_dependencies_item.jsont))
+               Multipart_script_metadata_package_dependencies_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.package_dependencies)
     |> Jsont.Object.mem "placement" (Jsont.option Placement_info.jsont)
@@ -3664,7 +3611,7 @@ end
 module Update_multipart_body = struct
   type t = {
     files : Cloudflare_runtime.Multipart.file list;
-    metadata : Update_multipart_body_metadata.t;
+    metadata : Multipart_script_metadata.t;
   }
 
   let to_parts (r : t) =
@@ -3672,7 +3619,7 @@ module Update_multipart_body = struct
       [
         [
           Cloudflare_runtime.Multipart.json "metadata"
-            Update_multipart_body_metadata.jsont r.metadata;
+            Multipart_script_metadata.jsont r.metadata;
         ];
         Stdlib.List.map
           (Cloudflare_runtime.Multipart.by_filename "files")

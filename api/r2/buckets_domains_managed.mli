@@ -20,7 +20,7 @@ module Managed_domain_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-get} and {!val-update}. *)
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-get} and {!val-replace}. *)
 module Cf_r2_jurisdiction : sig
   type t =
     | Default
@@ -40,7 +40,7 @@ module Cf_r2_jurisdiction : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-update}. *)
+(** Request body of {!val-replace}. *)
 module Edit_managed_domain_request : sig
   type t = {
     enabled : bool;
@@ -76,7 +76,7 @@ Gets the R2 bucket's managed r2.dev domain and whether public access is enabled.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
-val update :
+val replace :
   account_id:string ->
   bucket_name:string ->
   ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->

@@ -36,4 +36,6 @@ Get statistics about rules for the dashboard.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/rules/stats]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+
 @param account_id Cloudflare account ID. *)

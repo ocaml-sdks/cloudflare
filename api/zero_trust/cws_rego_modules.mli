@@ -128,6 +128,8 @@ Returns a paginated list of library Rego modules in the account.
 
 {b Request:} [GET /accounts/{account_id}/cws/rego-modules]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param cursor Pagination cursor from previous response
@@ -153,6 +155,8 @@ Creates a library Rego module and derives its package path from the source.
 
 {b Request:} [POST /accounts/{account_id}/cws/rego-modules]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string) *)
 
 val get :
@@ -165,6 +169,8 @@ val get :
 Returns the library Rego module with the specified ID.
 
 {b Request:} [GET /accounts/{account_id}/cws/rego-modules/{rego_module_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
 
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 

@@ -127,6 +127,8 @@ Update an Endpoint Health Check.
 
 {b Request:} [PUT /accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}]
 
+{b Accepted API token permissions} (at least one required){b :} Magic Transit Write.
+
 {b Plans:} enterprise.
 
 @param account_id Identifier
@@ -140,6 +142,8 @@ val delete :
 Delete Endpoint Health Check.
 
 {b Request:} [DELETE /accounts/{account_id}/diagnostics/endpoint-healthchecks/{id}]
+
+{b Accepted API token permissions} (at least one required){b :} Magic Transit Write.
 
 {b Plans:} enterprise.
 

@@ -148,6 +148,20 @@ module End_user_destinations_item = struct
   let make ?overrides ~type_ () = { overrides; type_ }
 end
 
+module Oauth_configuration_device_authorization = struct
+  type t = { enabled : bool option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Oauth_configuration_device_authorization"
+      (fun enabled -> { enabled })
+    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enabled)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?enabled () = { enabled }
+end
+
 module Oauth_configuration_dynamic_client_registration = struct
   type t = {
     allow_any_on_localhost : bool option;
@@ -204,6 +218,7 @@ end
 
 module End_user_oauth_configuration = struct
   type t = {
+    device_authorization : Oauth_configuration_device_authorization.t option;
     dynamic_client_registration :
       Oauth_configuration_dynamic_client_registration.t option;
     enabled : bool option;
@@ -212,8 +227,12 @@ module End_user_oauth_configuration = struct
 
   let jsont =
     Jsont.Object.map ~kind:"End_user_oauth_configuration"
-      (fun dynamic_client_registration enabled grant ->
-        { dynamic_client_registration; enabled; grant })
+      (fun device_authorization dynamic_client_registration enabled grant ->
+        { device_authorization; dynamic_client_registration; enabled; grant })
+    |> Jsont.Object.mem "device_authorization"
+         (Jsont.option Oauth_configuration_device_authorization.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_authorization)
     |> Jsont.Object.mem "dynamic_client_registration"
          (Jsont.option Oauth_configuration_dynamic_client_registration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -226,8 +245,9 @@ module End_user_oauth_configuration = struct
          ~enc:(fun (r : t) -> r.grant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?dynamic_client_registration ?enabled ?grant () =
-    { dynamic_client_registration; enabled; grant }
+  let make ?device_authorization ?dynamic_client_registration ?enabled ?grant ()
+      =
+    { device_authorization; dynamic_client_registration; enabled; grant }
 end
 
 module End_user_props_type = struct
@@ -817,6 +837,7 @@ end
 
 module Oauth_configuration = struct
   type t = {
+    device_authorization : Oauth_configuration_device_authorization.t option;
     dynamic_client_registration :
       Oauth_configuration_dynamic_client_registration.t option;
     enabled : bool option;
@@ -825,8 +846,12 @@ module Oauth_configuration = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Oauth_configuration"
-      (fun dynamic_client_registration enabled grant ->
-        { dynamic_client_registration; enabled; grant })
+      (fun device_authorization dynamic_client_registration enabled grant ->
+        { device_authorization; dynamic_client_registration; enabled; grant })
+    |> Jsont.Object.mem "device_authorization"
+         (Jsont.option Oauth_configuration_device_authorization.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.device_authorization)
     |> Jsont.Object.mem "dynamic_client_registration"
          (Jsont.option Oauth_configuration_dynamic_client_registration.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -839,8 +864,9 @@ module Oauth_configuration = struct
          ~enc:(fun (r : t) -> r.grant)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?dynamic_client_registration ?enabled ?grant () =
-    { dynamic_client_registration; enabled; grant }
+  let make ?device_authorization ?dynamic_client_registration ?enabled ?grant ()
+      =
+    { device_authorization; dynamic_client_registration; enabled; grant }
 end
 
 module Scim_config_authentication_http_basic = struct
@@ -5541,22 +5567,66 @@ module Target_criteria_infra_app = struct
   let jsont = Jsont.json
 end
 
+module Ssh_capabilities = struct
+  type t = {
+    exec : bool option;
+    local_port_forwarding : bool option;
+    sftp : bool option;
+    shell : bool option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ssh_capabilities"
+      (fun exec local_port_forwarding sftp shell ->
+        { exec; local_port_forwarding; sftp; shell })
+    |> Jsont.Object.mem "exec" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exec)
+    |> Jsont.Object.mem "local_port_forwarding" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.local_port_forwarding)
+    |> Jsont.Object.mem "sftp" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.sftp)
+    |> Jsont.Object.mem "shell" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.shell)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exec ?local_port_forwarding ?sftp ?shell () =
+    { exec; local_port_forwarding; sftp; shell }
+end
+
 module Connection_rules_ssh = struct
-  type t = { allow_email_alias : bool option; usernames : string list }
+  type t = {
+    allow_email_alias : bool option;
+    capabilities : Ssh_capabilities.t option option;
+    usernames : string list;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Connection_rules_ssh"
-      (fun allow_email_alias usernames -> { allow_email_alias; usernames })
+      (fun allow_email_alias capabilities usernames ->
+        { allow_email_alias; capabilities; usernames })
     |> Jsont.Object.mem "allow_email_alias" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_email_alias)
+    |> Jsont.Object.mem "capabilities"
+         (Cloudflare_runtime.nullable Ssh_capabilities.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.capabilities)
     |> Jsont.Object.mem "usernames"
          (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.usernames)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allow_email_alias ~usernames () = { allow_email_alias; usernames }
+  let make ?allow_email_alias ?capabilities ~usernames () =
+    {
+      allow_email_alias;
+      capabilities = Stdlib.Option.map Stdlib.Option.some capabilities;
+      usernames;
+    }
 end
 
 module Connection_rules_infra = struct

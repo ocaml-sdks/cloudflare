@@ -19,30 +19,6 @@ module Config_src = struct
     Jsont.map ~kind:"Config_src" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_body = struct
-  type t = {
-    config_src : Config_src.t option;
-    name : string;
-    tunnel_secret : string option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun config_src name tunnel_secret ->
-        { config_src; name; tunnel_secret })
-    |> Jsont.Object.mem "config_src" (Jsont.option Config_src.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.config_src)
-    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
-    |> Jsont.Object.mem "tunnel_secret" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tunnel_secret)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?config_src ~name ?tunnel_secret () =
-    { config_src; name; tunnel_secret }
-end
-
 module Schemas_connection = struct
   type t = {
     client_id : string option;
@@ -289,6 +265,30 @@ module Cfd_tunnel = struct
     }
 end
 
+module Create_body = struct
+  type t = {
+    config_src : Config_src.t option;
+    name : string;
+    tunnel_secret : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body" (fun config_src name tunnel_secret ->
+        { config_src; name; tunnel_secret })
+    |> Jsont.Object.mem "config_src" (Jsont.option Config_src.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.config_src)
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "tunnel_secret" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tunnel_secret)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?config_src ~name ?tunnel_secret () =
+    { config_src; name; tunnel_secret }
+end
+
 module Edit_body = struct
   type t = { name : string option; tunnel_secret : string option }
 
@@ -406,7 +406,7 @@ module Warp_connector_tunnel = struct
     }
 end
 
-module List_item = struct
+module List_all_item = struct
   type t =
     | Cfd_tunnel of Cfd_tunnel.t
     | Warp_connector_tunnel of Warp_connector_tunnel.t
@@ -463,8 +463,52 @@ module List_item = struct
           Cloudflare_runtime.Untagged.encode Warp_connector_tunnel.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"List_item" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"List_all_item" ~dec ~enc Jsont.json
 end
+
+let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at
+    ?was_inactive_at ?include_prefix ?exclude_prefix ?status ?per_page ?page ()
+    =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/cfd_tunnel";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
+           Cloudflare_runtime.Query.opt "is_deleted" Stdlib.string_of_bool
+             is_deleted;
+           Cloudflare_runtime.Query.opt "existed_at" Stdlib.Fun.id existed_at;
+           Cloudflare_runtime.Query.opt "uuid" Stdlib.Fun.id uuid;
+           Cloudflare_runtime.Query.opt "was_active_at"
+             Openapi_runtime.date_time_to_string was_active_at;
+           Cloudflare_runtime.Query.opt "was_inactive_at"
+             Openapi_runtime.date_time_to_string was_inactive_at;
+           Cloudflare_runtime.Query.opt "include_prefix" Stdlib.Fun.id
+             include_prefix;
+           Cloudflare_runtime.Query.opt "exclude_prefix" Stdlib.Fun.id
+             exclude_prefix;
+           Cloudflare_runtime.Query.opt "status" Status.to_string status;
+           Cloudflare_runtime.Query.opt "per_page"
+             Cloudflare_runtime.Query.float per_page;
+           Cloudflare_runtime.Query.opt "page" Cloudflare_runtime.Query.float
+             page;
+         ])
+    ~paging:
+      {
+        Cloudflare_runtime.default_paging with
+        cursor_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.None;
+      }
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Cfd_tunnel.jsont))
+    ()
 
 let create ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -527,7 +571,7 @@ let delete ~account_id ~tunnel_id () =
          (Cloudflare_runtime.result_jsont Cfd_tunnel.jsont))
     ()
 
-let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at
+let list_all ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at
     ?was_inactive_at ?include_prefix ?exclude_prefix ?tun_types ?status
     ?per_page ?page () =
   Cloudflare_runtime.make ~meth:`GET
@@ -570,7 +614,8 @@ let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at
         offset_param = Stdlib.Option.None;
       }
     ~response:
-      (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont List_item.jsont))
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.page_jsont List_all_item.jsont))
     ()
 
 (** {1 Subgroups} *)
@@ -578,6 +623,5 @@ let list ~account_id ?name ?is_deleted ?existed_at ?uuid ?was_active_at
 module Config = Config
 module Connections = Connections
 module Connectors = Connectors
-module Hostnames = Hostnames
 module Management_token = Management_token
 module Token = Token

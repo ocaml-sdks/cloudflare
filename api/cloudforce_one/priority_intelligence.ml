@@ -83,6 +83,24 @@ module Create_body_dataset_scope = struct
   let make ~type_ () = { type_ }
 end
 
+module Pir_definition_event_source = struct
+  type t = Operational | Analytics | Other of string
+
+  let of_string = function
+    | "operational" -> Operational
+    | "analytics" -> Analytics
+    | s -> Other s
+
+  let to_string = function
+    | Operational -> "operational"
+    | Analytics -> "analytics"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Pir_definition_event_source" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Pir_selections_actor_types_Replace_value_item = struct
   type t =
     | Nation_state
@@ -1165,6 +1183,7 @@ module Pir_definition = struct
     | Other of Jsont.json
 
   type t = {
+    event_source : Pir_definition_event_source.t option;
     schema_version : float;
     selections : Pir_selections.t option;
     mode : case;
@@ -1190,8 +1209,12 @@ module Pir_definition = struct
         ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
     in
     Jsont.Object.map ~kind:"Pir_definition"
-      (fun schema_version selections mode ->
-        { schema_version; selections; mode })
+      (fun event_source schema_version selections mode ->
+        { event_source; schema_version; selections; mode })
+    |> Jsont.Object.mem "event_source"
+         (Jsont.option Pir_definition_event_source.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event_source)
     |> Jsont.Object.mem "schema_version"
          (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
          ~enc:(fun (r : t) -> r.schema_version)
@@ -1212,8 +1235,8 @@ module Pir_definition = struct
            [ make case_Managed; make case_Custom; make case_other ]
     |> Jsont.Object.finish
 
-  let make ~schema_version ?selections ~mode () =
-    { schema_version; selections; mode }
+  let make ?event_source ~schema_version ?selections ~mode () =
+    { event_source; schema_version; selections; mode }
 end
 
 module Create_body_intent_clauses_item = struct

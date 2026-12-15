@@ -23,6 +23,26 @@ module Ofrep_evaluation_request = struct
   let make ?context () = { context }
 end
 
+module Ofrep_bulk_evaluation_response_event_streams_item = struct
+  type t = { inactivity_delay_sec : int; type_ : string; url : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ofrep_bulk_evaluation_response_event_streams_item"
+      (fun inactivity_delay_sec type_ url ->
+        { inactivity_delay_sec; type_; url })
+    |> Jsont.Object.mem "inactivityDelaySec"
+         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.inactivity_delay_sec)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~inactivity_delay_sec ~url () =
+    { inactivity_delay_sec; type_ = "sse"; url }
+end
+
 module Ofrep_evaluation_success_metadata_value = struct
   type t =
     | Bool of bool
@@ -215,23 +235,50 @@ module Ofrep_bulk_evaluation_response_flags_item = struct
       Jsont.json
 end
 
-module Ofrep_bulk_evaluation_response = struct
-  type t = { flags : Ofrep_bulk_evaluation_response_flags_item.t list }
+module Ofrep_bulk_evaluation_response_metadata = struct
+  type t = { version : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ofrep_bulk_evaluation_response" (fun flags ->
-        { flags })
+    Jsont.Object.map ~kind:"Ofrep_bulk_evaluation_response_metadata"
+      (fun version -> { version })
+    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~version () = { version }
+end
+
+module Ofrep_bulk_evaluation_response = struct
+  type t = {
+    event_streams :
+      Ofrep_bulk_evaluation_response_event_streams_item.t list option;
+    flags : Ofrep_bulk_evaluation_response_flags_item.t list;
+    metadata : Ofrep_bulk_evaluation_response_metadata.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ofrep_bulk_evaluation_response"
+      (fun event_streams flags metadata -> { event_streams; flags; metadata })
+    |> Jsont.Object.mem "eventStreams"
+         (Jsont.option
+            (Jsont.list Ofrep_bulk_evaluation_response_event_streams_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event_streams)
     |> Jsont.Object.mem "flags"
          (Cloudflare_runtime.lenient []
             (Jsont.list Ofrep_bulk_evaluation_response_flags_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.flags)
+    |> Jsont.Object.mem "metadata" Ofrep_bulk_evaluation_response_metadata.jsont
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~flags () = { flags }
+  let make ?event_streams ~flags ~metadata () =
+    { event_streams; flags; metadata }
 end
 
-let evaluate_all ~account_id ~app_id ?if_none_match ~body () =
+let evaluate_all ~account_id ~app_id ?flag_config_etag ?if_none_match
+    ?flagship_event_stream ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -242,11 +289,19 @@ let evaluate_all ~account_id ~app_id ?if_none_match ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id app_id);
            "/ofrep/v1/evaluate/flags";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "flagConfigEtag" Stdlib.Fun.id
+             flag_config_etag;
+         ])
     ~headers:
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "If-None-Match" Stdlib.Fun.id
              if_none_match;
+           Cloudflare_runtime.Query.opt "Flagship-Event-Stream" Stdlib.Fun.id
+             flagship_event_stream;
          ])
     ~body:(Cloudflare_runtime.Json_body (Ofrep_evaluation_request.jsont, body))
     ~response:(Cloudflare_runtime.Json Ofrep_bulk_evaluation_response.jsont) ()

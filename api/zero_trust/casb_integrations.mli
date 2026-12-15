@@ -22,12 +22,14 @@ module Selected_git_lab_resource : sig
     id : string;
         (** GitLab resource ID as a string-encoded positive integer. *)
     path : string;  (** Full GitLab resource path. *)
+    uri : string;  (** URI of the GitLab resource page. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : display_name:string -> id:string -> path:string -> unit -> t
+  val make :
+    display_name:string -> id:string -> path:string -> uri:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -424,6 +426,8 @@ Returns a paginated list of integrations for the account.
 
 {b Request:} [GET /accounts/{account_id}/one/integrations]
 
+{b Accepted API token permissions} (at least one required){b :} CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
+
 @param account_id Cloudflare account identifier.
 
 @param application Filter by application/vendor (e.g., GOOGLE_WORKSPACE, MICROSOFT_INTERNAL).
@@ -455,6 +459,8 @@ Creates a new integration for the specified application. For other auth methods,
 
 {b Request:} [POST /accounts/{account_id}/one/integrations]
 
+{b Accepted API token permissions} (at least one required){b :} CASB Write, Zero Trust Write.
+
 @param account_id Cloudflare account identifier. *)
 
 val get :
@@ -467,6 +473,8 @@ val get :
 Returns full integration details including use cases and permissions.
 
 {b Request:} [GET /accounts/{account_id}/one/integrations/{id}]
+
+{b Accepted API token permissions} (at least one required){b :} CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
 
 @param account_id Cloudflare account identifier.
 
@@ -484,6 +492,8 @@ Updates an integration's name, permissions, DLP profiles, use cases, credentials
 
 {b Request:} [PATCH /accounts/{account_id}/one/integrations/{id}]
 
+{b Accepted API token permissions} (at least one required){b :} CASB Write, Zero Trust Write.
+
 @param account_id Cloudflare account identifier.
 
 @param id Integration ID. *)
@@ -495,6 +505,8 @@ val delete :
 Delete an integration by soft-deleting it.
 
 {b Request:} [DELETE /accounts/{account_id}/one/integrations/{id}]
+
+{b Accepted API token permissions} (at least one required){b :} CASB Write, Zero Trust Write.
 
 @param account_id Cloudflare account identifier.
 
@@ -511,6 +523,8 @@ Pauses an integration, stopping all crawlers.
 
 {b Request:} [POST /accounts/{account_id}/one/integrations/{id}/pause]
 
+{b Accepted API token permissions} (at least one required){b :} CASB Write, Zero Trust Write.
+
 @param account_id Cloudflare account identifier.
 
 @param id Integration ID. *)
@@ -525,6 +539,8 @@ val resume :
 Resumes a paused integration, restarting crawlers.
 
 {b Request:} [POST /accounts/{account_id}/one/integrations/{id}/resume]
+
+{b Accepted API token permissions} (at least one required){b :} CASB Write, Zero Trust Write.
 
 @param account_id Cloudflare account identifier.
 

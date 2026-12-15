@@ -14,3 +14,5 @@ module Gateways = Gateways
 module Logging_state = Logging_state
 module Logs = Logs
 module Model_aliases = Model_aliases
+module Policies = Policies
+module Policy_drafts = Policy_drafts

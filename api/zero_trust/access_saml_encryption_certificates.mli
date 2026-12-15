@@ -90,6 +90,8 @@ Returns a paginated list of the organization's SAML encryption certificate sets.
 
 {b Request:} [GET /accounts/{account_id}/access/saml_certificates]
 
+{b Accepted API token permissions} (at least one required){b :} Access: SAML Certificates Write, Access: SAML Certificates Read.
+
 @param account_id Identifier.
 
 @param page Page number of paginated results.
@@ -109,6 +111,8 @@ Retrieves a specific SAML encryption certificate set by its UID, including both 
 
 {b Request:} [GET /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Access: SAML Certificates Write, Access: SAML Certificates Read.
+
 @param account_id Identifier.
 
 @param saml_cert_set_id UID of the SAML certificate set. *)
@@ -123,6 +127,8 @@ val get_pem :
 Downloads the current SAML encryption certificate's public key in PEM format for the specified certificate set. This endpoint is useful for providing the certificate to Identity Providers for SAML assertion encryption configuration.
 
 {b Request:} [GET /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}/pem]
+
+{b Accepted API token permissions} (at least one required){b :} Access: SAML Certificates Write, Access: SAML Certificates Read.
 
 @param account_id Identifier.
 
@@ -140,6 +146,8 @@ Rotates the SAML encryption certificates within the specified certificate set. T
 This endpoint ensures zero-downtime rotation by maintaining both current and previous certificates during the transition period, allowing IdPs time to update their configurations. Automated rotation happens 30 days before a current certificate's expiration.
 
 {b Request:} [POST /accounts/{account_id}/access/saml_certificates/{saml_cert_set_id}/rotate]
+
+{b Accepted API token permissions} (at least one required){b :} Access: SAML Certificates Write.
 
 @param account_id Identifier.
 

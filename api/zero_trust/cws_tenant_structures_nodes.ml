@@ -202,6 +202,34 @@ module Tenant_node_batch_result = struct
   let make ~created ~deleted ~updated () = { created; deleted; updated }
 end
 
+module Tenant_node_update_body = struct
+  type t = {
+    name : string option;
+    native_id : string;
+    node_kind : string;
+    parent : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Tenant_node_update_body"
+      (fun name native_id node_kind parent ->
+        { name; native_id; node_kind; parent })
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "native_id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.native_id)
+    |> Jsont.Object.mem "node_kind" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.node_kind)
+    |> Jsont.Object.mem "parent" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.parent)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?name ~native_id ~node_kind ?parent () =
+    { name; native_id; node_kind; parent }
+end
+
 let list ~account_id ~structure_id ?cursor ?per_page ?order ?direction
     ?node_kind ?native_id ?name ?parent () =
   Cloudflare_runtime.make ~meth:`GET
@@ -304,7 +332,7 @@ let update ~account_id ~structure_id ~node_id ~body () =
            "/nodes/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id node_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Tenant_node_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Tenant_node_update_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Tenant_structure_node.jsont))

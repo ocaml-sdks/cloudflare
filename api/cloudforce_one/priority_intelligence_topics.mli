@@ -216,6 +216,23 @@ module Pir_topic_profile_context_item : sig
   (** JSON codec. *)
 end
 
+(** The [definition.event_source] to pre-select when setting up a PIR on this topic, such as [analytics] for a topic built on telemetry. A hint only: a definition without [event_source] is still [operational]. *)
+module Pir_topic_recommended_event_source : sig
+  type t =
+    | Operational
+    | Analytics
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [band] member of {!Pir_topic_relevance_criteria_item.t}. *)
 module Pir_topic_relevance_criteria_item_band : sig
   type t =
@@ -294,6 +311,8 @@ module Pir_topic : sig
         (** Inherited facts this topic emphasizes: listed as Highly relevant and available to its event rules. Every PIR inherits every fact. *)
     question_template : string;
         (** English question; only [{targets}] and [{regions}] are substituted. *)
+    recommended_event_source : Pir_topic_recommended_event_source.t;
+        (** The [definition.event_source] to pre-select when setting up a PIR on this topic, such as [analytics] for a topic built on telemetry. A hint only: a definition without [event_source] is still [operational]. *)
     recommended_sectors : Pir_organization_type_sectors_item.t list;
     relevance_criteria : Pir_topic_relevance_criteria_item.t list;
     suggested_actors : Pir_topic_suggested_actors_item.t list;
@@ -316,6 +335,7 @@ module Pir_topic : sig
     presentation_revision:int ->
     profile_context:Pir_topic_profile_context_item.t list ->
     question_template:string ->
+    recommended_event_source:Pir_topic_recommended_event_source.t ->
     recommended_sectors:Pir_organization_type_sectors_item.t list ->
     relevance_criteria:Pir_topic_relevance_criteria_item.t list ->
     suggested_actors:Pir_topic_suggested_actors_item.t list ->

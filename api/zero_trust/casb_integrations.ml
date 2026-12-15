@@ -19,11 +19,11 @@ module Integration_v2_list_item_auth_method = struct
 end
 
 module Selected_git_lab_resource = struct
-  type t = { display_name : string; id : string; path : string }
+  type t = { display_name : string; id : string; path : string; uri : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Selected_git_lab_resource"
-      (fun display_name id path -> { display_name; id; path })
+      (fun display_name id path uri -> { display_name; id; path; uri })
     |> Jsont.Object.mem "display_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.display_name)
@@ -31,9 +31,11 @@ module Selected_git_lab_resource = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "path" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.path)
+    |> Jsont.Object.mem "uri" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.uri)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~display_name ~id ~path () = { display_name; id; path }
+  let make ~display_name ~id ~path ~uri () = { display_name; id; path; uri }
 end
 
 module Selected_git_lab_integration_configuration = struct

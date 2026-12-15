@@ -549,7 +549,7 @@ module Video_clip_standard = struct
     meta : Jsont.json option;
     name : string option;
     require_signed_urls : bool option;
-    scheduled_deletion : Ptime.t option;
+    scheduled_deletion : Ptime.t option option;
     start_time_seconds : int;
     thumbnail_timestamp_pct : float option;
     url : string option;
@@ -614,7 +614,7 @@ module Video_clip_standard = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "scheduledDeletion"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "startTimeSeconds"
@@ -643,7 +643,8 @@ module Video_clip_standard = struct
       meta;
       name;
       require_signed_urls;
-      scheduled_deletion;
+      scheduled_deletion =
+        Stdlib.Option.map Stdlib.Option.some scheduled_deletion;
       start_time_seconds;
       thumbnail_timestamp_pct;
       url;
@@ -701,7 +702,7 @@ module Video_update = struct
     meta : Jsont.json option;
     public_details : Video_update_public_details.t option;
     require_signed_urls : bool option;
-    scheduled_deletion : Ptime.t option;
+    scheduled_deletion : Ptime.t option option;
     thumbnail_timestamp_pct : float option;
     uid : string option;
     upload_expiry : Ptime.t option;
@@ -754,7 +755,7 @@ module Video_update = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.require_signed_urls)
     |> Jsont.Object.mem "scheduledDeletion"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         (Cloudflare_runtime.nullable Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scheduled_deletion)
     |> Jsont.Object.mem "thumbnailTimestampPct" (Jsont.option Jsont.number)
@@ -779,7 +780,8 @@ module Video_update = struct
       meta;
       public_details;
       require_signed_urls;
-      scheduled_deletion;
+      scheduled_deletion =
+        Stdlib.Option.map Stdlib.Option.some scheduled_deletion;
       thumbnail_timestamp_pct;
       uid;
       upload_expiry;

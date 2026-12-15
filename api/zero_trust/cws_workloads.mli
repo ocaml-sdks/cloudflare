@@ -148,6 +148,8 @@ Returns a paginated list of workloads in the account.
 
 {b Request:} [GET /accounts/{account_id}/cws/workloads]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param cursor Pagination cursor from previous response
@@ -173,6 +175,8 @@ Creates a reusable workload selector from a filter expression.
 
 {b Request:} [POST /accounts/{account_id}/cws/workloads]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string) *)
 
 val get :
@@ -185,6 +189,8 @@ val get :
 Returns the workload with the specified ID.
 
 {b Request:} [GET /accounts/{account_id}/cws/workloads/{workload_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
 
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 

@@ -101,7 +101,6 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
 module Introspection_sampling : sig
   type t =
     | Unsampled
@@ -117,12 +116,32 @@ module Introspection_sampling : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
+[@@ocaml.doc
+  "Whether the dataset is sampled. [unsampled] means every row is recorded. \
+   [adaptive] means Adaptive Bit Rate (ABR) sampling is applied: each stored \
+   row represents one or more original events. Aggregates that count, total, \
+   or average values ([COUNT(*)], [countIf], [SUM], [AVG], [topK]) apply the \
+   stored sample weight automatically. Do not weight them again by aggregating \
+   the weight column itself (usually [sampleInterval]): for example, \
+   [SUM(sampleInterval)] applies the weight twice and over-counts. Functions \
+   with an explicit weight argument ([quantileWeighted], [topKWeighted]) use \
+   the weight the caller passes."]
 
 (** Row-per-event analytics dataset. Aggregations describe the cumulative effect of those events. *)
 module Introspection_dataset_kind_events : sig
   type t = {
     sampling : Introspection_sampling.t;
-        (** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
+        [@ocaml.doc
+          "Whether the dataset is sampled. [unsampled] means every row is \
+           recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is \
+           applied: each stored row represents one or more original events. \
+           Aggregates that count, total, or average values ([COUNT(*)], \
+           [countIf], [SUM], [AVG], [topK]) apply the stored sample weight \
+           automatically. Do not weight them again by aggregating the weight \
+           column itself (usually [sampleInterval]): for example, \
+           [SUM(sampleInterval)] applies the weight twice and over-counts. \
+           Functions with an explicit weight argument ([quantileWeighted], \
+           [topKWeighted]) use the weight the caller passes."]
   }
 
   val jsont : t Jsont.t
@@ -136,7 +155,17 @@ end
 module Introspection_dataset_kind_logs : sig
   type t = {
     sampling : Introspection_sampling.t;
-        (** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
+        [@ocaml.doc
+          "Whether the dataset is sampled. [unsampled] means every row is \
+           recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is \
+           applied: each stored row represents one or more original events. \
+           Aggregates that count, total, or average values ([COUNT(*)], \
+           [countIf], [SUM], [AVG], [topK]) apply the stored sample weight \
+           automatically. Do not weight them again by aggregating the weight \
+           column itself (usually [sampleInterval]): for example, \
+           [SUM(sampleInterval)] applies the weight twice and over-counts. \
+           Functions with an explicit weight argument ([quantileWeighted], \
+           [topKWeighted]) use the weight the caller passes."]
   }
 
   val jsont : t Jsont.t
@@ -150,7 +179,17 @@ end
 module Introspection_dataset_kind_states : sig
   type t = {
     sampling : Introspection_sampling.t;
-        (** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
+        [@ocaml.doc
+          "Whether the dataset is sampled. [unsampled] means every row is \
+           recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is \
+           applied: each stored row represents one or more original events. \
+           Aggregates that count, total, or average values ([COUNT(*)], \
+           [countIf], [SUM], [AVG], [topK]) apply the stored sample weight \
+           automatically. Do not weight them again by aggregating the weight \
+           column itself (usually [sampleInterval]): for example, \
+           [SUM(sampleInterval)] applies the weight twice and over-counts. \
+           Functions with an explicit weight argument ([quantileWeighted], \
+           [topKWeighted]) use the weight the caller passes."]
     valid_aggregations : string list;
         (** Which aggregation function names are allowed for this dataset.
 
@@ -204,7 +243,7 @@ module Introspection_dataset : sig
 
 Example: [HTTP Traffic]. *)
     columns : Introspection_column.t list option;
-        (** Present when [include_columns] is true. *)
+        (** Present when [include_columns] is true, which also defaults to true when [dataset_name] is supplied. *)
     custom_attributes : Custom_attribute.t list option;
         (** Present when [include_custom_attributes] is true and the dataset supports custom attributes. Deprecated in favor of [attributes]. *)
     description : string;  (** Human-readable description of the dataset. *)
@@ -278,7 +317,7 @@ Returns the dataset catalogue for the account in the path. The account_tag query
 
 @param account_id 32-character hexadecimal account identifier (account tag).
 
-@param include_columns Include column metadata for each returned dataset.
+@param include_columns Include column metadata for each returned dataset. Defaults to true when [dataset_name] is supplied, false otherwise.
 
 @param include_custom_attributes Include a capped set of custom attribute names and types observed during the preceding seven days, as [custom_attributes]. Requires a nonempty dataset_name. Deprecated in favor of [include_attributes].
 

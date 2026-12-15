@@ -19,11 +19,11 @@ module Bulk_delete_response = struct
   let make ~deleted_count ?missing_uuids () = { deleted_count; missing_uuids }
 end
 
-module Create_body_related_events_item = struct
+module Edit_body_related_events_item = struct
   type t = { dataset_id : string; event_id : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_related_events_item"
+    Jsont.Object.map ~kind:"Edit_body_related_events_item"
       (fun dataset_id event_id -> { dataset_id; event_id })
     |> Jsont.Object.mem "datasetId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset_id)
@@ -34,11 +34,11 @@ module Create_body_related_events_item = struct
   let make ~dataset_id ~event_id () = { dataset_id; event_id }
 end
 
-module Create_body_tags_item_with_value = struct
+module Edit_body_tags_item_with_value = struct
   type t = { category_name : string option; value : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_tags_item_with_value"
+    Jsont.Object.map ~kind:"Edit_body_tags_item_with_value"
       (fun category_name value -> { category_name; value })
     |> Jsont.Object.mem "categoryName" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -50,10 +50,10 @@ module Create_body_tags_item_with_value = struct
   let make ?category_name ~value () = { category_name; value }
 end
 
-module Create_body_tags_item = struct
+module Edit_body_tags_item = struct
   type t =
     | String of string
-    | With_value of Create_body_tags_item_with_value.t
+    | With_value of Edit_body_tags_item_with_value.t
     | Other of Jsont.json
 
   let jsont =
@@ -66,7 +66,7 @@ module Create_body_tags_item = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "categoryName"; "value" ], [ "value" ]))
-            Create_body_tags_item_with_value.jsont
+            Edit_body_tags_item_with_value.jsont
             (fun x -> With_value x);
         ]
     in
@@ -74,18 +74,18 @@ module Create_body_tags_item = struct
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | With_value x ->
           Cloudflare_runtime.Untagged.encode
-            Create_body_tags_item_with_value.jsont x
+            Edit_body_tags_item_with_value.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Create_body_tags_item" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Edit_body_tags_item" ~dec ~enc Jsont.json
 end
 
 module Bulk_create_body_indicators_item = struct
   type t = {
     auto_create_type : bool option;
     indicator_type : string;
-    related_events : Create_body_related_events_item.t list option;
-    tags : Create_body_tags_item.t list option;
+    related_events : Edit_body_related_events_item.t list option;
+    tags : Edit_body_tags_item.t list option;
     tlp : string option;
     value : string;
   }
@@ -101,11 +101,11 @@ module Bulk_create_body_indicators_item = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "relatedEvents"
-         (Jsont.option (Jsont.list Create_body_related_events_item.jsont))
+         (Jsont.option (Jsont.list Edit_body_related_events_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.related_events)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.list Create_body_tags_item.jsont))
+         (Jsont.option (Jsont.list Edit_body_tags_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
@@ -146,8 +146,8 @@ module Create_body = struct
   type t = {
     auto_create_type : bool option;
     indicator_type : string;
-    related_events : Create_body_related_events_item.t list option;
-    tags : Create_body_tags_item.t list option;
+    related_events : Edit_body_related_events_item.t list option;
+    tags : Edit_body_tags_item.t list option;
     tlp : string option;
     value : string;
   }
@@ -163,11 +163,11 @@ module Create_body = struct
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "relatedEvents"
-         (Jsont.option (Jsont.list Create_body_related_events_item.jsont))
+         (Jsont.option (Jsont.list Edit_body_related_events_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.related_events)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.list Create_body_tags_item.jsont))
+         (Jsont.option (Jsont.list Edit_body_tags_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
@@ -328,28 +328,28 @@ end
 
 module Get_response = Create_response
 
-module Update_body = struct
+module Edit_body = struct
   type t = {
     indicator_type : string option;
-    related_events : Create_body_related_events_item.t list option;
-    tags : Create_body_tags_item.t list option;
+    related_events : Edit_body_related_events_item.t list option;
+    tags : Edit_body_tags_item.t list option;
     tlp : string option;
     value : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
+    Jsont.Object.map ~kind:"Edit_body"
       (fun indicator_type related_events tags tlp value ->
         { indicator_type; related_events; tags; tlp; value })
     |> Jsont.Object.mem "indicatorType" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.indicator_type)
     |> Jsont.Object.mem "relatedEvents"
-         (Jsont.option (Jsont.list Create_body_related_events_item.jsont))
+         (Jsont.option (Jsont.list Edit_body_related_events_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.related_events)
     |> Jsont.Object.mem "tags"
-         (Jsont.option (Jsont.list Create_body_tags_item.jsont))
+         (Jsont.option (Jsont.list Edit_body_tags_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.mem "tlp" (Jsont.option Jsont.string)
@@ -364,7 +364,7 @@ module Update_body = struct
     { indicator_type; related_events; tags; tlp; value }
 end
 
-module Update_response = Create_response
+module Edit_response = Create_response
 
 module List_response_properties_completeness_properties_complete = struct
   type t = { type_ : string }
@@ -1281,7 +1281,7 @@ let get ~account_id ~dataset_id ~indicator_id () =
          ])
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
-let update ~account_id ~dataset_id ~indicator_id ~body () =
+let edit ~account_id ~dataset_id ~indicator_id ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -1293,8 +1293,8 @@ let update ~account_id ~dataset_id ~indicator_id ~body () =
            "/indicators/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id indicator_id);
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
-    ~response:(Cloudflare_runtime.Json Update_response.jsont) ()
+    ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Edit_response.jsont) ()
 
 let delete ~account_id ~dataset_id ~indicator_id () =
   Cloudflare_runtime.make ~meth:`DELETE

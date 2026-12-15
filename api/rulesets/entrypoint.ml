@@ -218,24 +218,39 @@ module Rule_ratelimit = struct
     }
 end
 
+module Response_header = struct
+  type t = Jsont.json
+
+  let jsont = Jsont.json
+end
+
 module Block_rule_action_parameters_response = struct
-  type t = { content : string; content_type : string; status_code : int }
+  type t = {
+    content : string;
+    content_type : string;
+    headers : Response_header.t list option;
+    status_code : int;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Block_rule_action_parameters_response"
-      (fun content content_type status_code ->
-        { content; content_type; status_code })
+      (fun content content_type headers status_code ->
+        { content; content_type; headers; status_code })
     |> Jsont.Object.mem "content" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.content)
     |> Jsont.Object.mem "content_type"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.content_type)
+    |> Jsont.Object.mem "headers"
+         (Jsont.option (Jsont.list Response_header.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "status_code" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.status_code)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~content ~content_type ~status_code () =
-    { content; content_type; status_code }
+  let make ~content ~content_type ?headers ~status_code () =
+    { content; content_type; headers; status_code }
 end
 
 module Block_rule_action_parameters = struct
@@ -2970,6 +2985,7 @@ module Set_config_rule_action_parameters = struct
     bic : bool option;
     content_converter : bool option;
     disable_apps : bool option;
+    disable_google_tag_gateway : bool option;
     disable_pay_per_crawl : bool option;
     disable_rum : bool option;
     disable_zaraz : bool option;
@@ -3001,6 +3017,7 @@ module Set_config_rule_action_parameters = struct
         bic
         content_converter
         disable_apps
+        disable_google_tag_gateway
         disable_pay_per_crawl
         disable_rum
         disable_zaraz
@@ -3027,6 +3044,7 @@ module Set_config_rule_action_parameters = struct
           bic;
           content_converter;
           disable_apps;
+          disable_google_tag_gateway;
           disable_pay_per_crawl;
           disable_rum;
           disable_zaraz;
@@ -3062,6 +3080,9 @@ module Set_config_rule_action_parameters = struct
     |> Jsont.Object.mem "disable_apps" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable_apps)
+    |> Jsont.Object.mem "disable_google_tag_gateway" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disable_google_tag_gateway)
     |> Jsont.Object.mem "disable_pay_per_crawl" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.disable_pay_per_crawl)
@@ -3130,9 +3151,9 @@ module Set_config_rule_action_parameters = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?automatic_https_rewrites ?autominify ?bic ?content_converter
-      ?disable_apps ?disable_pay_per_crawl ?disable_rum ?disable_zaraz
-      ?email_obfuscation ?fonts ?hotlink_protection ?mirage
-      ?opportunistic_encryption ?polish ?redirects_for_ai_training
+      ?disable_apps ?disable_google_tag_gateway ?disable_pay_per_crawl
+      ?disable_rum ?disable_zaraz ?email_obfuscation ?fonts ?hotlink_protection
+      ?mirage ?opportunistic_encryption ?polish ?redirects_for_ai_training
       ?request_body_buffering ?response_body_buffering ?rocket_loader
       ?security_level ?server_side_excludes ?ssl ?sxg ?webmcp_enabled
       ?webmcp_packs () =
@@ -3142,6 +3163,7 @@ module Set_config_rule_action_parameters = struct
       bic;
       content_converter;
       disable_apps;
+      disable_google_tag_gateway;
       disable_pay_per_crawl;
       disable_rum;
       disable_zaraz;
@@ -4068,7 +4090,7 @@ module Request_rule = struct
     }
 end
 
-module Update_body = struct
+module Replace_body = struct
   type t = {
     description : string option;
     id : string;
@@ -4079,7 +4101,7 @@ module Update_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body"
+    Jsont.Object.map ~kind:"Replace_body"
       (fun description id last_updated name version rules ->
         { description; id; last_updated; name; version; rules })
     |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
@@ -4109,7 +4131,7 @@ module Update_body = struct
     { description; id; last_updated; name; version; rules }
 end
 
-module Update_result = struct
+module Replace_result = struct
   type t = With_id of Get_result.t | Json of Jsont.json | Other of Jsont.json
 
   let jsont =
@@ -4149,7 +4171,7 @@ module Update_result = struct
       | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
       | Other j -> j
     in
-    Jsont.map ~kind:"Update_result" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Replace_result" ~dec ~enc Jsont.json
 end
 
 let get ~account_or_zone ~account_or_zone_id ~ruleset_phase () =
@@ -4172,8 +4194,8 @@ let get ~account_or_zone ~account_or_zone_id ~ruleset_phase () =
          (Cloudflare_runtime.result_jsont Get_result.jsont))
     ()
 
-let update ~account_or_zone ~account_or_zone_id ~ruleset_phase ?dry_run ~body ()
-    =
+let replace ~account_or_zone ~account_or_zone_id ~ruleset_phase ?dry_run ~body
+    () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -4193,10 +4215,10 @@ let update ~account_or_zone ~account_or_zone_id ~ruleset_phase ?dry_run ~body ()
          [
            Cloudflare_runtime.Query.opt "dry_run" Stdlib.string_of_bool dry_run;
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Update_result.jsont))
+         (Cloudflare_runtime.result_jsont Replace_result.jsont))
     ()
 
 (** {1 Subgroups} *)

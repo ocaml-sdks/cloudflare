@@ -386,6 +386,8 @@ For most workloads, we recommend using R2's {{:https://developers.cloudflare.com
 
 {b Request:} [GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects]
 
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Bucket Item Read, Workers R2 Storage Write, Workers R2 Storage Read.
+
 @param account_id Cloudflare account ID that owns the R2 resource.
 
 @param bucket_name Name of the bucket.
@@ -423,7 +425,7 @@ For most workloads, we recommend using R2's {{:https://developers.cloudflare.com
 
 {b Request:} [DELETE /accounts/{account_id}/r2/buckets/{bucket_name}/objects]
 
-{b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Write.
+{b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Write.
 
 @param account_id Cloudflare account ID that owns the R2 resource.
 
@@ -454,11 +456,13 @@ For most workloads, we recommend using R2's {{:https://developers.cloudflare.com
 
 {b Request:} [GET /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}]
 
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Bucket Item Read, Workers R2 Storage Write, Workers R2 Storage Read.
+
 @param account_id Cloudflare account ID that owns the R2 resource.
 
 @param bucket_name Name of the bucket.
 
-@param object_key The key (name) of the object to retrieve. May contain slashes for path-like keys. Slashes ([/]) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. [%2F]); other reserved characters should be percent-encoded as usual.
+@param object_key The key (name) of the object to retrieve. May contain slashes for path-like keys. A slash ([/]) can be sent literally or percent-encoded as [%2F]; both address the same key. A key with [.] or [..] segments (such as [a/../b]) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly [.] or [..] can't be used on this route. Percent-encode other reserved characters, including [?] ([%3F]), [#] ([%23]) and [%] ([%25]). A [+] is a literal plus sign.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored.
 
@@ -484,11 +488,13 @@ The maximum upload size for this endpoint is 300 MB. For most workloads, we reco
 
 {b Request:} [PUT /accounts/{account_id}/r2/buckets/{bucket_name}/objects/{object_key}]
 
+{b Accepted API token permissions} (at least one required){b :} Auto Rag Write Run Engine, Workers R2 Storage Bucket Item Write, Workers R2 Storage Write.
+
 @param account_id Cloudflare account ID that owns the R2 resource.
 
 @param bucket_name Name of the bucket.
 
-@param object_key The key (name) to assign to the object. May contain slashes for path-like keys. Slashes ([/]) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. [%2F]); other reserved characters should be percent-encoded as usual.
+@param object_key The key (name) to assign to the object. May contain slashes for path-like keys. A slash ([/]) can be sent literally or percent-encoded as [%2F]; both address the same key. A key with [.] or [..] segments (such as [a/../b]) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly [.] or [..] can't be used on this route. Percent-encode other reserved characters, including [?] ([%3F]), [#] ([%23]) and [%] ([%25]). A [+] is a literal plus sign.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored.
 
@@ -517,6 +523,6 @@ For most workloads, we recommend using R2's {{:https://developers.cloudflare.com
 
 @param bucket_name Name of the bucket.
 
-@param object_key The key (name) of the object to delete. May contain slashes for path-like keys. Slashes ([/]) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. [%2F]); other reserved characters should be percent-encoded as usual.
+@param object_key The key (name) of the object to delete. May contain slashes for path-like keys. A slash ([/]) can be sent literally or percent-encoded as [%2F]; both address the same key. A key with [.] or [..] segments (such as [a/../b]) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly [.] or [..] can't be used on this route. Percent-encode other reserved characters, including [?] ([%3F]), [#] ([%23]) and [%] ([%25]). A [+] is a literal plus sign.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)

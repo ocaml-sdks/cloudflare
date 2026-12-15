@@ -55,10 +55,10 @@ module Split_tunnel : sig
   (** JSON codec. *)
 end
 
-(** An alternative of {!Split_tunnel_request.t}. *)
-module Exclude_split_tunnel_with_address_request : sig
+(** A Split Tunnel exclude entry. Only one of [address] or [host] can be provided. *)
+module Split_tunnel_request : sig
   type t = {
-    address : string;
+    address : string option;
         (** The address in CIDR format to exclude from the tunnel. If [address] is present, [host] must not be present.
 
 Example: [192.0.2.0/24]. *)
@@ -68,25 +68,7 @@ Example: [192.0.2.0/24]. *)
 Example: [Exclude testing domains from the tunnel].
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : address:string -> ?description:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** An alternative of {!Split_tunnel_request.t}. *)
-module Exclude_split_tunnel_with_host_request : sig
-  type t = {
-    description : string option option;
-        (** A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
-
-Example: [Exclude testing domains from the tunnel].
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with description = Some None }]. *)
-    host : string;
+    host : string option;
         (** The domain name to exclude from the tunnel. If [host] is present, [address] must not be present.
 
 Example: [*.example.com]. *)
@@ -95,21 +77,8 @@ Example: [*.example.com]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?description:string -> host:string -> unit -> t
+  val make : ?address:string -> ?description:string -> ?host:string -> unit -> t
   (** A {!type-t}, from its fields. *)
-end
-
-(** Request body of {!val-update}. *)
-module Split_tunnel_request : sig
-  type t =
-    | Exclude_split_tunnel_with_address_request of
-        Exclude_split_tunnel_with_address_request.t
-    | Exclude_split_tunnel_with_host_request of
-        Exclude_split_tunnel_with_host_request.t
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
 end
 
 (** {1 Operations}

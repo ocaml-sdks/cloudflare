@@ -256,7 +256,7 @@ Returns a Queue consumer by identifier.
 
 @param consumer_id A Resource identifier. *)
 
-val update :
+val replace :
   account_id:string ->
   queue_id:string ->
   consumer_id:string ->

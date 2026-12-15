@@ -25,7 +25,7 @@ end
 module Create_body : sig
   type t = {
     code : string;
-        (** Function body executed against the selected library's runner. *)
+        (** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes \{ page, browser, request \}, Playwright passes \{ page, context, browser, request \}, and CDP passes \{ send, on, off, sessionId, targetId, request \}. *)
     library : Create_body_library.t option;
         (** Library the script runs with. Defaults to raw CDP when omitted. *)
     timeout : int option;  (** Maximum script run time in milliseconds. *)
@@ -64,7 +64,7 @@ end
 module Execute_body : sig
   type t = {
     code : string;
-        (** Function body executed against the selected library's runner. *)
+        (** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes \{ page, browser, request \}, Playwright passes \{ page, context, browser, request \}, and CDP passes \{ send, on, off, sessionId, targetId, request \}. *)
     library : Create_body_library.t option;
         (** Library the script runs with. Defaults to raw CDP when omitted. *)
     target_id : string option;

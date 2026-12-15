@@ -237,16 +237,16 @@ end
 (** Type of the [settings] member of {!Queue.t}. *)
 module Queue_settings : sig
   type t = {
-    delivery_delay : float option;
+    delivery_delay : int option;
         (** Number of seconds to delay delivery of all messages to consumers.
 
 Example: [5]. *)
     delivery_paused : bool option;
-        (** Indicates if message delivery to consumers is currently paused.
+        (** Indicates if this queue will attempt delivery of messages to any attached consumers.
 
-Example: [true]. *)
-    message_retention_period : float option;
-        (** Number of seconds after which an unconsumed message will be delayed.
+Example: [false]. *)
+    message_retention_period : int option;
+        (** Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.
 
 Example: [345600]. *)
   }
@@ -255,9 +255,9 @@ Example: [345600]. *)
   (** JSON codec. *)
 
   val make :
-    ?delivery_delay:float ->
+    ?delivery_delay:int ->
     ?delivery_paused:bool ->
-    ?message_retention_period:float ->
+    ?message_retention_period:int ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -276,6 +276,7 @@ module Queue : sig
     queue_id : string option;
     queue_name : string option;  (** Example: [example-queue]. *)
     settings : Queue_settings.t option;
+        (** Delivery and message retention settings for the queue. *)
   }
 
   val jsont : t Jsont.t

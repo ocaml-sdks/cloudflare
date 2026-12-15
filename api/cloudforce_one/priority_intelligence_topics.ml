@@ -346,6 +346,24 @@ module Pir_topic_profile_context_item = struct
       ~enc:to_string Jsont.string
 end
 
+module Pir_topic_recommended_event_source = struct
+  type t = Operational | Analytics | Other of string
+
+  let of_string = function
+    | "operational" -> Operational
+    | "analytics" -> Analytics
+    | s -> Other s
+
+  let to_string = function
+    | Operational -> "operational"
+    | Analytics -> "analytics"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Pir_topic_recommended_event_source" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Pir_topic_relevance_criteria_item_band = struct
   type t = Highly | Somewhat | Not | Other of string
 
@@ -432,6 +450,7 @@ module Pir_topic = struct
     presentation_revision : int;
     profile_context : Pir_topic_profile_context_item.t list;
     question_template : string;
+    recommended_event_source : Pir_topic_recommended_event_source.t;
     recommended_sectors : Pir_organization_type_sectors_item.t list;
     relevance_criteria : Pir_topic_relevance_criteria_item.t list;
     suggested_actors : Pir_topic_suggested_actors_item.t list;
@@ -452,6 +471,7 @@ module Pir_topic = struct
         presentation_revision
         profile_context
         question_template
+        recommended_event_source
         recommended_sectors
         relevance_criteria
         suggested_actors
@@ -469,6 +489,7 @@ module Pir_topic = struct
           presentation_revision;
           profile_context;
           question_template;
+          recommended_event_source;
           recommended_sectors;
           relevance_criteria;
           suggested_actors;
@@ -514,6 +535,9 @@ module Pir_topic = struct
     |> Jsont.Object.mem "question_template"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.question_template)
+    |> Jsont.Object.mem "recommended_event_source"
+         Pir_topic_recommended_event_source.jsont ~enc:(fun (r : t) ->
+           r.recommended_event_source)
     |> Jsont.Object.mem "recommended_sectors"
          (Cloudflare_runtime.lenient []
             (Jsont.list Pir_organization_type_sectors_item.jsont))
@@ -537,8 +561,8 @@ module Pir_topic = struct
 
   let make ~actor_types ~coverage_notes ~event_rules ~family ~filter_revision
       ~intent_revision ~motivations ~presentation_revision ~profile_context
-      ~question_template ~recommended_sectors ~relevance_criteria
-      ~suggested_actors ~title ~topic_id () =
+      ~question_template ~recommended_event_source ~recommended_sectors
+      ~relevance_criteria ~suggested_actors ~title ~topic_id () =
     {
       actor_types;
       coverage_notes;
@@ -550,6 +574,7 @@ module Pir_topic = struct
       presentation_revision;
       profile_context;
       question_template;
+      recommended_event_source;
       recommended_sectors;
       relevance_criteria;
       suggested_actors;

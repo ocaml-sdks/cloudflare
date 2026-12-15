@@ -28,7 +28,45 @@ module List_status : sig
   (** JSON codec. *)
 end
 
-(** Type of the [trigger_source] member of {!List_item.t}. *)
+(** Type of the [source] member of {!List_item_trigger_event.t}. *)
+module List_item_trigger_event_source_value : sig
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Describes the event that created the instance, for an event trigger. *)
+module List_item_trigger_event : sig
+  type t = {
+    source :
+      List_item_trigger_event_source_value.t Cloudflare_runtime.String_map.t;
+        (** Lists the fields of the event source that trigger filters match on, named as in trigger filters.
+
+Example: [{"namespace":"default","repo_name":"my-repo"}]. *)
+    type_ : string;
+        (** Specifies the type of the event that created the instance.
+
+Example: [cf.artifacts.repo.pushed]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    source:
+      List_item_trigger_event_source_value.t Cloudflare_runtime.String_map.t ->
+    type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [source] member of {!List_item_trigger.t}. *)
 module List_item_trigger_source : sig
   type t =
     | Unknown
@@ -48,6 +86,25 @@ module List_item_trigger_source : sig
   (** JSON codec. *)
 end
 
+(** Type of the [trigger] member of {!List_item.t}. *)
+module List_item_trigger : sig
+  type t = {
+    event : List_item_trigger_event.t option;
+        (** Describes the event that created the instance, for an event trigger. *)
+    source : List_item_trigger_source.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?event:List_item_trigger_event.t ->
+    source:List_item_trigger_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** An item of the response of {!val-list}. *)
 module List_item : sig
   type t = {
@@ -57,6 +114,7 @@ module List_item : sig
     modified_on : Ptime.t option;
     started_on : Ptime.t option;
     status : List_status.t;
+    trigger : List_item_trigger.t option;
     trigger_source : List_item_trigger_source.t option;
     version_id : string;
     workflow_id : string;
@@ -72,6 +130,7 @@ module List_item : sig
     ?modified_on:Ptime.t ->
     ?started_on:Ptime.t ->
     status:List_status.t ->
+    ?trigger:List_item_trigger.t ->
     ?trigger_source:List_item_trigger_source.t ->
     version_id:string ->
     workflow_id:string ->
@@ -527,17 +586,6 @@ module Get_result_steps_item : sig
   (** JSON codec. *)
 end
 
-(** Type of the [trigger] member of {!Get_result.t}. *)
-module Get_result_trigger : sig
-  type t = { source : List_item_trigger_source.t }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : source:List_item_trigger_source.t -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Response of {!val-get}. *)
 module Get_result : sig
   type t = {
@@ -553,7 +601,7 @@ module Get_result : sig
     step_count : int64;
     steps : Get_result_steps_item.t list;
     success : bool option;
-    trigger : Get_result_trigger.t;
+    trigger : List_item_trigger.t;
     version_id : string;
   }
 
@@ -573,7 +621,7 @@ module Get_result : sig
     step_count:int64 ->
     steps:Get_result_steps_item.t list ->
     ?success:bool ->
-    trigger:Get_result_trigger.t ->
+    trigger:List_item_trigger.t ->
     version_id:string ->
     unit ->
     t
@@ -662,7 +710,7 @@ Lists all instances of a workflow with their execution status.
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/instances]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -706,7 +754,7 @@ Retrieves logs and execution status for a specific workflow instance.
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -746,7 +794,7 @@ Creates a short-lived token for connecting to the workflow instance event WebSoc
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/instances/{instance_id}/subscribe/token]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro.
 

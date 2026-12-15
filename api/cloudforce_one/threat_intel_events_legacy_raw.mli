@@ -82,11 +82,11 @@ module Replace_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
-module Update_body = Replace_body
-(** Request body of {!val-update}. *)
+module Edit_body = Replace_body
+(** Request body of {!val-edit}. *)
 
-module Update_response = Replace_response
-(** Response of {!val-update}. *)
+module Edit_response = Replace_response
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -155,13 +155,13 @@ Legacy. Updates raw data stored under a [raw_id], which new events don't use. Th
 
 @param raw_id Raw Event UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   event_id:string ->
   raw_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update raw event data by raw ID (legacy).
 
 Legacy. Updates raw data stored under a [raw_id], which new events don't use. There is no direct replacement.

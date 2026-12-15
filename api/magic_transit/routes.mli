@@ -196,7 +196,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-empty}. *)
+(** Request body of {!val-bulk_delete}. *)
 module Route_delete_many_request : sig
   type t = { routes : Route_delete_id.t list }
 
@@ -207,8 +207,8 @@ module Route_delete_many_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-empty}. *)
-module Empty_result : sig
+(** Response of {!val-bulk_delete}. *)
+module Bulk_delete_result : sig
   type t = {
     deleted : bool option;  (** Example: [true]. *)
     deleted_routes : Route.t list option;
@@ -346,11 +346,11 @@ Update multiple Magic static routes. Use [?validate_only=true] as an optional qu
 
 @param account_id Identifier *)
 
-val empty :
+val bulk_delete :
   account_id:string ->
   body:Route_delete_many_request.t ->
   unit ->
-  Empty_result.t Cloudflare_runtime.op
+  Bulk_delete_result.t Cloudflare_runtime.op
 (** Delete Many Routes.
 
 Delete multiple Magic static routes.

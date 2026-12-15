@@ -73,13 +73,15 @@ val get :
   ?url_id:string ->
   unit ->
   Get_result_item.t list Cloudflare_runtime.op
-(** Get URL scan information.
+(** \[Deprecated\] Get URL scan information.
 
-Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.
+DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL info remains the supported path. Get account-scoped URL Scanner summaries by submitted URL or scan UUID. Lookups cover scans submitted within about the last 30 days; a daily cleanup at 00:00 UTC removes older ownership records. Completed results may be served from a cache that is cleared daily, so a cached copy is kept for at most about 48 hours. The response is a v2 migration contract, not the v1 enrichment shape.
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/url/info]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
+
+@deprecated
 
 @param url An HTTP or HTTPS URL. *)
 
@@ -88,12 +90,14 @@ val submit :
   url:string ->
   unit ->
   Submit_result_item.t list Cloudflare_runtime.op
-(** Submit a URL for scanning.
+(** \[Deprecated\] Submit a URL for scanning.
 
-Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
+DEPRECATED: This endpoint is scheduled for removal on 2027-03-01. BPA v1 URL submission remains the supported path. Submit one unlisted URL Scanner scan. The returned URL Scanner UUID replaces the numeric v1 URL ID.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/url/submit]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write.
+
+@deprecated
 
 @param url An HTTP or HTTPS URL. *)

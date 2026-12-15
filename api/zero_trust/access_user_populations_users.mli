@@ -223,6 +223,8 @@ Lists SCIM users in a user population.
 
 {b Request:} [GET /accounts/{account_id}/access/user_populations/{user_population_id}/users]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+
 @param account_id Identifier.
 
 @param user_population_id UUID.
@@ -249,6 +251,8 @@ Creates a SCIM user in a user population.
 
 {b Request:} [POST /accounts/{account_id}/access/user_populations/{user_population_id}/users]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+
 @param account_id Identifier.
 
 @param user_population_id UUID. *)
@@ -266,6 +270,8 @@ val get :
 Fetches a SCIM user from a user population.
 
 {b Request:} [GET /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
 
 @param account_id Identifier.
 
@@ -290,6 +296,8 @@ Replaces a SCIM user in a user population.
 
 {b Request:} [PUT /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+
 @param account_id Identifier.
 
 @param user_population_id UUID.
@@ -309,6 +317,8 @@ Updates a SCIM user in a user population.
 
 {b Request:} [PATCH /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+
 @param account_id Identifier.
 
 @param user_population_id UUID.
@@ -326,6 +336,8 @@ val delete :
 Deletes a SCIM user from a user population.
 
 {b Request:} [DELETE /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
 @param account_id Identifier.
 

@@ -142,8 +142,8 @@ end
 
 module Create_input_request = struct
   type t = {
-    default_creator : string option;
-    delete_recording_after_days : float option;
+    default_creator : string option option;
+    delete_recording_after_days : float option option;
     enabled : bool option;
     meta : Jsont.json option;
     prefer_low_latency : bool option;
@@ -168,10 +168,12 @@ module Create_input_request = struct
           prefer_low_latency;
           recording;
         })
-    |> Jsont.Object.mem "defaultCreator" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "defaultCreator"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_creator)
-    |> Jsont.Object.mem "deleteRecordingAfterDays" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "deleteRecordingAfterDays"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_recording_after_days)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -192,8 +194,9 @@ module Create_input_request = struct
   let make ?default_creator ?delete_recording_after_days ?enabled ?meta
       ?prefer_low_latency ?recording () =
     {
-      default_creator;
-      delete_recording_after_days;
+      default_creator = Stdlib.Option.map Stdlib.Option.some default_creator;
+      delete_recording_after_days =
+        Stdlib.Option.map Stdlib.Option.some delete_recording_after_days;
       enabled;
       meta;
       prefer_low_latency;
@@ -506,8 +509,8 @@ end
 
 module Update_input_request = struct
   type t = {
-    default_creator : string option;
-    delete_recording_after_days : float option;
+    default_creator : string option option;
+    delete_recording_after_days : float option option;
     enabled : bool option;
     meta : Jsont.json option;
     prefer_low_latency : bool option;
@@ -532,10 +535,12 @@ module Update_input_request = struct
           prefer_low_latency;
           recording;
         })
-    |> Jsont.Object.mem "defaultCreator" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "defaultCreator"
+         (Cloudflare_runtime.nullable Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_creator)
-    |> Jsont.Object.mem "deleteRecordingAfterDays" (Jsont.option Jsont.number)
+    |> Jsont.Object.mem "deleteRecordingAfterDays"
+         (Cloudflare_runtime.nullable Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.delete_recording_after_days)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
@@ -556,8 +561,9 @@ module Update_input_request = struct
   let make ?default_creator ?delete_recording_after_days ?enabled ?meta
       ?prefer_low_latency ?recording () =
     {
-      default_creator;
-      delete_recording_after_days;
+      default_creator = Stdlib.Option.map Stdlib.Option.some default_creator;
+      delete_recording_after_days =
+        Stdlib.Option.map Stdlib.Option.some delete_recording_after_days;
       enabled;
       meta;
       prefer_low_latency;
