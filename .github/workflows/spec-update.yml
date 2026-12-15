@@ -30,6 +30,8 @@ jobs:
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: opam install dune openapi-gen cmarkit yojson ocamlformat.0.30.0
       - id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           opam exec -- ./gen/update-spec.sh > summary.txt 2>&1 || { cat summary.txt; exit 1; }
           cat summary.txt

@@ -8,7 +8,17 @@ set -eu
 cd "$(dirname "$0")/.."
 REV=${1:-main}
 REPO=cloudflare/api-schemas
-info=$(curl -sfL "https://api.github.com/repos/$REPO/commits/$REV") || { echo "cannot find $REPO@$REV" >&2; exit 1; }
+# GitHub's API allows 60 requests an hour to each address without a
+# token, and CI's runners share addresses: there, the workflow's token in
+# GH_TOKEN, given through curl's standard input, not its command line.
+github_api() {
+  if [ -n "${GH_TOKEN:-}" ]; then
+    printf 'header = "Authorization: Bearer %s"\n' "$GH_TOKEN" | curl -sfL -K - "$1"
+  else
+    curl -sfL "$1"
+  fi
+}
+info=$(github_api "https://api.github.com/repos/$REPO/commits/$REV") || { echo "cannot find $REPO@$REV" >&2; exit 1; }
 SHA=$(printf '%s' "$info" | sed -n 's/^  "sha": "\([0-9a-f]*\)".*/\1/p' | head -1)
 DATE=$(printf '%s' "$info" | sed -n 's/.*"date": "\([0-9-]*\)T.*/\1/p' | head -1)
 [ -n "$SHA" ] || { echo "cannot parse the commit of $REPO@$REV" >&2; exit 1; }
