@@ -300,7 +300,12 @@ or `CLOUDFLARE_LOG=info` to see only retries and failures:
 
 To handle the events yourself, pass `~log` to `Client.make` or
 `Client.from_env`. Logs never contain request headers, so they never contain
-credentials.
+the token.
+
+`CLOUDFLARE_LOG=trace` also prints the bodies of requests and responses,
+the first 4 KB of each. They hold whatever the API exchanges, such as
+the value of a Worker's secret when `Workers.Secrets` sets it, so use
+`trace` to debug, not in logs that others read.
 
 **Extra headers and callbacks.** `Client.make ~headers` sends headers
 with every request of a client, on top of the operation's own, and

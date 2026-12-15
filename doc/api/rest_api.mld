@@ -214,7 +214,9 @@ let list_zone_names () =
 [cloudflare] GET https://api.cloudflare.com/client/v4/zones: attempt 1 failed (HTTP 503; …), retrying in 0.43s
 ]}
 
-To handle the events yourself, pass [~log] to [Client.make] or [Client.from_env]. Logs never contain request headers, so they never contain credentials.
+To handle the events yourself, pass [~log] to [Client.make] or [Client.from_env]. Logs never contain request headers, so they never contain the token.
+
+[CLOUDFLARE_LOG=trace] also prints the bodies of requests and responses, the first 4 KB of each. They hold whatever the API exchanges, such as the value of a Worker's secret when [Workers.Secrets] sets it, so use [trace] to debug, not in logs that others read.
 
 {b Extra headers and callbacks.} [Client.make ~headers] sends headers with every request of a client, on top of the operation's own, and [Client.with_ ~headers] with those of a copy. [Client.with_] also gives a copy functions called with each response ([~on_response]) and before each retry ([~on_retry]).
 
