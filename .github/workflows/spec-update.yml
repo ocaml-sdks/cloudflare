@@ -1,6 +1,10 @@
 # Weekly: update gen/spec to Cloudflare's latest OpenAPI specification,
-# regenerate api/ (gen/update-spec.sh), and open or update a pull request
-# from the branch spec-update, with what changed. Pull requests opened with
+# regenerate api/ (gen/update-spec.sh) and the GraphQL Analytics API's
+# types (gen/gen-graphql.sh), and open or update a pull request from the
+# branch spec-update, with what changed. Cloudflare gives its GraphQL
+# schema only to a token: the secret CLOUDFLARE_ANALYTICS_TOKEN of the
+# environment graphql-updates, with Account Analytics: Read only; without
+# it, the GraphQL types are left as they are. Pull requests opened with
 # the workflow's token do not start other workflows: CI is started on the
 # branch explicitly (workflow_dispatch). Needs "Allow GitHub Actions to
 # create and approve pull requests" in the repository's Actions settings.
@@ -19,6 +23,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-24.04
+    environment: graphql-updates
     steps:
       - uses: actions/checkout@v7
       - uses: ocaml/setup-ocaml@v3
@@ -28,13 +33,30 @@ jobs:
       # formatter CI checks with.
       - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#4e6a3d3066574eacb1d70ce56273b2f5d0ae33c1
       - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
-      - run: opam install dune openapi-gen cmarkit yojson ocamlformat.0.30.0
-      - id: update
-        env:
+      - run: opam install dune openapi-gen graphql-gen cmarkit yojson ocamlformat.0.30.0
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           opam exec -- ./gen/update-spec.sh > summary.txt 2>&1 || { cat summary.txt; exit 1; }
           cat summary.txt
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "No CLOUDFLARE_ANALYTICS_TOKEN: the GraphQL types are left as they are." > graphql.txt
+          else
+            opam exec -- ./gen/gen-graphql.sh
+            git add -N runtime/graphql/schema
+            if git diff --quiet -- runtime/graphql/schema; then
+              echo "GraphQL: no change." > graphql.txt
+            else
+              echo "GraphQL: $(git diff --shortstat -- runtime/graphql/schema)." > graphql.txt
+            fi
+          fi
+          cat graphql.txt
+      - id: update
+        run: |
+          git add -N api runtime/graphql/schema
           if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
       - if: steps.update.outputs.changed == 'true'
         env:
@@ -44,11 +66,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b spec-update
-          git add gen/spec api doc/api/areas.mld
-          git commit -q -m "Spec: $version" -m "$(tail -1 summary.txt)"
+          git add gen/spec api doc/api/areas.mld runtime/graphql/schema
+          git commit -q -m "Spec: $version" -m "$(tail -1 summary.txt) $(cat graphql.txt)"
           git push --force origin spec-update
           {
-            echo "Regenerated from $version by \`gen/update-spec.sh\`. What changed in the interfaces (\`openapi-gen-diff\`):"
+            echo "Regenerated from $version by \`gen/update-spec.sh\`, and the GraphQL types by \`gen/gen-graphql.sh\`."
+            echo
+            cat graphql.txt
+            echo
+            echo "What changed in the REST interfaces (\`openapi-gen-diff\`):"
             echo
             echo '```'
             head -c 60000 summary.txt
