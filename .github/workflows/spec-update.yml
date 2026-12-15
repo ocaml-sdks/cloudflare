@@ -44,7 +44,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b spec-update
-          git add gen/spec api
+          git add gen/spec api doc/api/areas.mld
           git commit -q -m "Spec: $version" -m "$(tail -1 summary.txt)"
           git push --force origin spec-update
           {

@@ -69,9 +69,9 @@ jobs:
           diff native.outcomes native_cohttp.outcomes
           diff native.outcomes native_eio.outcomes
           diff native.outcomes native_async.outcomes
-      # api/ must be what gen/gen-api.sh produces from gen/spec/ and
-      # gen/overrides.json.
-      - run: opam exec -- ./gen/gen-api.sh && git diff --stat --exit-code -- api
+      # api/, and the page that lists its areas, must be what
+      # gen/gen-api.sh produces from gen/spec/ and gen/overrides.json.
+      - run: opam exec -- ./gen/gen-api.sh && git diff --stat --exit-code -- api doc/api/areas.mld
       # worker/generated/ must be what gen/gen-workers.sh produces from
       # gen/workers/types/runtime.d.ts (extracted with the TypeScript
       # compiler).
