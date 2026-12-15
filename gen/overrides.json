@@ -34,6 +34,9 @@
   "/components/schemas/workers_multipart-script/properties/files": {
     "x-openapi-gen-part-name": "filename"
   },
+  "/components/requestBodies/workers_script_upload/content/multipart~1form-data/schema/properties/files": {
+    "x-openapi-gen-part-name": "filename"
+  },
   "/components/requestBodies/workers_version-post/content/multipart~1form-data/schema/properties/files": {
     "x-openapi-gen-part-name": "filename"
   },

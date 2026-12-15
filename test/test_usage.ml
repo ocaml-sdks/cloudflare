@@ -112,7 +112,7 @@ module Cors = Cloudflare_api_r2.Buckets.Cors
 
 let () =
   show "r2 cors"
-    (Cors.update ~account_id:"a" ~bucket_name:"b"
+    (Cors.replace ~account_id:"a" ~bucket_name:"b"
        ~body:
          {
            rules =
@@ -192,9 +192,9 @@ let () =
             ())
        ());
   show "r2 cors"
-    (Cors.update ~account_id:"a" ~bucket_name:"b"
+    (Cors.replace ~account_id:"a" ~bucket_name:"b"
        ~body:
-         (Cors.Update_body.make
+         (Cors.Replace_body.make
             ~rules:
               [
                 Cors.Cors_rule.make
