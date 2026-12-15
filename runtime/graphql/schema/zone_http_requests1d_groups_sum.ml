@@ -23,15 +23,27 @@ let cached_bytes : (int64, t) Selection.t =
 let cached_requests : (int64, t) Selection.t =
   Field.scalar "cachedRequests" "uint64" Field.(non_null named) Scalar.int
 
-let client_http_version_map
-    (sel :
-      ( 'a,
-        Types.zone_http_requests1d_groups_client_http_version_map_elem )
-      Selection.t) : ('a list, t) Selection.t =
-  Field.obj "clientHTTPVersionMap"
-    "ZoneHttpRequests1dGroupsClientHTTPVersionMapElem"
-    Field.(non_null (list (non_null named)))
-    sel
+include (
+  struct
+    let client_http_version_map
+        (sel :
+          ( 'a,
+            Types.zone_http_requests1d_groups_client_http_version_map_elem )
+          Selection.t) : ('a list, t) Selection.t =
+      Field.obj "clientHTTPVersionMap"
+        "ZoneHttpRequests1dGroupsClientHTTPVersionMapElem"
+        Field.(non_null (list (non_null named)))
+        sel
+  end :
+    sig
+      val client_http_version_map :
+        ( 'a,
+          Types.zone_http_requests1d_groups_client_http_version_map_elem )
+        Selection.t ->
+        ('a list, t) Selection.t
+      [@@ocaml.deprecated
+        "Field is deprecated. Use clientHttpVersionMap instead."]
+    end)
 
 let client_http_version_map_2
     (sel :
@@ -43,13 +55,23 @@ let client_http_version_map_2
     Field.(non_null (list (non_null named)))
     sel
 
-let client_ssl_map
-    (sel :
-      ('a, Types.zone_http_requests1d_groups_client_ssl_map_elem) Selection.t) :
-    ('a list, t) Selection.t =
-  Field.obj "clientSSLMap" "ZoneHttpRequests1dGroupsClientSSLMapElem"
-    Field.(non_null (list (non_null named)))
-    sel
+include (
+  struct
+    let client_ssl_map
+        (sel :
+          ( 'a,
+            Types.zone_http_requests1d_groups_client_ssl_map_elem )
+          Selection.t) : ('a list, t) Selection.t =
+      Field.obj "clientSSLMap" "ZoneHttpRequests1dGroupsClientSSLMapElem"
+        Field.(non_null (list (non_null named)))
+        sel
+  end :
+    sig
+      val client_ssl_map :
+        ('a, Types.zone_http_requests1d_groups_client_ssl_map_elem) Selection.t ->
+        ('a list, t) Selection.t
+      [@@ocaml.deprecated "Field is deprecated. Use clientSslMap instead."]
+    end)
 
 let client_ssl_map_2
     (sel :

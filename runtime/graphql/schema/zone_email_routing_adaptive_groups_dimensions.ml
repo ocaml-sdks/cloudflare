@@ -49,7 +49,7 @@ let dkim : (string, t) Selection.t =
 let dmarc : (string, t) Selection.t =
   Field.scalar "dmarc" "string" Field.(non_null named) Jsont.string
 
-(** Origin of email (incoming|forward|reply|newEmail) *)
+(** Origin of email (incoming|forward|reply|newEmail|newEmailSending) *)
 let event_type : (string, t) Selection.t =
   Field.scalar "eventType" "string" Field.(non_null named) Jsont.string
 

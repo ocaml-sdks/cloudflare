@@ -69,7 +69,7 @@ let error_attribution : (string, t) Selection.t =
 let error_cause : (string, t) Selection.t =
   Field.scalar "errorCause" "string" Field.(non_null named) Jsont.string
 
-(** Origin of email (incoming|forward|reply|newEmail) *)
+(** Origin of email (incoming|forward|reply|newEmail|newEmailSending) *)
 let event_type : (string, t) Selection.t =
   Field.scalar "eventType" "string" Field.(non_null named) Jsont.string
 
