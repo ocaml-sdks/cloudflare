@@ -3,7 +3,8 @@ include Cloudflare_graphql_schema
 let path = "/graphql"
 
 let op ?operation_name ?variables ~query data =
-  Graphql_select_openapi.op ~path ?operation_name ?variables ~query data
+  Graphql_select_openapi.Document.op ~path ?operation_name ?variables ~query
+    data
 
 let query ?operation_name q =
   Graphql_select_openapi.Query.op ~path ?operation_name q

@@ -427,9 +427,9 @@ let requests_per_day ~account_tag =
           per_day))
 
 let print_requests ~account_tag =
-  let client = Cloudflare_lwt.Client.from_env () in
+  let graphql = Graphql.Client.make (Cloudflare_lwt.Client.from_env ()) in
   let open Lwt.Syntax in
-  let+ r = Graphql.run client (G.query (requests_per_day ~account_tag)) in
+  let+ r = Graphql.run graphql (G.query (requests_per_day ~account_tag)) in
   match r with
   | Ok (Some [ rows ]) ->
       List.iter
@@ -439,11 +439,13 @@ let print_requests ~account_tag =
           | _ -> ())
         rows
   | Ok _ -> print_endline "no such account"
-  | Error e -> Format.printf "%a@." Graphql_select_openapi.pp_failure e
+  | Error e -> Format.printf "%a@." Graphql_select_openapi.Failure.pp e
 ```
 
 `per_day` combines three fields of a group of invocations, and
-`requests_per_day` places it inside the account. graphql-select prints
+`requests_per_day` places it inside the account. `Graphql.Client.make`
+makes a GraphQL client from a client, whose token, retries and logs it
+uses, and `Graphql.run` sends the query with it. graphql-select prints
 the whole as one GraphQL document, with the account, the filter and the
 limit as variables, and decodes the response into the selection's value.
 The options and lists follow the schema: `viewer`, `dimensions` and

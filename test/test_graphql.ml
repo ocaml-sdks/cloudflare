@@ -168,5 +168,5 @@ let () =
            (List.map
               (fun (e : Response.error) ->
                 Option.value (Response.code e) ~default:"-" ^ ": " ^ e.message)
-              (Graphql_select_openapi.errors e)))
+              (Graphql_select_openapi.Document.errors e)))
   | _ -> print_endline "authz in a 200: decoded?"

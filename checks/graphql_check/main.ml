@@ -323,7 +323,7 @@ let datasets client ~account_tag ~zone_tag =
     | Ok (Some [ n ]) -> Printf.printf "  %-42s rows on %d of the days\n" name n
     | Ok _ -> Printf.printf "  %-42s no account or zone\n" name
     | Error e ->
-        Format.printf "  %-42s %a@." name Graphql_select_openapi.pp_failure e
+        Format.printf "  %-42s %a@." name Graphql_select_openapi.Failure.pp e
   in
   print_endline "datasets, since yesterday:";
   let* () =
@@ -359,7 +359,7 @@ let datasets client ~account_tag ~zone_tag =
 
 let () =
   let account_tag = Sys.getenv "CLOUDFLARE_ACCOUNT_ID" in
-  let client = Cloudflare_lwt.Client.from_env () in
+  let client = Graphql.Client.make (Cloudflare_lwt.Client.from_env ()) in
   Lwt_main.run
     (let open Lwt.Syntax in
      let* r = Graphql.run client (G.query (q ~account_tag)) in
@@ -386,7 +386,7 @@ let () =
      | Ok (Some _, _, _) -> print_endline "several accounts?!"
      | Ok (None, _, _) -> print_endline "no viewer"
      | Error e ->
-         Format.printf "failure: %a@." Graphql_select_openapi.pp_failure e);
+         Format.printf "failure: %a@." Graphql_select_openapi.Failure.pp e);
      (* A zone's daily traffic, if CLOUDFLARE_ZONE_ID is set. *)
      let* () =
        match Sys.getenv_opt "CLOUDFLARE_ZONE_ID" with
@@ -415,7 +415,7 @@ let () =
            | Ok (Some _) -> print_endline "zone: several zones?!"
            | Ok None -> print_endline "zone: no viewer"
            | Error e ->
-               Format.printf "zone: %a@." Graphql_select_openapi.pp_failure e)
+               Format.printf "zone: %a@." Graphql_select_openapi.Failure.pp e)
      in
      let* () =
        match Sys.getenv_opt "CLOUDFLARE_ZONE_ID" with
@@ -438,7 +438,7 @@ let () =
            | Ok _ -> print_endline "zone, last day: no zone"
            | Error e ->
                Format.printf "zone, last day: %a@."
-                 Graphql_select_openapi.pp_failure e)
+                 Graphql_select_openapi.Failure.pp e)
      in
      (* KV and R2. *)
      let* () =
@@ -460,7 +460,7 @@ let () =
              (total r2 > 0L)
        | Ok _ -> print_endline "kv, r2: no account"
        | Error e ->
-           Format.printf "kv, r2: %a@." Graphql_select_openapi.pp_failure e
+           Format.printf "kv, r2: %a@." Graphql_select_openapi.Failure.pp e
      in
      let* () =
        datasets client ~account_tag
@@ -476,4 +476,4 @@ let () =
      | Ok (Some [], _, _) -> print_endline "other account: none"
      | Ok _ -> print_endline "other account: data?"
      | Error e ->
-         Format.printf "other account: %a@." Graphql_select_openapi.pp_failure e)
+         Format.printf "other account: %a@." Graphql_select_openapi.Failure.pp e)

@@ -21,8 +21,8 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#744eb17a5e7fc8cc7d6b5f509bc5fda7377f5e1c
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#8ed50f567d26ba2ae7aad60d970b42d72a059a41
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#4e6a3d3066574eacb1d70ce56273b2f5d0ae33c1
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: >
           opam install --deps-only --with-test ./cloudflare-api.opam
           ./cloudflare-api-lwt.opam ./cloudflare-api-eio.opam
@@ -95,8 +95,8 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#744eb17a5e7fc8cc7d6b5f509bc5fda7377f5e1c
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#8ed50f567d26ba2ae7aad60d970b42d72a059a41
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#4e6a3d3066574eacb1d70ce56273b2f5d0ae33c1
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: >
           opam install ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -121,8 +121,8 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#744eb17a5e7fc8cc7d6b5f509bc5fda7377f5e1c
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#8ed50f567d26ba2ae7aad60d970b42d72a059a41
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#4e6a3d3066574eacb1d70ce56273b2f5d0ae33c1
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       - run: >
           opam install --deps-only ./cloudflare-api.opam ./cloudflare-api-lwt.opam
           ./cloudflare-api-eio.opam ./cloudflare-api-async.opam
@@ -149,8 +149,8 @@ jobs:
       # openapi-gen (the generator library, the runtime and the runners):
       # not released yet. Pinned to a commit (bumped with the code that
       # follows it), so that pushes to openapi-gen do not break this build.
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#744eb17a5e7fc8cc7d6b5f509bc5fda7377f5e1c
-      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#8ed50f567d26ba2ae7aad60d970b42d72a059a41
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/openapi-gen.git#4e6a3d3066574eacb1d70ce56273b2f5d0ae33c1
+      - run: opam pin add -n git+https://github.com/ocaml-sdks/graphql-gen.git#34ffec8d47f3e4f2eb1a22f25ea46102555c33ec
       # All the packages' dependencies (dune build @install builds them
       # all).
       - run: opam install --deps-only ./*.opam

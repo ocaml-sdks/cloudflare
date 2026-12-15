@@ -45,9 +45,9 @@
                 ~order_by:[ `Date_ASC ] per_day))
 
       let print_requests ~account_tag =
-        let client = Cloudflare_lwt.Client.from_env () in
+        let graphql = Graphql.Client.make (Cloudflare_lwt.Client.from_env ()) in
         let open Lwt.Syntax in
-        let+ r = Graphql.run client (G.query (requests_per_day ~account_tag)) in
+        let+ r = Graphql.run graphql (G.query (requests_per_day ~account_tag)) in
         match r with
         | Ok (Some [ rows ]) ->
             List.iter
@@ -57,7 +57,7 @@
                 | _ -> ())
               rows
         | Ok _ -> print_endline "no such account"
-        | Error e -> Format.printf "%a@." Graphql_select_openapi.pp_failure e
+        | Error e -> Format.printf "%a@." Graphql_select_openapi.Failure.pp e
     ]}
     The names are the schema's: a module per type, such as
     [Account_workers_invocations_adaptive] for
@@ -90,7 +90,7 @@ val op :
   'a Jsont.t ->
   'a Graphql_select.Response.reply Openapi_runtime.op
 (** [op ~query data] sends the GraphQL document [query] and decodes the
-    response's data with [data]. It is [Graphql_select_openapi.op] with
+    response's data with [data]. It is [Graphql_select_openapi.Document.op] with
     Cloudflare's endpoint: see that function for [variables] and for how
     errors are reported. *)
 
