@@ -10,6 +10,11 @@ module Format : sig
     | Html
     | Markdown
     | Json
+    | Links
+    | Screenshot
+    | Pdf
+    | Scrape
+    | Accessibility_tree
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 
@@ -34,6 +39,114 @@ val get :
   unit ->
   string Cloudflare_runtime.op
 (** Get crawl record asset.
+
+Streams the raw stored output for a single format of a crawl record.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param job_id Crawl job ID.
+
+@param record_id Crawl record ID.
+
+@param format Crawl output format to download. *)
+
+val get_pdf :
+  account_id:string ->
+  job_id:string ->
+  record_id:int ->
+  format:Format.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get crawl record asset.
+
+Asks for the response as [application/pdf] (the request's [Accept]).
+
+Streams the raw stored output for a single format of a crawl record.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param job_id Crawl job ID.
+
+@param record_id Crawl record ID.
+
+@param format Crawl output format to download. *)
+
+val get_jpeg :
+  account_id:string ->
+  job_id:string ->
+  record_id:int ->
+  format:Format.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get crawl record asset.
+
+Asks for the response as [image/jpeg] (the request's [Accept]).
+
+Streams the raw stored output for a single format of a crawl record.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param job_id Crawl job ID.
+
+@param record_id Crawl record ID.
+
+@param format Crawl output format to download. *)
+
+val get_png :
+  account_id:string ->
+  job_id:string ->
+  record_id:int ->
+  format:Format.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get crawl record asset.
+
+Asks for the response as [image/png] (the request's [Accept]).
+
+Streams the raw stored output for a single format of a crawl record.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@param account_id Account ID.
+
+@param job_id Crawl job ID.
+
+@param record_id Crawl record ID.
+
+@param format Crawl output format to download. *)
+
+val get_webp :
+  account_id:string ->
+  job_id:string ->
+  record_id:int ->
+  format:Format.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Get crawl record asset.
+
+Asks for the response as [image/webp] (the request's [Accept]).
 
 Streams the raw stored output for a single format of a crawl record.
 

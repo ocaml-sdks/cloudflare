@@ -2,14 +2,32 @@
 
 [@@@warning "-30"]
 
+module List_result_indicators_item_event = struct
+  type t = { id : string; published_at : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_result_indicators_item_event"
+      (fun id published_at -> { id; published_at })
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "published_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.published_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~published_at () = { id; published_at }
+end
+
 module List_result_indicators_item = struct
   type t = {
     article_id : string;
     article_title : string option;
     dataset_id : string option;
+    event : List_result_indicators_item_event.t option;
     feed_display_name : string option;
     feed_id : string;
     id : string;
+    observed_at : string option;
     type_ : string;
     value : string;
   }
@@ -20,9 +38,11 @@ module List_result_indicators_item = struct
         article_id
         article_title
         dataset_id
+        event
         feed_display_name
         feed_id
         id
+        observed_at
         type_
         value
       ->
@@ -30,9 +50,11 @@ module List_result_indicators_item = struct
           article_id;
           article_title;
           dataset_id;
+          event;
           feed_display_name;
           feed_id;
           id;
+          observed_at;
           type_;
           value;
         })
@@ -43,6 +65,9 @@ module List_result_indicators_item = struct
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.article_title)
     |> Jsont.Object.mem "dataset_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.dataset_id)
+    |> Jsont.Object.mem "event"
+         (Jsont.option List_result_indicators_item_event.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.event)
     |> Jsont.Object.mem "feed_display_name" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.feed_display_name)
@@ -50,21 +75,25 @@ module List_result_indicators_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.feed_id)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "observed_at" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.observed_at)
     |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
     |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~article_id ?article_title ?dataset_id ?feed_display_name ~feed_id
-      ~id ~type_ ~value () =
+  let make ~article_id ?article_title ?dataset_id ?event ?feed_display_name
+      ~feed_id ~id ?observed_at ~type_ ~value () =
     {
       article_id;
       article_title;
       dataset_id;
+      event;
       feed_display_name;
       feed_id;
       id;
+      observed_at;
       type_;
       value;
     }
@@ -145,8 +174,8 @@ module List_result = struct
   let make ~indicators ~pagination () = { indicators; pagination }
 end
 
-let list ~account_id ?feed_id ?article_id ?search ?per_page ?sort ?include_total
-    ?cursor () =
+let list ~account_id ?feed_id ?article_id ?value ?search ?per_page ?sort
+    ?include_total ?cursor () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -160,6 +189,7 @@ let list ~account_id ?feed_id ?article_id ?search ?per_page ?sort ?include_total
          [
            Cloudflare_runtime.Query.opt "feed_id" Stdlib.Fun.id feed_id;
            Cloudflare_runtime.Query.opt "article_id" Stdlib.Fun.id article_id;
+           Cloudflare_runtime.Query.opt "value" Stdlib.Fun.id value;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "sort" Stdlib.Fun.id sort;
