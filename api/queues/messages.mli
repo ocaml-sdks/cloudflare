@@ -563,7 +563,7 @@ Preview messages from a Queue without leasing them. This deprecated route is ret
 
 {b Request:} [POST /accounts/{account_id}/queues/{queue_id}/messages/preview]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Metadata Read, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Queues Write, Queues Read, Workers Scripts Write, Workers Scripts Read.
 
 @deprecated
 

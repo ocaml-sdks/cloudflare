@@ -65,8 +65,6 @@ Retrieve the SSL/TLS Recommender's recommendation for a zone.
 
 {b Request:} [GET /zones/{zone_id}/ssl/recommendation]
 
-{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Settings Read, SSL and Certificates Write, SSL and Certificates Read.
-
 {b Plans:} business, enterprise, free, pro.
 
 @deprecated *)

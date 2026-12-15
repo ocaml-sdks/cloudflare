@@ -32,7 +32,7 @@ module Delete_result = struct
   let make ?id () = { id }
 end
 
-let list ~account_id () =
+let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -41,16 +41,9 @@ let list ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/access/gateway_ca";
          ])
-    ~paging:
-      {
-        Cloudflare_runtime.default_paging with
-        cursor_param = Stdlib.Option.None;
-        page_param = Stdlib.Option.None;
-        offset_param = Stdlib.Option.None;
-      }
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.page_jsont Certificates_2.jsont))
+         (Cloudflare_runtime.result_jsont Certificates_2.jsont))
     ()
 
 let create ~account_id () =
@@ -67,15 +60,14 @@ let create ~account_id () =
          (Cloudflare_runtime.result_jsont Certificates_2.jsont))
     ()
 
-let delete ~account_id ~certificate_id () =
+let delete ~account_id () =
   Cloudflare_runtime.make ~meth:`DELETE
     ~path:
       (Stdlib.String.concat ""
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/access/gateway_ca/";
-           Cloudflare_runtime.path_segment (Stdlib.Fun.id certificate_id);
+           "/access/gateway_ca";
          ])
     ~response:
       (Cloudflare_runtime.Json

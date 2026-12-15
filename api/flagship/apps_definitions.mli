@@ -4,6 +4,21 @@
 
 (** {1 Types} *)
 
+(** Type of the [eventStreams] member of {!Flag_definitions.t}. *)
+module Flag_definitions_event_streams_item : sig
+  type t = {
+    inactivity_delay_sec : int;
+    type_ : string;  (** Always ["sse"]: [make] sets it. *)
+    url : string;  (** Single-use, ticket-authenticated SSE URL. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : inactivity_delay_sec:int -> url:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [metadata] member of {!Flag_definitions_flags_value.t}. *)
 module Flag_definitions_flags_value_metadata_value : sig
   type t =
@@ -287,6 +302,8 @@ module Flag_definitions_flags_value : sig
       Cloudflare_runtime.String_map.t
       option;
         (** Key-value metadata associated with the flag. Returned only when the flag has metadata. *)
+    public : bool option;
+        (** Present only on flags that can be evaluated without credentials. *)
     rules : Evaluation_rule.t list;
     variations : Json_value.t Cloudflare_runtime.String_map.t;
         (** Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB. *)
@@ -302,6 +319,7 @@ module Flag_definitions_flags_value : sig
     ?metadata:
       Flag_definitions_flags_value_metadata_value.t
       Cloudflare_runtime.String_map.t ->
+    ?public:bool ->
     rules:Evaluation_rule.t list ->
     variations:Json_value.t Cloudflare_runtime.String_map.t ->
     unit ->
@@ -309,17 +327,35 @@ module Flag_definitions_flags_value : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [metadata] member of {!Flag_definitions.t}. *)
+module Flag_definitions_metadata : sig
+  type t = {
+    version : string;  (** Hash of the configuration used for this response. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : version:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Response of {!val-get}. *)
 module Flag_definitions : sig
   type t = {
+    event_streams : Flag_definitions_event_streams_item.t list option;
+        (** Stream advertised when [Flagship-Event-Stream: sse] is requested and a ticket is available. *)
     flags : Flag_definitions_flags_value.t Cloudflare_runtime.String_map.t;
+    metadata : Flag_definitions_metadata.t;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
+    ?event_streams:Flag_definitions_event_streams_item.t list ->
     flags:Flag_definitions_flags_value.t Cloudflare_runtime.String_map.t ->
+    metadata:Flag_definitions_metadata.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -332,12 +368,14 @@ end
 val get :
   account_id:string ->
   app_id:string ->
+  ?flag_config_etag:string ->
   ?if_none_match:string ->
+  ?flagship_event_stream:string ->
   unit ->
   Flag_definitions.t Cloudflare_runtime.op
 (** Get flag definitions.
 
-Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned [ETag] in [If-None-Match] to avoid downloading unchanged definitions.
+Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned [ETag] in [If-None-Match] to avoid downloading unchanged definitions. After a stream notification, pass its version as [flagConfigEtag] to refetch even if [If-None-Match] matches.
 
 {b Request:} [GET /accounts/{account_id}/flagship/apps/{app_id}/definitions]
 
@@ -349,4 +387,8 @@ Returns an app's evaluation-only flag definitions for SDKs that evaluate locally
 
 @param app_id Flagship app ID returned when the app was created.
 
-@param if_none_match Previously returned ETag, or [*]. *)
+@param flag_config_etag Configuration version from a [refetchEvaluation] SSE event; forces a fresh 200 response even if [If-None-Match] matches.
+
+@param if_none_match Previously returned ETag, or [*].
+
+@param flagship_event_stream Set to [sse] to request a single-use ticketed configuration stream in [eventStreams]. *)

@@ -396,10 +396,45 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_until : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). *)
+(** Members specific to [mode = "manual"] in {!Graph_result_graph_workflow_nodes_item_Step_runner_options_cache.t}. *)
+module Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual : sig
+  type t = { key : string option }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : ?key:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The step.runner() cache option: off (false or unset), manual (true or \{ key \}; key is null when unset or not a literal) or auto ("auto"). *)
+module Graph_result_graph_workflow_nodes_item_Step_runner_options_cache : sig
+  type case =
+    | Off
+    | Manual of
+        Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual
+        .t
+    | Auto
+    | Other of Jsont.json
+        (** A [mode] that was not known when these bindings were generated: the
+            object's members other than the common ones, [mode] included. *)
+
+  type t = { mode : case  (** The member [mode] selects the case. *) }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : mode:case -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included. *)
 module Graph_result_graph_workflow_nodes_item_Step_runner_options : sig
   type t = {
     allow_failure : bool option;
+    cache :
+      Graph_result_graph_workflow_nodes_item_Step_runner_options_cache.t option;
+        (** The step.runner() cache option: off (false or unset), manual (true or \{ key \}; key is null when unset or not a literal) or auto ("auto"). *)
     command : string option;
     image : string option;
     instance_size : string option;
@@ -411,6 +446,7 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options : sig
 
   val make :
     ?allow_failure:bool ->
+    ?cache:Graph_result_graph_workflow_nodes_item_Step_runner_options_cache.t ->
     ?command:string ->
     ?image:string ->
     ?instance_size:string ->
@@ -427,7 +463,7 @@ module Graph_result_graph_workflow_nodes_item_Step_runner : sig
         (** Configuration for a step (retries and timeout). *)
     name : string;
     options : Graph_result_graph_workflow_nodes_item_Step_runner_options.t;
-        (** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). *)
+        (** Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included. *)
     resolves : float option;
     starts : float option;
   }
@@ -820,7 +856,7 @@ Lists all deployed versions of a workflow.
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/versions]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro. *)
 
@@ -836,7 +872,7 @@ Retrieves details for a specific deployed workflow version.
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro. *)
 
@@ -852,7 +888,7 @@ Retrieves the directed acyclic graph (DAG) representation of a workflow version.
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}/dag]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro. *)
 
@@ -868,6 +904,6 @@ Retrieves the graph visualization of a workflow version.
 
 {b Request:} [GET /accounts/{account_id}/workflows/{workflow_name}/versions/{version_id}/graph]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 {b Plans:} business, enterprise, free, pro. *)

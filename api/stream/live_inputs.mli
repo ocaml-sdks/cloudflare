@@ -131,12 +131,16 @@ end
 (** Request body of {!val-create}. *)
 module Create_input_request : sig
   type t = {
-    default_creator : string option;
-        (** Sets the creator ID asssociated with this live input. *)
-    delete_recording_after_days : float option;
+    default_creator : string option option;
+        (** Sets the creator ID asssociated with this live input.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_creator = Some None }]. *)
+    delete_recording_after_days : float option option;
         (** Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion.
 
-Example: [45]. *)
+Example: [45].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with delete_recording_after_days = Some None }]. *)
     enabled : bool option;
         (** Indicates whether the live input is enabled and can accept streams.
 
@@ -414,12 +418,16 @@ end
 (** Request body of {!val-update}. *)
 module Update_input_request : sig
   type t = {
-    default_creator : string option;
-        (** Sets the creator ID asssociated with this live input. *)
-    delete_recording_after_days : float option;
+    default_creator : string option option;
+        (** Sets the creator ID asssociated with this live input.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with default_creator = Some None }]. *)
+    delete_recording_after_days : float option option;
         (** Indicates the number of days after which the live inputs recordings will be deleted. When a stream completes and the recording is ready, the value is used to calculate a scheduled deletion date for that recording. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion.
 
-Example: [45]. *)
+Example: [45].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with delete_recording_after_days = Some None }]. *)
     enabled : bool option;
         (** Indicates whether the live input is enabled and can accept streams.
 

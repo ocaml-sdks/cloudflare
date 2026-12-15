@@ -1476,6 +1476,8 @@ Run a web search through a configured AI Gateway.
 
 {b Request:} [POST /accounts/{account_id}/ai/websearch]
 
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write, Workers AI Read.
+
 {b Plans:} business, enterprise, free, pro. *)
 
 (** {1 Subgroups} *)

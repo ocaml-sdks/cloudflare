@@ -591,91 +591,6 @@ module Bulk_update_result = struct
     { modified; modified_ipsec_tunnels }
 end
 
-module Ipsec_tunnel_psk_entry = struct
-  type t = { id : string; psk : string }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Ipsec_tunnel_psk_entry" (fun id psk -> { id; psk })
-    |> Jsont.Object.mem "id"
-         (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:""
-         ~enc_omit:(fun v -> v = "")
-         ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "psk" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.psk)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?(id = "") ~psk () = { id; psk }
-end
-
-module Ipsec_tunnels_psk_request = struct
-  type t = { psks : Ipsec_tunnel_psk_entry.t list }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Ipsec_tunnels_psk_request" (fun psks -> { psks })
-    |> Jsont.Object.mem "psks"
-         (Cloudflare_runtime.lenient []
-            (Jsont.list Ipsec_tunnel_psk_entry.jsont))
-         ~dec_absent:[]
-         ~enc:(fun (r : t) -> r.psks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~psks () = { psks }
-end
-
-module Ipsec_tunnel_applied_psk = struct
-  type t = {
-    ipsec_id : string;
-    ipsec_tunnel_id : string;
-    psk : string;
-    psk_metadata : Psk_metadata.t;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Ipsec_tunnel_applied_psk"
-      (fun ipsec_id ipsec_tunnel_id psk psk_metadata ->
-        { ipsec_id; ipsec_tunnel_id; psk; psk_metadata })
-    |> Jsont.Object.mem "ipsec_id" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.ipsec_id)
-    |> Jsont.Object.mem "ipsec_tunnel_id"
-         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
-         ~enc:(fun (r : t) -> r.ipsec_tunnel_id)
-    |> Jsont.Object.mem "psk" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.psk)
-    |> Jsont.Object.mem "psk_metadata" Psk_metadata.jsont ~enc:(fun (r : t) ->
-        r.psk_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~ipsec_id ?(ipsec_tunnel_id = "") ~psk ~psk_metadata () =
-    { ipsec_id; ipsec_tunnel_id; psk; psk_metadata }
-end
-
-module Psk_set_result = struct
-  type t = {
-    successfully_applied_psks :
-      Ipsec_tunnel_applied_psk.t Cloudflare_runtime.String_map.t option;
-    unapplied_psks : string Cloudflare_runtime.String_map.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Psk_set_result"
-      (fun successfully_applied_psks unapplied_psks ->
-        { successfully_applied_psks; unapplied_psks })
-    |> Jsont.Object.mem "successfully_applied_psks"
-         (Jsont.option
-            (Jsont.Object.as_string_map Ipsec_tunnel_applied_psk.jsont))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.successfully_applied_psks)
-    |> Jsont.Object.mem "unapplied_psks"
-         (Jsont.option (Jsont.Object.as_string_map Jsont.string))
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.unapplied_psks)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?successfully_applied_psks ?unapplied_psks () =
-    { successfully_applied_psks; unapplied_psks }
-end
-
 module Get_result = struct
   type t = { ipsec_tunnel : Ipsec_tunnel.t option }
 
@@ -835,32 +750,6 @@ module Delete_result = struct
   let make ?deleted ?deleted_ipsec_tunnel () = { deleted; deleted_ipsec_tunnel }
 end
 
-module Psk_generate_result = struct
-  type t = {
-    ipsec_tunnel_id : string option;
-    psk : string option;
-    psk_metadata : Psk_metadata.t option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Psk_generate_result"
-      (fun ipsec_tunnel_id psk psk_metadata ->
-        { ipsec_tunnel_id; psk; psk_metadata })
-    |> Jsont.Object.mem "ipsec_tunnel_id" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.ipsec_tunnel_id)
-    |> Jsont.Object.mem "psk" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.psk)
-    |> Jsont.Object.mem "psk_metadata" (Jsont.option Psk_metadata.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.psk_metadata)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?ipsec_tunnel_id ?psk ?psk_metadata () =
-    { ipsec_tunnel_id; psk; psk_metadata }
-end
-
 let list ~account_id ?x_magic_new_hc_target () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -921,27 +810,6 @@ let bulk_update ~account_id ?x_magic_new_hc_target ~body () =
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Bulk_update_result.jsont))
-    ()
-
-let psk_set ~account_id ?validate_only ~body () =
-  Cloudflare_runtime.make ~meth:`POST
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/accounts/";
-           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/magic/ipsec_tunnels/psk";
-         ])
-    ~query:
-      (Stdlib.List.concat
-         [
-           Cloudflare_runtime.Query.opt "validate_only" Stdlib.string_of_bool
-             validate_only;
-         ])
-    ~body:(Cloudflare_runtime.Json_body (Ipsec_tunnels_psk_request.jsont, body))
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Psk_set_result.jsont))
     ()
 
 let get ~account_id ~ipsec_tunnel_id ?x_magic_new_hc_target () =
@@ -1009,18 +877,6 @@ let delete ~account_id ~ipsec_tunnel_id ?x_magic_new_hc_target () =
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
 
-let psk_generate ~account_id ~ipsec_tunnel_id () =
-  Cloudflare_runtime.make ~meth:`POST
-    ~path:
-      (Stdlib.String.concat ""
-         [
-           "/accounts/";
-           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/magic/ipsec_tunnels/";
-           Cloudflare_runtime.path_segment (Stdlib.Fun.id ipsec_tunnel_id);
-           "/psk_generate";
-         ])
-    ~response:
-      (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Psk_generate_result.jsont))
-    ()
+(** {1 Subgroups} *)
+
+module Psk = Ipsec_tunnels_psk

@@ -22,6 +22,32 @@ module Query_match : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The account's daily new-match limit. [null] when no limit applies or it couldn't be read. Updates to matches already stored are never limited. *)
+module Get_response_daily_limit : sig
+  type t = {
+    limit : int;  (** New matches this account can store per UTC day. *)
+    reached : bool;
+        (** True once today's limit is reached; new matches are not stored until [resets_at]. *)
+    remaining : int;  (** New matches the account can still store today. *)
+    resets_at : Ptime.t option;
+        (** Next 00:00 UTC, when the daily count resets. *)
+    used : int;  (** New matches stored so far today (UTC). *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    limit:int ->
+    reached:bool ->
+    remaining:int ->
+    ?resets_at:Ptime.t ->
+    used:int ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [ai_verdict] member of {!Get_response_matches_item_match_details_item.t}. *)
 module Get_response_matches_item_ai_verdict : sig
   type t =
@@ -152,6 +178,8 @@ end
 (** Response of {!val-get_account_3}. *)
 module Get_response : sig
   type t = {
+    daily_limit : Get_response_daily_limit.t option;
+        (** The account's daily new-match limit. [null] when no limit applies or it couldn't be read. Updates to matches already stored are never limited. *)
     matches : Get_response_matches_item.t list;
     total : int;
         (** Number of matching domains available for pagination. For requests with several [query_id] values, matches are deduplicated from at most 5,000 query-domain rows, so [total] can be lower than the actual number of matches. *)
@@ -160,7 +188,12 @@ module Get_response : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : matches:Get_response_matches_item.t list -> total:int -> unit -> t
+  val make :
+    ?daily_limit:Get_response_daily_limit.t ->
+    matches:Get_response_matches_item.t list ->
+    total:int ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -417,7 +450,7 @@ Lists domains that matched one or more saved domain queries, most recently match
 
 {b Request:} [GET /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read, Intel Write, Intel Read.
 
 @param offset Number of matches to skip, for pagination. Defaults to 0.
 
@@ -448,4 +481,4 @@ Dismisses or undismisses up to 100 domain matches in one request and returns a r
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/matches/bulk-dismiss]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)

@@ -6,7 +6,10 @@
 
 (** Response of {!val-get}. *)
 module Override_codes : sig
-  type t = { disable_for_time : string Cloudflare_runtime.String_map.t option }
+  type t = {
+    disable_for_time : string Cloudflare_runtime.String_map.t option;
+        (** Admin override codes keyed by the number of hours they remain valid. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)

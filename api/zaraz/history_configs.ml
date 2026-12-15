@@ -905,7 +905,7 @@ module Zaraz_config_return_variables_value = struct
   let make ~name ~type_ () = { name; type_ }
 end
 
-module Zaraz_config_return_tools_value_settings_value = struct
+module Zaraz_config_return_tools_value_default_fields_value = struct
   type t = String of string | Bool of bool | Other of Jsont.json
 
   let jsont =
@@ -924,8 +924,8 @@ module Zaraz_config_return_tools_value_settings_value = struct
       | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
       | Other j -> j
     in
-    Jsont.map ~kind:"Zaraz_config_return_tools_value_settings_value" ~dec ~enc
-      Jsont.json
+    Jsont.map ~kind:"Zaraz_config_return_tools_value_default_fields_value" ~dec
+      ~enc Jsont.json
 end
 
 module Zaraz_config_return_tools_value_actions_value = struct
@@ -956,6 +956,29 @@ module Zaraz_config_return_tools_value_actions_value = struct
 
   let make ~action_type ~blocking_triggers ~data ~firing_triggers () =
     { action_type; blocking_triggers; data; firing_triggers }
+end
+
+module Zaraz_config_return_tools_value_settings_value = struct
+  type t = String of string | Bool of bool | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Zaraz_config_return_tools_value_settings_value" ~dec ~enc
+      Jsont.json
 end
 
 module Custom_managed_component_worker = struct
@@ -1004,7 +1027,7 @@ module Zaraz_config_return_tools_value = struct
   type t = {
     blocking_triggers : string list;
     default_fields :
-      Zaraz_config_return_tools_value_settings_value.t
+      Zaraz_config_return_tools_value_default_fields_value.t
       Cloudflare_runtime.String_map.t;
     default_purpose : string option;
     enabled : bool;
@@ -1083,7 +1106,7 @@ module Zaraz_config_return_tools_value = struct
     |> Jsont.Object.mem "defaultFields"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map
-               Zaraz_config_return_tools_value_settings_value.jsont))
+               Zaraz_config_return_tools_value_default_fields_value.jsont))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.default_fields)
     |> Jsont.Object.mem "defaultPurpose" (Jsont.option Jsont.string)

@@ -19,6 +19,97 @@ module Container_instance_configuration = struct
   let make ~disk ~memory ~vcpu () = { disk; memory; vcpu }
 end
 
+module Container_instance_termination_last_signal = struct
+  type t = { requested_at : string; signal : int }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Container_instance_termination_last_signal"
+      (fun requested_at signal -> { requested_at; signal })
+    |> Jsont.Object.mem "requested_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.requested_at)
+    |> Jsont.Object.mem "signal" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.signal)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~requested_at ~signal () = { requested_at; signal }
+end
+
+module Container_instance_termination = struct
+  type t = {
+    exit_code : int option;
+    last_signal : Container_instance_termination_last_signal.t option;
+    placement_id : string;
+    requested_stop_reason : string option;
+    runtime_reason : string option;
+    shutdown_signal : int option;
+    shutdown_trigger : string option;
+    stopped_at : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Container_instance_termination"
+      (fun
+        exit_code
+        last_signal
+        placement_id
+        requested_stop_reason
+        runtime_reason
+        shutdown_signal
+        shutdown_trigger
+        stopped_at
+      ->
+        {
+          exit_code;
+          last_signal;
+          placement_id;
+          requested_stop_reason;
+          runtime_reason;
+          shutdown_signal;
+          shutdown_trigger;
+          stopped_at;
+        })
+    |> Jsont.Object.mem "exit_code" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.exit_code)
+    |> Jsont.Object.mem "last_signal"
+         (Jsont.option Container_instance_termination_last_signal.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_signal)
+    |> Jsont.Object.mem "placement_id"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.placement_id)
+    |> Jsont.Object.mem "requested_stop_reason" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.requested_stop_reason)
+    |> Jsont.Object.mem "runtime_reason" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.runtime_reason)
+    |> Jsont.Object.mem "shutdown_signal" (Jsont.option Jsont.int)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.shutdown_signal)
+    |> Jsont.Object.mem "shutdown_trigger" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.shutdown_trigger)
+    |> Jsont.Object.mem "stopped_at"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.stopped_at)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?exit_code ?last_signal ~placement_id ?requested_stop_reason
+      ?runtime_reason ?shutdown_signal ?shutdown_trigger ~stopped_at () =
+    {
+      exit_code;
+      last_signal;
+      placement_id;
+      requested_stop_reason;
+      runtime_reason;
+      shutdown_signal;
+      shutdown_trigger;
+      stopped_at;
+    }
+end
+
 module Container_instance_location = struct
   type t = { name : string; region : string }
 
@@ -102,6 +193,7 @@ module Container_instance = struct
     configuration : Container_instance_configuration.t option;
     id : string;
     image : string;
+    last_termination : Container_instance_termination.t option;
     location : Container_instance_location.t option;
     name : string option;
     started_at : string option;
@@ -111,12 +203,22 @@ module Container_instance = struct
   let jsont =
     Jsont.Object.map ~kind:"Container_instance"
       (fun
-        application_id configuration id image location name started_at status ->
+        application_id
+        configuration
+        id
+        image
+        last_termination
+        location
+        name
+        started_at
+        status
+      ->
         {
           application_id;
           configuration;
           id;
           image;
+          last_termination;
           location;
           name;
           started_at;
@@ -133,6 +235,10 @@ module Container_instance = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "image" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.image)
+    |> Jsont.Object.mem "last_termination"
+         (Jsont.option Container_instance_termination.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.last_termination)
     |> Jsont.Object.mem "location"
          (Jsont.option Container_instance_location.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -147,13 +253,14 @@ module Container_instance = struct
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~application_id ?configuration ~id ~image ?location ?name ?started_at
-      ~status () =
+  let make ~application_id ?configuration ~id ~image ?last_termination ?location
+      ?name ?started_at ~status () =
     {
       application_id;
       configuration;
       id;
       image;
+      last_termination;
       location;
       name;
       started_at;

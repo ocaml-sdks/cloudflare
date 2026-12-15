@@ -8,7 +8,7 @@
 module Worker_transformations_result : sig
   type t = {
     allowed_origins : string list option;
-        (** Origins that source images may be fetched from, without a protocol, e.g. [images.example.com], [*.example.com] or [images.example.com/uploads/]. When set, only these origins are allowed, so include the Worker's own hostname if it serves the images. Omit to allow only images from the zone of the request. Use [["*"]] to allow any origin. Ignored when [enabled] is [false].
+        (** Origins that source images may be fetched from, without a protocol, e.g. [images.example.com], [*.example.com] or [images.example.com/uploads/]. When set, only these origins are allowed, so include the Worker's own hostname if it serves the images. Omit to allow only images from the zone of the request. To allow any origin, set a single [*] entry. Ignored when [enabled] is [false].
 
 Example: [["images.example.com"]]. *)
     enabled : bool;
@@ -33,7 +33,7 @@ end
 module Worker_transformations : sig
   type t = {
     allowed_origins : string list option;
-        (** Origins that source images may be fetched from, without a protocol, e.g. [images.example.com], [*.example.com] or [images.example.com/uploads/]. When set, only these origins are allowed, so include the Worker's own hostname if it serves the images. Omit to allow only images from the zone of the request. Use [["*"]] to allow any origin. Ignored when [enabled] is [false].
+        (** Origins that source images may be fetched from, without a protocol, e.g. [images.example.com], [*.example.com] or [images.example.com/uploads/]. When set, only these origins are allowed, so include the Worker's own hostname if it serves the images. Omit to allow only images from the zone of the request. To allow any origin, set a single [*] entry. Ignored when [enabled] is [false].
 
 Example: [["images.example.com"]]. *)
     enabled : bool;
@@ -64,7 +64,7 @@ Returns the [/cdn-cgi/image/] URL transformations setting for requests served by
 
 {b Request:} [GET /accounts/{account_id}/settings/transformations/workers/{script_name}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Zone Settings Write, Zone Settings Read, Workers Routes Write, Workers Routes Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 @param account_id Identifier.
 
@@ -82,6 +82,8 @@ Sets the [/cdn-cgi/image/] URL transformations setting for requests served by a 
 
 {b Request:} [PUT /accounts/{account_id}/settings/transformations/workers/{script_name}]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+
 @param account_id Identifier.
 
 @param script_name Name of the Worker script. *)
@@ -93,6 +95,8 @@ val delete :
 Removes the Worker's [/cdn-cgi/image/] URL transformations setting, so the zone-level Image Transformations settings apply again.
 
 {b Request:} [DELETE /accounts/{account_id}/settings/transformations/workers/{script_name}]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
 
 @param account_id Identifier.
 

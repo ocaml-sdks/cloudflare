@@ -19,6 +19,8 @@ module List_response_item : sig
         (** Deprecated: saved-query alerting and rules were removed. Always null.
 
 {b Deprecated.} *)
+    display_json : string option;
+        (** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: \{"version":1,"charts":\["top:ATTACKER","time:ATTACKER:APT%2028"\]\}. At most 16 KB (16,384 bytes). Null when unset. *)
     id : int;  (** Unique identifier for the saved query *)
     name : string;  (** Name of the saved query *)
     query_json : string;  (** JSON string containing the query parameters *)
@@ -47,6 +49,7 @@ module List_response_item : sig
     alert_rollup_enabled:bool ->
     created_at:string ->
     ?custom_threat_feed_id:int ->
+    ?display_json:string ->
     id:int ->
     name:string ->
     query_json:string ->
@@ -69,6 +72,10 @@ module Create_body : sig
         (** Deprecated and ignored: saved-query alerting and rules were removed.
 
 {b Deprecated.} *)
+    display_json : string option option;
+        (** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: \{"version":1,"charts":\["top:ATTACKER","time:ATTACKER:APT%2028"\]\}. At most 16 KB (16,384 bytes).
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_json = Some None }]. *)
     name : string;  (** Unique name for the saved query *)
     query_json : string;  (** JSON string containing the query parameters *)
     rule_enabled : bool option;
@@ -87,6 +94,7 @@ module Create_body : sig
   val make :
     ?alert_enabled:bool ->
     ?alert_rollup_enabled:bool ->
+    ?display_json:string ->
     name:string ->
     query_json:string ->
     ?rule_enabled:bool ->
@@ -111,6 +119,8 @@ module Create_response : sig
         (** Deprecated: saved-query alerting and rules were removed. Always null.
 
 {b Deprecated.} *)
+    display_json : string option;
+        (** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: \{"version":1,"charts":\["top:ATTACKER","time:ATTACKER:APT%2028"\]\}. At most 16 KB (16,384 bytes). Null when unset. *)
     id : int;  (** Unique identifier for the saved query *)
     name : string;  (** Name of the saved query *)
     query_json : string;  (** JSON string containing the query parameters *)
@@ -139,6 +149,7 @@ module Create_response : sig
     alert_rollup_enabled:bool ->
     created_at:string ->
     ?custom_threat_feed_id:int ->
+    ?display_json:string ->
     id:int ->
     name:string ->
     query_json:string ->
@@ -164,6 +175,10 @@ module Replace_body : sig
         (** Deprecated and ignored: saved-query alerting and rules were removed.
 
 {b Deprecated.} *)
+    display_json : string option option;
+        (** Opaque JSON object string owned by the dashboard, holding display settings for the saved view such as added charts. It is not part of the query and does not affect alerts. Example: \{"version":1,"charts":\["top:ATTACKER","time:ATTACKER:APT%2028"\]\}. At most 16 KB (16,384 bytes). Omit to leave unchanged; null clears it.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with display_json = Some None }]. *)
     name : string option;  (** Unique name for the saved query *)
     query_json : string option;
         (** JSON string containing the query parameters *)
@@ -183,6 +198,7 @@ module Replace_body : sig
   val make :
     ?alert_enabled:bool ->
     ?alert_rollup_enabled:bool ->
+    ?display_json:string ->
     ?name:string ->
     ?query_json:string ->
     ?rule_enabled:bool ->
@@ -195,11 +211,11 @@ end
 module Replace_response = Create_response
 (** Response of {!val-replace}. *)
 
-module Update_body = Replace_body
-(** Request body of {!val-update}. *)
+module Edit_body = Replace_body
+(** Request body of {!val-edit}. *)
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** {1 Operations}
 
@@ -267,12 +283,12 @@ Updates the given fields of a saved event query.
 
 @param query_id Event query ID *)
 
-val update :
+val edit :
   account_id:string ->
   query_id:int ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update a saved event query.
 
 Updates the given fields of a saved event query.

@@ -2,9 +2,69 @@
 
 [@@@warning "-30"]
 
+module Create_result_aws_role = struct
+  type t = {
+    oidc_audience : string;
+    oidc_issuer : string;
+    oidc_subject : string;
+    role_arn : string;
+    role_session_name : string;
+    sts_region : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_result_aws_role"
+      (fun
+        oidc_audience
+        oidc_issuer
+        oidc_subject
+        role_arn
+        role_session_name
+        sts_region
+      ->
+        {
+          oidc_audience;
+          oidc_issuer;
+          oidc_subject;
+          role_arn;
+          role_session_name;
+          sts_region;
+        })
+    |> Jsont.Object.mem "oidc_audience"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.oidc_audience)
+    |> Jsont.Object.mem "oidc_issuer"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.oidc_issuer)
+    |> Jsont.Object.mem "oidc_subject"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.oidc_subject)
+    |> Jsont.Object.mem "role_arn" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.role_arn)
+    |> Jsont.Object.mem "role_session_name"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.role_session_name)
+    |> Jsont.Object.mem "sts_region"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.sts_region)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~oidc_audience ~oidc_issuer ~oidc_subject ~role_arn
+      ~role_session_name ~sts_region () =
+    {
+      oidc_audience;
+      oidc_issuer;
+      oidc_subject;
+      role_arn;
+      role_session_name;
+      sts_region;
+    }
+end
+
 module List_result_item = struct
   type t = {
     alias : string;
+    aws_role : Create_result_aws_role.t option;
     default_config : bool;
     gateway_id : string;
     id : string;
@@ -14,6 +74,7 @@ module List_result_item = struct
     rate_limit : float option;
     rate_limit_period : float option;
     secret_id : string;
+    secret_name : string option;
     secret_preview : string;
   }
 
@@ -21,6 +82,7 @@ module List_result_item = struct
     Jsont.Object.map ~kind:"List_result_item"
       (fun
         alias
+        aws_role
         default_config
         gateway_id
         id
@@ -30,10 +92,12 @@ module List_result_item = struct
         rate_limit
         rate_limit_period
         secret_id
+        secret_name
         secret_preview
       ->
         {
           alias;
+          aws_role;
           default_config;
           gateway_id;
           id;
@@ -43,10 +107,14 @@ module List_result_item = struct
           rate_limit;
           rate_limit_period;
           secret_id;
+          secret_name;
           secret_preview;
         })
     |> Jsont.Object.mem "alias" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.alias)
+    |> Jsont.Object.mem "aws_role" (Jsont.option Create_result_aws_role.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aws_role)
     |> Jsont.Object.mem "default_config"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.default_config)
@@ -74,16 +142,20 @@ module List_result_item = struct
          ~enc:(fun (r : t) -> r.rate_limit_period)
     |> Jsont.Object.mem "secret_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.secret_id)
+    |> Jsont.Object.mem "secret_name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.secret_name)
     |> Jsont.Object.mem "secret_preview"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.secret_preview)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~alias ~default_config ~gateway_id ~id ?last_used_at ?modified_at
-      ~provider_slug ?rate_limit ?rate_limit_period ~secret_id ~secret_preview
-      () =
+  let make ~alias ?aws_role ~default_config ~gateway_id ~id ?last_used_at
+      ?modified_at ~provider_slug ?rate_limit ?rate_limit_period ~secret_id
+      ?secret_name ~secret_preview () =
     {
       alias;
+      aws_role;
       default_config;
       gateway_id;
       id;
@@ -93,11 +165,85 @@ module List_result_item = struct
       rate_limit;
       rate_limit_period;
       secret_id;
+      secret_name;
       secret_preview;
     }
 end
 
-module Create_body = struct
+module Create_body_iam_role_aws_role = struct
+  type t = { role_arn : string; sts_region : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_iam_role_aws_role"
+      (fun role_arn sts_region -> { role_arn; sts_region })
+    |> Jsont.Object.mem "role_arn" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.role_arn)
+    |> Jsont.Object.mem "sts_region"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.sts_region)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~role_arn ~sts_region () = { role_arn; sts_region }
+end
+
+module Create_body_iam_role = struct
+  type t = {
+    alias : string;
+    aws_role : Create_body_iam_role_aws_role.t;
+    default_config : bool;
+    provider_slug : string;
+    rate_limit : float option;
+    rate_limit_period : float option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Create_body_iam_role"
+      (fun
+        alias
+        aws_role
+        default_config
+        provider_slug
+        rate_limit
+        rate_limit_period
+      ->
+        {
+          alias;
+          aws_role;
+          default_config;
+          provider_slug;
+          rate_limit;
+          rate_limit_period;
+        })
+    |> Jsont.Object.mem "alias" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.alias)
+    |> Jsont.Object.mem "aws_role" Create_body_iam_role_aws_role.jsont
+         ~enc:(fun (r : t) -> r.aws_role)
+    |> Jsont.Object.mem "default_config"
+         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.default_config)
+    |> Jsont.Object.mem "provider_slug"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.provider_slug)
+    |> Jsont.Object.mem "rate_limit" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rate_limit)
+    |> Jsont.Object.mem "rate_limit_period" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.rate_limit_period)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~alias ~aws_role ~default_config ?rate_limit ?rate_limit_period () =
+    {
+      alias;
+      aws_role;
+      default_config;
+      provider_slug = "aws-bedrock";
+      rate_limit;
+      rate_limit_period;
+    }
+end
+
+module Create_body_stored_key = struct
   type t = {
     alias : string;
     default_config : bool;
@@ -109,7 +255,7 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
+    Jsont.Object.map ~kind:"Create_body_stored_key"
       (fun
         alias
         default_config
@@ -163,9 +309,60 @@ module Create_body = struct
     }
 end
 
+module Create_body = struct
+  type t =
+    | Iam_role of Create_body_iam_role.t
+    | Stored_key of Create_body_stored_key.t
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "alias";
+                   "aws_role";
+                   "default_config";
+                   "provider_slug";
+                   "rate_limit";
+                   "rate_limit_period";
+                 ],
+                 [ "provider_slug"; "default_config"; "alias"; "aws_role" ] ))
+            Create_body_iam_role.jsont
+            (fun x -> Iam_role x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "alias";
+                   "default_config";
+                   "provider_slug";
+                   "rate_limit";
+                   "rate_limit_period";
+                   "secret";
+                   "secret_id";
+                 ],
+                 [ "provider_slug"; "default_config"; "alias" ] ))
+            Create_body_stored_key.jsont
+            (fun x -> Stored_key x);
+        ]
+    in
+    let enc = function
+      | Iam_role x ->
+          Cloudflare_runtime.Untagged.encode Create_body_iam_role.jsont x
+      | Stored_key x ->
+          Cloudflare_runtime.Untagged.encode Create_body_stored_key.jsont x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Create_body" ~dec ~enc Jsont.json
+end
+
 module Create_result = struct
   type t = {
     alias : string;
+    aws_role : Create_result_aws_role.t option;
     default_config : bool;
     gateway_id : string;
     id : string;
@@ -175,6 +372,7 @@ module Create_result = struct
     rate_limit : float option;
     rate_limit_period : float option;
     secret_id : string;
+    secret_name : string option;
     secret_preview : string;
   }
 
@@ -182,6 +380,7 @@ module Create_result = struct
     Jsont.Object.map ~kind:"Create_result"
       (fun
         alias
+        aws_role
         default_config
         gateway_id
         id
@@ -191,10 +390,12 @@ module Create_result = struct
         rate_limit
         rate_limit_period
         secret_id
+        secret_name
         secret_preview
       ->
         {
           alias;
+          aws_role;
           default_config;
           gateway_id;
           id;
@@ -204,10 +405,14 @@ module Create_result = struct
           rate_limit;
           rate_limit_period;
           secret_id;
+          secret_name;
           secret_preview;
         })
     |> Jsont.Object.mem "alias" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.alias)
+    |> Jsont.Object.mem "aws_role" (Jsont.option Create_result_aws_role.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aws_role)
     |> Jsont.Object.mem "default_config"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.default_config)
@@ -235,16 +440,20 @@ module Create_result = struct
          ~enc:(fun (r : t) -> r.rate_limit_period)
     |> Jsont.Object.mem "secret_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.secret_id)
+    |> Jsont.Object.mem "secret_name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.secret_name)
     |> Jsont.Object.mem "secret_preview"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.secret_preview)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~alias ~default_config ~gateway_id ~id ?last_used_at ?modified_at
-      ~provider_slug ?rate_limit ?rate_limit_period ~secret_id ~secret_preview
-      () =
+  let make ~alias ?aws_role ~default_config ~gateway_id ~id ?last_used_at
+      ?modified_at ~provider_slug ?rate_limit ?rate_limit_period ~secret_id
+      ?secret_name ~secret_preview () =
     {
       alias;
+      aws_role;
       default_config;
       gateway_id;
       id;
@@ -254,6 +463,7 @@ module Create_result = struct
       rate_limit;
       rate_limit_period;
       secret_id;
+      secret_name;
       secret_preview;
     }
 end

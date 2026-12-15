@@ -554,6 +554,8 @@ Returns all IP-to-cloud-region mappings configured for the zone with pagination 
 
 {b Request:} [GET /zones/{zone_id}/origin/cloud_regions]
 
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param zone_id Identifier.
@@ -573,6 +575,8 @@ Upserts up to 100 IP-to-cloud-region mappings in a single request. Items in the 
 
 {b Request:} [PUT /zones/{zone_id}/origin/cloud_regions/batch]
 
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Write.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param zone_id Identifier. *)
@@ -588,6 +592,8 @@ Removes up to 100 IP-to-cloud-region mappings in a single request. Each IP is va
 
 {b Request:} [DELETE /zones/{zone_id}/origin/cloud_regions/batch]
 
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Write.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param zone_id Identifier. *)
@@ -602,6 +608,8 @@ val get :
 Returns the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup (RFC 5952 for IPv6). Returns 404 if the zone has no mappings or if the specified IP has no mapping.
 
 {b Request:} [GET /zones/{zone_id}/origin/cloud_regions/{origin_ip}]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Settings Read, Zone Read, Zone Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -621,6 +629,8 @@ Creates a new IP-to-cloud-region mapping or replaces the existing mapping for th
 
 {b Request:} [PUT /zones/{zone_id}/origin/cloud_regions/{origin_ip}]
 
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Write.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param zone_id Identifier.
@@ -637,6 +647,8 @@ val delete :
 Removes the cloud region mapping for a single origin IP address. The IP path parameter is normalized before lookup. Returns the deleted IP on success. Returns 404 if no mapping exists for the specified IP. When the last mapping for the zone is removed the underlying rule record is also deleted.
 
 {b Request:} [DELETE /zones/{zone_id}/origin/cloud_regions/{origin_ip}]
+
+{b Accepted API token permissions} (at least one required){b :} Zone Settings Write, Zone Write.
 
 {b Plans:} business, enterprise, free, pro.
 

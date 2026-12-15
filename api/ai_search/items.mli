@@ -482,7 +482,7 @@ Lists indexed items in an AI Search instance.
 
 {b Request:} [GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Write, AI Search Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -513,7 +513,7 @@ Uploads a file to a managed AI Search instance via multipart/form-data.
 
 {b Request:} [POST /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -534,7 +534,7 @@ Creates or updates an indexed item in an AI Search instance.
 
 {b Request:} [PUT /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -555,7 +555,7 @@ Retrieves a specific indexed item from an AI Search instance.
 
 {b Request:} [GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Write, AI Search Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -577,7 +577,7 @@ Synchronizes an item to an AI Search instance index.
 
 {b Request:} [PATCH /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -598,7 +598,7 @@ Deletes a file from a managed AI Search instance and removes its indexed data.
 
 {b Request:} [DELETE /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -621,7 +621,7 @@ Lists chunks for a specific item in an AI Search instance, including their text 
 
 {b Request:} [GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}/chunks]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Write, AI Search Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -642,7 +642,7 @@ Downloads the raw file content for a specific item from the managed AI Search in
 
 {b Request:} [GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}/download]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Write, AI Search Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -665,7 +665,7 @@ Lists processing logs for a specific item in an AI Search instance.
 
 {b Request:} [GET /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/items/{item_id}/logs]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Metadata Read, AI Search Write, AI Search Read, Auto Rag Write, Auto Rag Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Write, AI Search Read.
 
 {b Plans:} business, enterprise, free, pro.
 

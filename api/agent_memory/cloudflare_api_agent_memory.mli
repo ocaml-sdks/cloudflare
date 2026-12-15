@@ -549,6 +549,8 @@ Lists all namespaces for the given account. Results are paginated.
 
 {b Request:} [GET /accounts/{account_id}/agent-memory/namespaces]
 
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
+
 @param account_id Cloudflare Account ID.
 
 @param per_page Number of results per page.
@@ -570,6 +572,8 @@ Creates a new memory namespace owned by the account.
 
 {b Request:} [POST /accounts/{account_id}/agent-memory/namespaces]
 
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
+
 @param account_id Cloudflare Account ID. *)
 
 val get_namespace :
@@ -582,6 +586,8 @@ val get_namespace :
 Gets a namespace by name.
 
 {b Request:} [GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}]
+
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
 
 @param account_id Cloudflare Account ID.
 
@@ -614,6 +620,8 @@ val list_profiles :
 Lists the profiles of a namespace, ordered by name. A profile appears once it has been used.
 
 {b Request:} [GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles]
+
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
 
 @param account_id Cloudflare Account ID.
 
@@ -654,6 +662,8 @@ Processes a conversation and extracts structured memories from it. Agent Memory 
 
 {b Request:} [POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/ingest]
 
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
+
 @param account_id Cloudflare Account ID.
 
 @param namespace_name Namespace name.
@@ -675,6 +685,8 @@ val list_memories :
 List memories stored in a profile.
 
 {b Request:} [GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories]
+
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
 
 @param account_id Cloudflare Account ID.
 
@@ -702,6 +714,8 @@ val get_memory :
 Retrieves a memory by ID.
 
 {b Request:} [GET /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/memories/{memory_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
 
 @param account_id Cloudflare Account ID.
 
@@ -745,6 +759,8 @@ Retrieves memories relevant to the query and returns a synthesized answer.
 
 {b Request:} [POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/recall]
 
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
+
 @param account_id Cloudflare Account ID.
 
 @param namespace_name Namespace name.
@@ -763,6 +779,8 @@ val remember :
 Stores a single memory explicitly.
 
 {b Request:} [POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/remember]
+
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
 
 @param account_id Cloudflare Account ID.
 
@@ -803,6 +821,8 @@ val summary :
 Generates a paste-ready prompt block summarizing everything stored in a memory profile.
 
 {b Request:} [POST /accounts/{account_id}/agent-memory/namespaces/{namespace_name}/profiles/{profile_name}/summary]
+
+{b Accepted API token permissions} (at least one required){b :} Agent Memory Write.
 
 @param account_id Cloudflare Account ID.
 

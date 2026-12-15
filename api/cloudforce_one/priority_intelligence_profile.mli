@@ -136,8 +136,8 @@ module Pir_organization_profile : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Update_body.t}. *)
-module Update_body_with_organization : sig
+(** An alternative of {!Replace_body.t}. *)
+module Replace_body_with_organization : sig
   type t = {
     organization : Pir_organization_profile.t;
         (** Structured organization facts. Structured PIRs inherit them, and the profile text is generated from them. *)
@@ -153,8 +153,8 @@ module Update_body_with_organization : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Update_body.t}. *)
-module Update_body_with_profile : sig
+(** An alternative of {!Replace_body.t}. *)
+module Replace_body_with_profile : sig
   type t = {
     profile : string;
         (** Who the organization is: its name, brands, domains, sector, regions, key systems and suppliers. Shared by all of the account's PIRs to judge how relevant intelligence is to the organization. *)
@@ -169,11 +169,11 @@ module Update_body_with_profile : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-replace}. *)
+module Replace_body : sig
   type t =
-    | With_organization of Update_body_with_organization.t
-    | With_profile of Update_body_with_profile.t
+    | With_organization of Replace_body_with_organization.t
+    | With_profile of Replace_body_with_profile.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -193,8 +193,8 @@ Returns the account's organization profile, which all of its Priority Intelligen
 
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read. *)
 
-val update :
-  account_id:string -> body:Update_body.t -> unit -> unit Cloudflare_runtime.op
+val replace :
+  account_id:string -> body:Replace_body.t -> unit -> unit Cloudflare_runtime.op
 (** Create or replace the organization profile.
 
 Creates or replaces the account's organization profile: who the organization is, such as its name, brands, domains, sector, regions, key systems and suppliers. All of the account's Priority Intelligence Requirements share it. An account has at most one profile, and it does not count against the PIR quota. Send structured [organization] facts, which structured PIRs inherit and from which the profile text is generated, or free [profile] text. [revision] must match the stored profile's, or 0 when there is none; it is required with [organization]. Free [profile] text cannot replace structured facts; delete the profile first to switch back.

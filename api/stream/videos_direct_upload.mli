@@ -64,10 +64,12 @@ Example: [{"name":"video12345.mp4"}]. *)
         (** Indicates whether the video can be a accessed using the UID. When set to [true], a signed token must be generated with a signing key to view the video.
 
 Example: [true]. *)
-    scheduled_deletion : Ptime.t option;
+    scheduled_deletion : Ptime.t option option;
         (** Indicates the date and time at which the video will be deleted. Omit the field to indicate no change, or include with a [null] value to remove an existing scheduled deletion. If specified, must be at least 30 days from upload time.
 
-Example: [2014-01-02T02:20:00Z]. *)
+Example: [2014-01-02T02:20:00Z].
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with scheduled_deletion = Some None }]. *)
     thumbnail_timestamp_pct : float option;
         (** The timestamp for a thumbnail image calculated as a percentage value of the video's duration. To convert from a second-wise timestamp to a percentage, divide the desired timestamp by the total duration of the video.  If this value is not set, the default thumbnail image is taken from 0s of the video.
 

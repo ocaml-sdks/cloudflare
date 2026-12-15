@@ -271,7 +271,7 @@ Gets a list of audit logs for a user account. Can be filtered by who made the ch
 
 {b Request:} [GET /user/audit_logs]
 
-{b Accepted API token permissions} (at least one required){b :} Audit Logs Read, Account Settings Write, Account Settings Read.
+{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
 
 {b Plans:} business, enterprise, free, pro.
 

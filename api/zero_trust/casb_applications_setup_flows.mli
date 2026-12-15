@@ -219,6 +219,8 @@ module Setup_flow_step : sig
         (** Whether this step is part of the one-time create flow. *)
     is_used_in_update : bool;
         (** Whether this step is shown when fixing an existing integration's credentials (e.g. a re-authorize/delete-and-recreate instruction, or a step holding a patchable field). *)
+    is_used_in_use_case_update : bool;
+        (** Whether this step is shown when the use cases of an existing integration change (e.g. a manual action the user must take outside the product). *)
     parameters : string Cloudflare_runtime.String_map.t option;
         (** Component parameters (for component type). *)
     title : string option;
@@ -244,6 +246,7 @@ module Setup_flow_step : sig
     ?is_required:bool ->
     is_used_in_create:bool ->
     is_used_in_update:bool ->
+    is_used_in_use_case_update:bool ->
     ?parameters:string Cloudflare_runtime.String_map.t ->
     ?title:string ->
     type_:Setup_flow_step_type.t ->
@@ -262,7 +265,7 @@ module Setup_flow : sig
     id : string;  (** Setup flow identifier. *)
     name : string;  (** Human-readable flow name. *)
     steps : Setup_flow_step.t list;
-        (** Ordered list of setup steps. Each step/field is flagged [is_used_in_create]/[is_used_in_update] for whether it belongs to the one-time create flow, the credential-update (PATCH) flow for an existing integration, or both. *)
+        (** Ordered list of setup steps. Each step is flagged [is_used_in_create]/[is_used_in_update]/[is_used_in_use_case_update] for whether it belongs to the one-time create flow, the credential-update (PATCH) flow, the use-case change flow of an existing integration, or a combination. Fields carry only the first two flags. *)
     supported_environments : string list;
         (** Environments this auth method supports (standard, fedramp). *)
   }
@@ -349,6 +352,8 @@ val list :
 Returns all available setup flows for the application, one per auth method.
 
 {b Request:} [GET /accounts/{account_id}/one/applications/{application_id}/setup-flows]
+
+{b Accepted API token permissions} (at least one required){b :} CASB Write, CASB Read, Zero Trust Read, Zero Trust Write.
 
 @param account_id Cloudflare account identifier.
 

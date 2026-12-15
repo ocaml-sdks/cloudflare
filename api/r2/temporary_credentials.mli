@@ -112,19 +112,42 @@ module Temp_access_creds_response : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-create}. *)
+module Create_cf_r2_jurisdiction : sig
+  type t =
+    | Default
+    | Eu
+    | Us
+    | Fedramp
+    | Fedramp_high
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
 
 val create :
   account_id:string ->
+  ?cf_r2_jurisdiction:Create_cf_r2_jurisdiction.t ->
   body:Temp_access_creds_request.t ->
   unit ->
   Temp_access_creds_response.t Cloudflare_runtime.op
 (** Create Temporary Access Credentials.
 
-Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions.
+Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions. Set [cf-r2-jurisdiction] to the bucket's jurisdiction; without the header the default jurisdiction is used. Credentials created for a non-default jurisdiction only work on that jurisdiction's S3 endpoint.
 
 {b Request:} [POST /accounts/{account_id}/r2/temp-access-credentials]
 
-@param account_id Cloudflare account ID that owns the R2 resource. *)
+@param account_id Cloudflare account ID that owns the R2 resource.
+
+@param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)

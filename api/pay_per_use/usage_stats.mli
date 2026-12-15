@@ -11,8 +11,10 @@ module Ppu_usage_stats_buyer : sig
     operator_name : string;
     total_price_usd_microcents : int64;
         (** Full gross value attributed to this buyer over the resolved range before the publisher revenue share. *)
+    unit_count : int64;
+        (** Number of units attributed to this buyer over the resolved range. *)
     usage_count : int64;
-        (** Number of reported usage events attributed to this buyer over the resolved range. *)
+        (** Number of reported usage events attributed to this buyer over the resolved range. An event counts once, however many units it reports. *)
   }
 
   val jsont : t Jsont.t
@@ -22,6 +24,7 @@ module Ppu_usage_stats_buyer : sig
     operator_id:string ->
     operator_name:string ->
     total_price_usd_microcents:int64 ->
+    unit_count:int64 ->
     usage_count:int64 ->
     unit ->
     t
@@ -38,6 +41,7 @@ module Ppu_usage_stats_data_point : sig
         (** Inclusive start of the UTC hour or day represented by this data point. *)
     total_price_usd_microcents : int64;
         (** Full gross value of this data point in USD microcents before the publisher revenue share. *)
+    unit_count : int64;  (** Number of units represented by this data point. *)
     usage_count : int64;
   }
 
@@ -49,6 +53,7 @@ module Ppu_usage_stats_data_point : sig
     operator_name:string ->
     ?period_start:Ptime.t ->
     total_price_usd_microcents:int64 ->
+    unit_count:int64 ->
     usage_count:int64 ->
     unit ->
     t
@@ -77,14 +82,21 @@ module Ppu_usage_stats_totals : sig
   type t = {
     total_price_usd_microcents : int64;
         (** Full gross value of reported usage in USD microcents before the publisher revenue share. 1 USD = 100,000,000 microcents. *)
+    unit_count : int64;
+        (** Number of units reported by those usage events. A zone usage event contributes one unit. *)
     usage_count : int64;
-        (** Number of reported usage events in the selected window. *)
+        (** Number of reported usage events in the selected window. An event counts once, however many units it reports. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : total_price_usd_microcents:int64 -> usage_count:int64 -> unit -> t
+  val make :
+    total_price_usd_microcents:int64 ->
+    unit_count:int64 ->
+    usage_count:int64 ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -154,7 +166,7 @@ val get_account :
   Ppu_usage_stats.t Cloudflare_runtime.op
 (** Get pay-per-use usage statistics.
 
-Returns reported usage and the full gross value across all Pay Per Use zones and the publisher of a publisher account or zone over an explicit UTC range of at most 31 days. Usage from every domain and snapshotted price is summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Because source data is aggregated hourly, both requested bounds are rounded down to the selected UTC interval and the resolved bounds are returned in the response. The resolved range must contain at least one complete interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range. Values are raw usage counts and USD microcents; total_price_usd_microcents is the full value before the publisher revenue share.
+Returns reported usage and the full gross value across all Pay Per Use zones and publisher usage for a publisher account or zone over an explicit UTC range of at most 90 days, summed by buyer. Ranges up to and including 7 days use hourly data points; longer ranges use daily data points. Both bounds are rounded down to the selected UTC interval. Empty periods are omitted. Buyers and their data points are paginated, while totals cover every buyer in the range.
 
 {b Request:} [GET /{account_or_zone}/{account_or_zone_id}/pay-per-use/usage-stats]
 
@@ -164,7 +176,7 @@ Returns reported usage and the full gross value across all Pay Per Use zones and
 
 @param since Requested inclusive beginning of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval.
 
-@param until Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 31 days.
+@param until Requested exclusive end of the statistics range as an RFC3339 timestamp. Rounded down to the selected UTC interval. The requested duration from since cannot exceed 90 days.
 
 @param page Page number.
 

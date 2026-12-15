@@ -106,9 +106,7 @@ val list : account_id:string -> unit -> App.t list Cloudflare_runtime.op
 
 Lists all apps in the Cloudflare account
 
-{b Request:} [GET /accounts/{account_id}/calls/apps]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Read, Realtime Admin, Realtime, Calls Write, Calls Read.
+{b Request:} [GET /accounts/{account_id}/realtime/sfu_apps]
 
 @param account_id The account identifier tag. *)
 
@@ -121,9 +119,7 @@ val create :
 
 Creates a Realtime SFU app. An app is an isolated namespace in which sessions can access the app's tracks.
 
-{b Request:} [POST /accounts/{account_id}/calls/apps]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
+{b Request:} [POST /accounts/{account_id}/realtime/sfu_apps]
 
 @param account_id The account identifier tag. *)
 
@@ -133,9 +129,7 @@ val get :
 
 Fetches details for a single Realtime SFU app.
 
-{b Request:} [GET /accounts/{account_id}/calls/apps/{app_id}]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Read, Realtime Admin, Realtime, Calls Write, Calls Read.
+{b Request:} [GET /accounts/{account_id}/realtime/sfu_apps/{app_id}]
 
 @param account_id The account identifier tag.
 
@@ -151,9 +145,7 @@ val update :
 
 Updates details for a single Realtime SFU app.
 
-{b Request:} [PUT /accounts/{account_id}/calls/apps/{app_id}]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
+{b Request:} [PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}]
 
 @param account_id The account identifier tag.
 
@@ -165,10 +157,12 @@ val delete :
 
 Deletes a Realtime SFU app.
 
-{b Request:} [DELETE /accounts/{account_id}/calls/apps/{app_id}]
-
-{b Accepted API token permissions} (at least one required){b :} Realtime Admin, Realtime, Calls Write.
+{b Request:} [DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}]
 
 @param account_id The account identifier tag.
 
 @param app_id A Cloudflare-generated unique identifier for a item. *)
+
+(** {1 Subgroups} *)
+
+module Legacy = Sfu_apps_legacy

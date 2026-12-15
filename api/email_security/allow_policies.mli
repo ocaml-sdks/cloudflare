@@ -756,6 +756,8 @@ Replaces an existing allow policy in full. Unlike PATCH, every field is taken fr
 
 {b Request:} [PUT /accounts/{account_id}/email-security/settings/allow_policies/{policy_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Email Security: Write.
+
 @param account_id Account identifier tag.
 
 @param policy_id Allow policy identifier. *)

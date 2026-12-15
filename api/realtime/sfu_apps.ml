@@ -84,7 +84,7 @@ let list ~account_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/apps";
+           "/realtime/sfu_apps";
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -98,7 +98,7 @@ let create ~account_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/apps";
+           "/realtime/sfu_apps";
          ])
     ~body:(Cloudflare_runtime.Json_body (App_editable_fields.jsont, body))
     ~response:
@@ -113,7 +113,7 @@ let get ~account_id ~app_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/apps/";
+           "/realtime/sfu_apps/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id app_id);
          ])
     ~response:
@@ -127,7 +127,7 @@ let update ~account_id ~app_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/apps/";
+           "/realtime/sfu_apps/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id app_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (App_editable_fields.jsont, body))
@@ -142,9 +142,13 @@ let delete ~account_id ~app_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/calls/apps/";
+           "/realtime/sfu_apps/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id app_id);
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont App.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Legacy = Sfu_apps_legacy

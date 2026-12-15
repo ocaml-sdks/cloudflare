@@ -170,7 +170,7 @@ Lists SCIM Group resources synced to Cloudflare via the System for Cross-domain 
 
 {b Request:} [GET /accounts/{account_id}/access/identity_providers/{identity_provider_id}/scim/groups]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Identity Provider Read, Individual Access Identity Provider Admin, Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+{b Accepted API token permissions} (at least one required){b :} Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
 
 @param account_id Identifier.
 
@@ -198,7 +198,7 @@ Returns a SCIM Group resource, including its direct members, synced to Cloudflar
 
 {b Request:} [GET /accounts/{account_id}/access/identity_providers/{identity_provider_id}/scim/groups/{group_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Identity Provider Read, Individual Access Identity Provider Admin, Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+{b Accepted API token permissions} (at least one required){b :} Access: Identity Providers Write, Access: Identity Providers Read, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
 
 @param account_id Identifier.
 
@@ -218,7 +218,7 @@ Deletes a SCIM Group resource from the identity provider's SCIM population.
 
 {b Request:} [DELETE /accounts/{account_id}/access/identity_providers/{identity_provider_id}/scim/groups/{group_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access Identity Provider Admin, Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+{b Accepted API token permissions} (at least one required){b :} Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
 @param account_id Identifier.
 

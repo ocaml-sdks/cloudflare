@@ -178,6 +178,31 @@ module Tenant_node_batch_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Request body of {!val-update}. *)
+module Tenant_node_update_body : sig
+  type t = {
+    name : string option;  (** Full replacement display name. *)
+    native_id : string;
+        (** Cloud-native identifier. Must match the existing immutable value. *)
+    node_kind : string;
+        (** Position in the tree. Must match the existing immutable value. *)
+    parent : string option;
+        (** Full replacement parent native ID; omit for the root. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?name:string ->
+    native_id:string ->
+    node_kind:string ->
+    ?parent:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
@@ -200,6 +225,8 @@ val list :
 Returns a paginated list of nodes in the tenant structure.
 
 {b Request:} [GET /accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes]
+
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
 
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
@@ -233,6 +260,8 @@ Adds a validated cloud-native node to the tenant hierarchy.
 
 {b Request:} [POST /accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param structure_id ID of the parent tenant structure *)
@@ -248,6 +277,8 @@ val bulk_apply :
 Atomically validates and applies 1 to 500 unordered node operations. Creates may reference new parents but cannot reuse a native_id deleted in the same batch. Maximum body size: 1 MiB.
 
 {b Request:} [POST /accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/batch]
+
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write.
 
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
@@ -265,6 +296,8 @@ Returns the tenant node with the specified ID.
 
 {b Request:} [GET /accounts/{account_id}/cws/tenant-structures/{structure_id}/nodes/{node_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param structure_id ID of the parent tenant structure
@@ -275,7 +308,7 @@ val update :
   account_id:string ->
   structure_id:string ->
   node_id:string ->
-  body:Tenant_node_body.t ->
+  body:Tenant_node_update_body.t ->
   unit ->
   Tenant_structure_node.t Cloudflare_runtime.op
 (** Update a tenant node.

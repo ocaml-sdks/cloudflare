@@ -38,4 +38,6 @@ Returns a list of Authenticator Device AAGUIDs for MFA configuration.
 
 {b Request:} [GET /accounts/{account_id}/access/authenticator_device_aaguids]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Organizations Write, Access: Organizations Revoke, Access: Organizations Read, Access: Organizations, Identity Providers, and Groups Revoke, Zero Trust Read, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write, Access: Organizations, Identity Providers, and Groups Read.
+
 @param account_id Identifier. *)

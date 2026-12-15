@@ -51,7 +51,7 @@ Retrieve the build logs for a Cloudflare Pages deployment.
 
 {b Request:} [GET /accounts/{account_id}/pages/projects/{project_name}/deployments/{deployment_id}/history/logs]
 
-{b Accepted API token permissions} (at least one required){b :} Pages Metadata Read, Pages Read, Pages Write.
+{b Accepted API token permissions} (at least one required){b :} Pages Read, Pages Write.
 
 @param account_id Identifier.
 

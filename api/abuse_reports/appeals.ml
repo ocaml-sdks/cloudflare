@@ -2,8 +2,28 @@
 
 [@@@warning "-30"]
 
+module Appeal_type = struct
+  type t = Counter_notice | Content_removed | Misclassified | Other of string
+
+  let of_string = function
+    | "counter_notice" -> Counter_notice
+    | "content_removed" -> Content_removed
+    | "misclassified" -> Misclassified
+    | s -> Other s
+
+  let to_string = function
+    | Counter_notice -> "counter_notice"
+    | Content_removed -> "content_removed"
+    | Misclassified -> "misclassified"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Appeal_type" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Appeal_eligibility = struct
   type t = {
+    allowed_types : Appeal_type.t list;
     appeal_count : int;
     appealable : bool;
     has_appealable_mitigations : bool;
@@ -16,6 +36,7 @@ module Appeal_eligibility = struct
   let jsont =
     Jsont.Object.map ~kind:"Appeal_eligibility"
       (fun
+        allowed_types
         appeal_count
         appealable
         has_appealable_mitigations
@@ -25,6 +46,7 @@ module Appeal_eligibility = struct
         notice_deadline
       ->
         {
+          allowed_types;
           appeal_count;
           appealable;
           has_appealable_mitigations;
@@ -33,6 +55,10 @@ module Appeal_eligibility = struct
           max_appeals;
           notice_deadline;
         })
+    |> Jsont.Object.mem "allowed_types"
+         (Cloudflare_runtime.lenient [] (Jsont.list Appeal_type.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.allowed_types)
     |> Jsont.Object.mem "appeal_count" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.appeal_count)
     |> Jsont.Object.mem "appealable"
@@ -55,9 +81,10 @@ module Appeal_eligibility = struct
          ~enc:(fun (r : t) -> r.notice_deadline)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~appeal_count ~appealable ~has_appealable_mitigations
+  let make ~allowed_types ~appeal_count ~appealable ~has_appealable_mitigations
       ~has_open_appeal ~has_pending_notice ~max_appeals ?notice_deadline () =
     {
+      allowed_types;
       appeal_count;
       appealable;
       has_appealable_mitigations;

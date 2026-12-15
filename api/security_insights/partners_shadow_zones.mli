@@ -99,6 +99,8 @@ Lists domains discovered by the selected partner that are not in the account. Ba
 
 {b Request:} [GET /accounts/{account_id}/security-center/partners/{partner}/shadow-zones]
 
+{b Accepted API token permissions} (at least one required){b :} Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read.
+
 @param account_id Identifier.
 
 @param partner The partner integration identifier.
@@ -121,6 +123,8 @@ Asks for the response as [text/csv] (the request's [Accept]).
 Lists domains discovered by the selected partner that are not in the account. Baseline accounts receive the total count only; premium accounts receive paginated items and may request CSV output.
 
 {b Request:} [GET /accounts/{account_id}/security-center/partners/{partner}/shadow-zones]
+
+{b Accepted API token permissions} (at least one required){b :} Account Security Insights Partner Integrations Write, Account Security Insights Partner Integrations Read.
 
 @param account_id Identifier.
 

@@ -575,6 +575,23 @@ module Cost_and_usage_data = struct
     }
 end
 
+module V2_dimension_filter = struct
+  type t = { key : string; values : string list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"V2_dimension_filter" (fun key values ->
+        { key; values })
+    |> Jsont.Object.mem "Key" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.mem "Values"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.values)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~key ~values () = { key; values }
+end
+
 module V2_tag_filter = struct
   type t = { key : string; values : string list }
 
@@ -594,18 +611,23 @@ end
 module V2_filter_by = struct
   type t = {
     billable_metric_ids : string list option;
+    dimensions : V2_dimension_filter.t list option;
     product_family_ids : string list option;
     tags : V2_tag_filter.t list option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"V2_filter_by"
-      (fun billable_metric_ids product_family_ids tags ->
-        { billable_metric_ids; product_family_ids; tags })
+      (fun billable_metric_ids dimensions product_family_ids tags ->
+        { billable_metric_ids; dimensions; product_family_ids; tags })
     |> Jsont.Object.mem "BillableMetricIds"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.billable_metric_ids)
+    |> Jsont.Object.mem "Dimensions"
+         (Jsont.option (Jsont.list V2_dimension_filter.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.dimensions)
     |> Jsont.Object.mem "ProductFamilyIds"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -616,8 +638,8 @@ module V2_filter_by = struct
          ~enc:(fun (r : t) -> r.tags)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?billable_metric_ids ?product_family_ids ?tags () =
-    { billable_metric_ids; product_family_ids; tags }
+  let make ?billable_metric_ids ?dimensions ?product_family_ids ?tags () =
+    { billable_metric_ids; dimensions; product_family_ids; tags }
 end
 
 module V2_usage_query_granularity = struct

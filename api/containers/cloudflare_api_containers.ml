@@ -104,3 +104,4 @@ let usage ~account_id () =
 module Applications = Applications
 module Images = Images
 module Registries = Registries
+module Snapshots = Snapshots

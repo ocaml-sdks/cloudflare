@@ -477,6 +477,7 @@ module Flag = struct
     enabled : bool;
     key : string;
     metadata : Flag_metadata_value.t Cloudflare_runtime.String_map.t option;
+    public : bool;
     rules : Rule.t list;
     type_ : Flag_type.t;
     updated_at : string option;
@@ -492,6 +493,7 @@ module Flag = struct
         enabled
         key
         metadata
+        public
         rules
         type_
         updated_at
@@ -504,6 +506,7 @@ module Flag = struct
           enabled;
           key;
           metadata;
+          public;
           rules;
           type_;
           updated_at;
@@ -524,6 +527,8 @@ module Flag = struct
          (Jsont.option (Jsont.Object.as_string_map Flag_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "public" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.mem "rules"
          (Cloudflare_runtime.lenient [] (Jsont.list Rule.jsont))
          ~dec_absent:[]
@@ -542,14 +547,15 @@ module Flag = struct
          ~enc:(fun (r : t) -> r.variations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~default_variation ?description ~enabled ~key ?metadata ~rules ~type_
-      ?updated_at ?updated_by ~variations () =
+  let make ~default_variation ?description ~enabled ~key ?metadata ~public
+      ~rules ~type_ ?updated_at ?updated_by ~variations () =
     {
       default_variation;
       description;
       enabled;
       key;
       metadata;
+      public;
       rules;
       type_;
       updated_at;

@@ -23,6 +23,24 @@ module Binding_status : sig
   (** JSON codec. *)
 end
 
+(** Specify the public key algorithm of a certificate authority. *)
+module Read_only_key_type : sig
+  type t =
+    | Rsa
+    | Ecdsa
+    | Mldsa
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Indicate the read-only certificate type, BYO-PKI (custom) or Gateway-managed. *)
 module Type : sig
   type t =
@@ -66,6 +84,10 @@ Example: [Example Inc.]. *)
         (** Provide the entire issuer field of the certificate (read-only).
 
 Example: [O=Example Inc.,L=California,ST=San Francisco,C=US]. *)
+    key_type : Read_only_key_type.t option;
+        (** Specify the public key algorithm of a certificate authority.
+
+Example: [rsa]. *)
     region : string option;
         (** Indicate the read-only Data Localization Suite region the certificate authority's key material is pinned to. This corresponds to one of the regions selected for the account via the account region setting ([GET]/[PUT /accounts/{account_id}/zerotrust/region]). Omitted for certificates that were created without a region.
 
@@ -91,6 +113,7 @@ Example: [gateway_managed]. *)
     ?in_use:bool ->
     ?issuer_org:string ->
     ?issuer_raw:string ->
+    ?key_type:Read_only_key_type.t ->
     ?region:string ->
     ?type_:Type.t ->
     ?updated_at:Ptime.t ->
@@ -98,6 +121,24 @@ Example: [gateway_managed]. *)
     unit ->
     t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Specify the public key algorithm of a certificate authority. *)
+module Key_type : sig
+  type t =
+    | Rsa
+    | Ecdsa
+    | Mldsa
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Request body of {!val-create}. *)
@@ -126,6 +167,8 @@ end
 
 val list :
   account_id:string ->
+  ?key_type:Key_type.t ->
+  ?key_type_ne:Key_type.t ->
   unit ->
   Certificates.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Zero Trust certificates.
@@ -136,7 +179,11 @@ List all Zero Trust certificates for an account.
 
 {b Accepted API token permissions} (at least one required){b :} Zero Trust Read, Zero Trust Write.
 
-@param account_id Specify the Cloudflare account identifier. *)
+@param account_id Specify the Cloudflare account identifier.
+
+@param key_type Return only certificates whose [key_type] matches this value. Certificates without a key type never match.
+
+@param key_type_ne Return only certificates whose [key_type] does not match this value. Certificates without a key type are included. *)
 
 val create :
   account_id:string ->

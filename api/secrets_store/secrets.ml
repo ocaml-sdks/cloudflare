@@ -10,6 +10,7 @@ module Scopes_item = struct
     | Access
     | Containers
     | Websearch
+    | Agents
     | Other of string
 
   let of_string = function
@@ -19,6 +20,7 @@ module Scopes_item = struct
     | "access" -> Access
     | "containers" -> Containers
     | "websearch" -> Websearch
+    | "agents" -> Agents
     | s -> Other s
 
   let to_string = function
@@ -28,6 +30,7 @@ module Scopes_item = struct
     | Access -> "access"
     | Containers -> "containers"
     | Websearch -> "websearch"
+    | Agents -> "agents"
     | Other s -> s
 
   let jsont =
@@ -130,6 +133,42 @@ module List_order = struct
 
   let jsont =
     Jsont.map ~kind:"List_order" ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module List_scopes_item = struct
+  type t =
+    | Workers
+    | Ai_gateway
+    | Dex
+    | Access
+    | Containers
+    | Websearch
+    | Agents
+    | Other of string
+
+  let of_string = function
+    | "workers" -> Workers
+    | "ai_gateway" -> Ai_gateway
+    | "dex" -> Dex
+    | "access" -> Access
+    | "containers" -> Containers
+    | "websearch" -> Websearch
+    | "agents" -> Agents
+    | s -> Other s
+
+  let to_string = function
+    | Workers -> "workers"
+    | Ai_gateway -> "ai_gateway"
+    | Dex -> "dex"
+    | Access -> "access"
+    | Containers -> "containers"
+    | Websearch -> "websearch"
+    | Agents -> "agents"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_scopes_item" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module Create_secret_object = struct
@@ -244,7 +283,7 @@ let list ~account_id ~store_id ?direction ?page ?per_page ?search ?order ?scopes
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;
-           Cloudflare_runtime.Query.opt_csv "scopes" Scopes_item.to_string
+           Cloudflare_runtime.Query.opt_csv "scopes" List_scopes_item.to_string
              scopes;
          ])
     ~paging:

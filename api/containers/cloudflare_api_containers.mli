@@ -91,3 +91,4 @@ Get current live resource usage and maximum limits for your account. Usage inclu
 module Applications = Applications
 module Images = Images
 module Registries = Registries
+module Snapshots = Snapshots

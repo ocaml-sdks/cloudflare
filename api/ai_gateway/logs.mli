@@ -439,7 +439,7 @@ Retrieves detailed information for a specific AI Gateway log entry.
 
 {b Request:} [GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}]
 
-{b Accepted API token permissions} (at least one required){b :} AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write, AI Gateway Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -458,7 +458,7 @@ Updates metadata for an AI Gateway log entry.
 
 {b Request:} [PATCH /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -476,7 +476,7 @@ Retrieves the original request payload for an AI Gateway log entry.
 
 {b Request:} [GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}/request]
 
-{b Accepted API token permissions} (at least one required){b :} AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write, AI Gateway Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -494,7 +494,7 @@ Retrieves the response payload for an AI Gateway log entry.
 
 {b Request:} [GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/logs/{id}/response]
 
-{b Accepted API token permissions} (at least one required){b :} AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write, AI Gateway Read.
 
 {b Plans:} business, enterprise, free, pro.
 

@@ -38,6 +38,8 @@ Lists all distinct tag keys and their distinct values across resources in an acc
 
 {b Request:} [GET /accounts/{account_id}/tags/summary]
 
+{b Accepted API token permissions} (at least one required){b :} Tag Write, Tag Read.
+
 {b Plans:} enterprise.
 
 @param account_id Identifier.

@@ -228,7 +228,7 @@ module Service_token_inactivity_action : sig
   (** JSON codec. *)
 end
 
-(** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. *)
+(** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. *)
 module Service_token_inactivity : sig
   type t = {
     action : Service_token_inactivity_action.t;
@@ -302,7 +302,7 @@ Example: [false]. *)
 
 Example: [Widget Corps Internal Applications]. *)
     service_token_inactivity : Service_token_inactivity.t option;
-        (** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. *)
+        (** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. *)
     session_duration : string option;
         (** The amount of time that tokens issued for applications will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
@@ -426,7 +426,7 @@ Example: [false]. *)
 
 Example: [Widget Corps Internal Applications]. *)
     service_token_inactivity : Service_token_inactivity.t option;
-        (** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. *)
+        (** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. *)
     session_duration : string option;
         (** The amount of time that tokens issued for applications will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
@@ -526,7 +526,7 @@ Example: [false]. *)
 
 Example: [Widget Corps Internal Applications]. *)
     service_token_inactivity : Service_token_inactivity.t option;
-        (** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. *)
+        (** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. *)
     session_duration : string option;
         (** The amount of time that tokens issued for applications will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 
@@ -629,7 +629,7 @@ Example: [false]. *)
 
 Example: [Widget Corps Internal Applications]. *)
     service_token_inactivity : Service_token_inactivity.t option;
-        (** Configures automatic enforcement for inactive service tokens. A service token is inactive if no policy references it, and it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. *)
+        (** Configures automatic enforcement for inactive service tokens. A service token is inactive if it has not successfully authenticated with an Access application during the selected inactivity period. This setting applies to every service token in your Zero Trust account. Service tokens referenced by a policy or application are not deleted. *)
     session_duration : string option;
         (** The amount of time that tokens issued for applications will be valid. Must be in the format [300ms] or [2h45m]. Valid time units are: ns, us (or µs), ms, s, m, h.
 

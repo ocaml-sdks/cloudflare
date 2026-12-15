@@ -4,10 +4,48 @@
 
 (** {1 Types} *)
 
+(** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. *)
+module Create_result_aws_role : sig
+  type t = {
+    oidc_audience : string;
+        (** Audience of the IAM OpenID Connect provider. The trust policy requires it as [aud]. *)
+    oidc_issuer : string;
+        (** Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider. *)
+    oidc_subject : string;
+        (** AI Gateway's identity at the issuer. The trust policy requires it as [sub]. *)
+    role_arn : string;
+        (** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+
+Example: [arn:aws:iam::111122223333:role/ai-gateway-bedrock]. *)
+    role_session_name : string;
+        (** Session name that AI Gateway uses for this account. The trust policy requires it as [sts:RoleSessionName], so that only requests for this account can assume the role. *)
+    sts_region : string;
+        (** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+
+Example: [us-east-1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    oidc_audience:string ->
+    oidc_issuer:string ->
+    oidc_subject:string ->
+    role_arn:string ->
+    role_session_name:string ->
+    sts_region:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** An item of the response of {!val-list}. *)
 module List_result_item : sig
   type t = {
     alias : string;
+    aws_role : Create_result_aws_role.t option;
+        (** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. *)
     default_config : bool;
     gateway_id : string;
         (** Unique identifier of the AI Gateway within the account.
@@ -18,9 +56,12 @@ Example: [my-gateway]. *)
         (** UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced. *)
     modified_at : Ptime.t option;
     provider_slug : string;
+        (** The provider the key is for, such as [openai]. On a gateway whose [secret_name_format] is [internal_id], a custom provider's keys are stored under its [id], not [custom-<slug>]. *)
     rate_limit : float option;
     rate_limit_period : float option;
     secret_id : string;
+    secret_name : string option;
+        (** The name of the Secrets Store secret the gateway reads this config's key from, for example [my-gateway_openai_default] on a gateway whose [secret_name_format] is [id], or [cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default] on [internal_id]. A Google Vertex key also has two parts, named with [_part_1] and [_part_2] added on [id], or [-part-1] and [-part-2] on [internal_id]. Absent for a config that holds no key. *)
     secret_preview : string;
   }
 
@@ -29,6 +70,7 @@ Example: [my-gateway]. *)
 
   val make :
     alias:string ->
+    ?aws_role:Create_result_aws_role.t ->
     default_config:bool ->
     gateway_id:string ->
     id:string ->
@@ -38,22 +80,70 @@ Example: [my-gateway]. *)
     ?rate_limit:float ->
     ?rate_limit_period:float ->
     secret_id:string ->
+    ?secret_name:string ->
     secret_preview:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
+(** An IAM role in your AWS account for AI Gateway to assume, in place of a key. *)
+module Create_body_iam_role_aws_role : sig
+  type t = {
+    role_arn : string;
+        (** ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+
+Example: [arn:aws:iam::111122223333:role/ai-gateway-bedrock]. *)
+    sts_region : string;
+        (** AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+
+Example: [us-east-1]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : role_arn:string -> sts_region:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_body_iam_role : sig
+  type t = {
+    alias : string;
+    aws_role : Create_body_iam_role_aws_role.t;
+        (** An IAM role in your AWS account for AI Gateway to assume, in place of a key. *)
+    default_config : bool;
+    provider_slug : string;  (** Always ["aws-bedrock"]: [make] sets it. *)
+    rate_limit : float option;
+    rate_limit_period : float option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    alias:string ->
+    aws_role:Create_body_iam_role_aws_role.t ->
+    default_config:bool ->
+    ?rate_limit:float ->
+    ?rate_limit_period:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Create_body.t}. *)
+module Create_body_stored_key : sig
   type t = {
     alias : string;
     default_config : bool;
     provider_slug : string;
+        (** The provider the key is for, such as [openai]. On a gateway whose [secret_name_format] is [internal_id], a custom provider's keys are stored under its [id], not [custom-<slug>]. *)
     rate_limit : float option;
     rate_limit_period : float option;
     secret : string option;
-        (** Provider API key to store in the Secrets Store configured on the gateway. *)
+        (** Provider API key to store in the Secrets Store configured on the gateway, under the name the response's [secret_name] gives. Omit it to use a secret already stored under that name. *)
     secret_id : string option;
   }
 
@@ -73,10 +163,23 @@ module Create_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Request body of {!val-create}. *)
+module Create_body : sig
+  type t =
+    | Iam_role of Create_body_iam_role.t  (** IAM role *)
+    | Stored_key of Create_body_stored_key.t  (** Stored key *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Response of {!val-create}. *)
 module Create_result : sig
   type t = {
     alias : string;
+    aws_role : Create_result_aws_role.t option;
+        (** The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key. *)
     default_config : bool;
     gateway_id : string;
         (** Unique identifier of the AI Gateway within the account.
@@ -87,9 +190,12 @@ Example: [my-gateway]. *)
         (** UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced. *)
     modified_at : Ptime.t option;
     provider_slug : string;
+        (** The provider the key is for, such as [openai]. On a gateway whose [secret_name_format] is [internal_id], a custom provider's keys are stored under its [id], not [custom-<slug>]. *)
     rate_limit : float option;
     rate_limit_period : float option;
     secret_id : string;
+    secret_name : string option;
+        (** The name of the Secrets Store secret the gateway reads this config's key from, for example [my-gateway_openai_default] on a gateway whose [secret_name_format] is [id], or [cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default] on [internal_id]. A Google Vertex key also has two parts, named with [_part_1] and [_part_2] added on [id], or [-part-1] and [-part-2] on [internal_id]. Absent for a config that holds no key. *)
     secret_preview : string;
   }
 
@@ -98,6 +204,7 @@ Example: [my-gateway]. *)
 
   val make :
     alias:string ->
+    ?aws_role:Create_result_aws_role.t ->
     default_config:bool ->
     gateway_id:string ->
     id:string ->
@@ -107,6 +214,7 @@ Example: [my-gateway]. *)
     ?rate_limit:float ->
     ?rate_limit_period:float ->
     secret_id:string ->
+    ?secret_name:string ->
     secret_preview:string ->
     unit ->
     t
@@ -213,6 +321,8 @@ Lists the provider keys stored for an AI Gateway. Responses show a masked previe
 
 {b Request:} [GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs]
 
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write, AI Gateway Read.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param gateway_id Unique identifier of the AI Gateway within the account. *)
@@ -225,11 +335,11 @@ val create :
   Create_result.t Cloudflare_runtime.op
 (** Store a provider key.
 
-Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass [secret] to store a new key, or omit it to use an existing Secrets Store secret.
+Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass [secret] to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass [aws_role] instead to have AI Gateway assume an IAM role in your AWS account.
 
 {b Request:} [POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs]
 
-{b Accepted API token permissions} (at least one required){b :} Secrets Store Write, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -246,6 +356,8 @@ val get :
 Retrieves a provider key configuration for an AI Gateway. The response shows a masked preview of the key, never the key itself.
 
 {b Request:} [GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write, AI Gateway Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -264,7 +376,7 @@ Replaces the stored API key of a provider key configuration. Only the key can ch
 
 {b Request:} [PUT /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}]
 
-{b Accepted API token permissions} (at least one required){b :} Secrets Store Write, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -282,7 +394,7 @@ Deletes a provider key configuration from an AI Gateway and deletes its secret f
 
 {b Request:} [DELETE /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}]
 
-{b Accepted API token permissions} (at least one required){b :} Secrets Store Write, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -301,7 +413,7 @@ Checks whether stored credentials can list models through the provider implement
 
 {b Request:} [POST /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}/test]
 
-{b Accepted API token permissions} (at least one required){b :} Secrets Store Write, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro.
 

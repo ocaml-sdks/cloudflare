@@ -309,7 +309,7 @@ module Create_body_with_action_timeout : sig
       Create_body_with_action_timeout_wait_for_selector.t option;
         (** Wait for the selector to appear in page. Check {{:https://pptr.dev/api/puppeteer.page.waitforselector} options}. *)
     wait_for_timeout : float option;
-        (** Waits for a specified timeout before continuing. *)
+        (** Waits for a specified timeout before continuing. Must be less than [actionTimeout], which is 60000 ms when unset. *)
   }
 
   val jsont : t Jsont.t
@@ -418,7 +418,7 @@ module Crawl_json_value : sig
   (** JSON codec. *)
 end
 
-(** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable. *)
+(** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. *)
 module Get_result_records_item_json : sig
   type t =
     | Map of Crawl_json_value.t Cloudflare_runtime.String_map.t
@@ -517,11 +517,12 @@ end
 module Get_result_records_item : sig
   type t = {
     html : string option;
-        (** HTML content of the crawled URL. Null if unreadable. *)
+        (** HTML content of the crawled URL. Null if unreadable or too large to inline. *)
+    id : int;  (** Record ID within the crawl job. *)
     json : Get_result_records_item_json.t option;
-        (** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable. *)
+        (** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. *)
     markdown : string option;
-        (** Markdown of the content of the crawled URL. Null if unreadable. *)
+        (** Markdown of the content of the crawled URL. Null if unreadable or too large to inline. *)
     metadata : Get_result_records_item_metadata.t option;
         (** Absent for urls that never reached a fetch. *)
     outcome : Get_result_records_item_outcome.t option;
@@ -536,6 +537,7 @@ module Get_result_records_item : sig
 
   val make :
     ?html:string ->
+    id:int ->
     ?json:Get_result_records_item_json.t ->
     ?markdown:string ->
     ?metadata:Get_result_records_item_metadata.t ->
@@ -696,7 +698,7 @@ Returns the result of a crawl job.
 
 {b Request:} [GET /accounts/{account_id}/browser-rendering/crawl/{job_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Browser Run Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -723,8 +725,14 @@ Cancels an ongoing crawl job by setting its status to cancelled and stopping all
 
 {b Request:} [DELETE /accounts/{account_id}/browser-rendering/crawl/{job_id}]
 
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param account_id Account ID.
 
 @param job_id The ID of the crawl job to cancel. *)
+
+(** {1 Subgroups} *)
+
+module Records = Crawl_records

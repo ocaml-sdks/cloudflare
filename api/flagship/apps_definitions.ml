@@ -2,6 +2,26 @@
 
 [@@@warning "-30"]
 
+module Flag_definitions_event_streams_item = struct
+  type t = { inactivity_delay_sec : int; type_ : string; url : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Flag_definitions_event_streams_item"
+      (fun inactivity_delay_sec type_ url ->
+        { inactivity_delay_sec; type_; url })
+    |> Jsont.Object.mem "inactivityDelaySec"
+         (Cloudflare_runtime.lenient 0 Jsont.int) ~dec_absent:0
+         ~enc:(fun (r : t) -> r.inactivity_delay_sec)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~inactivity_delay_sec ~url () =
+    { inactivity_delay_sec; type_ = "sse"; url }
+end
+
 module Flag_definitions_flags_value_metadata_value = struct
   type t =
     | Bool of bool
@@ -456,14 +476,15 @@ module Flag_definitions_flags_value = struct
       Flag_definitions_flags_value_metadata_value.t
       Cloudflare_runtime.String_map.t
       option;
+    public : bool option;
     rules : Evaluation_rule.t list;
     variations : Json_value.t Cloudflare_runtime.String_map.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Flag_definitions_flags_value"
-      (fun default_variation enabled key metadata rules variations ->
-        { default_variation; enabled; key; metadata; rules; variations })
+      (fun default_variation enabled key metadata public rules variations ->
+        { default_variation; enabled; key; metadata; public; rules; variations })
     |> Jsont.Object.mem "default_variation"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.default_variation)
@@ -477,6 +498,9 @@ module Flag_definitions_flags_value = struct
                Flag_definitions_flags_value_metadata_value.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
+    |> Jsont.Object.mem "public" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.public)
     |> Jsont.Object.mem "rules"
          (Cloudflare_runtime.lenient [] (Jsont.list Evaluation_rule.jsont))
          ~dec_absent:[]
@@ -488,28 +512,53 @@ module Flag_definitions_flags_value = struct
          ~enc:(fun (r : t) -> r.variations)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~default_variation ~enabled ~key ?metadata ~rules ~variations () =
-    { default_variation; enabled; key; metadata; rules; variations }
+  let make ~default_variation ~enabled ~key ?metadata ?public ~rules ~variations
+      () =
+    { default_variation; enabled; key; metadata; public; rules; variations }
+end
+
+module Flag_definitions_metadata = struct
+  type t = { version : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Flag_definitions_metadata" (fun version ->
+        { version })
+    |> Jsont.Object.mem "version" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.version)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~version () = { version }
 end
 
 module Flag_definitions = struct
   type t = {
+    event_streams : Flag_definitions_event_streams_item.t list option;
     flags : Flag_definitions_flags_value.t Cloudflare_runtime.String_map.t;
+    metadata : Flag_definitions_metadata.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Flag_definitions" (fun flags -> { flags })
+    Jsont.Object.map ~kind:"Flag_definitions"
+      (fun event_streams flags metadata -> { event_streams; flags; metadata })
+    |> Jsont.Object.mem "eventStreams"
+         (Jsont.option (Jsont.list Flag_definitions_event_streams_item.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event_streams)
     |> Jsont.Object.mem "flags"
          (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
             (Jsont.Object.as_string_map Flag_definitions_flags_value.jsont))
          ~dec_absent:Cloudflare_runtime.String_map.empty
          ~enc:(fun (r : t) -> r.flags)
+    |> Jsont.Object.mem "metadata" Flag_definitions_metadata.jsont
+         ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~flags () = { flags }
+  let make ?event_streams ~flags ~metadata () =
+    { event_streams; flags; metadata }
 end
 
-let get ~account_id ~app_id ?if_none_match () =
+let get ~account_id ~app_id ?flag_config_etag ?if_none_match
+    ?flagship_event_stream () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -520,10 +569,18 @@ let get ~account_id ~app_id ?if_none_match () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id app_id);
            "/definitions";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "flagConfigEtag" Stdlib.Fun.id
+             flag_config_etag;
+         ])
     ~headers:
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "If-None-Match" Stdlib.Fun.id
              if_none_match;
+           Cloudflare_runtime.Query.opt "Flagship-Event-Stream" Stdlib.Fun.id
+             flagship_event_stream;
          ])
     ~response:(Cloudflare_runtime.Json Flag_definitions.jsont) ()

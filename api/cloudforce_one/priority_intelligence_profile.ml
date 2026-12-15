@@ -278,11 +278,11 @@ module Pir_organization_profile = struct
     { additional_context; facts; schema_version }
 end
 
-module Update_body_with_organization = struct
+module Replace_body_with_organization = struct
   type t = { organization : Pir_organization_profile.t; revision : int }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_with_organization"
+    Jsont.Object.map ~kind:"Replace_body_with_organization"
       (fun organization revision -> { organization; revision })
     |> Jsont.Object.mem "organization" Pir_organization_profile.jsont
          ~enc:(fun (r : t) -> r.organization)
@@ -293,11 +293,11 @@ module Update_body_with_organization = struct
   let make ~organization ~revision () = { organization; revision }
 end
 
-module Update_body_with_profile = struct
+module Replace_body_with_profile = struct
   type t = { profile : string; revision : int option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body_with_profile" (fun profile revision ->
+    Jsont.Object.map ~kind:"Replace_body_with_profile" (fun profile revision ->
         { profile; revision })
     |> Jsont.Object.mem "profile" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.profile)
@@ -309,10 +309,10 @@ module Update_body_with_profile = struct
   let make ~profile ?revision () = { profile; revision }
 end
 
-module Update_body = struct
+module Replace_body = struct
   type t =
-    | With_organization of Update_body_with_organization.t
-    | With_profile of Update_body_with_profile.t
+    | With_organization of Replace_body_with_organization.t
+    | With_profile of Replace_body_with_profile.t
     | Other of Jsont.json
 
   let jsont =
@@ -323,24 +323,24 @@ module Update_body = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "organization"; "revision" ], [ "organization"; "revision" ]))
-            Update_body_with_organization.jsont
+            Replace_body_with_organization.jsont
             (fun x -> With_organization x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ([ "profile"; "revision" ], [ "profile" ]))
-            Update_body_with_profile.jsont
+            Replace_body_with_profile.jsont
             (fun x -> With_profile x);
         ]
     in
     let enc = function
       | With_organization x ->
-          Cloudflare_runtime.Untagged.encode Update_body_with_organization.jsont
-            x
+          Cloudflare_runtime.Untagged.encode
+            Replace_body_with_organization.jsont x
       | With_profile x ->
-          Cloudflare_runtime.Untagged.encode Update_body_with_profile.jsont x
+          Cloudflare_runtime.Untagged.encode Replace_body_with_profile.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Update_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Replace_body" ~dec ~enc Jsont.json
 end
 
 let get ~account_id () =
@@ -354,7 +354,7 @@ let get ~account_id () =
          ])
     ~response:Cloudflare_runtime.Empty ()
 
-let update ~account_id ~body () =
+let replace ~account_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""
@@ -363,7 +363,7 @@ let update ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/v2/priority-intelligence/profile";
          ])
-    ~body:(Cloudflare_runtime.Json_body (Update_body.jsont, body))
+    ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:Cloudflare_runtime.Empty ()
 
 let delete ~account_id () =

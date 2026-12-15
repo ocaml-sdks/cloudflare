@@ -198,7 +198,7 @@ Lists the custom providers configured for the account, ordered by position and t
 
 {b Request:} [GET /accounts/{account_id}/ai-gateway/custom-providers]
 
-{b Accepted API token permissions} (at least one required){b :} AI Gateway Metadata Read, AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write, AI Gateway Read.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write, AI Gateway Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -215,7 +215,7 @@ Creates an account-level custom provider that forwards AI Gateway requests to th
 
 {b Request:} [POST /accounts/{account_id}/ai-gateway/custom-providers]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, AI Gateway Write.
+{b Accepted API token permissions} (at least one required){b :} AI Gateway Write.
 
 {b Plans:} business, enterprise, free, pro. *)
 

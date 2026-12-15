@@ -109,7 +109,7 @@ module Bucket_config : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}, {!val-get}, {!val-update} and {!val-delete}. *)
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-list}, {!val-get}, {!val-create} and {!val-delete}. *)
 module Cf_r2_jurisdiction : sig
   type t =
     | Default
@@ -129,7 +129,7 @@ module Cf_r2_jurisdiction : sig
   (** JSON codec. *)
 end
 
-(** Type of the [rules] member of {!Update_body.t}. *)
+(** Type of the [rules] member of {!Create_body.t}. *)
 module Rule : sig
   type t = {
     actions : R2_action.t list;
@@ -163,8 +163,8 @@ Example: [.jpeg]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-create}. *)
+module Create_body : sig
   type t = {
     rules : Rule.t list;  (** Array of rules to drive notifications. *)
   }
@@ -236,12 +236,12 @@ Gets the event notification rules for the specified R2 bucket and Cloudflare Que
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
-val update :
+val create :
   account_id:string ->
   bucket_name:string ->
   queue_id:string ->
   ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
-  body:Update_body.t ->
+  body:Create_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Create Event Notification Rules.

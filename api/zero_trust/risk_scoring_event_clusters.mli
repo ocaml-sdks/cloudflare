@@ -61,7 +61,7 @@ Example: [2026-04-08T13:48:01Z]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Highest risk level. The value is unset when no event maps to a configured behavior. *)
+(** Highest recorded risk level. The value is unset when no event has a recognized level. *)
 module Max_risk_level : sig
   type t =
     | Unset
@@ -92,7 +92,7 @@ module Risk_event_cluster : sig
     first_event_time : Ptime.t option;
         (** Time of the first event in the cluster. *)
     highest_risk_level : Max_risk_level.t;
-        (** Highest risk level. The value is unset when no event maps to a configured behavior. *)
+        (** Highest recorded risk level. The value is unset when no event has a recognized level. *)
     last_event_time : Ptime.t option;
         (** Time of the last event in the cluster. *)
     points : int;  (** Sum of the points of all events in the cluster. *)
@@ -117,7 +117,7 @@ module Risk_event_cluster : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Risk level, last reset time, and daily risk event clusters of one user. *)
+(** Risk level, last reset time, and daily risk event clusters of one user. The server omits risk_level when no event after the last reset has a recognized level. *)
 module Risk_event_clusters : sig
   type t = {
     clusters : Risk_event_cluster.t list;

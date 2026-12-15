@@ -1204,6 +1204,8 @@ module Get_response_meta_processors_agent_readiness_checks_content_accessibility
   type t = {
     markdown_negotiation :
       Get_response_meta_processors_agent_readiness_checks_commerce_acp.t;
+    search_for_agents :
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t option;
   }
 
   val jsont : t Jsont.t
@@ -1211,6 +1213,8 @@ module Get_response_meta_processors_agent_readiness_checks_content_accessibility
 
   val make :
     markdown_negotiation:
+      Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
+    ?search_for_agents:
       Get_response_meta_processors_agent_readiness_checks_commerce_acp.t ->
     unit ->
     t

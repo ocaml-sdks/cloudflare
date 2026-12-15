@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** Highest risk level. The value is unset when no event maps to a configured behavior. *)
+(** Highest recorded risk level. The value is unset when no event has a recognized level. *)
 module Max_risk_level : sig
   type t =
     | Unset
@@ -32,7 +32,7 @@ module User_risk_info : sig
     last_event : Ptime.t option;
         (** Time of the most recent risk event of the user. *)
     max_risk_level : Max_risk_level.t;
-        (** Highest risk level. The value is unset when no event maps to a configured behavior. *)
+        (** Highest recorded risk level. The value is unset when no event has a recognized level. *)
     name : string;  (** Name of the user. *)
     user_id : string;  (** User ID (UUID v4). *)
   }
@@ -115,7 +115,7 @@ val get :
   Risk_summary.t Cloudflare_runtime.op
 (** Get risk score info for all users in the account.
 
-Gets the users in an account that have risk events, with the highest risk level, the event count, and the time of the last event for each user. The server reads risk events from at most 180 days before the current time, and after the last reset of each user. Returns 404 when the request reaches a server outside of the configured region of the account.
+Gets the users in an account that have risk events, with the highest recorded risk level, the event count, and the time of the last event for each user. The server reads risk events from at most 180 days before the current time, and after the last reset of each user. Returns 404 when the request reaches a server outside of the configured region of the account.
 
 {b Request:} [GET /accounts/{account_id}/zt_risk_scoring/summary]
 

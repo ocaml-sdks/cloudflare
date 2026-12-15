@@ -75,7 +75,7 @@ Lists Bookmark applications.
 
 {b Request:} [GET /accounts/{account_id}/access/bookmarks]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access App Read, Individual Access App Admin, Access: Apps Write, Access: Apps Revoke, Access: Apps Read, Access: Apps and Policies Revoke, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+{b Accepted API token permissions} (at least one required){b :} Access: Apps Write, Access: Apps Revoke, Access: Apps Read, Access: Apps and Policies Revoke, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
 
 @deprecated *)
 
@@ -90,7 +90,7 @@ Fetches a single Bookmark application.
 
 {b Request:} [GET /accounts/{account_id}/access/bookmarks/{bookmark_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access App Read, Individual Access App Admin, Access: Apps Write, Access: Apps Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
+{b Accepted API token permissions} (at least one required){b :} Access: Apps Write, Access: Apps Read, Zero Trust Read, Zero Trust Write, Access: Apps and Policies Write, Access: Apps and Policies Read.
 
 @deprecated
 
@@ -122,7 +122,7 @@ Updates a configured Bookmark application.
 
 {b Request:} [PUT /accounts/{account_id}/access/bookmarks/{bookmark_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access App Admin, Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
+{b Accepted API token permissions} (at least one required){b :} Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
 
 @deprecated
 
@@ -139,7 +139,7 @@ Deletes a Bookmark application.
 
 {b Request:} [DELETE /accounts/{account_id}/access/bookmarks/{bookmark_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Individual Access App Admin, Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
+{b Accepted API token permissions} (at least one required){b :} Access: Apps Write, Zero Trust Write, Access: Apps and Policies Write.
 
 @deprecated
 

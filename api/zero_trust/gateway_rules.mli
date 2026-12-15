@@ -872,7 +872,7 @@ Example: [allow]. *)
 
 Example: [Block bad websites based on their host name.]. *)
     device_posture : string option;
-        (** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+        (** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
 
 Example: [any(device_posture.checks.passed[*] in {"1308749e-fcfb-4ebc-b051-fe022b632644"})]. *)
     enabled : bool;
@@ -892,7 +892,7 @@ Example: [["http"]]. *)
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     identity : string option;
-        (** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+        (** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
 
 Example: [any(identity.groups.name[*] in {"finance"})]. *)
     name : string;
@@ -912,7 +912,7 @@ Example: [block bad websites]. *)
     source_account : string option;
         (** Provide the account tag of the account that created the rule. *)
     traffic : string;
-        (** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+        (** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
 
 Example: [http.request.uri matches ".*a/partial/uri.*" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10].
 
@@ -1004,7 +1004,7 @@ Example: [allow]. *)
 
 Example: [Block bad websites based on their host name.]. *)
     device_posture : string option;
-        (** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+        (** Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
 
 Example: [any(device_posture.checks.passed[*] in {"1308749e-fcfb-4ebc-b051-fe022b632644"})]. *)
     enabled : bool option;
@@ -1020,7 +1020,7 @@ Example: [true]. *)
 
 Example: [["http"]]. *)
     identity : string option;
-        (** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+        (** Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
 
 Example: [any(identity.groups.name[*] in {"finance"})]. *)
     name : string;
@@ -1036,7 +1036,7 @@ Example: [block bad websites]. *)
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with schedule = Some None }]. *)
     traffic : string option;
-        (** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+        (** Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand("<profile_id>"). The profile must belong to the same account and support the rule's filters.
 
 Example: [http.request.uri matches ".*a/partial/uri.*" and http.request.host in $01302951-49f9-47c9-a400-0297e60b6a10]. *)
   }

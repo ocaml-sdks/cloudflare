@@ -20,7 +20,7 @@ module Bulk_delete_response : sig
 end
 
 (** Type of the [relatedEvents] member of {!Bulk_create_body_indicators_item.t}. *)
-module Create_body_related_events_item : sig
+module Edit_body_related_events_item : sig
   type t = {
     dataset_id : string;  (** Example: [dataset-uuid-123]. *)
     event_id : string;  (** Example: [event-uuid-456]. *)
@@ -33,8 +33,8 @@ module Create_body_related_events_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Create_body_tags_item.t}. *)
-module Create_body_tags_item_with_value : sig
+(** An alternative of {!Edit_body_tags_item.t}. *)
+module Edit_body_tags_item_with_value : sig
   type t = { category_name : string option; value : string }
 
   val jsont : t Jsont.t
@@ -45,10 +45,10 @@ module Create_body_tags_item_with_value : sig
 end
 
 (** Type of the [tags] member of {!Bulk_create_body_indicators_item.t}. *)
-module Create_body_tags_item : sig
+module Edit_body_tags_item : sig
   type t =
     | String of string
-    | With_value of Create_body_tags_item_with_value.t
+    | With_value of Edit_body_tags_item_with_value.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
@@ -61,8 +61,8 @@ module Bulk_create_body_indicators_item : sig
     auto_create_type : bool option;
         (** If true, automatically create the indicator type if it doesn't exist. If false (default), reject an indicator type the dataset has not registered, unless the type is pre-approved (the same list event create accepts, such as BITCOIN or ERC-20), in which case it is registered on first use. Direct create applies this check to analytics datasets too. Bulk create skips it for analytics datasets. *)
     indicator_type : string;  (** Example: [domain]. *)
-    related_events : Create_body_related_events_item.t list option;
-    tags : Create_body_tags_item.t list option;
+    related_events : Edit_body_related_events_item.t list option;
+    tags : Edit_body_tags_item.t list option;
     tlp : string option;
         (** Traffic Light Protocol designation. Case-insensitive on input, stored and returned as UPPERCASE. Allowed values: clear, green, amber, amber-strict, red, purple.
 
@@ -76,8 +76,8 @@ Example: [AMBER]. *)
   val make :
     ?auto_create_type:bool ->
     indicator_type:string ->
-    ?related_events:Create_body_related_events_item.t list ->
-    ?tags:Create_body_tags_item.t list ->
+    ?related_events:Edit_body_related_events_item.t list ->
+    ?tags:Edit_body_tags_item.t list ->
     ?tlp:string ->
     value:string ->
     unit ->
@@ -91,6 +91,7 @@ module Bulk_create_body : sig
     auto_create_type : bool option;
         (** Global flag to automatically create indicator types if they don't exist. Individual indicators can override this with their own autoCreateType flag. When false, a non-analytics dataset still accepts pre-approved types (the same list event create accepts, such as BITCOIN or ERC-20) and registers them on first use. Analytics datasets do not check registered types. *)
     indicators : Bulk_create_body_indicators_item.t list;
+        (** Indicators to create, at least 1. Accounts outside Cloudforce One may send up to 100 per request. *)
   }
 
   val jsont : t Jsont.t
@@ -110,8 +111,8 @@ module Create_body : sig
     auto_create_type : bool option;
         (** If true, automatically create the indicator type if it doesn't exist. If false (default), reject an indicator type the dataset has not registered, unless the type is pre-approved (the same list event create accepts, such as BITCOIN or ERC-20), in which case it is registered on first use. Direct create applies this check to analytics datasets too. Bulk create skips it for analytics datasets. *)
     indicator_type : string;  (** Example: [domain]. *)
-    related_events : Create_body_related_events_item.t list option;
-    tags : Create_body_tags_item.t list option;
+    related_events : Edit_body_related_events_item.t list option;
+    tags : Edit_body_tags_item.t list option;
     tlp : string option;
         (** Traffic Light Protocol designation. Case-insensitive on input, stored and returned as UPPERCASE. Allowed values: clear, green, amber, amber-strict, red, purple.
 
@@ -125,8 +126,8 @@ Example: [AMBER]. *)
   val make :
     ?auto_create_type:bool ->
     indicator_type:string ->
-    ?related_events:Create_body_related_events_item.t list ->
-    ?tags:Create_body_tags_item.t list ->
+    ?related_events:Edit_body_related_events_item.t list ->
+    ?tags:Edit_body_tags_item.t list ->
     ?tlp:string ->
     value:string ->
     unit ->
@@ -221,12 +222,12 @@ end
 module Get_response = Create_response
 (** Response of {!val-get}. *)
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
     indicator_type : string option;  (** Example: [domain]. *)
-    related_events : Create_body_related_events_item.t list option;
-    tags : Create_body_tags_item.t list option;
+    related_events : Edit_body_related_events_item.t list option;
+    tags : Edit_body_tags_item.t list option;
     tlp : string option;
         (** Traffic Light Protocol designation. Case-insensitive on input, stored and returned as UPPERCASE. Allowed values: clear, green, amber, amber-strict, red, purple.
 
@@ -239,8 +240,8 @@ Example: [RED]. *)
 
   val make :
     ?indicator_type:string ->
-    ?related_events:Create_body_related_events_item.t list ->
-    ?tags:Create_body_tags_item.t list ->
+    ?related_events:Edit_body_related_events_item.t list ->
+    ?tags:Edit_body_tags_item.t list ->
     ?tlp:string ->
     ?value:string ->
     unit ->
@@ -248,8 +249,8 @@ Example: [RED]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-module Update_response = Create_response
-(** Response of {!val-update}. *)
+module Edit_response = Create_response
+(** Response of {!val-edit}. *)
 
 (** Type of the [complete] member of {!List_response_properties_completeness_properties.t}. *)
 module List_response_properties_completeness_properties_complete : sig
@@ -933,13 +934,13 @@ Returns an indicator by its UUID.
 
 @param indicator_id Indicator UUID. *)
 
-val update :
+val edit :
   account_id:string ->
   dataset_id:string ->
   indicator_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_response.t Cloudflare_runtime.op
+  Edit_response.t Cloudflare_runtime.op
 (** Update an indicator.
 
 Updates the given fields of an indicator and leaves the other fields unchanged.

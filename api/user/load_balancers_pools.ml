@@ -97,14 +97,33 @@ module Load_shedding = struct
   type t = {
     default_percent : float option;
     default_policy : Load_shedding_default_policy.t option;
+    mode : string option;
+    scaling_factor : float option;
     session_percent : float option;
     session_policy : string option;
+    target_load : float option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Load_shedding"
-      (fun default_percent default_policy session_percent session_policy ->
-        { default_percent; default_policy; session_percent; session_policy })
+      (fun
+        default_percent
+        default_policy
+        mode
+        scaling_factor
+        session_percent
+        session_policy
+        target_load
+      ->
+        {
+          default_percent;
+          default_policy;
+          mode;
+          scaling_factor;
+          session_percent;
+          session_policy;
+          target_load;
+        })
     |> Jsont.Object.mem "default_percent" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_percent)
@@ -112,17 +131,34 @@ module Load_shedding = struct
          (Jsont.option Load_shedding_default_policy.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.default_policy)
+    |> Jsont.Object.mem "mode" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.mode)
+    |> Jsont.Object.mem "scaling_factor" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scaling_factor)
     |> Jsont.Object.mem "session_percent" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_percent)
     |> Jsont.Object.mem "session_policy" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.session_policy)
+    |> Jsont.Object.mem "target_load" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_load)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?default_percent ?default_policy ?session_percent ?session_policy ()
-      =
-    { default_percent; default_policy; session_percent; session_policy }
+  let make ?default_percent ?default_policy ?mode ?scaling_factor
+      ?session_percent ?session_policy ?target_load () =
+    {
+      default_percent;
+      default_policy;
+      mode;
+      scaling_factor;
+      session_percent;
+      session_policy;
+      target_load;
+    }
 end
 
 module Filter_options = struct

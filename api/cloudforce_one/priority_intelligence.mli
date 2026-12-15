@@ -26,7 +26,7 @@ module Create_body_dataset_scope_Datasets : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** [default]: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. [datasets]: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. *)
+(** [default]: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. [datasets]: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its [definition.event_source]. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. *)
 module Create_body_dataset_scope : sig
   type case =
     | Default
@@ -42,6 +42,23 @@ module Create_body_dataset_scope : sig
 
   val make : type_:case -> unit -> t
   (** A {!type-t}, from its fields. *)
+end
+
+(** The event datasets the PIR searches: [operational] (the default) or [analytics]. Its event query only fits datasets of this kind. Required when replacing the definition of an [analytics] PIR. *)
+module Pir_definition_event_source : sig
+  type t =
+    | Operational
+    | Analytics
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Type of the [value] member of {!Pir_selections_actor_types_Replace.t}. *)
@@ -583,6 +600,8 @@ module Pir_definition : sig
             object's members other than the common ones, [mode] included. *)
 
   type t = {
+    event_source : Pir_definition_event_source.t option;
+        (** The event datasets the PIR searches: [operational] (the default) or [analytics]. Its event query only fits datasets of this kind. Required when replacing the definition of an [analytics] PIR. *)
     schema_version : float;
     selections : Pir_selections.t option;
     mode : case;  (** The member [mode] selects the case. *)
@@ -592,6 +611,7 @@ module Pir_definition : sig
   (** JSON codec. *)
 
   val make :
+    ?event_source:Pir_definition_event_source.t ->
     schema_version:float ->
     ?selections:Pir_selections.t ->
     mode:case ->
@@ -1068,7 +1088,7 @@ module Create_body : sig
     based_on : Create_body_based_on.t option;
         (** [resolved.based_on] from the resolution the user reviewed. Required with [definition]; if the organization profile or topic has changed since, the save fails with 409 and must be resolved again. *)
     dataset_scope : Create_body_dataset_scope.t option;
-        (** [default]: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. [datasets]: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. *)
+        (** [default]: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. [datasets]: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its [definition.event_source]. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. *)
     definition : Pir_definition.t option;
         (** Structured PIR answers. [managed] follows a topic from [GET /topics]; [custom] has its own question and criteria. The requirement text and event query are generated from it. *)
     digest_interval_hours : int option;
@@ -1229,7 +1249,7 @@ module Update_body : sig
     confirm_query : bool option;
         (** Write-only. [true] confirms the query still fits the requirement, clearing [query_stale] without changing the query or its version. Requires a query. *)
     dataset_scope : Create_body_dataset_scope.t option;
-        (** [default]: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. [datasets]: explicit dataset IDs. Analytics datasets are not matched. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. *)
+        (** [default]: every event dataset the account can read: Cloudforce One intelligence, datasets shared with the account, and the account's own datasets, such as Threat Signals. [datasets]: explicit dataset IDs. Analytics datasets are not matched. For a structured PIR, explicit datasets must be readable and match its [definition.event_source]. An active PIR can cover at most 50 datasets. Access is rechecked whenever the PIR is matched. *)
     definition : Pir_definition.t option;
         (** Replaces a structured PIR's definition, or converts a free-form PIR to a structured one in place. Requires [revision] and [based_on]. *)
     digest_interval_hours : int option;
@@ -1314,7 +1334,7 @@ val resolve :
   account_id:string -> body:Resolve_body.t -> unit -> unit Cloudflare_runtime.op
 (** Resolve structured PIR answers without saving.
 
-Returns the requirement and event query that saving [definition] would generate, using the account's current organization profile and topic. [resolved.issues] lists problems that would block saving, and [resolved.notices] inputs that would be ignored. Search events with [resolved.event_plan.branches]: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show [resolved.event_plan.rules[].explanation] to explain matches. Send [resolved.based_on] with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called.
+Returns the requirement and event query that saving [definition] would generate, using the account's current organization profile and topic. [resolved.issues] lists problems that would block saving, and [resolved.notices] inputs that would be ignored. The query is compiled for [resolved.event_source], [operational] unless [definition.event_source] is [analytics]: search only datasets of that kind. Analytics events have no tags, so their CVEs are matched in event text. Search events with [resolved.event_plan.branches]: a beta value for running searches, not a stable contract, which changes whenever a topic's event rules change. Show [resolved.event_plan.rules[].explanation] to explain matches. Send [resolved.based_on] with the save so it fails with 409 if the profile or topic changes in between. Nothing is saved, and no model is called.
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/priority-intelligence/resolve]
 

@@ -447,6 +447,7 @@ let revoke ~account_id ~device_id () =
 module Client_versions = Devices_client_versions
 module Deployment_groups = Devices_deployment_groups
 module Emergency_disconnect = Devices_emergency_disconnect
+module Hostnames = Devices_hostnames
 module Ip_profiles = Devices_ip_profiles
 module Networks = Devices_networks
 module Override_codes = Devices_override_codes

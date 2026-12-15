@@ -1083,6 +1083,7 @@ end
 module Get_result_records_item = struct
   type t = {
     html : string option;
+    id : int;
     json : Get_result_records_item_json.t option;
     markdown : string option;
     metadata : Get_result_records_item_metadata.t option;
@@ -1093,11 +1094,13 @@ module Get_result_records_item = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Get_result_records_item"
-      (fun html json markdown metadata outcome status url ->
-        { html; json; markdown; metadata; outcome; status; url })
+      (fun html id json markdown metadata outcome status url ->
+        { html; id; json; markdown; metadata; outcome; status; url })
     |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.html)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "json" (Jsont.option Get_result_records_item_json.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json)
@@ -1118,8 +1121,8 @@ module Get_result_records_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?html ?json ?markdown ?metadata ?outcome ~status ~url () =
-    { html; json; markdown; metadata; outcome; status; url }
+  let make ?html ~id ?json ?markdown ?metadata ?outcome ~status ~url () =
+    { html; id; json; markdown; metadata; outcome; status; url }
 end
 
 module Get_result_robots_item_state = struct
@@ -1352,3 +1355,7 @@ let delete ~account_id ~job_id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Records = Crawl_records

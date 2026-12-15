@@ -140,6 +140,8 @@ Lists all BGP filter profiles for an account.
 
 {b Request:} [GET /accounts/{account_id}/magic/bgp/filter_profiles]
 
+{b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
+
 {b Plans:} enterprise.
 
 @param account_id Identifier *)
@@ -155,6 +157,8 @@ Creates a new BGP filter profile for an account.
 
 {b Request:} [POST /accounts/{account_id}/magic/bgp/filter_profiles]
 
+{b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic Transit Write.
+
 {b Plans:} enterprise.
 
 @param account_id Identifier *)
@@ -169,6 +173,8 @@ val get :
 Gets a specific BGP filter profile for an account.
 
 {b Request:} [GET /accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic WAN Read, Magic Transit Read, Magic Transit Write.
 
 {b Plans:} enterprise.
 
@@ -188,6 +194,8 @@ Updates a BGP filter profile. Omitted properties are left unchanged. To clear an
 
 {b Request:} [PUT /accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic Transit Write.
+
 {b Plans:} enterprise.
 
 @param account_id Identifier
@@ -204,6 +212,8 @@ val delete :
 Deletes a BGP filter profile.
 
 {b Request:} [DELETE /accounts/{account_id}/magic/bgp/filter_profiles/{profile_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Magic WAN Write, Magic Transit Write.
 
 {b Plans:} enterprise.
 

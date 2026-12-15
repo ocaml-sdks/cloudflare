@@ -21,34 +21,6 @@ module Config_src : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
-  type t = {
-    config_src : Config_src.t option;
-        (** Indicates if this is a locally or remotely configured tunnel. If [local], manage the tunnel using a YAML file on the origin machine. If [cloudflare], manage the tunnel on the Zero Trust dashboard.
-
-Example: [cloudflare]. *)
-    name : string;  (** A user-friendly name for a tunnel.
-
-Example: [blog]. *)
-    tunnel_secret : string option;
-        (** Sets the password required to run a locally-managed tunnel. Must be at least 32 bytes and encoded as a base64 string.
-
-Example: [AQIDBAUGBwgBAgMEBQYHCAECAwQFBgcIAQIDBAUGBwg=]. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?config_src:Config_src.t ->
-    name:string ->
-    ?tunnel_secret:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Type of the [connections] member of {!Cfd_tunnel.t}. *)
 module Schemas_connection : sig
   type t = {
@@ -227,6 +199,34 @@ Example: [cfd_tunnel]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Request body of {!val-create}. *)
+module Create_body : sig
+  type t = {
+    config_src : Config_src.t option;
+        (** Indicates if this is a locally or remotely configured tunnel. If [local], manage the tunnel using a YAML file on the origin machine. If [cloudflare], manage the tunnel on the Zero Trust dashboard.
+
+Example: [cloudflare]. *)
+    name : string;  (** A user-friendly name for a tunnel.
+
+Example: [blog]. *)
+    tunnel_secret : string option;
+        (** Sets the password required to run a locally-managed tunnel. Must be at least 32 bytes and encoded as a base64 string.
+
+Example: [AQIDBAUGBwgBAgMEBQYHCAECAwQFBgcIAQIDBAUGBwg=]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?config_src:Config_src.t ->
+    name:string ->
+    ?tunnel_secret:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Request body of {!val-edit}. *)
 module Edit_body : sig
   type t = {
@@ -316,8 +316,8 @@ Example: [cfd_tunnel]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** An item of the response of {!val-list}. *)
-module List_item : sig
+(** An item of the response of {!val-list_all}. *)
+module List_all_item : sig
   type t =
     | Cfd_tunnel of Cfd_tunnel.t
         (** A Cloudflare Tunnel that connects your origin to Cloudflare's edge. *)
@@ -332,6 +332,45 @@ end
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val list :
+  account_id:string ->
+  ?name:string ->
+  ?is_deleted:bool ->
+  ?existed_at:string ->
+  ?uuid:string ->
+  ?was_active_at:Ptime.t ->
+  ?was_inactive_at:Ptime.t ->
+  ?include_prefix:string ->
+  ?exclude_prefix:string ->
+  ?status:Status.t ->
+  ?per_page:float ->
+  ?page:float ->
+  unit ->
+  Cfd_tunnel.t Cloudflare_runtime.page Cloudflare_runtime.op
+(** List Cloudflare Tunnels.
+
+Lists and filters Cloudflare Tunnels in an account.
+
+{b Request:} [GET /accounts/{account_id}/cfd_tunnel]
+
+{b Accepted API token permissions} (at least one required){b :} Connectivity Directory Read, Connectivity Directory Bind, Connectivity Directory Admin, Cloudflare One Connectors Write, Cloudflare One Connectors Read, Cloudflare One Connector: cloudflared Write, Cloudflare One Connector: cloudflared Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+
+@param account_id Cloudflare account ID
+
+@param name A user-friendly name for a tunnel.
+
+@param is_deleted If [true], only include deleted tunnels. If [false], exclude deleted tunnels. If empty, all tunnels will be included.
+
+@param existed_at If provided, include only resources that were created (and not deleted) before this time. URL encoded.
+
+@param uuid UUID of the tunnel.
+
+@param status The status of the tunnel. Valid values are [inactive] (tunnel has never been run), [degraded] (tunnel is active and able to serve traffic but in an unhealthy state), [healthy] (tunnel is active and able to serve traffic), or [down] (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
+
+@param per_page Number of results to display.
+
+@param page Page number of paginated results. *)
 
 val create :
   account_id:string ->
@@ -400,7 +439,7 @@ Permanently deletes a Cloudflare Tunnel from an account. The tunnel must have no
 
 @param tunnel_id UUID of the tunnel. *)
 
-val list :
+val list_all :
   account_id:string ->
   ?name:string ->
   ?is_deleted:bool ->
@@ -415,7 +454,7 @@ val list :
   ?per_page:float ->
   ?page:float ->
   unit ->
-  List_item.t Cloudflare_runtime.page Cloudflare_runtime.op
+  List_all_item.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List All Tunnels.
 
 Lists and filters all types of Tunnels in an account.
@@ -447,6 +486,5 @@ Lists and filters all types of Tunnels in an account.
 module Config = Config
 module Connections = Connections
 module Connectors = Connectors
-module Hostnames = Hostnames
 module Management_token = Management_token
 module Token = Token

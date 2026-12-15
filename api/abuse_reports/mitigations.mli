@@ -11,6 +11,7 @@ module Mitigated_entity_type : sig
     | Account
     | Zone
     | Domain
+    | Workers_script
     | Custom_expression
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -113,7 +114,7 @@ module List_sort : sig
   (** JSON codec. *)
 end
 
-(** Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. A "content_removed" appeal takes an optional explanation instead and is accepted only while the report is in its Notice and Takedown notice period ([has_pending_notice] on the eligibility response). Reports that allow a single appeal ([max_appeals] of 1) never have a notice period and accept it whenever [appealable] is true. *)
+(** Submit an appeal for a report. Provide either a list of mitigations to appeal, or an appeal type with its supporting details, but not both. When type is "counter_notice", the counter-notice details are required. "content_removed" and "misclassified" take an optional explanation instead. On DMCA and Trademark reports, "content_removed" is accepted only while the report is in its Notice and Takedown notice period ([has_pending_notice] on the eligibility response). Reports that allow a single appeal ([max_appeals] of 1) never have a notice period and accept it whenever [appealable] is true. Other report types accept "content_removed" whenever [appealable] is true. "misclassified" is not accepted on DMCA and Trademark reports, or on a report that was a DMCA report, and "counter_notice" is accepted only on DMCA and Trademark reports. [allowed_types] on the eligibility response lists the types the report accepts. *)
 module Mitigation_appeal_request : sig
   type t = Jsont.json
   (** Not typed by these bindings: one of [object]. *)
@@ -179,7 +180,7 @@ Request a review of mitigations applied because of an abuse report, or submit a 
 
 {ul
 {- To request a review of specific mitigations, send [appeals] with the mitigation IDs and reasons. Repeating a request for a mitigation with an unresolved appeal is idempotent and returns that mitigation in the in-review state.}
-{- To submit a report-level appeal, send [type] and, for a [counter_notice], the counter-notice details in [data]. Report-level appeals are currently available only for DMCA (copyright) reports.}}
+{- To submit a report-level appeal, send [type] and, for a [counter_notice], the counter-notice details in [data]. Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled.}}
 
 {b Request:} [POST /accounts/{account_id}/abuse-reports/{report_id}/mitigations/appeal]
 

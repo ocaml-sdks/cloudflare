@@ -63,4 +63,6 @@ List all leases owned by the account.
 
 {b Request:} [GET /accounts/{account_id}/addressing/leases]
 
+{b Accepted API token permissions} (at least one required){b :} Magic Transit Read, Magic Transit Write.
+
 @param account_id Identifier of a Cloudflare account. *)

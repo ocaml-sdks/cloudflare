@@ -153,6 +153,8 @@ Returns the account's default Cloudflare Source subnet for the given address fam
 
 {b Request:} [GET /accounts/{account_id}/zerotrust/subnets/cloudflare_source/{address_family}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloudflare One Networks Write, Cloudflare One Networks Read.
+
 @param account_id Cloudflare account ID
 
 @param address_family IP address family, either [v4] (IPv4) or [v6] (IPv6) *)

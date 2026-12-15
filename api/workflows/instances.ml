@@ -43,6 +43,58 @@ module List_status = struct
     Jsont.map ~kind:"List_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module List_item_trigger_event_source_value = struct
+  type t =
+    | String of string
+    | Number of float
+    | Bool of bool
+    | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"List_item_trigger_event_source_value" ~dec ~enc Jsont.json
+end
+
+module List_item_trigger_event = struct
+  type t = {
+    source :
+      List_item_trigger_event_source_value.t Cloudflare_runtime.String_map.t;
+    type_ : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_item_trigger_event" (fun source type_ ->
+        { source; type_ })
+    |> Jsont.Object.mem "source"
+         (Cloudflare_runtime.lenient Cloudflare_runtime.String_map.empty
+            (Jsont.Object.as_string_map
+               List_item_trigger_event_source_value.jsont))
+         ~dec_absent:Cloudflare_runtime.String_map.empty
+         ~enc:(fun (r : t) -> r.source)
+    |> Jsont.Object.mem "type" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~source ~type_ () = { source; type_ }
+end
+
 module List_item_trigger_source = struct
   type t = Unknown | Api | Binding | Event | Cron | Other of string
 
@@ -67,6 +119,25 @@ module List_item_trigger_source = struct
       Jsont.string
 end
 
+module List_item_trigger = struct
+  type t = {
+    event : List_item_trigger_event.t option;
+    source : List_item_trigger_source.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"List_item_trigger" (fun event source ->
+        { event; source })
+    |> Jsont.Object.mem "event" (Jsont.option List_item_trigger_event.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.event)
+    |> Jsont.Object.mem "source" List_item_trigger_source.jsont
+         ~enc:(fun (r : t) -> r.source)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?event ~source () = { event; source }
+end
+
 module List_item = struct
   type t = {
     created_on : Ptime.t option;
@@ -75,6 +146,7 @@ module List_item = struct
     modified_on : Ptime.t option;
     started_on : Ptime.t option;
     status : List_status.t;
+    trigger : List_item_trigger.t option;
     trigger_source : List_item_trigger_source.t option;
     version_id : string;
     workflow_id : string;
@@ -89,6 +161,7 @@ module List_item = struct
         modified_on
         started_on
         status
+        trigger
         trigger_source
         version_id
         workflow_id
@@ -100,6 +173,7 @@ module List_item = struct
           modified_on;
           started_on;
           status;
+          trigger;
           trigger_source;
           version_id;
           workflow_id;
@@ -124,6 +198,9 @@ module List_item = struct
          ~enc:(fun (r : t) -> r.started_on)
     |> Jsont.Object.mem "status" List_status.jsont ~enc:(fun (r : t) ->
         r.status)
+    |> Jsont.Object.mem "trigger" (Jsont.option List_item_trigger.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.trigger)
     |> Jsont.Object.mem "trigger_source"
          (Jsont.option List_item_trigger_source.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -136,7 +213,7 @@ module List_item = struct
          ~enc:(fun (r : t) -> r.workflow_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_on ?ended_on ~id ?modified_on ?started_on ~status
+  let make ?created_on ?ended_on ~id ?modified_on ?started_on ~status ?trigger
       ?trigger_source ~version_id ~workflow_id () =
     {
       created_on;
@@ -145,6 +222,7 @@ module List_item = struct
       modified_on;
       started_on;
       status;
+      trigger;
       trigger_source;
       version_id;
       workflow_id;
@@ -845,18 +923,6 @@ module Get_result_steps_item = struct
     Jsont.map ~kind:"Get_result_steps_item" ~dec ~enc Jsont.json
 end
 
-module Get_result_trigger = struct
-  type t = { source : List_item_trigger_source.t }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Get_result_trigger" (fun source -> { source })
-    |> Jsont.Object.mem "source" List_item_trigger_source.jsont
-         ~enc:(fun (r : t) -> r.source)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ~source () = { source }
-end
-
 module Get_result = struct
   type t = {
     end_ : Ptime.t option;
@@ -871,7 +937,7 @@ module Get_result = struct
     step_count : int64;
     steps : Get_result_steps_item.t list;
     success : bool option;
-    trigger : Get_result_trigger.t;
+    trigger : List_item_trigger.t;
     version_id : string;
   }
 
@@ -943,7 +1009,7 @@ module Get_result = struct
          ~enc:(fun (r : t) -> r.steps)
     |> Jsont.Object.mem "success" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.success)
-    |> Jsont.Object.mem "trigger" Get_result_trigger.jsont ~enc:(fun (r : t) ->
+    |> Jsont.Object.mem "trigger" List_item_trigger.jsont ~enc:(fun (r : t) ->
         r.trigger)
     |> Jsont.Object.mem "versionId" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.version_id)

@@ -80,6 +80,10 @@ module Account : sig
       Account_enterprise_provisioning_status.t option;
     id : string;
     name : string option;
+    parent_organization_id : string option;
+        (** ID of the organization the account is directly attached to. Not included in the LegacyAccount representation.
+
+Example: [a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8]. *)
     provisioning_mode : string option;
     settings : Account_settings.t;
     tags : string Cloudflare_runtime.String_map.t option;
@@ -95,6 +99,7 @@ module Account : sig
     ?enterprise_provisioning_status:Account_enterprise_provisioning_status.t ->
     id:string ->
     ?name:string ->
+    ?parent_organization_id:string ->
     ?provisioning_mode:string ->
     settings:Account_settings.t ->
     ?tags:string Cloudflare_runtime.String_map.t ->
@@ -214,6 +219,7 @@ val list :
   ?direction:List_direction.t ->
   ?include_tags:bool ->
   ?include_total:bool ->
+  ?include_descendants:bool ->
   ?page_token:string ->
   ?page_size:int ->
   ?accept:string ->
@@ -221,7 +227,7 @@ val list :
   List_item.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List organization accounts.
 
-Retrieve the accounts immediately attached to a specific organization. Accounts attached to sub-organizations are not included. Use [page_token] and [page_size] for cursor pagination. The default response uses Account fields; [Accept: application/json; legacy=true] requests the LegacyAccount representation.
+Retrieve the accounts attached to a specific organization. By default only accounts immediately attached to the organization are returned and accounts attached to sub-organizations are not included. Set [include_descendants=true] to also return the accounts attached to every sub-organization below it, at any depth. Each account carries [parent_organization_id]. Use [page_token] and [page_size] for cursor pagination. The default response uses Account fields; [Accept: application/json; legacy=true] requests the LegacyAccount representation.
 
 {b Request:} [GET /organizations/{organization_id}/accounts]
 
@@ -254,6 +260,8 @@ Retrieve the accounts immediately attached to a specific organization. Accounts 
 @param include_tags Include Account tags from the resource tag mirror. Omit this parameter to preserve the existing Account response shape.
 
 @param include_total Whether to calculate and return the exact result_info.total_size for cursor pagination. Defaults to true. When false, total_size is omitted. page_size and include_total may change between pages; next_page_token remains the authoritative continuation signal.
+
+@param include_descendants When true, returns the accounts attached to the organization and to every sub-organization below it, at any depth. Use [parent_organization_id] on each account to see where it is attached. Only active sub-organizations contribute accounts: the accounts attached directly to a deleted sub-organization are omitted, even with [status=deleted], but active sub-organizations below it are still included. Page tokens from a subtree listing ([true]) cannot be used in a direct listing ([false] or omitted), or the reverse. Does not apply to [GET /tenants/{tenant_id}/accounts]. Defaults to false.
 
 @param page_token An opaque token returned from the last list response that when provided will retrieve the next page.
 

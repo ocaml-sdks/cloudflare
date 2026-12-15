@@ -20,7 +20,7 @@ Example: [Ycig/Zr/pZmklmFUN99nr+taURlYItL91g+NcHGYpB8=]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-get}, {!val-update} and {!val-delete}. *)
+(** Type of the [account_or_zone] parameter of {!val-get}, {!val-replace} and {!val-delete}. *)
 module Account_or_zone : sig
   type t =
     | Accounts
@@ -58,7 +58,7 @@ Fetches the public key that payload logging uses to encrypt matched payloads for
 
 @param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
-val update :
+val replace :
   account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   body:Payload_logging_key.t ->

@@ -2,47 +2,6 @@
 
 [@@@warning "-30"]
 
-module Observability_agents = struct
-  type t = {
-    enabled : bool option;
-    head_sampling_rate : float option;
-    persist : bool option;
-  }
-
-  let jsont =
-    Jsont.Object.map ~kind:"Observability_agents"
-      (fun enabled head_sampling_rate persist ->
-        { enabled; head_sampling_rate; persist })
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "head_sampling_rate" (Jsont.option Jsont.number)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.head_sampling_rate)
-    |> Jsont.Object.mem "persist" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.persist)
-    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
-
-  let make ?enabled ?head_sampling_rate ?persist () =
-    { enabled; head_sampling_rate; persist }
-
-  type patch = Jsont.json
-
-  let patch_jsont = Jsont.json
-
-  let patch ?enabled ?head_sampling_rate ?persist () =
-    Cloudflare_runtime.Patch.make
-      [
-        Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
-        Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
-          head_sampling_rate;
-        Cloudflare_runtime.Patch.value "persist" Jsont.bool persist;
-      ]
-
-  let patch_of ?before after = Cloudflare_runtime.Patch.diff jsont ?before after
-end
-
 module Observability_issues = struct
   type t = { enabled : bool option }
 
@@ -213,7 +172,6 @@ end
 
 module Worker_observability = struct
   type t = {
-    agents : Observability_agents.t option option;
     enabled : bool option;
     head_sampling_rate : float option;
     issues : Observability_issues.t option option;
@@ -224,17 +182,8 @@ module Worker_observability = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Worker_observability"
-      (fun
-        agents
-        enabled
-        head_sampling_rate
-        issues
-        logs
-        redact_query_string
-        traces
-      ->
+      (fun enabled head_sampling_rate issues logs redact_query_string traces ->
         {
-          agents;
           enabled;
           head_sampling_rate;
           issues;
@@ -242,10 +191,6 @@ module Worker_observability = struct
           redact_query_string;
           traces;
         })
-    |> Jsont.Object.mem "agents"
-         (Cloudflare_runtime.nullable Observability_agents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
@@ -267,10 +212,9 @@ module Worker_observability = struct
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?agents ?enabled ?head_sampling_rate ?issues ?logs
-      ?redact_query_string ?traces () =
+  let make ?enabled ?head_sampling_rate ?issues ?logs ?redact_query_string
+      ?traces () =
     {
-      agents = Stdlib.Option.map Stdlib.Option.some agents;
       enabled;
       head_sampling_rate;
       issues = Stdlib.Option.map Stdlib.Option.some issues;
@@ -283,12 +227,10 @@ module Worker_observability = struct
 
   let patch_jsont = Jsont.json
 
-  let patch ?agents ?enabled ?head_sampling_rate ?issues ?logs
-      ?redact_query_string ?traces () =
+  let patch ?enabled ?head_sampling_rate ?issues ?logs ?redact_query_string
+      ?traces () =
     Cloudflare_runtime.Patch.make
       [
-        Cloudflare_runtime.Patch.value "agents" Observability_agents.patch_jsont
-          agents;
         Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
         Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
           head_sampling_rate;
@@ -380,7 +322,6 @@ end
 
 module Observability = struct
   type t = {
-    agents : Observability_agents.t option option;
     enabled : bool option;
     head_sampling_rate : float option;
     issues : Observability_issues.t option option;
@@ -391,17 +332,8 @@ module Observability = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Observability"
-      (fun
-        agents
-        enabled
-        head_sampling_rate
-        issues
-        logs
-        redact_query_string
-        traces
-      ->
+      (fun enabled head_sampling_rate issues logs redact_query_string traces ->
         {
-          agents;
           enabled;
           head_sampling_rate;
           issues;
@@ -409,10 +341,6 @@ module Observability = struct
           redact_query_string;
           traces;
         })
-    |> Jsont.Object.mem "agents"
-         (Cloudflare_runtime.nullable Observability_agents.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.agents)
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
@@ -434,10 +362,9 @@ module Observability = struct
          ~enc:(fun (r : t) -> r.traces)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?agents ?enabled ?head_sampling_rate ?issues ?logs
-      ?redact_query_string ?traces () =
+  let make ?enabled ?head_sampling_rate ?issues ?logs ?redact_query_string
+      ?traces () =
     {
-      agents = Stdlib.Option.map Stdlib.Option.some agents;
       enabled;
       head_sampling_rate;
       issues = Stdlib.Option.map Stdlib.Option.some issues;
@@ -450,12 +377,10 @@ module Observability = struct
 
   let patch_jsont = Jsont.json
 
-  let patch ?agents ?enabled ?head_sampling_rate ?issues ?logs
-      ?redact_query_string ?traces () =
+  let patch ?enabled ?head_sampling_rate ?issues ?logs ?redact_query_string
+      ?traces () =
     Cloudflare_runtime.Patch.make
       [
-        Cloudflare_runtime.Patch.value "agents" Observability_agents.patch_jsont
-          agents;
         Cloudflare_runtime.Patch.value "enabled" Jsont.bool enabled;
         Cloudflare_runtime.Patch.value "head_sampling_rate" Jsont.number
           head_sampling_rate;

@@ -374,6 +374,8 @@ module Flag : sig
         (** Unique identifier for the flag within an app. Used in all evaluation and SDK calls. *)
     metadata : Flag_metadata_value.t Cloudflare_runtime.String_map.t option;
         (** Key-value metadata associated with the flag. Returned only when the flag has metadata. *)
+    public : bool;
+        (** Whether the flag can be evaluated without credentials. *)
     rules : Rule.t list;
         (** Targeting rules evaluated in ascending [priority]; the first matching rule wins. An empty array means the flag always serves [default_variation]. *)
     type_ : Flag_type.t;
@@ -393,6 +395,7 @@ module Flag : sig
     enabled:bool ->
     key:string ->
     ?metadata:Flag_metadata_value.t Cloudflare_runtime.String_map.t ->
+    public:bool ->
     rules:Rule.t list ->
     type_:Flag_type.t ->
     ?updated_at:string ->
@@ -440,6 +443,8 @@ module Create_body : sig
         (** Key-value metadata associated with the flag. [null] or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
+    public : bool option;
+        (** When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the [/public/evaluate] and [/public/ofrep] routes. The regular [/evaluate] routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it). *)
     rules : Rule.t list;
         (** Targeting rules evaluated in ascending [priority]; the first matching rule wins. An empty array means the flag always serves [default_variation]. *)
     type_ : Create_body_type.t option;
@@ -459,6 +464,7 @@ module Create_body : sig
     enabled:bool ->
     key:string ->
     ?metadata:Flag_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?public:bool ->
     rules:Rule.t list ->
     ?type_:Create_body_type.t ->
     variations:Json_value.t Cloudflare_runtime.String_map.t ->
@@ -486,6 +492,8 @@ module Patch_body : sig
         (** Key-value metadata associated with the flag. [null] or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
 
 [Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with metadata = Some None }]. *)
+    public : bool option;
+        (** When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the [/public/evaluate] and [/public/ofrep] routes. The regular [/evaluate] routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it). *)
   }
 
   val jsont : t Jsont.t
@@ -496,6 +504,7 @@ module Patch_body : sig
     ?description:string ->
     ?enabled:bool ->
     ?metadata:Flag_metadata_value.t Cloudflare_runtime.String_map.t ->
+    ?public:bool ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -569,7 +578,7 @@ val create :
   Flag.t Cloudflare_runtime.op
 (** Create flag.
 
-Creates a flag. Returns 409 if the key already exists. [type] is always inferred from variation values; legacy request-side values are ignored. Optional [metadata] can be attached at creation.
+Creates a flag. Returns 409 if the key already exists. [type] is always inferred from variation values; legacy request-side values are ignored. Optional [metadata] can be attached at creation, and [public: true] lets anyone evaluate the flag without credentials, on the [/public/evaluate] and [/public/ofrep] routes only.
 
 {b Request:} [POST /accounts/{account_id}/flagship/apps/{app_id}/flags]
 
@@ -635,7 +644,7 @@ val patch :
   Flag.t Cloudflare_runtime.op
 (** Partially update flag.
 
-Applies a partial update to lightweight flag fields: [enabled], [description], [metadata], and [default_variation]. Only fields present in the request body are modified; omitted fields are preserved. [metadata: null] or an empty object clears metadata. [default_variation] must exist in the current [variations]. Structural changes to [variations] and [rules] use PUT. A changelog entry is appended when the flag content actually changes.
+Applies a partial update to lightweight flag fields: [enabled], [public], [description], [metadata], and [default_variation]. Only fields present in the request body are modified; omitted fields are preserved. [metadata: null] or an empty object clears metadata. [default_variation] must exist in the current [variations]. Structural changes to [variations] and [rules] use PUT. A changelog entry is appended when the flag content actually changes.
 
 {b Request:} [PATCH /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}]
 

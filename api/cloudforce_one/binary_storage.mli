@@ -60,7 +60,7 @@ Uploads a binary file to Cloudforce One's binary database for malware analysis a
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/binary]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write.
 
 @param account_id Account ID.
 

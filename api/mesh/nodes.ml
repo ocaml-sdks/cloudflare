@@ -406,4 +406,5 @@ let failover ~account_id ~tunnel_id ~body () =
 module Configurations = Nodes_configurations
 module Connections = Nodes_connections
 module Connectors = Nodes_connectors
+module Hostnames = Nodes_hostnames
 module Token = Nodes_token

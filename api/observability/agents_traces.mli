@@ -232,6 +232,9 @@ module Telemetry_event_workers_1_event_type : sig
     | Jsrpc
     | Websocket
     | Workflow
+    | Connect
+    | Custom
+    | Hibernate
     | Unknown
     | Other of string
         (** A value that was not known when these bindings were generated. *)
@@ -414,6 +417,20 @@ module Telemetry_event_workers : sig
   (** JSON codec. *)
 end
 
+(** Type of the [links] member of {!Telemetry_event.t}. *)
+module Span_link : sig
+  type t = {
+    span_id : string;  (** Span ID of the linked span. *)
+    trace_id : string;  (** Trace ID of the linked span. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : span_id:string -> trace_id:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Raw log payload. May be a string or a structured object depending on how the log was emitted. *)
 module Telemetry_event_source : sig
   type t =
@@ -436,6 +453,8 @@ module Telemetry_event : sig
         (** Cloudflare Workers event information that enriches your logs for identifying and debugging issues. *)
     dataset : string;
         (** The dataset this event belongs to (e.g. cloudflare-workers). *)
+    links : Span_link.t list option;
+        (** Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail. *)
     source : Telemetry_event_source.t;
         (** Raw log payload. May be a string or a structured object depending on how the log was emitted. *)
     timestamp : int;  (** Event timestamp as a Unix epoch in milliseconds. *)
@@ -449,6 +468,7 @@ module Telemetry_event : sig
     metadata:Telemetry_event_metadata.t ->
     ?workers:Telemetry_event_workers.t ->
     dataset:string ->
+    ?links:Span_link.t list ->
     source:Telemetry_event_source.t ->
     timestamp:int ->
     unit ->

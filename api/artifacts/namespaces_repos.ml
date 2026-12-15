@@ -374,6 +374,71 @@ end
 
 module Import_result = Create_result
 
+module Shallow_fork_body_source = struct
+  type t = { name : string; namespace : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Shallow_fork_body_source" (fun name namespace ->
+        { name; namespace })
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "namespace" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.namespace)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~namespace () = { name; namespace }
+end
+
+module Shallow_fork_body = struct
+  type t = {
+    commit : string;
+    message : string option;
+    source : Shallow_fork_body_source.t;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Shallow_fork_body" (fun commit message source ->
+        { commit; message; source })
+    |> Jsont.Object.mem "commit" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.commit)
+    |> Jsont.Object.mem "message" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.message)
+    |> Jsont.Object.mem "source" Shallow_fork_body_source.jsont
+         ~enc:(fun (r : t) -> r.source)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~commit ?message ~source () = { commit; message; source }
+end
+
+module Shallow_fork_result = struct
+  type t = {
+    head : string;
+    objects : int64;
+    source_commit : string;
+    tree : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Shallow_fork_result"
+      (fun head objects source_commit tree ->
+        { head; objects; source_commit; tree })
+    |> Jsont.Object.mem "head" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.head)
+    |> Jsont.Object.mem "objects"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.objects)
+    |> Jsont.Object.mem "source_commit"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.source_commit)
+    |> Jsont.Object.mem "tree" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.tree)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~head ~objects ~source_commit ~tree () =
+    { head; objects; source_commit; tree }
+end
+
 let list ~account_id ~namespace ?limit ?cursor ?search ?sort ?direction () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -495,6 +560,25 @@ let import ~account_id ~namespace ~name ~body () =
          (Cloudflare_runtime.result_jsont Import_result.jsont))
     ()
 
+let shallow_fork ~account_id ~namespace ~name ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/artifacts/namespaces/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id namespace);
+           "/repos/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id name);
+           "/shallow-fork";
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Shallow_fork_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Shallow_fork_result.jsont))
+    ()
+
 (** {1 Subgroups} *)
 
 module Blobs = Namespaces_repos_blobs
@@ -502,5 +586,6 @@ module Commits = Namespaces_repos_commits
 module Files = Namespaces_repos_files
 module Logs = Namespaces_repos_logs
 module Raw = Namespaces_repos_raw
+module Refs = Namespaces_repos_refs
 module Tokens = Namespaces_repos_tokens
 module Trees = Namespaces_repos_trees

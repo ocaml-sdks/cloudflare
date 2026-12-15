@@ -377,7 +377,7 @@ List the applications available to an account, both the applications Cloudflare 
 
 Results are paginated. Page with [cursor] so that applications added or removed between requests do not make other results repeat or go missing; [offset] paging can repeat or miss results when the list changes between requests. Use [filter] and [search] to narrow the list, [order_by] to sort it, and [fields] to reduce each result to only the properties you need. Use [lookup] to find complete application names mentioned in a rule sentence, ignoring case. Lookup does not correct misspellings. It ranks matches by relevance and uses the same filters, fields, and pagination as listing. [lookup] cannot be combined with [search].
 
-Invalid UTF-8 or a NUL character (U+0000) in any query parameter name or value returns [400].
+Invalid UTF-8 or a NUL character (U+0000) in any query parameter name or value returns [400], and so does a query string that does not parse, such as an unencoded [;] or a [%] not followed by two hex digits.
 
 The authenticated principal must have access to the account identified by [account_id].
 
@@ -399,7 +399,8 @@ The authenticated principal must have access to the account identified by [accou
 {- [category_id]: category ID (for example, [category_id:12]).}
 {- [category_name]: category name (for example, [category_name:HR]).}
 {- [supported]: supported Cloudflare product. Values: [GATEWAY], [ACCESS], [CASB].}
-{- [review_status]: account-specific Gateway review status. Values: [approved], [unapproved], [in_review], [unreviewed].}}
+{- [review_status]: account-specific Gateway review status. Values: [approved], [unapproved], [in_review], [unreviewed].}
+{- [tag]: a tag the account set on the application. [tag:vc] matches the key-only tag [vc], and [tag:env=prod] matches the key [env] with exactly the value [prod]. The key ends at the first [=], and matching is case-sensitive. Repeat [tag] to require several tags: an application must carry all of them. At most 25 [tag] filters. Available only to accounts with application tags enabled; for other accounts [tag] is an unknown key. The API gateway refuses a request URL longer than about 25 KB with [431], so many long [tag] filters may not fit in one request.}}
 
 @param limit Number of results to return. Defaults to 25; values are clamped to 1–250.
 
@@ -452,7 +453,7 @@ Find complete application names mentioned in a rule sentence, ignoring case. Loo
 
 This endpoint takes the rule sentence in the request body, so the text stays out of URLs and request logs. Use it instead of the [lookup] query parameter on the list endpoint when the text may contain sensitive content.
 
-[fields], [limit], and [filter] work the same way as on the list endpoint and are passed as query parameters. Results are not paged: [offset], [cursor], [order_by], [search], and [lookup] query parameters return [400]. Unknown request body properties also return [400]. Invalid UTF-8 or a NUL character (U+0000) in any query parameter name or value returns [400].
+[fields], [limit], and [filter] work the same way as on the list endpoint and are passed as query parameters. Results are not paged: [offset], [cursor], [order_by], [search], and [lookup] query parameters return [400]. Unknown request body properties also return [400]. Invalid UTF-8 or a NUL character (U+0000) in any query parameter name or value returns [400], and so does a query string that does not parse, such as an unencoded [;] or a [%] not followed by two hex digits.
 
 The authenticated principal must have access to the account identified by [account_id].
 

@@ -610,9 +610,87 @@ module Graph_result_graph_workflow_nodes_item_Step_sleep_until = struct
     { name; resolves; starts; timestamp }
 end
 
+module Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual =
+struct
+  type t = { key : string option }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual"
+      (fun key -> { key })
+    |> Jsont.Object.mem "key" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.key)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?key () = { key }
+end
+
+module Graph_result_graph_workflow_nodes_item_Step_runner_options_cache = struct
+  type case =
+    | Off
+    | Manual of
+        Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual
+        .t
+    | Auto
+    | Other of Jsont.json
+
+  type t = { mode : case }
+
+  let jsont =
+    let tagged = Cloudflare_runtime.Tagged.create ~name:"mode" in
+    let known = [ "off"; "manual"; "auto" ] in
+    let tag_compare = Stdlib.Option.compare Stdlib.String.compare in
+    let case_Off =
+      Jsont.Object.Case.map (Stdlib.Option.Some "off")
+        (Jsont.Object.map ~kind:"off" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Off)
+    in
+    let case_Manual =
+      Jsont.Object.Case.map (Stdlib.Option.Some "manual")
+        Graph_result_graph_workflow_nodes_item_Step_runner_options_cache_Manual
+        .jsont ~dec:(fun x -> Manual x)
+    in
+    let case_Auto =
+      Jsont.Object.Case.map (Stdlib.Option.Some "auto")
+        (Jsont.Object.map ~kind:"auto" ()
+        |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+        ~dec:(fun () -> Auto)
+    in
+    let case_other =
+      Jsont.Object.Case.map Stdlib.Option.None
+        (Jsont.Object.map Stdlib.Fun.id
+        |> Jsont.Object.keep_unknown Jsont.json_mems ~enc:Stdlib.Fun.id
+        |> Jsont.Object.finish)
+        ~dec:(fun j -> Other (Cloudflare_runtime.Tagged.other tagged j))
+    in
+    Jsont.Object.map
+      ~kind:"Graph_result_graph_workflow_nodes_item_Step_runner_options_cache"
+      (fun mode -> { mode })
+    |> Jsont.Object.case_mem "mode"
+         (Cloudflare_runtime.Tagged.opt_tag_jsont tagged ~known)
+         ~tag_compare
+         ~enc:(fun (r : t) -> r.mode)
+         ~enc_case:(function
+           | Off -> Jsont.Object.Case.value case_Off ()
+           | Manual x -> Jsont.Object.Case.value case_Manual x
+           | Auto -> Jsont.Object.Case.value case_Auto ()
+           | Other j ->
+               Jsont.Object.Case.value case_other
+                 (Cloudflare_runtime.Tagged.encode_other tagged j))
+         Jsont.Object.Case.
+           [ make case_Off; make case_Manual; make case_Auto; make case_other ]
+    |> Jsont.Object.finish
+
+  let make ~mode () = { mode }
+end
+
 module Graph_result_graph_workflow_nodes_item_Step_runner_options = struct
   type t = {
     allow_failure : bool option;
+    cache :
+      Graph_result_graph_workflow_nodes_item_Step_runner_options_cache.t option;
     command : string option;
     image : string option;
     instance_size : string option;
@@ -622,10 +700,16 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options = struct
   let jsont =
     Jsont.Object.map
       ~kind:"Graph_result_graph_workflow_nodes_item_Step_runner_options"
-      (fun allow_failure command image instance_size outputs ->
-        { allow_failure; command; image; instance_size; outputs })
+      (fun allow_failure cache command image instance_size outputs ->
+        { allow_failure; cache; command; image; instance_size; outputs })
     |> Jsont.Object.mem "allow_failure" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.allow_failure)
+    |> Jsont.Object.mem "cache"
+         (Jsont.option
+            Graph_result_graph_workflow_nodes_item_Step_runner_options_cache
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.cache)
     |> Jsont.Object.mem "command" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.command)
     |> Jsont.Object.mem "image" (Jsont.option Jsont.string)
@@ -638,8 +722,8 @@ module Graph_result_graph_workflow_nodes_item_Step_runner_options = struct
          ~enc:(fun (r : t) -> r.outputs)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allow_failure ?command ?image ?instance_size ~outputs () =
-    { allow_failure; command; image; instance_size; outputs }
+  let make ?allow_failure ?cache ?command ?image ?instance_size ~outputs () =
+    { allow_failure; cache; command; image; instance_size; outputs }
 end
 
 module Graph_result_graph_workflow_nodes_item_Step_runner = struct

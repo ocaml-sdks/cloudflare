@@ -245,7 +245,6 @@ Deletes a specific user for an account. This will also revoke any active seats a
 val revoke :
   account_or_zone:Revoke_account_or_zone.t ->
   account_or_zone_id:string ->
-  ?devices:bool ->
   body:Revoke_body.t ->
   unit ->
   bool Cloudflare_runtime.op
@@ -257,9 +256,7 @@ Revokes a user's access across all applications.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
-
-@param devices When set to [true], all devices associated with the user will be revoked. *)
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
 
 (** {1 Subgroups} *)
 

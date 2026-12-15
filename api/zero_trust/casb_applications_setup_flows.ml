@@ -284,6 +284,7 @@ module Setup_flow_step = struct
     is_required : bool option;
     is_used_in_create : bool;
     is_used_in_update : bool;
+    is_used_in_use_case_update : bool;
     parameters : string Cloudflare_runtime.String_map.t option;
     title : string option;
     type_ : Setup_flow_step_type.t;
@@ -299,6 +300,7 @@ module Setup_flow_step = struct
         is_required
         is_used_in_create
         is_used_in_update
+        is_used_in_use_case_update
         parameters
         title
         type_
@@ -311,6 +313,7 @@ module Setup_flow_step = struct
           is_required;
           is_used_in_create;
           is_used_in_update;
+          is_used_in_use_case_update;
           parameters;
           title;
           type_;
@@ -338,6 +341,9 @@ module Setup_flow_step = struct
     |> Jsont.Object.mem "is_used_in_update"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.is_used_in_update)
+    |> Jsont.Object.mem "is_used_in_use_case_update"
+         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.is_used_in_use_case_update)
     |> Jsont.Object.mem "parameters"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -350,7 +356,8 @@ module Setup_flow_step = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?component_id ?description ?dynamic_content ?form_fields ?is_required
-      ~is_used_in_create ~is_used_in_update ?parameters ?title ~type_ () =
+      ~is_used_in_create ~is_used_in_update ~is_used_in_use_case_update
+      ?parameters ?title ~type_ () =
     {
       component_id;
       description;
@@ -359,6 +366,7 @@ module Setup_flow_step = struct
       is_required;
       is_used_in_create;
       is_used_in_update;
+      is_used_in_use_case_update;
       parameters;
       title;
       type_;

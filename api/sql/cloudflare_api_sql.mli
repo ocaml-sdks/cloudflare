@@ -116,9 +116,21 @@ module Sql_query_request : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [statistics] member of {!Sql_query_response.t}. *)
+(** Execution statistics. All counters are zero for queries authorized through Worker script grants. *)
 module Sql_query_statistics : sig
   type t = {
+    abr_multiplier : float;
+        [@ocaml.doc
+          "Sampling interval of the ABR tier that answered the query on the \
+           ClickHouse backend \226\128\148 the thinning factor of the ladder \
+           table that was queried, not the effective ratio of original rows \
+           represented by the returned rows (compute that with [COUNT(*) / \
+           SUM(1/sampleInterval)]; see the SQL reference). [1] means full \
+           resolution \226\128\148 an unsampled dataset, a full-resolution \
+           tier, a cached response, or no tier reported. Weighted aggregates \
+           such as [COUNT(*)] are already resolution-stable and must not be \
+           divided by this value. Log Explorer responses have no [statistics] \
+           envelope."]
     bytes_read : int64;
         (** Number of source bytes read while executing the query. *)
     elapsed_ms : int64;  (** Backend execution time in milliseconds. *)
@@ -130,7 +142,12 @@ module Sql_query_statistics : sig
   (** JSON codec. *)
 
   val make :
-    bytes_read:int64 -> elapsed_ms:int64 -> rows_read:int64 -> unit -> t
+    abr_multiplier:float ->
+    bytes_read:int64 ->
+    elapsed_ms:int64 ->
+    rows_read:int64 ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -141,6 +158,7 @@ module Sql_query_response : sig
         (** Query result rows keyed by the selected column names. *)
     rows : int64;  (** Number of rows in [data]. *)
     statistics : Sql_query_statistics.t;
+        (** Execution statistics. All counters are zero for queries authorized through Worker script grants. *)
   }
 
   val jsont : t Jsont.t
@@ -175,6 +193,7 @@ module Click_house_json_query_response : sig
     rows_before_limit_at_least : int64;
         (** ClickHouse pre-limit count, or rows when unavailable. *)
     statistics : Sql_query_statistics.t;
+        (** Execution statistics. All counters are zero for queries authorized through Worker script grants. *)
   }
 
   val jsont : t Jsont.t
@@ -315,7 +334,6 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
 module Introspection_sampling : sig
   type t =
     | Unsampled
@@ -331,12 +349,32 @@ module Introspection_sampling : sig
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
+[@@ocaml.doc
+  "Whether the dataset is sampled. [unsampled] means every row is recorded. \
+   [adaptive] means Adaptive Bit Rate (ABR) sampling is applied: each stored \
+   row represents one or more original events. Aggregates that count, total, \
+   or average values ([COUNT(*)], [countIf], [SUM], [AVG], [topK]) apply the \
+   stored sample weight automatically. Do not weight them again by aggregating \
+   the weight column itself (usually [sampleInterval]): for example, \
+   [SUM(sampleInterval)] applies the weight twice and over-counts. Functions \
+   with an explicit weight argument ([quantileWeighted], [topKWeighted]) use \
+   the weight the caller passes."]
 
 (** Row-per-event analytics dataset. Aggregations describe the cumulative effect of those events. *)
 module Introspection_dataset_kind_events : sig
   type t = {
     sampling : Introspection_sampling.t;
-        (** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
+        [@ocaml.doc
+          "Whether the dataset is sampled. [unsampled] means every row is \
+           recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is \
+           applied: each stored row represents one or more original events. \
+           Aggregates that count, total, or average values ([COUNT(*)], \
+           [countIf], [SUM], [AVG], [topK]) apply the stored sample weight \
+           automatically. Do not weight them again by aggregating the weight \
+           column itself (usually [sampleInterval]): for example, \
+           [SUM(sampleInterval)] applies the weight twice and over-counts. \
+           Functions with an explicit weight argument ([quantileWeighted], \
+           [topKWeighted]) use the weight the caller passes."]
   }
 
   val jsont : t Jsont.t
@@ -350,7 +388,17 @@ end
 module Introspection_dataset_kind_logs : sig
   type t = {
     sampling : Introspection_sampling.t;
-        (** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
+        [@ocaml.doc
+          "Whether the dataset is sampled. [unsampled] means every row is \
+           recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is \
+           applied: each stored row represents one or more original events. \
+           Aggregates that count, total, or average values ([COUNT(*)], \
+           [countIf], [SUM], [AVG], [topK]) apply the stored sample weight \
+           automatically. Do not weight them again by aggregating the weight \
+           column itself (usually [sampleInterval]): for example, \
+           [SUM(sampleInterval)] applies the weight twice and over-counts. \
+           Functions with an explicit weight argument ([quantileWeighted], \
+           [topKWeighted]) use the weight the caller passes."]
   }
 
   val jsont : t Jsont.t
@@ -364,7 +412,17 @@ end
 module Introspection_dataset_kind_states : sig
   type t = {
     sampling : Introspection_sampling.t;
-        (** Whether the dataset is sampled. [unsampled] means every row is recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is applied, and aggregates must be weighted accordingly. *)
+        [@ocaml.doc
+          "Whether the dataset is sampled. [unsampled] means every row is \
+           recorded. [adaptive] means Adaptive Bit Rate (ABR) sampling is \
+           applied: each stored row represents one or more original events. \
+           Aggregates that count, total, or average values ([COUNT(*)], \
+           [countIf], [SUM], [AVG], [topK]) apply the stored sample weight \
+           automatically. Do not weight them again by aggregating the weight \
+           column itself (usually [sampleInterval]): for example, \
+           [SUM(sampleInterval)] applies the weight twice and over-counts. \
+           Functions with an explicit weight argument ([quantileWeighted], \
+           [topKWeighted]) use the weight the caller passes."]
     valid_aggregations : string list;
         (** Which aggregation function names are allowed for this dataset.
 
@@ -418,7 +476,7 @@ module Introspection_dataset : sig
 
 Example: [HTTP Traffic]. *)
     columns : Introspection_column.t list option;
-        (** Present when [include_columns] is true. *)
+        (** Present when [include_columns] is true, which also defaults to true when [dataset_name] is supplied. *)
     custom_attributes : Custom_attribute.t list option;
         (** Present when [include_custom_attributes] is true and the dataset supports custom attributes. Deprecated in favor of [attributes]. *)
     description : string;  (** Human-readable description of the dataset. *)
@@ -518,7 +576,7 @@ val datasets :
   Introspection_response.t Cloudflare_runtime.op
 (** List available analytics datasets.
 
-Returns the analytics dataset catalogue. By default, the response contains dataset names, titles, categories, descriptions, kinds, and hidden flags. Set [include_columns] to include each dataset's column names, descriptions, data types, and hidden flags. The caller must have Account Analytics Read permission on the account identified by [account_tag]. Dataset names, descriptions, and columns are the same for every authorized account. When [include_custom_attributes] or [include_attributes] is set, the response also includes attribute names and types discovered from that account's own data, which legitimately differs per caller. [attributes] is a replacement for [custom_attributes] that will eventually be removed; until then, set either flag independently to receive the corresponding field. [hidden] marks catalogue entries a client should de-emphasise. It has no effect on access: hidden datasets and columns are returned here and remain fully queryable.
+Returns the analytics dataset catalogue. By default, the response contains dataset names, titles, categories, descriptions, kinds, and hidden flags. Each dataset's column names, descriptions, data types, and hidden flags are included by default when [dataset_name] is supplied; set [include_columns=true] to include them in an unfiltered listing, or [include_columns=false] to omit them for a named dataset. The caller must have Account Analytics Read permission on the account identified by [account_tag]. Dataset names, descriptions, and columns are the same for every authorized account, except that datasets not available in the region serving the account (its region pin or a cluster cutover) are omitted. When [include_custom_attributes] or [include_attributes] is set, the response also includes attribute names and types discovered from that account's own data, which legitimately differs per caller. [attributes] is a replacement for [custom_attributes] that will eventually be removed; until then, set either flag independently to receive the corresponding field. [hidden] marks catalogue entries a client should de-emphasise. It has no effect on access: hidden datasets and columns are returned here and remain fully queryable.
 
 The catalogue lists the datasets this deployment is able to describe, which is not a fixed list. Some datasets are described by the service that owns them and are listed only where that service is available, so the same account may see a different catalogue in different environments, and datasets may appear or disappear without a change to this API. Clients should query the catalogue rather than hard-coding it, and should not treat a dataset's absence as proof that it does not exist.
 
@@ -532,7 +590,7 @@ Log Explorer datasets are listed only where the account has them, so they differ
 
 @param account_tag Account whose available analytics datasets are returned.
 
-@param include_columns Include column metadata for each returned dataset.
+@param include_columns Include column metadata for each returned dataset. Defaults to true when [dataset_name] is supplied, false otherwise.
 
 @param include_custom_attributes Include a capped set of custom attribute names and types observed during the preceding seven days, as [custom_attributes]. Requires a nonempty dataset_name. Deprecated in favor of [include_attributes].
 

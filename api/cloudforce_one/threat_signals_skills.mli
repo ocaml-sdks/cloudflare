@@ -169,8 +169,8 @@ end
 module Get_result = Create_result
 (** Response of {!val-get}. *)
 
-(** Request body of {!val-update}. *)
-module Update_body : sig
+(** Request body of {!val-edit}. *)
+module Edit_body : sig
   type t = {
     config : string option;
         (** Optional skill configuration (stored but not currently interpreted). *)
@@ -197,8 +197,8 @@ module Update_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-module Update_result = Create_result
-(** Response of {!val-update}. *)
+module Edit_result = Create_result
+(** Response of {!val-edit}. *)
 
 module Delete_result = Create_result
 (** Response of {!val-delete}. *)
@@ -253,12 +253,12 @@ Retrieves a Managed Default Skill or Custom Skill. Managed catalog definitions a
 
 @param skill_id Custom Skill UUID or a Managed Default Skill ID *)
 
-val update :
+val edit :
   account_id:string ->
   skill_id:string ->
-  body:Update_body.t ->
+  body:Edit_body.t ->
   unit ->
-  Update_result.t Cloudflare_runtime.op
+  Edit_result.t Cloudflare_runtime.op
 (** Update Threat Signals skill.
 
 Updates a Custom Skill. Managed Default Skills cannot be updated. Free Threat Signals accounts cannot update Custom Skills. Activating an inactive skill ([is_active] true) returns 403 with [errors[0].reason] [threat_signals_skill_limit] when the account is at its active Custom Skill limit, or [threat_signals_feed_skill_limit] (with [errors[0].feed_id], [errors[0].feed_custom_skill_limit], and [errors[0].feed_custom_skill_count]) when a feed it is assigned to is at its per-feed limit.

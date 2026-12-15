@@ -37,4 +37,6 @@ Validates and submits a usage report for an active Pay Per Use participant. The 
 
 {b Request:} [POST /accounts/{account_id}/pay-per-use/usage-reports]
 
+{b Accepted API token permissions} (at least one required){b :} Account Settings Write.
+
 @param account_id Account identifier for the participant *)

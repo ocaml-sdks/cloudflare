@@ -76,4 +76,4 @@ Uses AI to scan all domains in the lookback table and identify potential phishin
 
 {b Request:} [POST /accounts/{account_id}/cloudforce-one/v2/brand-protection/domain/trial]
 
-{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write. *)
+{b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Intel Write. *)

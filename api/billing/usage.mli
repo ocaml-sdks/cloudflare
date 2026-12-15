@@ -422,6 +422,26 @@ Example: [example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Values accepted for one usage dimension key. *)
+module V2_dimension_filter : sig
+  type t = {
+    key : string;
+        (** Case-sensitive usage dimension key. [account_id] and [zone_id] are not supported, nor are keys starting with [tag#]; use [Tags] to filter by resource tags.
+
+Example: [region]. *)
+    values : string list;
+        (** Dimension values to match. Values are combined with OR and must be unique.
+
+Example: [["WNAM"]]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : key:string -> values:string list -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Values accepted for one resource-tag key. *)
 module V2_tag_filter : sig
   type t = {
@@ -448,6 +468,8 @@ module V2_filter_by : sig
         (** Restrict results to rows whose [x_BillableMetricId] matches one of these billable metric ids (e.g. [workers_standard_requests]). Values must be unique. Cost billed under an archived billable metric carries that metric's catalog public id as [x_BillableMetricId] and is never matched by this filter; omit the filter to include it.
 
 Example: [["workers_standard_requests","http_transferred_bytes"]]. *)
+    dimensions : V2_dimension_filter.t list option;
+        (** Restrict results by usage dimensions (e.g. [region]). Filters for different keys are combined with AND, while values within one filter are combined with OR. Keys must be unique and are case-sensitive. Not supported with [Metric] [cost]. *)
     product_family_ids : string list option;
         (** Restrict results to billable metrics belonging to these product families. Values must be unique UUIDs.
 
@@ -461,6 +483,7 @@ Example: [["3f1b9c1e-0000-4000-8000-000000000000"]]. *)
 
   val make :
     ?billable_metric_ids:string list ->
+    ?dimensions:V2_dimension_filter.t list ->
     ?product_family_ids:string list ->
     ?tags:V2_tag_filter.t list ->
     unit ->
@@ -746,6 +769,8 @@ Returns billable usage data for the account. When no query parameters are provid
 
 {b Request:} [GET /accounts/{account_id}/billable-usage]
 
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
+
 {b Plans:} business, free, pro.
 
 @param account_id Identifies the Cloudflare account.
@@ -761,6 +786,8 @@ val get_info_v1 :
 Returns high-level usage information for the account, including coverage, and subscription metadata.
 
 {b Request:} [GET /accounts/{account_id}/billable-usage/info]
+
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
 
 {b Plans:} business, free, pro.
 
@@ -783,6 +810,8 @@ Each record represents one billable metric for one account on one day. This incl
 When [from] and [to] are omitted, defaults to the start of the current month through today. The maximum date range is 31 days.
 
 {b Request:} [GET /accounts/{account_id}/billable/usage]
+
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -825,6 +854,8 @@ Requests for [usage] that use [PERIOD] granularity return HTTP 400 when the unde
 
 {b Request:} [POST /accounts/{account_id}/billable/usage]
 
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
+
 {b Plans:} business, enterprise, free, pro.
 
 @param account_id Identifies the Cloudflare account. *)
@@ -842,6 +873,8 @@ Lists billable metrics available to the account through contracts and subscripti
 When [from] and [to] are omitted, the period defaults to the start of the current month through today. The maximum date range is 31 days.
 
 {b Request:} [GET /accounts/{account_id}/billable/usage/billable-metrics]
+
+{b Accepted API token permissions} (at least one required){b :} Billing Write, Billing Read.
 
 {b Plans:} business, enterprise, free, pro.
 

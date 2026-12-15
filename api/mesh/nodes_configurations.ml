@@ -107,6 +107,7 @@ module Mesh_configuration_response = struct
     configuration_version : int;
     created_at : Ptime.t option;
     ha_mode : Mesh_ha_mode.t;
+    nat_mode : bool;
     tunnel_id : string;
     updated_at : Ptime.t option;
   }
@@ -114,12 +115,20 @@ module Mesh_configuration_response = struct
   let jsont =
     Jsont.Object.map ~kind:"Mesh_configuration_response"
       (fun
-        config configuration_version created_at ha_mode tunnel_id updated_at ->
+        config
+        configuration_version
+        created_at
+        ha_mode
+        nat_mode
+        tunnel_id
+        updated_at
+      ->
         {
           config;
           configuration_version;
           created_at;
           ha_mode;
+          nat_mode;
           tunnel_id;
           updated_at;
         })
@@ -136,6 +145,8 @@ module Mesh_configuration_response = struct
          ~enc:(fun (r : t) -> r.created_at)
     |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->
         r.ha_mode)
+    |> Jsont.Object.mem "nat_mode" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.nat_mode)
     |> Jsont.Object.mem "tunnel_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.mem "updated_at"
@@ -144,13 +155,14 @@ module Mesh_configuration_response = struct
          ~enc:(fun (r : t) -> r.updated_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?config ~configuration_version ?created_at ~ha_mode ?(tunnel_id = "")
-      ?updated_at () =
+  let make ?config ~configuration_version ?created_at ~ha_mode ~nat_mode
+      ?(tunnel_id = "") ?updated_at () =
     {
       config;
       configuration_version;
       created_at;
       ha_mode;
+      nat_mode;
       tunnel_id;
       updated_at;
     }
@@ -197,11 +209,12 @@ module Mesh_configuration_request_body = struct
   type t = {
     config : Mesh_configuration_request_body_config.t option option;
     ha_mode : Mesh_ha_mode.t;
+    nat_mode : bool option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Mesh_configuration_request_body"
-      (fun config ha_mode -> { config; ha_mode })
+      (fun config ha_mode nat_mode -> { config; ha_mode; nat_mode })
     |> Jsont.Object.mem "config"
          (Cloudflare_runtime.nullable
             Mesh_configuration_request_body_config.jsont)
@@ -209,10 +222,13 @@ module Mesh_configuration_request_body = struct
          ~enc:(fun (r : t) -> r.config)
     |> Jsont.Object.mem "ha_mode" Mesh_ha_mode.jsont ~enc:(fun (r : t) ->
         r.ha_mode)
+    |> Jsont.Object.mem "nat_mode" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.nat_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?config ~ha_mode () =
-    { config = Stdlib.Option.map Stdlib.Option.some config; ha_mode }
+  let make ?config ~ha_mode ?nat_mode () =
+    { config = Stdlib.Option.map Stdlib.Option.some config; ha_mode; nat_mode }
 end
 
 let get ~account_id ~tunnel_id () =
@@ -231,7 +247,7 @@ let get ~account_id ~tunnel_id () =
          (Cloudflare_runtime.result_jsont Mesh_configuration_response.jsont))
     ()
 
-let update ~account_id ~tunnel_id ~body () =
+let replace ~account_id ~tunnel_id ~body () =
   Cloudflare_runtime.make ~meth:`PUT
     ~path:
       (Stdlib.String.concat ""

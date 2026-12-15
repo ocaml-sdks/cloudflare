@@ -102,7 +102,7 @@ Example: [http_request_firewall_custom]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-update} and {!val-delete}. *)
+(** Type of the [account_or_zone] parameter of {!val-list}, {!val-create}, {!val-get}, {!val-replace} and {!val-delete}. *)
 module Account_or_zone : sig
   type t =
     | Accounts
@@ -210,6 +210,15 @@ Example: [my-score]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [headers] member of {!Block_rule_action_parameters_response.t}. *)
+module Response_header : sig
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The response to show when the block is applied. *)
 module Block_rule_action_parameters_response : sig
   type t = {
@@ -221,6 +230,8 @@ Example: [{   "success": false,   "error": "you have been blocked" }]. *)
         (** The type of the content to return.
 
 Example: [application/json]. *)
+    headers : Response_header.t list option;
+        (** Response headers to add in order. Standard response header restrictions apply. Content-Type, Cache-Control, Expires, Referrer-Policy, X-Frame-Options, Content-Encoding, and Retry-After are reserved. Set Content-Type using the content_type field. *)
     status_code : int;  (** The status code to return. *)
   }
 
@@ -228,7 +239,12 @@ Example: [application/json]. *)
   (** JSON codec. *)
 
   val make :
-    content:string -> content_type:string -> status_code:int -> unit -> t
+    content:string ->
+    content_type:string ->
+    ?headers:Response_header.t list ->
+    status_code:int ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -2454,6 +2470,8 @@ Example: [true]. *)
         (** Whether to disable Cloudflare Apps.
 
 {b Deprecated.} *)
+    disable_google_tag_gateway : bool option;
+        (** Whether to disable Google tag gateway for advertisers. *)
     disable_pay_per_crawl : bool option;
         (** Whether to disable Pay Per Crawl. *)
     disable_rum : bool option;
@@ -2540,6 +2558,7 @@ Example: [["c2pa","mcp-server-client"]]. *)
     ?bic:bool ->
     ?content_converter:bool ->
     ?disable_apps:bool ->
+    ?disable_google_tag_gateway:bool ->
     ?disable_pay_per_crawl:bool ->
     ?disable_rum:bool ->
     ?disable_zaraz:bool ->
@@ -2982,7 +3001,7 @@ module Get_result = Create_result_with_id
 (** Response of {!val-get}. *)
 
 (** A ruleset object. *)
-module Update_body : sig
+module Replace_body : sig
   type t = {
     description : string option;
         (** An informative description of the ruleset.
@@ -3026,8 +3045,8 @@ Example: [http_request_firewall_custom]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-module Update_result = Create_result
-(** Response of {!val-update}. *)
+module Replace_result = Create_result
+(** Response of {!val-replace}. *)
 
 (** {1 Operations}
 
@@ -3097,14 +3116,14 @@ Fetches the latest version of an account or zone ruleset.
 
 @param ruleset_id The unique ID of the ruleset. *)
 
-val update :
+val replace :
   account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
   ruleset_id:string ->
   ?dry_run:bool ->
-  body:Update_body.t ->
+  body:Replace_body.t ->
   unit ->
-  Update_result.t Cloudflare_runtime.op
+  Replace_result.t Cloudflare_runtime.op
 (** Update an account or zone ruleset.
 
 Updates an account or zone ruleset, creating a new version.

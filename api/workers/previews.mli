@@ -4,44 +4,6 @@
 
 (** {1 Types} *)
 
-(** Agents observability settings for the Preview. *)
-module Preview_observability_agents : sig
-  type t = {
-    enabled : bool option;
-        (** Whether Agents observability is enabled for the Preview. *)
-    head_sampling_rate : float option;
-        (** The sampling rate for Agents observability. From 0 to 1 (1 = 100%, 0.1 = 10%).
-
-Example: [1]. *)
-    persist : bool option;
-        (** Whether Agents observability data is persisted for the Preview. *)
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?enabled:bool -> ?head_sampling_rate:float -> ?persist:bool -> unit -> t
-  (** A {!type-t}, from its fields. *)
-
-  type patch = private Jsont.json
-  (** A JSON merge patch (RFC 7396) of a {!type-t}. *)
-
-  val patch_jsont : patch Jsont.t
-  (** JSON codec of patches. *)
-
-  val patch :
-    ?enabled:bool option ->
-    ?head_sampling_rate:float option ->
-    ?persist:bool option ->
-    unit ->
-    patch
-  (** [Some v] sets a member, [None] removes it (sent as [null]; a request, which some servers ignore, or honour only for a zero value), one left out is unchanged; a nested object takes its own patch, a map has its entries set ([Some v]) or removed ([None]) one by one, an array is replaced whole. Read-only members are left out. A nested patch is sent even when empty: [{}] creates the member if it is absent. [patch_of] on the outer record leaves out the nested records that have not changed. *)
-
-  val patch_of : ?before:t -> t -> patch
-  (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
-end
-
 (** Real-time Issues settings for the Preview. *)
 module Preview_observability_issues : sig
   type t = {
@@ -165,10 +127,6 @@ end
 (** Observability settings for the Preview. *)
 module Preview_observability : sig
   type t = {
-    agents : Preview_observability_agents.t option option;
-        (** Agents observability settings for the Preview.
-
-[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with agents = Some None }]. *)
     enabled : bool option;
         (** Whether observability is enabled for the Preview. *)
     head_sampling_rate : float option;
@@ -191,7 +149,6 @@ Example: [1]. *)
   (** JSON codec. *)
 
   val make :
-    ?agents:Preview_observability_agents.t ->
     ?enabled:bool ->
     ?head_sampling_rate:float ->
     ?issues:Preview_observability_issues.t ->
@@ -209,7 +166,6 @@ Example: [1]. *)
   (** JSON codec of patches. *)
 
   val patch :
-    ?agents:Preview_observability_agents.patch option ->
     ?enabled:bool option ->
     ?head_sampling_rate:float option ->
     ?issues:Preview_observability_issues.patch option ->
@@ -497,7 +453,7 @@ List all Previews for a Worker.
 
 {b Request:} [GET /accounts/{account_id}/workers/workers/{worker_id}/previews]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, IAM Test - Granular Workers Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 @param account_id Identifier.
 
@@ -528,6 +484,8 @@ Create a new Preview for a Worker.
 
 {b Request:} [POST /accounts/{account_id}/workers/workers/{worker_id}/previews]
 
+{b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
+
 @param account_id Identifier.
 
 @param worker_id Identifier for the Worker, which can be ID or name.
@@ -548,7 +506,7 @@ Get details about a specific Preview.
 
 {b Request:} [GET /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}]
 
-{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Granular Workers Scripts Read, IAM Test - Granular Workers Read, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
+{b Accepted API token permissions} (at least one required){b :} Workers Metadata Read-Only, Workers Editor, Workers Content Read-Only, Workers Admin, Individual Workers Metadata Read-Only, Individual Workers Editor, Individual Workers Content Read-Only, Individual Workers Admin, Workers Tail Read, Workers Scripts Write, Workers Scripts Read.
 
 @param account_id Identifier.
 
@@ -594,6 +552,8 @@ val edit :
 Perform a partial update on a Preview, where omitted properties are left unchanged.
 
 {b Request:} [PATCH /accounts/{account_id}/workers/workers/{worker_id}/previews/{preview_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Workers Editor, Workers Admin, Individual Workers Editor, Individual Workers Admin, Workers Scripts Write.
 
 {b Merge patch:} [body] says what changes ([Edit_body.patch], or [Edit_body.patch_of] for the difference of two records): a member left out is unchanged, one given as [None] is removed (sent as [null]: some servers ignore it, or clear a member only with its zero value), a map's entries are set or removed one by one, nested objects are patched, arrays replaced.
 

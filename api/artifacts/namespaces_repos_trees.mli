@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** Type of the [type] member of {!Get_item.t}. *)
+(** Type of the [type] member of {!List_result_entries_item.t}. *)
 module Get_item_type : sig
   type t =
     | Tree
@@ -24,12 +24,16 @@ module Get_item_type : sig
   (** JSON codec. *)
 end
 
-(** An item of the response of {!val-get}. *)
-module Get_item : sig
+(** Type of the [entries] member of {!List_result.t}. *)
+module List_result_entries_item : sig
   type t = {
     hash : string;
     mode : string;
     name : string;
+    path : string;
+        (** Path relative to the resolved directory (equals name at the top level). *)
+    size : int64 option;
+        (** Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap. *)
     type_ : Get_item_type.t;
   }
 
@@ -40,6 +44,81 @@ module Get_item : sig
     hash:string ->
     mode:string ->
     name:string ->
+    path:string ->
+    ?size:int64 ->
+    type_:Get_item_type.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-list}. *)
+module List_result : sig
+  type t = {
+    entries : List_result_entries_item.t list;
+        (** Entries under the resolved tree for this page. *)
+    incomplete : bool option;
+        (** Present and true when this page hit a backfill cutoff, skipped a missing subtree, or omitted optional blob sizes (such as loose blobs or entries beyond the per-request size lookup cap). Because missing subtrees and loose-blob size omissions are persistent, callers should not retry automatically in a loop. *)
+    path : string;
+        (** Normalized directory path relative to the repository root (empty string for root). *)
+    tree_hash : string;
+        (** 40-character lowercase SHA-1 hash of the resolved tree object. *)
+    truncated : bool;
+        (** True when more entries remain (see result_info.cursor) or recursive traversal stopped at max_depth. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    entries:List_result_entries_item.t list ->
+    ?incomplete:bool ->
+    path:string ->
+    tree_hash:string ->
+    truncated:bool ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [recursive] parameter of {!val-list}. *)
+module List_recursive : sig
+  type t =
+    | True
+    | False
+    | M1
+    | M0
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An item of the response of {!val-get}. *)
+module Get_item : sig
+  type t = {
+    hash : string;
+    mode : string;
+    name : string;
+    size : int64 option;
+        (** Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap. *)
+    type_ : Get_item_type.t;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    hash:string ->
+    mode:string ->
+    name:string ->
+    ?size:int64 ->
     type_:Get_item_type.t ->
     unit ->
     t
@@ -49,6 +128,44 @@ end
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val list :
+  account_id:string ->
+  namespace:string ->
+  name:string ->
+  ?ref:string ->
+  ?path:string ->
+  ?recursive:List_recursive.t ->
+  ?limit:int ->
+  ?max_depth:int ->
+  ?cursor:string ->
+  unit ->
+  List_result.t Cloudflare_runtime.op
+(** List a Git tree by ref and path.
+
+Returns decoded entries for a tree resolved by optional ref (defaults to HEAD) and optional directory path. Supports recursive expansion ([?recursive=true]) and cursor pagination (capped at 1000 entries per page, depth 64).
+
+{b Request:} [GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree]
+
+{b Accepted API token permissions} (at least one required){b :} Artifacts Read.
+
+@param account_id Cloudflare account ID.
+
+@param namespace Artifacts namespace name.
+
+@param name Repository name.
+
+@param ref Git ref, branch, tag, or commit hash. Defaults to HEAD.
+
+@param path Optional directory path relative to the repository root.
+
+@param recursive When true, recursively expands subdirectories up to max_depth.
+
+@param limit Maximum number of entries returned per page (1–1000, default 1000).
+
+@param max_depth Maximum directory depth when recursive=true (1–64, default 64).
+
+@param cursor Opaque cursor from the previous page’s [result_info.cursor]. Repeat the original [ref], [path], [recursive], and [max_depth] or the request returns 400. An omitted ref and [HEAD] are equivalent. Pagination stays on the original tree snapshot even if the branch moves. *)
 
 val get :
   account_id:string ->

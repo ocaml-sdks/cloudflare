@@ -20,6 +20,62 @@ module Container_instance_configuration : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** The last successful caller signal request. This does not establish that the signal caused termination. *)
+module Container_instance_termination_last_signal : sig
+  type t = {
+    requested_at : string;
+        (** UTC timestamp string in ISO 8601 format.
+
+Example: [2021-04-01T12:32:41.488Z]. *)
+    signal : int;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : requested_at:string -> signal:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable. *)
+module Container_instance_termination : sig
+  type t = {
+    exit_code : int option;
+        (** The reported process exit code. Omitted when unknown. *)
+    last_signal : Container_instance_termination_last_signal.t option;
+        (** The last successful caller signal request. This does not establish that the signal caused termination. *)
+    placement_id : string;
+    requested_stop_reason : string option;
+        (** The runtime stop reason requested by the host, before compatibility mapping. *)
+    runtime_reason : string option;
+        (** The runtime's reported stop reason, when available. *)
+    shutdown_signal : int option;
+        (** The signal received by the launcher when shutdown_trigger is launcher_signal. *)
+    shutdown_trigger : string option;
+        (** The observed request that initiated runtime shutdown, when known. *)
+    stopped_at : string;
+        (** UTC timestamp string in ISO 8601 format.
+
+Example: [2021-04-01T12:32:41.488Z]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?exit_code:int ->
+    ?last_signal:Container_instance_termination_last_signal.t ->
+    placement_id:string ->
+    ?requested_stop_reason:string ->
+    ?runtime_reason:string ->
+    ?shutdown_signal:int ->
+    ?shutdown_trigger:string ->
+    stopped_at:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** The location of the instance's current container placement. *)
 module Container_instance_location : sig
   type t = {
@@ -97,6 +153,8 @@ module Container_instance : sig
         (** A container instance ID (64-character hex Durable Object actor ID). *)
     image : string;
         (** The image for the current container placement, or the image currently configured for the application when the instance lacks a placement. *)
+    last_termination : Container_instance_termination.t option;
+        (** The most recent retained termination of this logical instance, independent of its current state. Shutdown attribution varies by runtime and may be unavailable. *)
     location : Container_instance_location.t option;
         (** The location of the instance's current container placement. *)
     name : string option;
@@ -117,6 +175,7 @@ Example: [2021-04-01T12:32:41.488Z]. *)
     ?configuration:Container_instance_configuration.t ->
     id:string ->
     image:string ->
+    ?last_termination:Container_instance_termination.t ->
     ?location:Container_instance_location.t ->
     ?name:string ->
     ?started_at:string ->

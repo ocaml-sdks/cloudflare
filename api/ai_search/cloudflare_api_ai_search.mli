@@ -366,6 +366,21 @@ module List_item_retrieval_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none. *)
+module List_item_search_for_agents : sig
+  type t = {
+    hostname : string;  (** Hostname served by Search for Agents. *)
+    zone_id : string;  (** Zone ID of the hostname. *)
+    zone_name : string;  (** Name of the zone that owns the hostname. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : hostname:string -> zone_id:string -> zone_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** D1 source configuration of a d1 instance. *)
 module List_item_source_params_d1 : sig
   type t = {
@@ -615,6 +630,8 @@ module List_item : sig
     rewrite_model : string option;
     rewrite_query : bool;
     score_threshold : float option;
+    search_for_agents : List_item_search_for_agents.t option;
+        (** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers, or null when it has none. *)
     source : string option;
     source_params : List_item_source_params.t option;
     status : string;
@@ -675,6 +692,7 @@ module List_item : sig
     ?rewrite_model:string ->
     rewrite_query:bool ->
     ?score_threshold:float ->
+    ?search_for_agents:List_item_search_for_agents.t ->
     ?source:string ->
     ?source_params:List_item_source_params.t ->
     status:string ->
@@ -776,7 +794,7 @@ module Create_body_index_method : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter. *)
+(** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. *)
 module Create_body_indexing_options_keyword_tokenizer : sig
   type t =
     | Porter
@@ -799,7 +817,7 @@ module Create_body_indexing_options : sig
     file_summary : bool option;
         (** Generates a per-file summary, topics, and keywords during indexing for text files and media transcripts of at least three chunks. The summary and keywords are stored as the item's context metadata (a context you set is kept), and the topics are added to chunk context headers where they fit. Best effort: a file whose summary fails is indexed without one. The model calls are billed to your account through the instance's AI Gateway. Changing this triggers a full re-index. Defaults to false. *)
     keyword_tokenizer : Create_body_indexing_options_keyword_tokenizer.t option;
-        (** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this triggers a full re-index. Defaults to porter. *)
+        (** Tokenizer used for keyword search indexing. porter provides word-level tokenization with Porter stemming (good for natural language queries). trigram enables character-level substring matching (good for partial matches, code, identifiers). Changing this rebuilds the keyword index and triggers a full re-index. Defaults to porter on create; on update, omitting it keeps the current tokenizer. *)
     use_ocr : bool option;
         (** Enables OCR ingestion for PDFs and images. Changing this triggers a full re-index. Defaults to false. *)
   }
@@ -866,12 +884,29 @@ module Create_body_public_endpoint_params_mcp : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [technique] member of {!Create_body_public_endpoint_params_rate_limit.t}. *)
+module Create_body_public_endpoint_params_rate_limit_technique : sig
+  type t =
+    | Fixed
+    | Sliding
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [rate_limit] member of {!Create_body_public_endpoint_params.t}. *)
 module Create_body_public_endpoint_params_rate_limit : sig
   type t = {
     period_ms : int option;
     requests : int option;
-    technique : List_item_public_endpoint_params_rate_limit_technique.t option;
+    technique : Create_body_public_endpoint_params_rate_limit_technique.t option;
   }
 
   val jsont : t Jsont.t
@@ -880,7 +915,7 @@ module Create_body_public_endpoint_params_rate_limit : sig
   val make :
     ?period_ms:int ->
     ?requests:int ->
-    ?technique:List_item_public_endpoint_params_rate_limit_technique.t ->
+    ?technique:Create_body_public_endpoint_params_rate_limit_technique.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
@@ -1018,6 +1053,22 @@ Example: [[{"direction":"desc","field":"timestamp"}]]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. *)
+module Create_body_search_for_agents : sig
+  type t = {
+    hostname : string;
+        (** Canonical DNS hostname served by Search for Agents. *)
+    zone_id : string;  (** Zone ID of the hostname. *)
+    zone_name : string;  (** Name of the zone that owns the hostname. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : hostname:string -> zone_id:string -> zone_name:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** How each row is rendered into the indexed document: labelled renders the title, the labelled fields, then the content; content_only renders the title and content (labelled fields only when there is no content); key_value renders every column as name: value; json renders every column as a JSON object. *)
 module Create_body_source_params_d1_template : sig
   type t =
@@ -1120,7 +1171,7 @@ Example: [all]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Page load event Browser Rendering waits for before capturing content. Defaults to [networkidle2] when omitted. Use [load] or [domcontentloaded] for pages that keep network connections open and never reach network idle. Ignored when [use_browser_rendering] is false. *)
+(** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with [parse_options] default to [networkidle0] when this is omitted. When unset, per-page rendering uses [networkidle2] and discover-mode [/crawl] uses Browser Rendering's default. An update that omits [source_params] keeps the stored value, while one that replaces [source_params] without it clears it. Use [load] or [domcontentloaded] for pages that keep network connections open and never reach network idle. Ignored when [use_browser_rendering] is false. *)
 module
   Create_body_source_params_web_crawler_parse_options_browser_rendering_wait_until : sig
   type t =
@@ -1167,7 +1218,7 @@ module Create_body_source_params_web_crawler_parse_options : sig
       Create_body_source_params_web_crawler_parse_options_browser_rendering_wait_until
       .t
       option;
-        (** Page load event Browser Rendering waits for before capturing content. Defaults to [networkidle2] when omitted. Use [load] or [domcontentloaded] for pages that keep network connections open and never reach network idle. Ignored when [use_browser_rendering] is false.
+        (** Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with [parse_options] default to [networkidle0] when this is omitted. When unset, per-page rendering uses [networkidle2] and discover-mode [/crawl] uses Browser Rendering's default. An update that omits [source_params] keeps the stored value, while one that replaces [source_params] without it clears it. Use [load] or [domcontentloaded] for pages that keep network connections open and never reach network idle. Ignored when [use_browser_rendering] is false.
 
 Example: [load]. *)
     content_selector :
@@ -1351,6 +1402,10 @@ Example: [my-ai-search]. *)
     rewrite_query : bool option;
     score_threshold : float option;
         (** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. *)
+    search_for_agents : Create_body_search_for_agents.t option option;
+        (** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with search_for_agents = Some None }]. *)
     source : string option option;
         (** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
 
@@ -1394,6 +1449,7 @@ Example: [my-ai-search]. *)
     ?rewrite_model:string ->
     ?rewrite_query:bool ->
     ?score_threshold:float ->
+    ?search_for_agents:Create_body_search_for_agents.t ->
     ?source:string ->
     ?source_params:Create_body_source_params.t ->
     ?sync_interval:float ->
@@ -1401,6 +1457,21 @@ Example: [my-ai-search]. *)
     ?type_:Create_body_type.t ->
     unit ->
     t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. *)
+module Create_result_search_for_agents : sig
+  type t = {
+    hostname : string;  (** Hostname served by Search for Agents. *)
+    zone_id : string;  (** Zone ID of the hostname. *)
+    zone_name : string;  (** Name of the zone that owns the hostname. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : hostname:string -> zone_id:string -> zone_name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -1451,6 +1522,8 @@ Example: [my-ai-search]. *)
     rewrite_query : bool option;
     score_threshold : float option;
         (** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. *)
+    search_for_agents : Create_result_search_for_agents.t option;
+        (** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132. *)
     source : string option;
         (** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation. *)
     source_params : Create_body_source_params.t option;
@@ -1499,6 +1572,7 @@ Example: [my-ai-search]. *)
     ?rewrite_model:string ->
     ?rewrite_query:bool ->
     ?score_threshold:float ->
+    ?search_for_agents:Create_result_search_for_agents.t ->
     ?source:string ->
     ?source_params:Create_body_source_params.t ->
     ?status:string ->
@@ -1625,6 +1699,10 @@ module Update_body : sig
     rewrite_query : bool option;
     score_threshold : float option;
         (** Minimum similarity score a chunk must reach to be returned. Defaults to 0.4. *)
+    search_for_agents : Create_body_search_for_agents.t option option;
+        (** Search for Agents configuration: the zone and hostname whose agent traffic this instance answers. A new or changed value needs a non-empty zone_id and hostname without colons, a non-empty zone_name, and a canonical DNS hostname (lowercase, no trailing dot) not used by another namespace of the account. Set to null to remove it; omitting it keeps the current value. A null returns error 7133 while the server's current view does not yet show a valid stored link: retry the unlink once the link is visible on read; on unrelated updates, omit search_for_agents. On update, changing it cannot include paused (even unchanged) or a tokenizer change that requires a keyword index reset (error 7134), nor be combined with a public endpoint change that restricts access or cannot be classified safely, or with any submitted custom_domains (error 7110): send those in a separate update. A concurrent update can return error 7133; retry after the Retry-After delay. A value that conflicts with another Search for Agents change in the same request returns error 7132.
+
+[Some None] is [null] (e.g. to clear it), [None] leaves it out. [make] takes the value itself; to send [null], update the record: [{ (make ...) with search_for_agents = Some None }]. *)
     source : string option option;
         (** The R2 bucket name for r2, the website URL for web-crawler, or the D1 database ID (UUID) for d1. A d1 instance also requires token_id, and the token needs D1 Read permission. The d1 database cannot be changed after creation.
 
@@ -1683,6 +1761,7 @@ module Update_body : sig
     ?rewrite_model:string ->
     ?rewrite_query:bool ->
     ?score_threshold:float ->
+    ?search_for_agents:Create_body_search_for_agents.t ->
     ?source:string ->
     ?source_params:Update_body_source_params.t ->
     ?summarization:bool ->
@@ -3060,7 +3139,7 @@ Performs a chat completion request against an AI Search instance, using indexed 
 
 {b Request:} [POST /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/chat/completions]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Run.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -3101,7 +3180,7 @@ Executes a semantic search query against an AI Search instance to find relevant 
 
 {b Request:} [POST /accounts/{account_id}/ai-search/namespaces/{namespace}/instances/{id}/search]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Run.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -3159,7 +3238,7 @@ Performs a semantic search query against multiple AI Search instances in paralle
 
 {b Request:} [POST /accounts/{account_id}/ai-search/namespaces/{name}/search]
 
-{b Accepted API token permissions} (at least one required){b :} AI Search Write, Auto Rag Write.
+{b Accepted API token permissions} (at least one required){b :} AI Search Run.
 
 {b Plans:} business, enterprise, free, pro.
 

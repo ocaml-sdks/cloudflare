@@ -97,6 +97,8 @@ Creates a new SAML encryption certificate set and assigns it to the specified SA
 
 {b Request:} [POST /accounts/{account_id}/access/identity_providers/{identity_provider_id}/saml_certificate]
 
+{b Accepted API token permissions} (at least one required){b :} Access: Identity Providers Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
+
 @param account_id Identifier.
 
 @param identity_provider_id UUID. *)

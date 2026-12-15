@@ -555,6 +555,8 @@ Replaces an existing blocked sender pattern in full. Unlike PATCH, every field i
 
 {b Request:} [PUT /accounts/{account_id}/email-security/settings/block_senders/{pattern_id}]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Email Security: Write.
+
 @param account_id Account identifier tag.
 
 @param pattern_id Blocked sender pattern identifier. *)

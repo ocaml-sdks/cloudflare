@@ -28,6 +28,26 @@ module Binding_status = struct
     Jsont.map ~kind:"Binding_status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
+module Read_only_key_type = struct
+  type t = Rsa | Ecdsa | Mldsa | Other of string
+
+  let of_string = function
+    | "rsa" -> Rsa
+    | "ecdsa" -> Ecdsa
+    | "mldsa" -> Mldsa
+    | s -> Other s
+
+  let to_string = function
+    | Rsa -> "rsa"
+    | Ecdsa -> "ecdsa"
+    | Mldsa -> "mldsa"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Read_only_key_type" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Type = struct
   type t = Custom | Gateway_managed | Other of string
 
@@ -55,6 +75,7 @@ module Certificates = struct
     in_use : bool option;
     issuer_org : string option;
     issuer_raw : string option;
+    key_type : Read_only_key_type.t option;
     region : string option;
     type_ : Type.t option;
     updated_at : Ptime.t option;
@@ -73,6 +94,7 @@ module Certificates = struct
         in_use
         issuer_org
         issuer_raw
+        key_type
         region
         type_
         updated_at
@@ -88,6 +110,7 @@ module Certificates = struct
           in_use;
           issuer_org;
           issuer_raw;
+          key_type;
           region;
           type_;
           updated_at;
@@ -122,6 +145,9 @@ module Certificates = struct
     |> Jsont.Object.mem "issuer_raw" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.issuer_raw)
+    |> Jsont.Object.mem "key_type" (Jsont.option Read_only_key_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.key_type)
     |> Jsont.Object.mem "region" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.region)
@@ -139,8 +165,8 @@ module Certificates = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?binding_status ?certificate ?created_at ?expires_on ?fingerprint ?id
-      ?in_use ?issuer_org ?issuer_raw ?region ?type_ ?updated_at ?uploaded_on ()
-      =
+      ?in_use ?issuer_org ?issuer_raw ?key_type ?region ?type_ ?updated_at
+      ?uploaded_on () =
     {
       binding_status;
       certificate;
@@ -151,11 +177,31 @@ module Certificates = struct
       in_use;
       issuer_org;
       issuer_raw;
+      key_type;
       region;
       type_;
       updated_at;
       uploaded_on;
     }
+end
+
+module Key_type = struct
+  type t = Rsa | Ecdsa | Mldsa | Other of string
+
+  let of_string = function
+    | "rsa" -> Rsa
+    | "ecdsa" -> Ecdsa
+    | "mldsa" -> Mldsa
+    | s -> Other s
+
+  let to_string = function
+    | Rsa -> "rsa"
+    | Ecdsa -> "ecdsa"
+    | Mldsa -> "mldsa"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Key_type" ~dec:of_string ~enc:to_string Jsont.string
 end
 
 module Generate_cert_request = struct
@@ -175,7 +221,7 @@ module Generate_cert_request = struct
   let make ?region ?validity_period_days () = { region; validity_period_days }
 end
 
-let list ~account_id () =
+let list ~account_id ?key_type ?key_type_ne () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -183,6 +229,13 @@ let list ~account_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/gateway/certificates";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "key_type" Key_type.to_string key_type;
+           Cloudflare_runtime.Query.opt "key_type_ne" Key_type.to_string
+             key_type_ne;
          ])
     ~paging:
       {

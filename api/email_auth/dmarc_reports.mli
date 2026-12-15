@@ -294,6 +294,8 @@ Retrieves the current DMARC report configuration and status for a zone. Returns 
 
 {b Request:} [GET /zones/{zone_id}/email/auth/dmarc-reports]
 
+{b Accepted API token permissions} (at least one required){b :} Email Security DMARC Reports Write, Email Security DMARC Reports Read, Zone Settings Write, Zone Settings Read.
+
 @param zone_id Zone identifier. *)
 
 val edit :
@@ -306,5 +308,7 @@ val edit :
 Updates the DMARC report configuration for a zone. At least one of [enabled] or [skip_wizard] must be provided. When enabling, the handler will ensure the DMARC RUA record exists in DNS.
 
 {b Request:} [PATCH /zones/{zone_id}/email/auth/dmarc-reports]
+
+{b Accepted API token permissions} (at least one required){b :} Email Security DMARC Reports Write, Zone Settings Write.
 
 @param zone_id Zone identifier. *)

@@ -86,6 +86,8 @@ Returns a paginated list of secrets belonging to the credential.
 
 {b Request:} [GET /accounts/{account_id}/cws/basic-auth-credentials/{credential_id}/secrets]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param credential_id ID of the parent credential
@@ -110,6 +112,8 @@ Adds a password secret to the credential.
 
 {b Request:} [POST /accounts/{account_id}/cws/basic-auth-credentials/{credential_id}/secrets]
 
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write.
+
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 
 @param credential_id ID of the parent credential *)
@@ -125,6 +129,8 @@ val get :
 Returns the specified secret's metadata without exposing its password or hash.
 
 {b Request:} [GET /accounts/{account_id}/cws/basic-auth-credentials/{credential_id}/secrets/{secret_id}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloud Workload Security Write, Cloud Workload Security Read.
 
 @param account_id Cloudflare account ID (32-character hexadecimal string)
 

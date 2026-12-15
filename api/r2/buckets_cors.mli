@@ -88,7 +88,7 @@ module Get_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cf-r2-jurisdiction] parameter of {!val-get}, {!val-update} and {!val-delete}. *)
+(** Type of the [cf-r2-jurisdiction] parameter of {!val-get}, {!val-replace} and {!val-delete}. *)
 module Cf_r2_jurisdiction : sig
   type t =
     | Default
@@ -108,8 +108,8 @@ module Cf_r2_jurisdiction : sig
   (** JSON codec. *)
 end
 
-module Update_body = Get_result
-(** Request body of {!val-update}. *)
+module Replace_body = Get_result
+(** Request body of {!val-replace}. *)
 
 (** {1 Operations}
 
@@ -133,11 +133,11 @@ Get the CORS policy for a bucket.
 
 @param cf_r2_jurisdiction Jurisdiction where objects in this bucket are guaranteed to be stored. *)
 
-val update :
+val replace :
   account_id:string ->
   bucket_name:string ->
   ?cf_r2_jurisdiction:Cf_r2_jurisdiction.t ->
-  body:Update_body.t ->
+  body:Replace_body.t ->
   unit ->
   Jsont.json Cloudflare_runtime.op
 (** Set Bucket CORS Policy.

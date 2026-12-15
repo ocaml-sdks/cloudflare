@@ -132,6 +132,8 @@ Delete a finetune. Any in-flight requests referencing the lora will fail after t
 
 {b Request:} [DELETE /accounts/{account_id}/ai/finetunes/{finetune_id}]
 
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Workers AI Write.
+
 {b Plans:} business, enterprise, free, pro. *)
 
 (** {1 Subgroups} *)

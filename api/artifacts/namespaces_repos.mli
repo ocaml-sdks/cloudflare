@@ -241,6 +241,68 @@ end
 module Import_result = Create_result
 (** Response of {!val-import}. *)
 
+(** Source repository to copy the commit tree from. *)
+module Shallow_fork_body_source : sig
+  type t = {
+    name : string;  (** Source repository name. *)
+    namespace : string;  (** Source Artifacts namespace name. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : name:string -> namespace:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Request body of {!val-shallow_fork}. *)
+module Shallow_fork_body : sig
+  type t = {
+    commit : string;  (** 40-character hexadecimal Git commit hash. *)
+    message : string option;
+        (** Optional commit message for the parentless commit. Must not contain NUL bytes. *)
+    source : Shallow_fork_body_source.t;
+        (** Source repository to copy the commit tree from. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    commit:string ->
+    ?message:string ->
+    source:Shallow_fork_body_source.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-shallow_fork}. *)
+module Shallow_fork_result : sig
+  type t = {
+    head : string;
+        (** 40-character hexadecimal SHA-1 of the new head commit. *)
+    objects : int64;
+        (** Number of Git objects stored in the target repository. *)
+    source_commit : string;
+        (** 40-character lowercase hexadecimal SHA-1 of the source commit. *)
+    tree : string;
+        (** 40-character hexadecimal SHA-1 of the copied root tree. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    head:string ->
+    objects:int64 ->
+    source_commit:string ->
+    tree:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
@@ -367,6 +429,27 @@ Imports an HTTPS Git repository into an Artifacts repository.
 
 @param name Repository name. *)
 
+val shallow_fork :
+  account_id:string ->
+  namespace:string ->
+  name:string ->
+  body:Shallow_fork_body.t ->
+  unit ->
+  Shallow_fork_result.t Cloudflare_runtime.op
+(** Shallow fork a repository.
+
+Copies the tree of one commit from a source repository into an existing empty repository as a single parentless commit.
+
+{b Request:} [POST /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork]
+
+{b Accepted API token permissions} (at least one required){b :} Artifacts Edit.
+
+@param account_id Cloudflare account ID.
+
+@param namespace Artifacts namespace name.
+
+@param name Repository name. *)
+
 (** {1 Subgroups} *)
 
 module Blobs = Namespaces_repos_blobs
@@ -374,5 +457,6 @@ module Commits = Namespaces_repos_commits
 module Files = Namespaces_repos_files
 module Logs = Namespaces_repos_logs
 module Raw = Namespaces_repos_raw
+module Refs = Namespaces_repos_refs
 module Tokens = Namespaces_repos_tokens
 module Trees = Namespaces_repos_trees
