@@ -11,6 +11,10 @@ module Create_body_guardrails : sig
         (** Max 4 entries: curated preset names (common-cdns) and/or https URLs of newline-separated hostname lists. *)
     allowed_domains : string list option;
         (** Hostname patterns, max 50. Supports exact hosts (example.com) or a single * wildcard anywhere. Prefer *.example.com (subdomain wildcard) over *example.com (prefix wildcard) to avoid matching overbroad lookalikes like evilexample.com. *)
+    denied_domain_sets : string list option;
+        (** Max 4 entries, same format as allowedDomainSets. Every hostname they list is blocked, as if it were in deniedDomains. *)
+    denied_domains : string list option;
+        (** Hostname patterns to block, max 50, same syntax as allowedDomains. Takes precedence over allowedDomains and allowedDomainSets. On its own, every other hostname stays allowed, and WebRTC UDP traffic is not blocked: only allowedDomains turns off non-proxied UDP. An entry may not also appear in allowedDomains. *)
   }
 
   val jsont : t Jsont.t
@@ -19,6 +23,8 @@ module Create_body_guardrails : sig
   val make :
     ?allowed_domain_sets:string list ->
     ?allowed_domains:string list ->
+    ?denied_domain_sets:string list ->
+    ?denied_domains:string list ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

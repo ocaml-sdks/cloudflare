@@ -6,12 +6,20 @@ module Create_body_guardrails = struct
   type t = {
     allowed_domain_sets : string list option;
     allowed_domains : string list option;
+    denied_domain_sets : string list option;
+    denied_domains : string list option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_body_guardrails"
-      (fun allowed_domain_sets allowed_domains ->
-        { allowed_domain_sets; allowed_domains })
+      (fun
+        allowed_domain_sets allowed_domains denied_domain_sets denied_domains ->
+        {
+          allowed_domain_sets;
+          allowed_domains;
+          denied_domain_sets;
+          denied_domains;
+        })
     |> Jsont.Object.mem "allowedDomainSets"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -20,10 +28,19 @@ module Create_body_guardrails = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_domains)
+    |> Jsont.Object.mem "deniedDomainSets"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.denied_domain_sets)
+    |> Jsont.Object.mem "deniedDomains"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.denied_domains)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_domain_sets ?allowed_domains () =
-    { allowed_domain_sets; allowed_domains }
+  let make ?allowed_domain_sets ?allowed_domains ?denied_domain_sets
+      ?denied_domains () =
+    { allowed_domain_sets; allowed_domains; denied_domain_sets; denied_domains }
 end
 
 module Create_body = struct

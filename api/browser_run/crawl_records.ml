@@ -3,18 +3,37 @@
 [@@@warning "-30"]
 
 module Format = struct
-  type t = Html | Markdown | Json | Other of string
+  type t =
+    | Html
+    | Markdown
+    | Json
+    | Links
+    | Screenshot
+    | Pdf
+    | Scrape
+    | Accessibility_tree
+    | Other of string
 
   let of_string = function
     | "html" -> Html
     | "markdown" -> Markdown
     | "json" -> Json
+    | "links" -> Links
+    | "screenshot" -> Screenshot
+    | "pdf" -> Pdf
+    | "scrape" -> Scrape
+    | "accessibilityTree" -> Accessibility_tree
     | s -> Other s
 
   let to_string = function
     | Html -> "html"
     | Markdown -> "markdown"
     | Json -> "json"
+    | Links -> "links"
+    | Screenshot -> "screenshot"
+    | Pdf -> "pdf"
+    | Scrape -> "scrape"
+    | Accessibility_tree -> "accessibilityTree"
     | Other s -> s
 
   let jsont =
@@ -36,6 +55,74 @@ let get ~account_id ~job_id ~record_id ~format () =
            Cloudflare_runtime.path_segment (Format.to_string format);
          ])
     ~response:(Cloudflare_runtime.Json Jsont.string) ()
+
+let get_pdf ~account_id ~job_id ~record_id ~format () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/crawl/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id job_id);
+           "/records/";
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int record_id);
+           "/";
+           Cloudflare_runtime.path_segment (Format.to_string format);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/pdf") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
+let get_jpeg ~account_id ~job_id ~record_id ~format () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/crawl/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id job_id);
+           "/records/";
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int record_id);
+           "/";
+           Cloudflare_runtime.path_segment (Format.to_string format);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "image/jpeg") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
+let get_png ~account_id ~job_id ~record_id ~format () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/crawl/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id job_id);
+           "/records/";
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int record_id);
+           "/";
+           Cloudflare_runtime.path_segment (Format.to_string format);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "image/png") ] ])
+    ~response:Cloudflare_runtime.Text ()
+
+let get_webp ~account_id ~job_id ~record_id ~format () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/crawl/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id job_id);
+           "/records/";
+           Cloudflare_runtime.path_segment (Stdlib.string_of_int record_id);
+           "/";
+           Cloudflare_runtime.path_segment (Format.to_string format);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "image/webp") ] ])
+    ~response:Cloudflare_runtime.Text ()
 
 let get_html ~account_id ~job_id ~record_id ~format () =
   Cloudflare_runtime.make ~meth:`GET

@@ -85,6 +85,40 @@ module Create_body_with_action_timeout_cookies_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [elements] member of {!Create_body_with_action_timeout.t}. *)
+module Create_body_with_action_timeout_elements_item : sig
+  type t = { selector : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : selector:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [formats] member of {!Create_body_with_action_timeout.t}. *)
+module Create_body_with_action_timeout_formats_item : sig
+  type t =
+    | Html
+    | Markdown
+    | Json
+    | Links
+    | Screenshot
+    | Pdf
+    | Scrape
+    | Accessibility_tree
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [waitUntil] member of {!Create_body_with_action_timeout_goto_options.t}. *)
 module Create_body_with_action_timeout_goto_options_wait_until : sig
   type t =
@@ -202,6 +236,197 @@ module Create_body_2_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Paper format. Takes priority over width and height if set. *)
+module Create_body_with_action_timeout_pdf_options_format : sig
+  type t =
+    | Letter
+    | Legal
+    | Tabloid
+    | Ledger
+    | A0
+    | A1
+    | A2
+    | A3
+    | A4
+    | A5
+    | A6
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Sets the height of paper. Can be a number or string with unit. *)
+module Create_body_with_action_timeout_pdf_options_height : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [bottom] member of {!Create_body_with_action_timeout_pdf_options_margin.t}. *)
+module Create_body_with_action_timeout_pdf_options_margin_top : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Set the PDF margins. Useful when setting header and footer. *)
+module Create_body_with_action_timeout_pdf_options_margin : sig
+  type t = {
+    bottom : Create_body_with_action_timeout_pdf_options_margin_top.t option;
+    left : Create_body_with_action_timeout_pdf_options_margin_top.t option;
+    right : Create_body_with_action_timeout_pdf_options_margin_top.t option;
+    top : Create_body_with_action_timeout_pdf_options_margin_top.t option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?bottom:Create_body_with_action_timeout_pdf_options_margin_top.t ->
+    ?left:Create_body_with_action_timeout_pdf_options_margin_top.t ->
+    ?right:Create_body_with_action_timeout_pdf_options_margin_top.t ->
+    ?top:Create_body_with_action_timeout_pdf_options_margin_top.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Sets the width of paper. Can be a number or string with unit. *)
+module Create_body_with_action_timeout_pdf_options_width : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [pdfOptions] member of {!Create_body_with_action_timeout.t}. *)
+module Create_body_with_action_timeout_pdf_options : sig
+  type t = {
+    display_header_footer : bool option;
+        (** Whether to show the header and footer. *)
+    footer_template : string option;  (** HTML template for the print footer. *)
+    format : Create_body_with_action_timeout_pdf_options_format.t option;
+        (** Paper format. Takes priority over width and height if set. *)
+    header_template : string option;  (** HTML template for the print header. *)
+    height : Create_body_with_action_timeout_pdf_options_height.t option;
+        (** Sets the height of paper. Can be a number or string with unit. *)
+    landscape : bool option;  (** Whether to print in landscape orientation. *)
+    margin : Create_body_with_action_timeout_pdf_options_margin.t option;
+        (** Set the PDF margins. Useful when setting header and footer. *)
+    omit_background : bool option;
+        (** Hides default white background and allows generating pdfs with transparency. *)
+    outline : bool option;  (** Generate document outline. *)
+    page_ranges : string option;
+        (** Paper ranges to print, e.g. '1-5, 8, 11-13'. *)
+    prefer_css_page_size : bool option;
+        (** Give CSS \@page size priority over other size declarations. *)
+    print_background : bool option;
+        (** Set to true to print background graphics. *)
+    scale : float option;
+        (** Scales the rendering of the web page. Amount must be between 0.1 and 2. *)
+    tagged : bool option;  (** Generate tagged (accessible) PDF. *)
+    timeout : float option;  (** Timeout in milliseconds. *)
+    width : Create_body_with_action_timeout_pdf_options_width.t option;
+        (** Sets the width of paper. Can be a number or string with unit. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?display_header_footer:bool ->
+    ?footer_template:string ->
+    ?format:Create_body_with_action_timeout_pdf_options_format.t ->
+    ?header_template:string ->
+    ?height:Create_body_with_action_timeout_pdf_options_height.t ->
+    ?landscape:bool ->
+    ?margin:Create_body_with_action_timeout_pdf_options_margin.t ->
+    ?omit_background:bool ->
+    ?outline:bool ->
+    ?page_ranges:string ->
+    ?prefer_css_page_size:bool ->
+    ?print_background:bool ->
+    ?scale:float ->
+    ?tagged:bool ->
+    ?timeout:float ->
+    ?width:Create_body_with_action_timeout_pdf_options_width.t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [clip] member of {!Create_body_with_action_timeout_screenshot_options.t}. *)
+module Create_body_with_action_timeout_screenshot_options_clip : sig
+  type t = {
+    height : float;
+    scale : float option;
+    width : float;
+    x : float;
+    y : float;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    height:float ->
+    ?scale:float ->
+    width:float ->
+    x:float ->
+    y:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [screenshotOptions] member of {!Create_body_with_action_timeout.t}. *)
+module Create_body_with_action_timeout_screenshot_options : sig
+  type t = {
+    capture_beyond_viewport : bool option;
+    clip : Create_body_with_action_timeout_screenshot_options_clip.t option;
+    from_surface : bool option;
+    full_page : bool option;
+    omit_background : bool option;
+    optimize_for_speed : bool option;
+    quality : float option;
+    type_ : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_beyond_viewport:bool ->
+    ?clip:Create_body_with_action_timeout_screenshot_options_clip.t ->
+    ?from_surface:bool ->
+    ?full_page:bool ->
+    ?omit_background:bool ->
+    ?optimize_for_speed:bool ->
+    ?quality:float ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Check {{:https://pptr.dev/api/puppeteer.page.setviewport} options}. *)
 module Create_body_with_action_timeout_viewport : sig
   type t = {
@@ -279,10 +504,14 @@ module Create_body_with_action_timeout : sig
         (** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: \['search', 'ai-input', 'ai-train'\]. *)
     depth : float option;
         (** Maximum number of levels deep the crawler will traverse from the starting URL. *)
+    elements : Create_body_with_action_timeout_elements_item.t list option;
+        (** CSS selectors to extract when [formats] includes [scrape]. *)
     emulate_media_type : string option;
-    formats : string list option;  (** Formats to return. Default is [html]. *)
+    formats : Create_body_with_action_timeout_formats_item.t list option;
+        (** Formats to return. Default is [html]. [links] returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require [render]. *)
     goto_options : Create_body_with_action_timeout_goto_options.t option;
         (** Check {{:https://pptr.dev/api/puppeteer.gotooptions} options}. *)
+    interesting_only : bool option;
     json_options : Create_body_2_json_options.t option;
         (** Options for JSON extraction. *)
     limit : float option;  (** Maximum number of URLs to crawl. *)
@@ -292,12 +521,18 @@ module Create_body_with_action_timeout : sig
         (** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. *)
     options : Create_body_2_options.t option;
         (** Additional options for the crawler. *)
+    pdf_options : Create_body_with_action_timeout_pdf_options.t option;
     reject_request_pattern : string list option;
         (** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. *)
     reject_resource_types : string list option;
         (** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. *)
     render : bool option;
         (** Whether to render the page or fetch static content. True by default. *)
+    root : string option;
+    screenshot_options :
+      Create_body_with_action_timeout_screenshot_options.t option;
+    scroll_page : bool option;
+    selector : string option;
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
     set_java_script_enabled : bool option;
     source : string option;
@@ -328,17 +563,24 @@ module Create_body_with_action_timeout : sig
     ?cookies:Create_body_with_action_timeout_cookies_item.t list ->
     ?crawl_purposes:string list ->
     ?depth:float ->
+    ?elements:Create_body_with_action_timeout_elements_item.t list ->
     ?emulate_media_type:string ->
-    ?formats:string list ->
+    ?formats:Create_body_with_action_timeout_formats_item.t list ->
     ?goto_options:Create_body_with_action_timeout_goto_options.t ->
+    ?interesting_only:bool ->
     ?json_options:Create_body_2_json_options.t ->
     ?limit:float ->
     ?max_age:float ->
     ?modified_since:int ->
     ?options:Create_body_2_options.t ->
+    ?pdf_options:Create_body_with_action_timeout_pdf_options.t ->
     ?reject_request_pattern:string list ->
     ?reject_resource_types:string list ->
     ?render:bool ->
+    ?root:string ->
+    ?screenshot_options:Create_body_with_action_timeout_screenshot_options.t ->
+    ?scroll_page:bool ->
+    ?selector:string ->
     ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
     ?set_java_script_enabled:bool ->
     ?source:string ->
@@ -351,6 +593,25 @@ module Create_body_with_action_timeout : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [formats] member of {!Create_body_2.t}. *)
+module Create_body_2_formats_item : sig
+  type t =
+    | Html
+    | Markdown
+    | Json
+    | Links
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** An alternative of {!Create_body.t}. *)
 module Create_body_2 : sig
   type t = {
@@ -360,7 +621,8 @@ module Create_body_2 : sig
         (** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: \['search', 'ai-input', 'ai-train'\]. *)
     depth : float option;
         (** Maximum number of levels deep the crawler will traverse from the starting URL. *)
-    formats : string list option;  (** Formats to return. Default is [html]. *)
+    formats : Create_body_2_formats_item.t list option;
+        (** Formats to return. Default is [html]. [links] returns the links found on the page that the crawler can follow. *)
     json_options : Create_body_2_json_options.t option;
         (** Options for JSON extraction. *)
     limit : float option;  (** Maximum number of URLs to crawl. *)
@@ -384,7 +646,7 @@ module Create_body_2 : sig
     ?content_use:string ->
     ?crawl_purposes:string list ->
     ?depth:float ->
-    ?formats:string list ->
+    ?formats:Create_body_2_formats_item.t list ->
     ?json_options:Create_body_2_json_options.t ->
     ?limit:float ->
     ?max_age:float ->
@@ -407,6 +669,160 @@ module Create_body : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
+end
+
+(** Type of the [checked] member of {!Serialized_ax_node.t}. *)
+module Serialized_ax_node_checked : sig
+  type t =
+    | Bool of bool
+    | Mixed
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [value] member of {!Serialized_ax_node.t}. *)
+module Serialized_ax_node_value : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Accessibility tree node *)
+module Serialized_ax_node : sig
+  type t = {
+    autocomplete : string option;
+    checked : Serialized_ax_node_checked.t option;
+    children : t list option;
+    description : string option;
+    disabled : bool option;
+    expanded : bool option;
+    focused : bool option;
+    haspopup : string option;
+    invalid : string option;
+    keyshortcuts : string option;
+    level : float option;
+    modal : bool option;
+    multiline : bool option;
+    multiselectable : bool option;
+    name : string option;
+    orientation : string option;
+    pressed : Serialized_ax_node_checked.t option;
+    readonly : bool option;
+    required : bool option;
+    role : string;
+    roledescription : string option;
+    selected : bool option;
+    value : Serialized_ax_node_value.t option;
+    valuemax : float option;
+    valuemin : float option;
+    valuetext : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?autocomplete:string ->
+    ?checked:Serialized_ax_node_checked.t ->
+    ?children:t list ->
+    ?description:string ->
+    ?disabled:bool ->
+    ?expanded:bool ->
+    ?focused:bool ->
+    ?haspopup:string ->
+    ?invalid:string ->
+    ?keyshortcuts:string ->
+    ?level:float ->
+    ?modal:bool ->
+    ?multiline:bool ->
+    ?multiselectable:bool ->
+    ?name:string ->
+    ?orientation:string ->
+    ?pressed:Serialized_ax_node_checked.t ->
+    ?readonly:bool ->
+    ?required:bool ->
+    role:string ->
+    ?roledescription:string ->
+    ?selected:bool ->
+    ?value:Serialized_ax_node_value.t ->
+    ?valuemax:float ->
+    ?valuemin:float ->
+    ?valuetext:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Accessibility tree node *)
+module Get_result_records_item_accessibility_tree : sig
+  type t = {
+    autocomplete : string option;
+    checked : Serialized_ax_node_checked.t option;
+    children : Serialized_ax_node.t list option;
+    description : string option;
+    disabled : bool option;
+    expanded : bool option;
+    focused : bool option;
+    haspopup : string option;
+    invalid : string option;
+    keyshortcuts : string option;
+    level : float option;
+    modal : bool option;
+    multiline : bool option;
+    multiselectable : bool option;
+    name : string option;
+    orientation : string option;
+    pressed : Serialized_ax_node_checked.t option;
+    readonly : bool option;
+    required : bool option;
+    role : string;
+    roledescription : string option;
+    selected : bool option;
+    value : Serialized_ax_node_value.t option;
+    valuemax : float option;
+    valuemin : float option;
+    valuetext : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?autocomplete:string ->
+    ?checked:Serialized_ax_node_checked.t ->
+    ?children:Serialized_ax_node.t list ->
+    ?description:string ->
+    ?disabled:bool ->
+    ?expanded:bool ->
+    ?focused:bool ->
+    ?haspopup:string ->
+    ?invalid:string ->
+    ?keyshortcuts:string ->
+    ?level:float ->
+    ?modal:bool ->
+    ?multiline:bool ->
+    ?multiselectable:bool ->
+    ?name:string ->
+    ?orientation:string ->
+    ?pressed:Serialized_ax_node_checked.t ->
+    ?readonly:bool ->
+    ?required:bool ->
+    role:string ->
+    ?roledescription:string ->
+    ?selected:bool ->
+    ?value:Serialized_ax_node_value.t ->
+    ?valuemax:float ->
+    ?valuemin:float ->
+    ?valuetext:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
 end
 
 (** An alternative of {!Get_result_records_item_json.t}. *)
@@ -492,6 +908,93 @@ module Get_result_records_item_outcome : sig
   (** JSON codec. *)
 end
 
+(** PDF asset metadata; fetch the binary from GET /crawl/\{job_id\}/records/\{record_id\}/pdf. Null if unreadable. *)
+module Get_result_records_item_pdf : sig
+  type t = {
+    content_type : string;  (** MIME type of the stored asset. *)
+    size : int;  (** Size of the stored asset in bytes. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : content_type:string -> size:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [attributes] member of {!Get_result_records_item_scrape_item_results_item.t}. *)
+module Get_result_records_item_scrape_item_results_item_attributes_item : sig
+  type t = { name : string; value : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [results] member of {!Get_result_records_item_scrape_item.t}. *)
+module Get_result_records_item_scrape_item_results_item : sig
+  type t = {
+    attributes :
+      Get_result_records_item_scrape_item_results_item_attributes_item.t list;
+    height : float option;
+    html : string;
+    left : float;
+    text : string option;
+    top : float;
+    width : float option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    attributes:
+      Get_result_records_item_scrape_item_results_item_attributes_item.t list ->
+    ?height:float ->
+    html:string ->
+    left:float ->
+    ?text:string ->
+    top:float ->
+    ?width:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [scrape] member of {!Get_result_records_item.t}. *)
+module Get_result_records_item_scrape_item : sig
+  type t = {
+    results : Get_result_records_item_scrape_item_results_item.t list;
+    selector : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    results:Get_result_records_item_scrape_item_results_item.t list ->
+    selector:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Screenshot asset metadata; fetch the binary from GET /crawl/\{job_id\}/records/\{record_id\}/screenshot. Null if unreadable. *)
+module Get_result_records_item_screenshot : sig
+  type t = {
+    content_type : string;  (** MIME type of the stored asset. *)
+    size : int;  (** Size of the stored asset in bytes. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : content_type:string -> size:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Current status of the crawled URL. *)
 module Get_result_records_item_status : sig
   type t =
@@ -516,17 +1019,26 @@ end
 (** Type of the [records] member of {!Get_result.t}. *)
 module Get_result_records_item : sig
   type t = {
+    accessibility_tree : Get_result_records_item_accessibility_tree.t option;
     html : string option;
         (** HTML content of the crawled URL. Null if unreadable or too large to inline. *)
     id : int;  (** Record ID within the crawl job. *)
     json : Get_result_records_item_json.t option;
         (** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. *)
+    links : string list option;
+        (** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. *)
     markdown : string option;
         (** Markdown of the content of the crawled URL. Null if unreadable or too large to inline. *)
     metadata : Get_result_records_item_metadata.t option;
         (** Absent for urls that never reached a fetch. *)
     outcome : Get_result_records_item_outcome.t option;
         (** Result of processing the URL. Absent for older records. *)
+    pdf : Get_result_records_item_pdf.t option;
+        (** PDF asset metadata; fetch the binary from GET /crawl/\{job_id\}/records/\{record_id\}/pdf. Null if unreadable. *)
+    scrape : Get_result_records_item_scrape_item.t list option;
+        (** Elements matched by the requested selectors. *)
+    screenshot : Get_result_records_item_screenshot.t option;
+        (** Screenshot asset metadata; fetch the binary from GET /crawl/\{job_id\}/records/\{record_id\}/screenshot. Null if unreadable. *)
     status : Get_result_records_item_status.t;
         (** Current status of the crawled URL. *)
     url : string;  (** Crawled URL. *)
@@ -536,12 +1048,17 @@ module Get_result_records_item : sig
   (** JSON codec. *)
 
   val make :
+    ?accessibility_tree:Get_result_records_item_accessibility_tree.t ->
     ?html:string ->
     id:int ->
     ?json:Get_result_records_item_json.t ->
+    ?links:string list ->
     ?markdown:string ->
     ?metadata:Get_result_records_item_metadata.t ->
     ?outcome:Get_result_records_item_outcome.t ->
+    ?pdf:Get_result_records_item_pdf.t ->
+    ?scrape:Get_result_records_item_scrape_item.t list ->
+    ?screenshot:Get_result_records_item_screenshot.t ->
     status:Get_result_records_item_status.t ->
     url:string ->
     unit ->
