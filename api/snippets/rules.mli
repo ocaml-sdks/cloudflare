@@ -26,7 +26,7 @@ Example: [3a03d665bac047339bb530ecb439a90d]. *)
     last_updated : Ptime.t option;
         (** Specify the timestamp of when the rule was last modified.
 
-Example: [2000-01-01T00:00:00Z]. *)
+Example: [2000-01-01T00:00:00.000000Z]. *)
     snippet_name : string;  (** Identify the snippet.
 
 Example: [my_snippet]. *)

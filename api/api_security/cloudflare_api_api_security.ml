@@ -20,6 +20,7 @@ module Schema_validation = struct
   module Settings = Schema_validation_settings
 end
 
+module Session_identifier = Session_identifier
 module Session_identifiers = Session_identifiers
 
 (** The groups under [api-security.token-validation]. *)

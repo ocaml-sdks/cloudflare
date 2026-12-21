@@ -146,8 +146,8 @@ end
 (** Type of the [meta] member of {!Botnet_threat_feed_result.t}. *)
 module Botnet_threat_feed_result_meta : sig
   type t = {
-    compare_date : string option;  (** Example: [2026-01-28T00:00:00Z]. *)
-    date : string;  (** Example: [2026-02-04T00:00:00Z]. *)
+    compare_date : string option;  (** Example: [2026-01-28]. *)
+    date : string;  (** Example: [2026-02-04]. *)
     total : int;  (** Example: [50]. *)
   }
 
@@ -551,7 +551,7 @@ Retrieves a list of autonomous systems.
 
 {b Request:} [GET /radar/entities/asns]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -585,7 +585,7 @@ Retrieves a ranked list of Autonomous Systems based on their presence in the Clo
 
 {b Request:} [GET /radar/entities/asns/botnet_threat_feed]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -615,7 +615,7 @@ Retrieves the requested autonomous system information based on IP address. Popul
 
 {b Request:} [GET /radar/entities/asns/ip]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -635,7 +635,7 @@ Retrieves the requested autonomous system information. (A confidence level below
 
 {b Request:} [GET /radar/entities/asns/{asn}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -653,7 +653,7 @@ Retrieves Internet Routing Registry AS-SETs that an AS is a member of.
 
 {b Request:} [GET /radar/entities/asns/{asn}/as_set]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -673,7 +673,7 @@ Retrieves AS-level relationship for given networks.
 
 {b Request:} [GET /radar/entities/asns/{asn}/rel]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

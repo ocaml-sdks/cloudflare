@@ -646,7 +646,7 @@ Retrieves the distribution of layer 7 attacks by HTTP method over time.
 
 {b Request:} [GET /radar/attacks/layer7/timeseries_groups/http_method]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -702,7 +702,7 @@ Retrieves the distribution of layer 7 attacks by HTTP version over time.
 
 {b Request:} [GET /radar/attacks/layer7/timeseries_groups/http_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -758,7 +758,7 @@ Retrieves the distribution of layer 7 attacks by targeted industry over time.
 
 {b Request:} [GET /radar/attacks/layer7/timeseries_groups/industry]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -816,7 +816,7 @@ Retrieves the distribution of layer 7 attacks by IP version used over time.
 
 {b Request:} [GET /radar/attacks/layer7/timeseries_groups/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -872,7 +872,7 @@ Retrieves the distribution of layer 7 attacks by managed rules over time.
 
 {b Request:} [GET /radar/attacks/layer7/timeseries_groups/managed_rules]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -931,7 +931,7 @@ Retrieves the distribution of layer 7 attacks by mitigation product over time.
 
 {b Request:} [GET /radar/attacks/layer7/timeseries_groups/mitigation_product]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -989,7 +989,7 @@ Retrieves the distribution of layer 7 attacks by targeted vertical over time.
 
 {b Request:} [GET /radar/attacks/layer7/timeseries_groups/vertical]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

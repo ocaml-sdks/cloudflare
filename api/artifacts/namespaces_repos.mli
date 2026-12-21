@@ -438,7 +438,7 @@ val shallow_fork :
   Shallow_fork_result.t Cloudflare_runtime.op
 (** Shallow fork a repository.
 
-Copies the tree of one commit from a source repository into an existing empty repository as a single parentless commit.
+Copies the tree of one commit from a source repository in the same account into an existing empty repository as a single parentless commit. Source and target namespaces may have different jurisdictions; copied data is stored in the target namespace’s jurisdiction.
 
 {b Request:} [POST /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/shallow-fork]
 

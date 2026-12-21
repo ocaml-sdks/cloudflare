@@ -22,7 +22,7 @@ module Download_status : sig
   (** JSON codec. *)
 end
 
-(** Type of the [audio] member of {!Create_result.t}. *)
+(** Type of the [audio] member of {!Create_media_alias_result.t}. *)
 module Downloads : sig
   type t = {
     percent_complete : float;
@@ -47,7 +47,7 @@ Example: [https://customer-m033z5x00ks6nunl.cloudflarestream.com/ea95132c1573241
 end
 
 (** An object with download type keys. Each key is optional and only present if that download type has been created. *)
-module Create_result : sig
+module Create_media_alias_result : sig
   type t = {
     audio : Downloads.t option;
         (** The audio-only download. Only present if this download type has been created. *)
@@ -79,9 +79,50 @@ module Download_type : sig
   (** JSON codec. *)
 end
 
+module Create_result = Create_media_alias_result
+(** Response of {!val-create}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val create_media_alias :
+  account_id:string ->
+  identifier:string ->
+  download_type:Download_type.t ->
+  unit ->
+  Create_media_alias_result.t Cloudflare_runtime.op
+(** Create download.
+
+Creates a download for a video of specified type. For backwards-compatibility, POST requests to /downloads will enable the default download.
+
+{b Request:} [POST /accounts/{account_id}/media/{identifier}/downloads/{download_type}]
+
+@param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
+
+@param download_type The type of downloads available are: [default], [audio]. *)
+
+val delete_media_alias :
+  account_id:string ->
+  identifier:string ->
+  download_type:Download_type.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Delete download.
+
+Delete specific type of download. For backwards-compatibility, DELETE requests to /downloads will delete the default download.
+
+{b Request:} [DELETE /accounts/{account_id}/media/{identifier}/downloads/{download_type}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
+
+@param download_type The type of downloads available are: [default], [audio]. *)
 
 val create :
   account_id:string ->

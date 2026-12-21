@@ -56,6 +56,49 @@ module Keys = struct
   let make ?created ?id ?jwk ?pem () = { created; id; jwk; pem }
 end
 
+let list_media_alias ~account_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/keys";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:[]
+            (Jsont.list List_result_item.jsont)))
+    ()
+
+let create_media_alias ~account_id () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/keys";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Keys.jsont))
+    ()
+
+let delete_media_alias ~account_id ~identifier () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/keys/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
+    ()
+
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

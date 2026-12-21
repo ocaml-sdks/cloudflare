@@ -289,7 +289,7 @@ let list ~account_id ?page ?per_page () =
     ()
 
 let export ~account_id ~id ?durable_object_id ?durable_object_name ?jurisdiction
-    () =
+    ?bookmark ?timestamp () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -309,6 +309,9 @@ let export ~account_id ~id ?durable_object_id ?durable_object_name ?jurisdiction
              durable_object_name;
            Cloudflare_runtime.Query.opt "jurisdiction"
              Export_jurisdiction.to_string jurisdiction;
+           Cloudflare_runtime.Query.opt "bookmark" Stdlib.Fun.id bookmark;
+           Cloudflare_runtime.Query.opt "timestamp"
+             Openapi_runtime.date_time_to_string timestamp;
          ])
     ~response:Cloudflare_runtime.Text ()
 

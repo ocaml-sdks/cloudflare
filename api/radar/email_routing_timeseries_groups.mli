@@ -416,13 +416,13 @@ val arc :
   ?format:Format.t ->
   unit ->
   Arc_result.t Cloudflare_runtime.op
-(** Get email ARC validation time series.
+(** Get email routing ARC validation time series.
 
 Retrieves the distribution of emails by ARC (Authenticated Received Chain) validation over time.
 
 {b Request:} [GET /radar/email/routing/timeseries_groups/arc]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -464,13 +464,13 @@ val dkim :
   ?format:Format.t ->
   unit ->
   Dkim_result.t Cloudflare_runtime.op
-(** Get email DKIM validation time series.
+(** Get email routing DKIM validation time series.
 
 Retrieves the distribution of emails by DKIM (DomainKeys Identified Mail) validation over time.
 
 {b Request:} [GET /radar/email/routing/timeseries_groups/dkim]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -512,13 +512,13 @@ val dmarc :
   ?format:Format.t ->
   unit ->
   Dmarc_result.t Cloudflare_runtime.op
-(** Get email DMARC validation time series.
+(** Get email routing DMARC validation time series.
 
 Retrieves the distribution of emails by DMARC (Domain-based Message Authentication, Reporting and Conformance) validation over time.
 
 {b Request:} [GET /radar/email/routing/timeseries_groups/dmarc]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -566,7 +566,7 @@ Retrieves the distribution of emails by encryption status (encrypted vs. not-enc
 
 {b Request:} [GET /radar/email/routing/timeseries_groups/encrypted]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -614,7 +614,7 @@ Retrieves the distribution of emails by IP version over time.
 
 {b Request:} [GET /radar/email/routing/timeseries_groups/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -656,13 +656,13 @@ val spf :
   ?format:Format.t ->
   unit ->
   Spf_result.t Cloudflare_runtime.op
-(** Get email SPF validation time series.
+(** Get email routing SPF validation time series.
 
 Retrieves the distribution of emails by SPF (Sender Policy Framework) validation over time.
 
 {b Request:} [GET /radar/email/routing/timeseries_groups/spf]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

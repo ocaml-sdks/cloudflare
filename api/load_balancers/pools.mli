@@ -650,6 +650,10 @@ end
 
 val list :
   account_id:string ->
+  ?page:int ->
+  ?per_page:int ->
+  ?limit:int ->
+  ?offset:int ->
   ?monitor:string ->
   unit ->
   Pool.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -662,6 +666,14 @@ List configured pools.
 {b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
 
 @param account_id Identifier.
+
+@param page Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+
+@param per_page Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+
+@param limit Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+
+@param offset Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records.
 
 @param monitor The ID of the Monitor to use for checking the health of origins within this pool. *)
 
@@ -682,6 +694,10 @@ Create a new pool.
 
 val bulk_edit :
   account_id:string ->
+  ?page:int ->
+  ?per_page:int ->
+  ?limit:int ->
+  ?offset:int ->
   body:Bulk_edit_body.t ->
   unit ->
   Pool.t Cloudflare_runtime.page Cloudflare_runtime.op
@@ -693,7 +709,15 @@ Apply changes to a number of existing pools, overwriting the supplied properties
 
 {b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write.
 
-@param account_id Identifier. *)
+@param account_id Identifier.
+
+@param page Page of pools to update, starting at 1. Defaults to 1. Ignored when a nonzero offset is provided.
+
+@param per_page Maximum number of pools to update. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Takes precedence over limit.
+
+@param limit Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Ignored when per_page is provided.
+
+@param offset Number of pools to skip before applying changes. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero. A nonzero value takes precedence over page. *)
 
 val get :
   account_id:string -> pool_id:string -> unit -> Pool.t Cloudflare_runtime.op

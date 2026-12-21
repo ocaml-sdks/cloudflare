@@ -4,6 +4,17 @@
 
 (** {1 Types} *)
 
+(** Beta. The Threat Event that carried this indicator for this article, and when. Null when none did or it is not recorded. *)
+module List_result_indicators_item_event : sig
+  type t = { id : string; published_at : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : id:string -> published_at:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of the [indicators] member of {!List_result.t}. *)
 module List_result_indicators_item : sig
   type t = {
@@ -11,9 +22,13 @@ module List_result_indicators_item : sig
     article_title : string option;
     dataset_id : string option;
         (** Threat Events dataset identifier for navigating from this indicator. Null when the account feeds dataset mapping is unavailable. *)
+    event : List_result_indicators_item_event.t option;
+        (** Beta. The Threat Event that carried this indicator for this article, and when. Null when none did or it is not recorded. *)
     feed_display_name : string option;
     feed_id : string;
     id : string;
+    observed_at : string option;
+        (** Beta. When this article first mentioned the indicator; reprocessing keeps it. Null when not recorded. *)
     type_ : string;
     value : string;
   }
@@ -25,9 +40,11 @@ module List_result_indicators_item : sig
     article_id:string ->
     ?article_title:string ->
     ?dataset_id:string ->
+    ?event:List_result_indicators_item_event.t ->
     ?feed_display_name:string ->
     feed_id:string ->
     id:string ->
+    ?observed_at:string ->
     type_:string ->
     value:string ->
     unit ->
@@ -89,6 +106,7 @@ val list :
   account_id:string ->
   ?feed_id:string ->
   ?article_id:string ->
+  ?value:string ->
   ?search:string ->
   ?per_page:int ->
   ?sort:string ->
@@ -108,6 +126,8 @@ Lists indicators of compromise extracted from the account's Threat Signals artic
 
 @param article_id Article UUID filter. Omit to include indicators from every article.
 
+@param value Exact indicator value filter, for example [evil.example] or a full URL. Unlike [search], it matches the whole value only.
+
 @param search NFC-normalized and trimmed, case-insensitive literal substring search of indicator values. Requires 3–500 Unicode code points; the upper code-point bound is described here because OpenAPI string length cannot precisely express it without imposing UTF-16 semantics.
 
 @param per_page Number of indicators per cursor page, from 1 to 100. Defaults to 20.
@@ -116,4 +136,4 @@ Lists indicators of compromise extracted from the account's Threat Signals artic
 
 @param include_total When true on the first page, count matching indicators and return an exact total. Defaults to false; cursor pages do not recalculate totals.
 
-@param cursor Opaque cursor from the previous response's [pagination.cursor]. When provided, page size, ordering, and filters come from the cursor. Sending [per_page], [sort], [include_total], [feed_id], [article_id], or [search] alongside it returns a 400 [CursorFilterConflictError]. *)
+@param cursor Opaque cursor from the previous response's [pagination.cursor]. When provided, page size, ordering, and filters come from the cursor. Sending [per_page], [sort], [include_total], [feed_id], [article_id], [value], or [search] alongside it returns a 400 [CursorFilterConflictError]. *)

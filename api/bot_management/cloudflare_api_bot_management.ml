@@ -253,6 +253,7 @@ end
 module Bot_fight_mode_config = struct
   type t = {
     ai_agents : Ai_agents.t option;
+    ai_bots_migration_opt_out : bool option;
     ai_bots_protection : Ai_bots_protection.t option;
     ai_search : Ai_search.t option;
     ai_training : Ai_training.t option;
@@ -274,6 +275,7 @@ module Bot_fight_mode_config = struct
     Jsont.Object.map ~kind:"Bot_fight_mode_config"
       (fun
         ai_agents
+        ai_bots_migration_opt_out
         ai_bots_protection
         ai_search
         ai_training
@@ -291,6 +293,7 @@ module Bot_fight_mode_config = struct
       ->
         {
           ai_agents;
+          ai_bots_migration_opt_out;
           ai_bots_protection;
           ai_search;
           ai_training;
@@ -309,6 +312,9 @@ module Bot_fight_mode_config = struct
     |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_agents)
+    |> Jsont.Object.mem "ai_bots_migration_opt_out" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_bots_migration_opt_out)
     |> Jsont.Object.mem "ai_bots_protection"
          (Jsont.option Ai_bots_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -358,13 +364,14 @@ module Bot_fight_mode_config = struct
          ~enc:(fun (r : t) -> r.stale_zone_configuration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ai_agents ?ai_bots_protection ?ai_search ?ai_training ?ai_user
-      ?bot_preference_sync_enabled ?cf_robots_variant ?content_bots_protection
-      ?crawler_protection ?enable_js ?is_robots_txt_managed
-      ?jsd_api_results_enabled ?using_latest_model ?fight_mode
-      ?stale_zone_configuration () =
+  let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
+      ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
+      ?content_bots_protection ?crawler_protection ?enable_js
+      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
+      ?fight_mode ?stale_zone_configuration () =
     {
       ai_agents;
+      ai_bots_migration_opt_out;
       ai_bots_protection;
       ai_search;
       ai_training;
@@ -435,6 +442,7 @@ end
 module Sbfm_definitely_config = struct
   type t = {
     ai_agents : Ai_agents.t option;
+    ai_bots_migration_opt_out : bool option;
     ai_bots_protection : Ai_bots_protection.t option;
     ai_search : Ai_search.t option;
     ai_training : Ai_training.t option;
@@ -459,6 +467,7 @@ module Sbfm_definitely_config = struct
     Jsont.Object.map ~kind:"Sbfm_definitely_config"
       (fun
         ai_agents
+        ai_bots_migration_opt_out
         ai_bots_protection
         ai_search
         ai_training
@@ -479,6 +488,7 @@ module Sbfm_definitely_config = struct
       ->
         {
           ai_agents;
+          ai_bots_migration_opt_out;
           ai_bots_protection;
           ai_search;
           ai_training;
@@ -500,6 +510,9 @@ module Sbfm_definitely_config = struct
     |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_agents)
+    |> Jsont.Object.mem "ai_bots_migration_opt_out" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_bots_migration_opt_out)
     |> Jsont.Object.mem "ai_bots_protection"
          (Jsont.option Ai_bots_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -561,14 +574,16 @@ module Sbfm_definitely_config = struct
          ~enc:(fun (r : t) -> r.stale_zone_configuration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ai_agents ?ai_bots_protection ?ai_search ?ai_training ?ai_user
-      ?bot_preference_sync_enabled ?cf_robots_variant ?content_bots_protection
-      ?crawler_protection ?enable_js ?is_robots_txt_managed
-      ?jsd_api_results_enabled ?using_latest_model ?optimize_wordpress
-      ?sbfm_definitely_automated ?sbfm_static_resource_protection
-      ?sbfm_verified_bots ?stale_zone_configuration () =
+  let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
+      ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
+      ?content_bots_protection ?crawler_protection ?enable_js
+      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
+      ?optimize_wordpress ?sbfm_definitely_automated
+      ?sbfm_static_resource_protection ?sbfm_verified_bots
+      ?stale_zone_configuration () =
     {
       ai_agents;
+      ai_bots_migration_opt_out;
       ai_bots_protection;
       ai_search;
       ai_training;
@@ -626,6 +641,7 @@ end
 module Sbfm_likely_config = struct
   type t = {
     ai_agents : Ai_agents.t option;
+    ai_bots_migration_opt_out : bool option;
     ai_bots_protection : Ai_bots_protection.t option;
     ai_search : Ai_search.t option;
     ai_training : Ai_training.t option;
@@ -651,6 +667,7 @@ module Sbfm_likely_config = struct
     Jsont.Object.map ~kind:"Sbfm_likely_config"
       (fun
         ai_agents
+        ai_bots_migration_opt_out
         ai_bots_protection
         ai_search
         ai_training
@@ -672,6 +689,7 @@ module Sbfm_likely_config = struct
       ->
         {
           ai_agents;
+          ai_bots_migration_opt_out;
           ai_bots_protection;
           ai_search;
           ai_training;
@@ -694,6 +712,9 @@ module Sbfm_likely_config = struct
     |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_agents)
+    |> Jsont.Object.mem "ai_bots_migration_opt_out" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_bots_migration_opt_out)
     |> Jsont.Object.mem "ai_bots_protection"
          (Jsont.option Ai_bots_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -759,15 +780,16 @@ module Sbfm_likely_config = struct
          ~enc:(fun (r : t) -> r.stale_zone_configuration)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ai_agents ?ai_bots_protection ?ai_search ?ai_training ?ai_user
-      ?bot_preference_sync_enabled ?cf_robots_variant ?content_bots_protection
-      ?crawler_protection ?enable_js ?is_robots_txt_managed
-      ?jsd_api_results_enabled ?using_latest_model ?optimize_wordpress
-      ?sbfm_definitely_automated ?sbfm_likely_automated
+  let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
+      ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
+      ?content_bots_protection ?crawler_protection ?enable_js
+      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
+      ?optimize_wordpress ?sbfm_definitely_automated ?sbfm_likely_automated
       ?sbfm_static_resource_protection ?sbfm_verified_bots
       ?stale_zone_configuration () =
     {
       ai_agents;
+      ai_bots_migration_opt_out;
       ai_bots_protection;
       ai_search;
       ai_training;
@@ -854,6 +876,7 @@ end
 module Bm_subscription_config = struct
   type t = {
     ai_agents : Ai_agents.t option;
+    ai_bots_migration_opt_out : bool option;
     ai_bots_protection : Ai_bots_protection.t option;
     ai_search : Ai_search.t option;
     ai_training : Ai_training.t option;
@@ -877,6 +900,7 @@ module Bm_subscription_config = struct
     Jsont.Object.map ~kind:"Bm_subscription_config"
       (fun
         ai_agents
+        ai_bots_migration_opt_out
         ai_bots_protection
         ai_search
         ai_training
@@ -896,6 +920,7 @@ module Bm_subscription_config = struct
       ->
         {
           ai_agents;
+          ai_bots_migration_opt_out;
           ai_bots_protection;
           ai_search;
           ai_training;
@@ -916,6 +941,9 @@ module Bm_subscription_config = struct
     |> Jsont.Object.mem "ai_agents" (Jsont.option Ai_agents.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.ai_agents)
+    |> Jsont.Object.mem "ai_bots_migration_opt_out" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ai_bots_migration_opt_out)
     |> Jsont.Object.mem "ai_bots_protection"
          (Jsont.option Ai_bots_protection.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -971,13 +999,15 @@ module Bm_subscription_config = struct
          ~enc:(fun (r : t) -> r.suppress_session_score)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?ai_agents ?ai_bots_protection ?ai_search ?ai_training ?ai_user
-      ?bot_preference_sync_enabled ?cf_robots_variant ?content_bots_protection
-      ?crawler_protection ?enable_js ?is_robots_txt_managed
-      ?jsd_api_results_enabled ?using_latest_model ?auto_update_model
-      ?bm_cookie_enabled ?stale_zone_configuration ?suppress_session_score () =
+  let make ?ai_agents ?ai_bots_migration_opt_out ?ai_bots_protection ?ai_search
+      ?ai_training ?ai_user ?bot_preference_sync_enabled ?cf_robots_variant
+      ?content_bots_protection ?crawler_protection ?enable_js
+      ?is_robots_txt_managed ?jsd_api_results_enabled ?using_latest_model
+      ?auto_update_model ?bm_cookie_enabled ?stale_zone_configuration
+      ?suppress_session_score () =
     {
       ai_agents;
+      ai_bots_migration_opt_out;
       ai_bots_protection;
       ai_search;
       ai_training;
@@ -1014,6 +1044,7 @@ module Get_result = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "ai_agents";
+                   "ai_bots_migration_opt_out";
                    "ai_bots_protection";
                    "ai_search";
                    "ai_training";
@@ -1036,6 +1067,7 @@ module Get_result = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "ai_agents";
+                   "ai_bots_migration_opt_out";
                    "ai_bots_protection";
                    "ai_search";
                    "ai_training";
@@ -1061,6 +1093,7 @@ module Get_result = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "ai_agents";
+                   "ai_bots_migration_opt_out";
                    "ai_bots_protection";
                    "ai_search";
                    "ai_training";
@@ -1087,6 +1120,7 @@ module Get_result = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "ai_agents";
+                   "ai_bots_migration_opt_out";
                    "ai_bots_protection";
                    "ai_search";
                    "ai_training";
@@ -1140,6 +1174,7 @@ module Config_single = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "ai_agents";
+                   "ai_bots_migration_opt_out";
                    "ai_bots_protection";
                    "ai_search";
                    "ai_training";
@@ -1162,6 +1197,7 @@ module Config_single = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "ai_agents";
+                   "ai_bots_migration_opt_out";
                    "ai_bots_protection";
                    "ai_search";
                    "ai_training";
@@ -1187,6 +1223,7 @@ module Config_single = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "ai_agents";
+                   "ai_bots_migration_opt_out";
                    "ai_bots_protection";
                    "ai_search";
                    "ai_training";
@@ -1213,6 +1250,7 @@ module Config_single = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "ai_agents";
+                   "ai_bots_migration_opt_out";
                    "ai_bots_protection";
                    "ai_search";
                    "ai_training";

@@ -788,6 +788,150 @@ module Video_update = struct
     }
 end
 
+let list_media_alias ~account_id ?status ?creator ?type_ ?asc ?video_name
+    ?search ?start ?end_ ?include_counts ?id ?name ?live_input_id ?before ?after
+    ?limit () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "status" Media_state.to_string status;
+           Cloudflare_runtime.Query.opt "creator" Stdlib.Fun.id creator;
+           Cloudflare_runtime.Query.opt "type" Stdlib.Fun.id type_;
+           Cloudflare_runtime.Query.opt "asc" Stdlib.string_of_bool asc;
+           Cloudflare_runtime.Query.opt "video_name" Stdlib.Fun.id video_name;
+           Cloudflare_runtime.Query.opt "search" Stdlib.Fun.id search;
+           Cloudflare_runtime.Query.opt "start"
+             Openapi_runtime.date_time_to_string start;
+           Cloudflare_runtime.Query.opt "end"
+             Openapi_runtime.date_time_to_string end_;
+           Cloudflare_runtime.Query.opt "include_counts" Stdlib.string_of_bool
+             include_counts;
+           Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
+           Cloudflare_runtime.Query.opt "name" Stdlib.Fun.id name;
+           Cloudflare_runtime.Query.opt "live_input_id" Stdlib.Fun.id
+             live_input_id;
+           Cloudflare_runtime.Query.opt "before"
+             Openapi_runtime.date_time_to_string before;
+           Cloudflare_runtime.Query.opt "after"
+             Openapi_runtime.date_time_to_string after;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:[] (Jsont.list Videos.jsont)))
+    ()
+
+let create_media_alias ~account_id ?direct_user ~tus_resumable ?upload_creator
+    ~upload_length ?upload_metadata () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "direct_user" Stdlib.string_of_bool
+             direct_user;
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           [ ("Tus-Resumable", Stdlib.Fun.id tus_resumable) ];
+           Cloudflare_runtime.Query.opt "Upload-Creator" Stdlib.Fun.id
+             upload_creator;
+           [ ("Upload-Length", Stdlib.string_of_int upload_length) ];
+           Cloudflare_runtime.Query.opt "Upload-Metadata" Stdlib.Fun.id
+             upload_metadata;
+         ])
+    ~response:Cloudflare_runtime.Empty ()
+
+let clip_media_alias ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/clip";
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Video_clip_standard.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Videos.jsont))
+    ()
+
+let copy_media_alias ~account_id ?upload_creator ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/copy";
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "Upload-Creator" Stdlib.Fun.id
+             upload_creator;
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Video_copy_request.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Videos.jsont))
+    ()
+
+let get_media_alias ~account_id ~identifier () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Videos.jsont))
+    ()
+
+let edit_media_alias ~account_id ~identifier ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Video_update.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Videos.jsont))
+    ()
+
+let delete_media_alias ~account_id ~identifier () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~response:Cloudflare_runtime.Empty ()
+
 let list ~account_id ?status ?creator ?type_ ?asc ?video_name ?search ?start
     ?end_ ?include_counts ?id ?name ?live_input_id ?before ?after ?limit () =
   Cloudflare_runtime.make ~meth:`GET

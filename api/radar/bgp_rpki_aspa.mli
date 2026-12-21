@@ -268,7 +268,7 @@ Retrieves ASPA (Autonomous System Provider Authorization) changes over time. Ret
 
 {b Request:} [GET /radar/bgp/rpki/aspa/changes]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -296,7 +296,7 @@ Retrieves current or historical ASPA (Autonomous System Provider Authorization) 
 
 {b Request:} [GET /radar/bgp/rpki/aspa/snapshot]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -325,7 +325,7 @@ Retrieves ASPA (Autonomous System Provider Authorization) object count over time
 
 {b Request:} [GET /radar/bgp/rpki/aspa/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

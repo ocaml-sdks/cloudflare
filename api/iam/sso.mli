@@ -53,7 +53,7 @@ module Sso_connector : sig
     created_on : Ptime.t option;
         (** Timestamp for the creation of the SSO connector
 
-Example: [2025-01-01T12:21:02Z]. *)
+Example: [2025-01-01T12:21:02.0000Z]. *)
     email_domain : string option;  (** Example: [example.com]. *)
     enabled : bool option;  (** Example: [false]. *)
     id : string option;
@@ -63,7 +63,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
     updated_on : Ptime.t option;
         (** Timestamp for the last update of the SSO connector
 
-Example: [2025-01-01T12:21:02Z]. *)
+Example: [2025-01-01T12:21:02.0000Z]. *)
     use_fedramp_language : bool option;
         (** Controls the display of FedRAMP language to the user during SSO login
 

@@ -124,7 +124,7 @@ Retrieves the top network prefixes by BGP updates.
 
 {b Request:} [GET /radar/bgp/top/prefixes]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

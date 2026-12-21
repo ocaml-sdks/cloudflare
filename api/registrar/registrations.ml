@@ -1175,3 +1175,7 @@ let get_update_status ~account_id ~domain_name () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Workflow_status.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Contacts = Registrations_contacts

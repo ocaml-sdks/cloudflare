@@ -214,14 +214,28 @@ end
 
     Each function returns an operation, which a runner sends. *)
 
-val list : unit -> Monitor.t Cloudflare_runtime.page Cloudflare_runtime.op
+val list :
+  ?page:int ->
+  ?per_page:int ->
+  ?limit:int ->
+  ?offset:int ->
+  unit ->
+  Monitor.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List Monitors.
 
 List configured monitors for a user.
 
 {b Request:} [GET /user/load_balancers/monitors]
 
-{b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read. *)
+{b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+
+@param page Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+
+@param per_page Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+
+@param limit Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+
+@param offset Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records. *)
 
 val create : body:Monitor_editable.t -> unit -> Monitor.t Cloudflare_runtime.op
 (** Create Monitor.

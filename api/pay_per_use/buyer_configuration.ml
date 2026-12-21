@@ -24,7 +24,6 @@ module Ppu_operator_configuration_result = struct
   type t = {
     billing_method : Ppu_operator_configuration_result_billing_method.t;
     cf_verified : bool;
-    default_price_usd_microcents : int64 option;
     enabled : bool;
     id : string;
     name : string;
@@ -32,31 +31,14 @@ module Ppu_operator_configuration_result = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Ppu_operator_configuration_result"
-      (fun
-        billing_method
-        cf_verified
-        default_price_usd_microcents
-        enabled
-        id
-        name
-      ->
-        {
-          billing_method;
-          cf_verified;
-          default_price_usd_microcents;
-          enabled;
-          id;
-          name;
-        })
+      (fun billing_method cf_verified enabled id name ->
+        { billing_method; cf_verified; enabled; id; name })
     |> Jsont.Object.mem "billing_method"
          Ppu_operator_configuration_result_billing_method.jsont
          ~enc:(fun (r : t) -> r.billing_method)
     |> Jsont.Object.mem "cf_verified"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.cf_verified)
-    |> Jsont.Object.mem "default_price_usd_microcents"
-         (Jsont.option Cloudflare_runtime.int64) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.default_price_usd_microcents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -65,103 +47,53 @@ module Ppu_operator_configuration_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~billing_method ?(cf_verified = false) ?default_price_usd_microcents
-      ~enabled ~id ~name () =
-    {
-      billing_method;
-      cf_verified;
-      default_price_usd_microcents;
-      enabled;
-      id;
-      name;
-    }
+  let make ~billing_method ?(cf_verified = false) ?(enabled = false) ~id ~name
+      () =
+    { billing_method; cf_verified; enabled; id; name }
 end
 
 module Ppu_operator_configuration = struct
-  type t = {
-    default_price_usd_microcents : int64 option option;
-    enabled : bool option option;
-    name : string;
-  }
+  type t = { name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_operator_configuration"
-      (fun default_price_usd_microcents enabled name ->
-        { default_price_usd_microcents; enabled; name })
-    |> Jsont.Object.mem "default_price_usd_microcents"
-         (Cloudflare_runtime.nullable Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_price_usd_microcents)
-    |> Jsont.Object.mem "enabled" (Cloudflare_runtime.nullable Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
+    Jsont.Object.map ~kind:"Ppu_operator_configuration" (fun name -> { name })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?default_price_usd_microcents ?enabled ~name () =
-    {
-      default_price_usd_microcents =
-        Stdlib.Option.map Stdlib.Option.some default_price_usd_microcents;
-      enabled = Stdlib.Option.map Stdlib.Option.some enabled;
-      name;
-    }
+  let make ~name () = { name }
 end
 
 module Ppu_operator_configuration_status = struct
-  type t = {
-    cf_verified : bool;
-    default_price_usd_microcents : int64 option;
-    enabled : bool;
-    name : string;
-  }
+  type t = { cf_verified : bool; enabled : bool; name : string }
 
   let jsont =
     Jsont.Object.map ~kind:"Ppu_operator_configuration_status"
-      (fun cf_verified default_price_usd_microcents enabled name ->
-        { cf_verified; default_price_usd_microcents; enabled; name })
+      (fun cf_verified enabled name -> { cf_verified; enabled; name })
     |> Jsont.Object.mem "cf_verified"
          (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
          ~enc:(fun (r : t) -> r.cf_verified)
-    |> Jsont.Object.mem "default_price_usd_microcents"
-         (Jsont.option Cloudflare_runtime.int64) ~dec_absent:Stdlib.Option.None
-         ~enc:(fun (r : t) -> r.default_price_usd_microcents)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?(cf_verified = false) ?default_price_usd_microcents ~enabled ~name
-      () =
-    { cf_verified; default_price_usd_microcents; enabled; name }
+  let make ?(cf_verified = false) ?(enabled = false) ~name () =
+    { cf_verified; enabled; name }
 end
 
 module Ppu_operator_configuration_update = struct
-  type t = {
-    default_price_usd_microcents : int64 option;
-    enabled : bool option;
-    name : string option;
-  }
+  type t = { name : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Ppu_operator_configuration_update"
-      (fun default_price_usd_microcents enabled name ->
-        { default_price_usd_microcents; enabled; name })
-    |> Jsont.Object.mem "default_price_usd_microcents"
-         (Jsont.option Cloudflare_runtime.int64)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.default_price_usd_microcents)
-    |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.name)
+    Jsont.Object.map ~kind:"Ppu_operator_configuration_update" (fun name ->
+        { name })
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?default_price_usd_microcents ?enabled ?name () =
-    { default_price_usd_microcents; enabled; name }
+  let make ~name () = { name }
 end
 
 let get ~account_id () =

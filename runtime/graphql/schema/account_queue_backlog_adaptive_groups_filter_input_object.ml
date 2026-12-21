@@ -67,3 +67,10 @@ let queue_id :
       [ `AccountQueueBacklogAdaptiveGroupsFilter_InputObject ] )
     Filter.column =
   Filter.column "queueId" Jsont.string
+
+let tags :
+    ( string,
+      Filter.array,
+      [ `AccountQueueBacklogAdaptiveGroupsFilter_InputObject ] )
+    Filter.column =
+  Filter.column "tags" Jsont.string

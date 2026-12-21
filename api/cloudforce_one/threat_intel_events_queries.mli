@@ -9,7 +9,7 @@ module List_response_item : sig
   type t = {
     account_id : int;  (** Account ID *)
     alert_enabled : bool;
-        (** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. *)
+        (** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a [saved_view_alert_*] reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. *)
     alert_rollup_enabled : bool;
         (** Deprecated: saved-query alerting and rules were removed. Always false.
 
@@ -67,7 +67,7 @@ end
 module Create_body : sig
   type t = {
     alert_enabled : bool option;
-        (** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. *)
+        (** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a [saved_view_alert_*] reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. *)
     alert_rollup_enabled : bool option;
         (** Deprecated and ignored: saved-query alerting and rules were removed.
 
@@ -109,7 +109,7 @@ module Create_response : sig
   type t = {
     account_id : int;  (** Account ID *)
     alert_enabled : bool;
-        (** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. *)
+        (** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a [saved_view_alert_*] reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. *)
     alert_rollup_enabled : bool;
         (** Deprecated: saved-query alerting and rules were removed. Always false.
 
@@ -170,7 +170,7 @@ module Get_response = Create_response
 module Replace_body : sig
   type t = {
     alert_enabled : bool option;
-        (** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. *)
+        (** Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a [saved_view_alert_*] reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported. *)
     alert_rollup_enabled : bool option;
         (** Deprecated and ignored: saved-query alerting and rules were removed.
 
@@ -235,6 +235,7 @@ Lists the account's saved event queries.
 
 val create :
   account_id:string ->
+  ?dry_run:bool ->
   body:Create_body.t ->
   unit ->
   Create_response.t Cloudflare_runtime.op
@@ -246,7 +247,9 @@ Saves an event query under a unique [name]. [query_json] holds the query paramet
 
 {b Accepted API token permissions} (at least one required){b :} Cloudforce One Write, Cloudforce One Read.
 
-@param account_id Account ID. *)
+@param account_id Account ID.
+
+@param dry_run Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness. *)
 
 val get :
   account_id:string ->
@@ -268,6 +271,7 @@ Returns a saved event query by its ID.
 val replace :
   account_id:string ->
   query_id:int ->
+  ?dry_run:bool ->
   body:Replace_body.t ->
   unit ->
   Replace_response.t Cloudflare_runtime.op
@@ -281,11 +285,14 @@ Updates the given fields of a saved event query.
 
 @param account_id Account ID.
 
-@param query_id Event query ID *)
+@param query_id Event query ID
+
+@param dry_run Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness. *)
 
 val edit :
   account_id:string ->
   query_id:int ->
+  ?dry_run:bool ->
   body:Edit_body.t ->
   unit ->
   Edit_response.t Cloudflare_runtime.op
@@ -299,7 +306,9 @@ Updates the given fields of a saved event query.
 
 @param account_id Account ID.
 
-@param query_id Event query ID *)
+@param query_id Event query ID
+
+@param dry_run Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness. *)
 
 val delete :
   account_id:string -> query_id:int -> unit -> unit Cloudflare_runtime.op

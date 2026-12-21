@@ -2,11 +2,12 @@
 
 [@@@warning "-30"]
 
-module Create_body_guardrails = struct
+module Create_browser_rendering_deprecated_body_guardrails = struct
   type t = { mode : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_guardrails" (fun mode -> { mode })
+    Jsont.Object.map ~kind:"Create_browser_rendering_deprecated_body_guardrails"
+      (fun mode -> { mode })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -14,7 +15,7 @@ module Create_body_guardrails = struct
   let make () = { mode = "readonly" }
 end
 
-module Create_body_mode = struct
+module Create_browser_rendering_deprecated_body_mode = struct
   type t = Devtools | Tab | Full | Other of string
 
   let of_string = function
@@ -30,29 +31,31 @@ module Create_body_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Create_browser_rendering_deprecated_body_mode"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_body = struct
+module Create_browser_rendering_deprecated_body = struct
   type t = {
     expires_in_ms : float option;
-    guardrails : Create_body_guardrails.t option;
-    mode : Create_body_mode.t option;
+    guardrails : Create_browser_rendering_deprecated_body_guardrails.t option;
+    mode : Create_browser_rendering_deprecated_body_mode.t option;
     target_id : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
+    Jsont.Object.map ~kind:"Create_browser_rendering_deprecated_body"
       (fun expires_in_ms guardrails mode target_id ->
         { expires_in_ms; guardrails; mode; target_id })
     |> Jsont.Object.mem "expiresInMs" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expires_in_ms)
-    |> Jsont.Object.mem "guardrails" (Jsont.option Create_body_guardrails.jsont)
+    |> Jsont.Object.mem "guardrails"
+         (Jsont.option Create_browser_rendering_deprecated_body_guardrails.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
-    |> Jsont.Object.mem "mode" (Jsont.option Create_body_mode.jsont)
+    |> Jsont.Object.mem "mode"
+         (Jsont.option Create_browser_rendering_deprecated_body_mode.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.mem "targetId" (Jsont.option Jsont.string)
@@ -64,12 +67,13 @@ module Create_body = struct
     { expires_in_ms; guardrails; mode; target_id }
 end
 
-module Create_response_options_guardrails = struct
+module Create_browser_rendering_deprecated_response_options_guardrails = struct
   type t = { mode : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_options_guardrails" (fun mode ->
-        { mode })
+    Jsont.Object.map
+      ~kind:"Create_browser_rendering_deprecated_response_options_guardrails"
+      (fun mode -> { mode })
     |> Jsont.Object.mem "mode" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -77,7 +81,7 @@ module Create_response_options_guardrails = struct
   let make () = { mode = "readonly" }
 end
 
-module Create_response_options_mode = struct
+module Create_browser_rendering_deprecated_response_options_mode = struct
   type t = Devtools | Tab | Full | Other of string
 
   let of_string = function
@@ -93,40 +97,45 @@ module Create_response_options_mode = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_response_options_mode" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Create_browser_rendering_deprecated_response_options_mode"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_response_options = struct
+module Create_browser_rendering_deprecated_response_options = struct
   type t = {
-    guardrails : Create_response_options_guardrails.t option;
-    mode : Create_response_options_mode.t;
+    guardrails :
+      Create_browser_rendering_deprecated_response_options_guardrails.t option;
+    mode : Create_browser_rendering_deprecated_response_options_mode.t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response_options" (fun guardrails mode ->
-        { guardrails; mode })
+    Jsont.Object.map
+      ~kind:"Create_browser_rendering_deprecated_response_options"
+      (fun guardrails mode -> { guardrails; mode })
     |> Jsont.Object.mem "guardrails"
-         (Jsont.option Create_response_options_guardrails.jsont)
+         (Jsont.option
+            Create_browser_rendering_deprecated_response_options_guardrails
+            .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.guardrails)
-    |> Jsont.Object.mem "mode" Create_response_options_mode.jsont
+    |> Jsont.Object.mem "mode"
+         Create_browser_rendering_deprecated_response_options_mode.jsont
          ~enc:(fun (r : t) -> r.mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?guardrails ~mode () = { guardrails; mode }
 end
 
-module Create_response = struct
+module Create_browser_rendering_deprecated_response = struct
   type t = {
     devtools_frontend_url : string;
     id : string;
-    options : Create_response_options.t;
+    options : Create_browser_rendering_deprecated_response_options.t;
     web_socket_debugger_url : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_response"
+    Jsont.Object.map ~kind:"Create_browser_rendering_deprecated_response"
       (fun devtools_frontend_url id options web_socket_debugger_url ->
         { devtools_frontend_url; id; options; web_socket_debugger_url })
     |> Jsont.Object.mem "devtoolsFrontendUrl"
@@ -134,7 +143,8 @@ module Create_response = struct
          ~enc:(fun (r : t) -> r.devtools_frontend_url)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "options" Create_response_options.jsont
+    |> Jsont.Object.mem "options"
+         Create_browser_rendering_deprecated_response_options.jsont
          ~enc:(fun (r : t) -> r.options)
     |> Jsont.Object.mem "webSocketDebuggerUrl"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
@@ -145,7 +155,10 @@ module Create_response = struct
     { devtools_frontend_url; id; options; web_socket_debugger_url }
 end
 
-let create ~account_id ~session_id ~body () =
+module Create_body = Create_browser_rendering_deprecated_body
+module Create_response = Create_browser_rendering_deprecated_response
+
+let create_browser_rendering_deprecated ~account_id ~session_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -153,6 +166,24 @@ let create ~account_id ~session_id ~body () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/browser-rendering/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/live_view";
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Create_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         Create_browser_rendering_deprecated_response.jsont) ()
+
+let create ~account_id ~session_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/devtools/browser/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
            "/live_view";
          ])

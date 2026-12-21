@@ -611,7 +611,7 @@ module Query_body_parameters_group_bys_item : sig
     type_ : Query_body_parameters_group_bys_item_type.t;
         (** Data type of the group-by field. *)
     value : string;
-        (** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). *)
+        (** Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with [value], not [key] as filters, calculations and havings do. *)
   }
 
   val jsont : t Jsont.t
@@ -834,7 +834,7 @@ module Query_body : sig
     parameters : Query_body_parameters.t option;
         (** Query parameters defining what data to retrieve — filters, calculations, group-bys, and ordering. In practice this should always be provided for ad-hoc queries. Only omit when executing a previously saved query by queryId. Use the keys and values endpoints to discover available fields before building filters. *)
     query_id : string;
-        (** Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID). *)
+        (** Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query. *)
     timeframe : Query_body_timeframe.t;
         (** Timeframe for the query using Unix timestamps in milliseconds. 'from' must be earlier than 'to'. Narrower timeframes produce faster responses and more specific results. *)
     view : Query_body_view.t option;
@@ -1624,7 +1624,7 @@ module Query_results_events : sig
 end
 
 (** Type of the [keyType] member of {!Query_run_query_parameters_calculations_item_1.t}. *)
-module Query_run_query_parameters_group_bys_item_type : sig
+module Query_run_query_parameters_calculations_item_1_key_type : sig
   type t =
     | String
     | Number
@@ -1663,7 +1663,7 @@ module Query_run_query_parameters_calculations_item_1 : sig
   type t = {
     alias : string option;
     key : string option;
-    key_type : Query_run_query_parameters_group_bys_item_type.t option;
+    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
     operator : Query_run_query_parameters_calculations_item_1_operator.t;
   }
 
@@ -1673,7 +1673,7 @@ module Query_run_query_parameters_calculations_item_1 : sig
   val make :
     ?alias:string ->
     ?key:string ->
-    ?key_type:Query_run_query_parameters_group_bys_item_type.t ->
+    ?key_type:Query_run_query_parameters_calculations_item_1_key_type.t ->
     operator:Query_run_query_parameters_calculations_item_1_operator.t ->
     unit ->
     t
@@ -1736,7 +1736,7 @@ module Query_run_query_parameters_calculations_item_2 : sig
   type t = {
     alias : string option;
     key : string;
-    key_type : Query_run_query_parameters_group_bys_item_type.t option;
+    key_type : Query_run_query_parameters_calculations_item_1_key_type.t option;
     operator : Query_run_query_parameters_calculations_item_2_operator.t;
   }
 
@@ -1746,7 +1746,7 @@ module Query_run_query_parameters_calculations_item_2 : sig
   val make :
     ?alias:string ->
     key:string ->
-    ?key_type:Query_run_query_parameters_group_bys_item_type.t ->
+    ?key_type:Query_run_query_parameters_calculations_item_1_key_type.t ->
     operator:Query_run_query_parameters_calculations_item_2_operator.t ->
     unit ->
     t
@@ -1783,24 +1783,6 @@ module Query_run_query_parameters_filter_combination : sig
 
   val jsont : t Jsont.t
   (** JSON codec. *)
-end
-
-(** Type of the [groupBys] member of {!Query_run_query_parameters.t}. *)
-module Query_run_query_parameters_group_bys_item : sig
-  type t = {
-    type_ : Query_run_query_parameters_group_bys_item_type.t;
-    value : string;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    type_:Query_run_query_parameters_group_bys_item_type.t ->
-    value:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
 end
 
 (** Type of the [operation] member of {!Query_run_query_parameters_havings_item.t}. *)
@@ -1925,7 +1907,7 @@ Example: [[]]. *)
         (** Set a Flag to describe how to combine the filters on the query. *)
     filters : Filter_node.t list option;
         (** Configure the Filters to apply to the query. Supports nested groups via kind: 'group'. *)
-    group_bys : Query_run_query_parameters_group_bys_item.t list option;
+    group_bys : Query_body_parameters_group_bys_item.t list option;
         (** Define how to group the results of the query. *)
     havings : Query_run_query_parameters_havings_item.t list option;
         (** Configure the Having clauses that filter on calculations in the query result. *)
@@ -1945,7 +1927,7 @@ Example: [[]]. *)
     ?datasets:string list ->
     ?filter_combination:Query_run_query_parameters_filter_combination.t ->
     ?filters:Filter_node.t list ->
-    ?group_bys:Query_run_query_parameters_group_bys_item.t list ->
+    ?group_bys:Query_body_parameters_group_bys_item.t list ->
     ?havings:Query_run_query_parameters_havings_item.t list ->
     ?limit:int ->
     ?needle:Query_run_query_parameters_needle.t ->

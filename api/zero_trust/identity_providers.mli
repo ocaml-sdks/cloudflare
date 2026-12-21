@@ -33,6 +33,10 @@ Example: [<your client id>]. *)
         (** Your OAuth Client Secret
 
 Example: [<your client secret>]. *)
+    scopes : string list option;
+        (** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+
+Example: [["openid","email"]]. *)
     claims : string list option;
         (** Custom claims
 
@@ -59,6 +63,7 @@ Example: [<your azure directory uuid>]. *)
   val make :
     ?client_id:string ->
     ?client_secret:string ->
+    ?scopes:string list ->
     ?claims:string list ->
     ?email_claim_name:string ->
     ?conditional_access_enabled:bool ->
@@ -280,6 +285,10 @@ Example: [<your client id>]. *)
         (** Your OAuth Client Secret
 
 Example: [<your client secret>]. *)
+    scopes : string list option;
+        (** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+
+Example: [["openid","email"]]. *)
     claims : string list option;
         (** Custom claims
 
@@ -304,6 +313,7 @@ Example: [exampleapp]. *)
   val make :
     ?client_id:string ->
     ?client_secret:string ->
+    ?scopes:string list ->
     ?claims:string list ->
     ?email_claim_name:string ->
     ?centrify_account:string ->
@@ -745,12 +755,14 @@ Example: [https://accounts.google.com/o/oauth2/auth]. *)
 Example: [https://www.googleapis.com/oauth2/v3/certs]. *)
     pkce_enabled : bool option;
         (** Enable Proof Key for Code Exchange (PKCE) *)
+    public_client : bool option;
+        (** Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret. *)
     scopes : string list option;
-        (** OAuth scopes
+        (** OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
 
 Example: [["openid","email","profile"]]. *)
     token_url : string option;
-        (** The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
+        (** The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
 
 Example: [https://accounts.google.com/o/oauth2/token]. *)
   }
@@ -766,6 +778,7 @@ Example: [https://accounts.google.com/o/oauth2/token]. *)
     ?auth_url:string ->
     ?certs_url:string ->
     ?pkce_enabled:bool ->
+    ?public_client:bool ->
     ?scopes:string list ->
     ?token_url:string ->
     unit ->
@@ -903,6 +916,10 @@ Example: [<your client id>]. *)
         (** Your OAuth Client Secret
 
 Example: [<your client secret>]. *)
+    scopes : string list option;
+        (** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+
+Example: [["openid","email"]]. *)
     claims : string list option;
         (** Custom claims
 
@@ -927,6 +944,7 @@ Example: [https://dev-abc123.oktapreview.com]. *)
   val make :
     ?client_id:string ->
     ?client_secret:string ->
+    ?scopes:string list ->
     ?claims:string list ->
     ?email_claim_name:string ->
     ?authorization_server_id:string ->
@@ -994,6 +1012,10 @@ Example: [<your client id>]. *)
         (** Your OAuth Client Secret
 
 Example: [<your client secret>]. *)
+    scopes : string list option;
+        (** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+
+Example: [["openid","email"]]. *)
     claims : string list option;
         (** Custom claims
 
@@ -1014,6 +1036,7 @@ Example: [https://mycompany.onelogin.com]. *)
   val make :
     ?client_id:string ->
     ?client_secret:string ->
+    ?scopes:string list ->
     ?claims:string list ->
     ?email_claim_name:string ->
     ?onelogin_account:string ->
@@ -1080,6 +1103,10 @@ Example: [<your client id>]. *)
         (** Your OAuth Client Secret
 
 Example: [<your client secret>]. *)
+    scopes : string list option;
+        (** OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+
+Example: [["openid","email"]]. *)
     claims : string list option;
         (** Custom claims
 
@@ -1100,6 +1127,7 @@ Example: [342b5660-0c32-4936-a5a4-ce21fae57b0a]. *)
   val make :
     ?client_id:string ->
     ?client_secret:string ->
+    ?scopes:string list ->
     ?claims:string list ->
     ?email_claim_name:string ->
     ?ping_env_id:string ->

@@ -13,7 +13,9 @@ module Usage_result_breakdown_item : sig
     dataset : string;  (** Dataset name (e.g. 'workers', 'queues'). *)
     event_size : float;
         (** ABR-adjusted total event size in bytes for this bucket. *)
-    service : string;  (** Worker or service name that produced the events. *)
+    resource_type : string option;
+    service : string;
+        (** Worker, service or zone name. Empty when the name is unavailable. *)
   }
 
   val jsont : t Jsont.t
@@ -24,6 +26,7 @@ module Usage_result_breakdown_item : sig
     count:float ->
     dataset:string ->
     event_size:float ->
+    ?resource_type:string ->
     service:string ->
     unit ->
     t
@@ -47,6 +50,23 @@ module Usage_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Group Cloudflare Traces by zone and return available zone names. *)
+module Usage_include_zone_names : sig
+  type t =
+    | True
+    | False
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
@@ -56,6 +76,7 @@ val usage :
   from:string ->
   to_:string ->
   ?tz:string ->
+  ?include_zone_names:Usage_include_zone_names.t ->
   unit ->
   Usage_result.t Cloudflare_runtime.op
 (** Get event count.
@@ -72,15 +93,20 @@ Event counts and sizes broken down by dataset and service, bucketed by day, for 
 
 @param to_ Unix timestamp in milliseconds for the end of the range.
 
-@param tz IANA timezone used to align daily bins to local midnight (e.g. 'America/Chicago'). Defaults to UTC. *)
+@param tz IANA timezone used to align daily bins to local midnight (e.g. 'America/Chicago'). Defaults to UTC.
+
+@param include_zone_names Group Cloudflare Traces by zone and return available zone names. *)
 
 (** {1 Subgroups} *)
 
 (** The groups under [observability.agents]. *)
 module Agents : sig
+  module Sessions = Agents_sessions
   module Traces = Agents_traces
 end
 
+module Config = Config
+module Datasets = Datasets
 module Destinations = Destinations
 module Issues = Issues
 module Metrics_export = Metrics_export

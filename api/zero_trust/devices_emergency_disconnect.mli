@@ -14,7 +14,7 @@ Example: [false]. *)
     timestamp : Ptime.t option;
         (** When the Global WARP override state was updated.
 
-Example: [1970-01-01T00:00:00Z]. *)
+Example: [1970-01-01T00:00:00.000Z]. *)
   }
 
   val jsont : t Jsont.t

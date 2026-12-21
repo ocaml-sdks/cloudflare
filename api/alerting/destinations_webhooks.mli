@@ -4,6 +4,34 @@
 
 (** {1 Types} *)
 
+(** Type of the [headers] member of {!Webhooks.t}. *)
+module Webhook_header_response : sig
+  type t = {
+    name : string;
+        (** HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.
+
+These names are rejected: [Host], [Content-Length], [Content-Type], [Content-Encoding], [Transfer-Encoding], [Connection], [Keep-Alive], [Upgrade], [TE], [Trailer], [Expect], [Proxy-Authorization], [cf-webhook-auth] and [User-Agent]. Names starting with [webhook-], [cf-] (except [CF-Access-Client-Id] and [CF-Access-Client-Secret]) or [proxy-] are rejected. [Authorization] and [CF-Access-Client-Secret] are accepted only when [secret] is true.
+
+Example: [X-MCP-Subscription-Id]. *)
+    secret : bool;
+        (** Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.
+
+Example: [false].
+
+Default: [false]. *)
+    value : string option;
+        (** Header value. Omitted for secret headers.
+
+Example: [0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : name:string -> ?secret:bool -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Type of webhook endpoint. *)
 module Components_schemas_type : sig
   type t =
@@ -34,6 +62,8 @@ module Webhooks : sig
         (** Timestamp of when the webhook destination was created.
 
 Example: [2020-10-26T18:25:04.532316Z]. *)
+    headers : Webhook_header_response.t list option;
+        (** Custom HTTP headers configured on a [generic] webhook. Secret headers omit [value]. *)
     id : string option;
         (** The unique identifier of a webhook
 
@@ -67,6 +97,7 @@ Example: [https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd]. *)
 
   val make :
     ?created_at:Ptime.t ->
+    ?headers:Webhook_header_response.t list ->
     ?id:string ->
     ?last_failure:Ptime.t ->
     ?last_success:Ptime.t ->
@@ -79,9 +110,37 @@ Example: [https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [headers] member of {!Create_body.t}. *)
+module Webhook_header_create_request : sig
+  type t = {
+    name : string;
+        (** HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.
+
+These names are rejected: [Host], [Content-Length], [Content-Type], [Content-Encoding], [Transfer-Encoding], [Connection], [Keep-Alive], [Upgrade], [TE], [Trailer], [Expect], [Proxy-Authorization], [cf-webhook-auth] and [User-Agent]. Names starting with [webhook-], [cf-] (except [CF-Access-Client-Id] and [CF-Access-Client-Secret]) or [proxy-] are rejected. [Authorization] and [CF-Access-Client-Secret] are accepted only when [secret] is true.
+
+Example: [X-MCP-Subscription-Id]. *)
+    secret : bool option;
+        (** Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.
+
+Example: [false]. *)
+    value : string;
+        (** Header value. Printable ASCII or tab, at most 4 KiB, non-empty, with no leading or trailing whitespace.
+
+Example: [0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : name:string -> ?secret:bool -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Request body of {!val-create}. *)
 module Create_body : sig
   type t = {
+    headers : Webhook_header_create_request.t list option;
+        (** Custom HTTP headers sent on every delivery attempt, retries included. Only supported for [generic] webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery. *)
     name : string;
         (** The name of the webhook destination. This will be included in the request body when you receive a webhook notification.
 
@@ -97,7 +156,13 @@ Example: [https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> ?secret:string -> url:string -> unit -> t
+  val make :
+    ?headers:Webhook_header_create_request.t list ->
+    name:string ->
+    ?secret:string ->
+    url:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -117,9 +182,37 @@ Example: [f174e90afafe4643bbbc4a0ed4fc8415]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+(** Type of the [headers] member of {!Update_body.t}. *)
+module Webhook_header_update_request : sig
+  type t = {
+    name : string;
+        (** HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list.
+
+These names are rejected: [Host], [Content-Length], [Content-Type], [Content-Encoding], [Transfer-Encoding], [Connection], [Keep-Alive], [Upgrade], [TE], [Trailer], [Expect], [Proxy-Authorization], [cf-webhook-auth] and [User-Agent]. Names starting with [webhook-], [cf-] (except [CF-Access-Client-Id] and [CF-Access-Client-Secret]) or [proxy-] are rejected. [Authorization] and [CF-Access-Client-Secret] are accepted only when [secret] is true.
+
+Example: [X-MCP-Subscription-Id]. *)
+    secret : bool option;
+        (** Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.
+
+Example: [false]. *)
+    value : string option;
+        (** Header value. Required unless the header is secret, where omitting it keeps the stored value for the header with the same name.
+
+Example: [0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : name:string -> ?secret:bool -> ?value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
+    headers : Webhook_header_update_request.t list option;
+        (** Custom HTTP headers for a [generic] webhook. Omit to keep the current headers. A list replaces them. An empty list removes them all. A secret header sent without [value] keeps its stored value. *)
     name : string;
         (** The name of the webhook destination. This will be included in the request body when you receive a webhook notification.
 
@@ -129,7 +222,8 @@ Example: [Slack Webhook]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : name:string -> unit -> t
+  val make :
+    ?headers:Webhook_header_update_request.t list -> name:string -> unit -> t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -197,7 +291,7 @@ val update :
   Update_result.t Cloudflare_runtime.op
 (** Update a webhook.
 
-Update a webhook destination. Only [name] can be updated. [url] and [secret] are immutable; to change them, delete the webhook and create a new one.
+Update a webhook destination. Only [name] and [headers] can be updated. [url] and [secret] are immutable; to change them, delete the webhook and create a new one.
 
 {b Request:} [PUT /accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}]
 

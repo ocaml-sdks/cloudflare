@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Storage_usage_result = struct
+module Storage_usage_media_alias_result = struct
   type t = {
     creator : string option;
     total_storage_minutes : float option;
@@ -11,7 +11,7 @@ module Storage_usage_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Storage_usage_result"
+    Jsont.Object.map ~kind:"Storage_usage_media_alias_result"
       (fun
         creator total_storage_minutes total_storage_minutes_limit video_count ->
         {
@@ -38,6 +38,25 @@ module Storage_usage_result = struct
       ?video_count () =
     { creator; total_storage_minutes; total_storage_minutes_limit; video_count }
 end
+
+module Storage_usage_result = Storage_usage_media_alias_result
+
+let storage_usage_media_alias ~account_id ?creator () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/storage-usage";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [ Cloudflare_runtime.Query.opt "creator" Stdlib.Fun.id creator ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Storage_usage_media_alias_result.jsont))
+    ()
 
 let storage_usage ~account_id ?creator () =
   Cloudflare_runtime.make ~meth:`GET

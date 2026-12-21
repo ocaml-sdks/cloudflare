@@ -52,20 +52,32 @@ module Ip_info = struct
   let make ?ipv4 ?ipv6 () = { ipv4; ipv6 }
 end
 
+module Target_target_type = struct
+  type t = Ip | Hostname | Other of string
+
+  let of_string = function "ip" -> Ip | "hostname" -> Hostname | s -> Other s
+  let to_string = function Ip -> "ip" | Hostname -> "hostname" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Target_target_type" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Target = struct
   type t = {
     created_at : Ptime.t option;
     hostname : string;
     id : string;
-    ip : Ip_info.t;
+    ip : Ip_info.t option;
     modified_at : Ptime.t option;
     tags : string Cloudflare_runtime.String_map.t option;
+    target_type : Target_target_type.t;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Target"
-      (fun created_at hostname id ip modified_at tags ->
-        { created_at; hostname; id; ip; modified_at; tags })
+      (fun created_at hostname id ip modified_at tags target_type ->
+        { created_at; hostname; id; ip; modified_at; tags; target_type })
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -74,7 +86,9 @@ module Target = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
+    |> Jsont.Object.mem "ip" (Jsont.option Ip_info.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "modified_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -83,10 +97,32 @@ module Target = struct
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
+    |> Jsont.Object.mem "target_type" Target_target_type.jsont
+         ~enc:(fun (r : t) -> r.target_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ~hostname ~id ~ip ?modified_at ?tags () =
-    { created_at; hostname; id; ip; modified_at; tags }
+  let make ?created_at ~hostname ~id ?ip ?modified_at ?tags ~target_type () =
+    { created_at; hostname; id; ip; modified_at; tags; target_type }
+end
+
+module List_target_type = struct
+  type t = Ip | Hostname | All | Other of string
+
+  let of_string = function
+    | "ip" -> Ip
+    | "hostname" -> Hostname
+    | "all" -> All
+    | s -> Other s
+
+  let to_string = function
+    | Ip -> "ip"
+    | Hostname -> "hostname"
+    | All -> "all"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"List_target_type" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 module List_order = struct
@@ -117,50 +153,85 @@ module Sorting_direction = struct
       Jsont.string
 end
 
+module Create_body_target_type = struct
+  type t = Ip | Hostname | Other of string
+
+  let of_string = function "ip" -> Ip | "hostname" -> Hostname | s -> Other s
+  let to_string = function Ip -> "ip" | Hostname -> "hostname" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_target_type" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Create_body = struct
   type t = {
     hostname : string;
-    ip : Ip_info.t;
+    ip : Ip_info.t option;
     tags : string Cloudflare_runtime.String_map.t option option;
+    target_type : Create_body_target_type.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun hostname ip tags ->
-        { hostname; ip; tags })
+    Jsont.Object.map ~kind:"Create_body" (fun hostname ip tags target_type ->
+        { hostname; ip; tags; target_type })
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
+    |> Jsont.Object.mem "ip" (Jsont.option Ip_info.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
+    |> Jsont.Object.mem "target_type"
+         (Jsont.option Create_body_target_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~hostname ~ip ?tags () =
-    { hostname; ip; tags = Stdlib.Option.map Stdlib.Option.some tags }
+  let make ~hostname ?ip ?tags ?target_type () =
+    {
+      hostname;
+      ip;
+      tags = Stdlib.Option.map Stdlib.Option.some tags;
+      target_type;
+    }
 end
 
 module Bulk_create_body_item = struct
   type t = {
     hostname : string;
-    ip : Ip_info.t;
+    ip : Ip_info.t option;
     tags : string Cloudflare_runtime.String_map.t option option;
+    target_type : Create_body_target_type.t option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Bulk_create_body_item" (fun hostname ip tags ->
-        { hostname; ip; tags })
+    Jsont.Object.map ~kind:"Bulk_create_body_item"
+      (fun hostname ip tags target_type -> { hostname; ip; tags; target_type })
     |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
-    |> Jsont.Object.mem "ip" Ip_info.jsont ~enc:(fun (r : t) -> r.ip)
+    |> Jsont.Object.mem "ip" (Jsont.option Ip_info.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.ip)
     |> Jsont.Object.mem "tags"
          (Cloudflare_runtime.nullable (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tags)
+    |> Jsont.Object.mem "target_type"
+         (Jsont.option Create_body_target_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.target_type)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~hostname ~ip ?tags () =
-    { hostname; ip; tags = Stdlib.Option.map Stdlib.Option.some tags }
+  let make ~hostname ?ip ?tags ?target_type () =
+    {
+      hostname;
+      ip;
+      tags = Stdlib.Option.map Stdlib.Option.some tags;
+      target_type;
+    }
 end
 
 module Bulk_delete_deprecated_body = struct
@@ -217,8 +288,8 @@ module Update_body = Create_body
 
 let list ~account_id ?hostname ?hostname_contains ?virtual_network_id ?ip_v4
     ?ip_v6 ?created_before ?created_after ?modified_before ?modified_after ?ips
-    ?target_ids ?ip_like ?ipv4_start ?ipv4_end ?ipv6_start ?ipv6_end ?tag ?page
-    ?per_page ?order ?direction () =
+    ?target_ids ?ip_like ?ipv4_start ?ipv4_end ?ipv6_start ?ipv6_end ?tag
+    ?target_type ?hostname_suffix ?page ?per_page ?order ?direction () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -254,6 +325,10 @@ let list ~account_id ?hostname ?hostname_contains ?virtual_network_id ?ip_v4
            Cloudflare_runtime.Query.opt "ipv6_start" Stdlib.Fun.id ipv6_start;
            Cloudflare_runtime.Query.opt "ipv6_end" Stdlib.Fun.id ipv6_end;
            Cloudflare_runtime.Query.opt_list "tag" Stdlib.Fun.id tag;
+           Cloudflare_runtime.Query.opt "target_type" List_target_type.to_string
+             target_type;
+           Cloudflare_runtime.Query.opt "hostname_suffix" Stdlib.Fun.id
+             hostname_suffix;
            Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "order" List_order.to_string order;

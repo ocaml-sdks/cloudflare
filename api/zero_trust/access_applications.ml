@@ -417,6 +417,23 @@ module App_response_end_user_application = struct
     }
 end
 
+module Assertion_alg = struct
+  type t = RS256 | Ml_dsa_44 | Other of string
+
+  let of_string = function
+    | "RS256" -> RS256
+    | "ML-DSA-44" -> Ml_dsa_44
+    | s -> Other s
+
+  let to_string = function
+    | RS256 -> "RS256"
+    | Ml_dsa_44 -> "ML-DSA-44"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Assertion_alg" ~dec:of_string ~enc:to_string Jsont.string
+end
+
 module Allowed_methods_item = struct
   type t =
     | GET
@@ -2652,6 +2669,7 @@ module App_response_self_hosted_application = struct
     allow_iframe : bool option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     cors_headers : Cors_headers.t option;
     custom_deny_message : string option;
@@ -2693,6 +2711,7 @@ module App_response_self_hosted_application = struct
         allow_iframe
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         cors_headers
         custom_deny_message
@@ -2731,6 +2750,7 @@ module App_response_self_hosted_application = struct
           allow_iframe;
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           cors_headers;
           custom_deny_message;
@@ -2787,6 +2807,9 @@ module App_response_self_hosted_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -2882,7 +2905,7 @@ module App_response_self_hosted_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?aud ?created_at ?id ?updated_at ?allow_authenticate_via_warp
-      ?allow_iframe ?allowed_idps ?app_launcher_visible
+      ?allow_iframe ?allowed_idps ?app_launcher_visible ?assertion_alg
       ?auto_redirect_to_identity ?cors_headers ?custom_deny_message
       ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?destinations
       ~domain ?eager_redirect_cookie_setting ?enable_binding_cookie
@@ -2901,6 +2924,7 @@ module App_response_self_hosted_application = struct
       allow_iframe;
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       cors_headers;
       custom_deny_message;
@@ -3641,6 +3665,7 @@ module App_response_saa_s_application = struct
     updated_at : Ptime.t option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_pages : string list option;
     logo_url : string option;
@@ -3661,6 +3686,7 @@ module App_response_saa_s_application = struct
         updated_at
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         custom_pages
         logo_url
@@ -3678,6 +3704,7 @@ module App_response_saa_s_application = struct
           updated_at;
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_pages;
           logo_url;
@@ -3709,6 +3736,9 @@ module App_response_saa_s_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -3744,8 +3774,8 @@ module App_response_saa_s_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?aud ?created_at ?id ?updated_at ?allowed_idps ?app_launcher_visible
-      ?auto_redirect_to_identity ?custom_pages ?logo_url ?name ?saas_app
-      ?scim_config ?tags ?type_ ?policies () =
+      ?assertion_alg ?auto_redirect_to_identity ?custom_pages ?logo_url ?name
+      ?saas_app ?scim_config ?tags ?type_ ?policies () =
     {
       aud;
       created_at;
@@ -3753,6 +3783,7 @@ module App_response_saa_s_application = struct
       updated_at;
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_pages;
       logo_url;
@@ -3835,6 +3866,7 @@ module App_response_browser_ssh_application = struct
     allow_iframe : bool option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     cors_headers : Cors_headers.t option;
     custom_deny_message : string option;
@@ -3876,6 +3908,7 @@ module App_response_browser_ssh_application = struct
         allow_iframe
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         cors_headers
         custom_deny_message
@@ -3914,6 +3947,7 @@ module App_response_browser_ssh_application = struct
           allow_iframe;
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           cors_headers;
           custom_deny_message;
@@ -3970,6 +4004,9 @@ module App_response_browser_ssh_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -4065,7 +4102,7 @@ module App_response_browser_ssh_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?aud ?created_at ?id ?updated_at ?allow_authenticate_via_warp
-      ?allow_iframe ?allowed_idps ?app_launcher_visible
+      ?allow_iframe ?allowed_idps ?app_launcher_visible ?assertion_alg
       ?auto_redirect_to_identity ?cors_headers ?custom_deny_message
       ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?destinations
       ~domain ?eager_redirect_cookie_setting ?enable_binding_cookie
@@ -4084,6 +4121,7 @@ module App_response_browser_ssh_application = struct
       allow_iframe;
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       cors_headers;
       custom_deny_message;
@@ -4185,6 +4223,7 @@ module App_response_browser_vnc_application = struct
     allow_iframe : bool option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     cors_headers : Cors_headers.t option;
     custom_deny_message : string option;
@@ -4226,6 +4265,7 @@ module App_response_browser_vnc_application = struct
         allow_iframe
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         cors_headers
         custom_deny_message
@@ -4264,6 +4304,7 @@ module App_response_browser_vnc_application = struct
           allow_iframe;
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           cors_headers;
           custom_deny_message;
@@ -4320,6 +4361,9 @@ module App_response_browser_vnc_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -4415,7 +4459,7 @@ module App_response_browser_vnc_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?aud ?created_at ?id ?updated_at ?allow_authenticate_via_warp
-      ?allow_iframe ?allowed_idps ?app_launcher_visible
+      ?allow_iframe ?allowed_idps ?app_launcher_visible ?assertion_alg
       ?auto_redirect_to_identity ?cors_headers ?custom_deny_message
       ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?destinations
       ~domain ?eager_redirect_cookie_setting ?enable_binding_cookie
@@ -4434,6 +4478,7 @@ module App_response_browser_vnc_application = struct
       allow_iframe;
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       cors_headers;
       custom_deny_message;
@@ -4580,6 +4625,7 @@ module App_response_app_launcher_application = struct
     id : string option;
     updated_at : Ptime.t option;
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
     custom_non_identity_deny_url : string option;
@@ -4605,6 +4651,7 @@ module App_response_app_launcher_application = struct
         id
         updated_at
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_url
         custom_non_identity_deny_url
@@ -4627,6 +4674,7 @@ module App_response_app_launcher_application = struct
           id;
           updated_at;
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_url;
           custom_non_identity_deny_url;
@@ -4661,6 +4709,9 @@ module App_response_app_launcher_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -4712,7 +4763,7 @@ module App_response_app_launcher_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aud ?created_at ?id ?updated_at ?allowed_idps
+  let make ?aud ?created_at ?id ?updated_at ?allowed_idps ?assertion_alg
       ?auto_redirect_to_identity ?custom_deny_url ?custom_non_identity_deny_url
       ?custom_pages ?domain ?name ?session_duration ~type_
       ?app_launcher_logo_url ?bg_color ?footer_links ?header_bg_color
@@ -4723,6 +4774,7 @@ module App_response_app_launcher_application = struct
       id;
       updated_at;
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_url;
       custom_non_identity_deny_url;
@@ -4808,6 +4860,7 @@ module App_response_device_enrollment_permissions_application = struct
     id : string option;
     updated_at : Ptime.t option;
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
     custom_non_identity_deny_url : string option;
@@ -4828,6 +4881,7 @@ module App_response_device_enrollment_permissions_application = struct
         id
         updated_at
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_url
         custom_non_identity_deny_url
@@ -4844,6 +4898,7 @@ module App_response_device_enrollment_permissions_application = struct
           id;
           updated_at;
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_url;
           custom_non_identity_deny_url;
@@ -4872,6 +4927,9 @@ module App_response_device_enrollment_permissions_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -4904,7 +4962,7 @@ module App_response_device_enrollment_permissions_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aud ?created_at ?id ?updated_at ?allowed_idps
+  let make ?aud ?created_at ?id ?updated_at ?allowed_idps ?assertion_alg
       ?auto_redirect_to_identity ?custom_deny_url ?custom_non_identity_deny_url
       ?custom_pages ?domain ?name ?session_duration ~type_ ?policies () =
     {
@@ -4913,6 +4971,7 @@ module App_response_device_enrollment_permissions_application = struct
       id;
       updated_at;
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_url;
       custom_non_identity_deny_url;
@@ -4992,6 +5051,7 @@ module App_response_browser_isolation_permissions_application = struct
     id : string option;
     updated_at : Ptime.t option;
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
     custom_non_identity_deny_url : string option;
@@ -5012,6 +5072,7 @@ module App_response_browser_isolation_permissions_application = struct
         id
         updated_at
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_url
         custom_non_identity_deny_url
@@ -5028,6 +5089,7 @@ module App_response_browser_isolation_permissions_application = struct
           id;
           updated_at;
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_url;
           custom_non_identity_deny_url;
@@ -5056,6 +5118,9 @@ module App_response_browser_isolation_permissions_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -5088,7 +5153,7 @@ module App_response_browser_isolation_permissions_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aud ?created_at ?id ?updated_at ?allowed_idps
+  let make ?aud ?created_at ?id ?updated_at ?allowed_idps ?assertion_alg
       ?auto_redirect_to_identity ?custom_deny_url ?custom_non_identity_deny_url
       ?custom_pages ?domain ?name ?session_duration ~type_ ?policies () =
     {
@@ -5097,6 +5162,7 @@ module App_response_browser_isolation_permissions_application = struct
       id;
       updated_at;
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_url;
       custom_non_identity_deny_url;
@@ -5177,6 +5243,7 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
     id : string option;
     updated_at : Ptime.t option;
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
     custom_non_identity_deny_url : string option;
@@ -5197,6 +5264,7 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
         id
         updated_at
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_url
         custom_non_identity_deny_url
@@ -5213,6 +5281,7 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
           id;
           updated_at;
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_url;
           custom_non_identity_deny_url;
@@ -5241,6 +5310,9 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -5273,7 +5345,7 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aud ?created_at ?id ?updated_at ?allowed_idps
+  let make ?aud ?created_at ?id ?updated_at ?allowed_idps ?assertion_alg
       ?auto_redirect_to_identity ?custom_deny_url ?custom_non_identity_deny_url
       ?custom_pages ?domain ?name ?session_duration ~type_ ?policies () =
     {
@@ -5282,6 +5354,7 @@ module App_response_gateway_identity_proxy_endpoint_application = struct
       id;
       updated_at;
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_url;
       custom_non_identity_deny_url;
@@ -5361,6 +5434,7 @@ module App_response_bookmark_application = struct
     id : string option;
     updated_at : Ptime.t option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     domain : string option;
     logo_url : string option;
     name : string option;
@@ -5377,6 +5451,7 @@ module App_response_bookmark_application = struct
         id
         updated_at
         app_launcher_visible
+        assertion_alg
         domain
         logo_url
         name
@@ -5390,6 +5465,7 @@ module App_response_bookmark_application = struct
           id;
           updated_at;
           app_launcher_visible;
+          assertion_alg;
           domain;
           logo_url;
           name;
@@ -5414,6 +5490,9 @@ module App_response_bookmark_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain)
@@ -5437,14 +5516,15 @@ module App_response_bookmark_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aud ?created_at ?id ?updated_at ?app_launcher_visible ?domain
-      ?logo_url ?name ?tags ?type_ ?policies () =
+  let make ?aud ?created_at ?id ?updated_at ?app_launcher_visible ?assertion_alg
+      ?domain ?logo_url ?name ?tags ?type_ ?policies () =
     {
       aud;
       created_at;
       id;
       updated_at;
       app_launcher_visible;
+      assertion_alg;
       domain;
       logo_url;
       name;
@@ -5750,6 +5830,7 @@ module App_response_infrastructure_application = struct
     created_at : Ptime.t option;
     id : string option;
     updated_at : Ptime.t option;
+    assertion_alg : Assertion_alg.t option;
     mfa_config : Infra_mfa_config.t option;
     name : string option;
     session_duration : string option;
@@ -5765,6 +5846,7 @@ module App_response_infrastructure_application = struct
         created_at
         id
         updated_at
+        assertion_alg
         mfa_config
         name
         session_duration
@@ -5777,6 +5859,7 @@ module App_response_infrastructure_application = struct
           created_at;
           id;
           updated_at;
+          assertion_alg;
           mfa_config;
           name;
           session_duration;
@@ -5798,6 +5881,9 @@ module App_response_infrastructure_application = struct
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_at)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Infra_mfa_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mfa_config)
@@ -5820,13 +5906,14 @@ module App_response_infrastructure_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?aud ?created_at ?id ?updated_at ?mfa_config ?name ?session_duration
-      ~type_ ~target_criteria ?policies () =
+  let make ?aud ?created_at ?id ?updated_at ?assertion_alg ?mfa_config ?name
+      ?session_duration ~type_ ~target_criteria ?policies () =
     {
       aud;
       created_at;
       id;
       updated_at;
+      assertion_alg;
       mfa_config;
       name;
       session_duration;
@@ -5913,6 +6000,7 @@ module App_response_browser_rdp_application = struct
     allow_iframe : bool option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     cors_headers : Cors_headers.t option;
     custom_deny_message : string option;
@@ -5955,6 +6043,7 @@ module App_response_browser_rdp_application = struct
         allow_iframe
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         cors_headers
         custom_deny_message
@@ -5994,6 +6083,7 @@ module App_response_browser_rdp_application = struct
           allow_iframe;
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           cors_headers;
           custom_deny_message;
@@ -6055,6 +6145,9 @@ module App_response_browser_rdp_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -6151,15 +6244,16 @@ module App_response_browser_rdp_application = struct
 
   let make ?aud ?created_at ?id ?updated_at ~target_criteria
       ?allow_authenticate_via_warp ?allow_iframe ?allowed_idps
-      ?app_launcher_visible ?auto_redirect_to_identity ?cors_headers
-      ?custom_deny_message ?custom_deny_url ?custom_non_identity_deny_url
-      ?custom_pages ?destinations ~domain ?eager_redirect_cookie_setting
-      ?enable_binding_cookie ?http_only_cookie_attribute ?logo_url ?mfa_config
-      ?name ?oauth_configuration ?options_preflight_bypass
-      ?path_cookie_attribute ?read_service_tokens_from_header
-      ?same_site_cookie_attribute ?scim_config ?self_hosted_domains
-      ?service_auth_401_redirect ?session_duration ?skip_interstitial ?tags
-      ~type_ ?use_clientless_isolation_app_launcher_url ?policies () =
+      ?app_launcher_visible ?assertion_alg ?auto_redirect_to_identity
+      ?cors_headers ?custom_deny_message ?custom_deny_url
+      ?custom_non_identity_deny_url ?custom_pages ?destinations ~domain
+      ?eager_redirect_cookie_setting ?enable_binding_cookie
+      ?http_only_cookie_attribute ?logo_url ?mfa_config ?name
+      ?oauth_configuration ?options_preflight_bypass ?path_cookie_attribute
+      ?read_service_tokens_from_header ?same_site_cookie_attribute ?scim_config
+      ?self_hosted_domains ?service_auth_401_redirect ?session_duration
+      ?skip_interstitial ?tags ~type_ ?use_clientless_isolation_app_launcher_url
+      ?policies () =
     {
       aud;
       created_at;
@@ -6170,6 +6264,7 @@ module App_response_browser_rdp_application = struct
       allow_iframe;
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       cors_headers;
       custom_deny_message;
@@ -6269,6 +6364,7 @@ module App_response_mcp_server_application = struct
     updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_message : string option;
     custom_deny_url : string option;
@@ -6297,6 +6393,7 @@ module App_response_mcp_server_application = struct
         updated_at
         allow_authenticate_via_warp
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_message
         custom_deny_url
@@ -6322,6 +6419,7 @@ module App_response_mcp_server_application = struct
           updated_at;
           allow_authenticate_via_warp;
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_message;
           custom_deny_url;
@@ -6361,6 +6459,9 @@ module App_response_mcp_server_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -6420,11 +6521,11 @@ module App_response_mcp_server_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?aud ?created_at ?id ?updated_at ?allow_authenticate_via_warp
-      ?allowed_idps ?auto_redirect_to_identity ?custom_deny_message
-      ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?destinations
-      ?http_only_cookie_attribute ?logo_url ?name ?oauth_configuration
-      ?options_preflight_bypass ?same_site_cookie_attribute ?scim_config
-      ?session_duration ?tags ~type_ ?policies () =
+      ?allowed_idps ?assertion_alg ?auto_redirect_to_identity
+      ?custom_deny_message ?custom_deny_url ?custom_non_identity_deny_url
+      ?custom_pages ?destinations ?http_only_cookie_attribute ?logo_url ?name
+      ?oauth_configuration ?options_preflight_bypass ?same_site_cookie_attribute
+      ?scim_config ?session_duration ?tags ~type_ ?policies () =
     {
       aud;
       created_at;
@@ -6432,6 +6533,7 @@ module App_response_mcp_server_application = struct
       updated_at;
       allow_authenticate_via_warp;
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_message;
       custom_deny_url;
@@ -6520,6 +6622,7 @@ module App_response_mcp_server_portal_application = struct
     updated_at : Ptime.t option;
     allow_authenticate_via_warp : bool option;
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_message : string option;
     custom_deny_url : string option;
@@ -6549,6 +6652,7 @@ module App_response_mcp_server_portal_application = struct
         updated_at
         allow_authenticate_via_warp
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_message
         custom_deny_url
@@ -6575,6 +6679,7 @@ module App_response_mcp_server_portal_application = struct
           updated_at;
           allow_authenticate_via_warp;
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_message;
           custom_deny_url;
@@ -6615,6 +6720,9 @@ module App_response_mcp_server_portal_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -6678,11 +6786,12 @@ module App_response_mcp_server_portal_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?aud ?created_at ?id ?updated_at ?allow_authenticate_via_warp
-      ?allowed_idps ?auto_redirect_to_identity ?custom_deny_message
-      ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?destinations
-      ?domain ?http_only_cookie_attribute ?logo_url ?name ?oauth_configuration
-      ?options_preflight_bypass ?same_site_cookie_attribute ?scim_config
-      ?session_duration ?tags ~type_ ?policies () =
+      ?allowed_idps ?assertion_alg ?auto_redirect_to_identity
+      ?custom_deny_message ?custom_deny_url ?custom_non_identity_deny_url
+      ?custom_pages ?destinations ?domain ?http_only_cookie_attribute ?logo_url
+      ?name ?oauth_configuration ?options_preflight_bypass
+      ?same_site_cookie_attribute ?scim_config ?session_duration ?tags ~type_
+      ?policies () =
     {
       aud;
       created_at;
@@ -6690,6 +6799,7 @@ module App_response_mcp_server_portal_application = struct
       updated_at;
       allow_authenticate_via_warp;
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_message;
       custom_deny_url;
@@ -6768,6 +6878,7 @@ module App_response = struct
                    "allow_iframe";
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "cors_headers";
                    "custom_deny_message";
@@ -6809,6 +6920,7 @@ module App_response = struct
                    "updated_at";
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_pages";
                    "logo_url";
@@ -6833,6 +6945,7 @@ module App_response = struct
                    "allow_iframe";
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "cors_headers";
                    "custom_deny_message";
@@ -6876,6 +6989,7 @@ module App_response = struct
                    "allow_iframe";
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "cors_headers";
                    "custom_deny_message";
@@ -6916,6 +7030,7 @@ module App_response = struct
                    "id";
                    "updated_at";
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_url";
                    "custom_non_identity_deny_url";
@@ -6943,6 +7058,7 @@ module App_response = struct
                    "id";
                    "updated_at";
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_url";
                    "custom_non_identity_deny_url";
@@ -6964,6 +7080,7 @@ module App_response = struct
                    "id";
                    "updated_at";
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_url";
                    "custom_non_identity_deny_url";
@@ -6985,6 +7102,7 @@ module App_response = struct
                    "id";
                    "updated_at";
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_url";
                    "custom_non_identity_deny_url";
@@ -7006,6 +7124,7 @@ module App_response = struct
                    "id";
                    "updated_at";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "domain";
                    "logo_url";
                    "name";
@@ -7023,6 +7142,7 @@ module App_response = struct
                    "created_at";
                    "id";
                    "updated_at";
+                   "assertion_alg";
                    "mfa_config";
                    "name";
                    "session_duration";
@@ -7045,6 +7165,7 @@ module App_response = struct
                    "allow_iframe";
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "cors_headers";
                    "custom_deny_message";
@@ -7086,6 +7207,7 @@ module App_response = struct
                    "updated_at";
                    "allow_authenticate_via_warp";
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_message";
                    "custom_deny_url";
@@ -7116,6 +7238,7 @@ module App_response = struct
                    "updated_at";
                    "allow_authenticate_via_warp";
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_message";
                    "custom_deny_url";
@@ -7508,6 +7631,7 @@ module App_request_self_hosted_application = struct
     allow_iframe : bool option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     cors_headers : Cors_headers.t option;
     custom_deny_message : string option;
@@ -7545,6 +7669,7 @@ module App_request_self_hosted_application = struct
         allow_iframe
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         cors_headers
         custom_deny_message
@@ -7579,6 +7704,7 @@ module App_request_self_hosted_application = struct
           allow_iframe;
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           cors_headers;
           custom_deny_message;
@@ -7621,6 +7747,9 @@ module App_request_self_hosted_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -7717,20 +7846,22 @@ module App_request_self_hosted_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allow_authenticate_via_warp ?allow_iframe ?allowed_idps
-      ?app_launcher_visible ?auto_redirect_to_identity ?cors_headers
-      ?custom_deny_message ?custom_deny_url ?custom_non_identity_deny_url
-      ?custom_pages ?destinations ~domain ?eager_redirect_cookie_setting
-      ?enable_binding_cookie ?http_only_cookie_attribute ?logo_url ?mfa_config
-      ?name ?oauth_configuration ?options_preflight_bypass
-      ?path_cookie_attribute ?read_service_tokens_from_header
-      ?same_site_cookie_attribute ?scim_config ?self_hosted_domains
-      ?service_auth_401_redirect ?session_duration ?skip_interstitial ?tags
-      ~type_ ?use_clientless_isolation_app_launcher_url ?policies () =
+      ?app_launcher_visible ?assertion_alg ?auto_redirect_to_identity
+      ?cors_headers ?custom_deny_message ?custom_deny_url
+      ?custom_non_identity_deny_url ?custom_pages ?destinations ~domain
+      ?eager_redirect_cookie_setting ?enable_binding_cookie
+      ?http_only_cookie_attribute ?logo_url ?mfa_config ?name
+      ?oauth_configuration ?options_preflight_bypass ?path_cookie_attribute
+      ?read_service_tokens_from_header ?same_site_cookie_attribute ?scim_config
+      ?self_hosted_domains ?service_auth_401_redirect ?session_duration
+      ?skip_interstitial ?tags ~type_ ?use_clientless_isolation_app_launcher_url
+      ?policies () =
     {
       allow_authenticate_via_warp;
       allow_iframe;
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       cors_headers;
       custom_deny_message;
@@ -7766,6 +7897,7 @@ module App_request_saa_s_application = struct
   type t = {
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_pages : string list option;
     logo_url : string option;
@@ -7782,6 +7914,7 @@ module App_request_saa_s_application = struct
       (fun
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         custom_pages
         logo_url
@@ -7795,6 +7928,7 @@ module App_request_saa_s_application = struct
         {
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_pages;
           logo_url;
@@ -7812,6 +7946,9 @@ module App_request_saa_s_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -7847,12 +7984,13 @@ module App_request_saa_s_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_idps ?app_launcher_visible ?auto_redirect_to_identity
-      ?custom_pages ?logo_url ?name ?saas_app ?scim_config ?tags ?type_
-      ?policies () =
+  let make ?allowed_idps ?app_launcher_visible ?assertion_alg
+      ?auto_redirect_to_identity ?custom_pages ?logo_url ?name ?saas_app
+      ?scim_config ?tags ?type_ ?policies () =
     {
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_pages;
       logo_url;
@@ -7871,6 +8009,7 @@ module App_request_browser_ssh_application = struct
     allow_iframe : bool option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     cors_headers : Cors_headers.t option;
     custom_deny_message : string option;
@@ -7908,6 +8047,7 @@ module App_request_browser_ssh_application = struct
         allow_iframe
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         cors_headers
         custom_deny_message
@@ -7942,6 +8082,7 @@ module App_request_browser_ssh_application = struct
           allow_iframe;
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           cors_headers;
           custom_deny_message;
@@ -7984,6 +8125,9 @@ module App_request_browser_ssh_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -8080,20 +8224,22 @@ module App_request_browser_ssh_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allow_authenticate_via_warp ?allow_iframe ?allowed_idps
-      ?app_launcher_visible ?auto_redirect_to_identity ?cors_headers
-      ?custom_deny_message ?custom_deny_url ?custom_non_identity_deny_url
-      ?custom_pages ?destinations ~domain ?eager_redirect_cookie_setting
-      ?enable_binding_cookie ?http_only_cookie_attribute ?logo_url ?mfa_config
-      ?name ?oauth_configuration ?options_preflight_bypass
-      ?path_cookie_attribute ?read_service_tokens_from_header
-      ?same_site_cookie_attribute ?scim_config ?self_hosted_domains
-      ?service_auth_401_redirect ?session_duration ?skip_interstitial ?tags
-      ~type_ ?use_clientless_isolation_app_launcher_url ?policies () =
+      ?app_launcher_visible ?assertion_alg ?auto_redirect_to_identity
+      ?cors_headers ?custom_deny_message ?custom_deny_url
+      ?custom_non_identity_deny_url ?custom_pages ?destinations ~domain
+      ?eager_redirect_cookie_setting ?enable_binding_cookie
+      ?http_only_cookie_attribute ?logo_url ?mfa_config ?name
+      ?oauth_configuration ?options_preflight_bypass ?path_cookie_attribute
+      ?read_service_tokens_from_header ?same_site_cookie_attribute ?scim_config
+      ?self_hosted_domains ?service_auth_401_redirect ?session_duration
+      ?skip_interstitial ?tags ~type_ ?use_clientless_isolation_app_launcher_url
+      ?policies () =
     {
       allow_authenticate_via_warp;
       allow_iframe;
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       cors_headers;
       custom_deny_message;
@@ -8131,6 +8277,7 @@ module App_request_browser_vnc_application = struct
     allow_iframe : bool option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     cors_headers : Cors_headers.t option;
     custom_deny_message : string option;
@@ -8168,6 +8315,7 @@ module App_request_browser_vnc_application = struct
         allow_iframe
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         cors_headers
         custom_deny_message
@@ -8202,6 +8350,7 @@ module App_request_browser_vnc_application = struct
           allow_iframe;
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           cors_headers;
           custom_deny_message;
@@ -8244,6 +8393,9 @@ module App_request_browser_vnc_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -8340,20 +8492,22 @@ module App_request_browser_vnc_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?allow_authenticate_via_warp ?allow_iframe ?allowed_idps
-      ?app_launcher_visible ?auto_redirect_to_identity ?cors_headers
-      ?custom_deny_message ?custom_deny_url ?custom_non_identity_deny_url
-      ?custom_pages ?destinations ~domain ?eager_redirect_cookie_setting
-      ?enable_binding_cookie ?http_only_cookie_attribute ?logo_url ?mfa_config
-      ?name ?oauth_configuration ?options_preflight_bypass
-      ?path_cookie_attribute ?read_service_tokens_from_header
-      ?same_site_cookie_attribute ?scim_config ?self_hosted_domains
-      ?service_auth_401_redirect ?session_duration ?skip_interstitial ?tags
-      ~type_ ?use_clientless_isolation_app_launcher_url ?policies () =
+      ?app_launcher_visible ?assertion_alg ?auto_redirect_to_identity
+      ?cors_headers ?custom_deny_message ?custom_deny_url
+      ?custom_non_identity_deny_url ?custom_pages ?destinations ~domain
+      ?eager_redirect_cookie_setting ?enable_binding_cookie
+      ?http_only_cookie_attribute ?logo_url ?mfa_config ?name
+      ?oauth_configuration ?options_preflight_bypass ?path_cookie_attribute
+      ?read_service_tokens_from_header ?same_site_cookie_attribute ?scim_config
+      ?self_hosted_domains ?service_auth_401_redirect ?session_duration
+      ?skip_interstitial ?tags ~type_ ?use_clientless_isolation_app_launcher_url
+      ?policies () =
     {
       allow_authenticate_via_warp;
       allow_iframe;
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       cors_headers;
       custom_deny_message;
@@ -8388,6 +8542,7 @@ end
 module App_request_app_launcher_application = struct
   type t = {
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
     custom_non_identity_deny_url : string option;
@@ -8409,6 +8564,7 @@ module App_request_app_launcher_application = struct
     Jsont.Object.map ~kind:"App_request_app_launcher_application"
       (fun
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_url
         custom_non_identity_deny_url
@@ -8427,6 +8583,7 @@ module App_request_app_launcher_application = struct
       ->
         {
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_url;
           custom_non_identity_deny_url;
@@ -8447,6 +8604,9 @@ module App_request_app_launcher_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -8499,13 +8659,14 @@ module App_request_app_launcher_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_idps ?auto_redirect_to_identity ?custom_deny_url
-      ?custom_non_identity_deny_url ?custom_pages ?domain ?name
+  let make ?allowed_idps ?assertion_alg ?auto_redirect_to_identity
+      ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?domain ?name
       ?session_duration ~type_ ?app_launcher_logo_url ?bg_color ?footer_links
       ?header_bg_color ?landing_page_design ?skip_app_launcher_login_page
       ?policies () =
     {
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_url;
       custom_non_identity_deny_url;
@@ -8527,6 +8688,7 @@ end
 module App_request_device_enrollment_permissions_application = struct
   type t = {
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
     custom_non_identity_deny_url : string option;
@@ -8543,6 +8705,7 @@ module App_request_device_enrollment_permissions_application = struct
       ~kind:"App_request_device_enrollment_permissions_application"
       (fun
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_url
         custom_non_identity_deny_url
@@ -8555,6 +8718,7 @@ module App_request_device_enrollment_permissions_application = struct
       ->
         {
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_url;
           custom_non_identity_deny_url;
@@ -8569,6 +8733,9 @@ module App_request_device_enrollment_permissions_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -8602,11 +8769,12 @@ module App_request_device_enrollment_permissions_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_idps ?auto_redirect_to_identity ?custom_deny_url
-      ?custom_non_identity_deny_url ?custom_pages ?domain ?name
+  let make ?allowed_idps ?assertion_alg ?auto_redirect_to_identity
+      ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?domain ?name
       ?session_duration ~type_ ?policies () =
     {
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_url;
       custom_non_identity_deny_url;
@@ -8622,6 +8790,7 @@ end
 module App_request_browser_isolation_permissions_application = struct
   type t = {
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
     custom_non_identity_deny_url : string option;
@@ -8638,6 +8807,7 @@ module App_request_browser_isolation_permissions_application = struct
       ~kind:"App_request_browser_isolation_permissions_application"
       (fun
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_url
         custom_non_identity_deny_url
@@ -8650,6 +8820,7 @@ module App_request_browser_isolation_permissions_application = struct
       ->
         {
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_url;
           custom_non_identity_deny_url;
@@ -8664,6 +8835,9 @@ module App_request_browser_isolation_permissions_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -8697,11 +8871,12 @@ module App_request_browser_isolation_permissions_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_idps ?auto_redirect_to_identity ?custom_deny_url
-      ?custom_non_identity_deny_url ?custom_pages ?domain ?name
+  let make ?allowed_idps ?assertion_alg ?auto_redirect_to_identity
+      ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?domain ?name
       ?session_duration ~type_ ?policies () =
     {
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_url;
       custom_non_identity_deny_url;
@@ -8717,6 +8892,7 @@ end
 module App_request_gateway_identity_proxy_endpoint_application = struct
   type t = {
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_url : string option;
     custom_non_identity_deny_url : string option;
@@ -8733,6 +8909,7 @@ module App_request_gateway_identity_proxy_endpoint_application = struct
       ~kind:"App_request_gateway_identity_proxy_endpoint_application"
       (fun
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_url
         custom_non_identity_deny_url
@@ -8745,6 +8922,7 @@ module App_request_gateway_identity_proxy_endpoint_application = struct
       ->
         {
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_url;
           custom_non_identity_deny_url;
@@ -8759,6 +8937,9 @@ module App_request_gateway_identity_proxy_endpoint_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -8792,11 +8973,12 @@ module App_request_gateway_identity_proxy_endpoint_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allowed_idps ?auto_redirect_to_identity ?custom_deny_url
-      ?custom_non_identity_deny_url ?custom_pages ?domain ?name
+  let make ?allowed_idps ?assertion_alg ?auto_redirect_to_identity
+      ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?domain ?name
       ?session_duration ~type_ ?policies () =
     {
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_url;
       custom_non_identity_deny_url;
@@ -8812,6 +8994,7 @@ end
 module App_request_bookmark_application = struct
   type t = {
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     domain : string option;
     logo_url : string option;
     name : string option;
@@ -8822,11 +9005,32 @@ module App_request_bookmark_application = struct
 
   let jsont =
     Jsont.Object.map ~kind:"App_request_bookmark_application"
-      (fun app_launcher_visible domain logo_url name tags type_ policies ->
-        { app_launcher_visible; domain; logo_url; name; tags; type_; policies })
+      (fun
+        app_launcher_visible
+        assertion_alg
+        domain
+        logo_url
+        name
+        tags
+        type_
+        policies
+      ->
+        {
+          app_launcher_visible;
+          assertion_alg;
+          domain;
+          logo_url;
+          name;
+          tags;
+          type_;
+          policies;
+        })
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "domain" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.domain)
@@ -8851,9 +9055,18 @@ module App_request_bookmark_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?app_launcher_visible ?domain ?logo_url ?name ?tags ?type_ ?policies
-      () =
-    { app_launcher_visible; domain; logo_url; name; tags; type_; policies }
+  let make ?app_launcher_visible ?assertion_alg ?domain ?logo_url ?name ?tags
+      ?type_ ?policies () =
+    {
+      app_launcher_visible;
+      assertion_alg;
+      domain;
+      logo_url;
+      name;
+      tags;
+      type_;
+      policies;
+    }
 end
 
 module Infra_policy_req = struct
@@ -8935,6 +9148,7 @@ end
 
 module App_request_infrastructure_application = struct
   type t = {
+    assertion_alg : Assertion_alg.t option;
     mfa_config : Infra_mfa_config.t option;
     name : string option;
     session_duration : string option;
@@ -8945,8 +9159,27 @@ module App_request_infrastructure_application = struct
 
   let jsont =
     Jsont.Object.map ~kind:"App_request_infrastructure_application"
-      (fun mfa_config name session_duration type_ target_criteria policies ->
-        { mfa_config; name; session_duration; type_; target_criteria; policies })
+      (fun
+        assertion_alg
+        mfa_config
+        name
+        session_duration
+        type_
+        target_criteria
+        policies
+      ->
+        {
+          assertion_alg;
+          mfa_config;
+          name;
+          session_duration;
+          type_;
+          target_criteria;
+          policies;
+        })
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "mfa_config" (Jsont.option Infra_mfa_config.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.mfa_config)
@@ -8969,9 +9202,17 @@ module App_request_infrastructure_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?mfa_config ?name ?session_duration ~type_ ~target_criteria ?policies
-      () =
-    { mfa_config; name; session_duration; type_; target_criteria; policies }
+  let make ?assertion_alg ?mfa_config ?name ?session_duration ~type_
+      ~target_criteria ?policies () =
+    {
+      assertion_alg;
+      mfa_config;
+      name;
+      session_duration;
+      type_;
+      target_criteria;
+      policies;
+    }
 end
 
 module App_request_browser_rdp_application = struct
@@ -8981,6 +9222,7 @@ module App_request_browser_rdp_application = struct
     allow_iframe : bool option;
     allowed_idps : string list option;
     app_launcher_visible : bool option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     cors_headers : Cors_headers.t option;
     custom_deny_message : string option;
@@ -9019,6 +9261,7 @@ module App_request_browser_rdp_application = struct
         allow_iframe
         allowed_idps
         app_launcher_visible
+        assertion_alg
         auto_redirect_to_identity
         cors_headers
         custom_deny_message
@@ -9054,6 +9297,7 @@ module App_request_browser_rdp_application = struct
           allow_iframe;
           allowed_idps;
           app_launcher_visible;
+          assertion_alg;
           auto_redirect_to_identity;
           cors_headers;
           custom_deny_message;
@@ -9101,6 +9345,9 @@ module App_request_browser_rdp_application = struct
     |> Jsont.Object.mem "app_launcher_visible" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.app_launcher_visible)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -9197,10 +9444,10 @@ module App_request_browser_rdp_application = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~target_criteria ?allow_authenticate_via_warp ?allow_iframe
-      ?allowed_idps ?app_launcher_visible ?auto_redirect_to_identity
-      ?cors_headers ?custom_deny_message ?custom_deny_url
-      ?custom_non_identity_deny_url ?custom_pages ?destinations ~domain
-      ?eager_redirect_cookie_setting ?enable_binding_cookie
+      ?allowed_idps ?app_launcher_visible ?assertion_alg
+      ?auto_redirect_to_identity ?cors_headers ?custom_deny_message
+      ?custom_deny_url ?custom_non_identity_deny_url ?custom_pages ?destinations
+      ~domain ?eager_redirect_cookie_setting ?enable_binding_cookie
       ?http_only_cookie_attribute ?logo_url ?mfa_config ?name
       ?oauth_configuration ?options_preflight_bypass ?path_cookie_attribute
       ?read_service_tokens_from_header ?same_site_cookie_attribute ?scim_config
@@ -9213,6 +9460,7 @@ module App_request_browser_rdp_application = struct
       allow_iframe;
       allowed_idps;
       app_launcher_visible;
+      assertion_alg;
       auto_redirect_to_identity;
       cors_headers;
       custom_deny_message;
@@ -9248,6 +9496,7 @@ module App_request_mcp_server_application = struct
   type t = {
     allow_authenticate_via_warp : bool option;
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_message : string option;
     custom_deny_url : string option;
@@ -9272,6 +9521,7 @@ module App_request_mcp_server_application = struct
       (fun
         allow_authenticate_via_warp
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_message
         custom_deny_url
@@ -9293,6 +9543,7 @@ module App_request_mcp_server_application = struct
         {
           allow_authenticate_via_warp;
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_message;
           custom_deny_url;
@@ -9318,6 +9569,9 @@ module App_request_mcp_server_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -9377,14 +9631,16 @@ module App_request_mcp_server_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allow_authenticate_via_warp ?allowed_idps ?auto_redirect_to_identity
-      ?custom_deny_message ?custom_deny_url ?custom_non_identity_deny_url
-      ?custom_pages ?destinations ?http_only_cookie_attribute ?logo_url ?name
-      ?oauth_configuration ?options_preflight_bypass ?same_site_cookie_attribute
-      ?scim_config ?session_duration ?tags ~type_ ?policies () =
+  let make ?allow_authenticate_via_warp ?allowed_idps ?assertion_alg
+      ?auto_redirect_to_identity ?custom_deny_message ?custom_deny_url
+      ?custom_non_identity_deny_url ?custom_pages ?destinations
+      ?http_only_cookie_attribute ?logo_url ?name ?oauth_configuration
+      ?options_preflight_bypass ?same_site_cookie_attribute ?scim_config
+      ?session_duration ?tags ~type_ ?policies () =
     {
       allow_authenticate_via_warp;
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_message;
       custom_deny_url;
@@ -9409,6 +9665,7 @@ module App_request_mcp_server_portal_application = struct
   type t = {
     allow_authenticate_via_warp : bool option;
     allowed_idps : string list option;
+    assertion_alg : Assertion_alg.t option;
     auto_redirect_to_identity : bool option;
     custom_deny_message : string option;
     custom_deny_url : string option;
@@ -9434,6 +9691,7 @@ module App_request_mcp_server_portal_application = struct
       (fun
         allow_authenticate_via_warp
         allowed_idps
+        assertion_alg
         auto_redirect_to_identity
         custom_deny_message
         custom_deny_url
@@ -9456,6 +9714,7 @@ module App_request_mcp_server_portal_application = struct
         {
           allow_authenticate_via_warp;
           allowed_idps;
+          assertion_alg;
           auto_redirect_to_identity;
           custom_deny_message;
           custom_deny_url;
@@ -9482,6 +9741,9 @@ module App_request_mcp_server_portal_application = struct
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allowed_idps)
+    |> Jsont.Object.mem "assertion_alg" (Jsont.option Assertion_alg.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.assertion_alg)
     |> Jsont.Object.mem "auto_redirect_to_identity" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auto_redirect_to_identity)
@@ -9545,15 +9807,16 @@ module App_request_mcp_server_portal_application = struct
          ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?allow_authenticate_via_warp ?allowed_idps ?auto_redirect_to_identity
-      ?custom_deny_message ?custom_deny_url ?custom_non_identity_deny_url
-      ?custom_pages ?destinations ?domain ?http_only_cookie_attribute ?logo_url
-      ?name ?oauth_configuration ?options_preflight_bypass
-      ?same_site_cookie_attribute ?scim_config ?session_duration ?tags ~type_
-      ?policies () =
+  let make ?allow_authenticate_via_warp ?allowed_idps ?assertion_alg
+      ?auto_redirect_to_identity ?custom_deny_message ?custom_deny_url
+      ?custom_non_identity_deny_url ?custom_pages ?destinations ?domain
+      ?http_only_cookie_attribute ?logo_url ?name ?oauth_configuration
+      ?options_preflight_bypass ?same_site_cookie_attribute ?scim_config
+      ?session_duration ?tags ~type_ ?policies () =
     {
       allow_authenticate_via_warp;
       allowed_idps;
+      assertion_alg;
       auto_redirect_to_identity;
       custom_deny_message;
       custom_deny_url;
@@ -9624,6 +9887,7 @@ module App_request = struct
                    "allow_iframe";
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "cors_headers";
                    "custom_deny_message";
@@ -9661,6 +9925,7 @@ module App_request = struct
                ( [
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_pages";
                    "logo_url";
@@ -9681,6 +9946,7 @@ module App_request = struct
                    "allow_iframe";
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "cors_headers";
                    "custom_deny_message";
@@ -9720,6 +9986,7 @@ module App_request = struct
                    "allow_iframe";
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "cors_headers";
                    "custom_deny_message";
@@ -9756,6 +10023,7 @@ module App_request = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_url";
                    "custom_non_identity_deny_url";
@@ -9779,6 +10047,7 @@ module App_request = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_url";
                    "custom_non_identity_deny_url";
@@ -9796,6 +10065,7 @@ module App_request = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_url";
                    "custom_non_identity_deny_url";
@@ -9813,6 +10083,7 @@ module App_request = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_url";
                    "custom_non_identity_deny_url";
@@ -9830,6 +10101,7 @@ module App_request = struct
             (Cloudflare_runtime.Untagged.Object
                ( [
                    "app_launcher_visible";
+                   "assertion_alg";
                    "domain";
                    "logo_url";
                    "name";
@@ -9843,6 +10115,7 @@ module App_request = struct
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
                ( [
+                   "assertion_alg";
                    "mfa_config";
                    "name";
                    "session_duration";
@@ -9861,6 +10134,7 @@ module App_request = struct
                    "allow_iframe";
                    "allowed_idps";
                    "app_launcher_visible";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "cors_headers";
                    "custom_deny_message";
@@ -9898,6 +10172,7 @@ module App_request = struct
                ( [
                    "allow_authenticate_via_warp";
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_message";
                    "custom_deny_url";
@@ -9924,6 +10199,7 @@ module App_request = struct
                ( [
                    "allow_authenticate_via_warp";
                    "allowed_idps";
+                   "assertion_alg";
                    "auto_redirect_to_identity";
                    "custom_deny_message";
                    "custom_deny_url";

@@ -60,6 +60,71 @@ module Update_output_request = struct
   let make ?(enabled = true) () = { enabled }
 end
 
+let list_media_alias ~account_id ~live_input_identifier () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+           "/outputs";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:[] (Jsont.list Output.jsont)))
+    ()
+
+let create_media_alias ~account_id ~live_input_identifier ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+           "/outputs";
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Create_output_request.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Output.jsont))
+    ()
+
+let update_media_alias ~account_id ~live_input_identifier ~output_identifier
+    ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+           "/outputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id output_identifier);
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Update_output_request.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Output.jsont))
+    ()
+
+let delete_media_alias ~account_id ~live_input_identifier ~output_identifier ()
+    =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+           "/outputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id output_identifier);
+         ])
+    ~response:(Cloudflare_runtime.Json Jsont.json) ()
+
 let list ~account_id ~live_input_identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

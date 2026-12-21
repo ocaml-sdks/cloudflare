@@ -11,6 +11,10 @@ module Key_config : sig
         (** The number of days until the next key rotation.
 
 Example: [1]. *)
+    enable_post_quantum_keys : bool option;
+        (** Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to [true] provisions them, after which applications can set [assertion_alg]. The keys cannot be removed, so it cannot be set back to [false]. Post-quantum signing keys are currently in beta.
+
+Example: [true]. *)
     key_rotation_interval_days : float option;
         (** The number of days between key rotations.
 
@@ -26,6 +30,7 @@ Example: [2014-01-01T05:20:00.12345Z]. *)
 
   val make :
     ?days_until_next_rotation:float ->
+    ?enable_post_quantum_keys:bool ->
     ?key_rotation_interval_days:float ->
     ?last_key_rotation_at:Ptime.t ->
     unit ->
@@ -36,7 +41,11 @@ end
 (** Request body of {!val-update}. *)
 module Update_body : sig
   type t = {
-    key_rotation_interval_days : float;
+    enable_post_quantum_keys : bool option;
+        (** Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to [true] provisions them, after which applications can set [assertion_alg]. The keys cannot be removed, so it cannot be set back to [false]. Post-quantum signing keys are currently in beta.
+
+Example: [true]. *)
+    key_rotation_interval_days : float option;
         (** The number of days between key rotations.
 
 Example: [30]. *)
@@ -45,8 +54,29 @@ Example: [30]. *)
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : key_rotation_interval_days:float -> unit -> t
+  val make :
+    ?enable_post_quantum_keys:bool ->
+    ?key_rotation_interval_days:float ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
+end
+
+(** The signing algorithm whose keys to rotate. Rotates the keys of every algorithm provisioned for the account when omitted. [ML-DSA-44] requires [enable_post_quantum_keys] in the Access key configuration. Post-quantum signing keys are currently in beta. *)
+module Rotate_algorithm : sig
+  type t =
+    | RS256
+    | Ml_dsa_44
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** {1 Operations}
@@ -71,7 +101,7 @@ val update :
   Key_config.t Cloudflare_runtime.op
 (** Update the Access key configuration.
 
-Updates the Access key rotation settings for an account.
+Updates the Access key rotation settings for an account. Settings left out of the request keep their current value.
 
 {b Request:} [PUT /accounts/{account_id}/access/keys]
 
@@ -79,7 +109,11 @@ Updates the Access key rotation settings for an account.
 
 @param account_id Identifier. *)
 
-val rotate : account_id:string -> unit -> Key_config.t Cloudflare_runtime.op
+val rotate :
+  account_id:string ->
+  ?algorithm:Rotate_algorithm.t ->
+  unit ->
+  Key_config.t Cloudflare_runtime.op
 (** Rotate Access keys.
 
 Perfoms a key rotation for an account.
@@ -88,4 +122,6 @@ Perfoms a key rotation for an account.
 
 {b Accepted API token permissions} (at least one required){b :} Access: Keys Write, Zero Trust Write, Access: Organizations, Identity Providers, and Groups Write.
 
-@param account_id Identifier. *)
+@param account_id Identifier.
+
+@param algorithm The signing algorithm whose keys to rotate. Rotates the keys of every algorithm provisioned for the account when omitted. [ML-DSA-44] requires [enable_post_quantum_keys] in the Access key configuration. Post-quantum signing keys are currently in beta. *)

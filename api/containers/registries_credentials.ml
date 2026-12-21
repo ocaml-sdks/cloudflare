@@ -26,12 +26,13 @@ module Image_registry_credentials_configuration = struct
   type t = {
     expiration_minutes : int option;
     permissions : Image_registry_permissions.t list option;
+    service : string option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Image_registry_credentials_configuration"
-      (fun expiration_minutes permissions ->
-        { expiration_minutes; permissions })
+      (fun expiration_minutes permissions service ->
+        { expiration_minutes; permissions; service })
     |> Jsont.Object.mem "expiration_minutes" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.expiration_minutes)
@@ -39,10 +40,13 @@ module Image_registry_credentials_configuration = struct
          (Jsont.option (Jsont.list Image_registry_permissions.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.permissions)
+    |> Jsont.Object.mem "service" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?expiration_minutes ?permissions () =
-    { expiration_minutes; permissions }
+  let make ?expiration_minutes ?permissions ?service () =
+    { expiration_minutes; permissions; service }
 end
 
 module Containers_account_registry_token = struct

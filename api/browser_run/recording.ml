@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Get_result = struct
+module Get_browser_rendering_deprecated_result = struct
   type t = {
     duration : float;
     events :
@@ -12,8 +12,8 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result" (fun duration events session_id ->
-        { duration; events; session_id })
+    Jsont.Object.map ~kind:"Get_browser_rendering_deprecated_result"
+      (fun duration events session_id -> { duration; events; session_id })
     |> Jsont.Object.mem "duration" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.duration)
     |> Jsont.Object.mem "events"
@@ -30,7 +30,9 @@ module Get_result = struct
   let make ~duration ~events ~session_id () = { duration; events; session_id }
 end
 
-let get ~account_id ~session_id () =
+module Get_result = Get_browser_rendering_deprecated_result
+
+let get_browser_rendering_deprecated ~account_id ~session_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -38,6 +40,22 @@ let get ~account_id ~session_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/browser-rendering/recording/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont
+            Get_browser_rendering_deprecated_result.jsont))
+    ()
+
+let get ~account_id ~session_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/recording/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
          ])
     ~response:

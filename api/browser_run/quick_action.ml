@@ -2,11 +2,12 @@
 
 [@@@warning "-30"]
 
-module Pdf_body_1 = struct
+module Pdf_browser_rendering_deprecated_body_1 = struct
   type t = { html : string option; url : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pdf_body_1" (fun html url -> { html; url })
+    Jsont.Object.map ~kind:"Pdf_browser_rendering_deprecated_body_1"
+      (fun html url -> { html; url })
     |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.html)
@@ -17,11 +18,12 @@ module Pdf_body_1 = struct
   let make ?html ~url () = { html; url }
 end
 
-module Pdf_body_2 = struct
+module Pdf_browser_rendering_deprecated_body_2 = struct
   type t = { html : string; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Pdf_body_2" (fun html url -> { html; url })
+    Jsont.Object.map ~kind:"Pdf_browser_rendering_deprecated_body_2"
+      (fun html url -> { html; url })
     |> Jsont.Object.mem "html" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
     |> Jsont.Object.mem "url" (Jsont.option Jsont.string)
@@ -32,10 +34,12 @@ module Pdf_body_2 = struct
   let make ~html ?url () = { html; url }
 end
 
-module Accessibility_tree_body = struct
+module Accessibility_tree_browser_rendering_deprecated_body = struct
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json
 
   let jsont =
@@ -45,22 +49,25 @@ module Accessibility_tree_body = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
+            Pdf_browser_rendering_deprecated_body_1.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_1 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
+            Pdf_browser_rendering_deprecated_body_2.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_2 x);
         ]
     in
     let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_1.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_2.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Accessibility_tree_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Accessibility_tree_browser_rendering_deprecated_body" ~dec
+      ~enc Jsont.json
 end
 
 module Serialized_ax_node_checked = struct
@@ -315,7 +322,8 @@ module Serialized_ax_node = struct
     }
 end
 
-module Accessibility_tree_result_accessibility_tree = struct
+module Accessibility_tree_browser_rendering_deprecated_result_accessibility_tree =
+struct
   type t = {
     autocomplete : string option;
     checked : Serialized_ax_node_checked.t option;
@@ -346,7 +354,9 @@ module Accessibility_tree_result_accessibility_tree = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Accessibility_tree_result_accessibility_tree"
+    Jsont.Object.map
+      ~kind:
+        "Accessibility_tree_browser_rendering_deprecated_result_accessibility_tree"
       (fun
         autocomplete
         checked
@@ -519,26 +529,31 @@ module Accessibility_tree_result_accessibility_tree = struct
     }
 end
 
-module Accessibility_tree_result = struct
+module Accessibility_tree_browser_rendering_deprecated_result = struct
   type t = {
-    accessibility_tree : Accessibility_tree_result_accessibility_tree.t;
+    accessibility_tree :
+      Accessibility_tree_browser_rendering_deprecated_result_accessibility_tree
+      .t;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Accessibility_tree_result"
+    Jsont.Object.map
+      ~kind:"Accessibility_tree_browser_rendering_deprecated_result"
       (fun accessibility_tree -> { accessibility_tree })
     |> Jsont.Object.mem "accessibilityTree"
-         Accessibility_tree_result_accessibility_tree.jsont ~enc:(fun (r : t) ->
-           r.accessibility_tree)
+         Accessibility_tree_browser_rendering_deprecated_result_accessibility_tree
+         .jsont ~enc:(fun (r : t) -> r.accessibility_tree)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~accessibility_tree () = { accessibility_tree }
 end
 
-module Content_body = struct
+module Content_browser_rendering_deprecated_body = struct
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json
 
   let jsont =
@@ -548,28 +563,33 @@ module Content_body = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
+            Pdf_browser_rendering_deprecated_body_1.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_1 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
+            Pdf_browser_rendering_deprecated_body_2.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_2 x);
         ]
     in
     let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_1.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_2.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Content_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Content_browser_rendering_deprecated_body" ~dec ~enc
+      Jsont.json
 end
 
-module Json_body = struct
+module Json_browser_rendering_deprecated_body = struct
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json
 
   let jsont =
@@ -579,28 +599,33 @@ module Json_body = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
+            Pdf_browser_rendering_deprecated_body_1.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_1 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
+            Pdf_browser_rendering_deprecated_body_2.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_2 x);
         ]
     in
     let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_1.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_2.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Json_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Json_browser_rendering_deprecated_body" ~dec ~enc
+      Jsont.json
 end
 
-module Links_body = struct
+module Links_browser_rendering_deprecated_body = struct
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json
 
   let jsont =
@@ -610,30 +635,36 @@ module Links_body = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
+            Pdf_browser_rendering_deprecated_body_1.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_1 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
+            Pdf_browser_rendering_deprecated_body_2.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_2 x);
         ]
     in
     let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_1.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_2.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Links_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Links_browser_rendering_deprecated_body" ~dec ~enc
+      Jsont.json
 end
 
-module Markdown_body = Content_body
+module Markdown_browser_rendering_deprecated_body =
+  Content_browser_rendering_deprecated_body
 
-module Pdf_body = struct
+module Pdf_browser_rendering_deprecated_body = struct
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json
 
   let jsont =
@@ -643,28 +674,32 @@ module Pdf_body = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
+            Pdf_browser_rendering_deprecated_body_1.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_1 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
+            Pdf_browser_rendering_deprecated_body_2.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_2 x);
         ]
     in
     let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_1.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_2.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Pdf_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Pdf_browser_rendering_deprecated_body" ~dec ~enc Jsont.json
 end
 
-module Scrape_body = struct
+module Scrape_browser_rendering_deprecated_body = struct
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json
 
   let jsont =
@@ -674,22 +709,25 @@ module Scrape_body = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
+            Pdf_browser_rendering_deprecated_body_1.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_1 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
+            Pdf_browser_rendering_deprecated_body_2.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_2 x);
         ]
     in
     let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_1.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_2.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Scrape_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Scrape_browser_rendering_deprecated_body" ~dec ~enc
+      Jsont.json
 end
 
 module Scrape_result_item_results_attributes_item = struct
@@ -760,10 +798,12 @@ module Scrape_result_item = struct
   let make ~results ~selector () = { results; selector }
 end
 
-module Screenshot_body = struct
+module Screenshot_browser_rendering_deprecated_body = struct
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json
 
   let jsont =
@@ -773,28 +813,33 @@ module Screenshot_body = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
+            Pdf_browser_rendering_deprecated_body_1.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_1 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
+            Pdf_browser_rendering_deprecated_body_2.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_2 x);
         ]
     in
     let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_1.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_2.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Screenshot_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Screenshot_browser_rendering_deprecated_body" ~dec ~enc
+      Jsont.json
 end
 
-module Snapshot_body = struct
+module Snapshot_browser_rendering_deprecated_body = struct
   type t =
-    | Accessibility_tree_body_1 of Pdf_body_1.t
-    | Accessibility_tree_body_2 of Pdf_body_2.t
+    | Accessibility_tree_browser_rendering_deprecated_body_1 of
+        Pdf_browser_rendering_deprecated_body_1.t
+    | Accessibility_tree_browser_rendering_deprecated_body_2 of
+        Pdf_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json
 
   let jsont =
@@ -804,25 +849,28 @@ module Snapshot_body = struct
         [
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "url" ]))
-            Pdf_body_1.jsont
-            (fun x -> Accessibility_tree_body_1 x);
+            Pdf_browser_rendering_deprecated_body_1.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_1 x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object ([ "html"; "url" ], [ "html" ]))
-            Pdf_body_2.jsont
-            (fun x -> Accessibility_tree_body_2 x);
+            Pdf_browser_rendering_deprecated_body_2.jsont
+            (fun x -> Accessibility_tree_browser_rendering_deprecated_body_2 x);
         ]
     in
     let enc = function
-      | Accessibility_tree_body_1 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_1.jsont x
-      | Accessibility_tree_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Pdf_body_2.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_1 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_1.jsont x
+      | Accessibility_tree_browser_rendering_deprecated_body_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Pdf_browser_rendering_deprecated_body_2.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Snapshot_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Snapshot_browser_rendering_deprecated_body" ~dec ~enc
+      Jsont.json
 end
 
-module Snapshot_result_json = struct
+module Snapshot_browser_rendering_deprecated_result_json = struct
   type t =
     | Json of Jsont.json
     | List of Jsont.json option list
@@ -848,15 +896,19 @@ module Snapshot_result_json = struct
             x
       | Other j -> j
     in
-    Jsont.map ~kind:"Snapshot_result_json" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Snapshot_browser_rendering_deprecated_result_json" ~dec
+      ~enc Jsont.json
 end
 
-module Snapshot_result_scrape_item_results_item_attributes_item = struct
+module
+  Snapshot_browser_rendering_deprecated_result_scrape_item_results_item_attributes_item =
+struct
   type t = { name : string; value : string }
 
   let jsont =
     Jsont.Object.map
-      ~kind:"Snapshot_result_scrape_item_results_item_attributes_item"
+      ~kind:
+        "Snapshot_browser_rendering_deprecated_result_scrape_item_results_item_attributes_item"
       (fun name value -> { name; value })
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
@@ -867,10 +919,13 @@ module Snapshot_result_scrape_item_results_item_attributes_item = struct
   let make ~name ~value () = { name; value }
 end
 
-module Snapshot_result_scrape_item_results_item = struct
+module Snapshot_browser_rendering_deprecated_result_scrape_item_results_item =
+struct
   type t = {
     attributes :
-      Snapshot_result_scrape_item_results_item_attributes_item.t list;
+      Snapshot_browser_rendering_deprecated_result_scrape_item_results_item_attributes_item
+      .t
+      list;
     height : float option;
     html : string;
     left : float;
@@ -880,13 +935,16 @@ module Snapshot_result_scrape_item_results_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_result_scrape_item_results_item"
+    Jsont.Object.map
+      ~kind:
+        "Snapshot_browser_rendering_deprecated_result_scrape_item_results_item"
       (fun attributes height html left text top width ->
         { attributes; height; html; left; text; top; width })
     |> Jsont.Object.mem "attributes"
          (Cloudflare_runtime.lenient []
             (Jsont.list
-               Snapshot_result_scrape_item_results_item_attributes_item.jsont))
+               Snapshot_browser_rendering_deprecated_result_scrape_item_results_item_attributes_item
+               .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.attributes)
     |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
@@ -910,18 +968,23 @@ module Snapshot_result_scrape_item_results_item = struct
     { attributes; height; html; left; text; top; width }
 end
 
-module Snapshot_result_scrape_item = struct
+module Snapshot_browser_rendering_deprecated_result_scrape_item = struct
   type t = {
-    results : Snapshot_result_scrape_item_results_item.t list;
+    results :
+      Snapshot_browser_rendering_deprecated_result_scrape_item_results_item.t
+      list;
     selector : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_result_scrape_item"
+    Jsont.Object.map
+      ~kind:"Snapshot_browser_rendering_deprecated_result_scrape_item"
       (fun results selector -> { results; selector })
     |> Jsont.Object.mem "results"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Snapshot_result_scrape_item_results_item.jsont))
+            (Jsont.list
+               Snapshot_browser_rendering_deprecated_result_scrape_item_results_item
+               .jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.results)
     |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -931,20 +994,21 @@ module Snapshot_result_scrape_item = struct
   let make ~results ~selector () = { results; selector }
 end
 
-module Snapshot_result = struct
+module Snapshot_browser_rendering_deprecated_result = struct
   type t = {
     accessibility_tree : Serialized_ax_node.t option;
     content : string option;
-    json : Snapshot_result_json.t option;
+    json : Snapshot_browser_rendering_deprecated_result_json.t option;
     links : string list option;
     markdown : string option;
     pdf : string option;
-    scrape : Snapshot_result_scrape_item.t list option;
+    scrape :
+      Snapshot_browser_rendering_deprecated_result_scrape_item.t list option;
     screenshot : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Snapshot_result"
+    Jsont.Object.map ~kind:"Snapshot_browser_rendering_deprecated_result"
       (fun
         accessibility_tree content json links markdown pdf scrape screenshot ->
         {
@@ -964,7 +1028,8 @@ module Snapshot_result = struct
     |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.content)
-    |> Jsont.Object.mem "json" (Jsont.option Snapshot_result_json.jsont)
+    |> Jsont.Object.mem "json"
+         (Jsont.option Snapshot_browser_rendering_deprecated_result_json.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json)
     |> Jsont.Object.mem "links"
@@ -978,7 +1043,9 @@ module Snapshot_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.pdf)
     |> Jsont.Object.mem "scrape"
-         (Jsont.option (Jsont.list Snapshot_result_scrape_item.jsont))
+         (Jsont.option
+            (Jsont.list
+               Snapshot_browser_rendering_deprecated_result_scrape_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.scrape)
     |> Jsont.Object.mem "screenshot" (Jsont.option Jsont.string)
@@ -1000,7 +1067,24 @@ module Snapshot_result = struct
     }
 end
 
-let accessibility_tree ~account_id ?cache_ttl ?browser ~body () =
+module Accessibility_tree_body =
+  Accessibility_tree_browser_rendering_deprecated_body
+
+module Accessibility_tree_result =
+  Accessibility_tree_browser_rendering_deprecated_result
+
+module Content_body = Content_browser_rendering_deprecated_body
+module Json_body = Json_browser_rendering_deprecated_body
+module Links_body = Links_browser_rendering_deprecated_body
+module Markdown_body = Content_browser_rendering_deprecated_body
+module Pdf_body = Pdf_browser_rendering_deprecated_body
+module Scrape_body = Scrape_browser_rendering_deprecated_body
+module Screenshot_body = Screenshot_browser_rendering_deprecated_body
+module Snapshot_body = Snapshot_browser_rendering_deprecated_body
+module Snapshot_result = Snapshot_browser_rendering_deprecated_result
+
+let accessibility_tree_browser_rendering_deprecated ~account_id ?cache_ttl
+    ?browser ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -1008,6 +1092,319 @@ let accessibility_tree ~account_id ?cache_ttl ?browser ~body () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/browser-rendering/accessibilityTree";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Accessibility_tree_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont
+            Accessibility_tree_browser_rendering_deprecated_result.jsont))
+    ()
+
+let content_browser_rendering_deprecated ~account_id ?cache_ttl ?browser ~body
+    () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/content";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Content_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
+    ()
+
+let json_browser_rendering_deprecated ~account_id ?cache_ttl ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/json";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Json_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont
+            ~zero:Cloudflare_runtime.String_map.empty
+            (Jsont.Object.as_string_map (Jsont.option Jsont.json))))
+    ()
+
+let links_browser_rendering_deprecated ~account_id ?cache_ttl ?browser ~body ()
+    =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/links";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Links_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:[] (Jsont.list Jsont.string)))
+    ()
+
+let markdown_browser_rendering_deprecated ~account_id ?cache_ttl ?browser ~body
+    () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/markdown";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Markdown_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
+    ()
+
+let pdf_browser_rendering_deprecated ~account_id ?cache_ttl ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/pdf";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Pdf_browser_rendering_deprecated_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let scrape_browser_rendering_deprecated ~account_id ?cache_ttl ?browser ~body ()
+    =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/scrape";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Scrape_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:[]
+            (Jsont.list Scrape_result_item.jsont)))
+    ()
+
+let screenshot_browser_rendering_deprecated ~account_id ?cache_ttl ?browser
+    ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/screenshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Screenshot_browser_rendering_deprecated_body.jsont, body))
+    ~response:(Cloudflare_runtime.Json Cloudflare_runtime.unit_result_jsont) ()
+
+let screenshot_browser_rendering_deprecated_jpeg ~account_id ?cache_ttl ?browser
+    ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/screenshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "image/jpeg") ] ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Screenshot_browser_rendering_deprecated_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let screenshot_browser_rendering_deprecated_png ~account_id ?cache_ttl ?browser
+    ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/screenshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "image/png") ] ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Screenshot_browser_rendering_deprecated_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let screenshot_browser_rendering_deprecated_webp ~account_id ?cache_ttl ?browser
+    ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/screenshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "image/webp") ] ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Screenshot_browser_rendering_deprecated_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let screenshot_browser_rendering_deprecated_text ~account_id ?cache_ttl ?browser
+    ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/screenshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "text/plain") ] ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Screenshot_browser_rendering_deprecated_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let snapshot_browser_rendering_deprecated ~account_id ?cache_ttl ?browser ~body
+    () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/snapshot";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Snapshot_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont
+            Snapshot_browser_rendering_deprecated_result.jsont))
+    ()
+
+let accessibility_tree ~account_id ?cache_ttl ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/accessibilityTree";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1029,7 +1426,7 @@ let content ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/content";
+           "/browser-run/content";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1051,7 +1448,7 @@ let json ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/json";
+           "/browser-run/json";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1075,7 +1472,7 @@ let links ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/links";
+           "/browser-run/links";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1097,7 +1494,7 @@ let markdown ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/markdown";
+           "/browser-run/markdown";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1119,7 +1516,7 @@ let pdf ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/pdf";
+           "/browser-run/pdf";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1138,7 +1535,7 @@ let scrape ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/scrape";
+           "/browser-run/scrape";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1161,7 +1558,7 @@ let screenshot ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/screenshot";
+           "/browser-run/screenshot";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1180,7 +1577,7 @@ let screenshot_jpeg ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/screenshot";
+           "/browser-run/screenshot";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1200,7 +1597,7 @@ let screenshot_png ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/screenshot";
+           "/browser-run/screenshot";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1220,7 +1617,7 @@ let screenshot_webp ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/screenshot";
+           "/browser-run/screenshot";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1240,7 +1637,7 @@ let screenshot_text ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/screenshot";
+           "/browser-run/screenshot";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1260,7 +1657,7 @@ let snapshot ~account_id ?cache_ttl ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/snapshot";
+           "/browser-run/snapshot";
          ])
     ~query:
       (Stdlib.List.concat

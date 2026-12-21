@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Library the script runs with. Defaults to raw CDP when omitted. *)
-module Create_body_library : sig
+module Create_browser_rendering_deprecated_body_library : sig
   type t =
     | Playwright
     | Puppeteer
@@ -21,12 +21,12 @@ module Create_body_library : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
+(** Request body of {!val-create_browser_rendering_deprecated}. *)
+module Create_browser_rendering_deprecated_body : sig
   type t = {
     code : string;
-        (** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes \{ page, browser, request \}, Playwright passes \{ page, context, browser, request \}, and CDP passes \{ send, on, off, sessionId, targetId, request \}. *)
-    library : Create_body_library.t option;
+        (** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes \{ page, browser, request \}, Playwright passes \{ page, context, browser, request \}, and CDP passes \{ send, on, off, sessionId, targetId, request \}. It cannot declare a top-level [console] of its own, because the runner provides one to capture its calls. *)
+    library : Create_browser_rendering_deprecated_body_library.t option;
         (** Library the script runs with. Defaults to raw CDP when omitted. *)
     timeout : int option;  (** Maximum script run time in milliseconds. *)
   }
@@ -35,11 +35,15 @@ module Create_body : sig
   (** JSON codec. *)
 
   val make :
-    code:string -> ?library:Create_body_library.t -> ?timeout:int -> unit -> t
+    code:string ->
+    ?library:Create_browser_rendering_deprecated_body_library.t ->
+    ?timeout:int ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-module Create_result_5_item : sig
+module Create_browser_rendering_deprecated_result_5_item : sig
   type t =
     | String of string
     | Number of float
@@ -52,7 +56,7 @@ module Create_result_5_item : sig
 end
 
 (** The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them. *)
-module Create_result : sig
+module Create_browser_rendering_deprecated_result : sig
   type t = Jsont.json
   (** Not typed by these bindings: one of [any JSON value]. *)
 
@@ -60,12 +64,12 @@ module Create_result : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-execute}. *)
-module Execute_body : sig
+(** Request body of {!val-execute_browser_rendering_deprecated}. *)
+module Execute_browser_rendering_deprecated_body : sig
   type t = {
     code : string;
-        (** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes \{ page, browser, request \}, Playwright passes \{ page, context, browser, request \}, and CDP passes \{ send, on, off, sessionId, targetId, request \}. *)
-    library : Create_body_library.t option;
+        (** A sync or async function expression, not a function body. Its return value is the result, and a returned promise is awaited first. Puppeteer passes \{ page, browser, request \}, Playwright passes \{ page, context, browser, request \}, and CDP passes \{ send, on, off, sessionId, targetId, request \}. It cannot declare a top-level [console] of its own, because the runner provides one to capture its calls. *)
+    library : Create_browser_rendering_deprecated_body_library.t option;
         (** Library the script runs with. Defaults to raw CDP when omitted. *)
     target_id : string option;
         (** Page target the script attaches to. Defaults to the session's first page. *)
@@ -77,7 +81,7 @@ module Execute_body : sig
 
   val make :
     code:string ->
-    ?library:Create_body_library.t ->
+    ?library:Create_browser_rendering_deprecated_body_library.t ->
     ?target_id:string ->
     ?timeout:int ->
     unit ->
@@ -85,12 +89,135 @@ module Execute_body : sig
   (** A {!type-t}, from its fields. *)
 end
 
-module Execute_result = Create_result
+module Execute_browser_rendering_deprecated_result =
+  Create_browser_rendering_deprecated_result
+(** Response of {!val-execute_browser_rendering_deprecated}. *)
+
+module Create_body = Create_browser_rendering_deprecated_body
+(** Request body of {!val-create}. *)
+
+module Create_result = Create_browser_rendering_deprecated_result
+(** Response of {!val-create}. *)
+
+module Execute_body = Execute_browser_rendering_deprecated_body
+(** Request body of {!val-execute}. *)
+
+module Execute_result = Create_browser_rendering_deprecated_result
 (** Response of {!val-execute}. *)
 
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val create_browser_rendering_deprecated :
+  account_id:string ->
+  ?keep_alive:float ->
+  ?lab:bool ->
+  ?recording:bool ->
+  ?browser:string ->
+  body:Create_browser_rendering_deprecated_body.t ->
+  unit ->
+  Create_browser_rendering_deprecated_result.t Cloudflare_runtime.op
+(** Dynamic Script - execute code and return browser session details.
+
+Acquires a browser session and runs the provided code in it. The session stays open for reuse; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/script]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param keep_alive Keep-alive time in milliseconds
+
+@param lab Use experimental browser.
+
+@param recording Record the browser session. Retrieve it with [GET /recording/:session_id].
+
+@param browser Rendering backend for this script. Set to [kitesurf] to run it on Kitesurf (beta), which supports CDP only and rejects [keep_alive], [lab] and [recording]. *)
+
+val create_browser_rendering_deprecated_bytes :
+  account_id:string ->
+  ?keep_alive:float ->
+  ?lab:bool ->
+  ?recording:bool ->
+  ?browser:string ->
+  body:Create_browser_rendering_deprecated_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Dynamic Script - execute code and return browser session details.
+
+Asks for the response as [application/octet-stream] (the request's [Accept]).
+
+Acquires a browser session and runs the provided code in it. The session stays open for reuse; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/script]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param keep_alive Keep-alive time in milliseconds
+
+@param lab Use experimental browser.
+
+@param recording Record the browser session. Retrieve it with [GET /recording/:session_id].
+
+@param browser Rendering backend for this script. Set to [kitesurf] to run it on Kitesurf (beta), which supports CDP only and rejects [keep_alive], [lab] and [recording]. *)
+
+val execute_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  body:Execute_browser_rendering_deprecated_body.t ->
+  unit ->
+  Execute_browser_rendering_deprecated_result.t Cloudflare_runtime.op
+(** Dynamic Script - execute code in an existing browser session.
+
+Runs the provided code in an existing browser session. The session stays open; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/script/{session_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID *)
+
+val execute_browser_rendering_deprecated_bytes :
+  account_id:string ->
+  session_id:string ->
+  body:Execute_browser_rendering_deprecated_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Dynamic Script - execute code in an existing browser session.
+
+Asks for the response as [application/octet-stream] (the request's [Accept]).
+
+Runs the provided code in an existing browser session. The session stays open; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/script/{session_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID *)
 
 val create :
   account_id:string ->
@@ -105,9 +232,7 @@ val create :
 
 Acquires a browser session and runs the provided code in it. The session stays open for reuse; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/script]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/script]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -136,9 +261,7 @@ Asks for the response as [application/octet-stream] (the request's [Accept]).
 
 Acquires a browser session and runs the provided code in it. The session stays open for reuse; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/script]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/script]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -162,9 +285,7 @@ val execute :
 
 Runs the provided code in an existing browser session. The session stays open; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/script/{session_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/script/{session_id}]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -184,9 +305,7 @@ Asks for the response as [application/octet-stream] (the request's [Accept]).
 
 Runs the provided code in an existing browser session. The session stays open; close it with [DELETE /devtools/browser/:sessionId] or [browser.close()], otherwise it ends at the idle timeout.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/script/{session_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [POST /accounts/{account_id}/browser-run/script/{session_id}]
 
 {b Plans:} business, enterprise, free, pro.
 

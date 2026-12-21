@@ -2,7 +2,9 @@
 
 [@@@warning "-30"]
 
-module Create_body_with_action_timeout_add_script_tag_item = struct
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_add_script_tag_item =
+struct
   type t = {
     content : string option;
     id : string option;
@@ -11,7 +13,9 @@ module Create_body_with_action_timeout_add_script_tag_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_with_action_timeout_add_script_tag_item"
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_add_script_tag_item"
       (fun content id type_ url -> { content; id; type_; url })
     |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -30,11 +34,15 @@ module Create_body_with_action_timeout_add_script_tag_item = struct
   let make ?content ?id ?type_ ?url () = { content; id; type_; url }
 end
 
-module Create_body_with_action_timeout_add_style_tag_item = struct
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_add_style_tag_item =
+struct
   type t = { content : string option; url : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_with_action_timeout_add_style_tag_item"
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_add_style_tag_item"
       (fun content url -> { content; url })
     |> Jsont.Object.mem "content" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -47,11 +55,14 @@ module Create_body_with_action_timeout_add_style_tag_item = struct
   let make ?content ?url () = { content; url }
 end
 
-module Create_body_with_action_timeout_authenticate = struct
+module Create_browser_rendering_deprecated_body_with_action_timeout_authenticate =
+struct
   type t = { password : string; username : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_with_action_timeout_authenticate"
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_authenticate"
       (fun password username -> { password; username })
     |> Jsont.Object.mem "password" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.password)
@@ -62,7 +73,8 @@ module Create_body_with_action_timeout_authenticate = struct
   let make ~password ~username () = { password; username }
 end
 
-module Create_body_with_action_timeout_cookies_item = struct
+module Create_browser_rendering_deprecated_body_with_action_timeout_cookies_item =
+struct
   type t = {
     domain : string option;
     expires : float option;
@@ -81,7 +93,9 @@ module Create_body_with_action_timeout_cookies_item = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_with_action_timeout_cookies_item"
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_cookies_item"
       (fun
         domain
         expires
@@ -177,7 +191,68 @@ module Create_body_with_action_timeout_cookies_item = struct
     }
 end
 
-module Create_body_with_action_timeout_goto_options_wait_until = struct
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_elements_item =
+struct
+  type t = { selector : string }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_elements_item"
+      (fun selector -> { selector })
+    |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~selector () = { selector }
+end
+
+module Create_browser_rendering_deprecated_body_with_action_timeout_formats_item =
+struct
+  type t =
+    | Html
+    | Markdown
+    | Json
+    | Links
+    | Screenshot
+    | Pdf
+    | Scrape
+    | Accessibility_tree
+    | Other of string
+
+  let of_string = function
+    | "html" -> Html
+    | "markdown" -> Markdown
+    | "json" -> Json
+    | "links" -> Links
+    | "screenshot" -> Screenshot
+    | "pdf" -> Pdf
+    | "scrape" -> Scrape
+    | "accessibilityTree" -> Accessibility_tree
+    | s -> Other s
+
+  let to_string = function
+    | Html -> "html"
+    | Markdown -> "markdown"
+    | Json -> "json"
+    | Links -> "links"
+    | Screenshot -> "screenshot"
+    | Pdf -> "pdf"
+    | Scrape -> "scrape"
+    | Accessibility_tree -> "accessibilityTree"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_formats_item"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_goto_options_wait_until =
+struct
   type t =
     | Load
     | Domcontentloaded
@@ -218,21 +293,28 @@ module Create_body_with_action_timeout_goto_options_wait_until = struct
       | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.string) x
       | Other j -> j
     in
-    Jsont.map ~kind:"Create_body_with_action_timeout_goto_options_wait_until"
+    Jsont.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_goto_options_wait_until"
       ~dec ~enc Jsont.json
 end
 
-module Create_body_with_action_timeout_goto_options = struct
+module Create_browser_rendering_deprecated_body_with_action_timeout_goto_options =
+struct
   type t = {
     referer : string option;
     referrer_policy : string option;
     timeout : float option;
     wait_until :
-      Create_body_with_action_timeout_goto_options_wait_until.t option;
+      Create_browser_rendering_deprecated_body_with_action_timeout_goto_options_wait_until
+      .t
+      option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_with_action_timeout_goto_options"
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_goto_options"
       (fun referer referrer_policy timeout wait_until ->
         { referer; referrer_policy; timeout; wait_until })
     |> Jsont.Object.mem "referer" (Jsont.option Jsont.string)
@@ -246,7 +328,8 @@ module Create_body_with_action_timeout_goto_options = struct
          ~enc:(fun (r : t) -> r.timeout)
     |> Jsont.Object.mem "waitUntil"
          (Jsont.option
-            Create_body_with_action_timeout_goto_options_wait_until.jsont)
+            Create_browser_rendering_deprecated_body_with_action_timeout_goto_options_wait_until
+            .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_until)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -255,11 +338,14 @@ module Create_body_with_action_timeout_goto_options = struct
     { referer; referrer_policy; timeout; wait_until }
 end
 
-module Create_body_2_json_options_custom_ai_item = struct
+module Create_browser_rendering_deprecated_body_2_json_options_custom_ai_item =
+struct
   type t = { authorization : string option; model : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_2_json_options_custom_ai_item"
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_2_json_options_custom_ai_item"
       (fun authorization model -> { authorization; model })
     |> Jsont.Object.mem "authorization" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -271,11 +357,14 @@ module Create_body_2_json_options_custom_ai_item = struct
   let make ?authorization ~model () = { authorization; model }
 end
 
-module Create_body_2_json_options_response_format = struct
+module Create_browser_rendering_deprecated_body_2_json_options_response_format =
+struct
   type t = { json_schema : Jsont.json option option; type_ : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_2_json_options_response_format"
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_2_json_options_response_format"
       (fun json_schema type_ -> { json_schema; type_ })
     |> Jsont.Object.mem "json_schema" (Cloudflare_runtime.nullable Jsont.json)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -288,27 +377,37 @@ module Create_body_2_json_options_response_format = struct
     { json_schema = Stdlib.Option.map Stdlib.Option.some json_schema; type_ }
 end
 
-module Create_body_2_json_options = struct
+module Create_browser_rendering_deprecated_body_2_json_options = struct
   type t = {
-    custom_ai : Create_body_2_json_options_custom_ai_item.t list option;
+    custom_ai :
+      Create_browser_rendering_deprecated_body_2_json_options_custom_ai_item.t
+      list
+      option;
     prompt : string option;
-    response_format : Create_body_2_json_options_response_format.t option;
+    response_format :
+      Create_browser_rendering_deprecated_body_2_json_options_response_format.t
+      option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_2_json_options"
+    Jsont.Object.map
+      ~kind:"Create_browser_rendering_deprecated_body_2_json_options"
       (fun custom_ai prompt response_format ->
         { custom_ai; prompt; response_format })
     |> Jsont.Object.mem "custom_ai"
          (Jsont.option
-            (Jsont.list Create_body_2_json_options_custom_ai_item.jsont))
+            (Jsont.list
+               Create_browser_rendering_deprecated_body_2_json_options_custom_ai_item
+               .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.custom_ai)
     |> Jsont.Object.mem "prompt" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.prompt)
     |> Jsont.Object.mem "response_format"
-         (Jsont.option Create_body_2_json_options_response_format.jsont)
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_2_json_options_response_format
+            .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.response_format)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
@@ -317,7 +416,7 @@ module Create_body_2_json_options = struct
     { custom_ai; prompt; response_format }
 end
 
-module Create_body_2_options = struct
+module Create_browser_rendering_deprecated_body_2_options = struct
   type t = {
     exclude_patterns : string list option;
     include_external_links : bool option;
@@ -326,7 +425,7 @@ module Create_body_2_options = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_2_options"
+    Jsont.Object.map ~kind:"Create_browser_rendering_deprecated_body_2_options"
       (fun
         exclude_patterns
         include_external_links
@@ -365,7 +464,472 @@ module Create_body_2_options = struct
     }
 end
 
-module Create_body_with_action_timeout_viewport = struct
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_format =
+struct
+  type t =
+    | Letter
+    | Legal
+    | Tabloid
+    | Ledger
+    | A0
+    | A1
+    | A2
+    | A3
+    | A4
+    | A5
+    | A6
+    | Other of string
+
+  let of_string = function
+    | "letter" -> Letter
+    | "legal" -> Legal
+    | "tabloid" -> Tabloid
+    | "ledger" -> Ledger
+    | "a0" -> A0
+    | "a1" -> A1
+    | "a2" -> A2
+    | "a3" -> A3
+    | "a4" -> A4
+    | "a5" -> A5
+    | "a6" -> A6
+    | s -> Other s
+
+  let to_string = function
+    | Letter -> "letter"
+    | Legal -> "legal"
+    | Tabloid -> "tabloid"
+    | Ledger -> "ledger"
+    | A0 -> "a0"
+    | A1 -> "a1"
+    | A2 -> "a2"
+    | A3 -> "a3"
+    | A4 -> "a4"
+    | A5 -> "a5"
+    | A6 -> "a6"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_format"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_height =
+struct
+  type t = String of string | Number of float | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_height"
+      ~dec ~enc Jsont.json
+end
+
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top =
+struct
+  type t = String of string | Number of float | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top"
+      ~dec ~enc Jsont.json
+end
+
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin =
+struct
+  type t = {
+    bottom :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t
+      option;
+    left :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t
+      option;
+    right :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t
+      option;
+    top :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t
+      option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin"
+      (fun bottom left right top -> { bottom; left; right; top })
+    |> Jsont.Object.mem "bottom"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.bottom)
+    |> Jsont.Object.mem "left"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.left)
+    |> Jsont.Object.mem "right"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.right)
+    |> Jsont.Object.mem "top"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.top)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?bottom ?left ?right ?top () = { bottom; left; right; top }
+end
+
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_width =
+struct
+  type t = String of string | Number of float | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_width"
+      ~dec ~enc Jsont.json
+end
+
+module Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options =
+struct
+  type t = {
+    display_header_footer : bool option;
+    footer_template : string option;
+    format :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_format
+      .t
+      option;
+    header_template : string option;
+    height :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_height
+      .t
+      option;
+    landscape : bool option;
+    margin :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin
+      .t
+      option;
+    omit_background : bool option;
+    outline : bool option;
+    page_ranges : string option;
+    prefer_css_page_size : bool option;
+    print_background : bool option;
+    scale : float option;
+    tagged : bool option;
+    timeout : float option;
+    width :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_width
+      .t
+      option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options"
+      (fun
+        display_header_footer
+        footer_template
+        format
+        header_template
+        height
+        landscape
+        margin
+        omit_background
+        outline
+        page_ranges
+        prefer_css_page_size
+        print_background
+        scale
+        tagged
+        timeout
+        width
+      ->
+        {
+          display_header_footer;
+          footer_template;
+          format;
+          header_template;
+          height;
+          landscape;
+          margin;
+          omit_background;
+          outline;
+          page_ranges;
+          prefer_css_page_size;
+          print_background;
+          scale;
+          tagged;
+          timeout;
+          width;
+        })
+    |> Jsont.Object.mem "displayHeaderFooter" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.display_header_footer)
+    |> Jsont.Object.mem "footerTemplate" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.footer_template)
+    |> Jsont.Object.mem "format"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_format
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.format)
+    |> Jsont.Object.mem "headerTemplate" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.header_template)
+    |> Jsont.Object.mem "height"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_height
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.height)
+    |> Jsont.Object.mem "landscape" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.landscape)
+    |> Jsont.Object.mem "margin"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.margin)
+    |> Jsont.Object.mem "omitBackground" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.omit_background)
+    |> Jsont.Object.mem "outline" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.outline)
+    |> Jsont.Object.mem "pageRanges" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.page_ranges)
+    |> Jsont.Object.mem "preferCSSPageSize" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.prefer_css_page_size)
+    |> Jsont.Object.mem "printBackground" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.print_background)
+    |> Jsont.Object.mem "scale" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scale)
+    |> Jsont.Object.mem "tagged" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tagged)
+    |> Jsont.Object.mem "timeout" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.timeout)
+    |> Jsont.Object.mem "width"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_width
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.width)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?display_header_footer ?footer_template ?format ?header_template
+      ?height ?landscape ?margin ?omit_background ?outline ?page_ranges
+      ?prefer_css_page_size ?print_background ?scale ?tagged ?timeout ?width ()
+      =
+    {
+      display_header_footer;
+      footer_template;
+      format;
+      header_template;
+      height;
+      landscape;
+      margin;
+      omit_background;
+      outline;
+      page_ranges;
+      prefer_css_page_size;
+      print_background;
+      scale;
+      tagged;
+      timeout;
+      width;
+    }
+end
+
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options_clip =
+struct
+  type t = {
+    height : float;
+    scale : float option;
+    width : float;
+    x : float;
+    y : float;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options_clip"
+      (fun height scale width x y -> { height; scale; width; x; y })
+    |> Jsont.Object.mem "height" (Cloudflare_runtime.lenient 0. Jsont.number)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.height)
+    |> Jsont.Object.mem "scale" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scale)
+    |> Jsont.Object.mem "width" (Cloudflare_runtime.lenient 0. Jsont.number)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.width)
+    |> Jsont.Object.mem "x" (Cloudflare_runtime.lenient 0. Jsont.number)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.x)
+    |> Jsont.Object.mem "y" (Cloudflare_runtime.lenient 0. Jsont.number)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.y)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~height ?scale ~width ~x ~y () = { height; scale; width; x; y }
+end
+
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options =
+struct
+  type t = {
+    capture_beyond_viewport : bool option;
+    clip :
+      Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options_clip
+      .t
+      option;
+    from_surface : bool option;
+    full_page : bool option;
+    omit_background : bool option;
+    optimize_for_speed : bool option;
+    quality : float option;
+    type_ : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options"
+      (fun
+        capture_beyond_viewport
+        clip
+        from_surface
+        full_page
+        omit_background
+        optimize_for_speed
+        quality
+        type_
+      ->
+        {
+          capture_beyond_viewport;
+          clip;
+          from_surface;
+          full_page;
+          omit_background;
+          optimize_for_speed;
+          quality;
+          type_;
+        })
+    |> Jsont.Object.mem "captureBeyondViewport" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.capture_beyond_viewport)
+    |> Jsont.Object.mem "clip"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options_clip
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.clip)
+    |> Jsont.Object.mem "fromSurface" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.from_surface)
+    |> Jsont.Object.mem "fullPage" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.full_page)
+    |> Jsont.Object.mem "omitBackground" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.omit_background)
+    |> Jsont.Object.mem "optimizeForSpeed" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.optimize_for_speed)
+    |> Jsont.Object.mem "quality" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.quality)
+    |> Jsont.Object.mem "type" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.type_)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?capture_beyond_viewport ?clip ?from_surface ?full_page
+      ?omit_background ?optimize_for_speed ?quality ?type_ () =
+    {
+      capture_beyond_viewport;
+      clip;
+      from_surface;
+      full_page;
+      omit_background;
+      optimize_for_speed;
+      quality;
+      type_;
+    }
+end
+
+module Create_browser_rendering_deprecated_body_with_action_timeout_viewport =
+struct
   type t = {
     device_scale_factor : float option;
     has_touch : bool option;
@@ -376,7 +940,9 @@ module Create_body_with_action_timeout_viewport = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_with_action_timeout_viewport"
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_viewport"
       (fun device_scale_factor has_touch height is_landscape is_mobile width ->
         {
           device_scale_factor;
@@ -409,7 +975,9 @@ module Create_body_with_action_timeout_viewport = struct
     { device_scale_factor; has_touch; height; is_landscape; is_mobile; width }
 end
 
-module Create_body_with_action_timeout_wait_for_selector = struct
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_wait_for_selector =
+struct
   type t = {
     hidden : bool option;
     selector : string;
@@ -418,7 +986,9 @@ module Create_body_with_action_timeout_wait_for_selector = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_with_action_timeout_wait_for_selector"
+    Jsont.Object.map
+      ~kind:
+        "Create_browser_rendering_deprecated_body_with_action_timeout_wait_for_selector"
       (fun hidden selector timeout visible ->
         { hidden; selector; timeout; visible })
     |> Jsont.Object.mem "hidden" (Jsont.option Jsont.bool)
@@ -438,45 +1008,88 @@ module Create_body_with_action_timeout_wait_for_selector = struct
     { hidden; selector; timeout; visible }
 end
 
-module Create_body_with_action_timeout = struct
+module Create_browser_rendering_deprecated_body_with_action_timeout = struct
   type t = {
     action_timeout : float option;
     add_script_tag :
-      Create_body_with_action_timeout_add_script_tag_item.t list option;
+      Create_browser_rendering_deprecated_body_with_action_timeout_add_script_tag_item
+      .t
+      list
+      option;
     add_style_tag :
-      Create_body_with_action_timeout_add_style_tag_item.t list option;
+      Create_browser_rendering_deprecated_body_with_action_timeout_add_style_tag_item
+      .t
+      list
+      option;
     allow_request_pattern : string list option;
     allow_resource_types : string list option;
-    authenticate : Create_body_with_action_timeout_authenticate.t option;
+    authenticate :
+      Create_browser_rendering_deprecated_body_with_action_timeout_authenticate
+      .t
+      option;
     best_attempt : bool option;
     browser : string option;
     content_use : string option;
-    cookies : Create_body_with_action_timeout_cookies_item.t list option;
+    cookies :
+      Create_browser_rendering_deprecated_body_with_action_timeout_cookies_item
+      .t
+      list
+      option;
     crawl_purposes : string list option;
     depth : float option;
+    elements :
+      Create_browser_rendering_deprecated_body_with_action_timeout_elements_item
+      .t
+      list
+      option;
     emulate_media_type : string option;
-    formats : string list option;
-    goto_options : Create_body_with_action_timeout_goto_options.t option;
-    json_options : Create_body_2_json_options.t option;
+    formats :
+      Create_browser_rendering_deprecated_body_with_action_timeout_formats_item
+      .t
+      list
+      option;
+    goto_options :
+      Create_browser_rendering_deprecated_body_with_action_timeout_goto_options
+      .t
+      option;
+    interesting_only : bool option;
+    json_options :
+      Create_browser_rendering_deprecated_body_2_json_options.t option;
     limit : float option;
     max_age : float option;
     modified_since : int option;
-    options : Create_body_2_options.t option;
+    options : Create_browser_rendering_deprecated_body_2_options.t option;
+    owned_zone_crawl : bool option;
+    pdf_options :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options.t
+      option;
     reject_request_pattern : string list option;
     reject_resource_types : string list option;
     render : bool option;
+    root : string option;
+    screenshot_options :
+      Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options
+      .t
+      option;
+    scroll_page : bool option;
+    selector : string option;
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
     set_java_script_enabled : bool option;
     source : string option;
     url : string;
-    viewport : Create_body_with_action_timeout_viewport.t option;
+    viewport :
+      Create_browser_rendering_deprecated_body_with_action_timeout_viewport.t
+      option;
     wait_for_selector :
-      Create_body_with_action_timeout_wait_for_selector.t option;
+      Create_browser_rendering_deprecated_body_with_action_timeout_wait_for_selector
+      .t
+      option;
     wait_for_timeout : float option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_with_action_timeout"
+    Jsont.Object.map
+      ~kind:"Create_browser_rendering_deprecated_body_with_action_timeout"
       (fun
         action_timeout
         add_script_tag
@@ -490,17 +1103,25 @@ module Create_body_with_action_timeout = struct
         cookies
         crawl_purposes
         depth
+        elements
         emulate_media_type
         formats
         goto_options
+        interesting_only
         json_options
         limit
         max_age
         modified_since
         options
+        owned_zone_crawl
+        pdf_options
         reject_request_pattern
         reject_resource_types
         render
+        root
+        screenshot_options
+        scroll_page
+        selector
         set_extra_http_headers
         set_java_script_enabled
         source
@@ -522,17 +1143,25 @@ module Create_body_with_action_timeout = struct
           cookies;
           crawl_purposes;
           depth;
+          elements;
           emulate_media_type;
           formats;
           goto_options;
+          interesting_only;
           json_options;
           limit;
           max_age;
           modified_since;
           options;
+          owned_zone_crawl;
+          pdf_options;
           reject_request_pattern;
           reject_resource_types;
           render;
+          root;
+          screenshot_options;
+          scroll_page;
+          selector;
           set_extra_http_headers;
           set_java_script_enabled;
           source;
@@ -547,12 +1176,15 @@ module Create_body_with_action_timeout = struct
     |> Jsont.Object.mem "addScriptTag"
          (Jsont.option
             (Jsont.list
-               Create_body_with_action_timeout_add_script_tag_item.jsont))
+               Create_browser_rendering_deprecated_body_with_action_timeout_add_script_tag_item
+               .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.add_script_tag)
     |> Jsont.Object.mem "addStyleTag"
          (Jsont.option
-            (Jsont.list Create_body_with_action_timeout_add_style_tag_item.jsont))
+            (Jsont.list
+               Create_browser_rendering_deprecated_body_with_action_timeout_add_style_tag_item
+               .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.add_style_tag)
     |> Jsont.Object.mem "allowRequestPattern"
@@ -564,7 +1196,9 @@ module Create_body_with_action_timeout = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.allow_resource_types)
     |> Jsont.Object.mem "authenticate"
-         (Jsont.option Create_body_with_action_timeout_authenticate.jsont)
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_authenticate
+            .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authenticate)
     |> Jsont.Object.mem "bestAttempt" (Jsont.option Jsont.bool)
@@ -578,7 +1212,9 @@ module Create_body_with_action_timeout = struct
          ~enc:(fun (r : t) -> r.content_use)
     |> Jsont.Object.mem "cookies"
          (Jsont.option
-            (Jsont.list Create_body_with_action_timeout_cookies_item.jsont))
+            (Jsont.list
+               Create_browser_rendering_deprecated_body_with_action_timeout_cookies_item
+               .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.cookies)
     |> Jsont.Object.mem "crawlPurposes"
@@ -588,19 +1224,35 @@ module Create_body_with_action_timeout = struct
     |> Jsont.Object.mem "depth" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.depth)
+    |> Jsont.Object.mem "elements"
+         (Jsont.option
+            (Jsont.list
+               Create_browser_rendering_deprecated_body_with_action_timeout_elements_item
+               .jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.elements)
     |> Jsont.Object.mem "emulateMediaType" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.emulate_media_type)
     |> Jsont.Object.mem "formats"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Jsont.option
+            (Jsont.list
+               Create_browser_rendering_deprecated_body_with_action_timeout_formats_item
+               .jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.formats)
     |> Jsont.Object.mem "gotoOptions"
-         (Jsont.option Create_body_with_action_timeout_goto_options.jsont)
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_goto_options
+            .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.goto_options)
+    |> Jsont.Object.mem "interestingOnly" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.interesting_only)
     |> Jsont.Object.mem "jsonOptions"
-         (Jsont.option Create_body_2_json_options.jsont)
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_2_json_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json_options)
     |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
@@ -612,9 +1264,19 @@ module Create_body_with_action_timeout = struct
     |> Jsont.Object.mem "modifiedSince" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_since)
-    |> Jsont.Object.mem "options" (Jsont.option Create_body_2_options.jsont)
+    |> Jsont.Object.mem "options"
+         (Jsont.option Create_browser_rendering_deprecated_body_2_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
+    |> Jsont.Object.mem "ownedZoneCrawl" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.owned_zone_crawl)
+    |> Jsont.Object.mem "pdfOptions"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pdf_options)
     |> Jsont.Object.mem "rejectRequestPattern"
          (Jsont.option (Jsont.list Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -626,6 +1288,21 @@ module Create_body_with_action_timeout = struct
     |> Jsont.Object.mem "render" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.render)
+    |> Jsont.Object.mem "root" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.root)
+    |> Jsont.Object.mem "screenshotOptions"
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.screenshot_options)
+    |> Jsont.Object.mem "scrollPage" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scroll_page)
+    |> Jsont.Object.mem "selector" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.selector)
     |> Jsont.Object.mem "setExtraHTTPHeaders"
          (Jsont.option (Jsont.Object.as_string_map Jsont.string))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -639,11 +1316,15 @@ module Create_body_with_action_timeout = struct
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.mem "viewport"
-         (Jsont.option Create_body_with_action_timeout_viewport.jsont)
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_viewport
+            .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.viewport)
     |> Jsont.Object.mem "waitForSelector"
-         (Jsont.option Create_body_with_action_timeout_wait_for_selector.jsont)
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_with_action_timeout_wait_for_selector
+            .jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.wait_for_selector)
     |> Jsont.Object.mem "waitForTimeout" (Jsont.option Jsont.number)
@@ -653,11 +1334,13 @@ module Create_body_with_action_timeout = struct
 
   let make ?action_timeout ?add_script_tag ?add_style_tag ?allow_request_pattern
       ?allow_resource_types ?authenticate ?best_attempt ?browser ?content_use
-      ?cookies ?crawl_purposes ?depth ?emulate_media_type ?formats ?goto_options
-      ?json_options ?limit ?max_age ?modified_since ?options
-      ?reject_request_pattern ?reject_resource_types ?render
-      ?set_extra_http_headers ?set_java_script_enabled ?source ~url ?viewport
-      ?wait_for_selector ?wait_for_timeout () =
+      ?cookies ?crawl_purposes ?depth ?elements ?emulate_media_type ?formats
+      ?goto_options ?interesting_only ?json_options ?limit ?max_age
+      ?modified_since ?options ?owned_zone_crawl ?pdf_options
+      ?reject_request_pattern ?reject_resource_types ?render ?root
+      ?screenshot_options ?scroll_page ?selector ?set_extra_http_headers
+      ?set_java_script_enabled ?source ~url ?viewport ?wait_for_selector
+      ?wait_for_timeout () =
     {
       action_timeout;
       add_script_tag;
@@ -671,17 +1354,25 @@ module Create_body_with_action_timeout = struct
       cookies;
       crawl_purposes;
       depth;
+      elements;
       emulate_media_type;
       formats;
       goto_options;
+      interesting_only;
       json_options;
       limit;
       max_age;
       modified_since;
       options;
+      owned_zone_crawl;
+      pdf_options;
       reject_request_pattern;
       reject_resource_types;
       render;
+      root;
+      screenshot_options;
+      scroll_page;
+      selector;
       set_extra_http_headers;
       set_java_script_enabled;
       source;
@@ -692,24 +1383,49 @@ module Create_body_with_action_timeout = struct
     }
 end
 
-module Create_body_2 = struct
+module Create_browser_rendering_deprecated_body_2_formats_item = struct
+  type t = Html | Markdown | Json | Links | Other of string
+
+  let of_string = function
+    | "html" -> Html
+    | "markdown" -> Markdown
+    | "json" -> Json
+    | "links" -> Links
+    | s -> Other s
+
+  let to_string = function
+    | Html -> "html"
+    | Markdown -> "markdown"
+    | Json -> "json"
+    | Links -> "links"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_browser_rendering_deprecated_body_2_formats_item"
+      ~dec:of_string ~enc:to_string Jsont.string
+end
+
+module Create_browser_rendering_deprecated_body_2 = struct
   type t = {
     content_use : string option;
     crawl_purposes : string list option;
     depth : float option;
-    formats : string list option;
-    json_options : Create_body_2_json_options.t option;
+    formats :
+      Create_browser_rendering_deprecated_body_2_formats_item.t list option;
+    json_options :
+      Create_browser_rendering_deprecated_body_2_json_options.t option;
     limit : float option;
     max_age : float option;
     modified_since : int option;
-    options : Create_body_2_options.t option;
+    options : Create_browser_rendering_deprecated_body_2_options.t option;
+    owned_zone_crawl : bool option;
     render : bool;
     source : string option;
     url : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body_2"
+    Jsont.Object.map ~kind:"Create_browser_rendering_deprecated_body_2"
       (fun
         content_use
         crawl_purposes
@@ -720,6 +1436,7 @@ module Create_body_2 = struct
         max_age
         modified_since
         options
+        owned_zone_crawl
         render
         source
         url
@@ -734,6 +1451,7 @@ module Create_body_2 = struct
           max_age;
           modified_since;
           options;
+          owned_zone_crawl;
           render;
           source;
           url;
@@ -749,11 +1467,14 @@ module Create_body_2 = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.depth)
     |> Jsont.Object.mem "formats"
-         (Jsont.option (Jsont.list Jsont.string))
+         (Jsont.option
+            (Jsont.list
+               Create_browser_rendering_deprecated_body_2_formats_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.formats)
     |> Jsont.Object.mem "jsonOptions"
-         (Jsont.option Create_body_2_json_options.jsont)
+         (Jsont.option
+            Create_browser_rendering_deprecated_body_2_json_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json_options)
     |> Jsont.Object.mem "limit" (Jsont.option Jsont.number)
@@ -765,9 +1486,13 @@ module Create_body_2 = struct
     |> Jsont.Object.mem "modifiedSince" (Jsont.option Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.modified_since)
-    |> Jsont.Object.mem "options" (Jsont.option Create_body_2_options.jsont)
+    |> Jsont.Object.mem "options"
+         (Jsont.option Create_browser_rendering_deprecated_body_2_options.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.options)
+    |> Jsont.Object.mem "ownedZoneCrawl" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.owned_zone_crawl)
     |> Jsont.Object.mem "render" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.render)
     |> Jsont.Object.mem "source" (Jsont.option Jsont.string)
@@ -778,7 +1503,8 @@ module Create_body_2 = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?content_use ?crawl_purposes ?depth ?formats ?json_options ?limit
-      ?max_age ?modified_since ?options ~render ?source ~url () =
+      ?max_age ?modified_since ?options ?owned_zone_crawl ~render ?source ~url
+      () =
     {
       content_use;
       crawl_purposes;
@@ -789,16 +1515,19 @@ module Create_body_2 = struct
       max_age;
       modified_since;
       options;
+      owned_zone_crawl;
       render;
       source;
       url;
     }
 end
 
-module Create_body = struct
+module Create_browser_rendering_deprecated_body = struct
   type t =
-    | With_action_timeout of Create_body_with_action_timeout.t
-    | Create_body_2 of Create_body_2.t
+    | With_action_timeout of
+        Create_browser_rendering_deprecated_body_with_action_timeout.t
+    | Create_browser_rendering_deprecated_body_2 of
+        Create_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json
 
   let jsont =
@@ -821,17 +1550,25 @@ module Create_body = struct
                    "cookies";
                    "crawlPurposes";
                    "depth";
+                   "elements";
                    "emulateMediaType";
                    "formats";
                    "gotoOptions";
+                   "interestingOnly";
                    "jsonOptions";
                    "limit";
                    "maxAge";
                    "modifiedSince";
                    "options";
+                   "ownedZoneCrawl";
+                   "pdfOptions";
                    "rejectRequestPattern";
                    "rejectResourceTypes";
                    "render";
+                   "root";
+                   "screenshotOptions";
+                   "scrollPage";
+                   "selector";
                    "setExtraHTTPHeaders";
                    "setJavaScriptEnabled";
                    "source";
@@ -841,7 +1578,7 @@ module Create_body = struct
                    "waitForTimeout";
                  ],
                  [ "url" ] ))
-            Create_body_with_action_timeout.jsont
+            Create_browser_rendering_deprecated_body_with_action_timeout.jsont
             (fun x -> With_action_timeout x);
           Cloudflare_runtime.Untagged.case
             (Cloudflare_runtime.Untagged.Object
@@ -855,24 +1592,486 @@ module Create_body = struct
                    "maxAge";
                    "modifiedSince";
                    "options";
+                   "ownedZoneCrawl";
                    "render";
                    "source";
                    "url";
                  ],
                  [ "url"; "render" ] ))
-            Create_body_2.jsont
-            (fun x -> Create_body_2 x);
+            Create_browser_rendering_deprecated_body_2.jsont
+            (fun x -> Create_browser_rendering_deprecated_body_2 x);
         ]
     in
     let enc = function
       | With_action_timeout x ->
           Cloudflare_runtime.Untagged.encode
-            Create_body_with_action_timeout.jsont x
-      | Create_body_2 x ->
-          Cloudflare_runtime.Untagged.encode Create_body_2.jsont x
+            Create_browser_rendering_deprecated_body_with_action_timeout.jsont x
+      | Create_browser_rendering_deprecated_body_2 x ->
+          Cloudflare_runtime.Untagged.encode
+            Create_browser_rendering_deprecated_body_2.jsont x
       | Other j -> j
     in
-    Jsont.map ~kind:"Create_body" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Create_browser_rendering_deprecated_body" ~dec ~enc
+      Jsont.json
+end
+
+module Serialized_ax_node_checked = struct
+  type t = Bool of bool | Mixed | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Bool
+            Jsont.bool (fun x -> Bool x);
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Enum [ "mixed" ]) Jsont.string
+            (fun _ -> Mixed);
+        ]
+    in
+    let enc = function
+      | Bool x -> Cloudflare_runtime.Untagged.encode Jsont.bool x
+      | Mixed -> Cloudflare_runtime.Untagged.encode Jsont.string "mixed"
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Serialized_ax_node_checked" ~dec ~enc Jsont.json
+end
+
+module Serialized_ax_node_value = struct
+  type t = String of string | Number of float | Other of Jsont.json
+
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
+            Jsont.string (fun x -> String x);
+          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Number
+            Jsont.number (fun x -> Number x);
+        ]
+    in
+    let enc = function
+      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
+      | Number x -> Cloudflare_runtime.Untagged.encode Jsont.number x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Serialized_ax_node_value" ~dec ~enc Jsont.json
+end
+
+module Serialized_ax_node = struct
+  type t = {
+    autocomplete : string option;
+    checked : Serialized_ax_node_checked.t option;
+    children : t list option;
+    description : string option;
+    disabled : bool option;
+    expanded : bool option;
+    focused : bool option;
+    haspopup : string option;
+    invalid : string option;
+    keyshortcuts : string option;
+    level : float option;
+    modal : bool option;
+    multiline : bool option;
+    multiselectable : bool option;
+    name : string option;
+    orientation : string option;
+    pressed : Serialized_ax_node_checked.t option;
+    readonly : bool option;
+    required : bool option;
+    role : string;
+    roledescription : string option;
+    selected : bool option;
+    value : Serialized_ax_node_value.t option;
+    valuemax : float option;
+    valuemin : float option;
+    valuetext : string option;
+  }
+
+  let rec self =
+    lazy
+      (Jsont.Object.map ~kind:"Serialized_ax_node"
+         (fun
+           autocomplete
+           checked
+           children
+           description
+           disabled
+           expanded
+           focused
+           haspopup
+           invalid
+           keyshortcuts
+           level
+           modal
+           multiline
+           multiselectable
+           name
+           orientation
+           pressed
+           readonly
+           required
+           role
+           roledescription
+           selected
+           value
+           valuemax
+           valuemin
+           valuetext
+         ->
+           {
+             autocomplete;
+             checked;
+             children;
+             description;
+             disabled;
+             expanded;
+             focused;
+             haspopup;
+             invalid;
+             keyshortcuts;
+             level;
+             modal;
+             multiline;
+             multiselectable;
+             name;
+             orientation;
+             pressed;
+             readonly;
+             required;
+             role;
+             roledescription;
+             selected;
+             value;
+             valuemax;
+             valuemin;
+             valuetext;
+           })
+      |> Jsont.Object.mem "autocomplete" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.autocomplete)
+      |> Jsont.Object.mem "checked"
+           (Jsont.option Serialized_ax_node_checked.jsont)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.checked)
+      |> Jsont.Object.mem "children"
+           (Jsont.option (Jsont.list (Jsont.rec' self)))
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.children)
+      |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.description)
+      |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.disabled)
+      |> Jsont.Object.mem "expanded" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.expanded)
+      |> Jsont.Object.mem "focused" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.focused)
+      |> Jsont.Object.mem "haspopup" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.haspopup)
+      |> Jsont.Object.mem "invalid" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.invalid)
+      |> Jsont.Object.mem "keyshortcuts" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.keyshortcuts)
+      |> Jsont.Object.mem "level" (Jsont.option Jsont.number)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.level)
+      |> Jsont.Object.mem "modal" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.modal)
+      |> Jsont.Object.mem "multiline" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.multiline)
+      |> Jsont.Object.mem "multiselectable" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.multiselectable)
+      |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.name)
+      |> Jsont.Object.mem "orientation" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.orientation)
+      |> Jsont.Object.mem "pressed"
+           (Jsont.option Serialized_ax_node_checked.jsont)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.pressed)
+      |> Jsont.Object.mem "readonly" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.readonly)
+      |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.required)
+      |> Jsont.Object.mem "role" (Cloudflare_runtime.lenient "" Jsont.string)
+           ~dec_absent:"" ~enc:(fun (r : t) -> r.role)
+      |> Jsont.Object.mem "roledescription" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.roledescription)
+      |> Jsont.Object.mem "selected" (Jsont.option Jsont.bool)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.selected)
+      |> Jsont.Object.mem "value" (Jsont.option Serialized_ax_node_value.jsont)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.value)
+      |> Jsont.Object.mem "valuemax" (Jsont.option Jsont.number)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.valuemax)
+      |> Jsont.Object.mem "valuemin" (Jsont.option Jsont.number)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.valuemin)
+      |> Jsont.Object.mem "valuetext" (Jsont.option Jsont.string)
+           ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+           ~enc:(fun (r : t) -> r.valuetext)
+      |> Jsont.Object.skip_unknown |> Jsont.Object.finish)
+
+  let jsont = Stdlib.Lazy.force self
+
+  let make ?autocomplete ?checked ?children ?description ?disabled ?expanded
+      ?focused ?haspopup ?invalid ?keyshortcuts ?level ?modal ?multiline
+      ?multiselectable ?name ?orientation ?pressed ?readonly ?required ~role
+      ?roledescription ?selected ?value ?valuemax ?valuemin ?valuetext () =
+    {
+      autocomplete;
+      checked;
+      children;
+      description;
+      disabled;
+      expanded;
+      focused;
+      haspopup;
+      invalid;
+      keyshortcuts;
+      level;
+      modal;
+      multiline;
+      multiselectable;
+      name;
+      orientation;
+      pressed;
+      readonly;
+      required;
+      role;
+      roledescription;
+      selected;
+      value;
+      valuemax;
+      valuemin;
+      valuetext;
+    }
+end
+
+module Get_browser_rendering_deprecated_result_records_item_accessibility_tree =
+struct
+  type t = {
+    autocomplete : string option;
+    checked : Serialized_ax_node_checked.t option;
+    children : Serialized_ax_node.t list option;
+    description : string option;
+    disabled : bool option;
+    expanded : bool option;
+    focused : bool option;
+    haspopup : string option;
+    invalid : string option;
+    keyshortcuts : string option;
+    level : float option;
+    modal : bool option;
+    multiline : bool option;
+    multiselectable : bool option;
+    name : string option;
+    orientation : string option;
+    pressed : Serialized_ax_node_checked.t option;
+    readonly : bool option;
+    required : bool option;
+    role : string;
+    roledescription : string option;
+    selected : bool option;
+    value : Serialized_ax_node_value.t option;
+    valuemax : float option;
+    valuemin : float option;
+    valuetext : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Get_browser_rendering_deprecated_result_records_item_accessibility_tree"
+      (fun
+        autocomplete
+        checked
+        children
+        description
+        disabled
+        expanded
+        focused
+        haspopup
+        invalid
+        keyshortcuts
+        level
+        modal
+        multiline
+        multiselectable
+        name
+        orientation
+        pressed
+        readonly
+        required
+        role
+        roledescription
+        selected
+        value
+        valuemax
+        valuemin
+        valuetext
+      ->
+        {
+          autocomplete;
+          checked;
+          children;
+          description;
+          disabled;
+          expanded;
+          focused;
+          haspopup;
+          invalid;
+          keyshortcuts;
+          level;
+          modal;
+          multiline;
+          multiselectable;
+          name;
+          orientation;
+          pressed;
+          readonly;
+          required;
+          role;
+          roledescription;
+          selected;
+          value;
+          valuemax;
+          valuemin;
+          valuetext;
+        })
+    |> Jsont.Object.mem "autocomplete" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.autocomplete)
+    |> Jsont.Object.mem "checked"
+         (Jsont.option Serialized_ax_node_checked.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.checked)
+    |> Jsont.Object.mem "children"
+         (Jsont.option (Jsont.list Serialized_ax_node.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.children)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "disabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.disabled)
+    |> Jsont.Object.mem "expanded" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.expanded)
+    |> Jsont.Object.mem "focused" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.focused)
+    |> Jsont.Object.mem "haspopup" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.haspopup)
+    |> Jsont.Object.mem "invalid" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.invalid)
+    |> Jsont.Object.mem "keyshortcuts" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.keyshortcuts)
+    |> Jsont.Object.mem "level" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.level)
+    |> Jsont.Object.mem "modal" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.modal)
+    |> Jsont.Object.mem "multiline" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.multiline)
+    |> Jsont.Object.mem "multiselectable" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.multiselectable)
+    |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "orientation" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.orientation)
+    |> Jsont.Object.mem "pressed"
+         (Jsont.option Serialized_ax_node_checked.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pressed)
+    |> Jsont.Object.mem "readonly" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.readonly)
+    |> Jsont.Object.mem "required" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.required)
+    |> Jsont.Object.mem "role" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.role)
+    |> Jsont.Object.mem "roledescription" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.roledescription)
+    |> Jsont.Object.mem "selected" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.selected)
+    |> Jsont.Object.mem "value" (Jsont.option Serialized_ax_node_value.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.mem "valuemax" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valuemax)
+    |> Jsont.Object.mem "valuemin" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valuemin)
+    |> Jsont.Object.mem "valuetext" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.valuetext)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?autocomplete ?checked ?children ?description ?disabled ?expanded
+      ?focused ?haspopup ?invalid ?keyshortcuts ?level ?modal ?multiline
+      ?multiselectable ?name ?orientation ?pressed ?readonly ?required ~role
+      ?roledescription ?selected ?value ?valuemax ?valuemin ?valuetext () =
+    {
+      autocomplete;
+      checked;
+      children;
+      description;
+      disabled;
+      expanded;
+      focused;
+      haspopup;
+      invalid;
+      keyshortcuts;
+      level;
+      modal;
+      multiline;
+      multiselectable;
+      name;
+      orientation;
+      pressed;
+      readonly;
+      required;
+      role;
+      roledescription;
+      selected;
+      value;
+      valuemax;
+      valuemin;
+      valuetext;
+    }
 end
 
 module Crawl_json_value = struct
@@ -881,7 +2080,7 @@ module Crawl_json_value = struct
   let jsont = Jsont.json
 end
 
-module Get_result_records_item_json = struct
+module Get_browser_rendering_deprecated_result_records_item_json = struct
   type t =
     | Map of Crawl_json_value.t Cloudflare_runtime.String_map.t
     | List of Crawl_json_value.t list
@@ -914,10 +2113,11 @@ module Get_result_records_item_json = struct
       | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
       | Other j -> j
     in
-    Jsont.map ~kind:"Get_result_records_item_json" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Get_browser_rendering_deprecated_result_records_item_json"
+      ~dec ~enc Jsont.json
 end
 
-module Get_result_records_item_metadata = struct
+module Get_browser_rendering_deprecated_result_records_item_metadata = struct
   type t = {
     last_modified : string option;
     og_description : string option;
@@ -931,7 +2131,8 @@ module Get_result_records_item_metadata = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_records_item_metadata"
+    Jsont.Object.map
+      ~kind:"Get_browser_rendering_deprecated_result_records_item_metadata"
       (fun
         last_modified
         og_description
@@ -996,7 +2197,7 @@ module Get_result_records_item_metadata = struct
     }
 end
 
-module Get_result_records_item_outcome = struct
+module Get_browser_rendering_deprecated_result_records_item_outcome = struct
   type t =
     | Success
     | Robots_disallowed
@@ -1043,11 +2244,142 @@ module Get_result_records_item_outcome = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_records_item_outcome" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map
+      ~kind:"Get_browser_rendering_deprecated_result_records_item_outcome"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Get_result_records_item_status = struct
+module Get_browser_rendering_deprecated_result_records_item_pdf = struct
+  type t = { content_type : string; size : int }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Get_browser_rendering_deprecated_result_records_item_pdf"
+      (fun content_type size -> { content_type; size })
+    |> Jsont.Object.mem "contentType"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.content_type)
+    |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_type ~size () = { content_type; size }
+end
+
+module
+  Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item_attributes_item =
+struct
+  type t = { name : string; value : string }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item_attributes_item"
+      (fun name value -> { name; value })
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ~value () = { name; value }
+end
+
+module
+  Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item =
+struct
+  type t = {
+    attributes :
+      Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item_attributes_item
+      .t
+      list;
+    height : float option;
+    html : string;
+    left : float;
+    text : string option;
+    top : float;
+    width : float option;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:
+        "Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item"
+      (fun attributes height html left text top width ->
+        { attributes; height; html; left; text; top; width })
+    |> Jsont.Object.mem "attributes"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list
+               Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item_attributes_item
+               .jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.attributes)
+    |> Jsont.Object.mem "height" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.height)
+    |> Jsont.Object.mem "html" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.html)
+    |> Jsont.Object.mem "left" (Cloudflare_runtime.lenient 0. Jsont.number)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.left)
+    |> Jsont.Object.mem "text" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.text)
+    |> Jsont.Object.mem "top" (Cloudflare_runtime.lenient 0. Jsont.number)
+         ~dec_absent:0. ~enc:(fun (r : t) -> r.top)
+    |> Jsont.Object.mem "width" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.width)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~attributes ?height ~html ~left ?text ~top ?width () =
+    { attributes; height; html; left; text; top; width }
+end
+
+module Get_browser_rendering_deprecated_result_records_item_scrape_item = struct
+  type t = {
+    results :
+      Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item
+      .t
+      list;
+    selector : string;
+  }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Get_browser_rendering_deprecated_result_records_item_scrape_item"
+      (fun results selector -> { results; selector })
+    |> Jsont.Object.mem "results"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list
+               Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item
+               .jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.results)
+    |> Jsont.Object.mem "selector" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.selector)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~results ~selector () = { results; selector }
+end
+
+module Get_browser_rendering_deprecated_result_records_item_screenshot = struct
+  type t = { content_type : string; size : int }
+
+  let jsont =
+    Jsont.Object.map
+      ~kind:"Get_browser_rendering_deprecated_result_records_item_screenshot"
+      (fun content_type size -> { content_type; size })
+    |> Jsont.Object.mem "contentType"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.content_type)
+    |> Jsont.Object.mem "size" (Cloudflare_runtime.lenient 0 Jsont.int)
+         ~dec_absent:0 ~enc:(fun (r : t) -> r.size)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_type ~size () = { content_type; size }
+end
+
+module Get_browser_rendering_deprecated_result_records_item_status = struct
   type t =
     | Queued
     | Errored
@@ -1076,56 +2408,146 @@ module Get_result_records_item_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_records_item_status" ~dec:of_string
-      ~enc:to_string Jsont.string
+    Jsont.map
+      ~kind:"Get_browser_rendering_deprecated_result_records_item_status"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Get_result_records_item = struct
+module Get_browser_rendering_deprecated_result_records_item = struct
   type t = {
+    accessibility_tree :
+      Get_browser_rendering_deprecated_result_records_item_accessibility_tree.t
+      option;
     html : string option;
     id : int;
-    json : Get_result_records_item_json.t option;
+    json : Get_browser_rendering_deprecated_result_records_item_json.t option;
+    links : string list option;
     markdown : string option;
-    metadata : Get_result_records_item_metadata.t option;
-    outcome : Get_result_records_item_outcome.t option;
-    status : Get_result_records_item_status.t;
+    metadata :
+      Get_browser_rendering_deprecated_result_records_item_metadata.t option;
+    outcome :
+      Get_browser_rendering_deprecated_result_records_item_outcome.t option;
+    pdf : Get_browser_rendering_deprecated_result_records_item_pdf.t option;
+    scrape :
+      Get_browser_rendering_deprecated_result_records_item_scrape_item.t list
+      option;
+    screenshot :
+      Get_browser_rendering_deprecated_result_records_item_screenshot.t option;
+    status : Get_browser_rendering_deprecated_result_records_item_status.t;
     url : string;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_records_item"
-      (fun html id json markdown metadata outcome status url ->
-        { html; id; json; markdown; metadata; outcome; status; url })
+    Jsont.Object.map
+      ~kind:"Get_browser_rendering_deprecated_result_records_item"
+      (fun
+        accessibility_tree
+        html
+        id
+        json
+        links
+        markdown
+        metadata
+        outcome
+        pdf
+        scrape
+        screenshot
+        status
+        url
+      ->
+        {
+          accessibility_tree;
+          html;
+          id;
+          json;
+          links;
+          markdown;
+          metadata;
+          outcome;
+          pdf;
+          scrape;
+          screenshot;
+          status;
+          url;
+        })
+    |> Jsont.Object.mem "accessibilityTree"
+         (Jsont.option
+            Get_browser_rendering_deprecated_result_records_item_accessibility_tree
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.accessibility_tree)
     |> Jsont.Object.mem "html" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.html)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient 0 Jsont.int)
          ~dec_absent:0 ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "json" (Jsont.option Get_result_records_item_json.jsont)
+    |> Jsont.Object.mem "json"
+         (Jsont.option
+            Get_browser_rendering_deprecated_result_records_item_json.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.json)
+    |> Jsont.Object.mem "links"
+         (Jsont.option (Jsont.list Jsont.string))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.links)
     |> Jsont.Object.mem "markdown" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.markdown)
     |> Jsont.Object.mem "metadata"
-         (Jsont.option Get_result_records_item_metadata.jsont)
+         (Jsont.option
+            Get_browser_rendering_deprecated_result_records_item_metadata.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.metadata)
     |> Jsont.Object.mem "outcome"
-         (Jsont.option Get_result_records_item_outcome.jsont)
+         (Jsont.option
+            Get_browser_rendering_deprecated_result_records_item_outcome.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.outcome)
-    |> Jsont.Object.mem "status" Get_result_records_item_status.jsont
+    |> Jsont.Object.mem "pdf"
+         (Jsont.option
+            Get_browser_rendering_deprecated_result_records_item_pdf.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.pdf)
+    |> Jsont.Object.mem "scrape"
+         (Jsont.option
+            (Jsont.list
+               Get_browser_rendering_deprecated_result_records_item_scrape_item
+               .jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.scrape)
+    |> Jsont.Object.mem "screenshot"
+         (Jsont.option
+            Get_browser_rendering_deprecated_result_records_item_screenshot
+            .jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.screenshot)
+    |> Jsont.Object.mem "status"
+         Get_browser_rendering_deprecated_result_records_item_status.jsont
          ~enc:(fun (r : t) -> r.status)
     |> Jsont.Object.mem "url" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?html ~id ?json ?markdown ?metadata ?outcome ~status ~url () =
-    { html; id; json; markdown; metadata; outcome; status; url }
+  let make ?accessibility_tree ?html ~id ?json ?links ?markdown ?metadata
+      ?outcome ?pdf ?scrape ?screenshot ~status ~url () =
+    {
+      accessibility_tree;
+      html;
+      id;
+      json;
+      links;
+      markdown;
+      metadata;
+      outcome;
+      pdf;
+      scrape;
+      screenshot;
+      status;
+      url;
+    }
 end
 
-module Get_result_robots_item_state = struct
+module Get_browser_rendering_deprecated_result_robots_item_state = struct
   type t = Available | Absent | Fetch_failed | Other of string
 
   let of_string = function
@@ -1141,23 +2563,24 @@ module Get_result_robots_item_state = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_result_robots_item_state" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Get_browser_rendering_deprecated_result_robots_item_state"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Get_result_robots_item = struct
+module Get_browser_rendering_deprecated_result_robots_item = struct
   type t = {
     origin : string;
-    state : Get_result_robots_item_state.t;
+    state : Get_browser_rendering_deprecated_result_robots_item_state.t;
     status : float option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result_robots_item" (fun origin state status ->
-        { origin; state; status })
+    Jsont.Object.map ~kind:"Get_browser_rendering_deprecated_result_robots_item"
+      (fun origin state status -> { origin; state; status })
     |> Jsont.Object.mem "origin" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.origin)
-    |> Jsont.Object.mem "state" Get_result_robots_item_state.jsont
+    |> Jsont.Object.mem "state"
+         Get_browser_rendering_deprecated_result_robots_item_state.jsont
          ~enc:(fun (r : t) -> r.state)
     |> Jsont.Object.mem "status" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1167,21 +2590,21 @@ module Get_result_robots_item = struct
   let make ~origin ~state ?status () = { origin; state; status }
 end
 
-module Get_result = struct
+module Get_browser_rendering_deprecated_result = struct
   type t = {
     browser_seconds_used : float;
     cursor : string option;
     finished : float;
     id : string;
-    records : Get_result_records_item.t list;
-    robots : Get_result_robots_item.t list;
+    records : Get_browser_rendering_deprecated_result_records_item.t list;
+    robots : Get_browser_rendering_deprecated_result_robots_item.t list;
     skipped : float;
     status : string;
     total : float;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
+    Jsont.Object.map ~kind:"Get_browser_rendering_deprecated_result"
       (fun
         browser_seconds_used
         cursor
@@ -1216,12 +2639,14 @@ module Get_result = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
     |> Jsont.Object.mem "records"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_records_item.jsont))
+            (Jsont.list
+               Get_browser_rendering_deprecated_result_records_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.records)
     |> Jsont.Object.mem "robots"
          (Cloudflare_runtime.lenient []
-            (Jsont.list Get_result_robots_item.jsont))
+            (Jsont.list
+               Get_browser_rendering_deprecated_result_robots_item.jsont))
          ~dec_absent:[]
          ~enc:(fun (r : t) -> r.robots)
     |> Jsont.Object.mem "skipped" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -1247,7 +2672,7 @@ module Get_result = struct
     }
 end
 
-module Get_status = struct
+module Status = struct
   type t =
     | Queued
     | Errored
@@ -1276,15 +2701,15 @@ module Get_status = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Get_status" ~dec:of_string ~enc:to_string Jsont.string
+    Jsont.map ~kind:"Status" ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Delete_result = struct
+module Delete_browser_rendering_deprecated_result = struct
   type t = { job_id : string; message : string }
 
   let jsont =
-    Jsont.Object.map ~kind:"Delete_result" (fun job_id message ->
-        { job_id; message })
+    Jsont.Object.map ~kind:"Delete_browser_rendering_deprecated_result"
+      (fun job_id message -> { job_id; message })
     |> Jsont.Object.mem "job_id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.job_id)
     |> Jsont.Object.mem "message" (Cloudflare_runtime.lenient "" Jsont.string)
@@ -1294,7 +2719,11 @@ module Delete_result = struct
   let make ~job_id ~message () = { job_id; message }
 end
 
-let create ~account_id ?cache_ttl ~body () =
+module Create_body = Create_browser_rendering_deprecated_body
+module Get_result = Get_browser_rendering_deprecated_result
+module Delete_result = Delete_browser_rendering_deprecated_result
+
+let create_browser_rendering_deprecated ~account_id ?cache_ttl ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -1302,6 +2731,73 @@ let create ~account_id ?cache_ttl ~body () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/browser-rendering/crawl";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Create_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
+    ()
+
+let get_browser_rendering_deprecated ~account_id ~job_id ?cache_ttl ?status
+    ?cursor ?limit () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/crawl/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id job_id);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "cacheTTL"
+             Cloudflare_runtime.Query.float cache_ttl;
+           Cloudflare_runtime.Query.opt "status" Status.to_string status;
+           Cloudflare_runtime.Query.opt "cursor" Cloudflare_runtime.Query.float
+             cursor;
+           Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float
+             limit;
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont
+            Get_browser_rendering_deprecated_result.jsont))
+    ()
+
+let delete_browser_rendering_deprecated ~account_id ~job_id () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/crawl/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id job_id);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont
+            Delete_browser_rendering_deprecated_result.jsont))
+    ()
+
+let create ~account_id ?cache_ttl ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/crawl";
          ])
     ~query:
       (Stdlib.List.concat
@@ -1322,7 +2818,7 @@ let get ~account_id ~job_id ?cache_ttl ?status ?cursor ?limit () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/crawl/";
+           "/browser-run/crawl/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id job_id);
          ])
     ~query:
@@ -1330,7 +2826,7 @@ let get ~account_id ~job_id ?cache_ttl ?status ?cursor ?limit () =
          [
            Cloudflare_runtime.Query.opt "cacheTTL"
              Cloudflare_runtime.Query.float cache_ttl;
-           Cloudflare_runtime.Query.opt "status" Get_status.to_string status;
+           Cloudflare_runtime.Query.opt "status" Status.to_string status;
            Cloudflare_runtime.Query.opt "cursor" Cloudflare_runtime.Query.float
              cursor;
            Cloudflare_runtime.Query.opt "limit" Cloudflare_runtime.Query.float
@@ -1348,7 +2844,7 @@ let delete ~account_id ~job_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/crawl/";
+           "/browser-run/crawl/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id job_id);
          ])
     ~response:

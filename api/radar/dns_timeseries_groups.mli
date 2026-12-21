@@ -739,7 +739,7 @@ Retrieves the distribution of DNS queries by cache status over time.
 
 {b Request:} [GET /radar/dns/timeseries_groups/cache_hit]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -796,7 +796,7 @@ Retrieves the distribution of DNS responses by DNSSEC (DNS Security Extensions) 
 
 {b Request:} [GET /radar/dns/timeseries_groups/dnssec]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -853,7 +853,7 @@ Retrieves the distribution of DNS queries by DNSSEC (DNS Security Extensions) cl
 
 {b Request:} [GET /radar/dns/timeseries_groups/dnssec_aware]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -910,7 +910,7 @@ Retrieves the distribution of DNSSEC-validated answers by end-to-end security st
 
 {b Request:} [GET /radar/dns/timeseries_groups/dnssec_e2e]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -967,7 +967,7 @@ Retrieves the distribution of DNS queries by IP version over time.
 
 {b Request:} [GET /radar/dns/timeseries_groups/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1024,7 +1024,7 @@ Retrieves the distribution of DNS queries by matching answers over time.
 
 {b Request:} [GET /radar/dns/timeseries_groups/matching_answer]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1080,7 +1080,7 @@ Retrieves the distribution of DNS queries by DNS transport protocol over time.
 
 {b Request:} [GET /radar/dns/timeseries_groups/protocol]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1135,7 +1135,7 @@ Retrieves the distribution of DNS queries by type over time.
 
 {b Request:} [GET /radar/dns/timeseries_groups/query_type]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1192,7 +1192,7 @@ Retrieves the distribution of DNS queries by response code over time.
 
 {b Request:} [GET /radar/dns/timeseries_groups/response_code]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -1249,7 +1249,7 @@ Retrieves the distribution of DNS queries by minimum answer TTL over time.
 
 {b Request:} [GET /radar/dns/timeseries_groups/response_ttl]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

@@ -4,21 +4,6 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-disable}. *)
-module Disable_result : sig
-  type t =
-    | Json of Jsont.json
-    | List of Jsont.json list
-    | String of string
-    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-end
-
-module Enable_result = Disable_result
-(** Response of {!val-enable}. *)
-
 (** Defines the status for Content Scanning. *)
 module Status_2 : sig
   type t = {
@@ -76,7 +61,7 @@ end
 
     Each function returns an operation, which a runner sends. *)
 
-val disable : zone_id:string -> unit -> Disable_result.t Cloudflare_runtime.op
+val disable : zone_id:string -> unit -> Jsont.json option Cloudflare_runtime.op
 (** Disable Content Scanning for a zone.
 
 Disable Content Scanning for a zone. The [cf.waf.content_scan.*] fields are no longer populated, so rules that reference them stop matching.
@@ -87,7 +72,7 @@ Disable Content Scanning for a zone. The [cf.waf.content_scan.*] fields are no l
 
 @param zone_id Defines an identifier. *)
 
-val enable : zone_id:string -> unit -> Enable_result.t Cloudflare_runtime.op
+val enable : zone_id:string -> unit -> Jsont.json option Cloudflare_runtime.op
 (** Enable Content Scanning for a zone.
 
 Enable Content Scanning for a zone, so that Cloudflare inspects content objects uploaded to the zone and checks them for malware. Scan results populate the [cf.waf.content_scan.*] fields, which you can reference in custom rules and rate limiting rules.

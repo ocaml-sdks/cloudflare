@@ -2,6 +2,24 @@
 
 [@@@warning "-30"]
 
+module Hostname_route_match_type = struct
+  type t = Suffix | Exact | Other of string
+
+  let of_string = function
+    | "suffix" -> Suffix
+    | "exact" -> Exact
+    | s -> Other s
+
+  let to_string = function
+    | Suffix -> "suffix"
+    | Exact -> "exact"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Hostname_route_match_type" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Hostname_route_tun_type = struct
   type t =
     | Cfd_tunnel
@@ -45,6 +63,7 @@ module Hostname_route = struct
     deleted_at : Ptime.t option;
     hostname : string option;
     id : string option;
+    match_type : Hostname_route_match_type.t option;
     tun_type : Hostname_route_tun_type.t option;
     tunnel_id : string option;
     tunnel_name : string option;
@@ -58,6 +77,7 @@ module Hostname_route = struct
         deleted_at
         hostname
         id
+        match_type
         tun_type
         tunnel_id
         tunnel_name
@@ -68,6 +88,7 @@ module Hostname_route = struct
           deleted_at;
           hostname;
           id;
+          match_type;
           tun_type;
           tunnel_id;
           tunnel_name;
@@ -89,6 +110,10 @@ module Hostname_route = struct
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "match_type"
+         (Jsont.option Hostname_route_match_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_type)
     |> Jsont.Object.mem "tun_type" (Jsont.option Hostname_route_tun_type.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tun_type)
@@ -100,14 +125,15 @@ module Hostname_route = struct
          ~enc:(fun (r : t) -> r.tunnel_name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?comment ?created_at ?deleted_at ?hostname ?id ?tun_type ?tunnel_id
-      ?tunnel_name () =
+  let make ?comment ?created_at ?deleted_at ?hostname ?id ?match_type ?tun_type
+      ?tunnel_id ?tunnel_name () =
     {
       comment;
       created_at;
       deleted_at;
       hostname;
       id;
+      match_type;
       tun_type;
       tunnel_id;
       tunnel_name;
@@ -118,30 +144,136 @@ module Create_body = struct
   type t = {
     comment : string option;
     hostname : string option;
+    match_type : Hostname_route_match_type.t option;
     tunnel_id : string option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun comment hostname tunnel_id ->
-        { comment; hostname; tunnel_id })
+    Jsont.Object.map ~kind:"Create_body"
+      (fun comment hostname match_type tunnel_id ->
+        { comment; hostname; match_type; tunnel_id })
     |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.comment)
     |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.hostname)
+    |> Jsont.Object.mem "match_type"
+         (Jsont.option Hostname_route_match_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_type)
     |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.tunnel_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?comment ?hostname ?tunnel_id () = { comment; hostname; tunnel_id }
+  let make ?comment ?hostname ?match_type ?tunnel_id () =
+    { comment; hostname; match_type; tunnel_id }
 end
 
-module Edit_body = Create_body
+module Hostname_route_resolution_effective_route = struct
+  type t =
+    | Hostname_route of Hostname_route.t
+    | Json of Jsont.json
+    | Other of Jsont.json
 
-let list ~account_id ?id ?hostname ?tunnel_id ?comment ?existed_at ?is_deleted
-    ?per_page ?page () =
+  let jsont =
+    let dec =
+      Cloudflare_runtime.Untagged.decode
+        ~other:(fun j -> Other j)
+        [
+          Cloudflare_runtime.Untagged.case
+            (Cloudflare_runtime.Untagged.Object
+               ( [
+                   "comment";
+                   "created_at";
+                   "deleted_at";
+                   "hostname";
+                   "id";
+                   "match_type";
+                   "tun_type";
+                   "tunnel_id";
+                   "tunnel_name";
+                 ],
+                 [] ))
+            Hostname_route.jsont
+            (fun x -> Hostname_route x);
+          Cloudflare_runtime.Untagged.case
+            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
+        ]
+    in
+    let enc = function
+      | Hostname_route x ->
+          Cloudflare_runtime.Untagged.encode Hostname_route.jsont x
+      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
+      | Other j -> j
+    in
+    Jsont.map ~kind:"Hostname_route_resolution_effective_route" ~dec ~enc
+      Jsont.json
+end
+
+module Hostname_route_resolution = struct
+  type t = {
+    covering_routes : Hostname_route.t list;
+    effective_route : Hostname_route_resolution_effective_route.t;
+    hostname : string;
+    id : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Hostname_route_resolution"
+      (fun covering_routes effective_route hostname id ->
+        { covering_routes; effective_route; hostname; id })
+    |> Jsont.Object.mem "covering_routes"
+         (Cloudflare_runtime.lenient [] (Jsont.list Hostname_route.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.covering_routes)
+    |> Jsont.Object.mem "effective_route"
+         Hostname_route_resolution_effective_route.jsont ~enc:(fun (r : t) ->
+           r.effective_route)
+    |> Jsont.Object.mem "hostname" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.hostname)
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~covering_routes ~effective_route ~hostname ~id () =
+    { covering_routes; effective_route; hostname; id }
+end
+
+module Edit_body = struct
+  type t = {
+    comment : string option;
+    hostname : string option;
+    match_type : Hostname_route_match_type.t option;
+    tunnel_id : string option;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Edit_body"
+      (fun comment hostname match_type tunnel_id ->
+        { comment; hostname; match_type; tunnel_id })
+    |> Jsont.Object.mem "comment" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.comment)
+    |> Jsont.Object.mem "hostname" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.hostname)
+    |> Jsont.Object.mem "match_type"
+         (Jsont.option Hostname_route_match_type.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.match_type)
+    |> Jsont.Object.mem "tunnel_id" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.tunnel_id)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?comment ?hostname ?match_type ?tunnel_id () =
+    { comment; hostname; match_type; tunnel_id }
+end
+
+let list ~account_id ?id ?hostname ?match_type ?hostname_suffix ?tunnel_id
+    ?comment ?existed_at ?is_deleted ?per_page ?page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -155,6 +287,10 @@ let list ~account_id ?id ?hostname ?tunnel_id ?comment ?existed_at ?is_deleted
          [
            Cloudflare_runtime.Query.opt "id" Stdlib.Fun.id id;
            Cloudflare_runtime.Query.opt "hostname" Stdlib.Fun.id hostname;
+           Cloudflare_runtime.Query.opt "match_type"
+             Hostname_route_match_type.to_string match_type;
+           Cloudflare_runtime.Query.opt "hostname_suffix" Stdlib.Fun.id
+             hostname_suffix;
            Cloudflare_runtime.Query.opt "tunnel_id" Stdlib.Fun.id tunnel_id;
            Cloudflare_runtime.Query.opt "comment" Stdlib.Fun.id comment;
            Cloudflare_runtime.Query.opt "existed_at" Stdlib.Fun.id existed_at;
@@ -190,6 +326,21 @@ let create ~account_id ~body () =
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Hostname_route.jsont))
+    ()
+
+let resolve ~account_id ~hostname () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/zerotrust/routes/hostname/resolve/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id hostname);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Hostname_route_resolution.jsont))
     ()
 
 let get ~account_id ~hostname_route_id () =

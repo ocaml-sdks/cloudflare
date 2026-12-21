@@ -43,7 +43,7 @@ module Live_input_object_without_url = struct
     { created; delete_recording_after_days; enabled; meta; modified; uid }
 end
 
-module List_result = struct
+module List_media_alias_result = struct
   type t = {
     live_inputs : Live_input_object_without_url.t list option;
     range : int option;
@@ -51,8 +51,8 @@ module List_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun live_inputs range total ->
-        { live_inputs; range; total })
+    Jsont.Object.map ~kind:"List_media_alias_result"
+      (fun live_inputs range total -> { live_inputs; range; total })
     |> Jsont.Object.mem "liveInputs"
          (Jsont.option (Jsont.list Live_input_object_without_url.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -570,6 +570,140 @@ module Update_input_request = struct
       recording;
     }
 end
+
+module List_result = List_media_alias_result
+
+let list_media_alias ~account_id ?include_counts () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "include_counts" Stdlib.string_of_bool
+             include_counts;
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont List_media_alias_result.jsont))
+    ()
+
+let create_media_alias ~account_id ?idempotency_key ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs";
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "Idempotency-Key" Stdlib.Fun.id
+             idempotency_key;
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Create_input_request.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Live_input.jsont))
+    ()
+
+let get_media_alias ~account_id ~live_input_identifier () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Live_input.jsont))
+    ()
+
+let update_media_alias ~account_id ~live_input_identifier ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Update_input_request.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Live_input.jsont))
+    ()
+
+let delete_media_alias ~account_id ~live_input_identifier () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+         ])
+    ~response:(Cloudflare_runtime.Json Jsont.json) ()
+
+let disable_media_alias ~account_id ~live_input_identifier () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+           "/disable";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Live_input.jsont))
+    ()
+
+let enable_media_alias ~account_id ~live_input_identifier () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+           "/enable";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Live_input.jsont))
+    ()
+
+let rotate_keys_media_alias ~account_id ~live_input_identifier () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/live_inputs/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id live_input_identifier);
+           "/rotate_keys";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Live_input.jsont))
+    ()
 
 let list ~account_id ?include_counts () =
   Cloudflare_runtime.make ~meth:`GET

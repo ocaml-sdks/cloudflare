@@ -182,10 +182,14 @@ end
 
 module Purge_environment_body = Invalidate_environment_body
 module Purge_environment_result = Invalidate_environment_result
+module Purge_environment_delete_body = Invalidate_environment_body
+module Purge_environment_delete_result = Invalidate_environment_result
 module Invalidate_body = Invalidate_environment_body
 module Invalidate_result = Invalidate_environment_result
 module Purge_body = Invalidate_environment_body
 module Purge_result = Invalidate_environment_result
+module Purge_delete_body = Invalidate_environment_body
+module Purge_delete_result = Invalidate_environment_result
 
 let invalidate_environment ~zone_id ~environment_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -224,6 +228,25 @@ let purge_environment ~zone_id ~environment_id ~body () =
             (Jsont.option Purge_environment_result.jsont)))
     ()
 
+let purge_environment_delete ~zone_id ~environment_id ~body () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/zones/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
+           "/environments/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id environment_id);
+           "/purge_cache";
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body (Purge_environment_delete_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Purge_environment_delete_result.jsont)))
+    ()
+
 let invalidate ~zone_id ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
@@ -254,6 +277,22 @@ let purge ~zone_id ~body () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
             (Jsont.option Purge_result.jsont)))
+    ()
+
+let purge_delete ~zone_id ~body () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/zones/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id zone_id);
+           "/purge_cache";
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Purge_delete_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Purge_delete_result.jsont)))
     ()
 
 (** {1 Subgroups} *)

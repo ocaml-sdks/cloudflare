@@ -142,7 +142,7 @@ module Policy_log_response : sig
     timestamp : string;
         (** When the policy invocation was recorded by ClickHouse, in ClickHouse DateTime format (UTC).
 
-Example: [2026-04-07T13:00:00Z]. *)
+Example: [2026-04-07 13:00:00]. *)
     trigger : Policy_log_trigger_response.t;
         (** The finding instance that caused the policy to fire. *)
   }

@@ -81,6 +81,8 @@ end
     Each function returns an operation, which a runner sends. *)
 
 val list :
+  ?page:int ->
+  ?per_page:int ->
   ?until:Ptime.t ->
   ?pool_name:string ->
   ?origin_healthy:bool ->
@@ -97,6 +99,10 @@ List origin health changes.
 {b Request:} [GET /user/load_balancing_analytics/events]
 
 {b Accepted API token permissions} (at least one required){b :} Load Balancing: Monitors and Pools Write, Load Balancing: Monitors and Pools Read.
+
+@param page Page number of health events, starting at 1.
+
+@param per_page Number of health events per page.
 
 @param until End date and time of requesting data period in the ISO8601 format.
 

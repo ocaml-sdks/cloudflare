@@ -22,13 +22,15 @@ module Image_registry_permissions : sig
   (** JSON codec. *)
 end
 
-(** Specifies the configuration for the image registry credential to create. Cloudflare requires both fields for managed registries. For external registries, Cloudflare ignores both fields, and the registry provider determines the returned credentials' permissions and lifetime. *)
+(** Specifies the configuration for the image registry credential to create. Cloudflare requires [permissions] and [expiration_minutes] for managed registries. For external registries, Cloudflare ignores all fields, and the registry provider determines the returned credentials' permissions and lifetime. *)
 module Image_registry_credentials_configuration : sig
   type t = {
     expiration_minutes : int option;
         (** The number of minutes Cloudflare managed registry credentials stay valid. Required for managed registries and must remain positive. Cloudflare ignores this value for external registries. *)
     permissions : Image_registry_permissions.t list option;
         (** The permissions for Cloudflare managed registry credentials. Required for managed registries. Cloudflare ignores this value for external registries. *)
+    service : string option;
+        (** A name for the workload that uses Cloudflare managed registry credentials, so that its credentials can be revoked together. Must be a single DNS label of at most 63 lowercase letters, digits, and hyphens. The [cf-] prefix is reserved. For external registries, Cloudflare validates the value and then ignores it. *)
   }
 
   val jsont : t Jsont.t
@@ -37,6 +39,7 @@ module Image_registry_credentials_configuration : sig
   val make :
     ?expiration_minutes:int ->
     ?permissions:Image_registry_permissions.t list ->
+    ?service:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)

@@ -8,7 +8,7 @@
 
     Each function returns an operation, which a runner sends. *)
 
-val get :
+val get_browser_rendering_deprecated :
   account_id:string ->
   session_id:string ->
   ?format:string ->
@@ -22,6 +22,31 @@ Returns network recording events for the requested target ID. Use ?format=har fo
 {b Request:} [GET /accounts/{account_id}/browser-rendering/recording/{session_id}/network]
 
 {b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Session ID.
+
+@param format Set to [har] to return a HAR JSON document.
+
+@param target Target ID to include in the response. *)
+
+val get :
+  account_id:string ->
+  session_id:string ->
+  ?format:string ->
+  target:string ->
+  unit ->
+  Jsont.json option Cloudflare_runtime.String_map.t Cloudflare_runtime.op
+(** Get network recording data.
+
+Returns network recording events for the requested target ID. Use ?format=har for a HAR JSON document.
+
+{b Request:} [GET /accounts/{account_id}/browser-run/recording/{session_id}/network]
 
 {b Plans:} business, enterprise, free, pro.
 

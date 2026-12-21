@@ -45,125 +45,10 @@ module Category_version_summary : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [scope] member of {!Bundle_group.t}. *)
-module Bundle_scope : sig
-  type t = { id : string; kind : string }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make : ?id:string -> kind:string -> unit -> t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [groups] member of {!Category_bundle.t}. *)
-module Bundle_group : sig
-  type t = {
-    description : string option;
-    id : string;
-    kind : string;
-    legacy_id : int64 option;
-    member_ids : string list;
-    metadata : Json_value.t Cloudflare_runtime.String_map.t option;
-    name : string;
-    scope : Bundle_scope.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?description:string ->
-    ?id:string ->
-    kind:string ->
-    ?legacy_id:int64 ->
-    member_ids:string list ->
-    ?metadata:Json_value.t Cloudflare_runtime.String_map.t ->
-    name:string ->
-    scope:Bundle_scope.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [definitions] member of {!Bundle_category.t}. *)
-module Bundle_definition : sig
-  type t = {
-    id : string;
-    metadata : Json_value.t Cloudflare_runtime.String_map.t option;
-    name : string option;
-    spec : Json_value.t Cloudflare_runtime.String_map.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?id:string ->
-    ?metadata:Json_value.t Cloudflare_runtime.String_map.t ->
-    ?name:string ->
-    spec:Json_value.t Cloudflare_runtime.String_map.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [root] member of {!Category_bundle.t}. *)
-module Bundle_category : sig
-  type t = {
-    children : t list option;
-    definitions : Bundle_definition.t list;
-    description : string option;
-    id : string;
-    key : string;
-    kind : string;
-    legacy_id : int64 option;
-    metadata : Json_value.t Cloudflare_runtime.String_map.t option;
-    name : string;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?children:t list ->
-    definitions:Bundle_definition.t list ->
-    ?description:string ->
-    ?id:string ->
-    key:string ->
-    kind:string ->
-    ?legacy_id:int64 ->
-    ?metadata:Json_value.t Cloudflare_runtime.String_map.t ->
-    name:string ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
-(** Type of the [bundle] member of {!Category_version.t}. *)
-module Category_bundle : sig
-  type t = {
-    format : string;
-    groups : Bundle_group.t list option;
-    root : Bundle_category.t;
-  }
-
-  val jsont : t Jsont.t
-  (** JSON codec. *)
-
-  val make :
-    ?format:string ->
-    ?groups:Bundle_group.t list ->
-    root:Bundle_category.t ->
-    unit ->
-    t
-  (** A {!type-t}, from its fields. *)
-end
-
 (** Response of {!val-get_latest}. *)
 module Category_version : sig
   type t = {
-    bundle : Category_bundle.t;
+    bundle : Jsont.json;  (** Immutable category bundle. *)
     bundle_format : string;
     bundle_hash : string;
     category_count : int64;
@@ -179,7 +64,7 @@ module Category_version : sig
   (** JSON codec. *)
 
   val make :
-    bundle:Category_bundle.t ->
+    bundle:Jsont.json ->
     ?bundle_format:string ->
     ?bundle_hash:string ->
     ?category_count:int64 ->

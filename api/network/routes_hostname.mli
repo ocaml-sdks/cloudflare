@@ -4,6 +4,23 @@
 
 (** {1 Types} *)
 
+(** Whether the route matches only its hostname ([exact]) or also all of its subdomains ([suffix]). Routes created before match types were introduced use [suffix]. *)
+module Hostname_route_match_type : sig
+  type t =
+    | Suffix
+    | Exact
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** The type of tunnel. *)
 module Hostname_route_tun_type : sig
   type t =
@@ -40,22 +57,26 @@ Example: [2021-01-25T18:22:34.317854Z]. *)
     deleted_at : Ptime.t option;
         (** Timestamp of when the resource was deleted. If [null], the resource has not been deleted.
 
-Example: [2009-11-10T23:00:00Z]. *)
+Example: [2009-11-10T23:00:00.000000Z]. *)
     hostname : string option;
-        (** The hostname of the route.
+        (** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
 
 Example: [office-1.local]. *)
     id : string option;
         (** The hostname route ID.
 
 Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
+    match_type : Hostname_route_match_type.t option;
+        (** Whether the route matches only its hostname ([exact]) or also all of its subdomains ([suffix]). Routes created before match types were introduced use [suffix].
+
+Example: [suffix]. *)
     tun_type : Hostname_route_tun_type.t option;
     tunnel_id : string option;
         (** UUID of the tunnel.
 
 Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
     tunnel_name : string option;
-        (** A user-friendly name for a tunnel.
+        (** The name of the tunnel the route points to. Returned only by the list and resolve operations.
 
 Example: [api-tunnel]. *)
   }
@@ -69,6 +90,7 @@ Example: [api-tunnel]. *)
     ?deleted_at:Ptime.t ->
     ?hostname:string ->
     ?id:string ->
+    ?match_type:Hostname_route_match_type.t ->
     ?tun_type:Hostname_route_tun_type.t ->
     ?tunnel_id:string ->
     ?tunnel_name:string ->
@@ -85,9 +107,13 @@ module Create_body : sig
 
 Example: [example comment]. *)
     hostname : string option;
-        (** The hostname of the route.
+        (** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
 
 Example: [office-1.local]. *)
+    match_type : Hostname_route_match_type.t option;
+        (** Whether the route matches only its hostname ([exact]) or also all of its subdomains ([suffix]). Routes created before match types were introduced use [suffix].
+
+Example: [suffix]. *)
     tunnel_id : string option;
         (** UUID of the tunnel.
 
@@ -98,12 +124,89 @@ Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
   (** JSON codec. *)
 
   val make :
-    ?comment:string -> ?hostname:string -> ?tunnel_id:string -> unit -> t
+    ?comment:string ->
+    ?hostname:string ->
+    ?match_type:Hostname_route_match_type.t ->
+    ?tunnel_id:string ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
-module Edit_body = Create_body
+(** The first covering route, or [null] if no configured route covers the hostname. *)
+module Hostname_route_resolution_effective_route : sig
+  type t =
+    | Hostname_route of Hostname_route.t
+    | Json of Jsont.json
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Response of {!val-resolve}. *)
+module Hostname_route_resolution : sig
+  type t = {
+    covering_routes : Hostname_route.t list;
+        (** All covering routes in precedence order, with an exact route first and suffix routes from longest to shortest hostname. Empty if no route matches. *)
+    effective_route : Hostname_route_resolution_effective_route.t;
+        (** The first covering route, or [null] if no configured route covers the hostname. *)
+    hostname : string;
+        (** The normalized lookup hostname.
+
+Example: [ssh.example.com]. *)
+    id : string;
+        (** An account-scoped identifier equal to the normalized lookup hostname, even when no route matches. This is not a hostname route UUID.
+
+Example: [ssh.example.com]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    covering_routes:Hostname_route.t list ->
+    effective_route:Hostname_route_resolution_effective_route.t ->
+    hostname:string ->
+    id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Request body of {!val-edit}. *)
+module Edit_body : sig
+  type t = {
+    comment : string option;
+        (** An optional description of the hostname route.
+
+Example: [example comment]. *)
+    hostname : string option;
+        (** The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
+
+Example: [office-1.local]. *)
+    match_type : Hostname_route_match_type.t option;
+        (** Whether the route matches only its hostname ([exact]) or also all of its subdomains ([suffix]). Routes created before match types were introduced use [suffix].
+
+Example: [suffix]. *)
+    tunnel_id : string option;
+        (** UUID of the tunnel.
+
+Example: [f70ff985-a4ef-4643-bbbc-4a0ed4fc8415]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?comment:string ->
+    ?hostname:string ->
+    ?match_type:Hostname_route_match_type.t ->
+    ?tunnel_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
 
 (** {1 Operations}
 
@@ -113,6 +216,8 @@ val list :
   account_id:string ->
   ?id:string ->
   ?hostname:string ->
+  ?match_type:Hostname_route_match_type.t ->
+  ?hostname_suffix:string ->
   ?tunnel_id:string ->
   ?comment:string ->
   ?existed_at:string ->
@@ -135,6 +240,10 @@ Lists and filters hostname routes in an account.
 
 @param hostname If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive.
 
+@param match_type If set, only list hostname routes with the given match type. If omitted, return both exact and suffix routes.
+
+@param hostname_suffix If set, only list routes whose hostname is the given name or a subdomain of it, on DNS label boundaries. For example, [example.com] matches [example.com] and [ssh.example.com], but not [notexample.com]. The filter is normalized to a canonical hostname and applies to both exact and suffix routes.
+
 @param tunnel_id If set, only list hostname routes that point to a specific tunnel.
 
 @param comment If set, only list hostname routes with the given comment.
@@ -154,13 +263,30 @@ val create :
   Hostname_route.t Cloudflare_runtime.op
 (** Create hostname route.
 
-Create a hostname route.
+Create a hostname route. If [match_type] is omitted, the route matches the hostname and all of its subdomains ([suffix]).
 
 {b Request:} [POST /accounts/{account_id}/zerotrust/routes/hostname]
 
 {b Accepted API token permissions} (at least one required){b :} Cloudflare One Networks Write, Cloudflare Tunnel Write.
 
 @param account_id Cloudflare account ID *)
+
+val resolve :
+  account_id:string ->
+  hostname:string ->
+  unit ->
+  Hostname_route_resolution.t Cloudflare_runtime.op
+(** Resolve hostname routes.
+
+Returns matching Tunnel hostname routes in precedence order: exact first, then longest suffix. Does not perform DNS resolution.
+
+{b Request:} [GET /accounts/{account_id}/zerotrust/routes/hostname/resolve/{hostname}]
+
+{b Accepted API token permissions} (at least one required){b :} Cloudflare One Networks Write, Cloudflare One Networks Read, Cloudflare Tunnel Write, Cloudflare Tunnel Read.
+
+@param account_id Cloudflare account ID
+
+@param hostname The hostname to look up. ASCII letters are lowercased and one trailing dot is removed. Otherwise, the name must already be canonical ASCII/Punycode, without wildcards or percent-encoded hostname characters. *)
 
 val get :
   account_id:string ->
@@ -187,7 +313,7 @@ val edit :
   Hostname_route.t Cloudflare_runtime.op
 (** Update hostname route.
 
-Updates a hostname route.
+Updates a hostname route in place. If [match_type] is omitted, the existing match type is preserved.
 
 {b Request:} [PATCH /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}]
 

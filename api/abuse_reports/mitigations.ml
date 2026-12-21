@@ -10,6 +10,8 @@ module Mitigated_entity_type = struct
     | Domain
     | Workers_script
     | Custom_expression
+    | R2_bucket
+    | R2_object
     | Other of string
 
   let of_string = function
@@ -19,6 +21,8 @@ module Mitigated_entity_type = struct
     | "domain" -> Domain
     | "workers_script" -> Workers_script
     | "custom_expression" -> Custom_expression
+    | "r2_bucket" -> R2_bucket
+    | "r2_object" -> R2_object
     | s -> Other s
 
   let to_string = function
@@ -28,6 +32,8 @@ module Mitigated_entity_type = struct
     | Domain -> "domain"
     | Workers_script -> "workers_script"
     | Custom_expression -> "custom_expression"
+    | R2_bucket -> "r2_bucket"
+    | R2_object -> "r2_object"
     | Other s -> s
 
   let jsont =

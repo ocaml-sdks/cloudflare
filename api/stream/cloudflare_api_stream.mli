@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-storage_usage}. *)
-module Storage_usage_result : sig
+(** Response of {!val-storage_usage_media_alias}. *)
+module Storage_usage_media_alias_result : sig
   type t = {
     creator : string option;
         (** A user-defined identifier for the media creator.
@@ -32,9 +32,29 @@ Example: [creator-id_abcde12345]. *)
   (** A {!type-t}, from its fields. *)
 end
 
+module Storage_usage_result = Storage_usage_media_alias_result
+(** Response of {!val-storage_usage}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val storage_usage_media_alias :
+  account_id:string ->
+  ?creator:string ->
+  unit ->
+  Storage_usage_media_alias_result.t Cloudflare_runtime.op
+(** Storage use.
+
+Returns information about an account's storage use.
+
+{b Request:} [GET /accounts/{account_id}/media/storage-usage]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+
+@param account_id The account identifier tag.
+
+@param creator A user-defined identifier for the media creator. *)
 
 val storage_usage :
   account_id:string ->

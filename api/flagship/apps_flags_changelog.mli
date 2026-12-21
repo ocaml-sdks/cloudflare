@@ -57,6 +57,8 @@ end
 module Base_condition : sig
   type t = {
     attribute : string;
+    case_sensitive : bool option;
+        (** Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, [equals], [not_equals], [contains], [starts_with], [ends_with], [in], [not_in], [has], and [not_has] lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent [toLowerCase()], not full Unicode case folding (for example, [ß] does not match [SS]). Cannot be false for the ordering operators. *)
     operator : Base_condition_operator.t;
     value : Json_value.t;
   }
@@ -66,6 +68,7 @@ module Base_condition : sig
 
   val make :
     attribute:string ->
+    ?case_sensitive:bool ->
     operator:Base_condition_operator.t ->
     value:Json_value.t ->
     unit ->

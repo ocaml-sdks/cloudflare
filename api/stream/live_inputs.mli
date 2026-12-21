@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** Type of the [liveInputs] member of {!List_result.t}. *)
+(** Type of the [liveInputs] member of {!List_media_alias_result.t}. *)
 module Live_input_object_without_url : sig
   type t = {
     created : Ptime.t option;
@@ -48,8 +48,8 @@ Example: [66be4bf738797e01e1fca35a7bdecdcd]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-list}. *)
-module List_result : sig
+(** Response of {!val-list_media_alias}. *)
+module List_media_alias_result : sig
   type t = {
     live_inputs : Live_input_object_without_url.t list option;
     range : int option;
@@ -128,7 +128,7 @@ Example: [true]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create}. *)
+(** Request body of {!val-create_media_alias}. *)
 module Create_input_request : sig
   type t = {
     default_creator : string option option;
@@ -415,7 +415,7 @@ Example: [66be4bf738797e01e1fca35a7bdecdcd]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-update}. *)
+(** Request body of {!val-update_media_alias}. *)
 module Update_input_request : sig
   type t = {
     default_creator : string option option;
@@ -461,9 +461,144 @@ Example: [{"hideLiveViewerCount":false,"mode":"off","requireSignedURLs":false,"t
   (** A {!type-t}, from its fields. *)
 end
 
+module List_result = List_media_alias_result
+(** Response of {!val-list}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val list_media_alias :
+  account_id:string ->
+  ?include_counts:bool ->
+  unit ->
+  List_media_alias_result.t Cloudflare_runtime.op
+(** List live inputs.
+
+Lists the live inputs created for an account. To get the credentials needed to stream to a specific live input, request a single live input.
+
+{b Request:} [GET /accounts/{account_id}/media/live_inputs]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
+
+@param account_id Identifier.
+
+@param include_counts Includes the total number of videos associated with the submitted query parameters. *)
+
+val create_media_alias :
+  account_id:string ->
+  ?idempotency_key:string ->
+  body:Create_input_request.t ->
+  unit ->
+  Live_input.t Cloudflare_runtime.op
+(** Create a live input.
+
+Creates a live input, and returns credentials that you or your users can use to stream live video to Cloudflare Stream.
+
+{b Request:} [POST /accounts/{account_id}/media/live_inputs]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier.
+
+@param idempotency_key Prevents duplicate live inputs from being created when retrying this request. The key is scoped to the account, may contain up to 255 bytes, and expires six hours after the live input is created. Reusing a key for a deleted input before expiry returns a 409 Conflict response. *)
+
+val get_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  unit ->
+  Live_input.t Cloudflare_runtime.op
+(** Retrieve a live input.
+
+Retrieves details of an existing live input.
+
+{b Request:} [GET /accounts/{account_id}/media/live_inputs/{live_input_identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input. *)
+
+val update_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  body:Update_input_request.t ->
+  unit ->
+  Live_input.t Cloudflare_runtime.op
+(** Update a live input.
+
+Updates a specified live input.
+
+{b Request:} [PUT /accounts/{account_id}/media/live_inputs/{live_input_identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input. *)
+
+val delete_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  unit ->
+  Jsont.json Cloudflare_runtime.op
+(** Delete a live input.
+
+Permanently delete a live input, making it inaccessible and blocking current and future broadcasts to it. Existing recordings will be retained.
+
+{b Request:} [DELETE /accounts/{account_id}/media/live_inputs/{live_input_identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input. *)
+
+val disable_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  unit ->
+  Live_input.t Cloudflare_runtime.op
+(** Disable a live input.
+
+Prevents a live input from being streamed to and terminates any active broadcasts until re-enabled.
+
+{b Request:} [POST /accounts/{account_id}/media/live_inputs/{live_input_identifier}/disable]
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input. *)
+
+val enable_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  unit ->
+  Live_input.t Cloudflare_runtime.op
+(** Enable a live input.
+
+Allows a disabled live input to start receiving broadcasts again.
+
+{b Request:} [POST /accounts/{account_id}/media/live_inputs/{live_input_identifier}/enable]
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input. *)
+
+val rotate_keys_media_alias :
+  account_id:string ->
+  live_input_identifier:string ->
+  unit ->
+  Live_input.t Cloudflare_runtime.op
+(** Rotate keys for a live input.
+
+Rotates the credentials for a live input without changing its identifier. Old credentials are revoked, broadcasts using stale credentials are automatically disconnected shortly after rotation, and the response returns refreshed credentials.
+
+{b Request:} [POST /accounts/{account_id}/media/live_inputs/{live_input_identifier}/rotate_keys]
+
+@param account_id Identifier.
+
+@param live_input_identifier A unique identifier for a live input. *)
 
 val list :
   account_id:string ->

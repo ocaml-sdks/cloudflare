@@ -50,6 +50,22 @@ module Captions = struct
     { generated; label; language; status }
 end
 
+let list_media_alias ~account_id ~identifier () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/captions";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:[] (Jsont.list Captions.jsont)))
+    ()
+
 let list ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:

@@ -10,7 +10,7 @@ module List_namespaces_item : sig
     created_at : Ptime.t option;
         (** Time the namespace was created.
 
-Example: [2025-09-21T14:30:00Z]. *)
+Example: [2025-09-21T14:30:00.000Z]. *)
     id : string;
         (** Unique identifier of the namespace.
 
@@ -21,7 +21,7 @@ Example: [support-agent]. *)
     updated_at : Ptime.t option;
         (** Time the namespace was last updated.
 
-Example: [2025-09-21T14:30:00Z]. *)
+Example: [2025-09-21T14:30:00.000Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -90,7 +90,7 @@ module Create_namespace_result : sig
     created_at : Ptime.t option;
         (** Time the namespace was created.
 
-Example: [2025-09-21T14:30:00Z]. *)
+Example: [2025-09-21T14:30:00.000Z]. *)
     id : string;
         (** Unique identifier of the namespace.
 
@@ -101,7 +101,7 @@ Example: [support-agent]. *)
     updated_at : Ptime.t option;
         (** Time the namespace was last updated.
 
-Example: [2025-09-21T14:30:00Z]. *)
+Example: [2025-09-21T14:30:00.000Z]. *)
   }
 
   val jsont : t Jsont.t
@@ -387,7 +387,7 @@ Example: [What are my UI preferences?]. *)
     reference_date : string option;
         (** Temporal anchor for relative date references in the query.
 
-Example: [2025-09-21T00:00:00Z]. *)
+Example: [2025-09-21]. *)
     response_length : Recall_body_response_length.t option;
         (** Verbosity of the synthesized answer. Defaults to 'medium'.
 

@@ -729,7 +729,7 @@ Example: [3]. *)
     compatibility_date : string;
         (** Compatibility date used for Pages Functions.
 
-Example: [2025-01-01T00:00:00Z]. *)
+Example: [2025-01-01]. *)
     compatibility_flags : string list;
         (** Compatibility flags used for Pages Functions.
 
@@ -1316,7 +1316,7 @@ Example: [3]. *)
     compatibility_date : string option;
         (** Compatibility date used for Pages Functions.
 
-Example: [2025-01-01T00:00:00Z]. *)
+Example: [2025-01-01]. *)
     compatibility_flags : string list option;
         (** Compatibility flags used for Pages Functions.
 

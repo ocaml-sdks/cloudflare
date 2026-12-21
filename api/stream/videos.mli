@@ -226,7 +226,7 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** An item of the response of {!val-list}. *)
+(** An item of the response of {!val-list_media_alias}. *)
 module Videos : sig
   type t = {
     allowed_origins : string list option;
@@ -378,7 +378,7 @@ Example: [ea95132c15732412d22c1476fa83f27a]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-clip}. *)
+(** Request body of {!val-clip_media_alias}. *)
 module Video_clip_standard : sig
   type t = {
     allowed_origins : string list option;
@@ -486,7 +486,7 @@ module Video_update_public_details : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-edit}. *)
+(** Request body of {!val-edit_media_alias}. *)
 module Video_update : sig
   type t = {
     allowed_origins : string list option;
@@ -551,6 +551,174 @@ end
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val list_media_alias :
+  account_id:string ->
+  ?status:Media_state.t ->
+  ?creator:string ->
+  ?type_:string ->
+  ?asc:bool ->
+  ?video_name:string ->
+  ?search:string ->
+  ?start:Ptime.t ->
+  ?end_:Ptime.t ->
+  ?include_counts:bool ->
+  ?id:string ->
+  ?name:string ->
+  ?live_input_id:string ->
+  ?before:Ptime.t ->
+  ?after:Ptime.t ->
+  ?limit:int ->
+  unit ->
+  Videos.t list Cloudflare_runtime.op
+(** List videos.
+
+Lists up to 1000 videos from a single request. For a specific range, refer to the optional parameters.
+
+{b Request:} [GET /accounts/{account_id}/media]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+
+@param account_id The account identifier tag.
+
+@param status Specifies the processing status for all quality levels for a video.
+
+@param creator A user-defined identifier for the media creator.
+
+@param type_ Specifies whether the video is [vod] or [live].
+
+@param asc Lists videos in ascending order of creation.
+
+@param video_name Provides a fast, exact string match on the [name] key in the [meta] field.
+
+@param search Provides a partial word match of the [name] key in the [meta] field. Slow for medium to large video libraries. May be unavailable for very large libraries.
+
+@param start Lists videos created after the specified date.
+
+@param end_ Lists videos created before the specified date.
+
+@param include_counts Includes the total number of videos associated with the submitted query parameters.
+
+@param id Filter by video ID(s). Can be a single ID or a comma-separated list of IDs.
+
+@param name Filter by video name/UID(s). Can be a single name or a comma-separated list.
+
+@param live_input_id Filter by live input ID to find videos associated with a specific live stream.
+
+@param before Alias for 'end'. Returns videos created before this date/time (RFC 3339 format).
+
+@param after Alias for 'start'. Returns videos created after this date/time (RFC 3339 format).
+
+@param limit Maximum number of videos to return (default 1000, max 1000). *)
+
+val create_media_alias :
+  account_id:string ->
+  ?direct_user:bool ->
+  tus_resumable:string ->
+  ?upload_creator:string ->
+  upload_length:int ->
+  ?upload_metadata:string ->
+  unit ->
+  unit Cloudflare_runtime.op
+(** Initiate video uploads using TUS.
+
+Initiates a video upload using the TUS protocol. On success, the server responds with a status code 201 (created) and includes a [location] header to indicate where the content should be uploaded. Refer to https://tus.io for protocol details.
+
+{b Request:} [POST /accounts/{account_id}/media]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag.
+
+@param tus_resumable Specifies the TUS protocol version. This value must be included in every upload request. Notes: The only supported version of TUS protocol is 1.0.0.
+
+@param upload_creator A user-defined identifier for the media creator.
+
+@param upload_length Indicates the size of the entire upload in bytes. The value must be a non-negative integer.
+
+@param upload_metadata Comma-separated key-value pairs following the TUS protocol specification. Values are Base-64 encoded. Supported keys: [name], [requiresignedurls], [allowedorigins], [thumbnailtimestamppct], [watermark], [scheduleddeletion], [maxdurationseconds], [encodingmode]. [encodingmode] accepts [default] or [previewFirst].
+
+@param direct_user Provisions a URL to let your end users upload videos directly to Cloudflare Stream without exposing your API token to clients. *)
+
+val clip_media_alias :
+  account_id:string ->
+  body:Video_clip_standard.t ->
+  unit ->
+  Videos.t Cloudflare_runtime.op
+(** Clip videos given a start and end time.
+
+Clips a video based on the specified start and end times provided in seconds.
+
+{b Request:} [POST /accounts/{account_id}/media/clip]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag. *)
+
+val copy_media_alias :
+  account_id:string ->
+  ?upload_creator:string ->
+  body:Video_copy_request.t ->
+  unit ->
+  Videos.t Cloudflare_runtime.op
+(** Upload videos from a URL.
+
+Uploads a video to Stream from a provided URL.
+
+{b Request:} [POST /accounts/{account_id}/media/copy]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag.
+
+@param upload_creator A user-defined identifier for the media creator. *)
+
+val get_media_alias :
+  account_id:string ->
+  identifier:string ->
+  unit ->
+  Videos.t Cloudflare_runtime.op
+(** Retrieve video details.
+
+Fetches details for a single video.
+
+{b Request:} [GET /accounts/{account_id}/media/{identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+
+@param account_id The account identifier tag.
+
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
+
+val edit_media_alias :
+  account_id:string ->
+  identifier:string ->
+  body:Video_update.t ->
+  unit ->
+  Videos.t Cloudflare_runtime.op
+(** Edit video details.
+
+Edit details for a single video.
+
+{b Request:} [POST /accounts/{account_id}/media/{identifier}]
+
+@param account_id The account identifier tag.
+
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
+
+val delete_media_alias :
+  account_id:string -> identifier:string -> unit -> unit Cloudflare_runtime.op
+(** Delete video.
+
+Deletes a video and its copies from Cloudflare Stream.
+
+{b Request:} [DELETE /accounts/{account_id}/media/{identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag.
+
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 val list :
   account_id:string ->

@@ -249,9 +249,9 @@ Lists all Web Analytics sites of an account.
 
 @param account_id Identifier.
 
-@param per_page Number of items to return per page of results.
+@param per_page Number of items to return per page of results. Missing, invalid, or zero values fall back to the default of 10.
 
-@param page Current page within the paginated list of results.
+@param page Current page within the paginated list of results. Missing, invalid, or zero values fall back to the default of 1.
 
 @param order_by The property used to sort the list of results. *)
 

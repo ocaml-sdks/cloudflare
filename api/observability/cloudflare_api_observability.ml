@@ -8,13 +8,14 @@ module Usage_result_breakdown_item = struct
     count : float;
     dataset : string;
     event_size : float;
+    resource_type : string option;
     service : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Usage_result_breakdown_item"
-      (fun bin count dataset event_size service ->
-        { bin; count; dataset; event_size; service })
+      (fun bin count dataset event_size resource_type service ->
+        { bin; count; dataset; event_size; resource_type; service })
     |> Jsont.Object.mem "bin" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.bin)
     |> Jsont.Object.mem "count" (Cloudflare_runtime.lenient 0. Jsont.number)
@@ -23,12 +24,15 @@ module Usage_result_breakdown_item = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.dataset)
     |> Jsont.Object.mem "eventSize" (Cloudflare_runtime.lenient 0. Jsont.number)
          ~dec_absent:0. ~enc:(fun (r : t) -> r.event_size)
+    |> Jsont.Object.mem "resourceType" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.resource_type)
     |> Jsont.Object.mem "service" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.service)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~bin ~count ~dataset ~event_size ~service () =
-    { bin; count; dataset; event_size; service }
+  let make ~bin ~count ~dataset ~event_size ?resource_type ~service () =
+    { bin; count; dataset; event_size; resource_type; service }
 end
 
 module Usage_result = struct
@@ -49,7 +53,18 @@ module Usage_result = struct
   let make ~breakdown ~events () = { breakdown; events }
 end
 
-let usage ~account_id ~from ~to_ ?tz () =
+module Usage_include_zone_names = struct
+  type t = True | False | Other of string
+
+  let of_string = function "true" -> True | "false" -> False | s -> Other s
+  let to_string = function True -> "true" | False -> "false" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Usage_include_zone_names" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+let usage ~account_id ~from ~to_ ?tz ?include_zone_names () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -64,6 +79,8 @@ let usage ~account_id ~from ~to_ ?tz () =
            [ ("from", Stdlib.Fun.id from) ];
            [ ("to", Stdlib.Fun.id to_) ];
            Cloudflare_runtime.Query.opt "tz" Stdlib.Fun.id tz;
+           Cloudflare_runtime.Query.opt "includeZoneNames"
+             Usage_include_zone_names.to_string include_zone_names;
          ])
     ~response:
       (Cloudflare_runtime.Json
@@ -74,9 +91,12 @@ let usage ~account_id ~from ~to_ ?tz () =
 
 (** The groups under [observability.agents]. *)
 module Agents = struct
+  module Sessions = Agents_sessions
   module Traces = Agents_traces
 end
 
+module Config = Config
+module Datasets = Datasets
 module Destinations = Destinations
 module Issues = Issues
 module Metrics_export = Metrics_export

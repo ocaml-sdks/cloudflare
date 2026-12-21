@@ -186,15 +186,24 @@ module Create_single_member_user = struct
 end
 
 module Create_single_member = struct
-  type t = { user : Create_single_member_user.t }
+  type t = {
+    policies : Member_policy.t list option option;
+    user : Create_single_member_user.t;
+  }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_single_member" (fun user -> { user })
+    Jsont.Object.map ~kind:"Create_single_member" (fun policies user ->
+        { policies; user })
+    |> Jsont.Object.mem "policies"
+         (Cloudflare_runtime.nullable (Jsont.list Member_policy.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.policies)
     |> Jsont.Object.mem "user" Create_single_member_user.jsont
          ~enc:(fun (r : t) -> r.user)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~user () = { user }
+  let make ?policies ~user () =
+    { policies = Stdlib.Option.map Stdlib.Option.some policies; user }
 end
 
 module Create_member_request = struct
@@ -207,6 +216,21 @@ module Create_member_request = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ~member () = { member }
+end
+
+module Update_member_request = struct
+  type t = { policies : Member_policy.t list }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_member_request" (fun policies ->
+        { policies })
+    |> Jsont.Object.mem "policies"
+         (Cloudflare_runtime.lenient [] (Jsont.list Member_policy.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.policies)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~policies () = { policies }
 end
 
 module Delete_organization_member_result = struct
@@ -299,6 +323,21 @@ let get ~organization_id ~member_id () =
            "/members/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id member_id);
          ])
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Member.jsont))
+    ()
+
+let replace ~organization_id ~member_id ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/organizations/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id organization_id);
+           "/members/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id member_id);
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Update_member_request.jsont, body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Member.jsont))
     ()

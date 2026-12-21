@@ -221,7 +221,7 @@ module Watermarks = struct
     }
 end
 
-module Create_result = struct
+module Create_media_alias_result = struct
   type t = {
     scheduled_deletion : Ptime.t option;
     uid : string option;
@@ -230,7 +230,7 @@ module Create_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result"
+    Jsont.Object.map ~kind:"Create_media_alias_result"
       (fun scheduled_deletion uid upload_url watermark ->
         { scheduled_deletion; uid; upload_url; watermark })
     |> Jsont.Object.mem "scheduledDeletion"
@@ -251,6 +251,29 @@ module Create_result = struct
   let make ?scheduled_deletion ?uid ?upload_url ?watermark () =
     { scheduled_deletion; uid; upload_url; watermark }
 end
+
+module Create_result = Create_media_alias_result
+
+let create_media_alias ~account_id ?upload_creator ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/direct_upload";
+         ])
+    ~headers:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "Upload-Creator" Stdlib.Fun.id
+             upload_creator;
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Direct_upload_request.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Create_media_alias_result.jsont))
+    ()
 
 let create ~account_id ?upload_creator ~body () =
   Cloudflare_runtime.make ~meth:`POST

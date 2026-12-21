@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Create_body_library = struct
+module Create_browser_rendering_deprecated_body_library = struct
   type t = Playwright | Puppeteer | Other of string
 
   let of_string = function
@@ -16,23 +16,24 @@ module Create_body_library = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_library" ~dec:of_string ~enc:to_string
-      Jsont.string
+    Jsont.map ~kind:"Create_browser_rendering_deprecated_body_library"
+      ~dec:of_string ~enc:to_string Jsont.string
 end
 
-module Create_body = struct
+module Create_browser_rendering_deprecated_body = struct
   type t = {
     code : string;
-    library : Create_body_library.t option;
+    library : Create_browser_rendering_deprecated_body_library.t option;
     timeout : int option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun code library timeout ->
-        { code; library; timeout })
+    Jsont.Object.map ~kind:"Create_browser_rendering_deprecated_body"
+      (fun code library timeout -> { code; library; timeout })
     |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "library" (Jsont.option Create_body_library.jsont)
+    |> Jsont.Object.mem "library"
+         (Jsont.option Create_browser_rendering_deprecated_body_library.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.library)
     |> Jsont.Object.mem "timeout" (Jsont.option Jsont.int)
@@ -43,7 +44,7 @@ module Create_body = struct
   let make ~code ?library ?timeout () = { code; library; timeout }
 end
 
-module Create_result_5_item = struct
+module Create_browser_rendering_deprecated_result_5_item = struct
   type t =
     | String of string
     | Number of float
@@ -73,29 +74,32 @@ module Create_result_5_item = struct
       | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
       | Other j -> j
     in
-    Jsont.map ~kind:"Create_result_5_item" ~dec ~enc Jsont.json
+    Jsont.map ~kind:"Create_browser_rendering_deprecated_result_5_item" ~dec
+      ~enc Jsont.json
 end
 
-module Create_result = struct
+module Create_browser_rendering_deprecated_result = struct
   type t = Jsont.json
 
   let jsont = Jsont.json
 end
 
-module Execute_body = struct
+module Execute_browser_rendering_deprecated_body = struct
   type t = {
     code : string;
-    library : Create_body_library.t option;
+    library : Create_browser_rendering_deprecated_body_library.t option;
     target_id : string option;
     timeout : int option;
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Execute_body" (fun code library target_id timeout ->
+    Jsont.Object.map ~kind:"Execute_browser_rendering_deprecated_body"
+      (fun code library target_id timeout ->
         { code; library; target_id; timeout })
     |> Jsont.Object.mem "code" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.code)
-    |> Jsont.Object.mem "library" (Jsont.option Create_body_library.jsont)
+    |> Jsont.Object.mem "library"
+         (Jsont.option Create_browser_rendering_deprecated_body_library.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.library)
     |> Jsont.Object.mem "targetId" (Jsont.option Jsont.string)
@@ -110,7 +114,104 @@ module Execute_body = struct
     { code; library; target_id; timeout }
 end
 
-module Execute_result = Create_result
+module Execute_browser_rendering_deprecated_result =
+  Create_browser_rendering_deprecated_result
+
+module Create_body = Create_browser_rendering_deprecated_body
+module Create_result = Create_browser_rendering_deprecated_result
+module Execute_body = Execute_browser_rendering_deprecated_body
+module Execute_result = Create_browser_rendering_deprecated_result
+
+let create_browser_rendering_deprecated ~account_id ?keep_alive ?lab ?recording
+    ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/script";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "keep_alive"
+             Cloudflare_runtime.Query.float keep_alive;
+           Cloudflare_runtime.Query.opt "lab" Stdlib.string_of_bool lab;
+           Cloudflare_runtime.Query.opt "recording" Stdlib.string_of_bool
+             recording;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Create_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont
+            Create_browser_rendering_deprecated_result.jsont))
+    ()
+
+let create_browser_rendering_deprecated_bytes ~account_id ?keep_alive ?lab
+    ?recording ?browser ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/script";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "keep_alive"
+             Cloudflare_runtime.Query.float keep_alive;
+           Cloudflare_runtime.Query.opt "lab" Stdlib.string_of_bool lab;
+           Cloudflare_runtime.Query.opt "recording" Stdlib.string_of_bool
+             recording;
+           Cloudflare_runtime.Query.opt "browser" Stdlib.Fun.id browser;
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/octet-stream") ] ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Create_browser_rendering_deprecated_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
+
+let execute_browser_rendering_deprecated ~account_id ~session_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/script/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+         ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Execute_browser_rendering_deprecated_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont
+            Execute_browser_rendering_deprecated_result.jsont))
+    ()
+
+let execute_browser_rendering_deprecated_bytes ~account_id ~session_id ~body ()
+    =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-rendering/script/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+         ])
+    ~headers:(Stdlib.List.concat [ [ ("Accept", "application/octet-stream") ] ])
+    ~body:
+      (Cloudflare_runtime.Json_body
+         (Execute_browser_rendering_deprecated_body.jsont, body))
+    ~response:Cloudflare_runtime.Text ()
 
 let create ~account_id ?keep_alive ?lab ?recording ?browser ~body () =
   Cloudflare_runtime.make ~meth:`POST
@@ -119,7 +220,7 @@ let create ~account_id ?keep_alive ?lab ?recording ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/script";
+           "/browser-run/script";
          ])
     ~query:
       (Stdlib.List.concat
@@ -144,7 +245,7 @@ let create_bytes ~account_id ?keep_alive ?lab ?recording ?browser ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/script";
+           "/browser-run/script";
          ])
     ~query:
       (Stdlib.List.concat
@@ -167,7 +268,7 @@ let execute ~account_id ~session_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/script/";
+           "/browser-run/script/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
          ])
     ~body:(Cloudflare_runtime.Json_body (Execute_body.jsont, body))
@@ -183,7 +284,7 @@ let execute_bytes ~account_id ~session_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-rendering/script/";
+           "/browser-run/script/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
          ])
     ~headers:(Stdlib.List.concat [ [ ("Accept", "application/octet-stream") ] ])

@@ -22,7 +22,7 @@ end
 (** Response of {!val-ases}. *)
 module Ases_result : sig
   type t = {
-    anchor_ts : Ptime.t option;  (** Example: [2026-04-18T16:00:00Z]. *)
+    anchor_ts : Ptime.t option;  (** Example: [2026-04-18T16:00:00.000Z]. *)
     asns : Ases_result_asns_item.t list;
     country : string option;  (** Example: [US]. *)
     metric : string;  (** Example: [v4_24s]. *)
@@ -93,7 +93,7 @@ Returns the top-N autonomous systems by announced IP space at the nearest 8-hour
 
 {b Request:} [GET /radar/bgp/ips/top/ases]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

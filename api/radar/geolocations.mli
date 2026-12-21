@@ -225,7 +225,7 @@ Retrieves a list of geolocations. Geolocation names can be localized by sending 
 
 {b Request:} [GET /radar/geolocations]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -250,7 +250,7 @@ Retrieves the requested Geolocation information. Geolocation names can be locali
 
 {b Request:} [GET /radar/geolocations/{geo_id}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

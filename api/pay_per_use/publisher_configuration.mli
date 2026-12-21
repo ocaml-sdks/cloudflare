@@ -4,19 +4,62 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
-module Ppu_publisher_configuration : sig
+(** A publisher's non-binding price for one content type and unit. A dimension matching a pay-per-use label slug is standardized; any other value is free text. *)
+module Ppu_publisher_suggested_price : sig
   type t = {
-    display_name : string;  (** The publisher's display name. *)
-    enabled : bool;  (** Whether Pay Per Use is enabled for the publisher. *)
-    id : string;
-        (** Stable pay-per-use publisher identifier, which deals and usage reports name. *)
+    content_type : string;
+        (** Lowercase content-type label slug or publisher-defined content type. *)
+    description : string option;
+        (** Optional explanation of publisher-defined dimensions. *)
+    price_usd_microcents : int64;
+        (** Suggested USD price for one unit. 1 USD = 100,000,000 microcents. *)
+    unit : string;
+        (** Lowercase pricing-unit label slug or publisher-defined unit. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : display_name:string -> enabled:bool -> id:string -> unit -> t
+  val make :
+    content_type:string ->
+    ?description:string ->
+    price_usd_microcents:int64 ->
+    unit:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Response of {!val-get}. *)
+module Ppu_publisher_configuration : sig
+  type t = {
+    description : string option;
+        (** Plain-text description shown in the buyer catalog, or null when it is not set. *)
+    display_name : string;  (** The publisher's display name. *)
+    domains : string list;
+        (** The domains the publisher covers, sorted. Cloudflare manages this coverage for the publisher. *)
+    enabled : bool;  (** Whether Pay Per Use is enabled for the publisher. *)
+    id : string;
+        (** Stable pay-per-use publisher identifier, which deals and usage reports name. *)
+    labels : string list;
+        (** Sorted labels that classify the publisher, such as its category and topics. *)
+    suggested_prices : Ppu_publisher_suggested_price.t list;
+        (** Ordered non-binding prices shown to buyers. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?description:string ->
+    display_name:string ->
+    domains:string list ->
+    enabled:bool ->
+    id:string ->
+    labels:string list ->
+    suggested_prices:Ppu_publisher_suggested_price.t list ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 
@@ -30,7 +73,7 @@ val get :
   Ppu_publisher_configuration.t Cloudflare_runtime.op
 (** Get pay-per-use publisher configuration.
 
-Returns the publisher's own configuration, including its stable publisher ID, the one deals and usage reports name, plus its display name and enabled state. The account needs the pay-per-use publisher entitlement.
+Returns the publisher's own configuration, including its stable publisher ID (the one deals and usage reports name), its display name and enabled state, its ordered suggested prices, and the domains, description and labels Cloudflare manages for its buyer-catalog listing. The account needs the pay-per-use publisher entitlement.
 
 {b Request:} [GET /accounts/{account_id}/pay-per-use/publisher/configuration]
 

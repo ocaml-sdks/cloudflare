@@ -217,3 +217,7 @@ let get ~account_id ~asset_class () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Asset_schema_detail.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Action_types = Casb_asset_schemas_action_types

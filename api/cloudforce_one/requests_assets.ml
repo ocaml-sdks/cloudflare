@@ -697,3 +697,7 @@ let download ~account_id ~project_type ~request_id ~asset_id () =
            "/download";
          ])
     ~response:Cloudflare_runtime.Text ()
+
+(** {1 Subgroups} *)
+
+module Multipart = Requests_assets_multipart

@@ -973,7 +973,7 @@ module Delete_result = struct
   let make ?id () = { id }
 end
 
-let list ~account_id ?monitor () =
+let list ~account_id ?page ?per_page ?limit ?offset ?monitor () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -984,13 +984,19 @@ let list ~account_id ?monitor () =
          ])
     ~query:
       (Stdlib.List.concat
-         [ Cloudflare_runtime.Query.opt "monitor" Stdlib.Fun.id monitor ])
+         [
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
+           Cloudflare_runtime.Query.opt "monitor" Stdlib.Fun.id monitor;
+         ])
     ~paging:
       {
         Cloudflare_runtime.default_paging with
         cursor_param = Stdlib.Option.None;
-        page_param = Stdlib.Option.None;
-        offset_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.Some "offset";
       }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Pool.jsont))
@@ -1010,7 +1016,7 @@ let create ~account_id ~body () =
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Pool.jsont))
     ()
 
-let bulk_edit ~account_id ~body () =
+let bulk_edit ~account_id ?page ?per_page ?limit ?offset ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -1019,13 +1025,21 @@ let bulk_edit ~account_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/load_balancers/pools";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
+         ])
     ~body:(Cloudflare_runtime.Json_body (Bulk_edit_body.jsont, body))
     ~paging:
       {
         Cloudflare_runtime.default_paging with
         cursor_param = Stdlib.Option.None;
-        page_param = Stdlib.Option.None;
-        offset_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.Some "offset";
       }
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.page_jsont Pool.jsont))
