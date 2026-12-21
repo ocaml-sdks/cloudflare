@@ -98,7 +98,7 @@ module Watermarks = struct
     }
 end
 
-module Create_body = struct
+module Create_media_alias_body = struct
   type t = {
     name : string option;
     opacity : float option;
@@ -109,7 +109,7 @@ module Create_body = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body"
+    Jsont.Object.map ~kind:"Create_media_alias_body"
       (fun name opacity padding position scale url ->
         { name; opacity; padding; position; scale; url })
     |> Jsont.Object.mem "name" (Jsont.option Jsont.string)
@@ -136,7 +136,9 @@ module Create_body = struct
     { name; opacity; padding; position; scale; url }
 end
 
-module Create_multipart_body = struct
+module Create_body = Create_media_alias_body
+
+module Create_media_alias_multipart_body = struct
   type t = {
     file : Cloudflare_runtime.Multipart.file;
     name : string option;
@@ -183,6 +185,83 @@ module Create_multipart_body = struct
     { file; name; opacity; padding; position; scale }
 end
 
+let list_media_alias ~account_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/watermarks";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:[]
+            (Jsont.list Watermarks.jsont)))
+    ()
+
+let create_media_alias ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/watermarks";
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Create_media_alias_body.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Watermarks.jsont))
+    ()
+
+let create_media_alias_multipart ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/watermarks";
+         ])
+    ~body:
+      (Cloudflare_runtime.Multipart_body
+         (Create_media_alias_multipart_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Watermarks.jsont))
+    ()
+
+let get_media_alias ~account_id ~identifier () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/watermarks/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Watermarks.jsont))
+    ()
+
+let delete_media_alias ~account_id ~identifier () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/watermarks/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
+    ()
+
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -223,7 +302,8 @@ let create_multipart ~account_id ~body () =
            "/stream/watermarks";
          ])
     ~body:
-      (Cloudflare_runtime.Multipart_body (Create_multipart_body.to_parts body))
+      (Cloudflare_runtime.Multipart_body
+         (Create_media_alias_multipart_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Watermarks.jsont))

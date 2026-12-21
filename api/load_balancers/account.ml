@@ -1231,7 +1231,8 @@ module Delete_result = struct
   let make ?id () = { id }
 end
 
-let list ~account_or_zone ~account_or_zone_id () =
+let list ~account_or_zone ~account_or_zone_id ?page ?per_page ?limit ?offset ()
+    =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -1243,12 +1244,20 @@ let list ~account_or_zone ~account_or_zone_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_or_zone_id);
            "/load_balancers";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+           Cloudflare_runtime.Query.opt "limit" Stdlib.string_of_int limit;
+           Cloudflare_runtime.Query.opt "offset" Stdlib.string_of_int offset;
+         ])
     ~paging:
       {
         Cloudflare_runtime.default_paging with
         cursor_param = Stdlib.Option.None;
-        page_param = Stdlib.Option.None;
-        offset_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
+        offset_param = Stdlib.Option.Some "offset";
       }
     ~response:
       (Cloudflare_runtime.Json

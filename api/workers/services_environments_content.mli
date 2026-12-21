@@ -700,7 +700,7 @@ module Script_response : sig
     compatibility_date : string option;
         (** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
 
-Example: [2021-01-01T00:00:00Z]. *)
+Example: [2021-01-01]. *)
     compatibility_flags : string list option;
         (** Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a [compatibility_date].
 

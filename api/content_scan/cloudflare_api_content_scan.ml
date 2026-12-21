@@ -2,37 +2,6 @@
 
 [@@@warning "-30"]
 
-module Disable_result = struct
-  type t =
-    | Json of Jsont.json
-    | List of Jsont.json list
-    | String of string
-    | Other of Jsont.json
-
-  let jsont =
-    let dec =
-      Cloudflare_runtime.Untagged.decode
-        ~other:(fun j -> Other j)
-        [
-          Cloudflare_runtime.Untagged.case
-            Cloudflare_runtime.Untagged.Any_object Jsont.json (fun x -> Json x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.Array
-            (Jsont.list Jsont.json) (fun x -> List x);
-          Cloudflare_runtime.Untagged.case Cloudflare_runtime.Untagged.String
-            Jsont.string (fun x -> String x);
-        ]
-    in
-    let enc = function
-      | Json x -> Cloudflare_runtime.Untagged.encode Jsont.json x
-      | List x -> Cloudflare_runtime.Untagged.encode (Jsont.list Jsont.json) x
-      | String x -> Cloudflare_runtime.Untagged.encode Jsont.string x
-      | Other j -> j
-    in
-    Jsont.map ~kind:"Disable_result" ~dec ~enc Jsont.json
-end
-
-module Enable_result = Disable_result
-
 module Status_2 = struct
   type t = { modified : string option; value : string option }
 
@@ -91,7 +60,8 @@ let disable ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Disable_result.jsont))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 let enable ~zone_id () =
@@ -105,7 +75,8 @@ let enable ~zone_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json
-         (Cloudflare_runtime.result_jsont Enable_result.jsont))
+         (Cloudflare_runtime.result_jsont ~zero:Stdlib.Option.None
+            (Jsont.option Jsont.json)))
     ()
 
 let get ~zone_id () =

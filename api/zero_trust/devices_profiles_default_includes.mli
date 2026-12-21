@@ -87,13 +87,19 @@ end
 
 val get :
   account_id:string ->
+  ?page:int ->
+  ?per_page:int ->
   unit ->
   Split_tunnel_include.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get the Split Tunnel include list.
 
 Fetches the list of routes included in the WARP client's tunnel.
 
-{b Request:} [GET /accounts/{account_id}/devices/policy/include] *)
+{b Request:} [GET /accounts/{account_id}/devices/policy/include]
+
+@param page Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+
+@param per_page Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries. *)
 
 val update :
   account_id:string ->

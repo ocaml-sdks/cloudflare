@@ -189,12 +189,6 @@ module Dmarc_report_response : sig
   type t = {
     approved_sources : Approved_source_response.t list option;
         (** List of approved sending sources (omitted when empty) *)
-    created : Ptime.t option;
-        (** Deprecated, use created_at
-
-Example: [2024-01-15T10:30:00.12345Z].
-
-{b Deprecated.} *)
     created_at : Ptime.t option;
         (** Creation timestamp
 
@@ -203,12 +197,6 @@ Example: [2024-01-15T10:30:00.12345Z]. *)
         (** Whether DMARC reports are enabled
 
 Example: [true]. *)
-    modified : Ptime.t option;
-        (** Deprecated, use modified_at
-
-Example: [2024-01-15T11:45:00.12345Z].
-
-{b Deprecated.} *)
     modified_at : Ptime.t option;
         (** Last modification timestamp
 
@@ -225,12 +213,6 @@ Example: [9233c80fc89f43e3a7b749605f651868]. *)
 Example: [false]. *)
     status : Dmarc_status.t option;
         (** DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.\{zone\} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.\{zone\} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all. *)
-    tag : string option;
-        (** Use [zone_id] instead
-
-Example: [023e105f4ecef8ad9ca31a8372d0c353].
-
-{b Deprecated.} *)
     zone_id : string option;
         (** Zone identifier
 
@@ -242,16 +224,13 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
   val make :
     ?approved_sources:Approved_source_response.t list ->
-    ?created:Ptime.t ->
     ?created_at:Ptime.t ->
     ?enabled:bool ->
-    ?modified:Ptime.t ->
     ?modified_at:Ptime.t ->
     ?records:Zone_dns_records.t ->
     ?rua_prefix:string ->
     ?skip_wizard:bool ->
     ?status:Dmarc_status.t ->
-    ?tag:string ->
     ?zone_id:string ->
     unit ->
     t

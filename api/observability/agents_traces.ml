@@ -1061,20 +1061,23 @@ module Telemetry_event = struct
     { containers; metadata; workers; dataset; links; source; timestamp }
 end
 
-let list ~account_id ?service ?agent ?from ?to_ ?per_page ?cursor () =
+let list ~account_id ?service ?agent ?conversation_id ?from ?to_ ?per_page
+    ?cursor () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/workers/observability/agents/traces";
+           "/observability/agents/traces";
          ])
     ~query:
       (Stdlib.List.concat
          [
            Cloudflare_runtime.Query.opt "service" Stdlib.Fun.id service;
            Cloudflare_runtime.Query.opt "agent" Stdlib.Fun.id agent;
+           Cloudflare_runtime.Query.opt "conversation_id" Stdlib.Fun.id
+             conversation_id;
            Cloudflare_runtime.Query.opt "from" Stdlib.string_of_int from;
            Cloudflare_runtime.Query.opt "to" Stdlib.string_of_int to_;
            Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
@@ -1099,7 +1102,7 @@ let get ~account_id ~trace_id ?from ?to_ () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/workers/observability/agents/traces/";
+           "/observability/agents/traces/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id trace_id);
          ])
     ~query:
@@ -1120,7 +1123,7 @@ let events ~account_id ~trace_id ?from ?to_ ?per_page ?cursor () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/workers/observability/agents/traces/";
+           "/observability/agents/traces/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id trace_id);
            "/events";
          ])

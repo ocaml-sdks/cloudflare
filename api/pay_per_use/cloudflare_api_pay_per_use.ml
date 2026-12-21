@@ -10,10 +10,7 @@ module Buyer = struct
 end
 
 module Deals = Deals
-module Enabled_domains = Enabled_domains
 module Enabled_publishers = Enabled_publishers
-module Pricing = Pricing
-module Proposals = Proposals
 
 (** The groups under [pay-per-use.publisher]. *)
 module Publisher = struct
@@ -25,10 +22,3 @@ end
 
 module Publishers = Publishers
 module Usage_reports = Usage_reports
-module Usage_stats = Usage_stats
-
-(** The groups under [pay-per-use.zones]. *)
-module Zones = struct
-  module Configuration = Zones_configuration
-  module Eligibility = Zones_eligibility
-end

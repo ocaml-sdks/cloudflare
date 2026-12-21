@@ -785,10 +785,8 @@ let diagnose () =
          (Cloudflare_runtime.result_jsont Feedback_diagnosis.jsont))
     ()
 
-let send ~user_agent ~body () =
+let send ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:(Stdlib.String.concat "" [ "/feedback/send" ])
-    ~headers:
-      (Stdlib.List.concat [ [ ("User-Agent", Stdlib.Fun.id user_agent) ] ])
     ~body:(Cloudflare_runtime.Json_body (Feedback_submission.jsont, body))
     ~response:(Cloudflare_runtime.Json Feedback_receipt.jsont) ()

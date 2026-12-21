@@ -120,11 +120,11 @@ module Signed_token_request = struct
     { access_rules; downloadable; exp; flags; id; nbf; pem }
 end
 
-module Create_result = struct
+module Create_media_alias_result = struct
   type t = { token : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun token -> { token })
+    Jsont.Object.map ~kind:"Create_media_alias_result" (fun token -> { token })
     |> Jsont.Object.mem "token" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.token)
@@ -132,6 +132,25 @@ module Create_result = struct
 
   let make ?token () = { token }
 end
+
+module Create_result = Create_media_alias_result
+
+let create_media_alias ~account_id ~identifier ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/token";
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Signed_token_request.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Create_media_alias_result.jsont))
+    ()
 
 let create ~account_id ~identifier ~body () =
   Cloudflare_runtime.make ~meth:`POST

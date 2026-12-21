@@ -316,7 +316,7 @@ Retrieves the distribution of traffic by AI user agent over time.
 
 {b Request:} [GET /radar/ai/bots/timeseries_groups/user_agent]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

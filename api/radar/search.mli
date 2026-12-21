@@ -218,7 +218,7 @@ Searches for locations, autonomous systems, reports, bots, bot operators, certif
 
 {b Request:} [GET /radar/search/global]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

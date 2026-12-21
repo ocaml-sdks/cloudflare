@@ -189,13 +189,17 @@ module Version_assets : sig
   (** [patch_of ~before after]: the patch turning [before] into [after] ([Cloudflare_runtime.Patch.diff]), [after] being a changed copy of [before]: a member [after] lacks is removed (a record built from scratch removes everything it does not have). Without [before], the members [after] has, set. Read-only members are left out, nested ones too. *)
 end
 
-(** Members specific to [type = "ai"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_ai : sig
   type t = {
     name : string;
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["ai"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -205,7 +209,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "ai_search"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_ai_search : sig
   type t = {
     instance_name : string;
@@ -220,6 +224,10 @@ Example: [myBinding]. *)
         (** The namespace the instance belongs to. Defaults to "default" if omitted. Customers who don't use namespaces can simply omit this field.
 
 Example: [production]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["ai_search"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -230,7 +238,7 @@ Example: [production]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "ai_search_namespace"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_ai_search_namespace : sig
   type t = {
     name : string;
@@ -241,6 +249,10 @@ Example: [myBinding]. *)
         (** The user-chosen namespace name. Must exist before deploy -- Wrangler handles auto-creation on deploy failure (R2 bucket pattern). The "default" namespace is auto-created by config-api for new accounts. Grants full access (CRUD + search + chat) to all instances within the namespace.
 
 Example: [production]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["ai_search_namespace"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -250,7 +262,7 @@ Example: [production]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "messaging"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_messaging : sig
   type t = {
     name : string;
@@ -261,6 +273,10 @@ Example: [myBinding]. *)
         (** The Messaging namespace to bind to.
 
 Example: [production]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["messaging"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -270,7 +286,7 @@ Example: [production]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "analytics_engine"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_analytics_engine : sig
   type t = {
     dataset : string;
@@ -281,6 +297,10 @@ Example: [some_dataset]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["analytics_engine"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -290,7 +310,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "artifacts"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_artifacts : sig
   type t = {
     name : string;
@@ -301,6 +321,10 @@ Example: [myBinding]. *)
         (** The Artifacts namespace exposed to the Worker in the Worker's account. Must be 2-63 characters, start with an ASCII alphanumeric character, contain only ASCII alphanumeric characters, dots, underscores, and hyphens, and must not end with a hyphen. The namespace does not need to be created before binding it.
 
 Example: [agent-workspace]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["artifacts"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -310,13 +334,17 @@ Example: [agent-workspace]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "assets"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_assets : sig
   type t = {
     name : string;
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["assets"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -326,13 +354,17 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "browser"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_browser : sig
   type t = {
     name : string;
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["browser"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -342,7 +374,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "d1"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_d1 : sig
   type t = {
     database_id : string;
@@ -359,6 +391,10 @@ Example: [xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx].
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["d1"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -368,7 +404,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "data_blob"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_data_blob : sig
   type t = {
     name : string;
@@ -379,6 +415,12 @@ Example: [myBinding]. *)
         (** The name of the file containing the data content. Only accepted for [service worker syntax] Workers.
 
 Example: [my-module.bin]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["data_blob"]: [make] sets it.
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
@@ -440,7 +482,7 @@ module Binding_kind_dispatch_namespace_outbound : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "dispatch_namespace"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_dispatch_namespace : sig
   type t = {
     name : string;
@@ -453,6 +495,10 @@ Example: [myBinding]. *)
 Example: [my-namespace]. *)
     outbound : Binding_kind_dispatch_namespace_outbound.t option;
         (** Outbound worker. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["dispatch_namespace"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -467,7 +513,7 @@ Example: [my-namespace]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "durable_object_namespace"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_durable_object_namespace : sig
   type t = {
     class_name : string option;
@@ -491,6 +537,10 @@ Example: [myBinding]. *)
         (** The script where the Durable Object is defined, if it is external to this Worker.
 
 Example: [my-other-worker]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["durable_object_namespace"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -508,7 +558,7 @@ Example: [my-other-worker]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "hyperdrive"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_hyperdrive : sig
   type t = {
     id : string;
@@ -519,6 +569,10 @@ Example: [57b7076f58be42419276f058a8968187]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["hyperdrive"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -528,7 +582,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "inherit"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_inherit : sig
   type t = {
     name : string;
@@ -539,6 +593,10 @@ Example: [MY_BINDING]. *)
         (** The old name of the inherited binding. If set, the binding will be renamed from [old_name] to [name] in the new version. If not set, the binding will keep the same name between versions.
 
 Example: [MY_OLD_BINDING]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["inherit"]: [make] sets it. *)
     version_id : string option;
         (** Identifier for the version to inherit the binding from. This can be a version ID, or the literal "latest" to inherit from the most recently uploaded version, which may not be the deployed version. Defaults to "latest". Only the Workers API version endpoints under [/accounts/{account_id}/workers/workers/{worker_id}/versions] accept a version ID. Other endpoints, including script upload and script version upload, accept only "latest" and reject a version ID with error 10057.
 
@@ -552,13 +610,17 @@ Example: [latest]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "images"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_images : sig
   type t = {
     name : string;
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["images"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -568,7 +630,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "json"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_json : sig
   type t = {
     json : Jsont.json;  (** JSON data to use. *)
@@ -576,6 +638,10 @@ module Binding_kind_json : sig
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["json"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -585,7 +651,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "kv_namespace"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_kv_namespace : sig
   type t = {
     name : string;
@@ -596,6 +662,10 @@ Example: [myBinding]. *)
         (** Namespace identifier tag.
 
 Example: [0f2ac74b498b48028cb68387c421e279]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["kv_namespace"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -605,13 +675,17 @@ Example: [0f2ac74b498b48028cb68387c421e279]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "media"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_media : sig
   type t = {
     name : string;
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["media"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -621,7 +695,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "mtls_certificate"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_mtls_certificate : sig
   type t = {
     certificate_id : string;
@@ -632,6 +706,10 @@ Example: [efwu2n6s-q69d-2kr9-184j-4913e8h391k6]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["mtls_certificate"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -641,7 +719,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "plain_text"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_plain_text : sig
   type t = {
     name : string;
@@ -651,6 +729,10 @@ Example: [myBinding]. *)
     text : string;  (** The text value to use.
 
 Example: [Hello, world!]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["plain_text"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -660,7 +742,7 @@ Example: [Hello, world!]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "pipelines"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_pipelines : sig
   type t = {
     name : string;
@@ -671,6 +753,10 @@ Example: [myBinding]. *)
         (** Name of the Pipeline to bind to.
 
 Example: [my-pipeline]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["pipelines"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -691,6 +777,10 @@ Example: [myBinding]. *)
         (** ID of a K2 stream owned by the account deploying the Worker.
 
 Example: [0123456789abcdef0123456789abcdef]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["k2"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -700,7 +790,7 @@ Example: [0123456789abcdef0123456789abcdef]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "queue"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_queue : sig
   type t = {
     name : string;
@@ -711,6 +801,10 @@ Example: [myBinding]. *)
         (** Name of the Queue to bind to.
 
 Example: [my-queue]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["queue"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -742,7 +836,7 @@ Example: [60]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "ratelimit"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_ratelimit : sig
   type t = {
     name : string;
@@ -755,6 +849,10 @@ Example: [myBinding]. *)
 Example: [1234]. *)
     simple : Binding_kind_ratelimit_simple.t;
         (** The rate limit configuration. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["ratelimit"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -788,7 +886,7 @@ module Binding_kind_r2_bucket_jurisdiction : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "r2_bucket"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_r2_bucket : sig
   type t = {
     bucket_name : string;
@@ -803,6 +901,10 @@ Example: [eu]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["r2_bucket"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -817,7 +919,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "secret_text"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_secret_text : sig
   type t = {
     name : string;
@@ -827,6 +929,10 @@ Example: [myBinding]. *)
     text : string;  (** The secret value to use.
 
 Example: [My secret.]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["secret_text"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -836,7 +942,7 @@ Example: [My secret.]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "send_email"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_send_email : sig
   type t = {
     allowed_destination_addresses : string list option;
@@ -855,6 +961,10 @@ Example: [user@example.com]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["send_email"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -870,7 +980,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "service"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_service : sig
   type t = {
     entrypoint : string option;
@@ -888,6 +998,10 @@ Example: [myBinding]. *)
     service : string;  (** Name of Worker to bind to.
 
 Example: [my-worker]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["service"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -903,7 +1017,7 @@ Example: [my-worker]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "text_blob"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_text_blob : sig
   type t = {
     name : string;
@@ -914,6 +1028,12 @@ Example: [myBinding]. *)
         (** The name of the file containing the text content. Only accepted for [service worker syntax] Workers.
 
 Example: [my-module.txt]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["text_blob"]: [make] sets it.
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
@@ -923,7 +1043,7 @@ Example: [my-module.txt]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "vectorize"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_vectorize : sig
   type t = {
     index_name : string;
@@ -934,6 +1054,10 @@ Example: [my-index-name]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["vectorize"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -943,13 +1067,17 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "version_metadata"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_version_metadata : sig
   type t = {
     name : string;
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["version_metadata"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -959,7 +1087,7 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "secrets_store_secret"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_secrets_store_secret : sig
   type t = {
     name : string;
@@ -974,6 +1102,10 @@ Example: [my_secret]. *)
         (** ID of the store containing the secret.
 
 Example: [8c8b1387108e49be85669169793e7bd2]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["secrets_store_secret"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -983,7 +1115,7 @@ Example: [8c8b1387108e49be85669169793e7bd2]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "flagship"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_flagship : sig
   type t = {
     app_id : string;
@@ -994,6 +1126,10 @@ Example: [app-12345678-1234-1234-1234-123456789012]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["flagship"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1045,7 +1181,7 @@ module Binding_kind_secret_key_usages_item : sig
   (** JSON codec. *)
 end
 
-(** Members specific to [type = "secret_key"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_secret_key : sig
   type t = {
     algorithm : Jsont.json;
@@ -1062,6 +1198,10 @@ Example: [raw]. *)
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["secret_key"]: [make] sets it. *)
     usages : Binding_kind_secret_key_usages_item.t list;
         (** Allowed operations with the key. {{:https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages} Learn more}.
 
@@ -1083,7 +1223,7 @@ Example: [["encrypt","decrypt"]]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "workflow"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_workflow : sig
   type t = {
     class_name : string option;
@@ -1098,6 +1238,10 @@ Example: [myBinding]. *)
         (** Script name that contains the Workflow. If not provided, defaults to this script name.
 
 Example: [my-workflow]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["workflow"]: [make] sets it. *)
     workflow_name : string;
         (** Name of the Workflow to bind to.
 
@@ -1117,7 +1261,7 @@ Example: [my-workflow]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "wasm_module"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_wasm_module : sig
   type t = {
     name : string;
@@ -1128,6 +1272,12 @@ Example: [myBinding]. *)
         (** The name of the file containing the WebAssembly module content. Only accepted for [service worker syntax] Workers.
 
 Example: [my-module.wasm]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["wasm_module"]: [make] sets it.
+
+{b Deprecated.} *)
   }
 
   val jsont : t Jsont.t
@@ -1137,7 +1287,7 @@ Example: [my-module.wasm]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "vpc_service"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_vpc_service : sig
   type t = {
     name : string;
@@ -1148,6 +1298,10 @@ Example: [myBinding]. *)
         (** Identifier of the VPC service to bind to.
 
 Example: [8c8b1387108e49be85669169793e7bd2]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["vpc_service"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1157,7 +1311,7 @@ Example: [8c8b1387108e49be85669169793e7bd2]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "vpc_network"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_vpc_network : sig
   type t = {
     identity : string option;
@@ -1174,6 +1328,10 @@ Example: [cf1:network]. *)
         (** UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
 
 Example: [abcd1234-5678-90ef-ghij-klmnopqrstuv]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["vpc_network"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1189,13 +1347,17 @@ Example: [abcd1234-5678-90ef-ghij-klmnopqrstuv]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Members specific to [type = "worker_loader"] in {!Binding_item.t}. *)
+(** An alternative of {!Binding_item.t}. *)
 module Binding_kind_worker_loader : sig
   type t = {
     name : string;
         (** A JavaScript variable name for the binding.
 
 Example: [myBinding]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["worker_loader"]: [make] sets it. *)
   }
 
   val jsont : t Jsont.t
@@ -1205,59 +1367,376 @@ Example: [myBinding]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** A binding to allow the Worker to communicate with resources. *)
-module Binding_item : sig
-  type case =
-    | Ai of Binding_kind_ai.t
-    | Ai_search of Binding_kind_ai_search.t
-    | Ai_search_namespace of Binding_kind_ai_search_namespace.t
-    | Messaging of Binding_kind_messaging.t
-    | Analytics_engine of Binding_kind_analytics_engine.t
-    | Artifacts of Binding_kind_artifacts.t
-    | Assets of Binding_kind_assets.t
-    | Browser of Binding_kind_browser.t
-    | D1 of Binding_kind_d1.t
-    | Data_blob of Binding_kind_data_blob.t
-    | Dispatch_namespace of Binding_kind_dispatch_namespace.t
-    | Durable_object_namespace of Binding_kind_durable_object_namespace.t
-    | Hyperdrive of Binding_kind_hyperdrive.t
-    | Inherit of Binding_kind_inherit.t
-    | Images of Binding_kind_images.t
-    | Json of Binding_kind_json.t
-    | Kv_namespace of Binding_kind_kv_namespace.t
-    | Media of Binding_kind_media.t
-    | Mtls_certificate of Binding_kind_mtls_certificate.t
-    | Plain_text of Binding_kind_plain_text.t
-    | Pipelines of Binding_kind_pipelines.t
-    | K2 of Binding_kind_k2.t
-    | Queue of Binding_kind_queue.t
-    | Ratelimit of Binding_kind_ratelimit.t
-    | R2_bucket of Binding_kind_r2_bucket.t
-    | Secret_text of Binding_kind_secret_text.t
-    | Send_email of Binding_kind_send_email.t
-    | Service of Binding_kind_service.t
-    | Text_blob of Binding_kind_text_blob.t
-    | Vectorize of Binding_kind_vectorize.t
-    | Version_metadata of Binding_kind_version_metadata.t
-    | Secrets_store_secret of Binding_kind_secrets_store_secret.t
-    | Flagship of Binding_kind_flagship.t
-    | Secret_key of Binding_kind_secret_key.t
-    | Workflow of Binding_kind_workflow.t
-    | Wasm_module of Binding_kind_wasm_module.t
-    | Vpc_service of Binding_kind_vpc_service.t
-    | Vpc_network of Binding_kind_vpc_network.t
-    | Worker_loader of Binding_kind_worker_loader.t
-    | Other of Jsont.json
-        (** A [type] that was not known when these bindings were generated: the
-            object's members other than the common ones, [type] included. *)
+(** The JWS algorithm that signs the tokens. Without it, tokens are signed with [ES256]. Use [RS256] for verifiers, such as Microsoft Entra ID, that accept only RS256. *)
+module Binding_kind_oidc_token_alg : sig
+  type t =
+    | ES256
+    | RS256
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
 
-  type t = { type_ : case  (** The member [type] selects the case. *) }
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** The JWS [typ] header of the tokens. Without it, tokens carry [JWT]. With [oauth-wag+jwt], each token is a Workload Authorization Grant for an OAuth authorization server, and [audience] must be that server's issuer identifier: an [https] URL with no query, fragment or userinfo. *)
+module Binding_kind_oidc_token_typ : sig
+  type t =
+    | JWT
+    | Oauth_wag_jwt
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's [getToken()] method. *)
+module Binding_kind_oidc_token : sig
+  type t = {
+    alg : Binding_kind_oidc_token_alg.t option;
+        (** The JWS algorithm that signs the tokens. Without it, tokens are signed with [ES256]. Use [RS256] for verifiers, such as Microsoft Entra ID, that accept only RS256. *)
+    audience : string;
+        (** The [aud] claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.
+
+Example: [https://api.example.com]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    typ : Binding_kind_oidc_token_typ.t option;
+        (** The JWS [typ] header of the tokens. Without it, tokens carry [JWT]. With [oauth-wag+jwt], each token is a Workload Authorization Grant for an OAuth authorization server, and [audience] must be that server's issuer identifier: an [https] URL with no query, fragment or userinfo. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["oidc_token"]: [make] sets it. *)
+  }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : type_:case -> unit -> t
+  val make :
+    ?alg:Binding_kind_oidc_token_alg.t ->
+    audience:string ->
+    name:string ->
+    ?typ:Binding_kind_oidc_token_typ.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
+end
+
+(** Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4. *)
+module Binding_kind_federated_credential_aws : sig
+  type t = {
+    audience : string option;
+        (** The [aud] claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+
+Example: [sts.amazonaws.com]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    provider : string;
+        (** The provider the binding exchanges credentials with.
+
+Always ["aws"]: [make] sets it. *)
+    region : string;
+        (** The AWS region of the STS endpoint that the binding exchanges tokens with.
+
+Example: [eu-west-1]. *)
+    role_arn : string;
+        (** The IAM role to assume, in the [aws] partition.
+
+Example: [arn:aws:iam::123456789012:role/orders-worker]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["federated_credential"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?audience:string ->
+    name:string ->
+    region:string ->
+    role_arn:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Sends the Worker's requests to Google APIs with an access token. Without [service_account], the binding uses the federated token directly, as the workload identity pool principal. With [service_account], it impersonates that service account; with [subject] too, it acts as that Google Workspace user through domain-wide delegation. *)
+module Binding_kind_federated_credential_gcp_access_token : sig
+  type t = Jsont.json
+  (** Not typed by these bindings: one of [object]. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host. *)
+module Binding_kind_federated_credential_gcp_cloud_run : sig
+  type t = {
+    audience : string option;
+        (** The [aud] claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+
+Example: [https://iam.googleapis.com/projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    provider : string;
+        (** The provider the binding exchanges credentials with.
+
+Always ["gcp"]: [make] sets it. *)
+    service_account : string;
+        (** The email address of the service account whose ID token the service receives.
+
+Example: [orders@my-project.iam.gserviceaccount.com]. *)
+    target_url : string;
+        (** The URL of the Cloud Run service, such as [https://<service>-<project number>.<region>.run.app], with no path, port or trailing slash. Use the service URL, not a tag URL.
+
+Example: [https://orders-123456789012.us-central1.run.app]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["federated_credential"]: [make] sets it. *)
+    workload_identity_provider : string;
+        (** The resource name of the workload identity pool provider that trusts the Worker's issuer.
+
+Example: [projects/123456789012/locations/global/workloadIdentityPools/workers/providers/cloudflare]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?audience:string ->
+    name:string ->
+    service_account:string ->
+    target_url:string ->
+    workload_identity_provider:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token. *)
+module Binding_kind_federated_credential_anthropic : sig
+  type t = {
+    audience : string option;
+        (** The [aud] claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+
+Example: [https://api.anthropic.com]. *)
+    federation_rule_id : string;
+        (** The federation rule to exchange tokens under, starting with [fdrl_].
+
+Example: [fdrl_01AbCdEfGh]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    organization_id : string;
+        (** The Anthropic organization's UUID, in lowercase.
+
+Example: [6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d]. *)
+    provider : string;
+        (** The provider the binding exchanges credentials with.
+
+Always ["anthropic"]: [make] sets it. *)
+    service_account_id : string option;
+        (** The service account the rule targets, starting with [svac_].
+
+Example: [svac_01AbCdEfGh]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["federated_credential"]: [make] sets it. *)
+    workspace_id : string option;
+        (** The workspace to get credentials for, starting with [wrkspc_]. Required when the rule covers several workspaces.
+
+Example: [wrkspc_01AbCdEfGh]. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?audience:string ->
+    federation_rule_id:string ->
+    name:string ->
+    organization_id:string ->
+    ?service_account_id:string ->
+    ?workspace_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token. *)
+module Binding_kind_federated_credential_openai : sig
+  type t = {
+    audience : string option;
+        (** The [aud] claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+
+Example: [https://api.openai.com/v1]. *)
+    identity_provider_id : string;
+        (** The OpenAI workload identity provider that trusts the Worker's issuer.
+
+Example: [idp_abc123]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    provider : string;
+        (** The provider the binding exchanges credentials with.
+
+Always ["openai"]: [make] sets it. *)
+    service_account_id : string;
+        (** The OpenAI service account to get credentials for.
+
+Example: [svcacct_abc123]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["federated_credential"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?audience:string ->
+    identity_provider_id:string ->
+    name:string ->
+    service_account_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token. *)
+module Binding_kind_federated_credential_azure : sig
+  type t = {
+    audience : string option;
+        (** The [aud] claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+
+Example: [api://AzureADTokenExchange]. *)
+    client_id : string;
+        (** The application (client) ID of the app registration, a GUID.
+
+Example: [11111111-1111-1111-1111-111111111111]. *)
+    name : string;
+        (** A JavaScript variable name for the binding.
+
+Example: [myBinding]. *)
+    provider : string;
+        (** The provider the binding exchanges credentials with.
+
+Always ["azure"]: [make] sets it. *)
+    tenant_id : string;
+        (** The directory (tenant) ID of the Microsoft Entra tenant, a GUID.
+
+Example: [00000000-0000-0000-0000-000000000000]. *)
+    type_ : string;
+        (** The kind of resource that the binding provides.
+
+Always ["federated_credential"]: [make] sets it. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?audience:string ->
+    client_id:string ->
+    name:string ->
+    tenant_id:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** A binding to allow the Worker to communicate with resources. *)
+module Binding_item : sig
+  type t =
+    | Binding_kind_ai of Binding_kind_ai.t
+    | Binding_kind_ai_search of Binding_kind_ai_search.t
+    | Binding_kind_ai_search_namespace of Binding_kind_ai_search_namespace.t
+    | Binding_kind_messaging of Binding_kind_messaging.t
+    | Binding_kind_analytics_engine of Binding_kind_analytics_engine.t
+    | Binding_kind_artifacts of Binding_kind_artifacts.t
+    | Binding_kind_assets of Binding_kind_assets.t
+    | Binding_kind_browser of Binding_kind_browser.t
+    | Binding_kind_d1 of Binding_kind_d1.t
+    | Binding_kind_data_blob of Binding_kind_data_blob.t
+    | Binding_kind_dispatch_namespace of Binding_kind_dispatch_namespace.t
+    | Binding_kind_durable_object_namespace of
+        Binding_kind_durable_object_namespace.t
+    | Binding_kind_hyperdrive of Binding_kind_hyperdrive.t
+    | Binding_kind_inherit of Binding_kind_inherit.t
+    | Binding_kind_images of Binding_kind_images.t
+    | Binding_kind_json of Binding_kind_json.t
+    | Binding_kind_kv_namespace of Binding_kind_kv_namespace.t
+    | Binding_kind_media of Binding_kind_media.t
+    | Binding_kind_mtls_certificate of Binding_kind_mtls_certificate.t
+    | Binding_kind_plain_text of Binding_kind_plain_text.t
+    | Binding_kind_pipelines of Binding_kind_pipelines.t
+    | Binding_kind_k2 of Binding_kind_k2.t
+        (** A K2 stream binding. Available only to accounts enabled for K2. *)
+    | Binding_kind_queue of Binding_kind_queue.t
+    | Binding_kind_ratelimit of Binding_kind_ratelimit.t
+    | Binding_kind_r2_bucket of Binding_kind_r2_bucket.t
+    | Binding_kind_secret_text of Binding_kind_secret_text.t
+    | Binding_kind_send_email of Binding_kind_send_email.t
+    | Binding_kind_service of Binding_kind_service.t
+    | Binding_kind_text_blob of Binding_kind_text_blob.t
+    | Binding_kind_vectorize of Binding_kind_vectorize.t
+    | Binding_kind_version_metadata of Binding_kind_version_metadata.t
+    | Binding_kind_secrets_store_secret of Binding_kind_secrets_store_secret.t
+    | Binding_kind_flagship of Binding_kind_flagship.t
+    | Binding_kind_secret_key of Binding_kind_secret_key.t
+    | Binding_kind_workflow of Binding_kind_workflow.t
+    | Binding_kind_wasm_module of Binding_kind_wasm_module.t
+    | Binding_kind_vpc_service of Binding_kind_vpc_service.t
+    | Binding_kind_vpc_network of Binding_kind_vpc_network.t
+    | Binding_kind_worker_loader of Binding_kind_worker_loader.t
+    | Binding_kind_oidc_token of Binding_kind_oidc_token.t
+        (** Issues short-lived OpenID Connect tokens for the Worker's own identity, for one audience, through the binding's [getToken()] method. *)
+    | Binding_kind_federated_credential_aws of
+        Binding_kind_federated_credential_aws.t
+        (** Assumes an AWS IAM role and signs the Worker's requests to AWS with SigV4. *)
+    | Binding_kind_federated_credential_gcp_access_token of
+        Binding_kind_federated_credential_gcp_access_token.t
+        (** Sends the Worker's requests to Google APIs with an access token. Without [service_account], the binding uses the federated token directly, as the workload identity pool principal. With [service_account], it impersonates that service account; with [subject] too, it acts as that Google Workspace user through domain-wide delegation. *)
+    | Binding_kind_federated_credential_gcp_cloud_run of
+        Binding_kind_federated_credential_gcp_cloud_run.t
+        (** Sends a service account's ID token, with the service's URL as its audience, to one Cloud Run service, and to no other host. *)
+    | Binding_kind_federated_credential_anthropic of
+        Binding_kind_federated_credential_anthropic.t
+        (** Exchanges the Worker's identity under an Anthropic federation rule and sends the Worker's requests to the Claude API with an access token. *)
+    | Binding_kind_federated_credential_openai of
+        Binding_kind_federated_credential_openai.t
+        (** Exchanges the Worker's identity at an OpenAI workload identity provider and sends the Worker's requests to the OpenAI API with an access token. *)
+    | Binding_kind_federated_credential_azure of
+        Binding_kind_federated_credential_azure.t
+        (** Exchanges the Worker's identity at Microsoft Entra ID, as a federated identity credential of an app registration, and sends the Worker's requests to Azure and Microsoft Graph with an access token. *)
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
 end
 
 (** Global CacheW configuration for the Worker. When caching is on, the platform provisions a [cloudflare.app] zone for the Worker. A [type: worker] entry in the [exports] map can override this value for a single entrypoint. *)
@@ -2193,7 +2672,7 @@ Example: [[{"name":"MY_ENV_VAR","text":"my_data","type":"plain_text"}]]. *)
     compatibility_date : string option;
         (** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
 
-Example: [2021-01-01T00:00:00Z]. *)
+Example: [2021-01-01]. *)
     compatibility_flags : string list option;
         (** Enables or disables specific Workers runtime features, such as upcoming features or changes outside the [compatibility_date].
 
@@ -2337,7 +2816,7 @@ Example: [[{"name":"MY_ENV_VAR","text":"my_data","type":"plain_text"}]]. *)
     compatibility_date : string option;
         (** Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
 
-Example: [2021-01-01T00:00:00Z]. *)
+Example: [2021-01-01]. *)
     compatibility_flags : string list option;
         (** Enables or disables specific Workers runtime features, such as upcoming features or changes outside the [compatibility_date].
 

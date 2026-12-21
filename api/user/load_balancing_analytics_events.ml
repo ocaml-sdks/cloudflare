@@ -74,13 +74,15 @@ module Analytics = struct
   let make ?id ?origins ?pool ?timestamp () = { id; origins; pool; timestamp }
 end
 
-let list ?until ?pool_name ?origin_healthy ?pool_id ?since ?origin_name
-    ?pool_healthy () =
+let list ?page ?per_page ?until ?pool_name ?origin_healthy ?pool_id ?since
+    ?origin_name ?pool_healthy () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:(Stdlib.String.concat "" [ "/user/load_balancing_analytics/events" ])
     ~query:
       (Stdlib.List.concat
          [
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
            Cloudflare_runtime.Query.opt "until"
              Openapi_runtime.date_time_to_string until;
            Cloudflare_runtime.Query.opt "pool_name" Stdlib.Fun.id pool_name;
@@ -97,7 +99,7 @@ let list ?until ?pool_name ?origin_healthy ?pool_id ?since ?origin_name
       {
         Cloudflare_runtime.default_paging with
         cursor_param = Stdlib.Option.None;
-        page_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }
     ~response:

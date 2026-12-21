@@ -73,6 +73,8 @@ module Integration_v2_list_item : sig
     application : string option Cloudflare_runtime.String_map.t;
     auth_method : Integration_v2_list_item_auth_method.t option;
         (** The integration's authentication method. *)
+    can_remediate : bool;
+        (** Whether the integration has auto remediation enabled, so a user can remediate findings. *)
     config : Integration_config.t;
         (** Vendor-specific integration configuration. *)
     created : Ptime.t option;  (** When the integration was created. *)
@@ -90,6 +92,7 @@ module Integration_v2_list_item : sig
   val make :
     ?application:string option Cloudflare_runtime.String_map.t ->
     ?auth_method:Integration_v2_list_item_auth_method.t ->
+    ?can_remediate:bool ->
     config:Integration_config.t ->
     ?created:Ptime.t ->
     ?id:string ->
@@ -300,6 +303,8 @@ module Integration_v2_detail : sig
         (** The integration's authentication method. *)
     authorization_link : Integration_v2_detail_authorization_link.t option;
         (** Authorization link for the integration. *)
+    can_remediate : bool;
+        (** Whether the integration has auto remediation enabled, so a user can remediate findings. *)
     config : Integration_config.t;
         (** Vendor-specific integration configuration. *)
     created : Ptime.t option;  (** When the integration was created. *)
@@ -325,6 +330,7 @@ module Integration_v2_detail : sig
     ?application:string option Cloudflare_runtime.String_map.t ->
     ?auth_method:string Cloudflare_runtime.String_map.t ->
     ?authorization_link:Integration_v2_detail_authorization_link.t ->
+    ?can_remediate:bool ->
     config:Integration_config.t ->
     ?created:Ptime.t ->
     ?credentials_expiry:Ptime.t ->
@@ -545,3 +551,7 @@ Resumes a paused integration, restarting crawlers.
 @param account_id Cloudflare account identifier.
 
 @param id Integration ID. *)
+
+(** {1 Subgroups} *)
+
+module Oauth_apps = Casb_integrations_oauth_apps

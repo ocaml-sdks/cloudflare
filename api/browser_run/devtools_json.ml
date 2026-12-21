@@ -66,7 +66,8 @@ module Get_response_item = struct
     }
 end
 
-let get ~account_id ~session_id ?live_view_url_expires_in_ms () =
+let get_browser_rendering_deprecated ~account_id ~session_id
+    ?live_view_url_expires_in_ms () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -74,6 +75,26 @@ let get ~account_id ~session_id ?live_view_url_expires_in_ms () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/browser-rendering/devtools/browser/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
+           "/json";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "liveViewUrlExpiresInMs"
+             Cloudflare_runtime.Query.float live_view_url_expires_in_ms;
+         ])
+    ~response:(Cloudflare_runtime.Json (Jsont.list Get_response_item.jsont))
+    ()
+
+let get ~account_id ~session_id ?live_view_url_expires_in_ms () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/browser-run/devtools/browser/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id session_id);
            "/json";
          ])

@@ -681,7 +681,7 @@ Retrieves the distribution of DNS queries by the specified dimension.
 
 {b Request:} [GET /radar/dns/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -762,7 +762,7 @@ Retrieves normalized query volume to the 1.1.1.1 DNS resolver over time.
 
 {b Request:} [GET /radar/dns/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -844,7 +844,7 @@ Retrieves the distribution of DNS queries grouped by dimension over time.
 
 {b Request:} [GET /radar/dns/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

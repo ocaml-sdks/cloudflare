@@ -548,7 +548,7 @@ Retrieves a list of origins with their regions.
 
 {b Request:} [GET /radar/origins]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -577,7 +577,7 @@ Retrieves an aggregated summary of origin metrics grouped by the specified dimen
 
 {b Request:} [GET /radar/origins/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -619,7 +619,7 @@ Retrieves the time series of origin metrics for the specified origin.
 
 {b Request:} [GET /radar/origins/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -662,7 +662,7 @@ Retrieves the distribution of origin metrics grouped by the specified dimension 
 
 {b Request:} [GET /radar/origins/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -701,7 +701,7 @@ Retrieves the requested origin information with its regions.
 
 {b Request:} [GET /radar/origins/{slug}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

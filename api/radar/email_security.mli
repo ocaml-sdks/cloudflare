@@ -422,7 +422,7 @@ Retrieves the distribution of email security metrics by the specified dimension.
 
 {b Request:} [GET /radar/email/security/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -472,7 +472,7 @@ Retrieves the distribution of email security metrics grouped by dimension over t
 
 {b Request:} [GET /radar/email/security/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

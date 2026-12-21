@@ -272,7 +272,7 @@ Retrieves the latest Internet traffic anomalies, which are signals that might in
 
 {b Request:} [GET /radar/traffic_anomalies]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -306,7 +306,7 @@ Retrieves a single Internet traffic anomaly by UUID.
 
 {b Request:} [GET /radar/traffic_anomalies/{uuid}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

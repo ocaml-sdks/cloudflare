@@ -622,6 +622,13 @@ let origin_tls_handshake_duration_ms :
     Filter.column =
   Filter.column "originTlsHandshakeDurationMs" Jsont.int
 
+let origin_tls_key_exchange_group :
+    ( string,
+      Filter.text,
+      [ `ZoneHttpRequestsAdaptiveGroupsFilter_InputObject ] )
+    Filter.column =
+  Filter.column "originTlsKeyExchangeGroup" Jsont.string
+
 let pay_per_crawl_status :
     ( string,
       Filter.text,

@@ -304,7 +304,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [my-worker-script]. *)
     tags : string Cloudflare_runtime.String_map.t;
-        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+        (** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
 
 Example: [{"environment":"production","team":"engineering"}]. *)
     tags_updated_at : Ptime.t option;
@@ -415,7 +415,7 @@ Always ["worker_version"]: [make] sets it. *)
 
 Example: [3f72a691-44b3-4c11-8642-c18a88ddaa5e]. *)
     tags : string Cloudflare_runtime.String_map.t option;
-        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+        (** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
 
 Example: [{"environment":"production","team":"engineering"}]. *)
   }
@@ -494,7 +494,7 @@ Example: [023e105f4ecef8ad9ca31a8372d0c353]. *)
 
 Example: [worker]. *)
     tags : string Cloudflare_runtime.String_map.t option;
-        (** Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+        (** Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
 
 Example: [{"environment":"production","team":"engineering"}]. *)
   }

@@ -576,3 +576,7 @@ Download a file asset from R2 storage. Customer can only download from their own
 @param request_id RFI UUID
 
 @param asset_id Asset UUID *)
+
+(** {1 Subgroups} *)
+
+module Multipart = Requests_assets_multipart

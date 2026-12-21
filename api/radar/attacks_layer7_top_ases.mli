@@ -423,7 +423,7 @@ Retrieves the top origin autonomous systems of layer 7 attacks. Values are perce
 
 {b Request:} [GET /radar/attacks/layer7/top/ases/origin]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

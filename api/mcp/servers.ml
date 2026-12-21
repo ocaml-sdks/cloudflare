@@ -449,11 +449,52 @@ module Create_body_updated_tools_item = struct
     { alias; description; enabled; name }
 end
 
+module Create_body_xaa_mode = struct
+  type t = Automatic | Allow_unadvertised | Off | Other of string
+
+  let of_string = function
+    | "automatic" -> Automatic
+    | "allow_unadvertised" -> Allow_unadvertised
+    | "off" -> Off
+    | s -> Other s
+
+  let to_string = function
+    | Automatic -> "automatic"
+    | Allow_unadvertised -> "allow_unadvertised"
+    | Off -> "off"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_body_xaa_mode" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
+module Create_result_xaa_support = struct
+  type t = Unknown | Advertised | Not_advertised | Other of string
+
+  let of_string = function
+    | "unknown" -> Unknown
+    | "advertised" -> Advertised
+    | "not_advertised" -> Not_advertised
+    | s -> Other s
+
+  let to_string = function
+    | Unknown -> "unknown"
+    | Advertised -> "advertised"
+    | Not_advertised -> "not_advertised"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Create_result_xaa_support" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module List_result_item = struct
   type t = {
     auth_config_summary : Create_result_auth_config_summary.t option;
     auth_type : Create_body_auth_type.t;
     authentication_status : Create_result_authentication_status.t option;
+    automatic_xaa_enabled : bool option;
     created_at : Ptime.t option;
     created_by : string option;
     description : string option;
@@ -474,6 +515,9 @@ module List_result_item = struct
     tools : Jsont.json list;
     updated_prompts : Create_body_updated_tools_item.t list option;
     updated_tools : Create_body_updated_tools_item.t list option;
+    xaa_last_checked_at : Ptime.t option;
+    xaa_mode : Create_body_xaa_mode.t option;
+    xaa_support : Create_result_xaa_support.t option;
   }
 
   let jsont =
@@ -482,6 +526,7 @@ module List_result_item = struct
         auth_config_summary
         auth_type
         authentication_status
+        automatic_xaa_enabled
         created_at
         created_by
         description
@@ -502,11 +547,15 @@ module List_result_item = struct
         tools
         updated_prompts
         updated_tools
+        xaa_last_checked_at
+        xaa_mode
+        xaa_support
       ->
         {
           auth_config_summary;
           auth_type;
           authentication_status;
+          automatic_xaa_enabled;
           created_at;
           created_by;
           description;
@@ -527,6 +576,9 @@ module List_result_item = struct
           tools;
           updated_prompts;
           updated_tools;
+          xaa_last_checked_at;
+          xaa_mode;
+          xaa_support;
         })
     |> Jsont.Object.mem "auth_config_summary"
          (Jsont.option Create_result_auth_config_summary.jsont)
@@ -538,6 +590,9 @@ module List_result_item = struct
          (Jsont.option Create_result_authentication_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authentication_status)
+    |> Jsont.Object.mem "automatic_xaa_enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.automatic_xaa_enabled)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -606,18 +661,31 @@ module List_result_item = struct
          (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
+    |> Jsont.Object.mem "xaa_last_checked_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xaa_last_checked_at)
+    |> Jsont.Object.mem "xaa_mode" (Jsont.option Create_body_xaa_mode.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xaa_mode)
+    |> Jsont.Object.mem "xaa_support"
+         (Jsont.option Create_result_xaa_support.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xaa_support)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?auth_config_summary ~auth_type ?authentication_status ?created_at
-      ?created_by ?description ?error ?error_details ~hostname ~id
-      ?is_shared_oauth_callback_enabled ?last_successful_sync ?last_synced
-      ?modified_at ?modified_by ~name ?(prompts = []) ?registered_at
-      ?secure_web_gateway ?status ?(tools = []) ?updated_prompts ?updated_tools
-      () =
+  let make ?auth_config_summary ~auth_type ?authentication_status
+      ?automatic_xaa_enabled ?created_at ?created_by ?description ?error
+      ?error_details ~hostname ~id ?is_shared_oauth_callback_enabled
+      ?last_successful_sync ?last_synced ?modified_at ?modified_by ~name
+      ?(prompts = []) ?registered_at ?secure_web_gateway ?status ?(tools = [])
+      ?updated_prompts ?updated_tools ?xaa_last_checked_at ?xaa_mode
+      ?xaa_support () =
     {
       auth_config_summary;
       auth_type;
       authentication_status;
+      automatic_xaa_enabled;
       created_at;
       created_by;
       description;
@@ -638,6 +706,9 @@ module List_result_item = struct
       tools;
       updated_prompts;
       updated_tools;
+      xaa_last_checked_at;
+      xaa_mode;
+      xaa_support;
     }
 end
 
@@ -645,6 +716,7 @@ module Create_body = struct
   type t = {
     auth_credentials : string option;
     auth_type : Create_body_auth_type.t;
+    automatic_xaa_enabled : bool option;
     client_secret : string option;
     description : string option option;
     hostname : string;
@@ -654,6 +726,7 @@ module Create_body = struct
     secure_web_gateway : bool option;
     updated_prompts : Create_body_updated_tools_item.t list option;
     updated_tools : Create_body_updated_tools_item.t list option;
+    xaa_mode : Create_body_xaa_mode.t option;
   }
 
   let jsont =
@@ -661,6 +734,7 @@ module Create_body = struct
       (fun
         auth_credentials
         auth_type
+        automatic_xaa_enabled
         client_secret
         description
         hostname
@@ -670,10 +744,12 @@ module Create_body = struct
         secure_web_gateway
         updated_prompts
         updated_tools
+        xaa_mode
       ->
         {
           auth_credentials;
           auth_type;
+          automatic_xaa_enabled;
           client_secret;
           description;
           hostname;
@@ -683,12 +759,16 @@ module Create_body = struct
           secure_web_gateway;
           updated_prompts;
           updated_tools;
+          xaa_mode;
         })
     |> Jsont.Object.mem "auth_credentials" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auth_credentials)
     |> Jsont.Object.mem "auth_type" Create_body_auth_type.jsont
          ~enc:(fun (r : t) -> r.auth_type)
+    |> Jsont.Object.mem "automatic_xaa_enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.automatic_xaa_enabled)
     |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_secret)
@@ -716,14 +796,18 @@ module Create_body = struct
          (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
+    |> Jsont.Object.mem "xaa_mode" (Jsont.option Create_body_xaa_mode.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xaa_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?auth_credentials ~auth_type ?client_secret ?description ~hostname
-      ~id ?is_shared_oauth_callback_enabled ~name ?secure_web_gateway
-      ?updated_prompts ?updated_tools () =
+  let make ?auth_credentials ~auth_type ?automatic_xaa_enabled ?client_secret
+      ?description ~hostname ~id ?is_shared_oauth_callback_enabled ~name
+      ?secure_web_gateway ?updated_prompts ?updated_tools ?xaa_mode () =
     {
       auth_credentials;
       auth_type;
+      automatic_xaa_enabled;
       client_secret;
       description = Stdlib.Option.map Stdlib.Option.some description;
       hostname;
@@ -733,6 +817,7 @@ module Create_body = struct
       secure_web_gateway;
       updated_prompts;
       updated_tools;
+      xaa_mode;
     }
 end
 
@@ -741,6 +826,7 @@ module Create_result = struct
     auth_config_summary : Create_result_auth_config_summary.t option;
     auth_type : Create_body_auth_type.t;
     authentication_status : Create_result_authentication_status.t option;
+    automatic_xaa_enabled : bool option;
     created_at : Ptime.t option;
     created_by : string option;
     description : string option;
@@ -761,6 +847,9 @@ module Create_result = struct
     tools : Jsont.json list;
     updated_prompts : Create_body_updated_tools_item.t list option;
     updated_tools : Create_body_updated_tools_item.t list option;
+    xaa_last_checked_at : Ptime.t option;
+    xaa_mode : Create_body_xaa_mode.t option;
+    xaa_support : Create_result_xaa_support.t option;
   }
 
   let jsont =
@@ -769,6 +858,7 @@ module Create_result = struct
         auth_config_summary
         auth_type
         authentication_status
+        automatic_xaa_enabled
         created_at
         created_by
         description
@@ -789,11 +879,15 @@ module Create_result = struct
         tools
         updated_prompts
         updated_tools
+        xaa_last_checked_at
+        xaa_mode
+        xaa_support
       ->
         {
           auth_config_summary;
           auth_type;
           authentication_status;
+          automatic_xaa_enabled;
           created_at;
           created_by;
           description;
@@ -814,6 +908,9 @@ module Create_result = struct
           tools;
           updated_prompts;
           updated_tools;
+          xaa_last_checked_at;
+          xaa_mode;
+          xaa_support;
         })
     |> Jsont.Object.mem "auth_config_summary"
          (Jsont.option Create_result_auth_config_summary.jsont)
@@ -825,6 +922,9 @@ module Create_result = struct
          (Jsont.option Create_result_authentication_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.authentication_status)
+    |> Jsont.Object.mem "automatic_xaa_enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.automatic_xaa_enabled)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -893,18 +993,31 @@ module Create_result = struct
          (Jsont.option (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
+    |> Jsont.Object.mem "xaa_last_checked_at"
+         (Cloudflare_runtime.optional Openapi_runtime.date_time)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xaa_last_checked_at)
+    |> Jsont.Object.mem "xaa_mode" (Jsont.option Create_body_xaa_mode.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xaa_mode)
+    |> Jsont.Object.mem "xaa_support"
+         (Jsont.option Create_result_xaa_support.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xaa_support)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?auth_config_summary ~auth_type ?authentication_status ?created_at
-      ?created_by ?description ?error ?error_details ~hostname ~id
-      ?is_shared_oauth_callback_enabled ?last_successful_sync ?last_synced
-      ?modified_at ?modified_by ~name ?(prompts = []) ?registered_at
-      ?secure_web_gateway ?status ?(tools = []) ?updated_prompts ?updated_tools
-      () =
+  let make ?auth_config_summary ~auth_type ?authentication_status
+      ?automatic_xaa_enabled ?created_at ?created_by ?description ?error
+      ?error_details ~hostname ~id ?is_shared_oauth_callback_enabled
+      ?last_successful_sync ?last_synced ?modified_at ?modified_by ~name
+      ?(prompts = []) ?registered_at ?secure_web_gateway ?status ?(tools = [])
+      ?updated_prompts ?updated_tools ?xaa_last_checked_at ?xaa_mode
+      ?xaa_support () =
     {
       auth_config_summary;
       auth_type;
       authentication_status;
+      automatic_xaa_enabled;
       created_at;
       created_by;
       description;
@@ -925,6 +1038,9 @@ module Create_result = struct
       tools;
       updated_prompts;
       updated_tools;
+      xaa_last_checked_at;
+      xaa_mode;
+      xaa_support;
     }
 end
 
@@ -933,6 +1049,7 @@ module Read_result = Create_result
 module Update_body = struct
   type t = {
     auth_credentials : string option;
+    automatic_xaa_enabled : bool option;
     client_secret : string option;
     description : string option option;
     is_shared_oauth_callback_enabled : bool option;
@@ -940,12 +1057,14 @@ module Update_body = struct
     secure_web_gateway : bool option;
     updated_prompts : Create_body_updated_tools_item.t list option option;
     updated_tools : Create_body_updated_tools_item.t list option option;
+    xaa_mode : Create_body_xaa_mode.t option;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Update_body"
       (fun
         auth_credentials
+        automatic_xaa_enabled
         client_secret
         description
         is_shared_oauth_callback_enabled
@@ -953,9 +1072,11 @@ module Update_body = struct
         secure_web_gateway
         updated_prompts
         updated_tools
+        xaa_mode
       ->
         {
           auth_credentials;
+          automatic_xaa_enabled;
           client_secret;
           description;
           is_shared_oauth_callback_enabled;
@@ -963,10 +1084,14 @@ module Update_body = struct
           secure_web_gateway;
           updated_prompts;
           updated_tools;
+          xaa_mode;
         })
     |> Jsont.Object.mem "auth_credentials" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.auth_credentials)
+    |> Jsont.Object.mem "automatic_xaa_enabled" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.automatic_xaa_enabled)
     |> Jsont.Object.mem "client_secret" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.client_secret)
@@ -993,13 +1118,17 @@ module Update_body = struct
             (Jsont.list Create_body_updated_tools_item.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.updated_tools)
+    |> Jsont.Object.mem "xaa_mode" (Jsont.option Create_body_xaa_mode.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.xaa_mode)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?auth_credentials ?client_secret ?description
+  let make ?auth_credentials ?automatic_xaa_enabled ?client_secret ?description
       ?is_shared_oauth_callback_enabled ?name ?secure_web_gateway
-      ?updated_prompts ?updated_tools () =
+      ?updated_prompts ?updated_tools ?xaa_mode () =
     {
       auth_credentials;
+      automatic_xaa_enabled;
       client_secret;
       description = Stdlib.Option.map Stdlib.Option.some description;
       is_shared_oauth_callback_enabled;
@@ -1007,6 +1136,7 @@ module Update_body = struct
       secure_web_gateway;
       updated_prompts = Stdlib.Option.map Stdlib.Option.some updated_prompts;
       updated_tools = Stdlib.Option.map Stdlib.Option.some updated_tools;
+      xaa_mode;
     }
 end
 

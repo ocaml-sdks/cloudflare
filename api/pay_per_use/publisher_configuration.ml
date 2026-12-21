@@ -2,22 +2,94 @@
 
 [@@@warning "-30"]
 
+module Ppu_publisher_suggested_price = struct
+  type t = {
+    content_type : string;
+    description : string option;
+    price_usd_microcents : int64;
+    unit : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Ppu_publisher_suggested_price"
+      (fun content_type description price_usd_microcents unit ->
+        { content_type; description; price_usd_microcents; unit })
+    |> Jsont.Object.mem "content_type"
+         (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
+         ~enc:(fun (r : t) -> r.content_type)
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.description)
+    |> Jsont.Object.mem "price_usd_microcents"
+         (Cloudflare_runtime.lenient 0L Cloudflare_runtime.int64) ~dec_absent:0L
+         ~enc:(fun (r : t) -> r.price_usd_microcents)
+    |> Jsont.Object.mem "unit" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.unit)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~content_type ?description ~price_usd_microcents ~unit () =
+    { content_type; description; price_usd_microcents; unit }
+end
+
 module Ppu_publisher_configuration = struct
-  type t = { display_name : string; enabled : bool; id : string }
+  type t = {
+    description : string option;
+    display_name : string;
+    domains : string list;
+    enabled : bool;
+    id : string;
+    labels : string list;
+    suggested_prices : Ppu_publisher_suggested_price.t list;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Ppu_publisher_configuration"
-      (fun display_name enabled id -> { display_name; enabled; id })
+      (fun
+        description display_name domains enabled id labels suggested_prices ->
+        {
+          description;
+          display_name;
+          domains;
+          enabled;
+          id;
+          labels;
+          suggested_prices;
+        })
+    |> Jsont.Object.mem "description" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.description)
     |> Jsont.Object.mem "display_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.display_name)
+    |> Jsont.Object.mem "domains"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.domains)
     |> Jsont.Object.mem "enabled" (Cloudflare_runtime.lenient false Jsont.bool)
          ~dec_absent:false ~enc:(fun (r : t) -> r.enabled)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "labels"
+         (Cloudflare_runtime.lenient [] (Jsont.list Jsont.string))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.labels)
+    |> Jsont.Object.mem "suggested_prices"
+         (Cloudflare_runtime.lenient []
+            (Jsont.list Ppu_publisher_suggested_price.jsont))
+         ~dec_absent:[]
+         ~enc:(fun (r : t) -> r.suggested_prices)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~display_name ~enabled ~id () = { display_name; enabled; id }
+  let make ?description ~display_name ~domains ~enabled ~id ~labels
+      ~suggested_prices () =
+    {
+      description;
+      display_name;
+      domains;
+      enabled;
+      id;
+      labels;
+      suggested_prices;
+    }
 end
 
 let get ~account_id () =

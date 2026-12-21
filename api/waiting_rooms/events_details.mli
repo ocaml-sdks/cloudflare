@@ -17,11 +17,11 @@ Example: [Production event - DO NOT MODIFY]. *)
     event_end_time : string option;
         (** An ISO 8601 timestamp that marks the end of the event.
 
-Example: [2021-09-28T17:00:00Z]. *)
+Example: [2021-09-28T17:00:00.000Z]. *)
     event_start_time : string option;
         (** An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before [event_end_time].
 
-Example: [2021-09-28T15:30:00Z]. *)
+Example: [2021-09-28T15:30:00.000Z]. *)
     id : string option;  (** Example: [25756b2dfe6e378a06b033b670413757]. *)
     modified_on : Ptime.t option;  (** Example: [2014-01-01T05:20:00.12345Z]. *)
     name : string option;
@@ -32,7 +32,7 @@ Example: [production_webinar_event]. *)
     prequeue_start_time : string option;
         (** An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before [event_start_time].
 
-Example: [2021-09-28T15:00:00Z]. *)
+Example: [2021-09-28T15:00:00.000Z]. *)
     queueing_method : string option;  (** Example: [random]. *)
     session_duration : int option;
     shuffle_at_event_start : bool option;

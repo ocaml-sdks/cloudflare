@@ -80,6 +80,7 @@ module Integration_v2_list_item = struct
   type t = {
     application : string option Cloudflare_runtime.String_map.t;
     auth_method : Integration_v2_list_item_auth_method.t option;
+    can_remediate : bool;
     config : Integration_config.t;
     created : Ptime.t option;
     id : string;
@@ -95,6 +96,7 @@ module Integration_v2_list_item = struct
       (fun
         application
         auth_method
+        can_remediate
         config
         created
         id
@@ -107,6 +109,7 @@ module Integration_v2_list_item = struct
         {
           application;
           auth_method;
+          can_remediate;
           config;
           created;
           id;
@@ -124,6 +127,9 @@ module Integration_v2_list_item = struct
     |> Jsont.Object.mem "auth_method"
          (Jsont.option Integration_v2_list_item_auth_method.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) -> r.auth_method)
+    |> Jsont.Object.mem "can_remediate"
+         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.can_remediate)
     |> Jsont.Object.mem "config" Integration_config.jsont ~enc:(fun (r : t) ->
         r.config)
     |> Jsont.Object.mem "created"
@@ -150,11 +156,12 @@ module Integration_v2_list_item = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(application = Cloudflare_runtime.String_map.empty) ?auth_method
-      ~config ?created ?(id = "") ?(is_paused = false) ?(name = "") ~status
-      ?updated ?(use_cases = []) () =
+      ?(can_remediate = false) ~config ?created ?(id = "") ?(is_paused = false)
+      ?(name = "") ~status ?updated ?(use_cases = []) () =
     {
       application;
       auth_method;
+      can_remediate;
       config;
       created;
       id;
@@ -390,6 +397,7 @@ module Integration_v2_detail = struct
     application : string option Cloudflare_runtime.String_map.t;
     auth_method : string Cloudflare_runtime.String_map.t option;
     authorization_link : Integration_v2_detail_authorization_link.t option;
+    can_remediate : bool;
     config : Integration_config.t;
     created : Ptime.t option;
     credentials_expiry : Ptime.t option;
@@ -410,6 +418,7 @@ module Integration_v2_detail = struct
         application
         auth_method
         authorization_link
+        can_remediate
         config
         created
         credentials_expiry
@@ -427,6 +436,7 @@ module Integration_v2_detail = struct
           application;
           auth_method;
           authorization_link;
+          can_remediate;
           config;
           created;
           credentials_expiry;
@@ -453,6 +463,9 @@ module Integration_v2_detail = struct
          (Jsont.option Integration_v2_detail_authorization_link.jsont)
          ~dec_absent:Stdlib.Option.None ~enc:(fun (r : t) ->
            r.authorization_link)
+    |> Jsont.Object.mem "can_remediate"
+         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.can_remediate)
     |> Jsont.Object.mem "config" Integration_config.jsont ~enc:(fun (r : t) ->
         r.config)
     |> Jsont.Object.mem "created"
@@ -495,14 +508,15 @@ module Integration_v2_detail = struct
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
   let make ?(application = Cloudflare_runtime.String_map.empty) ?auth_method
-      ?authorization_link ~config ?created ?credentials_expiry
-      ?(dlp_profiles = []) ?(health_details = []) ?(id = "")
+      ?authorization_link ?(can_remediate = false) ~config ?created
+      ?credentials_expiry ?(dlp_profiles = []) ?(health_details = []) ?(id = "")
       ?(is_paused = false) ?last_hydrated ?(name = "") ~status ?updated
       ?(use_cases = []) () =
     {
       application;
       auth_method;
       authorization_link;
+      can_remediate;
       config;
       created;
       credentials_expiry;
@@ -725,3 +739,7 @@ let resume ~account_id ~id () =
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Integration_v2_detail.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Oauth_apps = Casb_integrations_oauth_apps

@@ -5,7 +5,7 @@
 (** {1 Types} *)
 
 (** Connection guardrails. Use [{ mode: 'readonly' }] to generate a view-only link. *)
-module Create_body_guardrails : sig
+module Create_browser_rendering_deprecated_body_guardrails : sig
   type t = { mode : string  (** Always ["readonly"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
@@ -16,7 +16,7 @@ module Create_body_guardrails : sig
 end
 
 (** UI mode: 'devtools' (Chrome DevTools), 'tab' (single tab view), 'full' (multi-tab browser) *)
-module Create_body_mode : sig
+module Create_browser_rendering_deprecated_body_mode : sig
   type t =
     | Devtools
     | Tab
@@ -33,14 +33,14 @@ module Create_body_mode : sig
   (** JSON codec. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
+(** Request body of {!val-create_browser_rendering_deprecated}. *)
+module Create_browser_rendering_deprecated_body : sig
   type t = {
     expires_in_ms : float option;
         (** How long the live view URLs remain valid, in milliseconds. Default: 5 minutes. Max: 60 minutes. *)
-    guardrails : Create_body_guardrails.t option;
+    guardrails : Create_browser_rendering_deprecated_body_guardrails.t option;
         (** Connection guardrails. Use [{ mode: 'readonly' }] to generate a view-only link. *)
-    mode : Create_body_mode.t option;
+    mode : Create_browser_rendering_deprecated_body_mode.t option;
         (** UI mode: 'devtools' (Chrome DevTools), 'tab' (single tab view), 'full' (multi-tab browser) *)
     target_id : string option;
         (** Target ID (page) to connect to. If omitted, auto-resolves to the first active page. *)
@@ -51,8 +51,8 @@ module Create_body : sig
 
   val make :
     ?expires_in_ms:float ->
-    ?guardrails:Create_body_guardrails.t ->
-    ?mode:Create_body_mode.t ->
+    ?guardrails:Create_browser_rendering_deprecated_body_guardrails.t ->
+    ?mode:Create_browser_rendering_deprecated_body_mode.t ->
     ?target_id:string ->
     unit ->
     t
@@ -60,7 +60,7 @@ module Create_body : sig
 end
 
 (** Connection guardrails applied to this link *)
-module Create_response_options_guardrails : sig
+module Create_browser_rendering_deprecated_response_options_guardrails : sig
   type t = { mode : string  (** Always ["readonly"]: [make] sets it. *) }
 
   val jsont : t Jsont.t
@@ -71,7 +71,7 @@ module Create_response_options_guardrails : sig
 end
 
 (** UI mode for the live view *)
-module Create_response_options_mode : sig
+module Create_browser_rendering_deprecated_response_options_mode : sig
   type t =
     | Devtools
     | Tab
@@ -88,32 +88,35 @@ module Create_response_options_mode : sig
   (** JSON codec. *)
 end
 
-(** Type of the [options] member of {!Create_response.t}. *)
-module Create_response_options : sig
+(** Type of the [options] member of {!Create_browser_rendering_deprecated_response.t}. *)
+module Create_browser_rendering_deprecated_response_options : sig
   type t = {
-    guardrails : Create_response_options_guardrails.t option;
+    guardrails :
+      Create_browser_rendering_deprecated_response_options_guardrails.t option;
         (** Connection guardrails applied to this link *)
-    mode : Create_response_options_mode.t;  (** UI mode for the live view *)
+    mode : Create_browser_rendering_deprecated_response_options_mode.t;
+        (** UI mode for the live view *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?guardrails:Create_response_options_guardrails.t ->
-    mode:Create_response_options_mode.t ->
+    ?guardrails:
+      Create_browser_rendering_deprecated_response_options_guardrails.t ->
+    mode:Create_browser_rendering_deprecated_response_options_mode.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
-module Create_response : sig
+(** Response of {!val-create_browser_rendering_deprecated}. *)
+module Create_browser_rendering_deprecated_response : sig
   type t = {
     devtools_frontend_url : string;
         (** URL to open the live view in a browser *)
     id : string;  (** Target ID *)
-    options : Create_response_options.t;
+    options : Create_browser_rendering_deprecated_response_options.t;
     web_socket_debugger_url : string;  (** WebSocket URL for CDP connection *)
   }
 
@@ -123,16 +126,42 @@ module Create_response : sig
   val make :
     devtools_frontend_url:string ->
     id:string ->
-    options:Create_response_options.t ->
+    options:Create_browser_rendering_deprecated_response_options.t ->
     web_socket_debugger_url:string ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
+module Create_body = Create_browser_rendering_deprecated_body
+(** Request body of {!val-create}. *)
+
+module Create_response = Create_browser_rendering_deprecated_response
+(** Response of {!val-create}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val create_browser_rendering_deprecated :
+  account_id:string ->
+  session_id:string ->
+  body:Create_browser_rendering_deprecated_body.t ->
+  unit ->
+  Create_browser_rendering_deprecated_response.t Cloudflare_runtime.op
+(** Mint live view URLs for a browser session.
+
+Generates time-limited URLs to view a remote browser session. Set [guardrails: { mode: 'readonly' }] to create a view-only link.
+
+{b Request:} [POST /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/live_view]
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param session_id Browser session ID *)
 
 val create :
   account_id:string ->
@@ -144,7 +173,7 @@ val create :
 
 Generates time-limited URLs to view a remote browser session. Set [guardrails: { mode: 'readonly' }] to create a view-only link.
 
-{b Request:} [POST /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/live_view]
+{b Request:} [POST /accounts/{account_id}/browser-run/devtools/browser/{session_id}/live_view]
 
 {b Plans:} business, enterprise, free, pro.
 

@@ -387,7 +387,7 @@ Retrieves the top autonomous systems by bandwidth, latency, jitter, or packet lo
 
 {b Request:} [GET /radar/quality/speed/top/ases]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -427,7 +427,7 @@ Retrieves the top locations by bandwidth, latency, jitter, or packet loss, from 
 
 {b Request:} [GET /radar/quality/speed/top/locations]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

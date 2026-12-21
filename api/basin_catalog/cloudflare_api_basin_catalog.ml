@@ -20,6 +20,24 @@ module Credential_status = struct
       Jsont.string
 end
 
+module Catalog_jurisdiction = struct
+  type t = Default | Fedramp | Other of string
+
+  let of_string = function
+    | "default" -> Default
+    | "fedramp" -> Fedramp
+    | s -> Other s
+
+  let to_string = function
+    | Default -> "default"
+    | Fedramp -> "fedramp"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Catalog_jurisdiction" ~dec:of_string ~enc:to_string
+      Jsont.string
+end
+
 module Catalog_maintenance_state = struct
   type t = Enabled | Disabled | Other of string
 
@@ -154,7 +172,7 @@ module Catalog = struct
     catalog_uri : string option;
     credential_status : Credential_status.t option;
     id : string;
-    jurisdiction : string option;
+    jurisdiction : Catalog_jurisdiction.t option;
     maintenance_config : Catalog_maintenance_config.t option;
     name : string;
     status : Catalog_status.t;
@@ -193,7 +211,7 @@ module Catalog = struct
          ~enc:(fun (r : t) -> r.credential_status)
     |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
-    |> Jsont.Object.mem "jurisdiction" (Jsont.option Jsont.string)
+    |> Jsont.Object.mem "jurisdiction" (Jsont.option Catalog_jurisdiction.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.mem "maintenance_config"
@@ -247,18 +265,24 @@ module Catalog_credential_request = struct
 end
 
 module Catalog_activation_request = struct
-  type t = { credential : Catalog_credential_request.t option }
+  type t = {
+    credential : Catalog_credential_request.t option;
+    jurisdiction : Catalog_jurisdiction.t option;
+  }
 
   let jsont =
-    Jsont.Object.map ~kind:"Catalog_activation_request" (fun credential ->
-        { credential })
+    Jsont.Object.map ~kind:"Catalog_activation_request"
+      (fun credential jurisdiction -> { credential; jurisdiction })
     |> Jsont.Object.mem "credential"
          (Jsont.option Catalog_credential_request.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.credential)
+    |> Jsont.Object.mem "jurisdiction" (Jsont.option Catalog_jurisdiction.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.jurisdiction)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?credential () = { credential }
+  let make ?credential ?jurisdiction () = { credential; jurisdiction }
 end
 
 module Catalog_activation_response = struct

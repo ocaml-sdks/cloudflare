@@ -524,7 +524,7 @@ Retrieves Cloudforce One's published Zero Wire vulnerability briefings, latest u
 
 {b Request:} [GET /radar/zero_wire/briefings]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -547,7 +547,7 @@ Retrieves a published Zero Wire briefing: its risk, recommended steps, Cloudflar
 
 {b Request:} [GET /radar/zero_wire/briefings/{slug}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

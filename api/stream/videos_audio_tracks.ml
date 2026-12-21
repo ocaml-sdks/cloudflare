@@ -49,11 +49,11 @@ module Additional_audio = struct
   let make ?default ?label ?status ?uid () = { default; label; status; uid }
 end
 
-module List_result = struct
+module List_media_alias_result = struct
   type t = { audio : Additional_audio.t list option }
 
   let jsont =
-    Jsont.Object.map ~kind:"List_result" (fun audio -> { audio })
+    Jsont.Object.map ~kind:"List_media_alias_result" (fun audio -> { audio })
     |> Jsont.Object.mem "audio"
          (Jsont.option (Jsont.list Additional_audio.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -94,6 +94,76 @@ module Edit_audio_track = struct
 
   let make ?default ?label () = { default; label }
 end
+
+module List_result = List_media_alias_result
+
+let list_media_alias ~account_id ~identifier () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/audio";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont List_media_alias_result.jsont))
+    ()
+
+let copy_media_alias ~account_id ~identifier ~body () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/audio/copy";
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Copy_audio_track.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Additional_audio.jsont))
+    ()
+
+let edit_media_alias ~account_id ~identifier ~audio_identifier ~body () =
+  Cloudflare_runtime.make ~meth:`PATCH
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/audio/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id audio_identifier);
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Edit_audio_track.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Additional_audio.jsont))
+    ()
+
+let delete_media_alias ~account_id ~identifier ~audio_identifier () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/audio/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id audio_identifier);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
+    ()
 
 let list ~account_id ~identifier () =
   Cloudflare_runtime.make ~meth:`GET

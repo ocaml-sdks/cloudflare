@@ -360,6 +360,10 @@ let origin_tls_handshake_duration_ms :
     [ `ZoneHttpRequestsAdaptiveGroupsOrderBy ] Order.column =
   Order.column "originTlsHandshakeDurationMs"
 
+let origin_tls_key_exchange_group :
+    [ `ZoneHttpRequestsAdaptiveGroupsOrderBy ] Order.column =
+  Order.column "originTlsKeyExchangeGroup"
+
 let pay_per_crawl_status :
     [ `ZoneHttpRequestsAdaptiveGroupsOrderBy ] Order.column =
   Order.column "payPerCrawlStatus"

@@ -109,7 +109,7 @@ Retrieves the share of an AS’s observed paths carried by each direct upstream 
 
 {b Request:} [GET /radar/bgp/routes/upstreams/{asn}/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

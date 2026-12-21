@@ -45,6 +45,7 @@ module Dataset : sig
     | Workers_trace_events
     | Zaraz_events
     | Zero_trust_network_sessions
+    | Zero_trust_risk_events
     | Other of string
         (** A value that was not known when these bindings were generated. *)
 

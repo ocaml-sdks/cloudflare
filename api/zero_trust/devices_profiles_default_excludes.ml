@@ -98,7 +98,7 @@ module Split_tunnel_request = struct
     }
 end
 
-let get ~account_id () =
+let get ~account_id ?page ?per_page () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
       (Stdlib.String.concat ""
@@ -107,11 +107,17 @@ let get ~account_id () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/devices/policy/exclude";
          ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "page" Stdlib.string_of_int page;
+           Cloudflare_runtime.Query.opt "per_page" Stdlib.string_of_int per_page;
+         ])
     ~paging:
       {
         Cloudflare_runtime.default_paging with
         cursor_param = Stdlib.Option.None;
-        page_param = Stdlib.Option.None;
+        page_param = Stdlib.Option.Some "page";
         offset_param = Stdlib.Option.None;
       }
     ~response:

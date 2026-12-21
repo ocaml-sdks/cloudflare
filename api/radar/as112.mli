@@ -549,7 +549,7 @@ Retrieves the distribution of AS112 queries by the specified dimension.
 
 {b Request:} [GET /radar/as112/summary/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -597,7 +597,7 @@ Retrieves the AS112 DNS queries over time.
 
 {b Request:} [GET /radar/as112/timeseries]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -645,7 +645,7 @@ Retrieves the distribution of AS112 queries grouped by dimension over time.
 
 {b Request:} [GET /radar/as112/timeseries_groups/{dimension}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

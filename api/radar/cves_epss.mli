@@ -28,10 +28,9 @@ module Get_result_events_item : sig
         (** The share of scored CVEs whose score changed from the day before, 0 to 1; [SHIFT] only.
 
 Example: [0.5]. *)
-    date : string;
-        (** The day, [YYYY-MM-DD].
+    date : string;  (** The day, [YYYY-MM-DD].
 
-Example: [2025-03-17T00:00:00Z]. *)
+Example: [2025-03-17]. *)
     model : string option;
         (** The new model's version, as FIRST names it; [MODEL] only.
 
@@ -59,7 +58,7 @@ module Get_result_scores_item : sig
     date : string;
         (** The day the score and percentile took effect, [YYYY-MM-DD].
 
-Example: [2024-04-13T00:00:00Z]. *)
+Example: [2024-04-13]. *)
     percentile : float option;
         (** Share of scored CVEs with the same score or lower, 0 to 1, within 0.01 until the next point. [null] before FIRST published percentiles, or with a [null] score.
 
@@ -90,7 +89,7 @@ Example: [CVE-2024-3400]. *)
     until : string option;
         (** The last day the history covers, [YYYY-MM-DD]: FIRST's latest file applied in the range. [null] before the history starts.
 
-Example: [2026-11-26T00:00:00Z]. *)
+Example: [2026-11-26]. *)
   }
 
   val jsont : t Jsont.t
@@ -141,7 +140,7 @@ Retrieves FIRST's EPSS score and percentile for a CVE over time, since FIRST's h
 
 {b Request:} [GET /radar/cves/{cve_id}/epss]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

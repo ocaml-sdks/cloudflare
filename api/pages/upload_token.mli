@@ -29,7 +29,7 @@ val get :
   Pages_upload_token_response.t Cloudflare_runtime.op
 (** Get upload token.
 
-Get a short-lived JWT for Pages Direct Upload asset operations.
+Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate [POST /pages/assets/check-missing], [POST /pages/assets/upload], and [POST /pages/assets/upsert-hashes]. Use the same asset IDs in these requests and in the deployment [manifest].
 
 {b Request:} [GET /accounts/{account_id}/pages/projects/{project_name}/upload-token]
 

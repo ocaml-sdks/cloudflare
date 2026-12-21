@@ -270,6 +270,23 @@ Example: [["test.example.com/admin","test.anotherexample.com/staff"]].
   (** A {!type-t}, from its fields. *)
 end
 
+(** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account. *)
+module Assertion_alg : sig
+  type t =
+    | RS256
+    | Ml_dsa_44
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Type of the [allowed_methods] member of {!Cors_headers.t}. *)
 module Allowed_methods_item : sig
   type t =
@@ -1991,6 +2008,10 @@ Example: [true]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     cors_headers : Cors_headers.t option;
@@ -2088,6 +2109,7 @@ Example: [false]. *)
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?cors_headers:Cors_headers.t ->
     ?custom_deny_message:string ->
@@ -2627,6 +2649,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_pages : string list option;
@@ -2658,6 +2684,7 @@ Example: [Admin Site]. *)
     ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_pages:string list ->
     ?logo_url:string ->
@@ -2729,6 +2756,10 @@ Example: [true]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     cors_headers : Cors_headers.t option;
@@ -2826,6 +2857,7 @@ Example: [false]. *)
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?cors_headers:Cors_headers.t ->
     ?custom_deny_message:string ->
@@ -2916,6 +2948,10 @@ Example: [true]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     cors_headers : Cors_headers.t option;
@@ -3013,6 +3049,7 @@ Example: [false]. *)
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?cors_headers:Cors_headers.t ->
     ?custom_deny_message:string ->
@@ -3150,6 +3187,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_url : string option;
@@ -3199,6 +3240,7 @@ Example: [true]. *)
     ?id:string ->
     ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
     ?custom_non_identity_deny_url:string ->
@@ -3264,6 +3306,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_url : string option;
@@ -3292,6 +3338,7 @@ Example: [24h]. *)
     ?id:string ->
     ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
     ?custom_non_identity_deny_url:string ->
@@ -3351,6 +3398,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_url : string option;
@@ -3379,6 +3430,7 @@ Example: [24h]. *)
     ?id:string ->
     ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
     ?custom_non_identity_deny_url:string ->
@@ -3438,6 +3490,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     updated_at : Ptime.t option;
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_url : string option;
@@ -3468,6 +3524,7 @@ Example: [24h]. *)
     ?id:string ->
     ?updated_at:Ptime.t ->
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
     ?custom_non_identity_deny_url:string ->
@@ -3529,6 +3586,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     domain : string option;
         (** The URL or domain of the bookmark.
 
@@ -3556,6 +3617,7 @@ Example: [Admin Site]. *)
     ?id:string ->
     ?updated_at:Ptime.t ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?domain:string ->
     ?logo_url:string ->
     ?name:string ->
@@ -3785,6 +3847,10 @@ Example: [737646a56ab1df6ec9bddc7e5ca84eaf3b0768850f3ffb5d74f1534911fe3893]. *)
 
 Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
     updated_at : Ptime.t option;
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     mfa_config : Infra_mfa_config.t option;
         (** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
     name : string option;
@@ -3808,6 +3874,7 @@ Example: [8h]. *)
     ?created_at:Ptime.t ->
     ?id:string ->
     ?updated_at:Ptime.t ->
+    ?assertion_alg:Assertion_alg.t ->
     ?mfa_config:Infra_mfa_config.t ->
     ?name:string ->
     ?session_duration:string ->
@@ -3886,6 +3953,10 @@ Example: [true]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     cors_headers : Cors_headers.t option;
@@ -3984,6 +4055,7 @@ Example: [false]. *)
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?cors_headers:Cors_headers.t ->
     ?custom_deny_message:string ->
@@ -4066,6 +4138,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 Example: [true]. *)
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_message : string option;
@@ -4122,6 +4198,7 @@ Example: [24h]. *)
     ?updated_at:Ptime.t ->
     ?allow_authenticate_via_warp:bool ->
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_message:string ->
     ?custom_deny_url:string ->
@@ -4193,6 +4270,10 @@ Example: [f174e90a-fafe-4643-bbbc-4a0ed4fc8415]. *)
 Example: [true]. *)
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_message : string option;
@@ -4253,6 +4334,7 @@ Example: [24h]. *)
     ?updated_at:Ptime.t ->
     ?allow_authenticate_via_warp:bool ->
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_message:string ->
     ?custom_deny_url:string ->
@@ -4513,6 +4595,10 @@ Example: [true]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     cors_headers : Cors_headers.t option;
@@ -4607,6 +4693,7 @@ Example: [false]. *)
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?cors_headers:Cors_headers.t ->
     ?custom_deny_message:string ->
@@ -4649,6 +4736,10 @@ module App_request_saa_s_application : sig
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_pages : string list option;
@@ -4677,6 +4768,7 @@ Example: [Admin Site]. *)
   val make :
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_pages:string list ->
     ?logo_url:string ->
@@ -4708,6 +4800,10 @@ Example: [true]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     cors_headers : Cors_headers.t option;
@@ -4802,6 +4898,7 @@ Example: [false]. *)
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?cors_headers:Cors_headers.t ->
     ?custom_deny_message:string ->
@@ -4852,6 +4949,10 @@ Example: [true]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     cors_headers : Cors_headers.t option;
@@ -4946,6 +5047,7 @@ Example: [false]. *)
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?cors_headers:Cors_headers.t ->
     ?custom_deny_message:string ->
@@ -4984,6 +5086,10 @@ module App_request_app_launcher_application : sig
   type t = {
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_url : string option;
@@ -5030,6 +5136,7 @@ Example: [true]. *)
 
   val make :
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
     ?custom_non_identity_deny_url:string ->
@@ -5055,6 +5162,10 @@ module App_request_device_enrollment_permissions_application : sig
   type t = {
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_url : string option;
@@ -5080,6 +5191,7 @@ Example: [24h]. *)
 
   val make :
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
     ?custom_non_identity_deny_url:string ->
@@ -5099,6 +5211,10 @@ module App_request_browser_isolation_permissions_application : sig
   type t = {
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_url : string option;
@@ -5124,6 +5240,7 @@ Example: [24h]. *)
 
   val make :
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
     ?custom_non_identity_deny_url:string ->
@@ -5143,6 +5260,10 @@ module App_request_gateway_identity_proxy_endpoint_application : sig
   type t = {
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_url : string option;
@@ -5170,6 +5291,7 @@ Example: [24h]. *)
 
   val make :
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_url:string ->
     ?custom_non_identity_deny_url:string ->
@@ -5191,6 +5313,10 @@ module App_request_bookmark_application : sig
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     domain : string option;
         (** The URL or domain of the bookmark.
 
@@ -5215,6 +5341,7 @@ Example: [Admin Site]. *)
 
   val make :
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?domain:string ->
     ?logo_url:string ->
     ?name:string ->
@@ -5273,6 +5400,10 @@ end
 (** Contains the targets secured by the application. *)
 module App_request_infrastructure_application : sig
   type t = {
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     mfa_config : Infra_mfa_config.t option;
         (** Configures multi-factor authentication (MFA) settings for infrastructure applications. *)
     name : string option;
@@ -5293,6 +5424,7 @@ Example: [8h]. *)
   (** JSON codec. *)
 
   val make :
+    ?assertion_alg:Assertion_alg.t ->
     ?mfa_config:Infra_mfa_config.t ->
     ?name:string ->
     ?session_duration:string ->
@@ -5322,6 +5454,10 @@ Example: [true]. *)
         (** Displays the application in the App Launcher.
 
 Example: [true]. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     cors_headers : Cors_headers.t option;
@@ -5417,6 +5553,7 @@ Example: [false]. *)
     ?allow_iframe:bool ->
     ?allowed_idps:string list ->
     ?app_launcher_visible:bool ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?cors_headers:Cors_headers.t ->
     ?custom_deny_message:string ->
@@ -5459,6 +5596,10 @@ module App_request_mcp_server_application : sig
 Example: [true]. *)
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_message : string option;
@@ -5512,6 +5653,7 @@ Example: [24h]. *)
   val make :
     ?allow_authenticate_via_warp:bool ->
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_message:string ->
     ?custom_deny_url:string ->
@@ -5543,6 +5685,10 @@ module App_request_mcp_server_portal_application : sig
 Example: [true]. *)
     allowed_idps : string list option;
         (** The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account. *)
+    assertion_alg : Assertion_alg.t option;
+        (** The algorithm Access uses to sign the JWT sent to the origin. Uses [RS256] when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+
+Example: [ML-DSA-44]. *)
     auto_redirect_to_identity : bool option;
         (** When set to [true], users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps. *)
     custom_deny_message : string option;
@@ -5600,6 +5746,7 @@ Example: [24h]. *)
   val make :
     ?allow_authenticate_via_warp:bool ->
     ?allowed_idps:string list ->
+    ?assertion_alg:Assertion_alg.t ->
     ?auto_redirect_to_identity:bool ->
     ?custom_deny_message:string ->
     ?custom_deny_url:string ->

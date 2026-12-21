@@ -138,7 +138,7 @@ Retrieves the paths an AS uses to reach the tier-1 clique, derived from RouteVie
 
 {b Request:} [GET /radar/bgp/routes/paths/{asn}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

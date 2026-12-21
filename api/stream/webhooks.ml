@@ -2,7 +2,7 @@
 
 [@@@warning "-30"]
 
-module Get_result = struct
+module Get_media_alias_result = struct
   type t = {
     modified : Ptime.t option;
     notification_url : string option;
@@ -11,7 +11,7 @@ module Get_result = struct
   }
 
   let jsont =
-    Jsont.Object.map ~kind:"Get_result"
+    Jsont.Object.map ~kind:"Get_media_alias_result"
       (fun modified notification_url notification_url_2 secret ->
         { modified; notification_url; notification_url_2; secret })
     |> Jsont.Object.mem "modified"
@@ -39,7 +39,52 @@ module Webhook_request = struct
   let jsont = Jsont.json
 end
 
-module Replace_result = Get_result
+module Replace_media_alias_result = Get_media_alias_result
+module Get_result = Get_media_alias_result
+module Replace_result = Get_media_alias_result
+
+let get_media_alias ~account_id () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/webhook";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Get_media_alias_result.jsont))
+    ()
+
+let replace_media_alias ~account_id ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/webhook";
+         ])
+    ~body:(Cloudflare_runtime.Json_body (Webhook_request.jsont, body))
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Replace_media_alias_result.jsont))
+    ()
+
+let delete_media_alias ~account_id () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/webhook";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
+    ()
 
 let get ~account_id () =
   Cloudflare_runtime.make ~meth:`GET

@@ -88,13 +88,19 @@ end
 val get :
   account_id:string ->
   policy_id:string ->
+  ?page:int ->
+  ?per_page:int ->
   unit ->
   Split_tunnel.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** Get the Split Tunnel exclude list for a device settings profile.
 
 Fetches the list of routes excluded from the WARP client's tunnel for a specific device settings profile.
 
-{b Request:} [GET /accounts/{account_id}/devices/policy/{policy_id}/exclude] *)
+{b Request:} [GET /accounts/{account_id}/devices/policy/{policy_id}/exclude]
+
+@param page Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+
+@param per_page Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries. *)
 
 val update :
   account_id:string ->

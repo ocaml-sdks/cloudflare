@@ -394,7 +394,9 @@ module Override_codes = Devices_override_codes
 
 (** The groups under [zero-trust.devices.posture]. *)
 module Posture : sig
+  module Checks = Devices_posture_checks
   module Integrations = Devices_posture_integrations
+  module Logs = Devices_posture_logs
   module Rules = Devices_posture_rules
 end
 

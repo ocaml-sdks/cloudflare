@@ -2,34 +2,54 @@
 
 [@@@warning "-30"]
 
+module Update_body_aws_role_source_identity = struct
+  type t = Uuid | Email | Other of string
+
+  let of_string = function "uuid" -> Uuid | "email" -> Email | s -> Other s
+  let to_string = function Uuid -> "uuid" | Email -> "email" | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Update_body_aws_role_source_identity" ~dec:of_string
+      ~enc:to_string Jsont.string
+end
+
 module Create_result_aws_role = struct
   type t = {
+    identity_tracking : bool;
     oidc_audience : string;
     oidc_issuer : string;
     oidc_subject : string;
     role_arn : string;
     role_session_name : string;
+    source_identity : Update_body_aws_role_source_identity.t;
     sts_region : string;
   }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_result_aws_role"
       (fun
+        identity_tracking
         oidc_audience
         oidc_issuer
         oidc_subject
         role_arn
         role_session_name
+        source_identity
         sts_region
       ->
         {
+          identity_tracking;
           oidc_audience;
           oidc_issuer;
           oidc_subject;
           role_arn;
           role_session_name;
+          source_identity;
           sts_region;
         })
+    |> Jsont.Object.mem "identity_tracking"
+         (Cloudflare_runtime.lenient false Jsont.bool) ~dec_absent:false
+         ~enc:(fun (r : t) -> r.identity_tracking)
     |> Jsont.Object.mem "oidc_audience"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.oidc_audience)
@@ -44,19 +64,24 @@ module Create_result_aws_role = struct
     |> Jsont.Object.mem "role_session_name"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.role_session_name)
+    |> Jsont.Object.mem "source_identity"
+         Update_body_aws_role_source_identity.jsont ~enc:(fun (r : t) ->
+           r.source_identity)
     |> Jsont.Object.mem "sts_region"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.sts_region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~oidc_audience ~oidc_issuer ~oidc_subject ~role_arn
-      ~role_session_name ~sts_region () =
+  let make ~identity_tracking ~oidc_audience ~oidc_issuer ~oidc_subject
+      ~role_arn ~role_session_name ~source_identity ~sts_region () =
     {
+      identity_tracking;
       oidc_audience;
       oidc_issuer;
       oidc_subject;
       role_arn;
       role_session_name;
+      source_identity;
       sts_region;
     }
 end
@@ -171,19 +196,33 @@ module List_result_item = struct
 end
 
 module Create_body_iam_role_aws_role = struct
-  type t = { role_arn : string; sts_region : string }
+  type t = {
+    identity_tracking : bool option;
+    role_arn : string;
+    source_identity : Update_body_aws_role_source_identity.t option;
+    sts_region : string;
+  }
 
   let jsont =
     Jsont.Object.map ~kind:"Create_body_iam_role_aws_role"
-      (fun role_arn sts_region -> { role_arn; sts_region })
+      (fun identity_tracking role_arn source_identity sts_region ->
+        { identity_tracking; role_arn; source_identity; sts_region })
+    |> Jsont.Object.mem "identity_tracking" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.identity_tracking)
     |> Jsont.Object.mem "role_arn" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.role_arn)
+    |> Jsont.Object.mem "source_identity"
+         (Jsont.option Update_body_aws_role_source_identity.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_identity)
     |> Jsont.Object.mem "sts_region"
          (Cloudflare_runtime.lenient "" Jsont.string) ~dec_absent:""
          ~enc:(fun (r : t) -> r.sts_region)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~role_arn ~sts_region () = { role_arn; sts_region }
+  let make ?identity_tracking ~role_arn ?source_identity ~sts_region () =
+    { identity_tracking; role_arn; source_identity; sts_region }
 end
 
 module Create_body_iam_role = struct
@@ -470,16 +509,44 @@ end
 
 module Get_result = Create_result
 
-module Update_body = struct
-  type t = { secret : string }
+module Update_body_aws_role = struct
+  type t = {
+    identity_tracking : bool option;
+    source_identity : Update_body_aws_role_source_identity.t option;
+  }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun secret -> { secret })
-    |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient "" Jsont.string)
-         ~dec_absent:"" ~enc:(fun (r : t) -> r.secret)
+    Jsont.Object.map ~kind:"Update_body_aws_role"
+      (fun identity_tracking source_identity ->
+        { identity_tracking; source_identity })
+    |> Jsont.Object.mem "identity_tracking" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.identity_tracking)
+    |> Jsont.Object.mem "source_identity"
+         (Jsont.option Update_body_aws_role_source_identity.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.source_identity)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~secret () = { secret }
+  let make ?identity_tracking ?source_identity () =
+    { identity_tracking; source_identity }
+end
+
+module Update_body = struct
+  type t = { aws_role : Update_body_aws_role.t option; secret : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_body" (fun aws_role secret ->
+        { aws_role; secret })
+    |> Jsont.Object.mem "aws_role" (Jsont.option Update_body_aws_role.jsont)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.aws_role)
+    |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.secret)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ?aws_role ?secret () = { aws_role; secret }
 end
 
 module Update_result = Create_result

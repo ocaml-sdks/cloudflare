@@ -383,7 +383,7 @@ let list ~account_id () =
     ~response:(Cloudflare_runtime.Json (Jsont.list List_response_item.jsont))
     ()
 
-let create ~account_id ~body () =
+let create ~account_id ?dry_run ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -391,6 +391,11 @@ let create ~account_id ~body () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/events/queries/create";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "dry_run" Stdlib.string_of_bool dry_run;
          ])
     ~body:(Cloudflare_runtime.Json_body (Create_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Create_response.jsont) ()
@@ -407,7 +412,7 @@ let get ~account_id ~query_id () =
          ])
     ~response:(Cloudflare_runtime.Json Get_response.jsont) ()
 
-let replace ~account_id ~query_id ~body () =
+let replace ~account_id ~query_id ?dry_run ~body () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -417,10 +422,15 @@ let replace ~account_id ~query_id ~body () =
            "/cloudforce-one/events/queries/";
            Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
          ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "dry_run" Stdlib.string_of_bool dry_run;
+         ])
     ~body:(Cloudflare_runtime.Json_body (Replace_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Replace_response.jsont) ()
 
-let edit ~account_id ~query_id ~body () =
+let edit ~account_id ~query_id ?dry_run ~body () =
   Cloudflare_runtime.make ~meth:`PATCH
     ~path:
       (Stdlib.String.concat ""
@@ -429,6 +439,11 @@ let edit ~account_id ~query_id ~body () =
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/cloudforce-one/events/queries/";
            Cloudflare_runtime.path_segment (Stdlib.string_of_int query_id);
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "dry_run" Stdlib.string_of_bool dry_run;
          ])
     ~body:(Cloudflare_runtime.Json_body (Edit_body.jsont, body))
     ~response:(Cloudflare_runtime.Json Edit_response.jsont) ()

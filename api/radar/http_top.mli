@@ -430,7 +430,7 @@ Retrieves the top user agents by HTTP requests.
 
 {b Request:} [GET /radar/http/top/browser]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -498,7 +498,7 @@ Retrieves the top user agents, aggregated in families, by HTTP requests.
 
 {b Request:} [GET /radar/http/top/browser_family]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

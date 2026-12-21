@@ -961,6 +961,10 @@ end
 val list :
   account_or_zone:Account_or_zone.t ->
   account_or_zone_id:string ->
+  ?page:int ->
+  ?per_page:int ->
+  ?limit:int ->
+  ?offset:int ->
   unit ->
   Load_balancer.t Cloudflare_runtime.page Cloudflare_runtime.op
 (** List account or zone Load Balancers.
@@ -971,7 +975,15 @@ List configured account or zone-scoped load balancers.
 
 @param account_or_zone Whether $\{account_or_zone\} is an account ID ([accounts]) or a zone ID ([zones]).
 
-@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}. *)
+@param account_or_zone_id The account ID or zone ID, as selected by $\{account_or_zone\}.
+
+@param page Page number, starting at 1. Defaults to 1 when pagination is requested. Ignored when a nonzero offset is provided. Omit all pagination parameters to return all records.
+
+@param per_page Maximum number of records per page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Takes precedence over limit. Omit all pagination parameters to return all records.
+
+@param limit Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when pagination is requested and neither per_page nor limit is provided. Ignored when per_page is provided. Omit all pagination parameters to return all records.
+
+@param offset Number of records to skip. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero when pagination is requested. A nonzero value takes precedence over page. Omit all pagination parameters to return all records. *)
 
 val create :
   account_or_zone:Account_or_zone.t ->

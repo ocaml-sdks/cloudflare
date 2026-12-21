@@ -374,7 +374,7 @@ Example: [2]. *)
     evaluated_at : Ptime.t option;
         (** When eligibility was evaluated, as an ISO 8601 timestamp.
 
-Example: [2026-11-18T12:00:00Z]. *)
+Example: [2026-11-18T12:00:00.000Z]. *)
     manual_topup : Get_topup_eligibility_v2_result_manual_topup.t;
         (** Manual top-up availability. *)
     payment_methods :

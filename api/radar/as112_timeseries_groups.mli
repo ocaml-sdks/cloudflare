@@ -595,7 +595,7 @@ Retrieves the distribution of AS112 DNS queries by DNSSEC (DNS Security Extensio
 
 {b Request:} [GET /radar/as112/timeseries_groups/dnssec]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -643,7 +643,7 @@ Retrieves the distribution of AS112 DNS queries by EDNS (Extension Mechanisms fo
 
 {b Request:} [GET /radar/as112/timeseries_groups/edns]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -691,7 +691,7 @@ Retrieves the distribution of AS112 DNS queries by IP version over time.
 
 {b Request:} [GET /radar/as112/timeseries_groups/ip_version]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -738,7 +738,7 @@ Retrieves the distribution of AS112 DNS requests classified by protocol over tim
 
 {b Request:} [GET /radar/as112/timeseries_groups/protocol]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -784,7 +784,7 @@ Retrieves the distribution of AS112 DNS queries by type over time.
 
 {b Request:} [GET /radar/as112/timeseries_groups/query_type]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -832,7 +832,7 @@ Retrieves the distribution of AS112 DNS requests classified by response code ove
 
 {b Request:} [GET /radar/as112/timeseries_groups/response_codes]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

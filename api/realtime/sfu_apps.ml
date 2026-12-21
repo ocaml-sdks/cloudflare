@@ -77,6 +77,21 @@ module App_with_secret = struct
     { created; modified; name; secret; uid }
 end
 
+module Rotate_secret_result = struct
+  type t = { id : string; secret : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Rotate_secret_result" (fun id secret ->
+        { id; secret })
+    |> Jsont.Object.mem "id" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.id)
+    |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.secret)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~id ~secret () = { id; secret }
+end
+
 let list ~account_id () =
   Cloudflare_runtime.make ~meth:`GET
     ~path:
@@ -147,6 +162,22 @@ let delete ~account_id ~app_id () =
          ])
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont App.jsont))
+    ()
+
+let rotate_secret ~account_id ~app_id () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/realtime/sfu_apps/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id app_id);
+           "/secrets/rotate";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Rotate_secret_result.jsont))
     ()
 
 (** {1 Subgroups} *)

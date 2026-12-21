@@ -564,9 +564,9 @@ Functions routing configuration file. *)
     manifest : string option;
         (** Text part [manifest].
 
-JSON-encoded object mapping deployment file paths to their uploaded content hashes. Required for Direct Upload deployments. Maximum 20,000 entries.
+JSON-encoded object mapping paths relative to the deployment root, each starting with [/], to the corresponding asset upload [key]. Each asset ID is the first 32 lowercase hex characters of [BLAKE3(base64(file bytes) + extension)], where [extension] is the file extension without the leading dot (or the empty string if none). For example, the asset ID for [hello.txt] containing [Hello, World!] with no trailing newline is [7d210d8a1c7bde2e87e5d0e0a8d701ba]. Required for Direct Upload deployments. Maximum 20,000 entries.
 
-Example: [{"index.html": "abc123", "style.css": "def456"}]. *)
+Example: [{"/hello.txt": "7d210d8a1c7bde2e87e5d0e0a8d701ba"}]. *)
     pages_build_output_dir : string option;
         (** Text part [pages_build_output_dir].
 

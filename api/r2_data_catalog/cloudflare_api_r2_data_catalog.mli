@@ -21,6 +21,23 @@ module Credential_status : sig
   (** JSON codec. *)
 end
 
+(** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket. *)
+module Catalog_jurisdiction : sig
+  type t =
+    | Default
+    | Fedramp
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
 (** Specifies the state of maintenance operations. *)
 module Catalog_maintenance_state : sig
   type t =
@@ -171,8 +188,8 @@ Example: [present]. *)
         (** Use this to uniquely identify the catalog.
 
 Example: [550e8400-e29b-41d4-a716-446655440000]. *)
-    jurisdiction : string option;
-        (** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always [default].
+    jurisdiction : Catalog_jurisdiction.t option;
+        (** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.
 
 Example: [default]. *)
     maintenance_config : Catalog_maintenance_config.t option;
@@ -195,7 +212,7 @@ Example: [active]. *)
     ?catalog_uri:string ->
     ?credential_status:Credential_status.t ->
     id:string ->
-    ?jurisdiction:string ->
+    ?jurisdiction:Catalog_jurisdiction.t ->
     ?maintenance_config:Catalog_maintenance_config.t ->
     name:string ->
     status:Catalog_status.t ->
@@ -233,17 +250,25 @@ Example: [your-cloudflare-api-token-here]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Contains the optional request to enable a catalog. Send an empty body to keep the defaults. If you include [credential], the service checks that the token can access the bucket, then stores it as the catalog's maintenance credential, like the store credentials operation. *)
+(** Contains the optional request to enable a catalog. Send an empty body to keep the defaults. Omitting [jurisdiction] means [default]. A [fedramp] catalog requires an account enabled for FedRAMP and, on first enable, a [credential]. If you include [credential], the service checks that the token can access the bucket, then stores it as the catalog's maintenance credential, like the store credentials operation. *)
 module Catalog_activation_request : sig
   type t = {
     credential : Catalog_credential_request.t option;
         (** Contains request to store catalog credentials. *)
+    jurisdiction : Catalog_jurisdiction.t option;
+        (** Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.
+
+Example: [default]. *)
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
-  val make : ?credential:Catalog_credential_request.t -> unit -> t
+  val make :
+    ?credential:Catalog_credential_request.t ->
+    ?jurisdiction:Catalog_jurisdiction.t ->
+    unit ->
+    t
   (** A {!type-t}, from its fields. *)
 end
 

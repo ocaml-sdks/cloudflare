@@ -138,7 +138,7 @@ Retrieves a list of datasets.
 
 {b Request:} [GET /radar/datasets]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -163,7 +163,7 @@ Retrieves an URL to download a single dataset.
 
 {b Request:} [POST /radar/datasets/download]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -176,7 +176,7 @@ Retrieves the CSV content of a given dataset by alias or ID. When getting the co
 
 {b Request:} [GET /radar/datasets/{alias}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

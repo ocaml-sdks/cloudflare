@@ -405,7 +405,7 @@ module Create_body_retry_backoff = struct
       Jsont.string
 end
 
-module Create_body_secret_name_format = struct
+module Create_result_secret_name_format = struct
   type t = Id | Internal_id | Other of string
 
   let of_string = function
@@ -419,7 +419,7 @@ module Create_body_secret_name_format = struct
     | Other s -> s
 
   let jsont =
-    Jsont.map ~kind:"Create_body_secret_name_format" ~dec:of_string
+    Jsont.map ~kind:"Create_result_secret_name_format" ~dec:of_string
       ~enc:to_string Jsont.string
 end
 
@@ -704,7 +704,7 @@ module List_result_item = struct
     retry_backoff : Create_body_retry_backoff.t option;
     retry_delay : int option;
     retry_max_attempts : int option;
-    secret_name_format : Create_body_secret_name_format.t;
+    secret_name_format : Create_result_secret_name_format.t;
     secret_name_prefix : string option;
     spend_limits : Create_body_spend_limits.t option;
     store_id : string option;
@@ -875,7 +875,7 @@ module List_result_item = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_max_attempts)
     |> Jsont.Object.mem "secret_name_format"
-         Create_body_secret_name_format.jsont ~enc:(fun (r : t) ->
+         Create_result_secret_name_format.jsont ~enc:(fun (r : t) ->
            r.secret_name_format)
     |> Jsont.Object.mem "secret_name_prefix" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -970,7 +970,6 @@ module Create_body = struct
     retry_backoff : Create_body_retry_backoff.t option option;
     retry_delay : int option option;
     retry_max_attempts : int option option;
-    secret_name_format : Create_body_secret_name_format.t option;
     spend_limits : Create_body_spend_limits.t option option;
     store_id : string option option;
     stripe : Create_body_stripe.t option option;
@@ -1002,7 +1001,6 @@ module Create_body = struct
         retry_backoff
         retry_delay
         retry_max_attempts
-        secret_name_format
         spend_limits
         store_id
         stripe
@@ -1031,7 +1029,6 @@ module Create_body = struct
           retry_backoff;
           retry_delay;
           retry_max_attempts;
-          secret_name_format;
           spend_limits;
           store_id;
           stripe;
@@ -1106,10 +1103,6 @@ module Create_body = struct
          (Cloudflare_runtime.nullable Jsont.int)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_max_attempts)
-    |> Jsont.Object.mem "secret_name_format"
-         (Jsont.option Create_body_secret_name_format.jsont)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.secret_name_format)
     |> Jsont.Object.mem "spend_limits"
          (Cloudflare_runtime.nullable Create_body_spend_limits.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -1135,8 +1128,7 @@ module Create_body = struct
       ?log_management_strategy ?logpush ?logpush_public_key
       ?multiprovider_enabled ?otel ?rate_limiting_interval ?rate_limiting_limit
       ?rate_limiting_technique ?retry_backoff ?retry_delay ?retry_max_attempts
-      ?secret_name_format ?spend_limits ?store_id ?stripe
-      ?workers_ai_billing_mode ?zdr () =
+      ?spend_limits ?store_id ?stripe ?workers_ai_billing_mode ?zdr () =
     {
       authentication;
       byok_only;
@@ -1163,7 +1155,6 @@ module Create_body = struct
       retry_delay = Stdlib.Option.map Stdlib.Option.some retry_delay;
       retry_max_attempts =
         Stdlib.Option.map Stdlib.Option.some retry_max_attempts;
-      secret_name_format;
       spend_limits = Stdlib.Option.map Stdlib.Option.some spend_limits;
       store_id = Stdlib.Option.map Stdlib.Option.some store_id;
       stripe = Stdlib.Option.map Stdlib.Option.some stripe;
@@ -1201,7 +1192,7 @@ module Create_result = struct
     retry_backoff : Create_body_retry_backoff.t option;
     retry_delay : int option;
     retry_max_attempts : int option;
-    secret_name_format : Create_body_secret_name_format.t;
+    secret_name_format : Create_result_secret_name_format.t;
     secret_name_prefix : string option;
     spend_limits : Create_body_spend_limits.t option;
     store_id : string option;
@@ -1372,7 +1363,7 @@ module Create_result = struct
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.retry_max_attempts)
     |> Jsont.Object.mem "secret_name_format"
-         Create_body_secret_name_format.jsont ~enc:(fun (r : t) ->
+         Create_result_secret_name_format.jsont ~enc:(fun (r : t) ->
            r.secret_name_format)
     |> Jsont.Object.mem "secret_name_prefix" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none

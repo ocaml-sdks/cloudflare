@@ -239,16 +239,13 @@ end
 module Dmarc_report_response = struct
   type t = {
     approved_sources : Approved_source_response.t list option;
-    created : Ptime.t option;
     created_at : Ptime.t option;
     enabled : bool option;
-    modified : Ptime.t option;
     modified_at : Ptime.t option;
     records : Zone_dns_records.t option;
     rua_prefix : string option;
     skip_wizard : bool option;
     status : Dmarc_status.t option;
-    tag : string option;
     zone_id : string option;
   }
 
@@ -256,40 +253,30 @@ module Dmarc_report_response = struct
     Jsont.Object.map ~kind:"Dmarc_report_response"
       (fun
         approved_sources
-        created
         created_at
         enabled
-        modified
         modified_at
         records
         rua_prefix
         skip_wizard
         status
-        tag
         zone_id
       ->
         {
           approved_sources;
-          created;
           created_at;
           enabled;
-          modified;
           modified_at;
           records;
           rua_prefix;
           skip_wizard;
           status;
-          tag;
           zone_id;
         })
     |> Jsont.Object.mem "approved_sources"
          (Jsont.option (Jsont.list Approved_source_response.jsont))
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.approved_sources)
-    |> Jsont.Object.mem "created"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.created)
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -297,10 +284,6 @@ module Dmarc_report_response = struct
     |> Jsont.Object.mem "enabled" (Jsont.option Jsont.bool)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.enabled)
-    |> Jsont.Object.mem "modified"
-         (Cloudflare_runtime.optional Openapi_runtime.date_time)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.modified)
     |> Jsont.Object.mem "modified_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -317,28 +300,22 @@ module Dmarc_report_response = struct
     |> Jsont.Object.mem "status" (Jsont.option Dmarc_status.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.status)
-    |> Jsont.Object.mem "tag" (Jsont.option Jsont.string)
-         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
-         ~enc:(fun (r : t) -> r.tag)
     |> Jsont.Object.mem "zone_id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.zone_id)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?approved_sources ?created ?created_at ?enabled ?modified
-      ?modified_at ?records ?rua_prefix ?skip_wizard ?status ?tag ?zone_id () =
+  let make ?approved_sources ?created_at ?enabled ?modified_at ?records
+      ?rua_prefix ?skip_wizard ?status ?zone_id () =
     {
       approved_sources;
-      created;
       created_at;
       enabled;
-      modified;
       modified_at;
       records;
       rua_prefix;
       skip_wizard;
       status;
-      tag;
       zone_id;
     }
 end

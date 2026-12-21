@@ -227,7 +227,7 @@ let list ~account_id ?include_logo () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-isolation/watermarks";
+           "/browser/watermarks";
          ])
     ~query:
       (Stdlib.List.concat
@@ -248,7 +248,7 @@ let create ~account_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-isolation/watermarks";
+           "/browser/watermarks";
          ])
     ~body:(Cloudflare_runtime.Multipart_body (Create_body.to_parts body))
     ~response:
@@ -263,7 +263,7 @@ let get ~account_id ~watermark_id ?include_logo () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-isolation/watermarks/";
+           "/browser/watermarks/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id watermark_id);
          ])
     ~query:
@@ -284,7 +284,7 @@ let replace ~account_id ~watermark_id ~body () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-isolation/watermarks/";
+           "/browser/watermarks/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id watermark_id);
          ])
     ~body:(Cloudflare_runtime.Multipart_body (Replace_body.to_parts body))
@@ -300,10 +300,14 @@ let delete ~account_id ~watermark_id () =
          [
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
-           "/browser-isolation/watermarks/";
+           "/browser/watermarks/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id watermark_id);
          ])
     ~response:
       (Cloudflare_runtime.Json
          (Cloudflare_runtime.result_jsont Delete_result.jsont))
     ()
+
+(** {1 Subgroups} *)
+
+module Legacy = Watermarks_legacy

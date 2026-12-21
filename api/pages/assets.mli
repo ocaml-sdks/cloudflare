@@ -27,9 +27,9 @@ module Pages_assets_upload_request_item : sig
 
 Example: [true]. *)
     key : string;
-        (** File content hash used as the object key in the Pages asset store.
+        (** The first 32 lowercase hex characters of [BLAKE3(base64(file bytes) + extension)]. Use the file extension without its leading dot, or the empty string for a file without an extension. Reuse this ID in [check-missing], [upload], [upsert-hashes], and the deployment [manifest]. This example is for [hello.txt] containing [Hello, World!] with no trailing newline.
 
-Example: [b026324c6904b2a9cb4b88d6d61c81d1]. *)
+Example: [7d210d8a1c7bde2e87e5d0e0a8d701ba]. *)
     metadata : Pages_assets_upload_request_item_metadata.t;
     value : string;
         (** File content. When base64 is true, this value is base64 encoded.

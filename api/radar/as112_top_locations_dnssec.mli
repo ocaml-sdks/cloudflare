@@ -293,7 +293,7 @@ Retrieves the top locations of DNS queries to AS112 with DNSSEC (DNS Security Ex
 
 {b Request:} [GET /radar/as112/top/locations/dnssec/{dnssec}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

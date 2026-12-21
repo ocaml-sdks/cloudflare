@@ -453,7 +453,7 @@ Retrieves the top locations, by HTTP requests, of the requested bot class.
 
 {b Request:} [GET /radar/http/top/locations/bot_class/{bot_class}]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

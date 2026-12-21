@@ -5,6 +5,7 @@
 module Key_config = struct
   type t = {
     days_until_next_rotation : float option;
+    enable_post_quantum_keys : bool option;
     key_rotation_interval_days : float option;
     last_key_rotation_at : Ptime.t option;
   }
@@ -13,17 +14,22 @@ module Key_config = struct
     Jsont.Object.map ~kind:"Key_config"
       (fun
         days_until_next_rotation
+        enable_post_quantum_keys
         key_rotation_interval_days
         last_key_rotation_at
       ->
         {
           days_until_next_rotation;
+          enable_post_quantum_keys;
           key_rotation_interval_days;
           last_key_rotation_at;
         })
     |> Jsont.Object.mem "days_until_next_rotation" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.days_until_next_rotation)
+    |> Jsont.Object.mem "enable_post_quantum_keys" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_post_quantum_keys)
     |> Jsont.Object.mem "key_rotation_interval_days" (Jsont.option Jsont.number)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_rotation_interval_days)
@@ -33,27 +39,54 @@ module Key_config = struct
          ~enc:(fun (r : t) -> r.last_key_rotation_at)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?days_until_next_rotation ?key_rotation_interval_days
-      ?last_key_rotation_at () =
+  let make ?days_until_next_rotation ?enable_post_quantum_keys
+      ?key_rotation_interval_days ?last_key_rotation_at () =
     {
       days_until_next_rotation;
+      enable_post_quantum_keys;
       key_rotation_interval_days;
       last_key_rotation_at;
     }
 end
 
 module Update_body = struct
-  type t = { key_rotation_interval_days : float }
+  type t = {
+    enable_post_quantum_keys : bool option;
+    key_rotation_interval_days : float option;
+  }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun key_rotation_interval_days ->
-        { key_rotation_interval_days })
-    |> Jsont.Object.mem "key_rotation_interval_days"
-         (Cloudflare_runtime.lenient 0. Jsont.number) ~dec_absent:0.
+    Jsont.Object.map ~kind:"Update_body"
+      (fun enable_post_quantum_keys key_rotation_interval_days ->
+        { enable_post_quantum_keys; key_rotation_interval_days })
+    |> Jsont.Object.mem "enable_post_quantum_keys" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.enable_post_quantum_keys)
+    |> Jsont.Object.mem "key_rotation_interval_days" (Jsont.option Jsont.number)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.key_rotation_interval_days)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~key_rotation_interval_days () = { key_rotation_interval_days }
+  let make ?enable_post_quantum_keys ?key_rotation_interval_days () =
+    { enable_post_quantum_keys; key_rotation_interval_days }
+end
+
+module Rotate_algorithm = struct
+  type t = RS256 | Ml_dsa_44 | Other of string
+
+  let of_string = function
+    | "RS256" -> RS256
+    | "ML-DSA-44" -> Ml_dsa_44
+    | s -> Other s
+
+  let to_string = function
+    | RS256 -> "RS256"
+    | Ml_dsa_44 -> "ML-DSA-44"
+    | Other s -> s
+
+  let jsont =
+    Jsont.map ~kind:"Rotate_algorithm" ~dec:of_string ~enc:to_string
+      Jsont.string
 end
 
 let get ~account_id () =
@@ -85,7 +118,7 @@ let update ~account_id ~body () =
          (Cloudflare_runtime.result_jsont Key_config.jsont))
     ()
 
-let rotate ~account_id () =
+let rotate ~account_id ?algorithm () =
   Cloudflare_runtime.make ~meth:`POST
     ~path:
       (Stdlib.String.concat ""
@@ -93,6 +126,12 @@ let rotate ~account_id () =
            "/accounts/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
            "/access/keys/rotate";
+         ])
+    ~query:
+      (Stdlib.List.concat
+         [
+           Cloudflare_runtime.Query.opt "algorithm" Rotate_algorithm.to_string
+             algorithm;
          ])
     ~response:
       (Cloudflare_runtime.Json

@@ -2,6 +2,24 @@
 
 [@@@warning "-30"]
 
+module Webhook_header_response = struct
+  type t = { name : string; secret : bool; value : string option }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Webhook_header_response" (fun name secret value ->
+        { name; secret; value })
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "secret" (Cloudflare_runtime.lenient false Jsont.bool)
+         ~dec_absent:false ~enc:(fun (r : t) -> r.secret)
+    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?(secret = false) ?value () = { name; secret; value }
+end
+
 module Components_schemas_type = struct
   type t =
     | Datadog
@@ -44,6 +62,7 @@ end
 module Webhooks = struct
   type t = {
     created_at : Ptime.t option;
+    headers : Webhook_header_response.t list option;
     id : string option;
     last_failure : Ptime.t option;
     last_success : Ptime.t option;
@@ -55,12 +74,27 @@ module Webhooks = struct
 
   let jsont =
     Jsont.Object.map ~kind:"Webhooks"
-      (fun created_at id last_failure last_success name secret type_ url ->
-        { created_at; id; last_failure; last_success; name; secret; type_; url })
+      (fun
+        created_at headers id last_failure last_success name secret type_ url ->
+        {
+          created_at;
+          headers;
+          id;
+          last_failure;
+          last_success;
+          name;
+          secret;
+          type_;
+          url;
+        })
     |> Jsont.Object.mem "created_at"
          (Cloudflare_runtime.optional Openapi_runtime.date_time)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.created_at)
+    |> Jsont.Object.mem "headers"
+         (Jsont.option (Jsont.list Webhook_header_response.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "id" (Jsont.option Jsont.string)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
          ~enc:(fun (r : t) -> r.id)
@@ -86,17 +120,54 @@ module Webhooks = struct
          ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ?created_at ?id ?last_failure ?last_success ?name ?secret ?type_ ?url
-      () =
-    { created_at; id; last_failure; last_success; name; secret; type_; url }
+  let make ?created_at ?headers ?id ?last_failure ?last_success ?name ?secret
+      ?type_ ?url () =
+    {
+      created_at;
+      headers;
+      id;
+      last_failure;
+      last_success;
+      name;
+      secret;
+      type_;
+      url;
+    }
+end
+
+module Webhook_header_create_request = struct
+  type t = { name : string; secret : bool option; value : string }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Webhook_header_create_request"
+      (fun name secret value -> { name; secret; value })
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "secret" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.secret)
+    |> Jsont.Object.mem "value" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?secret ~value () = { name; secret; value }
 end
 
 module Create_body = struct
-  type t = { name : string; secret : string option; url : string }
+  type t = {
+    headers : Webhook_header_create_request.t list option;
+    name : string;
+    secret : string option;
+    url : string;
+  }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_body" (fun name secret url ->
-        { name; secret; url })
+    Jsont.Object.map ~kind:"Create_body" (fun headers name secret url ->
+        { headers; name; secret; url })
+    |> Jsont.Object.mem "headers"
+         (Jsont.option (Jsont.list Webhook_header_create_request.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.mem "secret" (Jsont.option Jsont.string)
@@ -106,7 +177,7 @@ module Create_body = struct
          ~dec_absent:"" ~enc:(fun (r : t) -> r.url)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name ?secret ~url () = { name; secret; url }
+  let make ?headers ~name ?secret ~url () = { headers; name; secret; url }
 end
 
 module Create_result = struct
@@ -122,16 +193,42 @@ module Create_result = struct
   let make ?id () = { id }
 end
 
-module Update_body = struct
-  type t = { name : string }
+module Webhook_header_update_request = struct
+  type t = { name : string; secret : bool option; value : string option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Update_body" (fun name -> { name })
+    Jsont.Object.map ~kind:"Webhook_header_update_request"
+      (fun name secret value -> { name; secret; value })
+    |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
+         ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
+    |> Jsont.Object.mem "secret" (Jsont.option Jsont.bool)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.secret)
+    |> Jsont.Object.mem "value" (Jsont.option Jsont.string)
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.value)
+    |> Jsont.Object.skip_unknown |> Jsont.Object.finish
+
+  let make ~name ?secret ?value () = { name; secret; value }
+end
+
+module Update_body = struct
+  type t = {
+    headers : Webhook_header_update_request.t list option;
+    name : string;
+  }
+
+  let jsont =
+    Jsont.Object.map ~kind:"Update_body" (fun headers name -> { headers; name })
+    |> Jsont.Object.mem "headers"
+         (Jsont.option (Jsont.list Webhook_header_update_request.jsont))
+         ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
+         ~enc:(fun (r : t) -> r.headers)
     |> Jsont.Object.mem "name" (Cloudflare_runtime.lenient "" Jsont.string)
          ~dec_absent:"" ~enc:(fun (r : t) -> r.name)
     |> Jsont.Object.skip_unknown |> Jsont.Object.finish
 
-  let make ~name () = { name }
+  let make ?headers ~name () = { headers; name }
 end
 
 module Update_result = Create_result

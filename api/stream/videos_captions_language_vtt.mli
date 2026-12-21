@@ -8,6 +8,26 @@
 
     Each function returns an operation, which a runner sends. *)
 
+val get_media_alias :
+  account_id:string ->
+  identifier:string ->
+  language:string ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Return WebVTT captions for a provided language.
+
+Return WebVTT captions for a provided language.
+
+{b Request:} [GET /accounts/{account_id}/media/{identifier}/captions/{language}/vtt]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Stream Write, Stream Read.
+
+@param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item.
+
+@param language The language tag in BCP 47 format. *)
+
 val get :
   account_id:string ->
   identifier:string ->

@@ -44,11 +44,11 @@ module Downloads = struct
   let make ~percent_complete ~status ?url () = { percent_complete; status; url }
 end
 
-module Create_result = struct
+module Create_media_alias_result = struct
   type t = { audio : Downloads.t option; default : Downloads.t option }
 
   let jsont =
-    Jsont.Object.map ~kind:"Create_result" (fun audio default ->
+    Jsont.Object.map ~kind:"Create_media_alias_result" (fun audio default ->
         { audio; default })
     |> Jsont.Object.mem "audio" (Jsont.option Downloads.jsont)
          ~dec_absent:Stdlib.Option.None ~enc_omit:Stdlib.Option.is_none
@@ -77,6 +77,44 @@ module Download_type = struct
   let jsont =
     Jsont.map ~kind:"Download_type" ~dec:of_string ~enc:to_string Jsont.string
 end
+
+module Create_result = Create_media_alias_result
+
+let create_media_alias ~account_id ~identifier ~download_type () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/downloads/";
+           Cloudflare_runtime.path_segment
+             (Download_type.to_string download_type);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont Create_media_alias_result.jsont))
+    ()
+
+let delete_media_alias ~account_id ~identifier ~download_type () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/downloads/";
+           Cloudflare_runtime.path_segment
+             (Download_type.to_string download_type);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
+    ()
 
 let create ~account_id ~identifier ~download_type () =
   Cloudflare_runtime.make ~meth:`POST

@@ -4,8 +4,9 @@
 
 (** {1 Types} *)
 
-(** Type of the [addScriptTag] member of {!Create_body_with_action_timeout.t}. *)
-module Create_body_with_action_timeout_add_script_tag_item : sig
+(** Type of the [addScriptTag] member of {!Create_browser_rendering_deprecated_body_with_action_timeout.t}. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_add_script_tag_item : sig
   type t = {
     content : string option;
     id : string option;
@@ -21,8 +22,9 @@ module Create_body_with_action_timeout_add_script_tag_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [addStyleTag] member of {!Create_body_with_action_timeout.t}. *)
-module Create_body_with_action_timeout_add_style_tag_item : sig
+(** Type of the [addStyleTag] member of {!Create_browser_rendering_deprecated_body_with_action_timeout.t}. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_add_style_tag_item : sig
   type t = { content : string option; url : string option }
 
   val jsont : t Jsont.t
@@ -33,7 +35,7 @@ module Create_body_with_action_timeout_add_style_tag_item : sig
 end
 
 (** Provide credentials for HTTP authentication. *)
-module Create_body_with_action_timeout_authenticate : sig
+module Create_browser_rendering_deprecated_body_with_action_timeout_authenticate : sig
   type t = { password : string; username : string }
 
   val jsont : t Jsont.t
@@ -43,8 +45,8 @@ module Create_body_with_action_timeout_authenticate : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [cookies] member of {!Create_body_with_action_timeout.t}. *)
-module Create_body_with_action_timeout_cookies_item : sig
+(** Type of the [cookies] member of {!Create_browser_rendering_deprecated_body_with_action_timeout.t}. *)
+module Create_browser_rendering_deprecated_body_with_action_timeout_cookies_item : sig
   type t = {
     domain : string option;
     expires : float option;
@@ -85,8 +87,44 @@ module Create_body_with_action_timeout_cookies_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [waitUntil] member of {!Create_body_with_action_timeout_goto_options.t}. *)
-module Create_body_with_action_timeout_goto_options_wait_until : sig
+(** Type of the [elements] member of {!Create_browser_rendering_deprecated_body_with_action_timeout.t}. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_elements_item : sig
+  type t = { selector : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : selector:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [formats] member of {!Create_browser_rendering_deprecated_body_with_action_timeout.t}. *)
+module Create_browser_rendering_deprecated_body_with_action_timeout_formats_item : sig
+  type t =
+    | Html
+    | Markdown
+    | Json
+    | Links
+    | Screenshot
+    | Pdf
+    | Scrape
+    | Accessibility_tree
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [waitUntil] member of {!Create_browser_rendering_deprecated_body_with_action_timeout_goto_options.t}. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_goto_options_wait_until : sig
   type t =
     | Load
     | Domcontentloaded
@@ -100,13 +138,15 @@ module Create_body_with_action_timeout_goto_options_wait_until : sig
 end
 
 (** Check {{:https://pptr.dev/api/puppeteer.gotooptions} options}. *)
-module Create_body_with_action_timeout_goto_options : sig
+module Create_browser_rendering_deprecated_body_with_action_timeout_goto_options : sig
   type t = {
     referer : string option;
     referrer_policy : string option;
     timeout : float option;
     wait_until :
-      Create_body_with_action_timeout_goto_options_wait_until.t option;
+      Create_browser_rendering_deprecated_body_with_action_timeout_goto_options_wait_until
+      .t
+      option;
   }
 
   val jsont : t Jsont.t
@@ -116,14 +156,16 @@ module Create_body_with_action_timeout_goto_options : sig
     ?referer:string ->
     ?referrer_policy:string ->
     ?timeout:float ->
-    ?wait_until:Create_body_with_action_timeout_goto_options_wait_until.t ->
+    ?wait_until:
+      Create_browser_rendering_deprecated_body_with_action_timeout_goto_options_wait_until
+      .t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [custom_ai] member of {!Create_body_2_json_options.t}. *)
-module Create_body_2_json_options_custom_ai_item : sig
+(** Type of the [custom_ai] member of {!Create_browser_rendering_deprecated_body_2_json_options.t}. *)
+module Create_browser_rendering_deprecated_body_2_json_options_custom_ai_item : sig
   type t = {
     authorization : string option;
         (** Authorization token for the AI model: [Bearer <token>]. Not needed for workers-ai models. *)
@@ -138,8 +180,8 @@ module Create_body_2_json_options_custom_ai_item : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Type of the [response_format] member of {!Create_body_2_json_options.t}. *)
-module Create_body_2_json_options_response_format : sig
+(** Type of the [response_format] member of {!Create_browser_rendering_deprecated_body_2_json_options.t}. *)
+module Create_browser_rendering_deprecated_body_2_json_options_response_format : sig
   type t = {
     json_schema : Jsont.json option option;
         (** Schema for the response format. More information here: https://developers.cloudflare.com/workers-ai/json-mode/
@@ -156,28 +198,36 @@ module Create_body_2_json_options_response_format : sig
 end
 
 (** Options for JSON extraction. *)
-module Create_body_2_json_options : sig
+module Create_browser_rendering_deprecated_body_2_json_options : sig
   type t = {
-    custom_ai : Create_body_2_json_options_custom_ai_item.t list option;
+    custom_ai :
+      Create_browser_rendering_deprecated_body_2_json_options_custom_ai_item.t
+      list
+      option;
         (** Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback. *)
     prompt : string option;
-    response_format : Create_body_2_json_options_response_format.t option;
+    response_format :
+      Create_browser_rendering_deprecated_body_2_json_options_response_format.t
+      option;
   }
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 
   val make :
-    ?custom_ai:Create_body_2_json_options_custom_ai_item.t list ->
+    ?custom_ai:
+      Create_browser_rendering_deprecated_body_2_json_options_custom_ai_item.t
+      list ->
     ?prompt:string ->
-    ?response_format:Create_body_2_json_options_response_format.t ->
+    ?response_format:
+      Create_browser_rendering_deprecated_body_2_json_options_response_format.t ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
 (** Additional options for the crawler. *)
-module Create_body_2_options : sig
+module Create_browser_rendering_deprecated_body_2_options : sig
   type t = {
     exclude_patterns : string list option;
         (** Exclude links matching the provided wildcard patterns in the crawl job. Example: 'https://example.com/privacy/**'. *)
@@ -202,8 +252,251 @@ module Create_body_2_options : sig
   (** A {!type-t}, from its fields. *)
 end
 
+(** Paper format. Takes priority over width and height if set. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_format : sig
+  type t =
+    | Letter
+    | Legal
+    | Tabloid
+    | Ledger
+    | A0
+    | A1
+    | A2
+    | A3
+    | A4
+    | A5
+    | A6
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Sets the height of paper. Can be a number or string with unit. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_height : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [bottom] member of {!Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin.t}. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Set the PDF margins. Useful when setting header and footer. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin : sig
+  type t = {
+    bottom :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t
+      option;
+    left :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t
+      option;
+    right :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t
+      option;
+    top :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t
+      option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?bottom:
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t ->
+    ?left:
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t ->
+    ?right:
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t ->
+    ?top:
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin_top
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Sets the width of paper. Can be a number or string with unit. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_width : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [pdfOptions] member of {!Create_browser_rendering_deprecated_body_with_action_timeout.t}. *)
+module Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options : sig
+  type t = {
+    display_header_footer : bool option;
+        (** Whether to show the header and footer. *)
+    footer_template : string option;  (** HTML template for the print footer. *)
+    format :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_format
+      .t
+      option;
+        (** Paper format. Takes priority over width and height if set. *)
+    header_template : string option;  (** HTML template for the print header. *)
+    height :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_height
+      .t
+      option;
+        (** Sets the height of paper. Can be a number or string with unit. *)
+    landscape : bool option;  (** Whether to print in landscape orientation. *)
+    margin :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin
+      .t
+      option;
+        (** Set the PDF margins. Useful when setting header and footer. *)
+    omit_background : bool option;
+        (** Hides default white background and allows generating pdfs with transparency. *)
+    outline : bool option;  (** Generate document outline. *)
+    page_ranges : string option;
+        (** Paper ranges to print, e.g. '1-5, 8, 11-13'. *)
+    prefer_css_page_size : bool option;
+        (** Give CSS \@page size priority over other size declarations. *)
+    print_background : bool option;
+        (** Set to true to print background graphics. *)
+    scale : float option;
+        (** Scales the rendering of the web page. Amount must be between 0.1 and 2. *)
+    tagged : bool option;  (** Generate tagged (accessible) PDF. *)
+    timeout : float option;  (** Timeout in milliseconds. *)
+    width :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_width
+      .t
+      option;
+        (** Sets the width of paper. Can be a number or string with unit. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?display_header_footer:bool ->
+    ?footer_template:string ->
+    ?format:
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_format
+      .t ->
+    ?header_template:string ->
+    ?height:
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_height
+      .t ->
+    ?landscape:bool ->
+    ?margin:
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_margin
+      .t ->
+    ?omit_background:bool ->
+    ?outline:bool ->
+    ?page_ranges:string ->
+    ?prefer_css_page_size:bool ->
+    ?print_background:bool ->
+    ?scale:float ->
+    ?tagged:bool ->
+    ?timeout:float ->
+    ?width:
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options_width
+      .t ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [clip] member of {!Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options.t}. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options_clip : sig
+  type t = {
+    height : float;
+    scale : float option;
+    width : float;
+    x : float;
+    y : float;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    height:float ->
+    ?scale:float ->
+    width:float ->
+    x:float ->
+    y:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [screenshotOptions] member of {!Create_browser_rendering_deprecated_body_with_action_timeout.t}. *)
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options : sig
+  type t = {
+    capture_beyond_viewport : bool option;
+    clip :
+      Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options_clip
+      .t
+      option;
+    from_surface : bool option;
+    full_page : bool option;
+    omit_background : bool option;
+    optimize_for_speed : bool option;
+    quality : float option;
+    type_ : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?capture_beyond_viewport:bool ->
+    ?clip:
+      Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options_clip
+      .t ->
+    ?from_surface:bool ->
+    ?full_page:bool ->
+    ?omit_background:bool ->
+    ?optimize_for_speed:bool ->
+    ?quality:float ->
+    ?type_:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Check {{:https://pptr.dev/api/puppeteer.page.setviewport} options}. *)
-module Create_body_with_action_timeout_viewport : sig
+module Create_browser_rendering_deprecated_body_with_action_timeout_viewport : sig
   type t = {
     device_scale_factor : float option;
     has_touch : bool option;
@@ -229,7 +522,8 @@ module Create_body_with_action_timeout_viewport : sig
 end
 
 (** Wait for the selector to appear in page. Check {{:https://pptr.dev/api/puppeteer.page.waitforselector} options}. *)
-module Create_body_with_action_timeout_wait_for_selector : sig
+module
+  Create_browser_rendering_deprecated_body_with_action_timeout_wait_for_selector : sig
   type t = {
     hidden : bool option;
     selector : string;
@@ -250,22 +544,31 @@ module Create_body_with_action_timeout_wait_for_selector : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Create_body.t}. *)
-module Create_body_with_action_timeout : sig
+(** An alternative of {!Create_browser_rendering_deprecated_body.t}. *)
+module Create_browser_rendering_deprecated_body_with_action_timeout : sig
   type t = {
     action_timeout : float option;
         (** The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error. *)
     add_script_tag :
-      Create_body_with_action_timeout_add_script_tag_item.t list option;
+      Create_browser_rendering_deprecated_body_with_action_timeout_add_script_tag_item
+      .t
+      list
+      option;
         (** Adds a script element into the page with the desired URL or content. *)
     add_style_tag :
-      Create_body_with_action_timeout_add_style_tag_item.t list option;
+      Create_browser_rendering_deprecated_body_with_action_timeout_add_style_tag_item
+      .t
+      list
+      option;
         (** Adds a [<link rel="stylesheet">] tag into the page with the desired URL or a [<style type="text/css">] tag with the content. *)
     allow_request_pattern : string list option;
         (** Only allow requests that match the provided regex patterns, eg. '/^.*.(css)'. Reject rules are applied first. *)
     allow_resource_types : string list option;
         (** Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first. *)
-    authenticate : Create_body_with_action_timeout_authenticate.t option;
+    authenticate :
+      Create_browser_rendering_deprecated_body_with_action_timeout_authenticate
+      .t
+      option;
         (** Provide credentials for HTTP authentication. *)
     best_attempt : bool option;
         (** Attempt to proceed when 'awaited' events fail or timeout. *)
@@ -273,40 +576,76 @@ module Create_body_with_action_timeout : sig
         (** Rendering backend for this crawl. Set to [kitesurf] to render pages with Kitesurf (beta). Only valid when [render] is [true]. *)
     content_use : string option;
         (** Intended content use level to respect the [use] Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared [use] level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. *)
-    cookies : Create_body_with_action_timeout_cookies_item.t list option;
+    cookies :
+      Create_browser_rendering_deprecated_body_with_action_timeout_cookies_item
+      .t
+      list
+      option;
         (** Check {{:https://pptr.dev/api/puppeteer.page.setcookie} options}. *)
     crawl_purposes : string list option;
         (** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: \['search', 'ai-input', 'ai-train'\]. *)
     depth : float option;
         (** Maximum number of levels deep the crawler will traverse from the starting URL. *)
+    elements :
+      Create_browser_rendering_deprecated_body_with_action_timeout_elements_item
+      .t
+      list
+      option;
+        (** CSS selectors to extract when [formats] includes [scrape]. *)
     emulate_media_type : string option;
-    formats : string list option;  (** Formats to return. Default is [html]. *)
-    goto_options : Create_body_with_action_timeout_goto_options.t option;
+    formats :
+      Create_browser_rendering_deprecated_body_with_action_timeout_formats_item
+      .t
+      list
+      option;
+        (** Formats to return. Default is [html]. [links] returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require [render]. *)
+    goto_options :
+      Create_browser_rendering_deprecated_body_with_action_timeout_goto_options
+      .t
+      option;
         (** Check {{:https://pptr.dev/api/puppeteer.gotooptions} options}. *)
-    json_options : Create_body_2_json_options.t option;
+    interesting_only : bool option;
+    json_options :
+      Create_browser_rendering_deprecated_body_2_json_options.t option;
         (** Options for JSON extraction. *)
     limit : float option;  (** Maximum number of URLs to crawl. *)
     max_age : float option;
         (** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. *)
     modified_since : int option;
         (** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. *)
-    options : Create_body_2_options.t option;
+    options : Create_browser_rendering_deprecated_body_2_options.t option;
         (** Additional options for the crawler. *)
+    owned_zone_crawl : bool option;
+        (** Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as [CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)]. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false. *)
+    pdf_options :
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options.t
+      option;
     reject_request_pattern : string list option;
         (** Block undesired requests that match the provided regex patterns, eg. '/^.*.(css)'. *)
     reject_resource_types : string list option;
         (** Block undesired requests that match the provided resource types, eg. 'image' or 'script'. *)
     render : bool option;
         (** Whether to render the page or fetch static content. True by default. *)
+    root : string option;
+    screenshot_options :
+      Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options
+      .t
+      option;
+    scroll_page : bool option;
+    selector : string option;
     set_extra_http_headers : string Cloudflare_runtime.String_map.t option;
     set_java_script_enabled : bool option;
     source : string option;
         (** Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default). *)
     url : string;  (** URL to navigate to, eg. [https://example.com]. *)
-    viewport : Create_body_with_action_timeout_viewport.t option;
+    viewport :
+      Create_browser_rendering_deprecated_body_with_action_timeout_viewport.t
+      option;
         (** Check {{:https://pptr.dev/api/puppeteer.page.setviewport} options}. *)
     wait_for_selector :
-      Create_body_with_action_timeout_wait_for_selector.t option;
+      Create_browser_rendering_deprecated_body_with_action_timeout_wait_for_selector
+      .t
+      option;
         (** Wait for the selector to appear in page. Check {{:https://pptr.dev/api/puppeteer.page.waitforselector} options}. *)
     wait_for_timeout : float option;
         (** Waits for a specified timeout before continuing. Must be less than [actionTimeout], which is 60000 ms when unset. *)
@@ -317,42 +656,94 @@ module Create_body_with_action_timeout : sig
 
   val make :
     ?action_timeout:float ->
-    ?add_script_tag:Create_body_with_action_timeout_add_script_tag_item.t list ->
-    ?add_style_tag:Create_body_with_action_timeout_add_style_tag_item.t list ->
+    ?add_script_tag:
+      Create_browser_rendering_deprecated_body_with_action_timeout_add_script_tag_item
+      .t
+      list ->
+    ?add_style_tag:
+      Create_browser_rendering_deprecated_body_with_action_timeout_add_style_tag_item
+      .t
+      list ->
     ?allow_request_pattern:string list ->
     ?allow_resource_types:string list ->
-    ?authenticate:Create_body_with_action_timeout_authenticate.t ->
+    ?authenticate:
+      Create_browser_rendering_deprecated_body_with_action_timeout_authenticate
+      .t ->
     ?best_attempt:bool ->
     ?browser:string ->
     ?content_use:string ->
-    ?cookies:Create_body_with_action_timeout_cookies_item.t list ->
+    ?cookies:
+      Create_browser_rendering_deprecated_body_with_action_timeout_cookies_item
+      .t
+      list ->
     ?crawl_purposes:string list ->
     ?depth:float ->
+    ?elements:
+      Create_browser_rendering_deprecated_body_with_action_timeout_elements_item
+      .t
+      list ->
     ?emulate_media_type:string ->
-    ?formats:string list ->
-    ?goto_options:Create_body_with_action_timeout_goto_options.t ->
-    ?json_options:Create_body_2_json_options.t ->
+    ?formats:
+      Create_browser_rendering_deprecated_body_with_action_timeout_formats_item
+      .t
+      list ->
+    ?goto_options:
+      Create_browser_rendering_deprecated_body_with_action_timeout_goto_options
+      .t ->
+    ?interesting_only:bool ->
+    ?json_options:Create_browser_rendering_deprecated_body_2_json_options.t ->
     ?limit:float ->
     ?max_age:float ->
     ?modified_since:int ->
-    ?options:Create_body_2_options.t ->
+    ?options:Create_browser_rendering_deprecated_body_2_options.t ->
+    ?owned_zone_crawl:bool ->
+    ?pdf_options:
+      Create_browser_rendering_deprecated_body_with_action_timeout_pdf_options.t ->
     ?reject_request_pattern:string list ->
     ?reject_resource_types:string list ->
     ?render:bool ->
+    ?root:string ->
+    ?screenshot_options:
+      Create_browser_rendering_deprecated_body_with_action_timeout_screenshot_options
+      .t ->
+    ?scroll_page:bool ->
+    ?selector:string ->
     ?set_extra_http_headers:string Cloudflare_runtime.String_map.t ->
     ?set_java_script_enabled:bool ->
     ?source:string ->
     url:string ->
-    ?viewport:Create_body_with_action_timeout_viewport.t ->
-    ?wait_for_selector:Create_body_with_action_timeout_wait_for_selector.t ->
+    ?viewport:
+      Create_browser_rendering_deprecated_body_with_action_timeout_viewport.t ->
+    ?wait_for_selector:
+      Create_browser_rendering_deprecated_body_with_action_timeout_wait_for_selector
+      .t ->
     ?wait_for_timeout:float ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** An alternative of {!Create_body.t}. *)
-module Create_body_2 : sig
+(** Type of the [formats] member of {!Create_browser_rendering_deprecated_body_2.t}. *)
+module Create_browser_rendering_deprecated_body_2_formats_item : sig
+  type t =
+    | Html
+    | Markdown
+    | Json
+    | Links
+    | Other of string
+        (** A value that was not known when these bindings were generated. *)
+
+  val to_string : t -> string
+  (** The JSON (and query string) representation. *)
+
+  val of_string : string -> t
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** An alternative of {!Create_browser_rendering_deprecated_body.t}. *)
+module Create_browser_rendering_deprecated_body_2 : sig
   type t = {
     content_use : string option;
         (** Intended content use level to respect the [use] Content-Signal directive in robots.txt. Levels (least to most permissive): 'reference', 'full'. A URL is disallowed when the publisher's declared [use] level is lower than this intent. Learn more: https://contentsignals.org/. Default: 'full'. *)
@@ -360,16 +751,21 @@ module Create_body_2 : sig
         (** List of crawl purposes to respect Content-Signal directives in robots.txt. Allowed values: 'search', 'ai-input', 'ai-train'. Learn more: https://contentsignals.org/. Default: \['search', 'ai-input', 'ai-train'\]. *)
     depth : float option;
         (** Maximum number of levels deep the crawler will traverse from the starting URL. *)
-    formats : string list option;  (** Formats to return. Default is [html]. *)
-    json_options : Create_body_2_json_options.t option;
+    formats :
+      Create_browser_rendering_deprecated_body_2_formats_item.t list option;
+        (** Formats to return. Default is [html]. [links] returns the links found on the page that the crawler can follow. *)
+    json_options :
+      Create_browser_rendering_deprecated_body_2_json_options.t option;
         (** Options for JSON extraction. *)
     limit : float option;  (** Maximum number of URLs to crawl. *)
     max_age : float option;
         (** Maximum age of a resource that can be returned from cache in seconds. Default is 1 day. *)
     modified_since : int option;
         (** Unix timestamp (seconds since epoch) indicating to only crawl pages that were modified since this time. For sitemap URLs with a lastmod field, this is compared directly. For other URLs, the crawler will use If-Modified-Since header when fetching. URLs without modification information (no lastmod in sitemap and no Last-Modified header support) will be crawled. Note: This works in conjunction with maxAge - both filters must pass for a cached resource to be used. Must be within the last year and not in the future. *)
-    options : Create_body_2_options.t option;
+    options : Create_browser_rendering_deprecated_body_2_options.t option;
         (** Additional options for the crawler. *)
+    owned_zone_crawl : bool option;
+        (** Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as [CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)]. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false. *)
     render : bool;
         (** Whether to render the page or fetch static content. True by default. *)
     source : string option;
@@ -384,12 +780,13 @@ module Create_body_2 : sig
     ?content_use:string ->
     ?crawl_purposes:string list ->
     ?depth:float ->
-    ?formats:string list ->
-    ?json_options:Create_body_2_json_options.t ->
+    ?formats:Create_browser_rendering_deprecated_body_2_formats_item.t list ->
+    ?json_options:Create_browser_rendering_deprecated_body_2_json_options.t ->
     ?limit:float ->
     ?max_age:float ->
     ?modified_since:int ->
-    ?options:Create_body_2_options.t ->
+    ?options:Create_browser_rendering_deprecated_body_2_options.t ->
+    ?owned_zone_crawl:bool ->
     render:bool ->
     ?source:string ->
     url:string ->
@@ -398,18 +795,174 @@ module Create_body_2 : sig
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-create}. *)
-module Create_body : sig
+(** Request body of {!val-create_browser_rendering_deprecated}. *)
+module Create_browser_rendering_deprecated_body : sig
   type t =
-    | With_action_timeout of Create_body_with_action_timeout.t
-    | Create_body_2 of Create_body_2.t
+    | With_action_timeout of
+        Create_browser_rendering_deprecated_body_with_action_timeout.t
+    | Create_browser_rendering_deprecated_body_2 of
+        Create_browser_rendering_deprecated_body_2.t
     | Other of Jsont.json  (** A value that matches none of the alternatives. *)
 
   val jsont : t Jsont.t
   (** JSON codec. *)
 end
 
-(** An alternative of {!Get_result_records_item_json.t}. *)
+(** Type of the [checked] member of {!Serialized_ax_node.t}. *)
+module Serialized_ax_node_checked : sig
+  type t =
+    | Bool of bool
+    | Mixed
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Type of the [value] member of {!Serialized_ax_node.t}. *)
+module Serialized_ax_node_value : sig
+  type t =
+    | String of string
+    | Number of float
+    | Other of Jsont.json  (** A value that matches none of the alternatives. *)
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+end
+
+(** Accessibility tree node *)
+module Serialized_ax_node : sig
+  type t = {
+    autocomplete : string option;
+    checked : Serialized_ax_node_checked.t option;
+    children : t list option;
+    description : string option;
+    disabled : bool option;
+    expanded : bool option;
+    focused : bool option;
+    haspopup : string option;
+    invalid : string option;
+    keyshortcuts : string option;
+    level : float option;
+    modal : bool option;
+    multiline : bool option;
+    multiselectable : bool option;
+    name : string option;
+    orientation : string option;
+    pressed : Serialized_ax_node_checked.t option;
+    readonly : bool option;
+    required : bool option;
+    role : string;
+    roledescription : string option;
+    selected : bool option;
+    value : Serialized_ax_node_value.t option;
+    valuemax : float option;
+    valuemin : float option;
+    valuetext : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?autocomplete:string ->
+    ?checked:Serialized_ax_node_checked.t ->
+    ?children:t list ->
+    ?description:string ->
+    ?disabled:bool ->
+    ?expanded:bool ->
+    ?focused:bool ->
+    ?haspopup:string ->
+    ?invalid:string ->
+    ?keyshortcuts:string ->
+    ?level:float ->
+    ?modal:bool ->
+    ?multiline:bool ->
+    ?multiselectable:bool ->
+    ?name:string ->
+    ?orientation:string ->
+    ?pressed:Serialized_ax_node_checked.t ->
+    ?readonly:bool ->
+    ?required:bool ->
+    role:string ->
+    ?roledescription:string ->
+    ?selected:bool ->
+    ?value:Serialized_ax_node_value.t ->
+    ?valuemax:float ->
+    ?valuemin:float ->
+    ?valuetext:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Accessibility tree node *)
+module Get_browser_rendering_deprecated_result_records_item_accessibility_tree : sig
+  type t = {
+    autocomplete : string option;
+    checked : Serialized_ax_node_checked.t option;
+    children : Serialized_ax_node.t list option;
+    description : string option;
+    disabled : bool option;
+    expanded : bool option;
+    focused : bool option;
+    haspopup : string option;
+    invalid : string option;
+    keyshortcuts : string option;
+    level : float option;
+    modal : bool option;
+    multiline : bool option;
+    multiselectable : bool option;
+    name : string option;
+    orientation : string option;
+    pressed : Serialized_ax_node_checked.t option;
+    readonly : bool option;
+    required : bool option;
+    role : string;
+    roledescription : string option;
+    selected : bool option;
+    value : Serialized_ax_node_value.t option;
+    valuemax : float option;
+    valuemin : float option;
+    valuetext : string option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    ?autocomplete:string ->
+    ?checked:Serialized_ax_node_checked.t ->
+    ?children:Serialized_ax_node.t list ->
+    ?description:string ->
+    ?disabled:bool ->
+    ?expanded:bool ->
+    ?focused:bool ->
+    ?haspopup:string ->
+    ?invalid:string ->
+    ?keyshortcuts:string ->
+    ?level:float ->
+    ?modal:bool ->
+    ?multiline:bool ->
+    ?multiselectable:bool ->
+    ?name:string ->
+    ?orientation:string ->
+    ?pressed:Serialized_ax_node_checked.t ->
+    ?readonly:bool ->
+    ?required:bool ->
+    role:string ->
+    ?roledescription:string ->
+    ?selected:bool ->
+    ?value:Serialized_ax_node_value.t ->
+    ?valuemax:float ->
+    ?valuemin:float ->
+    ?valuetext:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** An alternative of {!Get_browser_rendering_deprecated_result_records_item_json.t}. *)
 module Crawl_json_value : sig
   type t = Jsont.json
   (** Not typed by these bindings: one of [any JSON value]. *)
@@ -419,7 +972,7 @@ module Crawl_json_value : sig
 end
 
 (** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. *)
-module Get_result_records_item_json : sig
+module Get_browser_rendering_deprecated_result_records_item_json : sig
   type t =
     | Map of Crawl_json_value.t Cloudflare_runtime.String_map.t
     | List of Crawl_json_value.t list
@@ -431,7 +984,7 @@ module Get_result_records_item_json : sig
 end
 
 (** Absent for urls that never reached a fetch. *)
-module Get_result_records_item_metadata : sig
+module Get_browser_rendering_deprecated_result_records_item_metadata : sig
   type t = {
     last_modified : string option;
         (** Value of the Last-Modified response header, when provided by the origin. *)
@@ -466,7 +1019,7 @@ module Get_result_records_item_metadata : sig
 end
 
 (** Result of processing the URL. Absent for older records. *)
-module Get_result_records_item_outcome : sig
+module Get_browser_rendering_deprecated_result_records_item_outcome : sig
   type t =
     | Success
     | Robots_disallowed
@@ -492,8 +1045,107 @@ module Get_result_records_item_outcome : sig
   (** JSON codec. *)
 end
 
+(** PDF asset metadata; fetch the binary from GET /crawl/\{job_id\}/records/\{record_id\}/pdf. Null if unreadable. *)
+module Get_browser_rendering_deprecated_result_records_item_pdf : sig
+  type t = {
+    content_type : string;  (** MIME type of the stored asset. *)
+    size : int;  (** Size of the stored asset in bytes. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : content_type:string -> size:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [attributes] member of {!Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item.t}. *)
+module
+  Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item_attributes_item : sig
+  type t = { name : string; value : string }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : name:string -> value:string -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [results] member of {!Get_browser_rendering_deprecated_result_records_item_scrape_item.t}. *)
+module
+  Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item : sig
+  type t = {
+    attributes :
+      Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item_attributes_item
+      .t
+      list;
+    height : float option;
+    html : string;
+    left : float;
+    text : string option;
+    top : float;
+    width : float option;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    attributes:
+      Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item_attributes_item
+      .t
+      list ->
+    ?height:float ->
+    html:string ->
+    left:float ->
+    ?text:string ->
+    top:float ->
+    ?width:float ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Type of the [scrape] member of {!Get_browser_rendering_deprecated_result_records_item.t}. *)
+module Get_browser_rendering_deprecated_result_records_item_scrape_item : sig
+  type t = {
+    results :
+      Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item
+      .t
+      list;
+    selector : string;
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make :
+    results:
+      Get_browser_rendering_deprecated_result_records_item_scrape_item_results_item
+      .t
+      list ->
+    selector:string ->
+    unit ->
+    t
+  (** A {!type-t}, from its fields. *)
+end
+
+(** Screenshot asset metadata; fetch the binary from GET /crawl/\{job_id\}/records/\{record_id\}/screenshot. Null if unreadable. *)
+module Get_browser_rendering_deprecated_result_records_item_screenshot : sig
+  type t = {
+    content_type : string;  (** MIME type of the stored asset. *)
+    size : int;  (** Size of the stored asset in bytes. *)
+  }
+
+  val jsont : t Jsont.t
+  (** JSON codec. *)
+
+  val make : content_type:string -> size:int -> unit -> t
+  (** A {!type-t}, from its fields. *)
+end
+
 (** Current status of the crawled URL. *)
-module Get_result_records_item_status : sig
+module Get_browser_rendering_deprecated_result_records_item_status : sig
   type t =
     | Queued
     | Errored
@@ -513,21 +1165,37 @@ module Get_result_records_item_status : sig
   (** JSON codec. *)
 end
 
-(** Type of the [records] member of {!Get_result.t}. *)
-module Get_result_records_item : sig
+(** Type of the [records] member of {!Get_browser_rendering_deprecated_result.t}. *)
+module Get_browser_rendering_deprecated_result_records_item : sig
   type t = {
+    accessibility_tree :
+      Get_browser_rendering_deprecated_result_records_item_accessibility_tree.t
+      option;
     html : string option;
         (** HTML content of the crawled URL. Null if unreadable or too large to inline. *)
     id : int;  (** Record ID within the crawl job. *)
-    json : Get_result_records_item_json.t option;
+    json : Get_browser_rendering_deprecated_result_records_item_json.t option;
         (** JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline. *)
+    links : string list option;
+        (** Links found on the page that the crawler can follow. Null if unreadable or too large to inline. *)
     markdown : string option;
         (** Markdown of the content of the crawled URL. Null if unreadable or too large to inline. *)
-    metadata : Get_result_records_item_metadata.t option;
+    metadata :
+      Get_browser_rendering_deprecated_result_records_item_metadata.t option;
         (** Absent for urls that never reached a fetch. *)
-    outcome : Get_result_records_item_outcome.t option;
+    outcome :
+      Get_browser_rendering_deprecated_result_records_item_outcome.t option;
         (** Result of processing the URL. Absent for older records. *)
-    status : Get_result_records_item_status.t;
+    pdf : Get_browser_rendering_deprecated_result_records_item_pdf.t option;
+        (** PDF asset metadata; fetch the binary from GET /crawl/\{job_id\}/records/\{record_id\}/pdf. Null if unreadable. *)
+    scrape :
+      Get_browser_rendering_deprecated_result_records_item_scrape_item.t list
+      option;
+        (** Elements matched by the requested selectors. *)
+    screenshot :
+      Get_browser_rendering_deprecated_result_records_item_screenshot.t option;
+        (** Screenshot asset metadata; fetch the binary from GET /crawl/\{job_id\}/records/\{record_id\}/screenshot. Null if unreadable. *)
+    status : Get_browser_rendering_deprecated_result_records_item_status.t;
         (** Current status of the crawled URL. *)
     url : string;  (** Crawled URL. *)
   }
@@ -536,13 +1204,21 @@ module Get_result_records_item : sig
   (** JSON codec. *)
 
   val make :
+    ?accessibility_tree:
+      Get_browser_rendering_deprecated_result_records_item_accessibility_tree.t ->
     ?html:string ->
     id:int ->
-    ?json:Get_result_records_item_json.t ->
+    ?json:Get_browser_rendering_deprecated_result_records_item_json.t ->
+    ?links:string list ->
     ?markdown:string ->
-    ?metadata:Get_result_records_item_metadata.t ->
-    ?outcome:Get_result_records_item_outcome.t ->
-    status:Get_result_records_item_status.t ->
+    ?metadata:Get_browser_rendering_deprecated_result_records_item_metadata.t ->
+    ?outcome:Get_browser_rendering_deprecated_result_records_item_outcome.t ->
+    ?pdf:Get_browser_rendering_deprecated_result_records_item_pdf.t ->
+    ?scrape:
+      Get_browser_rendering_deprecated_result_records_item_scrape_item.t list ->
+    ?screenshot:
+      Get_browser_rendering_deprecated_result_records_item_screenshot.t ->
+    status:Get_browser_rendering_deprecated_result_records_item_status.t ->
     url:string ->
     unit ->
     t
@@ -550,7 +1226,7 @@ module Get_result_records_item : sig
 end
 
 (** Whether usable robots.txt rules were available. *)
-module Get_result_robots_item_state : sig
+module Get_browser_rendering_deprecated_result_robots_item_state : sig
   type t =
     | Available
     | Absent
@@ -567,11 +1243,11 @@ module Get_result_robots_item_state : sig
   (** JSON codec. *)
 end
 
-(** Type of the [robots] member of {!Get_result.t}. *)
-module Get_result_robots_item : sig
+(** Type of the [robots] member of {!Get_browser_rendering_deprecated_result.t}. *)
+module Get_browser_rendering_deprecated_result_robots_item : sig
   type t = {
     origin : string;  (** Origin whose robots.txt was checked. *)
-    state : Get_result_robots_item_state.t;
+    state : Get_browser_rendering_deprecated_result_robots_item_state.t;
         (** Whether usable robots.txt rules were available. *)
     status : float option;
         (** HTTP status that established the current robots.txt state. Absent when no HTTP response was received. *)
@@ -582,23 +1258,24 @@ module Get_result_robots_item : sig
 
   val make :
     origin:string ->
-    state:Get_result_robots_item_state.t ->
+    state:Get_browser_rendering_deprecated_result_robots_item_state.t ->
     ?status:float ->
     unit ->
     t
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-get}. *)
-module Get_result : sig
+(** Response of {!val-get_browser_rendering_deprecated}. *)
+module Get_browser_rendering_deprecated_result : sig
   type t = {
     browser_seconds_used : float;  (** Total seconds spent in browser so far. *)
     cursor : string option;  (** Cursor for pagination. *)
     finished : float;
         (** Total number of URLs that have been crawled so far. *)
     id : string;  (** Crawl job ID. *)
-    records : Get_result_records_item.t list;  (** List of crawl job records. *)
-    robots : Get_result_robots_item.t list;
+    records : Get_browser_rendering_deprecated_result_records_item.t list;
+        (** List of crawl job records. *)
+    robots : Get_browser_rendering_deprecated_result_robots_item.t list;
         (** Robots.txt state for the first 50 origins encountered by the crawl. *)
     skipped : float;
         (** Total number of URLs that were skipped due to include/exclude/subdomain filters. Skipped URLs are included in records but are not counted toward total/finished. *)
@@ -614,8 +1291,8 @@ module Get_result : sig
     ?cursor:string ->
     finished:float ->
     id:string ->
-    records:Get_result_records_item.t list ->
-    robots:Get_result_robots_item.t list ->
+    records:Get_browser_rendering_deprecated_result_records_item.t list ->
+    robots:Get_browser_rendering_deprecated_result_robots_item.t list ->
     skipped:float ->
     status:string ->
     total:float ->
@@ -625,7 +1302,7 @@ module Get_result : sig
 end
 
 (** Filter by URL status. *)
-module Get_status : sig
+module Status : sig
   type t =
     | Queued
     | Errored
@@ -645,8 +1322,8 @@ module Get_status : sig
   (** JSON codec. *)
 end
 
-(** Response of {!val-delete}. *)
-module Delete_result : sig
+(** Response of {!val-delete_browser_rendering_deprecated}. *)
+module Delete_browser_rendering_deprecated_result : sig
   type t = {
     job_id : string;  (** The ID of the cancelled job. *)
     message : string;  (** Cancellation confirmation message. *)
@@ -659,14 +1336,23 @@ module Delete_result : sig
   (** A {!type-t}, from its fields. *)
 end
 
+module Create_body = Create_browser_rendering_deprecated_body
+(** Request body of {!val-create}. *)
+
+module Get_result = Get_browser_rendering_deprecated_result
+(** Response of {!val-get}. *)
+
+module Delete_result = Delete_browser_rendering_deprecated_result
+(** Response of {!val-delete}. *)
+
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
 
-val create :
+val create_browser_rendering_deprecated :
   account_id:string ->
   ?cache_ttl:float ->
-  body:Create_body.t ->
+  body:Create_browser_rendering_deprecated_body.t ->
   unit ->
   string Cloudflare_runtime.op
 (** Crawl websites.
@@ -679,6 +1365,80 @@ Starts a crawl job for the provided URL and its children. Check available option
 
 {b Plans:} business, enterprise, free, pro.
 
+@deprecated
+
+@param account_id Account ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable. *)
+
+val get_browser_rendering_deprecated :
+  account_id:string ->
+  job_id:string ->
+  ?cache_ttl:float ->
+  ?status:Status.t ->
+  ?cursor:float ->
+  ?limit:float ->
+  unit ->
+  Get_browser_rendering_deprecated_result.t Cloudflare_runtime.op
+(** Get crawl result.
+
+Returns the result of a crawl job.
+
+{b Request:} [GET /accounts/{account_id}/browser-rendering/crawl/{job_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param job_id Crawl job ID.
+
+@param cache_ttl Cache TTL default is 5s. Set to 0 to disable.
+
+@param status Filter by URL status.
+
+@param cursor Cursor for pagination.
+
+@param limit Limit for pagination. *)
+
+val delete_browser_rendering_deprecated :
+  account_id:string ->
+  job_id:string ->
+  unit ->
+  Delete_browser_rendering_deprecated_result.t Cloudflare_runtime.op
+(** Cancel a crawl job.
+
+Cancels an ongoing crawl job by setting its status to cancelled and stopping all queued URLs.
+
+{b Request:} [DELETE /accounts/{account_id}/browser-rendering/crawl/{job_id}]
+
+{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+
+{b Plans:} business, enterprise, free, pro.
+
+@deprecated
+
+@param account_id Account ID.
+
+@param job_id The ID of the crawl job to cancel. *)
+
+val create :
+  account_id:string ->
+  ?cache_ttl:float ->
+  body:Create_body.t ->
+  unit ->
+  string Cloudflare_runtime.op
+(** Crawl websites.
+
+Starts a crawl job for the provided URL and its children. Check available options like [gotoOptions] and [waitFor*] to control page load behaviour.
+
+{b Request:} [POST /accounts/{account_id}/browser-run/crawl]
+
+{b Plans:} business, enterprise, free, pro.
+
 @param account_id Account ID.
 
 @param cache_ttl Cache TTL default is 5s. Set to 0 to disable. *)
@@ -687,7 +1447,7 @@ val get :
   account_id:string ->
   job_id:string ->
   ?cache_ttl:float ->
-  ?status:Get_status.t ->
+  ?status:Status.t ->
   ?cursor:float ->
   ?limit:float ->
   unit ->
@@ -696,9 +1456,7 @@ val get :
 
 Returns the result of a crawl job.
 
-{b Request:} [GET /accounts/{account_id}/browser-rendering/crawl/{job_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write, Browser Run Read.
+{b Request:} [GET /accounts/{account_id}/browser-run/crawl/{job_id}]
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -723,9 +1481,7 @@ val delete :
 
 Cancels an ongoing crawl job by setting its status to cancelled and stopping all queued URLs.
 
-{b Request:} [DELETE /accounts/{account_id}/browser-rendering/crawl/{job_id}]
-
-{b Accepted API token permissions} (at least one required){b :} AI Search Index Engine, Auto Rag Write Run Engine, Browser Run Write.
+{b Request:} [DELETE /accounts/{account_id}/browser-run/crawl/{job_id}]
 
 {b Plans:} business, enterprise, free, pro.
 

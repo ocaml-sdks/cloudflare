@@ -4,7 +4,7 @@
 
 (** {1 Types} *)
 
-(** An item of the response of {!val-list}. *)
+(** An item of the response of {!val-list_media_alias}. *)
 module List_result_item : sig
   type t = {
     created : Ptime.t option;
@@ -28,7 +28,7 @@ Example: [e9db990a82666dd571c77f944a5c5c8d]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Response of {!val-create}. *)
+(** Response of {!val-create_media_alias}. *)
 module Keys : sig
   type t = {
     created : Ptime.t option;
@@ -54,6 +54,44 @@ end
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val list_media_alias :
+  account_id:string -> unit -> List_result_item.t list Cloudflare_runtime.op
+(** List signing keys.
+
+Lists the video ID and creation date and time when a signing key was created.
+
+{b Request:} [GET /accounts/{account_id}/media/keys]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
+
+@param account_id Identifier. *)
+
+val create_media_alias :
+  account_id:string -> unit -> Keys.t Cloudflare_runtime.op
+(** Create signing keys.
+
+Creates an RSA private key in PEM and JWK formats. Key files are only displayed once after creation. Keys are created, used, and deleted independently of videos, and every key can sign any video.
+
+{b Request:} [POST /accounts/{account_id}/media/keys]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier. *)
+
+val delete_media_alias :
+  account_id:string -> identifier:string -> unit -> string Cloudflare_runtime.op
+(** Delete signing keys.
+
+Deletes signing keys and revokes all signed URLs generated with the key.
+
+{b Request:} [DELETE /accounts/{account_id}/media/keys/{identifier}]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id Identifier.
+
+@param identifier Identifier. *)
 
 val list :
   account_id:string -> unit -> List_result_item.t list Cloudflare_runtime.op

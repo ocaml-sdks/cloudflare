@@ -40,7 +40,7 @@ Example: [2021-01-25T18:22:34.317854Z]. *)
     deleted_at : Ptime.t option;
         (** Timestamp of when the resource was deleted. If [null], the resource has not been deleted.
 
-Example: [2009-11-10T23:00:00Z]. *)
+Example: [2009-11-10T23:00:00.000000Z]. *)
     id : string option;
         (** UUID of the route.
 

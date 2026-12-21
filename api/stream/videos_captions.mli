@@ -22,7 +22,7 @@ module Caption_status : sig
   (** JSON codec. *)
 end
 
-(** An item of the response of {!val-list}. *)
+(** An item of the response of {!val-list_media_alias}. *)
 module Captions : sig
   type t = {
     generated : bool option;
@@ -56,6 +56,23 @@ end
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val list_media_alias :
+  account_id:string ->
+  identifier:string ->
+  unit ->
+  Captions.t list Cloudflare_runtime.op
+(** List captions or subtitles.
+
+Lists the available captions or subtitles for a specific video.
+
+{b Request:} [GET /accounts/{account_id}/media/{identifier}/captions]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, AI Search Index Engine, Stream Write, Stream Read.
+
+@param account_id Identifier.
+
+@param identifier A Cloudflare-generated unique identifier for a media item. *)
 
 val list :
   account_id:string ->

@@ -50,12 +50,80 @@ module Captions = struct
     { generated; label; language; status }
 end
 
-module Upload_body = struct
+module Upload_media_alias_body = struct
   type t = { file : Cloudflare_runtime.Multipart.file }
 
   let to_parts (r : t) = Stdlib.List.concat [ [ ("file", r.file) ] ]
   let make ~file () = { file }
 end
+
+let get_media_alias ~account_id ~identifier ~language () =
+  Cloudflare_runtime.make ~meth:`GET
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/captions/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id language);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Captions.jsont))
+    ()
+
+let upload_media_alias ~account_id ~identifier ~language ~body () =
+  Cloudflare_runtime.make ~meth:`PUT
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/captions/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id language);
+         ])
+    ~body:
+      (Cloudflare_runtime.Multipart_body (Upload_media_alias_body.to_parts body))
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Captions.jsont))
+    ()
+
+let delete_media_alias ~account_id ~identifier ~language () =
+  Cloudflare_runtime.make ~meth:`DELETE
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/captions/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id language);
+         ])
+    ~response:
+      (Cloudflare_runtime.Json
+         (Cloudflare_runtime.result_jsont ~zero:"" Jsont.string))
+    ()
+
+let generate_media_alias ~account_id ~identifier ~language () =
+  Cloudflare_runtime.make ~meth:`POST
+    ~path:
+      (Stdlib.String.concat ""
+         [
+           "/accounts/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id account_id);
+           "/media/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id identifier);
+           "/captions/";
+           Cloudflare_runtime.path_segment (Stdlib.Fun.id language);
+           "/generate";
+         ])
+    ~response:
+      (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Captions.jsont))
+    ()
 
 let get ~account_id ~identifier ~language () =
   Cloudflare_runtime.make ~meth:`GET
@@ -85,7 +153,8 @@ let upload ~account_id ~identifier ~language ~body () =
            "/captions/";
            Cloudflare_runtime.path_segment (Stdlib.Fun.id language);
          ])
-    ~body:(Cloudflare_runtime.Multipart_body (Upload_body.to_parts body))
+    ~body:
+      (Cloudflare_runtime.Multipart_body (Upload_media_alias_body.to_parts body))
     ~response:
       (Cloudflare_runtime.Json (Cloudflare_runtime.result_jsont Captions.jsont))
     ()

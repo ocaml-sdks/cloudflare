@@ -387,7 +387,7 @@ Retrieves a histogram from the previous 90 days of Cloudflare Speed Test data, s
 
 {b Request:} [GET /radar/quality/speed/histogram]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -422,7 +422,7 @@ Retrieves a summary of bandwidth, latency, jitter, and packet loss, from the pre
 
 {b Request:} [GET /radar/quality/speed/summary]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

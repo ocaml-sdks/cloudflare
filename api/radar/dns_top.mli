@@ -575,7 +575,7 @@ Retrieves the top autonomous systems by DNS queries made to 1.1.1.1 DNS resolver
 
 {b Request:} [GET /radar/dns/top/ases]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 
@@ -655,7 +655,7 @@ Retrieves the top locations by DNS queries made to 1.1.1.1 DNS resolver.
 
 {b Request:} [GET /radar/dns/top/locations]
 
-{b Accepted API token permissions} (at least one required){b :} User Details Write, User Details Read.
+{b Accepted API token permissions} (at least one required){b :} Radar Read.
 
 {b Plans:} business, enterprise, free, pro.
 

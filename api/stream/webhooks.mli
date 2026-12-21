@@ -4,8 +4,8 @@
 
 (** {1 Types} *)
 
-(** Response of {!val-get}. *)
-module Get_result : sig
+(** Response of {!val-get_media_alias}. *)
+module Get_media_alias_result : sig
   type t = {
     modified : Ptime.t option;
         (** The date and time the webhook was last modified.
@@ -35,7 +35,7 @@ Example: [https://example.com]. *)
   (** A {!type-t}, from its fields. *)
 end
 
-(** Request body of {!val-replace}. *)
+(** Request body of {!val-replace_media_alias}. *)
 module Webhook_request : sig
   type t = Jsont.json
   (** Not typed by these bindings: one of [object]. *)
@@ -44,12 +44,57 @@ module Webhook_request : sig
   (** JSON codec. *)
 end
 
-module Replace_result = Get_result
+module Replace_media_alias_result = Get_media_alias_result
+(** Response of {!val-replace_media_alias}. *)
+
+module Get_result = Get_media_alias_result
+(** Response of {!val-get}. *)
+
+module Replace_result = Get_media_alias_result
 (** Response of {!val-replace}. *)
 
 (** {1 Operations}
 
     Each function returns an operation, which a runner sends. *)
+
+val get_media_alias :
+  account_id:string -> unit -> Get_media_alias_result.t Cloudflare_runtime.op
+(** View webhook.
+
+Retrieve current on-demand webhook information.
+
+{b Request:} [GET /accounts/{account_id}/media/webhook]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Metadata Read, Stream Write, Stream Read.
+
+@param account_id The account identifier tag. *)
+
+val replace_media_alias :
+  account_id:string ->
+  body:Webhook_request.t ->
+  unit ->
+  Replace_media_alias_result.t Cloudflare_runtime.op
+(** Create VOD webhooks.
+
+Create a webhook for notifications about on-demand video uploads.
+
+{b Request:} [PUT /accounts/{account_id}/media/webhook]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag. *)
+
+val delete_media_alias :
+  account_id:string -> unit -> string Cloudflare_runtime.op
+(** Delete webhooks.
+
+Deletes the on-demand video webhook.
+
+{b Request:} [DELETE /accounts/{account_id}/media/webhook]
+
+{b Accepted API token permissions} (at least one required){b :} Stream Write.
+
+@param account_id The account identifier tag. *)
 
 val get : account_id:string -> unit -> Get_result.t Cloudflare_runtime.op
 (** View webhook.
