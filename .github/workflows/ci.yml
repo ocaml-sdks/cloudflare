@@ -35,8 +35,9 @@ jobs:
       # Not dependencies of any package (--deps-only above would only
       # install their dependencies): gen/gen-api.sh and gen/gen-workers.sh
       # format their output; eio_main runs the Eio checks; the examples and
-      # checks link the curl and cohttp backends.
-      - run: opam install ocamlformat.0.30.0 eio_main openapi-lwt-curl openapi-lwt-cohttp
+      # checks link the curl and cohttp backends, and the Async checks
+      # openapi-async's curl backend.
+      - run: opam install ocamlformat.0.30.0 eio_main openapi-lwt-curl openapi-lwt-cohttp openapi-async-curl
       # The opam files (generated from dune-project) as opam-repository
       # checks them.
       - run: opam lint *.opam
